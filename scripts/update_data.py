@@ -149,8 +149,13 @@ def fetch_yahoo_ohlc(symbol: str) -> List[dict]:
     return rows
 
 
-def fetch_fred(series_id: str, start: str = "2015-01-01") -> Dict[str, float]:
-    text = http_get(FRED_CSV_URL.format(sid=series_id, start=start), {"Accept": "text/csv"}).text
+FRED_API_URL = ("https://api.stlouisfed.org/fred/series/observations"
+                "?series_id={sid}&observation_start={start}&file_type=json&api_key={key}")
+# 클라우드 IP에서 브라우저 흉내 UA는 차단·지연되는 경우가 있어 정직한 UA부터 시도
+FRED_UA_VARIANTS = ["curl/8.5.0", f"python-requests/{requests.__version__}", USER_AGENT]
+
+
+def _parse_fred_csv(text: str) -> Dict[str, float]:
     out: Dict[str, float] = {}
     reader = csv.reader(io.StringIO(text))
     next(reader, None)
@@ -161,9 +166,41 @@ def fetch_fred(series_id: str, start: str = "2015-01-01") -> Dict[str, float]:
             out[row[0]] = float(row[1])
         except ValueError:
             continue
-    if not out:
-        raise ValueError(f"FRED {series_id} empty")
     return out
+
+
+def fetch_fred(series_id: str, start: str = "2015-01-01") -> Tuple[Dict[str, float], str]:
+    """FRED 시계열. 반환: (값, 사용 경로). 모든 경로 실패 시 RuntimeError."""
+    errors: List[str] = []
+    key = os.environ.get("FRED_API_KEY", "").strip()
+    if key:  # 선택: GitHub Secrets에 FRED_API_KEY를 넣으면 공식 API 사용
+        try:
+            r = requests.get(FRED_API_URL.format(sid=series_id, start=start, key=key), timeout=(10, 30))
+            r.raise_for_status()
+            out = {o["date"]: float(o["value"]) for o in r.json().get("observations", [])
+                   if o.get("value") not in (None, ".", "")}
+            if out:
+                return out, "api"
+            errors.append("api: empty")
+        except Exception as exc:  # noqa: BLE001
+            errors.append(f"api: {type(exc).__name__}")
+    url = FRED_CSV_URL.format(sid=series_id, start=start)
+    for ua in FRED_UA_VARIANTS:
+        try:
+            r = requests.get(url, headers={"User-Agent": ua, "Accept": "text/csv,*/*"}, timeout=(10, 30))
+            r.raise_for_status()
+            out = _parse_fred_csv(r.text)
+            if out:
+                return out, f"csv[{ua.split('/')[0]}]"
+            errors.append(f"csv[{ua[:12]}]: empty")
+        except Exception as exc:  # noqa: BLE001
+            errors.append(f"csv[{ua[:12]}]: {type(exc).__name__}")
+            log(f"[RETRY] FRED {series_id} UA={ua[:20]} -> {type(exc).__name__}")
+    raise RuntimeError(f"FRED {series_id} 실패: " + "; ".join(errors))
+
+
+def fetch_yahoo_close(symbol: str) -> Dict[str, float]:
+    return {r["d"]: r["c"] for r in fetch_yahoo_ohlc(symbol)}
 
 
 def fetch_fg_archive() -> Dict[str, float]:
@@ -683,18 +720,32 @@ def build() -> Tuple[dict, dict]:
     # FRED
     hy_src, t10_src = dict(old["hy"]), dict(old["t10"])
     hy_ok = t10_ok = False
+    hy_source, t10_source = old["metrics"].get("hy", {}).get("source", "FRED BAMLH0A0HYM2"), \
+        old["metrics"].get("t10", {}).get("source", "FRED DGS10")
     try:
-        hy_src.update(fetch_fred("BAMLH0A0HYM2"))
-        sources.append("FRED BAMLH0A0HYM2")
+        vals, how = fetch_fred("BAMLH0A0HYM2")
+        hy_src.update(vals)
+        hy_source = "FRED BAMLH0A0HYM2"
+        sources.append(f"FRED BAMLH0A0HYM2 ({how})")
         hy_ok = True
     except Exception as exc:  # noqa: BLE001
-        log(f"[WARN] FRED HY 실패: {exc}")
+        log(f"[WARN] FRED HY 실패(기존 값 유지): {exc}")
     try:
-        t10_src.update(fetch_fred("DGS10"))
-        sources.append("FRED DGS10")
+        vals, how = fetch_fred("DGS10")
+        t10_src.update(vals)
+        t10_source = "FRED DGS10"
+        sources.append(f"FRED DGS10 ({how})")
         t10_ok = True
     except Exception as exc:  # noqa: BLE001
-        log(f"[WARN] FRED DGS10 실패: {exc}")
+        log(f"[WARN] FRED DGS10 실패: {exc} -> Yahoo ^TNX로 대체")
+        try:
+            tnx = fetch_yahoo_close("^TNX")  # CBOE 10년물 금리지수(값 = 수익률 %)
+            t10_src.update({d: round(v, 3) for d, v in tnx.items() if d >= "2015-01-01"})
+            t10_source = "Yahoo Finance ^TNX (CBOE 10년물 금리지수)"
+            sources.append(t10_source)
+            t10_ok = True
+        except Exception as exc2:  # noqa: BLE001
+            log(f"[WARN] ^TNX 대체도 실패(기존 값 유지): {exc2}")
 
     # 마진 뎁트 / Forward P/E (수동 입력)
     md_cfg = manual.get("margin_debt_monthly_b") or {}
@@ -896,8 +947,8 @@ def build() -> Tuple[dict, dict]:
         "vix": metric(vix_latest, "Yahoo Finance ^VIX", last_date("vix"), "daily", today),
         "fg": metric(fg_latest, "CNN Fear & Greed", last_date("fg"), "daily", today),
         "pcr": metric(pcr_latest, "CNN Fear & Greed (put_call_options)", last_date("pcr"), "daily", today),
-        "hy": metric(hy_latest, "FRED BAMLH0A0HYM2", last_date("hy"), "daily", today),
-        "t10": metric(t10_latest, "FRED DGS10", last_date("t10"), "daily", today),
+        "hy": metric(hy_latest, hy_source, last_date("hy"), "daily", today),
+        "t10": metric(t10_latest, t10_source, last_date("t10"), "daily", today),
         "md": metric(md_latest["value_b"] if md_latest else None, md_cfg.get("source", "FINRA (manual)"),
                      md_latest["month"] if md_latest else None, "monthly", today),
         "fpe": metric(fpe, fpe_cfg.get("source", "manual"), fpe_cfg.get("as_of"), "manual", today),
