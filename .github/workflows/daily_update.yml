@@ -33,6 +33,8 @@ jobs:
       - name: Fetch NDX / VIX / F&G / PCR / HY / 10Y and build backtest
         env:
           NASDAQ_TICKER: '^NDX'
+          # 선택: Settings > Secrets > Actions에 FRED_API_KEY를 넣으면 FRED 공식 API를 우선 사용
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python scripts/update_data.py
 
       - name: Commit and push updated data
