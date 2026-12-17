@@ -1,117 +1,68 @@
 #!/usr/bin/env python3
 """
-NASDAQ 100 (^NDX) Master Indicator & 8-Stage Portfolio Dashboard Updater
-- Fetches 6 years of daily OHLC for ^NDX and ^VIX from Yahoo Finance
-- Computes 120 MA, 200 MA, disparity %, and 14-day Wilder RSI
-- Merges CNN Fear & Greed Index (official endpoint + historical archive mirror)
-- Preserves/merges optional Put/Call Ratio, FINRA Margin Debt, P/E, and Forward P/E
-- Implements the user's exact 104-week (730-day) LET peak/drawdown formula
-- Fails safely without overwriting existing data/market_data.json on API error
+재테크베이비 | 나스닥 시장 온도계 - 데이터 업데이트 스크립트 (schema v2)
+
+생성 파일
+- data/market_data.json : 최근 5년 차트·카드용 데이터 (기존 v1 스키마 하위 호환 + 신규 필드)
+- data/backtest.json    : 1985년~ 전체 일봉으로 미리 계산한 "지금 같은 날 샀다면?" 백테스트
+
+데이터 소스 (API 키 불필요)
+- Yahoo Finance chart API : ^NDX (1985~), ^VIX (1990~) 일봉
+- CNN Fear & Greed graphdata : 공포탐욕지수, 풋/콜 비율, 세부 7개 지표
+- CNN 공탐 아카이브 CSV (2011~, 커뮤니티 미러)
+- FRED fredgraph.csv : BAMLH0A0HYM2(미 하이일드 스프레드), DGS10(미 10년물)
+- data/manual_inputs.json : 무료 API가 없는 값(Forward P/E, 월별 마진 뎁트, PCR 기준값). 운영자가 직접 갱신
+
+안전장치
+- 나스닥 데이터를 못 받으면 종료코드 1로 끝나고 기존 파일을 그대로 둔다.
+- 보조 소스가 실패하면 기존 JSON에 있던 값을 이어 쓰고 stale 표시만 한다. 값을 지어내지 않는다.
+- 파일은 임시 파일에 쓴 뒤 교체한다(원자적 쓰기).
 """
 
 import csv
 import io
 import json
+import math
 import os
 import sys
-from datetime import datetime, timedelta, timezone
+import time
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 import requests
 
+# ----------------------------------------------------------------------------
+# 설정
+# ----------------------------------------------------------------------------
 TICKER = os.environ.get("NASDAQ_TICKER", "^NDX").strip()
-TICKER_NAMES = {
-    "^NDX": "NASDAQ 100",
-    "^IXIC": "NASDAQ Composite",
-}
+TICKER_NAMES = {"^NDX": "NASDAQ 100", "^IXIC": "NASDAQ Composite"}
 TICKER_NAME = TICKER_NAMES.get(TICKER, TICKER)
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "data"
 OUTPUT_PATH = DATA_DIR / "market_data.json"
+BACKTEST_PATH = DATA_DIR / "backtest.json"
+MANUAL_PATH = DATA_DIR / "manual_inputs.json"
 
-DEFAULT_UA = (
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+USER_AGENT = os.environ.get(
+    "HTTP_USER_AGENT",
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
 )
-USER_AGENT = os.environ.get("HTTP_USER_AGENT", DEFAULT_UA)
-
 CNN_FG_URL = "https://production.dataviz.cnn.io/index/fearandgreed/graphdata/2021-01-01"
-ARCHIVE_FG_CSV_URL = (
-    "https://raw.githubusercontent.com/whit3rabbit/fear-greed-data/main/fear-greed.csv"
-)
+ARCHIVE_FG_CSV_URL = "https://raw.githubusercontent.com/whit3rabbit/fear-greed-data/main/fear-greed.csv"
+FRED_CSV_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={start}"
 
 KST = timezone(timedelta(hours=9))
+SERIES_ROWS = 1260          # 화면 차트용 최근 약 5년
+HORIZONS = [5, 10, 21, 63, 126, 252]
+HORIZON_LABELS = {5: "1주", 10: "2주", 21: "1개월", 63: "3개월", 126: "6개월", 252: "1년"}
+EPISODE_GAP = 20            # 조건 충족일 간격이 20거래일 이상이면 새 구간
+SMALL_SAMPLE_EPISODES = 10  # 독립 구간 10개 미만이면 표본 적음
+WINDOW_104W = 504           # 104주 ≈ 504거래일 (백테스트용 롤링 고점)
 
-# Verified baseline monthly FINRA Margin Debt ($ Billions) from YCharts / FINRA / MarketStryder
-VERIFIED_MARGIN_DEBT_B: Dict[str, float] = {
-    "2024-10": 815.37,
-    "2024-11": 890.85,
-    "2024-12": 899.17,
-    "2025-01": 937.25,
-    "2025-02": 918.14,
-    "2025-03": 880.32,
-    "2025-04": 850.56,
-    "2025-05": 920.96,
-    "2025-06": 1008.00,
-    "2025-07": 1023.00,
-    "2025-08": 1060.00,
-    "2025-09": 1126.00,
-    "2025-10": 1184.00,
-    "2025-11": 1214.00,
-    "2025-12": 1226.00,
-    "2026-01": 1279.00,
-    "2026-02": 1253.00,
-    "2026-03": 1221.00,
-    "2026-04": 1304.00,
-    "2026-05": 1416.00,
-    "2026-06": 1502.00,
-    "2026-07": 1417.23,
-    "2026-08": 1453.83,
-    "2026-09": 1480.05,
-    "2026-10": 1448.36,
-    "2026-11": 1360.71,
-}
-
-# Verified baseline CBOE Equity Put/Call Ratio (YCharts / Cboe)
-VERIFIED_PCR: Dict[str, float] = {
-    "2026-11-10": 0.77,
-    "2026-11-11": 0.59,
-    "2026-11-12": 0.72,
-    "2026-11-13": 0.63,
-    "2026-11-16": 0.73,
-    "2026-11-17": 0.71,
-    "2026-11-18": 0.72,
-    "2026-11-19": 0.62,
-    "2026-11-20": 0.77,
-    "2026-11-23": 0.55,
-    "2026-11-24": 0.57,
-    "2026-11-25": 0.64,
-    "2026-11-27": 0.58,
-    "2026-11-30": 0.57,
-    "2026-12-01": 0.56,
-    "2026-12-02": 0.55,
-    "2026-12-03": 0.47,
-    "2026-12-04": 0.64,
-    "2026-12-07": 0.60,
-    "2026-12-08": 0.61,
-    "2026-12-09": 0.62,
-    "2026-12-10": 0.63,
-    "2026-12-11": 0.58,
-    "2026-12-14": 0.67,
-    "2026-12-15": 0.66,
-}
-
-# Verified baseline Forward P/E (MacroMicro NASDAQ 100 Forward PE, Dec 2026)
-DEFAULT_VALUATION = {
-    "pe_trailing": None,
-    "fpe_forward": 25.22,
-    "fpe_ma24m": 25.36,
-    "fpe_source": "MacroMicro NASDAQ 100 FPE (2026-12)",
-}
-
-# Bottom table from user's sheet: 나스닥 전고점대비 8단계 매수전략
+# 8단계 매수전략 (값 변경 금지)
 STRATEGY_STAGES = [
     {"stage": -4, "drop": -0.30, "stock": 30, "bond": 0, "lev2x": 70},
     {"stage": -3, "drop": -0.20, "stock": 70, "bond": 0, "lev2x": 30},
@@ -122,6 +73,254 @@ STRATEGY_STAGES = [
     {"stage": 2, "drop": 0.12, "stock": 60, "bond": 40, "lev2x": 0},
     {"stage": 3, "drop": 0.15, "stock": 40, "bond": 60, "lev2x": 0},
 ]
+
+CNN_COMPONENTS = [
+    ("market_momentum_sp500", "주가 모멘텀"),
+    ("stock_price_strength", "주가 강도"),
+    ("stock_price_breadth", "시장 폭"),
+    ("put_call_options", "풋/콜 옵션"),
+    ("market_volatility_vix", "변동성(VIX)"),
+    ("junk_bond_demand", "정크본드 수요"),
+    ("safe_haven_demand", "안전자산 수요"),
+]
+
+# 지표별 '업데이트 지연' 판정 기준(일)
+STALE_DAYS = {"daily": 7, "monthly": 75, "manual": 45}
+
+
+def log(msg: str) -> None:
+    print(msg, file=sys.stderr)
+
+
+# ----------------------------------------------------------------------------
+# HTTP (타임아웃 + 3회 재시도, 지수 백오프)
+# ----------------------------------------------------------------------------
+def http_get(url: str, headers: Optional[dict] = None, timeout: int = 25) -> requests.Response:
+    h = {"User-Agent": USER_AGENT}
+    if headers:
+        h.update(headers)
+    last_exc: Optional[Exception] = None
+    for attempt in range(3):
+        try:
+            resp = requests.get(url, headers=h, timeout=timeout)
+            resp.raise_for_status()
+            return resp
+        except Exception as exc:  # noqa: BLE001
+            last_exc = exc
+            wait = 2 ** (attempt + 1)
+            log(f"[RETRY {attempt + 1}/3] {url[:80]} -> {exc} (wait {wait}s)")
+            time.sleep(wait)
+    raise RuntimeError(f"GET failed after 3 tries: {url[:80]} ({last_exc})")
+
+
+# ----------------------------------------------------------------------------
+# 데이터 수집
+# ----------------------------------------------------------------------------
+def fetch_yahoo_ohlc(symbol: str) -> List[dict]:
+    now = int(time.time()) + 86400
+    url = (
+        f"https://query1.finance.yahoo.com/v8/finance/chart/{requests.utils.quote(symbol)}"
+        f"?period1=0&period2={now}&interval=1d&includePrePost=false&events=div%2Csplit"
+    )
+    payload = http_get(url, {"Accept": "application/json"}).json()
+    results = payload.get("chart", {}).get("result")
+    if not results:
+        raise ValueError(f"Yahoo returned empty result for {symbol}")
+    res = results[0]
+    ts = res.get("timestamp") or []
+    q = (res.get("indicators", {}).get("quote") or [{}])[0]
+    gmtoff = int(res.get("meta", {}).get("gmtoffset", -18000))
+    by_date: Dict[str, dict] = {}
+    for t, o, h, l, c in zip(ts, q.get("open", []), q.get("high", []), q.get("low", []), q.get("close", [])):
+        if t is None or c is None:
+            continue
+        d = datetime.fromtimestamp(t + gmtoff, tz=timezone.utc).strftime("%Y-%m-%d")
+        cv = round(float(c), 2)
+        by_date[d] = {
+            "d": d,
+            "o": round(float(o), 2) if o is not None else cv,
+            "h": round(float(h), 2) if h is not None else cv,
+            "l": round(float(l), 2) if l is not None else cv,
+            "c": cv,
+        }
+    rows = [by_date[k] for k in sorted(by_date)]
+    if len(rows) < 500:
+        raise ValueError(f"Insufficient rows for {symbol}: {len(rows)}")
+    return rows
+
+
+def fetch_fred(series_id: str, start: str = "2015-01-01") -> Dict[str, float]:
+    text = http_get(FRED_CSV_URL.format(sid=series_id, start=start), {"Accept": "text/csv"}).text
+    out: Dict[str, float] = {}
+    reader = csv.reader(io.StringIO(text))
+    next(reader, None)
+    for row in reader:
+        if len(row) < 2:
+            continue
+        try:
+            out[row[0]] = float(row[1])
+        except ValueError:
+            continue
+    if not out:
+        raise ValueError(f"FRED {series_id} empty")
+    return out
+
+
+def fetch_fg_archive() -> Dict[str, float]:
+    text = http_get(ARCHIVE_FG_CSV_URL, {"Accept": "text/csv,text/plain,*/*"}).text
+    out: Dict[str, float] = {}
+    for row in csv.DictReader(io.StringIO(text)):
+        d = (row.get("Date") or "").strip()
+        v = (row.get("Fear Greed") or "").strip()
+        if d and v:
+            try:
+                out[d] = round(float(v), 2)
+            except ValueError:
+                pass
+    return out
+
+
+def fetch_cnn() -> Tuple[Dict[str, float], Dict[str, float], Dict[str, dict], Optional[str]]:
+    headers = {
+        "Accept": "application/json, text/plain, */*",
+        "Referer": "https://edition.cnn.com/",
+        "Origin": "https://edition.cnn.com",
+    }
+    payload = http_get(CNN_FG_URL, headers).json()
+
+    def series_map(key: str, nd: int) -> Dict[str, float]:
+        m: Dict[str, float] = {}
+        for pt in (payload.get(key) or {}).get("data", []) or []:
+            x, y = pt.get("x"), pt.get("y")
+            if x is None or y is None:
+                continue
+            d = datetime.fromtimestamp(x / 1000.0, tz=timezone.utc).strftime("%Y-%m-%d")
+            m[d] = round(float(y), nd)
+        return m
+
+    fg_map = series_map("fear_and_greed_historical", 2)
+    latest = payload.get("fear_and_greed") or {}
+    as_of = None
+    if latest.get("score") is not None and latest.get("timestamp"):
+        as_of = str(latest["timestamp"])[:10]
+        if len(as_of) == 10 and as_of[4] == "-":
+            fg_map[as_of] = round(float(latest["score"]), 2)
+    pcr_map = series_map("put_call_options", 3)
+
+    comps: Dict[str, dict] = {}
+    for key, label in CNN_COMPONENTS:
+        c = payload.get(key) or {}
+        if c.get("score") is None:
+            continue
+        comps[key] = {"label": label, "score": round(float(c["score"]), 1), "rating": c.get("rating")}
+    return fg_map, pcr_map, comps, as_of
+
+
+# ----------------------------------------------------------------------------
+# 입력 파일
+# ----------------------------------------------------------------------------
+def load_manual() -> dict:
+    if not MANUAL_PATH.exists():
+        log(f"[WARN] {MANUAL_PATH} 없음 - 수동 입력값 없이 진행")
+        return {}
+    try:
+        return json.loads(MANUAL_PATH.read_text(encoding="utf-8"))
+    except Exception as exc:  # noqa: BLE001
+        log(f"[WARN] manual_inputs.json 파싱 실패: {exc}")
+        return {}
+
+
+def load_existing() -> dict:
+    """기존 market_data.json에서 누적 시계열(fg, pcr, hy, t10)과 마지막 성공값을 읽는다."""
+    out = {"fg": {}, "pcr": {}, "hy": {}, "t10": {}, "fg_components": None, "metrics": {}}
+    if not OUTPUT_PATH.exists():
+        return out
+    try:
+        raw = json.loads(OUTPUT_PATH.read_text(encoding="utf-8"))
+    except Exception as exc:  # noqa: BLE001
+        log(f"[WARN] 기존 JSON 파싱 실패: {exc}")
+        return out
+    for r in raw.get("series", []):
+        d = r.get("d")
+        if not d:
+            continue
+        for k in ("fg", "pcr", "hy", "t10"):
+            if r.get(k) is not None:
+                out[k][d] = float(r[k])
+    out["fg_components"] = raw.get("fg_components")
+    out["metrics"] = raw.get("metrics", {})
+    return out
+
+
+# ----------------------------------------------------------------------------
+# 지표 계산
+# ----------------------------------------------------------------------------
+def sma(values: List[float], n: int) -> List[Optional[float]]:
+    out: List[Optional[float]] = [None] * len(values)
+    s = 0.0
+    for i, v in enumerate(values):
+        s += v
+        if i >= n:
+            s -= values[i - n]
+        if i >= n - 1:
+            out[i] = s / n
+    return out
+
+
+def rsi_wilder(closes: List[float], period: int = 14) -> List[Optional[float]]:
+    n = len(closes)
+    out: List[Optional[float]] = [None] * n
+    if n <= period:
+        return out
+    gains = [0.0] * n
+    losses = [0.0] * n
+    for i in range(1, n):
+        diff = closes[i] - closes[i - 1]
+        gains[i] = diff if diff > 0 else 0.0
+        losses[i] = -diff if diff < 0 else 0.0
+    ag = sum(gains[1 : period + 1]) / period
+    al = sum(losses[1 : period + 1]) / period
+    out[period] = 100.0 if al == 0 else 100.0 - 100.0 / (1.0 + ag / al)
+    for i in range(period + 1, n):
+        ag = (ag * (period - 1) + gains[i]) / period
+        al = (al * (period - 1) + losses[i]) / period
+        out[i] = 100.0 if al == 0 else 100.0 - 100.0 / (1.0 + ag / al)
+    return out
+
+
+def rolling_max(values: List[float], n: int) -> List[float]:
+    from collections import deque
+
+    out: List[float] = []
+    dq: deque = deque()
+    for i, v in enumerate(values):
+        while dq and values[dq[-1]] <= v:
+            dq.pop()
+        dq.append(i)
+        if dq[0] <= i - n:
+            dq.popleft()
+        out.append(values[dq[0]])
+    return out
+
+
+def align_to_dates(dates: List[str], src: Dict[str, float], max_gap_days: int) -> List[Optional[float]]:
+    """거래일 기준으로 정렬. 해당 날짜 값이 없으면 max_gap_days 이내의 직전 값만 사용."""
+    keys = sorted(src)
+    out: List[Optional[float]] = []
+    j = 0
+    last_d, last_v = None, None
+    for d in dates:
+        while j < len(keys) and keys[j] <= d:
+            last_d, last_v = keys[j], src[keys[j]]
+            j += 1
+        if d in src:
+            out.append(src[d])
+        elif last_d is not None:
+            gap = (datetime.strptime(d, "%Y-%m-%d") - datetime.strptime(last_d, "%Y-%m-%d")).days
+            out.append(last_v if 0 <= gap <= max_gap_days else None)
+        else:
+            out.append(None)
+    return out
 
 
 def classify_fg(score: Optional[float]) -> Tuple[str, str]:
@@ -138,394 +337,644 @@ def classify_fg(score: Optional[float]) -> Tuple[str, str]:
     return "극단적 탐욕", "extreme_greed"
 
 
-def fetch_yahoo_ohlc(symbol: str, range_str: str = "6y") -> List[dict]:
-    url = (
-        f"https://query1.finance.yahoo.com/v8/finance/chart/{requests.utils.quote(symbol)}"
-        f"?range={range_str}&interval=1d"
-    )
-    headers = {"User-Agent": USER_AGENT, "Accept": "application/json"}
-    resp = requests.get(url, headers=headers, timeout=20)
-    resp.raise_for_status()
-    payload = resp.json()
-    results = payload.get("chart", {}).get("result")
-    if not results:
-        raise ValueError(f"Yahoo Finance returned empty result for {symbol}")
-
-    res = results[0]
-    timestamps = res.get("timestamp", [])
-    q = res.get("indicators", {}).get("quote", [{}])[0]
-    opens = q.get("open", [])
-    highs = q.get("high", [])
-    lows = q.get("low", [])
-    closes = q.get("close", [])
-
-    by_date: Dict[str, dict] = {}
-    for ts, o, h, l, c in zip(timestamps, opens, highs, lows, closes):
-        if ts is None or c is None:
-            continue
-        dt = datetime.fromtimestamp(ts, tz=timezone.utc).strftime("%Y-%m-%d")
-        c_val = round(float(c), 2)
-        by_date[dt] = {
-            "d": dt,
-            "o": round(float(o), 2) if o is not None else c_val,
-            "h": round(float(h), 2) if h is not None else c_val,
-            "l": round(float(l), 2) if l is not None else c_val,
-            "c": c_val,
-        }
-    rows = [by_date[k] for k in sorted(by_date.keys())]
-    if len(rows) < 250:
-        raise ValueError(f"Insufficient rows for {symbol}: {len(rows)}")
-    return rows
-
-
-def compute_rsi_wilder(closes: List[float], period: int = 14) -> List[Optional[float]]:
-    n = len(closes)
-    rsis: List[Optional[float]] = [None] * n
-    if n <= period:
-        return rsis
-
-    gains = [0.0] * n
-    losses = [0.0] * n
-    for i in range(1, n):
-        diff = closes[i] - closes[i - 1]
-        if diff > 0:
-            gains[i] = diff
-        else:
-            losses[i] = -diff
-
-    avg_gain = sum(gains[1 : period + 1]) / period
-    avg_loss = sum(losses[1 : period + 1]) / period
-    if avg_loss == 0:
-        rsis[period] = 100.0
-    else:
-        rsis[period] = round(100.0 - (100.0 / (1.0 + avg_gain / avg_loss)), 2)
-
-    for i in range(period + 1, n):
-        avg_gain = (avg_gain * (period - 1) + gains[i]) / period
-        avg_loss = (avg_loss * (period - 1) + losses[i]) / period
-        if avg_loss == 0:
-            rsis[i] = 100.0
-        else:
-            rsis[i] = round(100.0 - (100.0 / (1.0 + avg_gain / avg_loss)), 2)
-    return rsis
-
-
-def fetch_fg_from_archive() -> Dict[str, float]:
-    headers = {"User-Agent": USER_AGENT, "Accept": "text/csv,text/plain,*/*"}
-    resp = requests.get(ARCHIVE_FG_CSV_URL, headers=headers, timeout=25)
-    resp.raise_for_status()
-    fg_map: Dict[str, float] = {}
-    reader = csv.DictReader(io.StringIO(resp.text))
-    for row in reader:
-        dt = (row.get("Date") or "").strip()
-        val = (row.get("Fear Greed") or "").strip()
-        if not dt or not val:
-            continue
-        try:
-            fg_map[dt] = round(float(val), 2)
-        except ValueError:
-            continue
-    return fg_map
-
-
-def fetch_fg_and_pcr_from_cnn() -> Tuple[Dict[str, float], Dict[str, float]]:
-    headers = {
-        "User-Agent": USER_AGENT,
-        "Accept": "application/json, text/plain, */*",
-        "Referer": "https://edition.cnn.com/",
-        "Origin": "https://edition.cnn.com",
-    }
-    resp = requests.get(CNN_FG_URL, headers=headers, timeout=20)
-    resp.raise_for_status()
-    payload = resp.json()
-
-    fg_map: Dict[str, float] = {}
-    for pt in payload.get("fear_and_greed_historical", {}).get("data", []):
-        x_ms, y_val = pt.get("x"), pt.get("y")
-        if x_ms is None or y_val is None:
-            continue
-        dt = datetime.fromtimestamp(x_ms / 1000.0, tz=timezone.utc).strftime("%Y-%m-%d")
-        fg_map[dt] = round(float(y_val), 2)
-
-    latest_fg = payload.get("fear_and_greed", {})
-    if latest_fg.get("score") is not None and latest_fg.get("timestamp"):
-        ts_str = str(latest_fg["timestamp"])[:10]
-        if len(ts_str) == 10 and ts_str[4] == "-":
-            fg_map[ts_str] = round(float(latest_fg["score"]), 2)
-
-    pcr_map: Dict[str, float] = {}
-    for pt in payload.get("put_call_options", {}).get("data", []):
-        x_ms, y_val = pt.get("x"), pt.get("y")
-        if x_ms is None or y_val is None:
-            continue
-        dt = datetime.fromtimestamp(x_ms / 1000.0, tz=timezone.utc).strftime("%Y-%m-%d")
-        pcr_map[dt] = round(float(y_val), 3)
-
-    return fg_map, pcr_map
-
-
-def load_existing_json(path: Path) -> Tuple[Dict[str, float], Dict[str, float], Dict[str, float], dict]:
-    if not path.exists():
-        return {}, {}, {}, {}
-    try:
-        raw = json.loads(path.read_text(encoding="utf-8"))
-        fg, pcr, md = {}, {}, {}
-        for row in raw.get("series", []):
-            d = row.get("d")
-            if not d:
-                continue
-            if row.get("fg") is not None:
-                fg[d] = float(row["fg"])
-            if row.get("pcr") is not None:
-                pcr[d] = float(row["pcr"])
-        for m in raw.get("margin_debt_monthly", []):
-            if m.get("month") and m.get("value_b") is not None:
-                md[m["month"]] = float(m["value_b"])
-        return fg, pcr, md, raw.get("valuation", {})
-    except Exception as exc:
-        print(f"[WARN] Could not parse existing {path}: {exc}", file=sys.stderr)
-        return {}, {}, {}, {}
-
-
 def compute_peak_info_730d(rows: List[dict], threshold: float = 0.12) -> dict:
-    """
-    Exact Python port of user's Google Sheets LET formula:
-    - Uses last 730 calendar days of NDX (High, Low, Close)
-    - Computes running max of High (runMax)
-    - Finds dates where (runMax - Low) / runMax >= threshold
-    - If none: uses date of overall max High
-    - Else: lastDropDay = latest such date, targetLow = Low on lastDropDay
-            peakDate = latest date <= lastDropDay where High >= targetLow * (1 + threshold)
-    """
+    """기존 Google Sheets LET 수식 이식(변경 금지)."""
     if not rows:
         return {}
     latest_dt = datetime.strptime(rows[-1]["d"], "%Y-%m-%d")
     cutoff = (latest_dt - timedelta(days=730)).strftime("%Y-%m-%d")
-    win = [r for r in rows if r["d"] >= cutoff]
-    if not win:
-        win = rows[-504:]
-
-    run_max = 0.0
-    drop_days = []
-    max_high = -1.0
+    win = [r for r in rows if r["d"] >= cutoff] or rows[-504:]
+    run_max, max_high = 0.0, -1.0
     max_high_row = win[-1]
-
+    drop_days = []
     for r in win:
-        h, l = r["h"], r["l"]
-        run_max = max(run_max, h)
-        if h > max_high:
-            max_high = h
-            max_high_row = r
-        if run_max > 0 and (run_max - l) / run_max >= threshold:
+        run_max = max(run_max, r["h"])
+        if r["h"] > max_high:
+            max_high, max_high_row = r["h"], r
+        if run_max > 0 and (run_max - r["l"]) / run_max >= threshold:
             drop_days.append(r)
-
     if not drop_days:
-        peak_row = max_high_row
+        peak_row, last_drop = max_high_row, None
     else:
         last_drop = drop_days[-1]
         target_low = last_drop["l"]
-        candidates = [
-            r for r in win if r["d"] <= last_drop["d"] and r["h"] >= target_low * (1.0 + threshold)
-        ]
-        peak_row = candidates[-1] if candidates else max_high_row
-
-    # Also compute overall 104-week (730d) high for reference
-    latest_close = rows[-1]["c"]
-    dd_from_peak = round((latest_close / peak_row["h"] - 1.0) * 100.0, 2)
-    dd_from_104w = round((latest_close / max_high_row["h"] - 1.0) * 100.0, 2)
-
+        cands = [r for r in win if r["d"] <= last_drop["d"] and r["h"] >= target_low * (1.0 + threshold)]
+        peak_row = cands[-1] if cands else max_high_row
+    close = rows[-1]["c"]
     return {
         "threshold_pct": round(threshold * 100, 1),
         "peak_date": peak_row["d"],
         "peak_high": peak_row["h"],
-        "drawdown_pct": dd_from_peak,
+        "drawdown_pct": round((close / peak_row["h"] - 1.0) * 100.0, 2),
+        "last_drop_date": last_drop["d"] if last_drop else None,
+        "last_drop_low": last_drop["l"] if last_drop else None,
         "high_104w_date": max_high_row["d"],
         "high_104w": max_high_row["h"],
-        "drawdown_104w_pct": dd_from_104w,
+        "drawdown_104w_pct": round((close / max_high_row["h"] - 1.0) * 100.0, 2),
     }
 
 
-def build_dataset() -> dict:
-    ndx_rows = fetch_yahoo_ohlc(TICKER, "6y")
-    vix_rows = fetch_yahoo_ohlc("^VIX", "6y")
-    vix_map = {r["d"]: r["c"] for r in vix_rows}
+def detect_stage(dd_pct: float) -> int:
+    if dd_pct <= -30:
+        return -4
+    if dd_pct <= -20:
+        return -3
+    if dd_pct <= -12:
+        return -2
+    if dd_pct <= -8:
+        return -1
+    if dd_pct < 8:
+        return 0
+    if dd_pct < 12:
+        return 1
+    if dd_pct < 15:
+        return 2
+    return 3
 
-    fg_map, pcr_map, md_map, old_val = load_existing_json(OUTPUT_PATH)
-    # Seed verified baselines
-    pcr_merged = {**VERIFIED_PCR, **pcr_map}
-    md_merged = {**VERIFIED_MARGIN_DEBT_B, **md_map}
-    sources = ["Yahoo Finance ^NDX & ^VIX"]
 
+def pct_rank(hist: List[float], value: Optional[float]) -> Optional[float]:
+    vals = [v for v in hist if v is not None and not math.isnan(v)]
+    if value is None or not vals:
+        return None
+    below = sum(1 for v in vals if v < value)
+    equal = sum(1 for v in vals if v == value)
+    return round((below + 0.5 * equal) / len(vals) * 100.0, 1)
+
+
+def r2(x: Optional[float], nd: int = 2) -> Optional[float]:
+    return None if x is None or (isinstance(x, float) and math.isnan(x)) else round(x, nd)
+
+
+def months_between(a: date, b: date) -> int:
+    return (b.year - a.year) * 12 + (b.month - a.month)
+
+
+def parse_asof(s: Optional[str]) -> Optional[date]:
+    if not s:
+        return None
     try:
-        arch_fg = fetch_fg_from_archive()
-        if arch_fg:
-            fg_map.update(arch_fg)
-            sources.append("CNN F&G Archive")
-    except Exception as exc:
-        print(f"[WARN] Archive F&G fetch skipped: {exc}", file=sys.stderr)
+        if len(s) == 7:
+            return datetime.strptime(s + "-01", "%Y-%m-%d").date()
+        return datetime.strptime(s[:10], "%Y-%m-%d").date()
+    except ValueError:
+        return None
 
+
+def metric(value, source: str, as_of: Optional[str], kind: str, today: date) -> dict:
+    d = parse_asof(as_of)
+    stale = True if d is None else (today - d).days > STALE_DAYS[kind]
+    return {"value": value, "source": source, "as_of": as_of, "stale": stale}
+
+
+def next_update_kst(now: datetime) -> str:
+    """다음 예약 실행: KST 월~토 07:30"""
+    cand = now.replace(hour=7, minute=30, second=0, microsecond=0)
+    if cand <= now:
+        cand += timedelta(days=1)
+    while cand.weekday() == 6:  # 일요일 제외
+        cand += timedelta(days=1)
+    return cand.strftime("%Y-%m-%d %H:%M KST")
+
+
+# ----------------------------------------------------------------------------
+# 백테스트
+# ----------------------------------------------------------------------------
+def episodes_of(idx: List[int]) -> List[List[int]]:
+    eps: List[List[int]] = []
+    for i in idx:
+        if not eps or i - eps[-1][-1] >= EPISODE_GAP:
+            eps.append([i])
+        else:
+            eps[-1].append(i)
+    return eps
+
+
+def percentile(sorted_vals: List[float], q: float) -> Optional[float]:
+    if not sorted_vals:
+        return None
+    k = (len(sorted_vals) - 1) * q
+    f, c = math.floor(k), math.ceil(k)
+    if f == c:
+        return sorted_vals[int(k)]
+    return sorted_vals[f] + (sorted_vals[c] - sorted_vals[f]) * (k - f)
+
+
+def stats_for(mask_idx: List[int], fwd: Dict[int, List[Optional[float]]]) -> dict:
+    out = {}
+    for h in HORIZONS:
+        vals = [fwd[h][i] for i in mask_idx if fwd[h][i] is not None]
+        if not vals:
+            out[str(h)] = {"avg": None, "win": None, "p10": None, "n": 0}
+            continue
+        sv = sorted(vals)
+        out[str(h)] = {
+            "avg": round(sum(vals) / len(vals) * 100, 2),
+            "win": round(sum(1 for v in vals if v > 0) / len(vals) * 100, 1),
+            "p10": round(percentile(sv, 0.10) * 100, 2),
+            "n": len(vals),
+        }
+    return out
+
+
+def baseline_for(avail_idx: List[int], fwd: Dict[int, List[Optional[float]]]) -> dict:
+    out = {}
+    for h in HORIZONS:
+        vals = [fwd[h][i] for i in avail_idx if fwd[h][i] is not None]
+        out[str(h)] = round(sum(vals) / len(vals) * 100, 2) if vals else None
+    return out
+
+
+def build_backtest(dates, close, fg, rsi, dd, below200, fwd, cur) -> dict:
+    n = len(dates)
+    has = {
+        "fg": [fg[i] is not None for i in range(n)],
+        "rsi": [rsi[i] is not None for i in range(n)],
+        "dd": [dd[i] is not None for i in range(n)],
+        "ma": [below200[i] is not None for i in range(n)],
+    }
+    cur_zone = classify_fg(cur["fg"])[1]
+    cond_fn = {
+        "fg": lambda i: classify_fg(fg[i])[1] == cur_zone,
+        "rsi": lambda i: cur["rsi"] is not None and rsi[i] <= cur["rsi"],
+        "dd": lambda i: cur["dd"] is not None and dd[i] <= cur["dd"],
+        "ma": lambda i: bool(below200[i]),
+    }
+    cond_label = {
+        "fg": f"공탐 '{classify_fg(cur['fg'])[0]}' 구간",
+        "rsi": f"RSI ≤ {cur['rsi']:.1f}" if cur["rsi"] is not None else "RSI",
+        "dd": f"104주 고점 대비 ≤ {cur['dd']:.1f}%" if cur["dd"] is not None else "낙폭",
+        "ma": "200일선 아래",
+    }
+    keys = ["fg", "rsi", "dd", "ma"]
+    combos = {}
+    for m in range(1, 16):
+        sel = [k for b, k in enumerate(keys) if m & (1 << b)]
+        if "fg" in sel and cur["fg"] is None:
+            continue
+        avail = [i for i in range(n) if all(has[k][i] for k in sel)]
+        hit = [i for i in avail if all(cond_fn[k](i) for k in sel)]
+        eps = episodes_of(hit)
+        combos["+".join(sel)] = {
+            "label": " & ".join(cond_label[k] for k in sel),
+            "period_start": dates[avail[0]] if avail else None,
+            "n_days": len(hit),
+            "n_episodes": len(eps),
+            "small_sample": len(eps) < SMALL_SAMPLE_EPISODES,
+            "stats": stats_for(hit, fwd),
+            "baseline": baseline_for(avail, fwd),
+            "recent_episodes": [
+                {
+                    "start": dates[e[0]],
+                    "days": len(e),
+                    "close": close[e[0]],
+                    "ret63": r2(fwd[63][e[0]] * 100 if fwd[63][e[0]] is not None else None),
+                    "ret252": r2(fwd[252][e[0]] * 100 if fwd[252][e[0]] is not None else None),
+                }
+                for e in eps[-12:]
+            ][::-1],
+        }
+
+    def table(key: str, series, rules) -> List[dict]:
+        avail = [i for i in range(n) if series[i] is not None]
+        rows = []
+        for label, op, th in rules:
+            hit = [i for i in avail if (series[i] <= th if op == "le" else series[i] >= th)]
+            eps = episodes_of(hit)
+            rows.append(
+                {
+                    "label": label,
+                    "op": op,
+                    "th": th,
+                    "n_days": len(hit),
+                    "n_episodes": len(eps),
+                    "small_sample": len(eps) < SMALL_SAMPLE_EPISODES,
+                    "stats": stats_for(hit, fwd),
+                    "episodes": [
+                        {
+                            "start": dates[e[0]],
+                            "days": len(e),
+                            "value": r2(series[e[0]], 1),
+                            "ret21": r2(fwd[21][e[0]] * 100 if fwd[21][e[0]] is not None else None),
+                            "ret63": r2(fwd[63][e[0]] * 100 if fwd[63][e[0]] is not None else None),
+                            "ret252": r2(fwd[252][e[0]] * 100 if fwd[252][e[0]] is not None else None),
+                        }
+                        for e in eps[-30:]
+                    ][::-1],
+                }
+            )
+        return rows
+
+    tables = {
+        "fg": {
+            "title": "공포탐욕지수",
+            "period_start": next((dates[i] for i in range(n) if fg[i] is not None), None),
+            "baseline": baseline_for([i for i in range(n) if fg[i] is not None], fwd),
+            "rows": table("fg", fg, [("≤ 10", "le", 10), ("≤ 20", "le", 20), ("≤ 25", "le", 25), ("≤ 30", "le", 30),
+                                     ("≤ 45", "le", 45), ("≥ 55", "ge", 55), ("≥ 75", "ge", 75)]),
+        },
+        "rsi": {
+            "title": "RSI(14)",
+            "period_start": next((dates[i] for i in range(n) if rsi[i] is not None), None),
+            "baseline": baseline_for([i for i in range(n) if rsi[i] is not None], fwd),
+            "rows": table("rsi", rsi, [("≤ 20", "le", 20), ("≤ 25", "le", 25), ("≤ 30", "le", 30), ("≤ 35", "le", 35),
+                                       ("≤ 40", "le", 40), ("≥ 70", "ge", 70), ("≥ 80", "ge", 80)]),
+        },
+        "dd": {
+            "title": "104주 고점 대비 하락률(%)",
+            "period_start": next((dates[i] for i in range(n) if dd[i] is not None), None),
+            "baseline": baseline_for([i for i in range(n) if dd[i] is not None], fwd),
+            "rows": table("dd", dd, [("≤ -5%", "le", -5), ("≤ -8%", "le", -8), ("≤ -12%", "le", -12),
+                                     ("≤ -20%", "le", -20), ("≤ -30%", "le", -30)]),
+        },
+    }
+
+    # 가장 닮은 과거 국면: (공탐, RSI, 낙폭) 표준화 유클리드 거리
+    analogs: List[dict] = []
+    cand = [i for i in range(n - 252) if fg[i] is not None and rsi[i] is not None and dd[i] is not None]
+    if cand and None not in (cur["fg"], cur["rsi"], cur["dd"]):
+        def sd(vals):
+            m = sum(vals) / len(vals)
+            return math.sqrt(sum((v - m) ** 2 for v in vals) / len(vals)) or 1.0
+
+        s_fg, s_rsi, s_dd = sd([fg[i] for i in cand]), sd([rsi[i] for i in cand]), sd([dd[i] for i in cand])
+        scored = sorted(
+            cand,
+            key=lambda i: ((fg[i] - cur["fg"]) / s_fg) ** 2 + ((rsi[i] - cur["rsi"]) / s_rsi) ** 2 + ((dd[i] - cur["dd"]) / s_dd) ** 2,
+        )
+        picked: List[int] = []
+        for i in scored:
+            if all(abs(i - j) >= 60 for j in picked):
+                picked.append(i)
+            if len(picked) == 3:
+                break
+        for i in picked:
+            dist = math.sqrt(((fg[i] - cur["fg"]) / s_fg) ** 2 + ((rsi[i] - cur["rsi"]) / s_rsi) ** 2 + ((dd[i] - cur["dd"]) / s_dd) ** 2)
+            analogs.append(
+                {
+                    "date": dates[i],
+                    "fg": r2(fg[i], 1),
+                    "rsi": r2(rsi[i], 1),
+                    "dd": r2(dd[i], 1),
+                    "close": close[i],
+                    "ret63": r2(fwd[63][i] * 100),
+                    "ret252": r2(fwd[252][i] * 100),
+                    "distance": r2(dist, 3),
+                }
+            )
+
+    return {
+        "current": {
+            "fg": r2(cur["fg"], 1),
+            "fg_zone": cur_zone,
+            "fg_label": classify_fg(cur["fg"])[0],
+            "rsi": r2(cur["rsi"], 1),
+            "dd": r2(cur["dd"], 2),
+            "below200": cur["below200"],
+        },
+        "combos": combos,
+        "tables": tables,
+        "analogs": analogs,
+    }
+
+
+# ----------------------------------------------------------------------------
+# 메인 빌드
+# ----------------------------------------------------------------------------
+def build() -> Tuple[dict, dict]:
+    now = datetime.now(KST)
+    today = now.date()
+    manual = load_manual()
+    old = load_existing()
+    sources: List[str] = []
+
+    ndx = fetch_yahoo_ohlc(TICKER)  # 실패 시 예외 -> 기존 파일 보존
+    sources.append(f"Yahoo Finance {TICKER}")
     try:
-        cnn_fg, cnn_pcr = fetch_fg_and_pcr_from_cnn()
-        if cnn_fg:
-            fg_map.update(cnn_fg)
-            sources.append("CNN Live API")
-        if cnn_pcr:
-            pcr_merged.update(cnn_pcr)
-            sources.append("CNN Put/Call")
-    except Exception as exc:
-        print(f"[WARN] Direct CNN API fetch skipped: {exc}", file=sys.stderr)
+        vix_rows = fetch_yahoo_ohlc("^VIX")
+        vix_src = {r["d"]: r["c"] for r in vix_rows}
+        sources.append("Yahoo Finance ^VIX")
+        vix_ok = True
+    except Exception as exc:  # noqa: BLE001
+        log(f"[WARN] VIX 실패: {exc}")
+        vix_src, vix_ok = {}, False
 
-    closes = [r["c"] for r in ndx_rows]
-    rsis = compute_rsi_wilder(closes, 14)
+    # 공포탐욕 (기존 누적 -> 아카이브 -> CNN 순으로 덮어쓰기)
+    fg_src: Dict[str, float] = dict(old["fg"])
+    pcr_src: Dict[str, float] = dict((manual.get("pcr_daily") or {}).get("values", {}))
+    pcr_src.update(old["pcr"])
+    fg_components, fg_asof, cnn_ok = old["fg_components"], None, False
+    try:
+        arch = fetch_fg_archive()
+        fg_src.update(arch)
+        sources.append("CNN F&G archive (2011~)")
+    except Exception as exc:  # noqa: BLE001
+        log(f"[WARN] F&G 아카이브 실패: {exc}")
+    try:
+        cnn_fg, cnn_pcr, comps, fg_asof = fetch_cnn()
+        fg_src.update(cnn_fg)
+        pcr_src.update(cnn_pcr)
+        if comps:
+            fg_components = {"as_of": fg_asof, "items": comps}
+        sources.append("CNN Fear & Greed API")
+        cnn_ok = True
+    except Exception as exc:  # noqa: BLE001
+        log(f"[WARN] CNN API 실패(기존 값 유지): {exc}")
 
-    fg_dates = sorted(fg_map.keys())
-    fg_idx = 0
-    last_fg_date, last_fg_val = None, None
+    # FRED
+    hy_src, t10_src = dict(old["hy"]), dict(old["t10"])
+    hy_ok = t10_ok = False
+    try:
+        hy_src.update(fetch_fred("BAMLH0A0HYM2"))
+        sources.append("FRED BAMLH0A0HYM2")
+        hy_ok = True
+    except Exception as exc:  # noqa: BLE001
+        log(f"[WARN] FRED HY 실패: {exc}")
+    try:
+        t10_src.update(fetch_fred("DGS10"))
+        sources.append("FRED DGS10")
+        t10_ok = True
+    except Exception as exc:  # noqa: BLE001
+        log(f"[WARN] FRED DGS10 실패: {exc}")
 
-    md_months = sorted(md_merged.keys())
+    # 마진 뎁트 / Forward P/E (수동 입력)
+    md_cfg = manual.get("margin_debt_monthly_b") or {}
+    md_merged = {k: float(v) for k, v in (md_cfg.get("values") or {}).items()}
+    fpe_cfg = manual.get("forward_pe") or {}
 
-    series = []
-    for i, r in enumerate(ndx_rows):
-        dt, c = r["d"], r["c"]
-        ma120 = round(sum(closes[i - 119 : i + 1]) / 120.0, 2) if i >= 119 else None
-        ma200 = round(sum(closes[i - 199 : i + 1]) / 200.0, 2) if i >= 199 else None
-        disp120 = round((c / ma120 - 1.0) * 100.0, 2) if ma120 else None
-        disp200 = round((c / ma200 - 1.0) * 100.0, 2) if ma200 else None
+    # ---- 전체 기간 지표 ----
+    dates = [r["d"] for r in ndx]
+    close = [r["c"] for r in ndx]
+    high = [r["h"] for r in ndx]
+    n = len(ndx)
+    ma120 = sma(close, 120)
+    ma200 = sma(close, 200)
+    rsi = rsi_wilder(close, 14)
+    rmax = rolling_max(high, WINDOW_104W)
+    dd = [(close[i] / rmax[i] - 1.0) * 100.0 if i >= 250 else None for i in range(n)]
+    vix = align_to_dates(dates, vix_src, 3)
+    fg = align_to_dates(dates, fg_src, 3)
+    pcr = align_to_dates(dates, pcr_src, 3)
+    hy = align_to_dates(dates, hy_src, 4)
+    t10 = align_to_dates(dates, t10_src, 4)
+    md_months = sorted(md_merged)
 
-        while fg_idx < len(fg_dates) and fg_dates[fg_idx] <= dt:
-            last_fg_date = fg_dates[fg_idx]
-            last_fg_val = fg_map[last_fg_date]
-            fg_idx += 1
-
-        fg_val = None
-        if dt in fg_map:
-            fg_val = fg_map[dt]
-        elif last_fg_date is not None and last_fg_val is not None:
-            gap = (datetime.strptime(dt, "%Y-%m-%d") - datetime.strptime(last_fg_date, "%Y-%m-%d")).days
-            if 0 <= gap <= 3:
-                fg_val = last_fg_val
-
-        ym = dt[:7]
-        md_val = None
+    def md_for(d: str) -> Optional[float]:
+        ym = d[:7]
         for m in reversed(md_months):
             if m <= ym:
-                md_val = round(md_merged[m], 2)
-                break
+                return round(md_merged[m], 2)
+        return None
 
+    below200 = [None if ma200[i] is None else close[i] < ma200[i] for i in range(n)]
+    fwd = {h: [(close[i + h] / close[i] - 1.0) if i + h < n else None for i in range(n)] for h in HORIZONS}
+
+    # ---- 차트용 series (최근 5년) ----
+    series = []
+    for i in range(max(0, n - SERIES_ROWS), n):
+        c = close[i]
         series.append(
             {
-                "d": dt,
-                "o": r["o"],
-                "h": r["h"],
-                "l": r["l"],
-                "c": c,
-                "m120": ma120,
-                "m200": ma200,
-                "d120": disp120,
-                "d200": disp200,
-                "rsi": rsis[i],
-                "vix": vix_map.get(dt),
-                "fg": fg_val,
-                "pcr": pcr_merged.get(dt),
-                "md": md_val,
+                "d": dates[i], "o": ndx[i]["o"], "h": ndx[i]["h"], "l": ndx[i]["l"], "c": c,
+                "m120": r2(ma120[i]), "m200": r2(ma200[i]),
+                "d120": r2((c / ma120[i] - 1) * 100) if ma120[i] else None,
+                "d200": r2((c / ma200[i] - 1) * 100) if ma200[i] else None,
+                "rsi": r2(rsi[i]), "vix": r2(vix[i]), "fg": r2(fg[i]), "pcr": r2(pcr[i], 3),
+                "md": md_for(dates[i]), "dd": r2(dd[i]), "hy": r2(hy[i]), "t10": r2(t10[i]),
             }
         )
 
-    clean_series = [row for row in series if row["m200"] is not None]
-    if len(clean_series) > 1300:
-        clean_series = clean_series[-1300:]
+    L = series[-1]
+    P = series[-2]
 
-    latest = clean_series[-1]
-    prev = clean_series[-2]
-    change_pct = round((latest["c"] / prev["c"] - 1.0) * 100.0, 2) if prev["c"] else 0.0
+    def back(field: str, k: int) -> Optional[float]:
+        vals = [r for r in series if r.get(field) is not None]
+        return vals[-1 - k][field] if len(vals) > k else None
 
-    fg_valid = [r for r in clean_series if r["fg"] is not None]
-    fg_latest = fg_valid[-1]["fg"] if fg_valid else None
-    fg_prev = fg_valid[-2]["fg"] if len(fg_valid) >= 2 else None
-    fg_diff = round(fg_latest - fg_prev, 2) if fg_latest is not None and fg_prev is not None else 0.0
+    fg_latest = back("fg", 0)
     fg_label, fg_zone = classify_fg(fg_latest)
-
-    vix_valid = [r for r in clean_series if r["vix"] is not None]
-    vix_latest = vix_valid[-1]["vix"] if vix_valid else None
-
-    pcr_valid = [r for r in clean_series if r["pcr"] is not None]
-    pcr_latest = pcr_valid[-1]["pcr"] if pcr_valid else None
-
-    # Margin Debt YoY calculation
-    md_list = [{"month": m, "value_b": md_merged[m]} for m in sorted(md_merged.keys())]
+    md_list = [{"month": m, "value_b": md_merged[m]} for m in md_months]
     md_latest = md_list[-1] if md_list else None
-    md_yoy_pct = None
-    md_mom_pct = None
+    md_mom = md_yoy = None
     if len(md_list) >= 2:
-        md_mom_pct = round((md_list[-1]["value_b"] / md_list[-2]["value_b"] - 1.0) * 100.0, 2)
+        md_mom = round((md_list[-1]["value_b"] / md_list[-2]["value_b"] - 1) * 100, 2)
     if md_latest:
-        y_prev = f"{int(md_latest['month'][:4]) - 1}{md_latest['month'][4:]}"
-        if y_prev in md_merged:
-            md_yoy_pct = round((md_latest["value_b"] / md_merged[y_prev] - 1.0) * 100.0, 2)
+        prev_y = f"{int(md_latest['month'][:4]) - 1}{md_latest['month'][4:]}"
+        if prev_y in md_merged:
+            md_yoy = round((md_latest["value_b"] / md_merged[prev_y] - 1) * 100, 2)
 
-    peak_info = compute_peak_info_730d(clean_series, threshold=0.12)
-    valuation = {**DEFAULT_VALUATION, **(old_val or {})}
+    peak_info = compute_peak_info_730d([dict(d=r["d"], h=r["h"], l=r["l"], c=r["c"]) for r in series], 0.12)
+    stage = detect_stage(peak_info["drawdown_104w_pct"])
 
-    now_kst = datetime.now(KST).strftime("%Y-%m-%d %H:%M KST")
+    hy_vals = [r["hy"] for r in series if r["hy"] is not None]
+    hy_latest = hy_vals[-1] if hy_vals else None
+    hy_chg20 = round((hy_vals[-1] - hy_vals[-21]) * 100, 0) if len(hy_vals) > 21 else None
+    t10_latest = back("t10", 0)
+    vix_latest = back("vix", 0)
+    vix20 = [r["vix"] for r in series[-20:] if r["vix"] is not None]
+    vix_jump = round((vix20[-1] / min(vix20) - 1) * 100, 1) if vix20 else None
+    pcr_latest = back("pcr", 0)
+    pcr20 = [r["pcr"] for r in series[-20:] if r["pcr"] is not None]
+    pcr_ma20 = round(sum(pcr20) / len(pcr20), 3) if pcr20 else None
 
-    return {
+    latest = {
+        "date": L["d"], "close": L["c"], "change_pct": r2((L["c"] / P["c"] - 1) * 100),
+        "ma120": L["m120"], "ma200": L["m200"], "disp120": L["d120"], "disp200": L["d200"],
+        "rsi": L["rsi"], "vix": vix_latest, "fg": fg_latest,
+        "fg_diff": r2(fg_latest - back("fg", 1)) if fg_latest is not None and back("fg", 1) is not None else None,
+        "fg_label": fg_label, "fg_zone": fg_zone,
+        "fg_prev": back("fg", 1), "fg_1w": back("fg", 5), "fg_1m": back("fg", 21), "fg_1y": back("fg", 252),
+        "pcr": pcr_latest, "pcr_ma20": pcr_ma20,
+        "md_month": md_latest["month"] if md_latest else None, "md_b": md_latest["value_b"] if md_latest else None,
+        "md_mom_pct": md_mom, "md_yoy_pct": md_yoy,
+        "hy": hy_latest, "hy_chg20_bp": hy_chg20, "t10": t10_latest, "vix_jump20_pct": vix_jump,
+        "dd104": peak_info["drawdown_104w_pct"], "stage": stage,
+        "dd_1w": r2((L["c"] / series[-6]["c"] - 1) * 100) if len(series) > 6 else None,
+        "chg_1m": r2((L["c"] / series[-22]["c"] - 1) * 100) if len(series) > 22 else None,
+    }
+
+    fpe = fpe_cfg.get("value")
+    fpe_ma = fpe_cfg.get("ma24m")
+    valuation = {
+        "pe_trailing": None,
+        "fpe_forward": fpe,
+        "fpe_ma24m": fpe_ma,
+        "fpe_source": f"{fpe_cfg.get('source', '-')} ({fpe_cfg.get('as_of', '-')})",
+        "fpe_as_of": fpe_cfg.get("as_of"),
+        "discount_pct": round((fpe / fpe_ma - 1) * 100, 2) if fpe and fpe_ma else None,
+    }
+
+    # ---- 백분위 / 온도 ----
+    i_fg11 = [fg[i] for i in range(n) if fg[i] is not None]
+    percentiles = {
+        "fg_since2011": pct_rank(i_fg11, fg_latest),
+        "fg_start": next((dates[i] for i in range(n) if fg[i] is not None), None),
+        "rsi_since1985": pct_rank([v for v in rsi if v is not None], L["rsi"]),
+        "vix_since1990": pct_rank([v for v in vix if v is not None], vix_latest),
+        "dd_since1985": pct_rank([v for v in dd if v is not None], dd[-1]),
+        "ndx_start": dates[0],
+    }
+    last5 = series  # 최근 5년
+    comp = {}
+
+    def tcomp(key, label, field, cur, invert=False):
+        p = pct_rank([r[field] for r in last5 if r.get(field) is not None], cur)
+        if p is None:
+            return
+        comp[key] = {"label": label, "value": cur, "pct": p, "heat": round(100 - p, 1) if invert else p, "inverted": invert}
+
+    tcomp("rsi", "RSI(14)", "rsi", L["rsi"])
+    tcomp("disp200", "200일 이격도", "d200", L["d200"])
+    tcomp("fg", "공포탐욕지수", "fg", fg_latest)
+    tcomp("vix", "VIX(역방향)", "vix", vix_latest, True)
+    tcomp("pcr", "풋/콜 비율(역방향)", "pcr", pcr_latest, True)
+    temp_score = round(sum(c["heat"] for c in comp.values()) / len(comp), 1) if comp else None
+
+    def temp_label(s):
+        if s is None:
+            return "데이터 없음"
+        return "매우 차가움" if s < 20 else "차가움" if s < 40 else "보통" if s < 60 else "뜨거움" if s < 80 else "과열"
+
+    temperature = {
+        "score": temp_score,
+        "label": temp_label(temp_score),
+        "components": comp,
+        "method": "RSI·200일 이격도·공탐은 최근 5년 백분위 그대로, VIX·PCR은 (100-백분위)로 바꾼 뒤 동일 가중 평균. 0=극단적 냉각(공포), 100=과열(탐욕).",
+    }
+
+    # ---- 체크리스트 6 ----
+    checklist = [
+        {"id": "fpe", "label": "Forward P/E가 24개월 평균보다 낮음", "section": "s1",
+         "pass": None if valuation["discount_pct"] is None else valuation["discount_pct"] < 0,
+         "value": None if valuation["discount_pct"] is None else f"{fpe:.2f}배 vs {fpe_ma:.2f}배 ({valuation['discount_pct']:+.1f}%)"},
+        {"id": "ma200", "label": "종가가 200일선 아래", "section": "s3",
+         "pass": None if L["m200"] is None else L["c"] < L["m200"],
+         "value": None if L["d200"] is None else f"이격도 {L['d200']:+.2f}%"},
+        {"id": "fg", "label": "공포탐욕지수 25 이하", "section": "s2",
+         "pass": None if fg_latest is None else fg_latest <= 25,
+         "value": None if fg_latest is None else f"{fg_latest:.1f} ({fg_label})"},
+        {"id": "rsi", "label": "RSI(14) 30 이하", "section": "s3",
+         "pass": None if L["rsi"] is None else L["rsi"] <= 30,
+         "value": None if L["rsi"] is None else f"{L['rsi']:.1f}"},
+        {"id": "dd", "label": "104주 고점 대비 -12% 이하", "section": "s6",
+         "pass": peak_info["drawdown_104w_pct"] <= -12, "value": f"{peak_info['drawdown_104w_pct']:+.2f}%"},
+        {"id": "vix", "label": "VIX 25 이상", "section": "s2",
+         "pass": None if vix_latest is None else vix_latest >= 25,
+         "value": None if vix_latest is None else f"{vix_latest:.2f}"},
+    ]
+
+    # ---- 스트레스 체크리스트 ----
+    def st(cond_alert, cond_watch):
+        return "alert" if cond_alert else "watch" if cond_watch else "ok"
+
+    stress = [
+        {"id": "ma200", "label": "나스닥 200일선 이탈",
+         "status": "unknown" if L["m200"] is None else st(L["c"] < L["m200"], False),
+         "value": None if L["m200"] is None else f"{L['c']:,.0f} vs 200일선 {L['m200']:,.0f}"},
+        {"id": "fg", "label": "공포탐욕지수 25 이하",
+         "status": "unknown" if fg_latest is None else st(False, fg_latest <= 25),
+         "value": None if fg_latest is None else f"{fg_latest:.1f}"},
+        {"id": "vix", "label": "VIX 20일 내 +30% 이상 급등",
+         "status": "unknown" if vix_jump is None else st(False, vix_jump >= 30),
+         "value": None if vix_jump is None else f"20일 저점 대비 {vix_jump:+.1f}% (현재 {vix_latest:.2f})"},
+        {"id": "hy", "label": "미 하이일드 스프레드 (20영업일 +40bp↑ Watch · 4.0%↑ Alert)",
+         "status": "unknown" if hy_latest is None else st(hy_latest >= 4.0, (hy_chg20 or 0) >= 40),
+         "value": None if hy_latest is None else f"{hy_latest:.2f}% (20영업일 {hy_chg20:+.0f}bp)" if hy_chg20 is not None else f"{hy_latest:.2f}%"},
+        {"id": "t10", "label": "미 10년물 국채금리 5% 이상",
+         "status": "unknown" if t10_latest is None else st(False, t10_latest >= 5.0),
+         "value": None if t10_latest is None else f"{t10_latest:.2f}%"},
+    ]
+
+    regime = {"fg_zone": fg_zone, "trend": None if L["m200"] is None else ("below" if L["c"] < L["m200"] else "above")}
+
+    # ---- 출처·기준일 ----
+    def last_date(field):
+        vals = [r["d"] for r in series if r.get(field) is not None]
+        return vals[-1] if vals else None
+
+    metrics = {
+        "ndx": metric(L["c"], f"Yahoo Finance {TICKER}", L["d"], "daily", today),
+        "vix": metric(vix_latest, "Yahoo Finance ^VIX", last_date("vix"), "daily", today),
+        "fg": metric(fg_latest, "CNN Fear & Greed", last_date("fg"), "daily", today),
+        "pcr": metric(pcr_latest, "CNN Fear & Greed (put_call_options)", last_date("pcr"), "daily", today),
+        "hy": metric(hy_latest, "FRED BAMLH0A0HYM2", last_date("hy"), "daily", today),
+        "t10": metric(t10_latest, "FRED DGS10", last_date("t10"), "daily", today),
+        "md": metric(md_latest["value_b"] if md_latest else None, md_cfg.get("source", "FINRA (manual)"),
+                     md_latest["month"] if md_latest else None, "monthly", today),
+        "fpe": metric(fpe, fpe_cfg.get("source", "manual"), fpe_cfg.get("as_of"), "manual", today),
+        "fg_components": metric(None, "CNN Fear & Greed", (fg_components or {}).get("as_of"), "daily", today),
+    }
+    for k, ok in (("vix", vix_ok), ("fg", cnn_ok), ("hy", hy_ok), ("t10", t10_ok)):
+        metrics[k]["fetched_this_run"] = ok
+
+    market = {
         "meta": {
+            "schema_version": 2,
             "ticker": TICKER,
             "ticker_name": TICKER_NAME,
-            "updated_at_kst": now_kst,
-            "latest_date": latest["d"],
+            "updated_at_kst": now.strftime("%Y-%m-%d %H:%M KST"),
+            "next_update_kst": next_update_kst(now),
+            "latest_date": L["d"],
             "sources": sources,
-            "total_records": len(clean_series),
+            "total_records": len(series),
+            "history_start": dates[0],
         },
-        "latest": {
-            "date": latest["d"],
-            "close": latest["c"],
-            "change_pct": change_pct,
-            "ma120": latest["m120"],
-            "ma200": latest["m200"],
-            "disp120": latest["d120"],
-            "disp200": latest["d200"],
-            "rsi": latest["rsi"],
-            "vix": vix_latest,
-            "fg": fg_latest,
-            "fg_diff": fg_diff,
-            "fg_label": fg_label,
-            "fg_zone": fg_zone,
-            "pcr": pcr_latest,
-            "md_month": md_latest["month"] if md_latest else None,
-            "md_b": md_latest["value_b"] if md_latest else None,
-            "md_mom_pct": md_mom_pct,
-            "md_yoy_pct": md_yoy_pct,
-        },
+        "latest": latest,
         "peak_info": peak_info,
         "valuation": valuation,
         "strategy_stages": STRATEGY_STAGES,
         "margin_debt_monthly": md_list,
-        "series": clean_series,
+        "fg_components": fg_components,
+        "percentiles": percentiles,
+        "temperature": temperature,
+        "checklist": checklist,
+        "stress": stress,
+        "regime": regime,
+        "metrics": metrics,
+        "series": series,
     }
+
+    cur = {"fg": fg[-1], "rsi": rsi[-1], "dd": dd[-1], "below200": below200[-1]}
+    bt = build_backtest(dates, close, fg, rsi, dd, below200, fwd, cur)
+    bt["meta"] = {
+        "generated_at_kst": now.strftime("%Y-%m-%d %H:%M KST"),
+        "latest_date": dates[-1],
+        "ndx_start": dates[0],
+        "fg_start": percentiles["fg_start"],
+        "horizons": HORIZONS,
+        "horizon_labels": HORIZON_LABELS,
+        "definition": (
+            "진입=조건 충족일 종가, 수익률=h거래일 후 종가/진입 종가-1. 평균은 조건 충족 전체 일수 기준, "
+            "승률은 수익률>0 비율, 최악은 하위 10% 분위수, 기준선은 같은 기간 전체 일수 평균. "
+            f"조건 충족일 사이 간격이 {EPISODE_GAP}거래일 이상이면 새 독립 구간, 독립 구간 {SMALL_SAMPLE_EPISODES}개 미만은 표본 적음. "
+            "낙폭은 104주(504거래일) 최고가 대비 종가 기준. 배당 제외 가격지수. 과거 성과는 미래를 보장하지 않음."
+        ),
+    }
+    return market, bt
+
+
+def atomic_write(path: Path, obj: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    tmp.replace(path)
 
 
 def main() -> int:
     try:
-        dataset = build_dataset()
-    except Exception as exc:
-        print(f"[ERROR] Update failed; preserving existing {OUTPUT_PATH}: {exc}", file=sys.stderr)
+        market, bt = build()
+    except Exception as exc:  # noqa: BLE001
+        log(f"[ERROR] 업데이트 실패 - 기존 파일 보존: {exc}")
         return 1
-
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
-    tmp_path = OUTPUT_PATH.with_suffix(".json.tmp")
-    tmp_path.write_text(json.dumps(dataset, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    tmp_path.replace(OUTPUT_PATH)
-
-    l = dataset["latest"]
-    p = dataset["peak_info"]
+    atomic_write(BACKTEST_PATH, bt)
+    atomic_write(OUTPUT_PATH, market)
+    l, p, t = market["latest"], market["peak_info"], market["temperature"]
+    size_kb = OUTPUT_PATH.stat().st_size // 1024
     print(
-        f"[OK] {dataset['meta']['ticker']} ({l['date']}): {l['close']:,.2f} ({l['change_pct']:+.2f}%) | "
-        f"120MA: {l['ma120']:,.2f} ({l['disp120']:+.2f}%) | 200MA: {l['ma200']:,.2f} ({l['disp200']:+.2f}%) | "
-        f"RSI: {l['rsi']} | VIX: {l['vix']} | F&G: {l['fg']} ({l['fg_label']}) | PCR: {l['pcr']} | "
-        f"MD: ${l['md_b']}B ({l['md_yoy_pct']:+.2f}% YoY) | "
-        f"104w High: {p['high_104w']:,.2f} ({p['high_104w_date']}, {p['drawdown_104w_pct']:+.2f}%) | "
-        f"Rows: {dataset['meta']['total_records']}"
+        f"[OK] {market['meta']['ticker']} {l['date']} {l['close']:,.2f} ({l['change_pct']:+.2f}%) | "
+        f"200MA {l['ma200']:,.2f} ({l['disp200']:+.2f}%) | RSI {l['rsi']} | VIX {l['vix']} | "
+        f"F&G {l['fg']} ({l['fg_label']}) | PCR {l['pcr']} | HY {l['hy']} | 10Y {l['t10']} | "
+        f"104w {p['high_104w']:,.2f} ({p['drawdown_104w_pct']:+.2f}%) stage {l['stage']} | "
+        f"Temp {t['score']} | rows {len(market['series'])} | {size_kb}KB | src {', '.join(market['meta']['sources'])}"
     )
     return 0
 
