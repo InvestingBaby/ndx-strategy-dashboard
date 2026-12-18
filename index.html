@@ -118,13 +118,21 @@
     .summary ul { margin: 6px 0 0; padding-left: 18px; color: var(--text); }
     .summary li { margin: 2px 0; }
     .summary .links { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
-    .gauge-card { text-align: center; }
-    .gauge { width: 100%; height: 150px; }
-    .gauge-val { font-size: 34px; font-weight: 800; letter-spacing: -1px; margin-top: -26px; line-height: 1.1; }
-    .gauge-lbl { font-weight: 700; margin-top: 2px; }
-    .chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 12px; }
-    .chip { background: var(--panel); border: 1px solid var(--line); border-radius: 9px; padding: 6px 4px; font-size: 11px; color: var(--faint); }
-    .chip b { display: block; color: var(--text); font-size: 14px; }
+    .gauge-card { text-align: center; padding: 20px 18px 18px; display: flex; flex-direction: column; justify-content: space-between; }
+    .gauge-card .lbl { margin-bottom: 4px; font-size: 13.5px; font-weight: 700; color: var(--muted); }
+    .gauge-wrap { position: relative; margin: 4px 0 2px; }
+    .gauge { width: 100%; height: 132px; }
+    .gauge-scale { display: flex; justify-content: space-between; padding: 0 12px; margin-top: -10px; font-size: 11px; font-weight: 600; color: var(--faint); }
+    .gauge-val { font-size: 32px; font-weight: 800; letter-spacing: -0.8px; margin-top: 6px; line-height: 1.15; }
+    .gauge-lbl { display: inline-flex; align-items: center; justify-content: center; gap: 6px; margin: 8px auto 0; padding: 4px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; background: var(--panel); border: 1px solid var(--line); }
+    .gauge-desc { margin-top: 8px; font-size: 12px; color: var(--muted); line-height: 1.45; min-height: 18px; }
+    .chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin-top: 16px; }
+    .chips.g2x2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .chips.g5 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+    .chip { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 6px; font-size: 11px; color: var(--faint); white-space: nowrap; }
+    .chip b { display: block; color: var(--text); font-size: 13.5px; margin-top: 2px; font-weight: 700; }
+    .chips.g5 .chip { padding: 8px 2px; font-size: 10.5px; }
+    .chips.g5 .chip b { font-size: 13px; }
     .matrix { display: grid; grid-template-columns: 96px repeat(5, minmax(0, 1fr)); gap: 4px; font-size: 12px; }
     .matrix .mh { color: var(--muted); font-weight: 700; text-align: center; padding: 4px; }
     .matrix .mr { color: var(--muted); font-weight: 700; display: flex; align-items: center; }
@@ -256,7 +264,6 @@
         <button class="btn ghost" id="btnSettings" type="button" aria-label="표시 설정 열기" aria-expanded="false">⚙︎ 설정</button>
         <button class="btn ghost" id="btnRefresh" type="button" aria-label="데이터 새로고침">↻ 새로고침</button>
         <button class="btn ghost" id="btnShare" type="button" aria-label="현재 섹션 링크 복사">🔗 공유</button>
-        <a class="btn primary" id="btnBlog" href="https://blog.naver.com/investingbaby" target="_blank" rel="noopener">블로그 해설 보기 →</a>
       </div>
     </div>
     <div class="settings" id="settingsPanel" role="dialog" aria-label="표시 설정">
@@ -291,24 +298,45 @@
           <div class="sec-tools"><button class="btn ghost learn-btn" data-learn="l0" type="button">알아보기</button></div></div>
         <p class="q">지금 시장은 어떤 국면인가?</p>
         <div class="summary" id="summaryBox"><div class="kicker">Summary</div><div class="line1">데이터를 불러오는 중…</div></div>
-        <div class="grid g3" style="margin-top:14px">
+        <div class="grid g3" style="margin-top:16px;gap:16px">
           <div class="card gauge-card">
-            <div class="lbl" style="justify-content:center">CNN 공포탐욕지수 <i class="info" tabindex="0" data-tip="CNN이 주가 모멘텀·풋콜·정크본드 등 7개 지표로 만든 0~100 투자심리 지수. 0에 가까울수록 공포.">i</i><span id="fgStale"></span></div>
-            <div class="gauge" id="gFg" role="img" aria-label="공포탐욕지수 게이지"></div>
-            <div class="gauge-val num" id="gFgVal">-</div><div class="gauge-lbl" id="gFgLbl">-</div>
+            <div>
+              <div class="lbl" style="justify-content:center">CNN 공포탐욕지수 <i class="info" tabindex="0" data-tip="CNN이 주가 모멘텀·풋콜·정크본드 등 7개 지표로 만든 0~100 투자심리 지수. 0에 가까울수록 공포.">i</i><span id="fgStale" style="display:none"></span></div>
+              <div class="gauge-wrap">
+                <div class="gauge" id="gFg" role="img" aria-label="공포탐욕지수 게이지"></div>
+                <div class="gauge-scale"><span>0 극공포</span><span>50 중립</span><span>100 극탐욕</span></div>
+              </div>
+              <div class="gauge-val num" id="gFgVal">-</div>
+              <div class="gauge-lbl" id="gFgLbl">-</div>
+              <div class="gauge-desc" id="gFgDesc"></div>
+            </div>
             <div class="chips num" id="gFgChips"></div>
           </div>
           <div class="card gauge-card">
-            <div class="lbl" style="justify-content:center">104주 고점 대비 하락률 <i class="info" tabindex="0" data-tip="최근 104주(730일) 최고가 대비 현재 종가. 8단계 매수전략의 단계 판별 기준.">i</i></div>
-            <div class="gauge" id="gDd" role="img" aria-label="104주 고점 대비 하락률 게이지"></div>
-            <div class="gauge-val num" id="gDdVal">-</div><div class="gauge-lbl" id="gDdLbl">-</div>
-            <div class="chips num" id="gDdChips"></div>
+            <div>
+              <div class="lbl" style="justify-content:center">104주 고점 대비 하락률 <i class="info" tabindex="0" data-tip="최근 104주(2년) 최고가 대비 현재 종가 낙폭. 8단계 분할매수 전략의 단계 기준입니다.">i</i></div>
+              <div class="gauge-wrap">
+                <div class="gauge" id="gDd" role="img" aria-label="104주 고점 대비 하락률 게이지"></div>
+                <div class="gauge-scale"><span>-40% 침체</span><span>-20% 하락</span><span>0% 고점</span></div>
+              </div>
+              <div class="gauge-val num" id="gDdVal">-</div>
+              <div class="gauge-lbl" id="gDdLbl">-</div>
+              <div class="gauge-desc" id="gDdDesc"></div>
+            </div>
+            <div class="chips g2x2 num" id="gDdChips"></div>
           </div>
           <div class="card gauge-card">
-            <div class="lbl" style="justify-content:center">시장 온도 점수 <i class="info" tabindex="0" data-tip="RSI·200일 이격도·공탐·VIX(역)·풋콜(역)의 최근 5년 백분위를 같은 비중으로 평균. 0=냉각(공포), 100=과열.">i</i></div>
-            <div class="gauge" id="gTemp" role="img" aria-label="시장 온도 점수 게이지"></div>
-            <div class="gauge-val num" id="gTempVal">-</div><div class="gauge-lbl" id="gTempLbl">-</div>
-            <div class="chips num" id="gTempChips" style="grid-template-columns:repeat(5,minmax(0,1fr))"></div>
+            <div>
+              <div class="lbl" style="justify-content:center">시장 온도 점수 <i class="info" tabindex="0" data-tip="RSI·200일 이격도·공탐·VIX(역)·풋콜(역)의 최근 5년 백분위 평균. 0=냉각(저평가권), 100=과열.">i</i></div>
+              <div class="gauge-wrap">
+                <div class="gauge" id="gTemp" role="img" aria-label="시장 온도 점수 게이지"></div>
+                <div class="gauge-scale"><span>0 냉각</span><span>50 적정</span><span>100 과열</span></div>
+              </div>
+              <div class="gauge-val num" id="gTempVal">-</div>
+              <div class="gauge-lbl" id="gTempLbl">-</div>
+              <div class="gauge-desc" id="gTempDesc"></div>
+            </div>
+            <div class="chips g5 num" id="gTempChips"></div>
           </div>
         </div>
         <h3 class="sub">국면 매트릭스 <i class="info" tabindex="0" data-tip="공포탐욕 5개 구간 × 200일선 위/아래 = 10개 국면. 현재 위치를 테두리로 표시합니다.">i</i></h3>
@@ -712,19 +740,42 @@
       }).join('');
     });
     $('matrix').innerHTML = mh;
-    // 게이지 칩
+    // 게이지 색상·상태·해설 통합 매칭
+    const ddVal = Number(P.drawdown_104w_pct);
+    const ddColor = !isNum(ddVal) ? 'var(--neutral)' : ddVal <= -25 ? '#818cf8' : ddVal <= -15 ? 'var(--fear2)' : ddVal <= -5 ? 'var(--fear1)' : 'var(--ok)';
+    const ddDesc = !isNum(ddVal) ? '' : ddVal <= -25 ? '깊은 침체 · 장기 저점 매집 구간' : ddVal <= -15 ? '본격 하락장 · 핵심 분할 매수 구간' : ddVal <= -5 ? '조정 진입 · 분할 매수 검토 구간' : '고점 부근 · 추격 매수 주의';
+    const fgDesc = !isNum(L.fg) ? '' : L.fg <= 24 ? '투매·극심한 불안 (역발상 분할 관심)' : L.fg <= 44 ? '투자심리 위축 · 공포 매수 검토 구간' : L.fg <= 55 ? '심리 균형 · 방향성 탐색 구간' : L.fg <= 74 ? '낙관 우세 · 추격 매수 주의' : '과열·극단적 낙관 · 비중 조절 필요';
+    const T = D.temperature || {};
+    const tScore = Number(T.score);
+    const tempColor = !isNum(tScore) ? 'var(--neutral)' : tScore < 20 ? 'var(--fear2)' : tScore < 40 ? 'var(--fear1)' : tScore < 60 ? 'var(--neutral)' : tScore < 80 ? 'var(--greed1)' : 'var(--greed2)';
+    const tempDesc = !isNum(tScore) ? '' : tScore < 20 ? '5년 하위 20% 냉각 · 강한 저평가권' : tScore < 40 ? '시장이 식어있는 구간 · 분할 접근 유리' : tScore < 60 ? '과열도 냉각도 아닌 중립 온도' : tScore < 80 ? '단기 과열 신호 · 추격 매수 주의' : '5년 상위 20% 과열 · 리스크 관리 필요';
+
+    const stylePill = (el, col) => {
+      el.style.color = col;
+      el.style.borderColor = `color-mix(in srgb, ${col} 42%, transparent)`;
+      el.style.background = `color-mix(in srgb, ${col} 12%, var(--panel))`;
+    };
+
     const chip = (t, v) => `<div class="chip">${t}<b>${isNum(v) ? fmt(v, 0) : '-'}</b></div>`;
     $('gFgVal').textContent = isNum(L.fg) ? fmt(L.fg, 1) : '-';
     $('gFgVal').style.color = `var(${fz.color})`;
-    $('gFgLbl').innerHTML = `${fz.label} ${isNum(L.fg_diff) ? `<span class="faint num">(전일 ${L.fg_diff > 0 ? '+' : ''}${fmt(L.fg_diff, 1)})</span>` : ''}`;
+    $('gFgLbl').innerHTML = `${fz.label}${isNum(L.fg_diff) ? ` <span class="faint num" style="font-weight:600">(${L.fg_diff > 0 ? '+' : ''}${fmt(L.fg_diff, 1)})</span>` : ''}`;
+    stylePill($('gFgLbl'), `var(${fz.color})`);
+    $('gFgDesc').textContent = fgDesc;
     $('gFgChips').innerHTML = chip('전일', L.fg_prev) + chip('1주 전', L.fg_1w) + chip('1달 전', L.fg_1m) + chip('1년 전', L.fg_1y);
-    $('fgStale').innerHTML = srcTip('fg');
+
     $('gDdVal').textContent = fmtPct(P.drawdown_104w_pct);
+    $('gDdVal').style.color = ddColor;
     $('gDdLbl').textContent = `8단계 전략 ${L.stage > 0 ? '+' : ''}${L.stage}단계`;
-    $('gDdChips').innerHTML = `<div class="chip">104주 고점<b>${fmtInt(P.high_104w)}</b></div><div class="chip">고점일<b style="font-size:12px">${esc(P.high_104w_date || '-')}</b></div><div class="chip">1주 변화<b class="${sgn(L.dd_1w)}">${fmtPct(L.dd_1w, 1)}</b></div><div class="chip">1달 변화<b class="${sgn(L.chg_1m)}">${fmtPct(L.chg_1m, 1)}</b></div>`;
-    const T = D.temperature || {};
-    $('gTempVal').textContent = isNum(T.score) ? fmt(T.score, 0) : '-';
+    stylePill($('gDdLbl'), ddColor);
+    $('gDdDesc').textContent = ddDesc;
+    $('gDdChips').innerHTML = `<div class="chip">104주 고점<b>${fmtInt(P.high_104w)}</b></div><div class="chip">고점일<b>${esc(P.high_104w_date || '-')}</b></div><div class="chip">1주 변화<b class="${sgn(L.dd_1w)}">${fmtPct(L.dd_1w, 1)}</b></div><div class="chip">1달 변화<b class="${sgn(L.chg_1m)}">${fmtPct(L.chg_1m, 1)}</b></div>`;
+
+    $('gTempVal').textContent = isNum(T.score) ? `${fmt(T.score, 0)}점` : '-';
+    $('gTempVal').style.color = tempColor;
     $('gTempLbl').textContent = T.label || '-';
+    stylePill($('gTempLbl'), tempColor);
+    $('gTempDesc').textContent = tempDesc;
     const comp = T.components || {};
     const short = { rsi: 'RSI', disp200: '이격도', fg: '공탐', vix: 'VIX역', pcr: 'PCR역' };
     $('gTempChips').innerHTML = Object.keys(short).map((k) => `<div class="chip">${short[k]}<b>${comp[k] ? fmt(comp[k].heat, 0) : '-'}</b></div>`).join('');
@@ -925,18 +976,48 @@
     return state.ec[id];
   }
   const fgBand = () => [[0.25, cssv('--fear2')], [0.45, cssv('--fear1')], [0.55, cssv('--neutral')], [0.75, cssv('--greed1')], [1, cssv('--greed2')]];
+  function resolveBandColor(val, min, max, bands) {
+    if (!isNum(val)) return cssv('--neutral');
+    const ratio = Math.max(0, Math.min(1, (val - min) / (max - min)));
+    for (const [stop, col] of bands) {
+      if (ratio <= stop) return col;
+    }
+    return bands[bands.length - 1][1];
+  }
   function gaugeOpt(value, min, max, bands) {
-    return { animation: false, series: [{ type: 'gauge', startAngle: 180, endAngle: 0, min, max, radius: '118%', center: ['50%', '82%'], splitNumber: 4,
-      axisLine: { lineStyle: { width: 16, color: bands } }, pointer: { length: '58%', width: 5, itemStyle: { color: cssv('--text') } },
-      anchor: { show: true, size: 12, itemStyle: { color: cssv('--text') } }, axisTick: { show: false }, splitLine: { show: false },
-      axisLabel: { show: false }, detail: { show: false }, title: { show: false }, data: [{ value: isNum(value) ? value : min }] }] };
+    const v = isNum(value) ? Math.max(min, Math.min(max, value)) : min;
+    const activeCol = resolveBandColor(v, min, max, bands);
+    return {
+      animation: false,
+      series: [
+        {
+          type: 'gauge', startAngle: 180, endAngle: 0, min, max,
+          radius: '104%', center: ['50%', '84%'],
+          axisLine: { roundCap: true, lineStyle: { width: 10, color: bands } },
+          pointer: {
+            length: '62%', width: 3.5, offsetCenter: [0, '-4%'],
+            itemStyle: { color: activeCol }
+          },
+          anchor: {
+            show: true, showAbove: true, size: 10,
+            itemStyle: { color: cssv('--panel2'), borderColor: activeCol, borderWidth: 3 }
+          },
+          axisTick: { show: true, splitNumber: 4, distance: -10, length: 4, lineStyle: { color: cssv('--panel2'), width: 1.5 } },
+          splitLine: { show: true, distance: -10, length: 10, lineStyle: { color: cssv('--panel2'), width: 2 } },
+          axisLabel: { show: false }, detail: { show: false }, title: { show: false },
+          data: [{ value: v }]
+        }
+      ]
+    };
   }
   function drawGauges() {
     const D = state.data, L = D.latest;
     const g1 = ecInit('gFg'); if (g1) g1.setOption(gaugeOpt(L.fg, 0, 100, fgBand()));
     const dd = Math.max(-40, Math.min(0, Number((D.peak_info || {}).drawdown_104w_pct) || 0));
-    const g2 = ecInit('gDd'); if (g2) g2.setOption(gaugeOpt(dd, -40, 0, [[10 / 40, cssv('--fear2')], [20 / 40, '#2563eb'], [28 / 40, cssv('--fear1')], [32 / 40, '#93c5fd'], [1, cssv('--neutral')]]));
-    const g3 = ecInit('gTemp'); if (g3) g3.setOption(gaugeOpt((D.temperature || {}).score, 0, 100, [[0.2, cssv('--fear2')], [0.4, cssv('--fear1')], [0.6, cssv('--neutral')], [0.8, cssv('--greed1')], [1, cssv('--greed2')]]));
+    const ddBands = [[15 / 40, '#818cf8'], [25 / 40, cssv('--fear2')], [35 / 40, cssv('--fear1')], [1, cssv('--ok')]];
+    const g2 = ecInit('gDd'); if (g2) g2.setOption(gaugeOpt(dd, -40, 0, ddBands));
+    const tempBands = [[0.2, cssv('--fear2')], [0.4, cssv('--fear1')], [0.6, cssv('--neutral')], [0.8, cssv('--greed1')], [1, cssv('--greed2')]];
+    const g3 = ecInit('gTemp'); if (g3) g3.setOption(gaugeOpt((D.temperature || {}).score, 0, 100, tempBands));
     const comp = (D.temperature || {}).components || {};
     const keys = ['rsi', 'disp200', 'fg', 'vix', 'pcr'];
     const r = ecInit('sideRadar');
