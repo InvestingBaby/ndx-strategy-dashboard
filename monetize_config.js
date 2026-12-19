@@ -45,7 +45,7 @@ window.IB_MONETIZE = {
       name: "직장인 미국주식 절세 · 자산배분 추천 도서",
       badge: "쿠팡 파트너스",
       desc: "ISA·연금저축·해외주식 양도세 전략을 체계적으로 정리한 베스트셀러 모음입니다. (쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받습니다)",
-      url: "https://www.coupang.com/np/search?q=%EB%AF%B8%EA%B5%AD%EC%A3%BC%EC%8B%9D+%EC%A0%88%EC%84%B8+ETF",
+      url: "https://link.coupang.com/a/jB9Z64767M",
       cta: "추천 도서 목록 보기 →"
     },
     digital_sheet: {
