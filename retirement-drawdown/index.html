@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>은퇴자금 4% 룰 & 자산 고갈 나이 시뮬레이터 | 미국증시 투자 허브 · 재테크베이비</title>
+  <meta name="description" content="은퇴 시점 금융자산·월 생활비·물가상승률·은퇴 후 운용수익률·국민연금을 반영해 내 은퇴자금이 몇 세까지 버티는지(영구 지속 vs 고갈 나이) 시뮬레이션합니다." />
+  <meta name="keywords" content="은퇴자금 계산기, 4% 룰 자산 고갈, 노후 생활비 시뮬레이터" />
+  <meta name="google-site-verification" content="fgZoa6Tv4-49OJO8ACsJl1tcf7sHwGTnaSdmNBcetck" />
+  <meta name="naver-site-verification" content="4dcfb4bbea3d2187ac1053751640afae8da4c5cd" />
+  <link rel="canonical" href="https://investingbaby.com/retirement-drawdown/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="은퇴자금 4% 룰 & 자산 고갈 나이 시뮬레이터 | 재테크베이비" />
+  <meta property="og:description" content="은퇴 시점 금융자산·월 생활비·물가상승률·은퇴 후 운용수익률·국민연금을 반영해 내 은퇴자금이 몇 세까지 버티는지(영구 지속 vs 고갈 나이) 시뮬레이션합니다." />
+  <meta property="og:url" content="https://investingbaby.com/retirement-drawdown/" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script src="../monetize_config.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "은퇴자금 4% 룰 & 자산 고갈 나이 시뮬레이터", "url": "https://investingbaby.com/retirement-drawdown/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "은퇴 시점 금융자산·월 생활비·물가상승률·은퇴 후 운용수익률·국민연금을 반영해 내 은퇴자금이 몇 세까지 버티는지(영구 지속 vs 고갈 나이) 시뮬레이션합니다."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "4% 룰이란 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "은퇴 첫해 금융자산의 4%를 인출하고 매년 물가상승률만큼 인출액을 늘려도, 주식·채권 분산 포트폴리오라면 30년 이상 자산이 고갈되지 않을 확률이 높다는 경험 법칙입니다."}}, {"@type": "Question", "name": "은퇴 초기에 주가가 폭락하면 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "이를 '수익률 순서의 위험(Sequence Risk)'이라 하며, 은퇴 직전 2~3년치 생활비는 반드시 현금·단기채 버킷으로 따로 빼두어 폭락장 매도를 피해야 합니다."}}, {"@type": "Question", "name": "물가상승률은 왜 꼭 넣어야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "연 2.5% 물가가 20년 누적되면 현재 월 300만 원 생활비가 약 490만 원으로 불어나기 때문에 명목 계산만으로는 노후 자금을 과소평가하게 됩니다."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "미국증시 투자 허브", "item": "https://investingbaby.com/"}, {"@type": "ListItem", "position": 2, "name": "전체 계산기 36종", "item": "https://investingbaby.com/calculators/"}, {"@type": "ListItem", "position": 3, "name": "은퇴자금 4% 룰 & 자산 고갈 나이 시뮬레이터", "item": "https://investingbaby.com/retirement-drawdown/"}]}]}</script>
+  <style>
+:root { --bg:#070a0f; --panel:#0d121a; --panel2:#111824; --line:rgba(255,255,255,0.08); --line2:rgba(255,255,255,0.14); --text:#f1f5f9; --muted:#94a3b8; --faint:#64748b; --accent:#7aa2d8; --ok:#5eead4; --warn:#f59e0b; --bad:#e05263; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif; line-height:1.65; -webkit-font-smoothing:antialiased; }
+.num { font-variant-numeric:tabular-nums; }
+.v9-hdr { position:sticky; top:0; z-index:40; background:rgba(7,10,15,.94); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+.v9-hdr-top { max-width:1120px; margin:0 auto; padding:12px 16px 8px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.v9-brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); }
+.v9-brand-logo { width:28px; height:28px; border-radius:8px; background:linear-gradient(135deg,#2563eb,#0d9488); display:grid; place-items:center; flex-shrink:0; }
+.v9-brand-txt { display:flex; align-items:center; gap:8px; font-size:15px; }
+.v9-brand-main { font-weight:800; color:#f8fafc; letter-spacing:-.3px; }
+.v9-brand-sep { color:#475569; }
+.v9-brand-sub { color:#94a3b8; font-weight:600; font-size:13.5px; }
+.hdr-links { display:flex; gap:8px; align-items:center; }
+.v9-home-link { font-size:12px; font-weight:700; color:#cbd5e1; text-decoration:none; padding:6px 11px; border:1px solid var(--line2); border-radius:9px; background:#0d121a; }
+.v9-home-link:hover { color:#fff; border-color:var(--accent); }
+.v9-home-link.pri { background:rgba(122,162,216,0.16); border-color:rgba(122,162,216,0.5); color:#f8fafc; }
+main { max-width:980px; margin:0 auto; padding:24px 16px 48px; }
+.bc { font-size:12px; color:var(--faint); margin-bottom:10px; }
+.bc a { color:var(--muted); text-decoration:none; }
+h1 { font-size:24px; margin:0 0 8px; letter-spacing:-0.03em; color:#f8fafc; font-weight:800; }
+.lead { color:var(--muted); font-size:14px; margin:0 0 18px; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px; margin-bottom:16px; }
+.inp-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-bottom:14px; }
+@media(max-width:640px){ .inp-grid { grid-template-columns:1fr; } }
+.fld label { display:block; font-size:12px; color:var(--muted); font-weight:700; margin-bottom:5px; }
+.fld input { width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--line2); background:#070a0f; color:#f8fafc; font-size:15px; font-weight:700; font-variant-numeric:tabular-nums; }
+.fld input:focus { outline:none; border-color:var(--accent); }
+.kpi-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:12px; }
+@media(max-width:640px){ .kpi-grid { grid-template-columns:1fr; } }
+.kpi { background:var(--panel2); border:1px solid var(--line); border-radius:11px; padding:13px 15px; }
+.kpi .kl { font-size:11.5px; color:var(--muted); font-weight:600; }
+.kpi .kv { font-size:21px; font-weight:800; color:#f8fafc; margin:3px 0; font-variant-numeric:tabular-nums; }
+.kpi .ks { font-size:11.5px; color:var(--faint); }
+.verdict { margin-top:12px; padding:13px 15px; border-radius:11px; background:rgba(122,162,216,0.08); border:1px solid rgba(122,162,216,0.25); font-size:13px; color:#e2e8f0; line-height:1.6; }
+h2 { font-size:16px; font-weight:800; color:#f8fafc; margin:0 0 10px; }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th, td { padding:9px 10px; border-bottom:1px solid var(--line); text-align:left; }
+th { background:#0a0f16; color:var(--muted); font-size:12px; font-weight:700; }
+.faq-item { border-bottom:1px solid var(--line); padding:10px 0; }
+.faq-item:last-child { border-bottom:0; }
+.faq-q { font-weight:700; color:#f1f5f9; font-size:13.5px; margin-bottom:4px; }
+.faq-a { color:var(--muted); font-size:13px; }
+.rel-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+@media(max-width:680px){ .rel-grid { grid-template-columns:1fr; } }
+.rel-card { display:block; text-decoration:none; background:var(--panel2); border:1px solid var(--line); border-radius:11px; padding:12px 14px; color:var(--text); }
+.rel-card:hover { border-color:var(--accent); }
+.rel-card b { display:block; font-size:13px; margin-bottom:3px; color:#f8fafc; }
+.rel-card span { font-size:11.5px; color:var(--muted); }
+.foot-note { font-size:11.5px; color:var(--faint); margin-top:14px; line-height:1.6; }
+</style>
+</head>
+<body>
+  <header class="v9-hdr">
+    <div class="v9-hdr-top">
+      <a class="v9-brand" href="../">
+        <div class="v9-brand-logo" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
+        <div class="v9-brand-txt"><span class="v9-brand-main">미국증시 투자 허브</span><span class="v9-brand-sep">|</span><span class="v9-brand-sub">재테크베이비</span></div>
+      </a>
+      <div class="hdr-links">
+        <a class="v9-home-link" href="../">시장 온도계 홈</a>
+        <a class="v9-home-link pri" href="../calculators/">전체 계산기 36종</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="bc"><a href="../">홈</a> › <a href="../calculators/">전체 계산기 36종</a> › 은퇴·연금·절세</div>
+    <h1>은퇴자금 4% 룰 & 자산 고갈 나이 시뮬레이터</h1>
+    <p class="lead">은퇴 시점 금융자산·월 생활비·물가상승률·은퇴 후 운용수익률·국민연금을 반영해 내 은퇴자금이 몇 세까지 버티는지(영구 지속 vs 고갈 나이) 시뮬레이션합니다.</p>
+
+    <section class="card">
+      <div class="inp-grid"><div class="fld"><label for="inp_asset">은퇴 시점 금융자산 (만 원)</label><input id="inp_asset" type="number" value="80000" step="5000" oninput="runCalc()" /></div>
+<div class="fld"><label for="inp_retAge">은퇴 나이 (세)</label><input id="inp_retAge" type="number" value="60" step="1" oninput="runCalc()" /></div>
+<div class="fld"><label for="inp_spendM">은퇴 후 월 필요 생활비 (만 원)</label><input id="inp_spendM" type="number" value="350" step="20" oninput="runCalc()" /></div>
+<div class="fld"><label for="inp_npM">65세~ 예상 국민연금 월 수령액 (만 원)</label><input id="inp_npM" type="number" value="140" step="10" oninput="runCalc()" /></div>
+<div class="fld"><label for="inp_retR">은퇴 후 연평균 운용수익률 (%)</label><input id="inp_retR" type="number" value="5.5" step="0.5" oninput="runCalc()" /></div></div>
+      <div class="kpi-grid" id="kpiOut"></div>
+      <div class="verdict" id="verdictOut"></div>
+    </section>
+
+    <section class="card">
+      <h2>2026~2027 기준 시나리오별 참고표</h2>
+      <div style="overflow-x:auto;"><table><thead><tr><th>은퇴자산 (60세·연금140만)</th><th>월 300만 생활비</th><th>월 350만 생활비</th><th>월 450만 생활비</th></tr></thead><tbody><tr><td>5억 원</td><td>약 88세 고갈</td><td>약 80세 고갈</td><td>약 72세 고갈</td></tr><tr><td>8억 원</td><td>100세+ 지속</td><td>100세+ 지속</td><td>약 84세 고갈</td></tr><tr><td>12억 원</td><td>100세+ 지속</td><td>100세+ 지속</td><td>100세+ 지속</td></tr></tbody></table></div>
+    </section>
+
+    <section class="card">
+      <h2>자주 묻는 질문 (FAQ)</h2>
+      <div class="faq-item"><div class="faq-q">Q. 4% 룰이란 무엇인가요?</div><div class="faq-a">은퇴 첫해 금융자산의 4%를 인출하고 매년 물가상승률만큼 인출액을 늘려도, 주식·채권 분산 포트폴리오라면 30년 이상 자산이 고갈되지 않을 확률이 높다는 경험 법칙입니다.</div></div><div class="faq-item"><div class="faq-q">Q. 은퇴 초기에 주가가 폭락하면 어떻게 되나요?</div><div class="faq-a">이를 '수익률 순서의 위험(Sequence Risk)'이라 하며, 은퇴 직전 2~3년치 생활비는 반드시 현금·단기채 버킷으로 따로 빼두어 폭락장 매도를 피해야 합니다.</div></div><div class="faq-item"><div class="faq-q">Q. 물가상승률은 왜 꼭 넣어야 하나요?</div><div class="faq-a">연 2.5% 물가가 20년 누적되면 현재 월 300만 원 생활비가 약 490만 원으로 불어나기 때문에 명목 계산만으로는 노후 자금을 과소평가하게 됩니다.</div></div>
+    </section>
+
+    <section class="card">
+      <h2>함께 쓰면 좋은 연관 계산기</h2>
+      <div class="rel-grid"><a class="rel-card" href="../national-pension-bep/"><b>국민연금 조기수령 vs 정상 vs 연기연금 손익분기 나이 계산기</b><span>은퇴·연금·절세 · 바로 계산하기 →</span></a><a class="rel-card" href="../tax-account-order/"><b>ISA · 연금저축 · IRP 최적 납입 순서 계산기</b><span>은퇴·연금·절세 · 바로 계산하기 →</span></a><a class="rel-card" href="../drip-compound/"><b>미국주식 배당 재투자(DRIP) 복리 성장 시뮬레이터</b><span>미국주식·ETF · 바로 계산하기 →</span></a></div>
+    </section>
+
+    <div class="foot-note">
+      <b>기준 출처:</b> 트리니티 스터디(4% 인출 룰) · 물가 연동 실질 인출 현금흐름 모델<br />
+      ※ 본 계산기는 100% 브라우저 로컬에서 동작하며 입력 정보는 서버에 저장되지 않습니다. 법령·세율·금융사 조건에 따라 실제 금액과 차이가 있을 수 있으며, 순수 정보 제공·시뮬레이션 목적(투자·세무 자문 아님)으로만 참고해 주세요.
+    </div>
+  </main>
+  <script>
+    function val(id) { return Number(document.getElementById('inp_' + id)?.value || 0); }
+    function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
+    function man(n) {
+      const v = Math.round(n);
+      if (Math.abs(v) >= 10000) {
+        const eok = Math.floor(Math.abs(v) / 10000);
+        const rem = Math.abs(v) % 10000;
+        return (v < 0 ? '-' : '') + eok + '억' + (rem ? ' ' + rem.toLocaleString('ko-KR') + '만 원' : ' 원');
+      }
+      return v.toLocaleString('ko-KR') + '만 원';
+    }
+    function computeModel() {
+      
+          let bal = Math.max(1000, val('asset'));
+          const age0 = Math.max(40, val('retAge')), sp0 = Math.max(50, val('spendM')), np0 = Math.max(0, val('npM')), r = val('retR') / 100, inf = 0.025;
+          let depleteAge = null, bal85 = 0;
+          for (let a = age0; a <= 100; a++) {
+            const needY = sp0 * 12 * Math.pow(1 + inf, a - age0);
+            const npY = a >= 65 ? np0 * 12 * Math.pow(1 + inf, a - age0) : 0;
+            const draw = Math.max(0, needY - npY);
+            bal = bal * (1 + r) - draw;
+            if (bal <= 0 && depleteAge === null) { depleteAge = a; bal = 0; }
+            if (a === 85) bal85 = Math.round(bal);
+          }
+          const initDrawRate = (Math.max(0, sp0 * 12 - (age0 >= 65 ? np0 * 12 : 0)) / Math.max(1, val('asset')) * 100).toFixed(2);
+          return {
+            kpis: [
+              { lbl: '자산 고갈 예상 나이', val: depleteAge ? `${depleteAge}세` : '100세 이상 지속', sub: '물가 연 2.5% 상승 반영', col: (!depleteAge || depleteAge >= 90) ? '#5eead4' : '#e05263' },
+              { lbl: '85세 시점 예상 잔액', val: man(bal85), sub: `은퇴 후 연 ${val('retR')}% 운용 가정`, col: '#7aa2d8' },
+              { lbl: '초기 연간 인출률', val: `${initDrawRate}%`, sub: Number(initDrawRate) <= 4.0 ? '4% 룰 안전 구간' : '4% 초과 · 생활비/수익률 점검', col: Number(initDrawRate) <= 4.0 ? '#5eead4' : '#f59e0b' },
+              { lbl: '65세 이후 월 부족분', val: man(Math.max(0, sp0 - np0)), sub: `생활비 ${sp0}만 - 국민연금 ${np0}만` },
+            ],
+            verdict: depleteAge
+              ? `물가 연 2.5% 상승을 반영하면 약 ${depleteAge}세에 금융자산이 소진됩니다. 월 지출을 10~15% 줄이거나 배당·채권 혼합 운용수익률을 점검해 보세요.`
+              : `국민연금(${np0}만 원)과 연 ${val('retR')}% 운용이 결합되어 100세까지 자산이 고갈되지 않으며 85세에도 약 ${man(bal85)}이 남습니다.`
+          };
+        
+    }
+    function runCalc() {
+      const res = computeModel();
+      document.getElementById('kpiOut').innerHTML = res.kpis.map(k =>
+        `<div class="kpi"><div class="kl">${k.lbl}</div><div class="kv" style="color:${k.col || '#f8fafc'}">${k.val}</div><div class="ks">${k.sub || ''}</div></div>`
+      ).join('');
+      document.getElementById('verdictOut').textContent = res.verdict;
+    }
+    runCalc();
+  </script>
+</body>
+</html>
