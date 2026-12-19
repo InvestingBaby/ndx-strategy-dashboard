@@ -3285,17 +3285,17 @@
           <div class="aff-card">
             <div class="aff-body">
               <span class="aff-badge">${item.badge || '추천 도구'}</span>
-              <div class="aff-title">${item.title || ''}</div>
+              <div class="aff-title">${item.title || item.name || ''}</div>
               <div class="aff-desc">${item.desc || ''}</div>
               ${item.note ? `<div class="aff-note">${item.note}</div>` : ''}
             </div>
-            <a class="aff-btn" href="${item.url}" target="_blank" rel="noopener sponsored">${item.cta || '바로가기 →'}</a>
+            <a class="aff-btn" href="${item.url}" target="_blank" rel="noopener sponsored nofollow">${item.cta || '바로가기 →'}</a>
           </div>`;
       };
-      renderAff('affSlotTemp', cfg.affiliates?.tradingView);
-      renderAff('affSlotPf', cfg.affiliates?.seekingAlpha);
-      renderAff('affSlotDiv', cfg.affiliates?.seekingAlpha);
-      renderAff('affSlotTax', cfg.affiliates?.coupangBook);
+      renderAff('affSlotTemp', cfg.affiliates?.tradingView || cfg.affiliates?.tradingview);
+      renderAff('affSlotPf', cfg.affiliates?.seekingAlpha || cfg.affiliates?.seekingalpha);
+      renderAff('affSlotDiv', cfg.affiliates?.seekingAlpha || cfg.affiliates?.seekingalpha);
+      renderAff('affSlotTax', cfg.affiliates?.coupangBook || cfg.affiliates?.books_tax);
     })();
   
 

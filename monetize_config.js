@@ -26,12 +26,22 @@ window.IB_MONETIZE = {
     formAction: "", // 스티비(Stibee) 또는 메일리(Mailiy) 구독 폼 URL 입력 시 자동 연동
     provider: "stibee"
   },
+  coupangBanner: {
+    enabled: true,
+    id: 1069414,
+    template: "carousel",
+    trackingCode: "AF3424710",
+    width: 680,
+    height: 140,
+    tsource: "",
+    notice: "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
+  },
   affiliates: {
     tradingview: {
       name: "TradingView 실시간 차트",
       badge: "공식 파트너 제휴",
       desc: "나스닥100 일목균형표·매물대·알림을 실시간으로 확인해 보세요. (제휴 링크를 통해 가입 시 운영자에게 소정의 수수료가 지급될 수 있습니다)",
-      url: "https://kr.tradingview.com/pricing/?share_your_love=YOUR_PARTNER_ID",
+      url: "https://kr.tradingview.com/pricing/",
       cta: "TradingView 무료로 시작하기 →"
     },
     seekingalpha: {
@@ -82,5 +92,64 @@ window.ibTrack = function(eventName, params) {
     window.gtag = window.gtag || function(){ window.dataLayer.push(arguments); };
     window.gtag("js", new Date());
     window.gtag("config", id);
+  } catch (_e) {}
+})();
+
+// 쿠팡 파트너스 다이나믹 배너 자동 마운트 (홈 + 계산기 6종 하단, 모바일 반응형 + document.write 안전 격리)
+(function() {
+  try {
+    if (window.__ibCoupangBannerBooted) return;
+    var cb = window.IB_MONETIZE && window.IB_MONETIZE.coupangBanner;
+    if (!cb || !cb.enabled || !cb.id || !cb.trackingCode) return;
+    var p = (window.location.pathname || "").toLowerCase();
+    if (p.indexOf("/links") !== -1 || p.indexOf("/privacy") !== -1 || p.indexOf("/about") !== -1) return;
+    window.__ibCoupangBannerBooted = true;
+
+    function mountCoupangBanner() {
+      if (document.getElementById("ibCoupangDynamicWrap")) return;
+      var footer = document.querySelector("footer");
+      if (!footer || !footer.parentNode) return;
+
+      var wrap = document.createElement("section");
+      wrap.id = "ibCoupangDynamicWrap";
+      wrap.setAttribute("aria-label", "추천 상품 배너");
+      wrap.style.cssText = "max-width:740px;margin:28px auto 12px;padding:16px 14px 12px;background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;text-align:center;box-sizing:border-box;overflow:hidden;";
+
+      var availW = Math.min(Number(cb.width) || 680, Math.max(300, Math.floor((window.innerWidth || 720) - 56)));
+      var h = Number(cb.height) || 140;
+
+      var iframe = document.createElement("iframe");
+      iframe.title = "쿠팡 파트너스 추천 상품";
+      iframe.width = String(availW);
+      iframe.height = String(h);
+      iframe.frameBorder = "0";
+      iframe.scrolling = "no";
+      iframe.loading = "lazy";
+      iframe.style.cssText = "border:0;max-width:100%;display:block;margin:0 auto;overflow:hidden;";
+
+      var cfgJson = JSON.stringify({
+        id: cb.id,
+        template: cb.template || "carousel",
+        trackingCode: cb.trackingCode,
+        width: String(availW),
+        height: String(h),
+        tsource: cb.tsource || ""
+      });
+      iframe.srcdoc = '<!doctype html><html><head><meta charset="utf-8"><base target="_blank"><style>html,body{margin:0;padding:0;overflow:hidden;background:transparent;display:flex;justify-content:center;align-items:center;}</style></head><body><script src="https://ads-partners.coupang.com/g.js"><\/script><script>new PartnersCoupang.G(' + cfgJson + ');<\/script></body></html>';
+
+      var note = document.createElement("p");
+      note.style.cssText = "margin:8px 0 0;font-size:11.5px;color:#64748b;line-height:1.45;";
+      note.textContent = cb.notice || "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.";
+
+      wrap.appendChild(iframe);
+      wrap.appendChild(note);
+      footer.parentNode.insertBefore(wrap, footer);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", mountCoupangBanner);
+    } else {
+      mountCoupangBanner();
+    }
   } catch (_e) {}
 })();
