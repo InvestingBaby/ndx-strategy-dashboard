@@ -713,6 +713,11 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="재테크베이비 | 나스닥 온도계 & 직장인 미국주식 투자 허브" />
   <meta property="og:description" content="오늘의 나스닥 공포탐욕지수·200일선·백테스트·양도세·월배당·ISA 절세 계산기 한눈에 보기" />
+  <meta property="og:site_name" content="재테크베이비" />
+  <meta property="og:url" content="https://investingbaby.com/" />
+  <meta property="og:image" content="https://investingbaby.com/assets/og.png" />
+  <link rel="canonical" href="https://investingbaby.com/" />
+  <link rel="alternate" type="application/rss+xml" title="재테크베이비 투자 허브" href="https://investingbaby.com/feed.xml" />
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">
   {
@@ -1500,7 +1505,7 @@
           <tbody>
             <tr><td><b>QQQ</b></td><td>미국 직투</td><td>0.20%</td><td>환노출</td><td>불가 (일반계좌)</td><td>압도적 유동성 · 단기/스윙</td></tr>
             <tr><td><b>QQQM</b></td><td>미국 직투</td><td>0.15%</td><td>환노출</td><td>불가 (일반계좌)</td><td>미국 직투 장기 적립식</td></tr>
-            <tr><td><b>TIGER 미국나스닥100</b></td><td>국내 상장</td><td>0.07%</td><td>환노출</td><td><b>가능 (절세)</b></td><td>ISA·연금저축 핵심 모으기</td></tr>
+            <tr><td><b>TIGER 미국나스닥100</b></td><td>국내 상장</td><td>0.0068%</td><td>환노출</td><td><b>가능 (절세)</b></td><td>ISA·연금저축 핵심 모으기</td></tr>
             <tr><td><b>KODEX 미국나스닥100</b></td><td>국내 상장</td><td>0.0062%</td><td>환노출</td><td><b>가능 (절세)</b></td><td>초저보수 장기 적립식</td></tr>
           </tbody>
         </table>
@@ -3211,15 +3216,16 @@
       const cfg = window.IB_MONETIZE || {};
 
       // 1) GA4
-      if (cfg.ga4Id && cfg.ga4Id.startsWith('G-')) {
+      const ga4Id = (cfg.ga4 && cfg.ga4.enabled && cfg.ga4.measurementId) || cfg.ga4Id || '';
+      if (ga4Id.startsWith('G-') && !ga4Id.includes('XXXX')) {
         const s = document.createElement('script');
         s.async = true;
-        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(cfg.ga4Id);
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ga4Id);
         document.head.appendChild(s);
         window.dataLayer = window.dataLayer || [];
         function gtag(){ window.dataLayer.push(arguments); }
         gtag('js', new Date());
-        gtag('config', cfg.ga4Id);
+        gtag('config', ga4Id);
       }
 
       // 2) AdSense (activates automatically once adsenseClient is set)

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026년 직장인 ISA · 연금저축 · 해외직투 절세 비교 계산기 | 재테크베이비 투자 허브</title>
+  <meta name="description" content="연봉 구간과 월 적립액을 입력하면 연금저축 세액공제(13.2%~16.5%), ISA 비과세·9.9% 분리과세, 일반 해외직투 22% 양도세의 장기 세후 차이를 비교합니다." />
+  <meta property="og:title" content="2026년 직장인 ISA · 연금저축 · 해외직투 절세 비교 계산기 | 재테크베이비" />
+  <meta property="og:description" content="연봉 구간과 월 적립액을 입력하면 연금저축 세액공제(13.2%~16.5%), ISA 비과세·9.9% 분리과세, 일반 해외직투 22% 양도세의 장기 세후 차이를 비교합니다." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2026년 직장인 ISA · 연금저축 · 해외직투 절세 비교 계산기",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "ko",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "description": "연봉 구간과 월 적립액을 입력하면 연금저축 세액공제(13.2%~16.5%), ISA 비과세·9.9% 분리과세, 일반 해외직투 22% 양도세의 장기 세후 차이를 비교합니다."
+  }
+  </script>
+  <style>
+    :root { --bg:#0b1120; --panel:#131c2e; --panel2:#1a263c; --line:#23324d; --line2:#33486b; --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --ok:#22c55e; --warn:#f59e0b; --bad:#f43f5e; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Malgun Gothic",sans-serif; line-height:1.65; }
+    .hdr { position:sticky; top:0; z-index:20; background:rgba(11,17,32,.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); padding:12px 16px; }
+    .hdr-in { max-width:960px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+    .brand { color:var(--text); text-decoration:none; font-weight:800; font-size:15px; }
+    .brand span { color:var(--accent); }
+    .nav-pills { display:flex; gap:6px; flex-wrap:wrap; }
+    .nav-pills a { padding:5px 10px; border-radius:999px; border:1px solid var(--line2); color:var(--text); text-decoration:none; font-size:12px; font-weight:600; white-space:nowrap; }
+    .nav-pills a.on { background:var(--accent); color:#0b1120; border-color:var(--accent); }
+    main { max-width:960px; margin:0 auto; padding:20px 16px 48px; }
+    .trust { font-size:12px; color:var(--muted); background:rgba(34,197,94,.08); border:1px solid rgba(34,197,94,.25); padding:8px 12px; border-radius:10px; margin-bottom:16px; }
+    h1 { font-size:24px; margin:0 0 8px; letter-spacing:-.4px; }
+    .lead { color:var(--muted); font-size:14.5px; margin:0 0 18px; }
+    .card { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:20px; margin-bottom:16px; }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    @media(max-width:680px){ .grid2 { grid-template-columns:1fr; } }
+    label { display:block; font-size:12.5px; color:var(--muted); margin-bottom:4px; font-weight:600; }
+    input, select { width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--line2); background:var(--bg); color:var(--text); font-size:14px; font-family:inherit; }
+    .res-box { margin-top:16px; padding:16px; border-radius:12px; background:var(--panel2); border:1px solid var(--accent); }
+    .big { font-size:28px; font-weight:900; color:var(--accent); }
+    .ad-slot { margin:24px 0; min-height:100px; border:1px dashed var(--line2); border-radius:12px; display:none; align-items:center; justify-content:center; color:var(--muted); font-size:12px; }
+    table { width:100%; border-collapse:collapse; font-size:13px; margin:10px 0; }
+    th, td { padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; }
+    th { color:var(--muted); font-weight:700; }
+    h2 { font-size:18px; margin:22px 0 8px; color:var(--accent); }
+    footer { max-width:960px; margin:0 auto; padding:18px 16px 36px; border-top:1px solid var(--line); font-size:12px; color:var(--muted); }
+    footer a { color:var(--accent); text-decoration:none; }
+  </style>
+<link rel="canonical" href="https://investingbaby.com/isa-pension/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="재테크베이비" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:url" content="https://investingbaby.com/isa-pension/" />
+  <meta property="og:image" content="https://investingbaby.com/assets/og-isa-pension.png" />
+  <script src="../monetize_config.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "재테크베이비 홈", "item": "https://investingbaby.com/"},
+      {"@type": "ListItem", "position": 2, "name": "ISA·연금저축·해외직투 절세 비교", "item": "https://investingbaby.com/isa-pension/"}
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="hdr">
+    <div class="hdr-in">
+      <a class="brand" href="../">📈 재테크베이비 <span>투자 허브</span></a>
+      <nav class="nav-pills">
+        <a href="../">전체 대시보드</a>
+        <a href="../fear-greed/" class="">공포탐욕</a>
+        <a href="../nasdaq-200ma/" class="">200일선</a>
+        <a href="../capital-gains-tax/" class="">양도세</a>
+        <a href="../dividend-calc/" class="">월배당</a>
+        <a href="../isa-pension/" class="on">ISA·연금</a>
+        <a href="../etf-compare/" class="">ETF 비교</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="trust">🛡️ <b>100% 브라우저 로컬 계산</b> · 입력값은 외부 서버에 저장되지 않습니다 · 과거 데이터 및 현행 세법 기준 참고용</div>
+    <h1>2026년 직장인 ISA · 연금저축 · 해외직투 절세 비교</h1>
+    <p class="lead">연봉 구간과 월 적립액을 입력하면 연금저축 세액공제(13.2%~16.5%), ISA 비과세·9.9% 분리과세, 일반 해외직투 22% 양도세의 장기 세후 차이를 비교합니다.</p>
+    
+        <div class="card">
+          <div class="grid2">
+            <div><label for="isSal">총급여 (연봉 구간)</label>
+              <select id="isSal"><option value="0.165">5,500만 원 이하 (세액공제 16.5%)</option><option value="0.132">5,500만 원 초과 (세액공제 13.2%)</option></select>
+            </div>
+            <div><label for="isMo">월 적립 투자금 (만 원)</label><input id="isMo" type="number" value="100" min="10" /></div>
+            <div><label for="isYr">투자 기간 (년)</label><input id="isYr" type="number" value="10" min="1" max="35" /></div>
+            <div><label for="isRet">연 기대수익률 (%)</label><input id="isRet" type="number" value="9" step="0.5" min="1" max="20" /></div>
+          </div>
+          <div class="res-box">
+            <div style="font-size:12.5px;color:var(--muted)">장기 세후 예상 자산 비교 (가정 수익률 기반 예시)</div>
+            <div class="big" id="isOut">계산 중...</div>
+            <div id="isDetail" style="font-size:13px;color:var(--muted);margin-top:6px"></div>
+          </div>
+        </div>
+    <div class="ad-slot" id="subAdSlot">AD SLOT</div>
+    <article class="card">
+      
+        <h2>직장인 절세 3대 계좌 핵심 비교표</h2>
+        <table>
+          <thead><tr><th>계좌</th><th>연 납입 한도</th><th>핵심 세제 혜택</th><th>주의사항</th></tr></thead>
+          <tbody>
+            <tr><td><b>중개형 ISA</b></td><td>연 2,000만 원 (총 1억)</td><td>순익 200만(서민형 400만) 비과세 · 초과 9.9% 분리과세</td><td>3년 의무보유 · 국내 상장 ETF만 가능</td></tr>
+            <tr><td><b>연금저축펀드</b></td><td>연 1,800만 원 (공제 600만)</td><td>연 최대 99만 원 세액공제 + 과세이연 + 연금소득세 3.3~5.5%</td><td>만 55세 이전 중도인출 시 16.5% 기타소득세</td></tr>
+            <tr><td><b>해외주식 일반계좌</b></td><td>제한 없음</td><td>미국 본토 개별주·QQQ·SCHD 직접 매수 · 연 250만 공제</td><td>초과 차익 22% 양도세 · 배당 15%</td></tr>
+          </tbody>
+        </table>
+        
+    </article>
+  
+  <section class="card" aria-label="핵심 시나리오 예시표">
+    <h2 style="margin-top:0">📊 2026년 기준 계좌별 세제 혜택·비과세·분리과세 비교표</h2>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>구분 / 조건</th><th>핵심 수치</th><th>해석 및 참고 기준</th></tr></thead>
+        <tbody><tr><td><b>중개형 ISA (일반형)</b></td><td>연 2,000만 / 총 1억 원</td><td>순이익 200만 원 비과세 + 초과분 9.9% 분리과세</td></tr>
+<tr><td><b>연금저축계좌</b></td><td>연 세액공제 최대 600만 원</td><td>연봉 5,500만 이하 16.5% / 초과 13.2% 공제, 과세이연</td></tr>
+<tr><td><b>일반 해외직투 계좌</b></td><td>납입 한도 없음</td><td>양도차익 연 250만 원 공제 후 22% 분리과세</td></tr></tbody>
+      </table>
+    </div>
+    <p style="font-size:12px;color:#94a3b8;margin-bottom:0">기준일: 2026-12-19 · 위 표는 이해를 돕기 위한 정적 예시 데이터이며 실제 세액·수익률은 환율·거래 수수료·개별 소득 요건에 따라 달라질 수 있습니다.</p>
+  </section>
+  <section class="card" aria-label="관련 해설 및 도구">
+    <h2 style="margin-top:0">🔗 함께 확인하면 좋은 해설 · 도구</h2>
+    <p style="margin:0 0 12px">
+      <a href="https://blog.naver.com/investingbaby?utm_source=investingbaby_site&utm_medium=tool_result&utm_campaign=isa-pension" target="_blank" rel="noopener"
+         onclick="if(window.ibTrack)ibTrack('blog_click',{tool:'isa-pension'});"
+         style="display:inline-block;padding:10px 14px;border-radius:10px;background:#0284c7;color:#fff;text-decoration:none;font-weight:700;font-size:13.5px">ISA 만기 연금전환 300만 원 공제 진실·비교 글 보기 →</a>
+    </p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:13px">
+      <a href="../capital-gains-tax/" style="padding:6px 12px;border:1px solid #33486b;border-radius:8px;color:#38bdf8;text-decoration:none">→ 미국주식 양도세</a>
+      <a href="../dividend-calc/" style="padding:6px 12px;border:1px solid #33486b;border-radius:8px;color:#38bdf8;text-decoration:none">→ 월배당 계산기</a>
+      <a href="../etf-compare/" style="padding:6px 12px;border:1px solid #33486b;border-radius:8px;color:#38bdf8;text-decoration:none">→ 나스닥 ETF 비교</a>
+      <a href="../about/" style="padding:6px 12px;border:1px solid #33486b;border-radius:8px;color:#94a3b8;text-decoration:none">운영자 · 데이터 출처</a>
+    </div>
+  </section>
+  <script>
+  document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('input, select').forEach(function(el) {
+      el.addEventListener('change', function() {
+        if (window.ibTrack) ibTrack('calc_submit', { tool: 'isa-pension' });
+      });
+    });
+  });
+  </script>
+</main>
+  <footer>
+    <p>※ 본 페이지는 공개 데이터와 공식에 기반한 정보 제공 목적이며 투자 권유가 아닙니다. 최종 투자·세무 판단은 본인 책임입니다.</p>
+    <p><a href="../">← 전체 대시보드</a> · <a href="../privacy.html">개인정보처리방침·면책고지</a> · <a href="https://blog.naver.com/investingbaby" target="_blank" rel="noopener">재테크베이비 네이버 블로그</a></p>
+  </footer>
+  
+  <script>
+  (() => {
+    if (window.IB_MONETIZE?.adsense?.enabled) {
+      const s = document.getElementById('subAdSlot'); if (s) s.style.display = 'flex';
+    }
+    
+        function calcIsa() {
+          const creditRate = Number(document.getElementById('isSal').value);
+          const mo = Math.max(1, Number(document.getElementById('isMo').value) || 0);
+          const yr = Math.max(1, Number(document.getElementById('isYr').value) || 1);
+          const r = (Number(document.getElementById('isRet').value) || 9) / 100 / 12;
+          const n = yr * 12;
+          const prin = mo * n;
+          const fv = mo * ((Math.pow(1 + r, n) - 1) / r);
+          const gain = Math.max(0, fv - prin);
+          const taxDirect = Math.max(0, gain - 250) * 0.22;
+          const taxIsa = Math.max(0, gain - 200) * 0.099;
+          const annualCredit = Math.min(mo * 12, 600) * creditRate;
+          const netDirect = fv - taxDirect;
+          const netIsa = fv - taxIsa;
+          const netPension = fv * (1 - 0.055) + annualCredit * yr;
+          document.getElementById('isOut').textContent = `ISA 약 ${Math.round(netIsa).toLocaleString()}만 원 vs 직투 약 ${Math.round(netDirect).toLocaleString()}만 원`;
+          document.getElementById('isDetail').textContent = `총 원금 ${prin.toLocaleString()}만 원 · 연금저축(세액공제 연 ${Math.round(annualCredit)}만 원 합산, 연금수령 5.5% 가정) 약 ${Math.round(netPension).toLocaleString()}만 원 · ISA 절세 우위 약 +${Math.round(netIsa - netDirect).toLocaleString()}만 원`;
+        }
+        ['isSal','isMo','isYr','isRet'].forEach(id => document.getElementById(id).addEventListener('input', calcIsa));
+        calcIsa();
+  })();
+  </script>
+</body>
+</html>
