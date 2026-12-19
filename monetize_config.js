@@ -6,6 +6,19 @@ window.IB_MONETIZE = {
   youtubeUrl: "https://www.youtube.com/@investingbaby",
   clipUrl: "https://clip.naver.com/@investingbaby",
   xUrl: "https://x.com/investingbaby",
+  blogRssUrl: "https://rss.blog.naver.com/investingbaby.xml",
+  youtubeShortsUrl: "https://www.youtube.com/@investingbaby/shorts",
+  latestBlogFallback: [
+    { date: "2026.12.19", tag: "NVDA", cat: "미국 개별주", title: "엔비디아(NVDA) 주가 전망 · 밸류에이션 & 200일선 핵심 체크", url: "https://blog.naver.com/investingbaby", accent: "#22c55e", metric: "200MA" },
+    { date: "2026.12.19", tag: "AMD", cat: "AI 반도체", title: "AMD 실적·AI 가속기 점유율 분석 및 분할 접근 구간 정리", url: "https://blog.naver.com/investingbaby", accent: "#60a5fa", metric: "PER" },
+    { date: "2026.12.19", tag: "AAPL", cat: "빅테크", title: "애플(AAPL) 현금흐름·자사주 매입과 현 주가 위치 점검", url: "https://blog.naver.com/investingbaby", accent: "#a78bfa", metric: "FCF" },
+    { date: "2026.12.18", tag: "MU", cat: "메모리", title: "마이크론(MU) HBM 사이클 체크 · 지금 사도 될까?", url: "https://blog.naver.com/investingbaby", accent: "#f59e0b", metric: "HBM" }
+  ],
+  latestShorts: [
+    { ticker: "NVDA", title: "엔비디아 지금 사면 안 되는 1가지 조건", date: "12.19", stat: "-2.9% vs 200MA", accent: "#22c55e", videoId: "", url: "https://www.youtube.com/@investingbaby/shorts" },
+    { ticker: "AMD", title: "AMD 30초 핵심 지표 & 무효화 라인", date: "12.19", stat: "AI GPU 체크", accent: "#60a5fa", videoId: "", url: "https://www.youtube.com/@investingbaby/shorts" },
+    { ticker: "AAPL", title: "애플 조정장 분할매수 기준선 30초 요약", date: "12.19", stat: "8단계 -2구간", accent: "#a78bfa", videoId: "", url: "https://www.youtube.com/@investingbaby/shorts" }
+  ],
   customDomain: "https://investingbaby.com", // 예: "https://investingbaby.kr" (도메인 연결 후 입력)
   ga4: {
     enabled: true,
@@ -113,14 +126,14 @@ window.ibTrack = function(eventName, params) {
       var wrap = document.createElement("section");
       wrap.id = "ibCoupangDynamicWrap";
       wrap.setAttribute("aria-label", "쿠팡 파트너스 추천 상품");
-      wrap.style.cssText = "max-width:740px;margin:28px auto 14px;padding:16px 14px 12px;background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;text-align:center;box-sizing:border-box;overflow:hidden;";
+      wrap.style.cssText = "max-width:740px;margin:28px auto 14px;padding:16px 14px 12px;background:#0d121a;border:1px solid #1e293b;border-radius:14px;text-align:center;box-sizing:border-box;overflow:hidden;";
 
       var slot = document.createElement("div");
       slot.id = "ibCoupangBannerSlot";
       slot.style.cssText = "min-height:140px;display:flex;justify-content:center;align-items:center;overflow:hidden;";
 
       var note = document.createElement("p");
-      note.style.cssText = "margin:10px 0 0;font-size:11.5px;color:#64748b;line-height:1.45;";
+      note.style.cssText = "margin:10px 0 0;font-size:11.5px;color:#94a3b8;line-height:1.45;";
       note.textContent = cb.notice || "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.";
 
       wrap.appendChild(slot);
