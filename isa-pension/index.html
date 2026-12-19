@@ -41,7 +41,7 @@
     .v9-nav-pill:hover { background:#131b26; border-color:#334155; color:#f8fafc; }
     .v9-nav-pill.active { background:rgba(56,189,248,.14); border-color:rgba(56,189,248,.55); color:#f8fafc; }
     .v9-nav-pill.active .ico { color:#38bdf8; opacity:1; }
-    .v9-dd-menu { display:none; position:absolute; top:calc(100% + 6px); left:0; min-width:210px; background:#0d121a; border:1px solid #2b3a50; border-radius:12px; padding:6px; box-shadow:0 16px 36px rgba(0,0,0,.55); z-index:60; }
+    .v9-dd-menu { display:none; position:absolute; top:calc(100% + 4px); left:0; min-width:210px; background:#0d121a; border:1px solid #2b3a50; border-radius:12px; padding:6px; box-shadow:0 16px 36px rgba(0,0,0,.55); z-index:60; }
     .v9-nav-item.has-dd:hover .v9-dd-menu, .v9-nav-item.has-dd:focus-within .v9-dd-menu { display:block; }
     .v9-dd-btn { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 10px; border-radius:8px; text-decoration:none; color:#e2e8f0; font-size:12.5px; font-weight:700; }
     .v9-dd-btn:hover { background:#162030; color:#fff; }
@@ -70,7 +70,32 @@
     footer { max-width:960px; margin:0 auto; padding:20px 16px 38px; border-top:1px solid #1e293b; font-size:12px; color:#94a3b8; }
     footer a { color:#38bdf8; text-decoration:none; }
     footer a:hover { text-decoration:underline; }
-</style>
+
+    .v9-dd-menu::before { content:""; position:absolute; top:-14px; left:-8px; right:-8px; height:16px; }
+    .v9-nav-item.open .v9-dd-menu { display:block; }
+    .v9-slot1-cta { margin:40px 0 20px; padding:18px 20px; border-radius:14px; background:#0d121a; border:1px solid #2b3a50; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+    .v9-slot1-badge { display:inline-block; font-size:11px; font-weight:800; color:#38bdf8; background:rgba(56,189,248,.12); border:1px solid rgba(56,189,248,.3); padding:3px 9px; border-radius:999px; margin-bottom:6px; }
+    .v9-slot1-title { font-size:15.5px; font-weight:800; color:#f8fafc; margin-bottom:4px; }
+    .v9-slot1-desc { font-size:13px; color:#94a3b8; line-height:1.55; max-width:620px; }
+    .v9-slot1-btn { display:inline-flex; align-items:center; gap:6px; padding:10px 16px; border-radius:10px; background:#0284c7; color:#ffffff !important; text-decoration:none !important; font-size:13px; font-weight:800; white-space:nowrap; transition:.15s; }
+    .v9-slot1-btn:hover { background:#0369a1; }
+    .v9-faq-card { background:#0d121a; border:1px solid #1e293b; border-radius:14px; padding:22px 20px; margin:20px 0; }
+    .v9-faq-card h2 { margin:0 0 12px; font-size:18px; color:#f8fafc; }
+    .v9-faq-card p { font-size:14px; color:#cbd5e1; line-height:1.75; margin:0 0 12px; }
+    .v9-faq-item { border-top:1px solid #1e293b; padding:12px 0; }
+    .v9-faq-item:first-of-type { border-top:0; padding-top:4px; }
+    .v9-faq-q { font-size:14.5px; font-weight:800; color:#e2e8f0; margin-bottom:6px; }
+    .v9-faq-a { font-size:13.5px; color:#94a3b8; line-height:1.7; margin:0; }
+    .v9-rel-sec { margin:24px 0 16px; }
+    .v9-rel-sec h2 { font-size:17px; color:#f8fafc; margin:0 0 12px; }
+    .v9-rel-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+    .v9-rel-card { display:block; padding:14px 15px; border-radius:12px; background:#0d121a; border:1px solid #1e293b; text-decoration:none !important; transition:.15s; }
+    .v9-rel-card:hover { border-color:#38bdf8; background:#111824; }
+    .v9-rel-t { font-size:14px; font-weight:800; color:#f8fafc; margin-bottom:4px; }
+    .v9-rel-d { font-size:12px; color:#94a3b8; line-height:1.45; }
+    .ad-slot { min-height:120px; }
+
+  </style>
 <link rel="canonical" href="https://investingbaby.com/isa-pension/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://investingbaby.com/isa-pension/" />
@@ -85,6 +110,38 @@
       {"@type": "ListItem", "position": 2, "name": "ISA·연금저축·해외직투 절세 비교", "item": "https://investingbaby.com/isa-pension/"}
     ]
   }
+  </script>
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "중개형 ISA와 연금저축펀드 중 무엇을 먼저 채우는 것이 유리한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "3년 의무보유 후 자금 인출 유연성이 필요하면 중개형 ISA를, 연말정산 세액공제(최대 16.5%)와 노후 장기 과세이연이 우선이라면 연금저축펀드(연 600만 원 한도)를 우선 활용하는 경우가 많습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ISA 계좌에서 미국 상장 ETF(QQQ, VOO)를 직접 매수할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "중개형 ISA에서는 해외 직접 상장 주식·ETF 매수가 불가하며, 한국 거래소에 상장된 미국지수 추종 ETF(TIGER·KODEX 미국S&P500, 미국나스닥100 등)로 투자해야 비과세·분리과세 혜택을 받을 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ISA 만기 자금을 연금계좌로 전환하면 추가 혜택이 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ISA 만기(3년 이상) 해지 후 60일 이내에 연금저축 또는 IRP로 이체하면 이체 금액의 10%(최대 300만 원)까지 추가 세액공제 혜택을 받을 수 있습니다."
+      }
+    }
+  ]
+}
   </script>
 </head>
 <body>
@@ -159,6 +216,14 @@
             <div id="isDetail" style="font-size:13px;color:var(--muted);margin-top:6px"></div>
           </div>
         </div>
+    <aside class="v9-slot1-cta" aria-label="추천 절세 도서 제휴 안내">
+      <div>
+        <span class="v9-slot1-badge">쿠팡 파트너스 · 절세 추천 도서</span>
+        <div class="v9-slot1-title">직장인 미국주식 절세 · 자산배분 필독서 모음</div>
+        <div class="v9-slot1-desc">양도소득세 손익통산, ISA·연금저축 계좌 활용, 배당 포트폴리오 설계를 체계적으로 정리한 베스트셀러 목록입니다. (이 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.)</div>
+      </div>
+      <a class="v9-slot1-btn" href="https://link.coupang.com/a/jB9Z64767M" target="_blank" rel="noopener sponsored nofollow">추천 도서 보기 →</a>
+    </aside>
     <div class="ad-slot" id="subAdSlot">AD SLOT</div>
     <article class="card">
       
@@ -210,11 +275,75 @@
   });
   </script>
 <div class="card"><h2>법령 출처 및 세제 혜택 기준 (2026년)</h2><p>중개형 ISA 비과세 한도(일반형 200만 원·서민형 400만 원, 초과분 9.9% 분리과세)는 <b>조세특례제한법 제91조의18</b>을, 연금저축·IRP 세액공제(총급여 5,500만 원 이하 16.5% / 초과 13.2%, 연금 수령 시 3.3%~5.5% 저율과세)는 <b>소득세법 제59조의3</b>을 기준으로 반영했습니다.</p></div>
+
+<section class="v9-faq-card">
+      <h2>직장인 3대 계좌(해외직투 vs 중개형 ISA vs 연금저축) 절세 비교 가이드</h2>
+      <p>미국 나스닥100이나 S&amp;P500에 장기 적립식 투자를 할 때 수익률만큼 큰 차이를 만드는 변수가 바로 <b>계좌 선택</b>입니다. 해외직투 일반 계좌는 연간 250만 원 기본공제 후 양도차익의 22%를 매년 정산하지만, <b>중개형 ISA</b>는 3년 의무보유 시 순이익 200만 원(서민형 400만 원)까지 비과세이고 초과분도 9.9% 분리과세로 끝납니다. <b>연금저축펀드</b>는 연 600만 원(IRP 합산 900만 원) 한도로 13.2%~16.5% 세액공제를 즉시 환급받고, 만 55세 이후 연금 수령 시 3.3%~5.5% 저율과세로 과세이연 복리 효과를 극대화합니다.</p>
+      <div class="v9-faq-item">
+        <div class="v9-faq-q">Q1. 직장인이라면 어떤 순서로 계좌를 채우는 게 유리할까요?</div>
+        <p class="v9-faq-a">일반적으로 ① 연금저축 600만 원(세액공제 한도) → ② 중개형 ISA 연 2,000만 원(3년 만기 후 연금전환 시 추가 300만 원 세액공제) → ③ 나머지 여유 자금은 해외직투(연 250만 원 비과세 활용) 순서가 가장 널리 쓰이는 절세 로드맵입니다.</p>
+      </div>
+      <div class="v9-faq-item">
+        <div class="v9-faq-q">Q2. ISA 만기 자금을 연금저축으로 옮기면 어떤 혜택이 있나요?</div>
+        <p class="v9-faq-a">ISA 의무가입기간(3년) 종료 후 만기 해지일로부터 60일 이내에 연금계좌로 이체하면, 이체 금액의 10%(최대 300만 원 한도)에 대해 추가 세액공제를 받을 수 있습니다. 기존 연 900만 원 한도와 별도로 적용됩니다.</p>
+      </div>
+      <div class="v9-faq-item">
+        <div class="v9-faq-q">Q3. 연금저축은 중도 해지하면 불이익이 큰가요?</div>
+        <p class="v9-faq-a">세액공제를 받은 납입금과 운용수익을 만 55세 이전에 일반 해지하면 16.5% 기타소득세가 부과됩니다. 따라서 3~5년 내 주택 자금 등 목돈이 필요할 수 있는 자금은 중도 인출(원금 한도)이 자유로운 중개형 ISA에 우선 배분하는 것이 안전합니다.</p>
+      </div>
+      <div class="v9-faq-item">
+        <div class="v9-faq-q">Q4. 서민형 ISA 가입 기준은 어떻게 되나요?</div>
+        <p class="v9-faq-a">직전 연도 총급여 5,000만 원 이하 근로소득자 또는 종합소득금액 3,800만 원 이하 사업자는 서민형 ISA로 전환할 수 있으며, 비과세 한도가 일반형 200만 원에서 400만 원으로 2배 확대됩니다.</p>
+      </div>
+    </section>
+<section class="v9-rel-sec" aria-label="연관 금융 계산기">
+      <h2>함께 쓰면 좋은 무료 미국주식 계산기</h2>
+      <div class="v9-rel-grid"><a class="v9-rel-card" href="../capital-gains-tax/"><div class="v9-rel-t">미국주식 양도소득세 계산기</div><div class="v9-rel-d">250만 원 공제 · 22% 세율 · 손익통산 절세액</div></a><a class="v9-rel-card" href="../dividend-calc/"><div class="v9-rel-t">미국주식 월배당 계산기</div><div class="v9-rel-d">15% 원천징수 · 세후 월 현금흐름 · 금융소득종합과세</div></a><a class="v9-rel-card" href="../etf-compare/"><div class="v9-rel-t">미국 ETF 보수·수익 비교</div><div class="v9-rel-d">QQQ vs QQQM vs 국내 상장 나스닥100 장기 복리</div></a><a class="v9-rel-card" href="../fear-greed/"><div class="v9-rel-t">미국 증시 공포·탐욕 지수</div><div class="v9-rel-d">CNN 7대 심리 지표 해석 및 역발상 분할매수 구간</div></a><a class="v9-rel-card" href="../nasdaq-200ma/"><div class="v9-rel-t">나스닥 200일선 이격도 전략</div><div class="v9-rel-d">장기 추세선 대비 과열·침체 진단 및 비중 조절</div></a><a class="v9-rel-card" href="../index.html"><div class="v9-rel-t">오늘의 미국 증시 온도계</div><div class="v9-rel-d">3대 게이지 · 일봉 캔들 · 8단계 매수전략 대시보드</div></a></div>
+    </section>
 </main>
-  <footer>
+  
+<section class="ib-nl-slot" id="toolNewsletterSlot" style="margin:24px 0;padding:20px 22px;background:#0d121a;border:1px solid #1e293b;border-radius:14px;">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+    <div style="flex:1 1 280px;">
+      <div style="font-size:12px;font-weight:700;color:#38bdf8;margin-bottom:4px;">📩 무료 주간 리포트 · 월요일 07:30</div>
+      <div style="font-size:16px;font-weight:800;color:#f1f5f9;">월요일 아침 미국증시 온도계 레터</div>
+      <div style="font-size:13px;color:#94a3b8;margin-top:4px;line-height:1.5;">공포탐욕지수·200일선 이격도·주요 세법 변경점을 1분 요약으로 받아보세요.</div>
+    </div>
+    <form class="ib-nl-form" style="display:flex;gap:8px;flex:1 1 260px;max-width:400px;" onsubmit="return window.ibSubmitNl(event, this)">
+      <input type="email" name="email" required placeholder="이메일 주소 입력 (예: you@email.com)" style="flex:1;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid #334155;background:#070a0f;color:#f1f5f9;font-size:13.5px;" />
+      <button type="submit" style="padding:10px 16px;border-radius:10px;border:0;background:#38bdf8;color:#070a0f;font-weight:800;font-size:13.5px;cursor:pointer;white-space:nowrap;">무료 신청</button>
+    </form>
+  </div>
+  <div class="ib-nl-msg" style="font-size:12px;color:#94a3b8;margin-top:8px;"></div>
+</section>
+<script>
+window.ibSubmitNl = window.ibSubmitNl || function(e, form) {
+  e.preventDefault();
+  var msg = form.parentNode.parentNode.querySelector('.ib-nl-msg');
+  var cfg = window.IB_MONETIZE && window.IB_MONETIZE.newsletter;
+  if (cfg && cfg.formAction) {
+    form.action = cfg.formAction;
+    form.method = 'POST';
+    form.target = '_blank';
+    form.submit();
+    if (window.ibTrack) window.ibTrack('newsletter_submit', { page: location.pathname });
+    if (msg) msg.textContent = '구독 확인 창이 열렸습니다. 이메일 인증을 완료해 주세요.';
+  } else {
+    if (msg) msg.textContent = '뉴스레터 정식 오픈 준비 중입니다. 오픈 즉시 네이버 블로그(@investingbaby)와 유튜브(@Invest_ing_Baby)에서 안내해 드립니다.';
+  }
+  return false;
+};
+</script>
+
+<section class="ib-source-box" style="margin:20px 0;padding:16px 20px;background:#0b111c;border:1px solid #1e293b;border-radius:12px;font-size:12.5px;color:#94a3b8;line-height:1.6;">
+  <strong style="color:#cbd5e1;">공식 출처 및 기준일</strong> · 조세특례제한법 제91조의18(중개형 ISA 비과세 일반형 200만 원·서민형 400만 원, 초과분 9.9% 분리과세), 소득세법 제59조의3(연금저축·IRP 세액공제 연 600만/900만 원, 총급여 5,500만 원 이하 16.5%·초과 13.2%) (기준일: 2026년 12월)<br />
+  본 계산기는 일반 정보 제공을 목적으로 하며, 개별 세무·투자 자문이 아닙니다. 실제 신고·투자 전 국세청 홈택스 및 금융기관 최신 공시를 확인하세요.
+</section>
+
+<footer>
     <p>※ 본 페이지는 공개 데이터와 공식에 기반한 정보 제공 목적이며 투자 권유가 아닙니다. 최종 투자·세무 판단은 본인 책임입니다.</p>
     <p><a href="../index.html">← 전체 대시보드</a> · <a href="../privacy.html">개인정보처리방침·면책고지</a> · <a href="https://blog.naver.com/investingbaby" target="_blank" rel="noopener">재테크베이비 네이버 블로그</a></p>
-  <p style="margin-top:8px;">공식 채널: <a href="https://blog.naver.com/investingbaby" target="_blank" rel="noopener">네이버 블로그</a> · <a href="https://www.youtube.com/@investingbaby" target="_blank" rel="noopener">유튜브</a> · <a href="https://clip.naver.com/@investingbaby" target="_blank" rel="noopener">네이버 클립</a> · <a href="https://x.com/investingbaby" target="_blank" rel="noopener">X(트위터)</a> · <a href="../about/">운영자 소개</a> · <a href="../privacy.html">개인정보처리방침</a></p>
+  <p style="margin-top:8px;">공식 채널: <a href="https://blog.naver.com/investingbaby" target="_blank" rel="noopener">네이버 블로그</a> · <a href="https://www.youtube.com/@Invest_ing_Baby" target="_blank" rel="noopener">유튜브</a> · <a href="https://clip.naver.com/@investingbaby" target="_blank" rel="noopener">네이버 클립</a> · <a href="https://x.com/investingbaby" target="_blank" rel="noopener">X(트위터)</a> · <a href="../about/">운영자 소개</a> · <a href="../privacy.html">개인정보처리방침</a></p>
 </footer>
   <script>
   (() => {
@@ -244,5 +373,27 @@
         calcIsa();
   })();
   </script>
+
+  <script>
+  (function(){
+    document.querySelectorAll('.v9-nav-item.has-dd').forEach(function(item){
+      var link = item.querySelector('.v9-nav-pill');
+      if (!link) return;
+      link.addEventListener('click', function(e){
+        if (window.innerWidth <= 980 && !item.classList.contains('open')) {
+          e.preventDefault();
+          document.querySelectorAll('.v9-nav-item.open').forEach(function(el){ el.classList.remove('open'); });
+          item.classList.add('open');
+        }
+      });
+    });
+    document.addEventListener('click', function(e){
+      if (!e.target.closest('.v9-nav-item')) {
+        document.querySelectorAll('.v9-nav-item.open').forEach(function(el){ el.classList.remove('open'); });
+      }
+    });
+  })();
+  </script>
+
 </body>
 </html>
