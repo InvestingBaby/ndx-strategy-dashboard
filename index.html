@@ -708,7 +708,466 @@
     }
     .v5-q-opt:hover { border-color:var(--accent); }
 
-  </style>
+
+  /* ================= v9 Institutional Dashboard UI (Clean, Pictograms, 8-Category Desaturated Nav) ================= */
+  :root {
+    --bg: #090c12;
+    --panel: #11151f;
+    --panel2: #161b28;
+    --panel3: #1d2436;
+    --line: rgba(255, 255, 255, 0.08);
+    --line2: rgba(255, 255, 255, 0.14);
+    --text: #f3f4f6;
+    --muted: #9ca3af;
+    --faint: #6b7280;
+    --accent: #3b82f6;
+    --accent-strong: #2563eb;
+    --accent-ink: #ffffff;
+    --ok: #22c55e;
+    --watch: #f59e0b;
+    --alert: #ef4444;
+    --fear2: #3b82f6;
+    --fear1: #60a5fa;
+    --neutral: #6b7280;
+    --greed1: #f59e0b;
+    --greed2: #ef4444;
+    --radius: 14px;
+    --shadow: none;
+  }
+  html.light {
+    --bg: #f8fafc;
+    --panel: #ffffff;
+    --panel2: #f1f5f9;
+    --panel3: #e2e8f0;
+    --line: #e2e8f0;
+    --line2: #cbd5e1;
+    --text: #0f172a;
+    --muted: #475569;
+    --faint: #94a3b8;
+    --accent: #2563eb;
+    --accent-strong: #1d4ed8;
+    --accent-ink: #ffffff;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+  }
+  body { background: var(--bg); color: var(--text); }
+  .ico { width: 15px; height: 15px; flex-shrink: 0; display: inline-block; vertical-align: -2px; }
+  .ico-lg { width: 20px; height: 20px; }
+
+  /* Header */
+  header.hdr {
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
+    border-bottom: 1px solid var(--line);
+  }
+  .hdr-top { max-width: 1260px; padding: 11px 20px; gap: 12px; flex-wrap: nowrap; }
+  .brand { gap: 10px; flex-shrink: 0; }
+  .brand-logo {
+    width: 28px; height: 28px; border-radius: 8px;
+    background: linear-gradient(135deg, #2563eb, #10b981);
+    box-shadow: none;
+  }
+  .brand-txt { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
+  .brand-main { font-size: 15.5px; font-weight: 800; color: #ffffff; letter-spacing: -0.3px; }
+  html.light .brand-main { color: #0f172a; }
+  .brand-sep { color: var(--line2); font-weight: 400; font-size: 13px; }
+  .brand-sub { font-size: 13px; font-weight: 500; color: var(--muted); opacity: 0.78; }
+
+  .hdr-meta { font-size: 11.5px; color: var(--faint); gap: 8px; white-space: nowrap; }
+  .hdr-meta strong { color: var(--muted); font-weight: 600; }
+  .hdr-right { margin-left: auto; display: flex; align-items: center; gap: 7px; overflow: visible !important; }
+  .hdr-right .btn {
+    background: transparent; border: 1px solid var(--line2); border-radius: 8px;
+    padding: 5px 10px; font-size: 12px; font-weight: 600; color: var(--text);
+  }
+  .hdr-right .btn:hover { background: var(--panel2); border-color: var(--line2); color: var(--text); }
+
+  /* Top-Right Live Search Box */
+  .v9-search-wrap { position: relative; width: 220px; flex-shrink: 0; }
+  .v9-search-inp {
+    width: 100%; padding: 6px 10px 6px 30px; border-radius: 8px;
+    border: 1px solid var(--line2); background: var(--panel); color: var(--text);
+    font-size: 12.5px; font-family: inherit; transition: border-color .15s, width .15s;
+  }
+  .v9-search-inp::placeholder { color: var(--faint); }
+  .v9-search-inp:focus { outline: none; border-color: var(--accent); background: var(--panel2); }
+  .v9-search-ico {
+    position: absolute; left: 9px; top: 50%; transform: translateY(-50%);
+    color: var(--faint); pointer-events: none; display: flex;
+  }
+  .v9-search-pop {
+    position: absolute; top: calc(100% + 6px); right: 0; width: 320px; max-width: 90vw;
+    background: var(--panel); border: 1px solid var(--line2); border-radius: 12px;
+    padding: 6px; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    display: none; flex-direction: column; gap: 3px; z-index: 120;
+    max-height: 360px; overflow-y: auto;
+  }
+  .v9-search-pop.open { display: flex; }
+  .v9-sr-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 8px 10px; border-radius: 8px; border: none; background: transparent;
+    color: var(--text); text-align: left; cursor: pointer; font-family: inherit;
+    font-size: 12.5px; transition: background .12s;
+  }
+  .v9-sr-item:hover { background: var(--panel2); }
+  .v9-sr-cat { font-size: 10.5px; color: var(--faint); padding: 2px 6px; border-radius: 5px; background: var(--panel2); border: 1px solid var(--line); white-space: nowrap; }
+
+  /* 8-Category Desaturated Soft-Tinted Nav Bar */
+  .v9-nav-bar {
+    max-width: 1260px; margin: 0 auto; padding: 2px 20px 10px;
+    display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px;
+  }
+  .v9-nav-pill {
+    --pill-bg: rgba(148, 163, 184, 0.08);
+    --pill-bd: rgba(148, 163, 184, 0.16);
+    --pill-fg: #cbd5e1;
+    border: 1px solid var(--pill-bd);
+    background: var(--pill-bg);
+    color: var(--pill-fg);
+    border-radius: 9px; padding: 7px 8px;
+    font-size: 12.5px; font-weight: 700; font-family: inherit;
+    cursor: pointer; white-space: nowrap;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    transition: all .15s ease;
+  }
+  .v9-nav-pill:hover { filter: brightness(1.18); border-color: color-mix(in srgb, var(--pill-fg) 45%, transparent); }
+  .v9-nav-pill.active {
+    background: var(--text); color: var(--bg); border-color: var(--text);
+  }
+  /* Subtle desaturated tones (muted saturation & low brightness) */
+  .v9-nav-pill.c1 { --pill-bg: rgba(96, 130, 182, 0.11); --pill-bd: rgba(96, 130, 182, 0.22); --pill-fg: #93b4dc; }
+  .v9-nav-pill.c2 { --pill-bg: rgba(114, 122, 186, 0.11); --pill-bd: rgba(114, 122, 186, 0.22); --pill-fg: #a5ace0; }
+  .v9-nav-pill.c3 { --pill-bg: rgba(78, 152, 148, 0.11); --pill-bd: rgba(78, 152, 148, 0.22); --pill-fg: #87c8c4; }
+  .v9-nav-pill.c4 { --pill-bg: rgba(138, 118, 174, 0.11); --pill-bd: rgba(138, 118, 174, 0.22); --pill-fg: #b9a7db; }
+  .v9-nav-pill.c5 { --pill-bg: rgba(176, 142, 86, 0.11); --pill-bd: rgba(176, 142, 86, 0.22); --pill-fg: #d6b984; }
+  .v9-nav-pill.c6 { --pill-bg: rgba(84, 148, 118, 0.11); --pill-bd: rgba(84, 148, 118, 0.22); --pill-fg: #8fc9ac; }
+  .v9-nav-pill.c7 { --pill-bg: rgba(82, 140, 168, 0.11); --pill-bd: rgba(82, 140, 168, 0.22); --pill-fg: #8ec0d8; }
+  .v9-nav-pill.c8 { --pill-bg: rgba(168, 108, 120, 0.11); --pill-bd: rgba(168, 108, 120, 0.22); --pill-fg: #d49ba6; }
+  html.light .v9-nav-pill { color: #334155; }
+  html.light .v9-nav-pill.active { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+
+  .sub-tab-wrap { background: transparent; border-bottom: 1px solid var(--line); }
+  .sub-tab-bar { max-width: 1260px; padding: 6px 20px 8px; gap: 6px; }
+  .sub-pill {
+    border: 1px solid transparent; background: transparent; color: var(--muted);
+    border-radius: 8px; padding: 4px 11px; font-size: 12px; font-weight: 600;
+  }
+  .sub-pill.active { background: var(--panel2); color: var(--text); border-color: var(--line2); }
+  .ticker-strip-wrap { display: none; }
+
+  .container { max-width: 1260px; padding: 22px 20px 44px; }
+
+  /* Section Title with Pictogram */
+  .v9-head {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap; margin-bottom: 16px;
+  }
+  .v9-h1-row { display: flex; align-items: center; gap: 10px; }
+  .v9-ico-box {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: var(--panel2); border: 1px solid var(--line2);
+    display: grid; place-items: center; color: var(--accent); flex-shrink: 0;
+  }
+  .v9-ico-box.sm { width: 26px; height: 26px; border-radius: 7px; }
+  .v9-h1 { margin: 0; font-size: 23px; font-weight: 800; letter-spacing: -0.5px; color: var(--text); }
+  .v9-sub { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  .v9-head-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .v9-ghost-btn {
+    border: 1px solid var(--line2); background: var(--panel); color: var(--muted);
+    border-radius: 8px; padding: 6px 11px; font-size: 12px; font-weight: 600;
+    cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 6px;
+    transition: all .15s;
+  }
+  .v9-ghost-btn:hover { color: var(--text); border-color: var(--accent); }
+
+  /* 3-Gauge Top Bento (Balanced 3 Thermometers!) */
+  .v9-gauges-3 {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px; margin-bottom: 16px;
+  }
+  .v9-card {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 14px; padding: 18px 18px 16px; min-width: 0;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .v9-card-title {
+    font-size: 13.5px; font-weight: 700; color: var(--text);
+    text-align: center; margin-bottom: 4px;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .v9-card .gauge { height: 136px; }
+  .v9-card .gauge-val { font-size: 36px; font-weight: 800; letter-spacing: -1px; margin-top: 2px; text-align: center; line-height: 1.1; }
+  .v9-card .gauge-lbl {
+    display: inline-flex; margin: 6px auto 0; padding: 2px 10px;
+    border-radius: 999px; font-size: 12px; font-weight: 700;
+    background: transparent; border: none;
+  }
+  .v9-card .chips { margin-top: 14px; gap: 6px; }
+  .v9-card .chip {
+    background: var(--panel2); border: 1px solid var(--line);
+    border-radius: 8px; padding: 7px 4px; font-size: 10.5px; color: var(--faint);
+  }
+  .v9-card .chip b { font-size: 12.5px; color: var(--text); margin-top: 3px; }
+  .v9-card-foot { text-align: center; font-size: 11px; color: var(--faint); margin-top: 10px; }
+
+  /* Redesigned Executive Summary BELOW the 3 Gauges (Structured 4-Zone Grid, NOT a text wall!) */
+  .v9-summary-panel {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 14px; padding: 16px 18px; margin-bottom: 22px;
+  }
+  .v9-sum-top {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap; padding-bottom: 12px; margin-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .v9-sum-head { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 800; color: var(--text); }
+  .v9-sum-date { font-size: 11.5px; color: var(--faint); font-weight: 500; }
+  .v9-sum-grid {
+    display: grid; grid-template-columns: 1.25fr 1fr 1fr 1.25fr; gap: 12px;
+  }
+  .v9-sum-cell {
+    background: var(--panel2); border: 1px solid var(--line);
+    border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .v9-sum-cell.verdict { border-left: 3px solid var(--accent); }
+  .v9-sum-k { font-size: 11px; font-weight: 700; color: var(--faint); text-transform: uppercase; letter-spacing: 0.3px; }
+  .v9-sum-v { font-size: 16.5px; font-weight: 800; color: var(--text); margin: 5px 0 4px; letter-spacing: -0.3px; line-height: 1.3; }
+  .v9-sum-d { font-size: 12px; color: var(--muted); line-height: 1.45; }
+  .v9-stress-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+  .v9-sp {
+    font-size: 11px; font-weight: 700; padding: 3px 7px; border-radius: 6px;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .v9-sp.alert { background: rgba(239,68,68,0.16); color: #f87171; }
+  .v9-sp.watch { background: rgba(245,158,11,0.16); color: #fbbf24; }
+  .v9-sp.ok { background: rgba(34,197,94,0.14); color: #4ade80; }
+
+  /* live3x-style 4-Col Sparkline Grid */
+  .v9-sec-row {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; margin: 22px 0 12px; flex-wrap: wrap;
+  }
+  .v9-sec-title { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 15.5px; font-weight: 800; color: var(--text); }
+  .v9-sec-meta { font-size: 12px; color: var(--faint); }
+  .v9-live-grid {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px; margin-bottom: 22px;
+  }
+  .lv-card {
+    position: relative; overflow: hidden;
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 13px; padding: 15px 16px 13px; min-height: 134px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    transition: border-color .15s ease;
+  }
+  .lv-card:hover { border-color: var(--line2); }
+  .lv-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; position: relative; z-index: 2; }
+  .lv-tk { font-size: 14px; font-weight: 800; color: var(--text); }
+  .lv-tag { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 5px; background: var(--panel2); border: 1px solid var(--line); color: var(--muted); }
+  .lv-nm { font-size: 11.5px; color: var(--faint); margin-top: 2px; position: relative; z-index: 2; }
+  .lv-mid { margin: 10px 0 4px; position: relative; z-index: 2; }
+  .lv-val { font-size: 24px; font-weight: 800; letter-spacing: -0.6px; color: var(--text); line-height: 1.15; }
+  .lv-unit { font-size: 11px; font-weight: 600; color: var(--faint); margin-left: 4px; }
+  .lv-chg { font-size: 12px; font-weight: 700; margin-top: 3px; display: flex; align-items: center; gap: 6px; }
+  .lv-chg span { font-weight: 500; color: var(--faint); font-size: 11px; }
+  .lv-foot { font-size: 10.5px; color: var(--faint); margin-top: 8px; position: relative; z-index: 2; }
+  .lv-spark { position: absolute; left: 0; right: 0; bottom: 0; height: 64px; width: 100%; pointer-events: none; z-index: 1; opacity: 0.72; }
+
+  /* Trend Chart Card */
+  .v9-chart-card {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 14px; padding: 18px 20px; margin-bottom: 22px;
+  }
+  .v9-chart-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+
+  /* Creator Content Rail with VISIBLE Thumbnails (Blog 16:10 + Shorts 9:16) */
+  .v9-creator-grid {
+    display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 14px; margin-bottom: 22px;
+  }
+  .v9-feed-card {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 14px; padding: 16px 18px;
+  }
+  .v9-feed-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 8px; }
+  .v9-feed-title { font-size: 14px; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 8px; }
+  .v9-feed-more { font-size: 12px; font-weight: 600; color: var(--muted); text-decoration: none; }
+  .v9-feed-more:hover { color: var(--text); }
+
+  .v9-blog-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .v9-blog-card {
+    background: var(--panel2); border: 1px solid var(--line); border-radius: 10px;
+    overflow: hidden; text-decoration: none; color: var(--text);
+    display: flex; flex-direction: column; transition: transform .15s, border-color .15s;
+  }
+  .v9-blog-card:hover { transform: translateY(-2px); border-color: var(--line2); }
+  .v9-blog-thumb {
+    width: 100%; aspect-ratio: 16 / 9; background: #0d1320; position: relative; overflow: hidden;
+  }
+  .v9-blog-thumb img, .v9-blog-thumb svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .v9-blog-body { padding: 9px 11px 11px; }
+  .v9-blog-meta { display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; color: var(--faint); margin-bottom: 4px; }
+  .v9-blog-cat { font-weight: 700; color: #93b4dc; }
+  .v9-blog-ttl {
+    font-size: 12.5px; font-weight: 700; line-height: 1.4;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+
+  .v9-shorts-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .v9-short-card {
+    position: relative; aspect-ratio: 9 / 15; border-radius: 11px; overflow: hidden;
+    background: #0d1320; border: 1px solid var(--line); text-decoration: none; color: #f3f4f6;
+    display: flex; flex-direction: column; justify-content: space-between;
+    transition: transform .15s, border-color .15s;
+  }
+  .v9-short-card:hover { transform: translateY(-2px); border-color: var(--line2); }
+  .v9-short-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .v9-short-overlay {
+    position: relative; z-index: 2; height: 100%; padding: 10px;
+    background: linear-gradient(180deg, rgba(9,12,18,0.35) 0%, rgba(9,12,18,0.1) 42%, rgba(9,12,18,0.92) 100%);
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .v9-short-top { display: flex; justify-content: space-between; align-items: center; }
+  .v9-short-tk { font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 5px; background: rgba(239,68,68,0.88); color: #fff; }
+  .v9-short-play { width: 24px; height: 24px; border-radius: 50%; background: rgba(255,255,255,0.18); backdrop-filter: blur(4px); display: grid; place-items: center; font-size: 9px; color: #fff; }
+  .v9-short-ttl { font-size: 12px; font-weight: 700; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .v9-short-dt { font-size: 10px; color: #cbd5e1; margin-top: 4px; }
+
+  /* Bottom Glossary / Footnotes Section */
+  .v9-glossary {
+    max-width: 1260px; margin: 14px auto 0; padding: 0 20px;
+  }
+  .v9-gloss-card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .v9-gloss-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 14px; flex-wrap: wrap;
+  }
+  .v9-gloss-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 18px;
+  }
+  .v9-gloss-item {
+    padding: 9px 12px; border-radius: 9px; background: var(--panel2); border: 1px solid var(--line);
+    scroll-margin-top: 110px;
+  }
+  .v9-gloss-item dt { font-size: 12.5px; font-weight: 800; color: var(--text); margin-bottom: 3px; display: flex; align-items: center; gap: 6px; }
+  .v9-gloss-num { font-size: 10.5px; color: var(--accent); font-weight: 800; }
+  .v9-gloss-item dd { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.55; }
+  .fn-ref { color: var(--accent); font-size: 10.5px; font-weight: 700; text-decoration: none; margin-left: 2px; vertical-align: super; }
+  .fn-ref:hover { text-decoration: underline; }
+
+  /* Remove Newsletter + Cluttered Legacy Global Blocks completely */
+  .v5-newsletter, #newsletterBox, .v5-grid-2, .v5-aff-bar, .seo-guide, .v5-seo-links { display: none !important; }
+
+  @media (max-width: 1100px) {
+    .v9-nav-bar { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .v9-sum-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .v9-live-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .v9-creator-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 760px) {
+    .v9-gauges-3 { grid-template-columns: 1fr; }
+    .v9-sum-grid { grid-template-columns: 1fr; }
+    .v9-gloss-grid { grid-template-columns: 1fr; }
+    .v9-search-wrap { width: 150px; }
+    .hdr-meta { display: none; }
+    .v9-blog-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .v9-nav-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .v9-live-grid { grid-template-columns: 1fr; }
+  }
+
+  
+/* === v9.2 Unified 8-Category Dropdowns & Calculator Layout === */
+.v9-nav-bar { overflow: visible !important; flex-wrap: wrap; }
+.v9-nav-item { position: relative; display: inline-flex; align-items: center; }
+.v9-nav-pill .caret { width: 12px; height: 12px; opacity: 0.65; margin-left: 1px; transition: transform .15s; }
+.v9-nav-item.open .v9-nav-pill .caret,
+.v9-nav-item:hover .v9-nav-pill .caret { transform: rotate(180deg); opacity: 0.95; }
+.v9-dd-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 224px;
+  background: #0d121a;
+  border: 1px solid rgba(255,255,255,0.11);
+  border-radius: 12px;
+  padding: 6px;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.55);
+  z-index: 120;
+}
+.v9-nav-item:hover .v9-dd-menu,
+.v9-nav-item.open .v9-dd-menu { display: flex; flex-direction: column; gap: 2px; }
+.v9-dd-btn {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  width: 100%; padding: 8px 10px; border: 0; border-radius: 8px;
+  background: transparent; color: #cbd5e1; font-size: 12.5px; font-weight: 600;
+  text-align: left; cursor: pointer; font-family: inherit;
+}
+.v9-dd-btn:hover { background: rgba(255,255,255,0.06); color: #ffffff; }
+.v9-dd-sub { font-size: 10.5px; color: #64748b; font-weight: 500; }
+
+/* Unified calculator card & input tokens across ALL tabs */
+.tab-pane .sec-card {
+  background: #0d121a !important;
+  border: 1px solid rgba(255,255,255,0.07) !important;
+  border-radius: 14px !important;
+  padding: 20px !important;
+  margin-bottom: 16px !important;
+  box-shadow: none !important;
+}
+.tab-pane .sec-title {
+  display: flex; align-items: center; gap: 9px;
+  font-size: 16px !important; font-weight: 800 !important; color: #f8fafc !important;
+  letter-spacing: -0.02em;
+}
+.tab-pane .sec-sub { color: #8b9bb4 !important; font-size: 12.5px !important; }
+.tab-pane .card {
+  background: #111824 !important;
+  border: 1px solid rgba(255,255,255,0.07) !important;
+  border-radius: 12px !important;
+}
+.tax-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+.tax-field { display: flex; flex-direction: column; gap: 5px; }
+.tax-field label { font-size: 11.5px; font-weight: 700; color: #94a3b8; }
+.tax-field input {
+  background: #090d14; border: 1px solid rgba(255,255,255,0.12); border-radius: 9px;
+  padding: 9px 11px; color: #f8fafc; font-size: 14px; font-weight: 700;
+  font-variant-numeric: tabular-nums; outline: none;
+}
+.tax-field input:focus { border-color: rgba(122,162,216,0.7); }
+.tax-kpi-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.tax-kpi { background: #111824; border: 1px solid rgba(255,255,255,0.07); border-radius: 11px; padding: 12px 14px; }
+.tax-kpi .k-lbl { font-size: 11px; color: #8b9bb4; font-weight: 600; margin-bottom: 4px; }
+.tax-kpi .k-val { font-size: 19px; font-weight: 800; color: #f8fafc; font-variant-numeric: tabular-nums; }
+.tax-kpi .k-sub { font-size: 11px; color: #64748b; margin-top: 3px; }
+.tax-tip { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: rgba(122,162,216,0.07); border: 1px solid rgba(122,162,216,0.2); font-size: 12.5px; color: #cbd5e1; line-height: 1.6; }
+
+/* Clean understated SEO URL footer strip */
+.v5-seo-links {
+  background: #0b1017 !important;
+  border: 1px solid rgba(255,255,255,0.06) !important;
+  border-radius: 12px !important;
+  padding: 14px 16px !important;
+  margin-top: 14px !important;
+}
+.v5-seo-pill {
+  background: rgba(255,255,255,0.03) !important;
+  border: 1px solid rgba(255,255,255,0.08) !important;
+  color: #94a3b8 !important;
+  font-size: 11.5px !important;
+  padding: 5px 10px !important;
+  border-radius: 8px !important;
+}
+.v5-seo-pill:hover { color: #f8fafc !important; border-color: rgba(255,255,255,0.18) !important; }
+@media (max-width: 760px) {
+  .tax-grid { grid-template-columns: 1fr; }
+  .tax-kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+</style>
   <meta name="description" content="2026년 나스닥100 공포탐욕지수·200일선 이격도·과거 백테스트·8단계 전략·미국주식 양도세·월배당·ISA 절세 계산기를 로그인 없이 무료로 제공하는 재테크베이비 투자 허브입니다." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="재테크베이비 | 나스닥 온도계 & 직장인 미국주식 투자 허브" />
@@ -719,8 +1178,8 @@
   <link rel="alternate" type="application/rss+xml" title="재테크베이비 투자 허브" href="https://investingbaby.com/feed.xml" />
   <meta property="og:url" content="https://investingbaby.com/" />
   <meta property="og:image" content="https://investingbaby.com/assets/og.png" />
-  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://investingbaby.com/assets/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -729,20 +1188,7 @@
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "Web",
     "inLanguage": "ko",
-    "url": "https://investingbaby.com/",
-    "image": "https://investingbaby.com/assets/og.png",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
-    "publisher": {
-      "@type": "Organization",
-      "name": "재테크베이비",
-      "url": "https://investingbaby.com/",
-      "sameAs": [
-        "https://blog.naver.com/investingbaby",
-        "https://www.youtube.com/@investingbaby",
-        "https://clip.naver.com/@investingbaby",
-        "https://x.com/investingbaby"
-      ]
-    },
     "description": "나스닥100 시장 온도계, 공포탐욕지수, 과거 백테스트, 8단계 분할 전략, 미국주식 양도세·월배당·ISA 절세 계산기"
   }
   </script>
@@ -775,64 +1221,73 @@
     <div class="hdr-top">
       <a class="brand" href="javascript:void(0)" onclick="switchTab('tab-temp');return false;">
         <div class="brand-logo" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0b1120" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
         </div>
-        <div>
-          <b>재테크베이비</b> <span>| 미국주식 투자 허브</span>
+        <div class="brand-txt">
+          <span class="brand-main">미국증시 투자 허브</span>
+          <span class="brand-sep">|</span>
+          <span class="brand-sub">재테크베이비</span>
         </div>
       </a>
       <div class="hdr-meta">
-        <span>기준일 <strong id="hBase">-</strong></span>
-        <span>업데이트 <strong id="hUpdated">-</strong></span>
-        <span>다음 <strong id="hCountdown">-</strong></span>
-        <span id="hBadges"></span>
+        <span>기준 <strong id="hBase">-</strong></span>
+        <span style="display:none"><strong id="hUpdated">-</strong><strong id="hCountdown">-</strong><span id="hBadges"></span></span>
       </div>
       <div class="hdr-right">
-        <span class="pill-live" id="dataStatus"><i></i> LIVE</span>
-        <button class="btn" id="btnTheme" type="button">🌗 <span id="themeLabel">라이트</span></button>
-        <button class="btn" id="btnSettings" type="button">⚙︎ 설정</button>
+        <div class="v9-search-wrap">
+          <span class="v9-search-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+          <input id="v9SearchInp" class="v9-search-inp" type="search" placeholder="지표 · 계산기 · 용어 검색" autocomplete="off" aria-label="사이트 검색" />
+          <div id="v9SearchPop" class="v9-search-pop" role="listbox"></div>
+        </div>
+        <span class="pill-live" id="dataStatus" style="display:none"><i></i> LIVE</span>
+        <button class="btn" id="btnTheme" type="button"><span id="themeLabel">라이트</span></button>
+        <button class="btn" id="btnSettings" type="button">설정</button>
         <button class="btn" id="btnRefresh" type="button" title="새로고침">↻</button>
-        <button class="btn primary" id="btnShare" type="button">🔗 공유</button>
+        <button class="btn" id="btnShare" type="button">공유</button>
       </div>
     </div>
 
-    <!-- 4-Group Clean Dropdown Navigation -->
-    <nav class="nav-groups-wrap" aria-label="메인 카테고리">
-      <div class="nav-group">
-        <button class="nav-group-btn active" data-group="grp-market" type="button">🌡️ 시장 진단 <span class="caret">▾</span></button>
-        <div class="nav-dropdown">
-          <button class="dd-item active" data-tab="tab-temp" type="button">🌡️ 오늘의 결론 · 온도계</button>
-          <button class="dd-item" data-tab="tab-macro" type="button">📊 밸류 · 심리 · 신용</button>
-          <button class="dd-item" data-tab="tab-chart" type="button">📈 추세 · 일목 · 매물대</button>
+    <!-- 8-Category Desaturated Soft-Tint Navigation with Vector Pictograms -->
+    <nav class="v9-nav-bar" aria-label="8대 카테고리 메뉴">
+      <div class="v9-nav-item">
+        <button class="v9-nav-pill c1 active" data-v9tab="tab-temp" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="M2 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M12 12 16 8"/><path d="M5.6 18.4A9 9 0 1 1 18.4 18.4"/></svg><span>시장 온도</span></button>
+      </div>
+      <div class="v9-nav-item">
+        <button class="v9-nav-pill c2" data-v9tab="tab-macro" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7" rx="1"/><rect x="12" y="6" width="3" height="11" rx="1"/><rect x="17" y="13" width="3" height="4" rx="1"/></svg><span>밸류·심리</span></button>
+      </div>
+      <div class="v9-nav-item">
+        <button class="v9-nav-pill c3" data-v9tab="tab-chart" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>추세·차트</span></button>
+      </div>
+      <div class="v9-nav-item">
+        <button class="v9-nav-pill c4" data-v9tab="tab-strategy" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/></svg><span>전략·백테스트</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="v9-dd-menu">
+          <button class="v9-dd-btn" type="button" onclick="v9Jump('tab-strategy')"><span>8단계 대응 전략</span><span class="v9-dd-sub">구간별 비중</span></button>
+          <button class="v9-dd-btn" type="button" onclick="v9Jump('tab-bt')"><span>적립식·전략 백테스트</span><span class="v9-dd-sub">수익률 검증</span></button>
+          <button class="v9-dd-btn" type="button" onclick="v9Jump('tab-pf')"><span>포트폴리오 · ETF 비교</span><span class="v9-dd-sub">CAGR·MDD</span></button>
         </div>
       </div>
-
-      <div class="nav-group">
-        <button class="nav-group-btn" data-group="grp-strategy" type="button">📊 전략 · 백테스트 <span class="caret">▾</span></button>
-        <div class="nav-dropdown">
-          <button class="dd-item" data-tab="tab-bt" type="button">⏳ 과거 백테스트 (지금 샀다면?)</button>
-          <button class="dd-item" data-tab="tab-strategy" type="button">🪜 8단계 전략 · 적립식</button>
-          <button class="dd-item" data-tab="tab-pf" type="button">⚖️ 포트폴리오 · 리밸런싱</button>
+      <div class="v9-nav-item">
+        <button class="v9-nav-pill c5" data-v9tab="tab-tax" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg><span>양도세 계산기</span></button>
+      </div>
+      <div class="v9-nav-item">
+        <button class="v9-nav-pill c6" data-v9tab="tab-div" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M15 9.5c0-1.1-1.3-2-3-2s-3 .9-3 2 1.3 2 3 2 3 .9 3 2-1.3 2-3 2-3-.9-3-2"/></svg><span>월배당 계산기</span></button>
+      </div>
+      <div class="v9-nav-item">
+        <button class="v9-nav-pill c7" data-v9tab="tab-worker" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8"/><path d="M8 11h2"/><path d="M14 11h2"/><path d="M8 15h2"/><path d="M14 15h2"/></svg><span>직장인 계산기</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="v9-dd-menu">
+          <button class="v9-dd-btn" type="button" onclick="v9Jump('tab-worker','wk-isa')"><span>ISA · 연금저축 절세 비교</span><span class="v9-dd-sub">3계좌 비교</span></button>
+          <button class="v9-dd-btn" type="button" onclick="v9Jump('tab-worker','wk-fire')"><span>FIRE 은퇴 계산기</span><span class="v9-dd-sub">월급 대체</span></button>
+          <button class="v9-dd-btn" type="button" onclick="v9Jump('tab-worker','wk-fx')"><span>원/달러 환율 손익 계산기</span><span class="v9-dd-sub">환노출·헤지</span></button>
+          <button class="v9-dd-btn" type="button" onclick="v9Jump('tab-pf')"><span>QQQ vs QQQM · 국내 ETF</span><span class="v9-dd-sub">보수 비교</span></button>
         </div>
       </div>
-
-      <div class="nav-group">
-        <button class="nav-group-btn" data-group="grp-worker" type="button">💼 직장인 · 절세 · 배당 <span style="font-size:10px;background:var(--accent);color:var(--accent-ink);padding:1px 5px;border-radius:99px;font-weight:800;">NEW</span> <span class="caret">▾</span></button>
-        <div class="nav-dropdown">
-          <button class="dd-item" data-tab="tab-worker" type="button">💼 직장인 필수 3종 (ISA·FIRE·환율)</button>
-          <button class="dd-item" data-tab="tab-div" type="button">💰 고배당 · 월배당 계산기</button>
-          <button class="dd-item" data-tab="tab-tax" type="button">🧾 미국주식 양도세 · 손익통산</button>
-        </div>
-      </div>
-
-      <div class="nav-group">
-        <button class="nav-group-btn" data-group="grp-events" type="button">📅 빅이벤트 D-Day</button>
+      <div class="v9-nav-item">
+        <button class="v9-nav-pill c8" data-v9tab="tab-events" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/></svg><span>빅이벤트</span></button>
       </div>
     </nav>
   </header>
 
-  <!-- Sub-Tab Pill Bar (Shows sub-tools inside active group) -->
-  <div class="sub-tab-wrap" id="subTabWrap">
+  <div class="sub-tab-wrap" id="subTabWrap" style="display:none">
     <div class="sub-tab-bar" id="subTabBar"></div>
   </div>
 
@@ -847,189 +1302,192 @@
         <button class="btn" id="btnCsv" type="button">CSV 저장</button>
       </div>
     </div>
-    <nav class="chipnav" id="chipnav" aria-label="섹션 바로가기"></nav>
-  </header>
+    <nav class="chipnav" id="chipnav" aria-label="섹션 바로가기" style="display:none"></nav>
 
   <div class="ticker-strip-wrap"><div class="ticker-strip" id="topEventStrip"></div></div>
   <div class="ad-slot" id="adSlotTop"></div>
 
   <main class="container" id="main">
-    <!-- GROUP 1: 시장 진단 -->
+    <!-- GROUP 1: 시장 온도 (v9 Redesign) -->
     <section class="tab-pane active" id="tab-temp">
-      <div class="v5-trust-strip">
-        <span>🛡️ <b>100% 브라우저 로컬 계산</b> · 입력한 금액·포트폴리오는 서버에 저장되지 않습니다 (참고용 정보 제공 · 투자 권유 아님)</span>
-        <span>🔗 <a href="https://blog.naver.com/investingbaby" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700;text-decoration:none">재테크베이비 블로그 원문 보기 →</a></span>
+      <!-- Hidden safe hooks for legacy scripts -->
+      <div style="display:none" aria-hidden="true">
+        <span id="v5BriefDate"></span><ul id="v5BriefList"></ul>
+        <div id="heroTitle"></div><ul id="heroBullets"></ul><div id="heroSnowflake"></div><div id="heroFlakeSub"></div>
+        <span id="fgBadge"></span><span id="fgVal"></span><span id="fgDelta"></span><span id="fgDesc"></span><div id="specFg"></div><div id="fgChips"></div>
+        <span id="ddBadge"></span><span id="ddVal"></span><span id="ddDelta"></span><span id="ddDesc"></span><div id="specDd"></div><div id="ddChips"></div>
+        <span id="tempBadge"></span><span id="tempVal"></span><span id="tempDesc"></span><div id="specTemp"></div><div id="tempChips"></div>
+        <div id="summaryBox"></div><div id="a7"></div><ul id="stressList"></ul>
       </div>
 
-      <div class="v5-brief-bar" id="v5BriefBar">
-        <div class="v5-brief-head">
-          <div class="v5-brief-title">☀️ 오늘의 미국장 마감 3줄 브리핑 <span class="v5-badge-sm" id="v5BriefDate">기준일 로딩 중</span></div>
-          <div class="v5-brief-actions">
-            <button type="button" class="v5-chip-btn accent" id="btnExportPng">📸 오늘의 요약 PNG 저장</button>
-            <button type="button" class="v5-chip-btn" id="btnOpenTest">🧠 하락장 버티기 테스트 (1분)</button>
-            <button type="button" class="v5-chip-btn" id="btnCopyStateUrl">🔗 현재 화면 링크 복사</button>
+      <!-- 1. Title Bar -->
+      <div class="v9-head">
+        <div>
+          <div class="v9-h1-row">
+            <span class="v9-ico-box"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="M2 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M12 12 16 8"/><path d="M5.6 18.4A9 9 0 1 1 18.4 18.4"/></svg></span>
+            <h1 class="v9-h1">오늘의 미국 증시 온도</h1>
           </div>
+          <p class="v9-sub">공포탐욕 · 고점 낙폭 · 5대 지표 종합 온도로 미국 증시 현재 위치를 한눈에 진단합니다.</p>
         </div>
-        <ul class="v5-brief-list" id="v5BriefList">
-          <li>나스닥100 종가 및 200일선 이격도를 불러오는 중입니다...</li>
-          <li>CNN 공포탐욕지수 및 104주 고점 대비 낙폭을 집계 중입니다...</li>
-          <li>과거 유사 국면 백테스트 기준 구간을 계산 중입니다...</li>
-        </ul>
+        <div class="v9-head-actions">
+          <button type="button" class="v9-ghost-btn" id="btnExportPng"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg><span>요약 PNG</span></button>
+          <button type="button" class="v9-ghost-btn" id="btnOpenTest"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span>버티기 테스트</span></button>
+          <button type="button" class="v9-ghost-btn" id="btnCopyStateUrl"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>링크 복사</span></button>
+        </div>
       </div>
 
-      
-      <div class="hero-grid">
-        <div class="hero-verdict">
+      <!-- 2. TOP ROW: 3 Balanced Semi-Circular Gauges -->
+      <div class="v9-gauges-3">
+        <div class="v9-card">
           <div>
-            <div class="hero-kicker">Today's Nasdaq 100 Verdict</div>
-            <div class="hero-h1" id="heroTitle">하락 추세 속 공포 — 분할 매수 구간 진입, 반등 시 200일선 저항 확인</div>
-            <ul class="hero-list" id="heroBullets">
-              <li>나스닥100 <b class="num">27,406.29</b> (200일선 대비 <b style="color:var(--fear1)">-2.90%</b>), 104주 고점 대비 <b style="color:var(--fear1)">-12.61%</b> → <b>8단계 전략 -2단계</b></li>
-              <li>투자심리 공포권(<b class="num">32.0</b>) 진입 · 5년 기준 시장 온도 <b class="num" style="color:var(--fear1)">30점(차가움)</b></li>
-              <li>아래 추세 차트에서 <b>일목균형표 구름대</b>와 <b>주요 매물대(지지·저항)</b>를 바로 겹쳐 확인하세요.</li>
-            </ul>
+            <div class="v9-card-title">공포탐욕지수 <a class="fn-ref" href="#fn-fg">[1]</a><span id="fgStale" style="display:none"></span></div>
+            <div class="gauge-wrap">
+              <div class="gauge" id="gFg" role="img" aria-label="공포탐욕지수 게이지"></div>
+              <div class="gauge-scale"><span>0 극공포</span><span>50 중립</span><span>100 극탐욕</span></div>
+            </div>
+            <div class="gauge-val num" id="gFgVal">-</div>
+            <div style="text-align:center"><span class="gauge-lbl" id="gFgLbl">-</span></div>
+            <div class="gauge-desc" id="gFgDesc" style="display:none"></div>
           </div>
-          <div class="hero-actions">
-            <button class="btn primary" onclick="switchTab('tab-pf')">내 포트폴리오 MDD 비교 →</button>
-            <button class="btn" onclick="switchTab('tab-events')">다가오는 FOMC·CPI 보기 →</button>
-            <button class="btn" onclick="switchTab('tab-strategy')">적립식 vs 8단계 시뮬레이터 →</button>
-          </div>
-        </div>
-        <div class="hero-flake">
-          <div style="font-size:12px;font-weight:700;color:var(--muted)">5축 시장 온도 스노우플레이크</div>
-          <div id="heroSnowflake"></div>
-          <div style="font-size:11.5px;color:var(--faint);margin-top:-6px" id="heroFlakeSub">종합 온도 30점 · 차가움</div>
-        </div>
-      </div>
-
-      <!-- 3대 스펙트럼 카드 -->
-      <div class="g3" style="margin-bottom:18px">
-        <div class="card">
-          <div class="gc-head"><span class="gc-title">CNN 공포탐욕지수</span><span class="badge b-info" id="fgBadge">공포</span></div>
-          <div class="gc-num-row"><span class="gc-val num" id="fgVal" style="color:var(--fear1)">32.0</span><span class="gc-delta num" id="fgDelta">전일 대비 +3.8</span></div>
-          <div class="gc-desc" id="fgDesc">투자심리 위축 · 공포 매수 검토 구간</div>
-          <div class="spec-wrap">
-            <div class="spec-track" id="specFg"></div>
-            <div class="spec-labels"><span>0 극공포</span><span>50 중립</span><span>100 극탐욕</span></div>
-          </div>
-          <div class="chips num" id="fgChips"></div>
-        </div>
-
-        <div class="card">
-          <div class="gc-head"><span class="gc-title">104주 고점 대비 하락률</span><span class="badge b-info" id="ddBadge">8단계 -2단계</span></div>
-          <div class="gc-num-row"><span class="gc-val num" id="ddVal" style="color:var(--fear1)">-12.61%</span><span class="gc-delta num" id="ddDelta">고점 31,361</span></div>
-          <div class="gc-desc" id="ddDesc">건강한 조정 · 분할 매수 검토 구간</div>
-          <div class="spec-wrap">
-            <div class="spec-track" id="specDd"></div>
-            <div class="spec-labels"><span>-40% 침체</span><span>-20% 하락</span><span>0% 고점</span></div>
-          </div>
-          <div class="chips g2x2 num" id="ddChips"></div>
-        </div>
-
-        <div class="card">
-          <div class="gc-head"><span class="gc-title">시장 온도 점수</span><span class="badge b-info" id="tempBadge">차가움</span></div>
-          <div class="gc-num-row"><span class="gc-val num" id="tempVal" style="color:var(--fear1)">30점</span><span class="gc-delta num">/ 100</span></div>
-          <div class="gc-desc" id="tempDesc">시장이 식어있는 구간 · 분할 접근 유리</div>
-          <div class="spec-wrap">
-            <div class="spec-track" id="specTemp"></div>
-            <div class="spec-labels"><span>0 냉각</span><span>50 적정</span><span>100 과열</span></div>
-          </div>
-          <div class="chips g5 num" id="tempChips"></div>
-        </div>
-      </div>
-
-      <!-- 02. 나스닥100 추세 + 일목균형표 구름대 + 주요 매물대 -->
-      <div class="sec-card">
-        <div class="sec-head">
           <div>
-            <h2 class="sec-title">📈 02. 나스닥100 주요 매물대(Volume Profile) & 일목균형표</h2>
-            <p class="sec-sub"><span class="badge b-watch" id="vpModeBadge" style="margin-right:6px;">가격대별 체류일수 기준</span>오른쪽 가로 막대가 가장 긴 가격대가 핵심 지지/저항 구간(POC)이며, 초록/붉은 구름대는 일목균형표 선행스팬입니다.</p>
+            <div class="chips num" id="gFgChips"></div>
+            <div class="v9-card-foot" id="v9FgAsOf">CNN Fear &amp; Greed 기준</div>
+          </div>
+        </div>
+
+        <div class="v9-card">
+          <div>
+            <div class="v9-card-title">104주 고점 대비 낙폭 <a class="fn-ref" href="#fn-dd">[2]</a></div>
+            <div class="gauge-wrap">
+              <div class="gauge" id="gDd" role="img" aria-label="104주 고점 대비 하락률 게이지"></div>
+              <div class="gauge-scale"><span>-40% 침체</span><span>-20% 하락</span><span>0% 고점</span></div>
+            </div>
+            <div class="gauge-val num" id="gDdVal">-</div>
+            <div style="text-align:center"><span class="gauge-lbl" id="gDdLbl">-</span></div>
+            <div class="gauge-desc" id="gDdDesc" style="display:none"></div>
+          </div>
+          <div>
+            <div class="chips g2x2 num" id="gDdChips"></div>
+            <div class="v9-card-foot">최근 2년 최고가 기준 · 8단계 분할 기준</div>
+          </div>
+        </div>
+
+        <div class="v9-card">
+          <div>
+            <div class="v9-card-title">미국 증시 종합 온도 <a class="fn-ref" href="#fn-temp">[3]</a></div>
+            <div class="gauge-wrap">
+              <div class="gauge" id="gTemp" role="img" aria-label="시장 온도 점수 게이지"></div>
+              <div class="gauge-scale"><span>0 냉각</span><span>50 적정</span><span>100 과열</span></div>
+            </div>
+            <div class="gauge-val num" id="gTempVal">-</div>
+            <div style="text-align:center"><span class="gauge-lbl" id="gTempLbl">-</span></div>
+            <div class="gauge-desc" id="gTempDesc" style="display:none"></div>
+          </div>
+          <div>
+            <div class="chips g5 num" id="gTempChips"></div>
+            <div class="v9-card-foot">최근 5년 5대 지표 백분위 평균</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. BELOW GAUGES: Redesigned Executive Summary (4-Zone Visual Dashboard Card) -->
+      <div class="v9-summary-panel" id="v9SummaryPanel">
+        <div class="v9-sum-top">
+          <div class="v9-sum-head">
+            <span class="v9-ico-box sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 9h8"/><path d="M8 13h5"/><path d="M8 17h3"/></svg></span>
+            <span>핵심 요약 · 오늘의 시장 판독</span>
+          </div>
+          <span class="v9-sum-date" id="v9SumDate">미국 장 마감 기준</span>
+        </div>
+        <div class="v9-sum-grid">
+          <div class="v9-sum-cell verdict">
+            <span class="v9-sum-k">현재 국면 판정</span>
+            <div class="v9-sum-v" id="v9SumRegime">분석 중…</div>
+            <div class="v9-sum-d" id="v9SumRegimeDesc">공포탐욕과 200일선 위치를 조합한 현재 위치입니다.</div>
+          </div>
+          <div class="v9-sum-cell">
+            <span class="v9-sum-k">추세 · 전략 단계</span>
+            <div class="v9-sum-v num" id="v9SumTrend">-</div>
+            <div class="v9-sum-d" id="v9SumTrendDesc">200일선 이격도 및 8단계 분할 기준</div>
+          </div>
+          <div class="v9-sum-cell">
+            <span class="v9-sum-k">심리 견인 · 약세 요인</span>
+            <div class="v9-sum-v" id="v9SumDriver">-</div>
+            <div class="v9-sum-d" id="v9SumDriverDesc">CNN 세부 7대 지표 기준</div>
+          </div>
+          <div class="v9-sum-cell">
+            <span class="v9-sum-k">스트레스 경고등</span>
+            <div class="v9-stress-pills" id="v9SumStress"></div>
+            <div class="v9-sum-d" style="margin-top:6px;" id="v9SumStressNote">▲ 주의 관찰 · ■ 경고</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. live3x-style 4-Col Sparkline Snapshot Grid -->
+      <div class="v9-sec-row">
+        <h2 class="v9-sec-title"><span class="v9-ico-box sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><span>핵심 지수 · 매크로 스냅샷</span></h2>
+        <span class="v9-sec-meta">최근 60거래일 추이 · 마우스 없이 한눈에 점검</span>
+      </div>
+      <div class="v9-live-grid" id="v9LiveGrid"></div>
+
+      <!-- 5. Clean Trend Chart -->
+      <div class="v9-chart-card">
+        <div class="v9-chart-head">
+          <div>
+            <h2 class="v9-sec-title"><span class="v9-ico-box sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><span>미국 증시 추세 · 일목균형표 &amp; 주요 매물대 <a class="fn-ref" href="#fn-poc">[8]</a></span></h2>
+            <p class="sec-sub" style="margin-top:3px;"><span id="vpModeBadge" style="display:none"></span>200일 이평선과 가격대별 핵심 지지·저항(POC)을 함께 확인합니다.</p>
           </div>
           <div class="toggle-row">
-            <label class="tog"><input type="checkbox" id="chkCloud" checked /> 일목균형표 구름대</label>
-            <label class="tog"><input type="checkbox" id="chkMa200" checked /> 200일 이평선</label>
-            <label class="tog"><input type="checkbox" id="chkVp" checked /> 주요 매물대 표시</label>
+            <label class="tog"><input type="checkbox" id="chkCandle" checked /> 일봉 캔들</label>
+            <label class="tog"><input type="checkbox" id="chkMa120" checked /> 120일선</label>
+            <label class="tog"><input type="checkbox" id="chkMa200" checked /> 200일선</label>
+            <label class="tog"><input type="checkbox" id="chkCloud" /> 일목구름</label>
+            <label class="tog"><input type="checkbox" id="chkVp" checked /> 매물대</label>
           </div>
         </div>
-        <div class="g2" style="grid-template-columns: minmax(0, 1fr) 220px; gap: 14px;">
-          <div id="techChart" class="chart-box"></div>
-          <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;padding:14px;">
+        <div class="g2" style="grid-template-columns: minmax(0, 1fr) 210px; gap: 14px;">
+          <div id="techChart" class="chart-box" style="height:320px;"></div>
+          <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;padding:12px;background:var(--panel2);">
             <div>
-              <div style="font-size:12px;font-weight:800;color:var(--accent);margin-bottom:8px;">가격대별 매물대 (Volume Profile)</div>
-              <div id="vpChart" style="width:100%;height:265px;"></div>
+              <div style="font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:6px;">가격대별 매물대 (POC)</div>
+              <div id="vpChart" style="width:100%;height:235px;"></div>
             </div>
             <div style="font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px;" id="vpSummary">
-              최대 매물대(POC): <b class="num" style="color:var(--watch)">27,850</b>
+              최대 매물대(POC): <b class="num" style="color:var(--watch)">-</b>
             </div>
           </div>
         </div>
       </div>
-    
-      <div id="affSlotTemp"></div>
-    
-      <div class="legacy-wrap">
-        <section class="sec" id="s7" aria-labelledby="h-s7">
-        <div class="sec-h"><span class="idx">7</span><h2 id="h-s7">스트레스 체크리스트</h2></div>
-        <p class="q">7.1 지금 켜진 경고등은 몇 개인가?</p>
-        <div class="answer" id="a7">-</div>
-        <ul class="stress" id="stressList"></ul>
-        <p class="note">▲ Watch: 주의 관찰 · ■ Alert: 경고 · 기준은 각 항목 이름에 표시</p>
-      </section>
-        <details class="legacy-fold">
-          <summary><span>📌 구버전 상세 결론 · 국면 매트릭스 · 반원 게이지 펼치기</span><span style="font-size:12px;color:var(--muted);">클릭하여 열기/닫기</span></summary>
-          <div style="margin-top:12px;"><section class="sec" id="s0" aria-labelledby="h-s0">
-        <div class="sec-h"><span class="idx">0</span><h2 id="h-s0">오늘의 결론</h2>
-          <div class="sec-tools"><button class="btn ghost learn-btn" data-learn="l0" type="button">알아보기</button></div></div>
-        <p class="q">지금 시장은 어떤 국면인가?</p>
-        <div class="summary" id="summaryBox"><div class="kicker">Summary</div><div class="line1">데이터를 불러오는 중…</div></div>
-        <div class="grid g3" style="margin-top:16px;gap:16px">
-          <div class="card gauge-card">
-            <div>
-              <div class="lbl" style="justify-content:center">CNN 공포탐욕지수 <i class="info" tabindex="0" data-tip="CNN이 주가 모멘텀·풋콜·정크본드 등 7개 지표로 만든 0~100 투자심리 지수. 0에 가까울수록 공포.">i</i><span id="fgStale" style="display:none"></span></div>
-              <div class="gauge-wrap">
-                <div class="gauge" id="gFg" role="img" aria-label="공포탐욕지수 게이지"></div>
-                <div class="gauge-scale"><span>0 극공포</span><span>50 중립</span><span>100 극탐욕</span></div>
-              </div>
-              <div class="gauge-val num" id="gFgVal">-</div>
-              <div class="gauge-lbl" id="gFgLbl">-</div>
-              <div class="gauge-desc" id="gFgDesc"></div>
-            </div>
-            <div class="chips num" id="gFgChips"></div>
+
+      <!-- 6. Latest Naver Blog & YouTube Shorts WITH VISIBLE THUMBNAILS -->
+      <div class="v9-creator-grid">
+        <div class="v9-feed-card">
+          <div class="v9-feed-head">
+            <div class="v9-feed-title"><span class="v9-ico-box sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span>재테크베이비 블로그 최신글</span></div>
+            <a class="v9-feed-more" href="https://blog.naver.com/investingbaby" target="_blank" rel="noopener">블로그 전체 보기 →</a>
           </div>
-          <div class="card gauge-card">
-            <div>
-              <div class="lbl" style="justify-content:center">104주 고점 대비 하락률 <i class="info" tabindex="0" data-tip="최근 104주(2년) 최고가 대비 현재 종가 낙폭. 8단계 분할매수 전략의 단계 기준입니다.">i</i></div>
-              <div class="gauge-wrap">
-                <div class="gauge" id="gDd" role="img" aria-label="104주 고점 대비 하락률 게이지"></div>
-                <div class="gauge-scale"><span>-40% 침체</span><span>-20% 하락</span><span>0% 고점</span></div>
-              </div>
-              <div class="gauge-val num" id="gDdVal">-</div>
-              <div class="gauge-lbl" id="gDdLbl">-</div>
-              <div class="gauge-desc" id="gDdDesc"></div>
-            </div>
-            <div class="chips g2x2 num" id="gDdChips"></div>
-          </div>
-          <div class="card gauge-card">
-            <div>
-              <div class="lbl" style="justify-content:center">시장 온도 점수 <i class="info" tabindex="0" data-tip="RSI·200일 이격도·공탐·VIX(역)·풋콜(역)의 최근 5년 백분위 평균. 0=냉각(저평가권), 100=과열.">i</i></div>
-              <div class="gauge-wrap">
-                <div class="gauge" id="gTemp" role="img" aria-label="시장 온도 점수 게이지"></div>
-                <div class="gauge-scale"><span>0 냉각</span><span>50 적정</span><span>100 과열</span></div>
-              </div>
-              <div class="gauge-val num" id="gTempVal">-</div>
-              <div class="gauge-lbl" id="gTempLbl">-</div>
-              <div class="gauge-desc" id="gTempDesc"></div>
-            </div>
-            <div class="chips g5 num" id="gTempChips"></div>
-          </div>
+          <div class="v9-blog-grid" id="v9BlogGrid"></div>
         </div>
-        <h3 class="sub">국면 매트릭스 <i class="info" tabindex="0" data-tip="공포탐욕 5개 구간 × 200일선 위/아래 = 10개 국면. 현재 위치를 테두리로 표시합니다.">i</i></h3>
-        <div class="matrix" id="matrix"></div>
-        <div class="learn" id="l0"><b>국면 라벨</b>은 공포탐욕지수 구간(0~24 극단적 공포, 25~44 공포, 45~55 중립, 56~74 탐욕, 75~100 극단적 탐욕)과 나스닥100의 200일 이동평균선 위·아래 여부를 조합한 것입니다. 매수·매도 지시가 아니라 과거 비슷한 국면에서 시장이 보인 특징을 요약한 관찰 메모입니다. <b>시장 온도 점수</b>는 5개 지표의 최근 5년 백분위 평균이며, VIX와 풋/콜 비율은 높을수록 공포이므로 (100−백분위)로 바꿔 계산합니다.</div>
-      </section></div>
-        </details>
+
+        <div class="v9-feed-card">
+          <div class="v9-feed-head">
+            <div class="v9-feed-title"><span class="v9-ico-box sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="m10 9 5 3-5 3V9Z"/></svg></span><span>최신 유튜브 쇼츠</span><span style="font-size:11.5px;font-weight:500;color:var(--faint);">@investingbaby</span></div>
+            <a class="v9-feed-more" href="https://www.youtube.com/@investingbaby/shorts" target="_blank" rel="noopener">쇼츠 전체 보기 →</a>
+          </div>
+          <div class="v9-shorts-grid" id="v9ShortsGrid"></div>
+        </div>
       </div>
-      <div class="aff-slot" data-aff="tradingView"></div>
+
+      <details class="legacy-fold" style="margin-top:4px;">
+        <summary><span>국면 매트릭스 (10개 구간 상세) 펼치기</span><span style="font-size:12px;color:var(--faint);">열기 / 닫기</span></summary>
+        <div style="margin-top:12px;">
+          <div class="matrix" id="matrix"></div>
+          <div id="l0" class="learn open" style="margin-top:10px;">공포탐욕 5구간과 200일선 위·아래를 조합한 관찰 지표입니다. (참고용 정보 제공 · 투자 권유 아님)</div>
+        </div>
+      </details>
+
+      <div id="affSlotTemp" style="display:none"></div>
+      <div class="aff-slot" data-aff="tradingView" style="display:none"></div>
     </section>
 
     <section class="tab-pane" id="tab-macro">
@@ -1213,7 +1671,7 @@
       <div class="sec-card">
         <div class="sec-head">
           <div>
-            <h2 class="sec-title">⚖️ 01. 내 자산 포트폴리오 비교기 (CAGR · MDD · 샤프 · 베타)</h2>
+            <h2 class="sec-title">내 자산 포트폴리오 비교기 (CAGR · MDD · 샤프 · 베타)</h2>
             <p class="sec-sub"><span class="badge b-watch" style="margin-right:6px;">예시 시뮬레이션</span>포트폴리오 A(내 조합)와 포트폴리오 B(비교 조합)의 비중을 조절해 수익률과 폭락장 방어력을 비교해보세요.</p>
           </div>
           <div class="toggle-row">
@@ -1272,7 +1730,7 @@
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
           <div>
             <span class="badge b-info" style="margin-bottom:4px;">NEW · 직장인 맞춤 도구 3종</span>
-            <h2 style="margin:4px 0 4px;font-size:19px;letter-spacing:-0.4px;">💼 직장인 미국주식 필수 계산기</h2>
+            <h2 style="margin:4px 0 4px;font-size:19px;letter-spacing:-0.4px;">직장인 미국주식 필수 계산기</h2>
             <p style="margin:0;color:var(--muted);font-size:13px;">원하는 계산기를 선택해 바로 시뮬레이션하세요.</p>
           </div>
           <div class="wk-switcher" id="wkSwitcher">
@@ -1287,7 +1745,7 @@
       <div class="card wk-panel active" id="wk-isa" style="margin-bottom:18px;">
         <div style="margin-bottom:12px;">
           <span class="badge b-ok">신규 01</span>
-          <h3 style="margin:4px 0 2px;font-size:17px;">🏦 직장인 ISA · 연금저축(IRP) · 해외직투 3계좌 절세 비교기</h3>
+          <h3 style="margin:4px 0 2px;font-size:17px;">ISA · 연금저축(IRP) · 해외직투 3계좌 절세 비교기</h3>
           <p style="margin:0;font-size:12.5px;color:var(--muted);">연봉 구간별 세액공제율(16.5%/13.2%), ISA 비과세(400만/200만+9.9%), 해외직투 250만 공제·22% 양도세를 자동 비교합니다.</p>
         </div>
         <div class="wk-grid">
@@ -1317,7 +1775,7 @@
       <div class="card wk-panel" id="wk-fire" style="margin-bottom:18px;">
         <div style="margin-bottom:12px;">
           <span class="badge b-info">신규 02</span>
-          <h3 style="margin:4px 0 2px;font-size:17px;">🔥 월급 대체 FIRE(은퇴) &amp; 적립금 부스터 시뮬레이터</h3>
+          <h3 style="margin:4px 0 2px;font-size:17px;">월급 대체 FIRE(은퇴) &amp; 적립금 부스터 시뮬레이터</h3>
           <p style="margin:0;font-size:12.5px;color:var(--muted);">현재 시드와 월 저축액으로 내 월급을 대체하는 시점을 계산하고, 월 +30만 원 추가 적립 시 단축되는 기간을 확인하세요.</p>
         </div>
         <div class="wk-grid">
@@ -1344,7 +1802,7 @@
       <div class="card wk-panel" id="wk-fx" style="margin-bottom:18px;">
         <div style="margin-bottom:12px;">
           <span class="badge b-watch">신규 03</span>
-          <h3 style="margin:4px 0 2px;font-size:17px;">💱 고환율 미국주식 환노출 vs 환헤지(H) &amp; 손익분기 환율 계산기</h3>
+          <h3 style="margin:4px 0 2px;font-size:17px;">고환율 미국주식 환노출 vs 환헤지(H) &amp; 손익분기 환율 계산기</h3>
           <p style="margin:0;font-size:12.5px;color:var(--muted);">매수 환율·예상 매도 환율·환헤지 연 비용을 반영해 원금 본전 환율과 1·3·5년 유리한 선택을 계산합니다.</p>
         </div>
         <div class="wk-grid">
@@ -1375,7 +1833,7 @@
       <div class="sec-card">
         <div class="sec-head">
           <div>
-            <h2 class="sec-title">💰 04. 미국 고배당 ETF·배당귀족주 찾기 & 월배당 계산기</h2>
+            <h2 class="sec-title">미국 고배당 ETF·배당귀족주 찾기 &amp; 월배당 계산기</h2>
             <p class="sec-sub">배당 함정(주가 급락 착시)을 걸러낸 대표 배당 ETF·우량주 12선과 세후 월배당 시뮬레이터입니다.</p>
           </div>
           <div class="toggle-row" id="divFilters">
@@ -1440,7 +1898,7 @@
     
         <div class="card" style="margin-top:16px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-            <h3 style="margin:0;font-size:15px;">📅 1~12월 월별 예상 배당금 (세후 · 지급 주기 반영)</h3>
+            <h3 style="margin:0;font-size:15px;">1~12월 월별 예상 배당금 (세후 · 지급 주기 반영)</h3>
             <span class="badge b-info" style="font-size:11.5px;">배당률 기준: 2026.12 공개 데이터</span>
           </div>
           <div id="divMonthlyChart" style="width:100%;height:240px;"></div>
@@ -1451,7 +1909,57 @@
     </section>
 
     <section class="tab-pane" id="tab-tax">
-      
+      <div class="sec-card">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title"><span class="ico-badge"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg></span><span>2026 미국주식 양도소득세 · 손익통산 계산기</span></h2>
+            <p class="sec-sub">연간 해외주식 실현 수익과 손실을 입력하면 250만 원 기본공제와 22%(지방소득세 포함) 세액, 연말 손실 상계 절세 효과를 즉시 계산합니다.</p>
+          </div>
+          <div class="toggle-row">
+            <button class="btn" type="button" onclick="setTaxPreset(1200,0,0)">예시 1,200만 원</button>
+            <button class="btn" type="button" onclick="setTaxPreset(2500,600,300)">손익통산 예시</button>
+          </div>
+        </div>
+        <div class="tax-grid">
+          <div class="tax-field">
+            <label for="taxGain">연간 실현 수익 합계 (만 원)</label>
+            <input id="taxGain" type="number" min="0" step="50" value="1500" oninput="calcUsTax()" />
+          </div>
+          <div class="tax-field">
+            <label for="taxLoss">연간 실현 손실 합계 (만 원)</label>
+            <input id="taxLoss" type="number" min="0" step="50" value="300" oninput="calcUsTax()" />
+          </div>
+          <div class="tax-field">
+            <label for="taxHarvest">연말 추가 손절 예정 손실 (만 원 · 선택)</label>
+            <input id="taxHarvest" type="number" min="0" step="50" value="200" oninput="calcUsTax()" />
+          </div>
+        </div>
+        <div class="tax-kpi-row">
+          <div class="tax-kpi">
+            <div class="k-lbl">과세표준 (250만 원 공제 후)</div>
+            <div class="k-val" id="taxBaseVal">-</div>
+            <div class="k-sub" id="taxNetSub">순실현수익 기준</div>
+          </div>
+          <div class="tax-kpi">
+            <div class="k-lbl">예상 양도소득세 (22%)</div>
+            <div class="k-val" id="taxDueVal" style="color:#e05263">-</div>
+            <div class="k-sub">양도세 20% + 지방세 2%</div>
+          </div>
+          <div class="tax-kpi">
+            <div class="k-lbl">손익통산 절세 효과</div>
+            <div class="k-val" id="taxSavedVal" style="color:#44b889">-</div>
+            <div class="k-sub">손실 상계로 줄어든 세금</div>
+          </div>
+          <div class="tax-kpi">
+            <div class="k-lbl">세후 실수령 순수익</div>
+            <div class="k-val" id="taxAfterVal">-</div>
+            <div class="k-sub" id="taxEffRate">실효세율 -</div>
+          </div>
+        </div>
+        <div class="tax-tip" id="taxTipBox">
+          해외주식 양도소득세는 매년 1월 1일~12월 31일 <b>결제일 기준</b> 실현 손익을 합산해 다음 해 5월 신고·납부합니다. 미국 주식은 T+1 결제이므로 12월 마지막 영업일 전 여유 있게 체결해야 당해 연도 손익통산에 반영됩니다.
+        </div>
+      </div>
       <div class="aff-slot" data-aff="coupang"></div>
     </section>
 
@@ -1461,7 +1969,7 @@
       <div class="sec-card">
         <div class="sec-head">
           <div>
-            <h2 class="sec-title">📅 03. 다가오는 미국 증시 빅이벤트 캘린더</h2>
+            <h2 class="sec-title">다가오는 미국 증시 빅이벤트 캘린더</h2>
             <p class="sec-sub">FOMC 금리결정, CPI 물가, 비농업 고용, 빅테크 실적 등 나스닥 변동성을 키우는 핵심 일정을 D-Day로 추적합니다.</p>
           </div>
           <div class="toggle-row" id="evFilters">
@@ -1561,14 +2069,14 @@
 
     <!-- Standalone SEO Landing Pages Directory (Calculator.net / StockAnalysis architecture) -->
     <div class="v5-seo-links">
-      <div style="font-weight:800;font-size:13.5px">📚 도구별 독립 가이드 &amp; 계산기 바로가기 (2026년 최신 기준)</div>
+      <div style="font-weight:800;font-size:13.5px">검색 전용 독립 가이드 페이지 (동일 UI · 전용 URL)</div>
       <div class="v5-seo-grid">
-        <a class="v5-seo-pill" href="./fear-greed/">🌡️ 오늘의 공포탐욕지수</a>
-        <a class="v5-seo-pill" href="./nasdaq-200ma/">📈 나스닥 200일선 이격도</a>
-        <a class="v5-seo-pill" href="./capital-gains-tax/">🧾 2026 미국주식 양도세 계산기</a>
-        <a class="v5-seo-pill" href="./dividend-calc/">💰 2026 미국 월배당 계산기</a>
-        <a class="v5-seo-pill" href="./isa-pension/">🏦 2026 ISA·연금저축 절세 비교</a>
-        <a class="v5-seo-pill" href="./etf-compare/">⚖️ QQQ vs QQQM vs 국내 ETF 비교</a>
+        <a class="v5-seo-pill" href="./fear-greed/">오늘의 공포탐욕지수</a>
+        <a class="v5-seo-pill" href="./nasdaq-200ma/">나스닥 200일선 이격도</a>
+        <a class="v5-seo-pill" href="./capital-gains-tax/">2026 미국주식 양도세 계산기</a>
+        <a class="v5-seo-pill" href="./dividend-calc/">2026 미국 월배당 계산기</a>
+        <a class="v5-seo-pill" href="./isa-pension/">2026 ISA·연금저축 절세 비교</a>
+        <a class="v5-seo-pill" href="./etf-compare/">QQQ vs QQQM vs 국내 ETF 비교</a>
       </div>
     </div>
   </main>
@@ -1599,17 +2107,56 @@
 
   <div class="ad-slot" id="adSlotFooter"></div>
 
+  <section class="v9-glossary" id="glossarySection" aria-label="지표 및 용어 주석">
+    <div class="v9-gloss-card">
+      <div class="v9-gloss-head">
+        <div class="v9-feed-title"><span class="v9-ico-box sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span><span>용어 · 지표 주석 (처음 보시는 분들을 위한 안내)</span></div>
+        <span style="font-size:11.5px;color:var(--faint);">상단 검색창에서도 용어를 바로 찾을 수 있습니다</span>
+      </div>
+      <dl class="v9-gloss-grid">
+        <div class="v9-gloss-item" id="fn-fg">
+          <dt><span class="v9-gloss-num">[1]</span> 공포탐욕지수 (Fear &amp; Greed Index)</dt>
+          <dd>CNN이 주가 모멘텀·정크본드 수요·옵션 풋/콜·변동성 등 7개 지표를 0~100점으로 합산한 투자심리 지표입니다. 25 이하는 극단적 공포, 75 이상은 극단적 탐욕 구간으로 봅니다.</dd>
+        </div>
+        <div class="v9-gloss-item" id="fn-dd">
+          <dt><span class="v9-gloss-num">[2]</span> 104주 고점 대비 낙폭 (Drawdown) &amp; 8단계 전략</dt>
+          <dd>최근 2년(104주) 최고가 대비 현재 주가가 몇 % 떨어져 있는지 보여줍니다. -8%(-1단계), -12%(-2단계), -20%(-3단계), -30%(-4단계) 기준으로 비중을 나누는 참고 규칙입니다.</dd>
+        </div>
+        <div class="v9-gloss-item" id="fn-temp">
+          <dt><span class="v9-gloss-num">[3]</span> 미국 증시 종합 온도 (Market Temp)</dt>
+          <dd>RSI·200일선 이격도·공포탐욕·VIX(역방향)·풋/콜(역방향) 5개 지표의 최근 5년 백분위를 평균 낸 0~100 점수입니다. 낮을수록 시장이 차갑게 식은(냉각) 구간입니다.</dd>
+        </div>
+        <div class="v9-gloss-item" id="fn-ma200">
+          <dt><span class="v9-gloss-num">[4]</span> 200일 이동평균선 &amp; 이격도 (200MA)</dt>
+          <dd>최근 약 1년(200거래일) 종가의 평균선으로 장기 추세의 기준선입니다. 이격도가 마이너스(-)면 현재 주가가 장기 평균보다 아래에 있다는 뜻입니다.</dd>
+        </div>
+        <div class="v9-gloss-item" id="fn-vix">
+          <dt><span class="v9-gloss-num">[5]</span> VIX (변동성 지수) &amp; 풋/콜 비율 (PCR)</dt>
+          <dd>VIX는 시장의 공포·변동성 기대치로 보통 20 이상이면 불안, 30 이상이면 공포 국면으로 봅니다. 풋/콜 비율이 1.0에 가까울수록 하락에 대비하는 방어 심리가 강합니다.</dd>
+        </div>
+        <div class="v9-gloss-item" id="fn-hy">
+          <dt><span class="v9-gloss-num">[6]</span> 하이일드 스프레드 (High Yield Spread · bp)</dt>
+          <dd>신용등급이 낮은 회사채 금리에서 안전한 미국 국채 금리를 뺀 차이입니다. 1bp는 0.01%p이며, 스프레드가 4.0% 이상 벌어지면 기업 자금 조달 불안 신호로 봅니다.</dd>
+        </div>
+        <div class="v9-gloss-item" id="fn-rsi">
+          <dt><span class="v9-gloss-num">[7]</span> RSI(14) 상대강도지수</dt>
+          <dd>최근 14거래일 동안의 상승폭과 하락폭 비율을 0~100으로 나타낸 단기 모멘텀 지표입니다. 일반적으로 30 이하는 과매도, 70 이상은 과매수 구간으로 해석합니다.</dd>
+        </div>
+        <div class="v9-gloss-item" id="fn-poc">
+          <dt><span class="v9-gloss-num">[8]</span> 일목균형표 구름대 &amp; 최대 매물대 (POC)</dt>
+          <dd>일목구름은 과거 고점·저점 중간값으로 만든 지지·저항 영역이며, POC(Point of Control)는 최근 기간 중 주가가 가장 오래 머문 핵심 가격대입니다.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
   <footer class="hub-footer">
     <div id="srcList" style="margin-bottom:12px;"></div>
     <p style="margin:6px 0;">© 2026 재테크베이비 · 본 대시보드는 정보 제공 목적이며 투자 권유가 아닙니다. 모든 투자 판단의 책임은 본인에게 있습니다.</p>
     <p style="margin:6px 0;">
-      <a href="./about/">운영자 소개</a> ·
-      <a href="./links/">링크 허브</a> ·
       <a href="./privacy.html">개인정보처리방침</a> ·
-      <a href="https://blog.naver.com/investingbaby" target="_blank" rel="noopener">네이버 블로그</a> ·
-      <a href="https://www.youtube.com/@investingbaby" target="_blank" rel="noopener">유튜브</a> ·
-      <a href="https://clip.naver.com/@investingbaby" target="_blank" rel="noopener">네이버 클립</a> ·
-      <a href="https://x.com/investingbaby" target="_blank" rel="noopener">X(트위터)</a>
+      <a href="./privacy.html#disclaimer">면책고지</a> ·
+      <a href="https://blog.naver.com/investingbaby" target="_blank" rel="noopener">네이버 블로그</a> · <a href="https://www.youtube.com/@investingbaby" target="_blank" rel="noopener">유튜브 채널</a> · <a href="#glossarySection">용어 주석</a>
     </p>
   </footer>
 
@@ -1972,7 +2519,7 @@
 
   function renderS2Text() {
     try {
-      const L2 = STATE.data.latest || {};
+      const L2 = state.data.latest || {};
       const setCmp = (id, v) => {
         const el = document.getElementById(id);
         if (!el) return;
@@ -2474,7 +3021,7 @@
   
 
   window.LegacyNDX = {
-    getData: function() { return STATE && STATE.data ? STATE.data : null; },
+    getData: function() { return state && state.data ? state.data : null; },
     redrawAll: function() {
       try { drawGauges(); } catch(e) {}
       try { drawFgChart(); } catch(e) {}
@@ -2687,6 +3234,9 @@
         } catch (_) {}
       }
       $('dataStatus').textContent = '오프라인 스냅샷 데이터';
+      if (!liveMarket && window.LegacyNDX && typeof window.LegacyNDX.getData === "function") {
+        liveMarket = window.LegacyNDX.getData();
+      }
       applyLiveMarket();
     }
 
@@ -2781,100 +3331,249 @@
 
     // 02. Ichimoku Cloud + Volume Profile
     function drawTechAndVolumeProfile() {
-      let series = liveMarket?.series ? liveMarket.series.slice(-140) : null;
-      if (!series || series.length < 60) {
-        // Synthetic realistic NDX 140-day series fallback
-        series = [];
-        let p = 26200;
-        for (let i = 0; i < 140; i++) {
-          const wave = Math.sin(i / 14) * 950 + (i < 95 ? i * 48 : (95 * 48) - (i - 95) * 85);
-          const close = Math.round(p + wave + (Math.sin(i * 1.9) * 260));
-          series.push({ d: `D-${140 - i}`, c: close, m200: Math.round(25600 + i * 20), v: Math.round(120 + Math.abs(Math.cos(i / 7)) * 180) });
-        }
-      }
-      const dates = series.map(r => r.d);
-      const closes = series.map(r => r.c);
-      const ma200 = series.map(r => r.m200 || null);
+      const legacy = (window.LegacyNDX && typeof window.LegacyNDX.getData === 'function') ? window.LegacyNDX.getData() : null;
+      const rawSeries = (liveMarket && Array.isArray(liveMarket.series) && liveMarket.series.length >= 20)
+        ? liveMarket.series
+        : (legacy && Array.isArray(legacy.series) && legacy.series.length >= 20 ? legacy.series : []);
 
-      // Compute Ichimoku Span A & Span B (simplified from close high/low windows)
-      const rollMid = (arr, win, idx) => {
+      if (!rawSeries.length) return;
+      const series = rawSeries.slice(-140);
+      const dates = series.map(r => (r.d || '').slice(5)); // MM-DD
+      const fullDates = series.map(r => r.d || '');
+      const closes = series.map(r => Number(r.c));
+      const highs = series.map(r => Number(r.h != null ? r.h : r.c));
+      const lows = series.map(r => Number(r.l != null ? r.l : r.c));
+      const ohlc = series.map(r => [
+        Number(r.o != null ? r.o : r.c),
+        Number(r.c),
+        Number(r.l != null ? r.l : r.c),
+        Number(r.h != null ? r.h : r.c)
+      ]);
+      const ma120 = series.map(r => (r.m120 != null ? Number(r.m120) : null));
+      const ma200 = series.map(r => (r.m200 != null ? Number(r.m200) : null));
+
+      // Compute Ichimoku Span A & Span B from actual High/Low
+      const rollMidHL = (win, idx) => {
         const s = Math.max(0, idx - win + 1);
-        const sub = arr.slice(s, idx + 1);
-        return (Math.max(...sub) + Math.min(...sub)) / 2;
+        let hi = -Infinity, lo = Infinity;
+        for (let k = s; k <= idx; k++) {
+          if (highs[k] > hi) hi = highs[k];
+          if (lows[k] < lo) lo = lows[k];
+        }
+        return (hi + lo) / 2;
       };
       const spanA = [], spanB = [];
-      for (let i = 0; i < closes.length; i++) {
-        const tenkan = rollMid(closes, 9, i);
-        const kijun = rollMid(closes, 26, i);
+      for (let i = 0; i < series.length; i++) {
+        const tenkan = rollMidHL(9, i);
+        const kijun = rollMidHL(26, i);
         spanA.push(Math.round((tenkan + kijun) / 2));
-        spanB.push(Math.round(rollMid(closes, 52, i)));
+        spanB.push(Math.round(rollMidHL(52, i)));
       }
 
-      // Compute Volume Profile (10 price bins)
-      const minP = Math.min(...closes), maxP = Math.max(...closes);
-      const bins = 10, step = (maxP - minP) / bins || 1;
+      // Compute Volume Profile (12 price bins weighted by candle range/activity)
+      const minP = Math.min(...lows), maxP = Math.max(...highs);
+      const bins = 12, step = (maxP - minP) / bins || 1;
       const vpCounts = Array(bins).fill(0);
       series.forEach((r, idx) => {
-        const b = Math.min(bins - 1, Math.floor((r.c - minP) / step));
-        vpCounts[b] += (r.v || (100 + (idx % 7) * 25));
+        const mid = (Number(r.h || r.c) + Number(r.l || r.c) + Number(r.c)) / 3;
+        const b = Math.max(0, Math.min(bins - 1, Math.floor((mid - minP) / step)));
+        const rangeW = Math.max(1, Number(r.h || r.c) - Number(r.l || r.c));
+        vpCounts[b] += (r.v ? Number(r.v) : rangeW);
       });
       const vpLabels = vpCounts.map((_, i) => fmtInt(minP + step * (i + 0.5)));
       const pocIdx = vpCounts.indexOf(Math.max(...vpCounts));
       const pocPrice = Math.round(minP + step * (pocIdx + 0.5));
-      $('vpSummary').innerHTML = `최대 매물대(POC): <b class="num" style="color:var(--watch)">${fmtInt(pocPrice)}</b> · 현재가 대비 ${fmt((closes[closes.length - 1] / pocPrice - 1) * 100, 1)}%`;
+      const lastClose = closes[closes.length - 1];
+      $('vpSummary').innerHTML = `최대 매물대(POC): <b class="num" style="color:var(--watch)">${fmtInt(pocPrice)}</b> · 현재가 대비 ${fmt((lastClose / pocPrice - 1) * 100, 1)}%`;
 
-      const showCloud = $('chkCloud').checked;
-      const showMa200 = $('chkMa200').checked;
-      const showVp = $('chkVp').checked;
+      const showCandle = $('chkCandle') ? $('chkCandle').checked : true;
+      const showMa120 = $('chkMa120') ? $('chkMa120').checked : true;
+      const showMa200 = $('chkMa200') ? $('chkMa200').checked : true;
+      const showCloud = $('chkCloud') ? $('chkCloud').checked : false;
+      const showVp = $('chkVp') ? $('chkVp').checked : true;
 
       const c = initChart('techChart');
       if (c) {
-        const sList = [
-          { name: '나스닥100', type: 'line', data: closes, showSymbol: false, lineStyle: { width: 2.5, color: cssv('--accent') }, z: 5 }
-        ];
+        const sList = [];
+        if (showCandle) {
+          sList.push({
+            name: '나스닥100',
+            type: 'candlestick',
+            data: ohlc,
+            barMaxWidth: 9,
+            itemStyle: {
+              color: '#e05263',
+              color0: '#4c8bf5',
+              borderColor: '#e05263',
+              borderColor0: '#4c8bf5',
+              borderWidth: 1
+            },
+            z: 5
+          });
+        } else {
+          sList.push({
+            name: '나스닥100',
+            type: 'line',
+            data: closes,
+            showSymbol: false,
+            smooth: false,
+            lineStyle: { width: 2, color: '#5b8def' },
+            areaStyle: {
+              color: {
+                type: 'linear', x: 0, y: 0, x2: 0, y2: 1,
+                colorStops: [
+                  { offset: 0, color: 'rgba(91,141,239,0.22)' },
+                  { offset: 1, color: 'rgba(91,141,239,0.01)' }
+                ]
+              }
+            },
+            z: 5
+          });
+        }
+
+        if (showMa120) {
+          sList.push({
+            name: '120일선',
+            type: 'line',
+            data: ma120,
+            showSymbol: false,
+            smooth: true,
+            lineStyle: { width: 1.5, color: '#d49a4a' },
+            z: 6
+          });
+        }
         if (showMa200) {
-          sList.push({ name: '200일선', type: 'line', data: ma200, showSymbol: false, lineStyle: { width: 1.8, type: 'dashed', color: cssv('--purple') } });
+          sList.push({
+            name: '200일선',
+            type: 'line',
+            data: ma200,
+            showSymbol: false,
+            smooth: true,
+            lineStyle: { width: 1.6, type: 'dashed', color: '#c96a84' },
+            z: 6
+          });
         }
         if (showCloud) {
-          sList.push({ name: '선행스팬A', type: 'line', data: spanA, showSymbol: false, lineStyle: { width: 1.2, color: 'rgba(34,197,94,0.75)' }, areaStyle: { color: 'rgba(34,197,94,0.10)', origin: 'start' } });
-          sList.push({ name: '선행스팬B', type: 'line', data: spanB, showSymbol: false, lineStyle: { width: 1.2, color: 'rgba(244,63,94,0.75)' }, areaStyle: { color: 'rgba(244,63,94,0.08)', origin: 'start' } });
+          // True Ichimoku ribbon polygon between Span A and Span B (no floor smear)
+          const cloudSegs = [];
+          for (let i = 0; i < spanA.length - 1; i++) {
+            cloudSegs.push([i, spanA[i], spanB[i], spanA[i + 1], spanB[i + 1]]);
+          }
+          sList.push({
+            name: '일목구름',
+            type: 'custom',
+            silent: true,
+            z: 2,
+            renderItem: (params, api) => {
+              const i = api.value(0);
+              const a0 = api.value(1), b0 = api.value(2), a1 = api.value(3), b1 = api.value(4);
+              const p1 = api.coord([i, a0]);
+              const p2 = api.coord([i + 1, a1]);
+              const p3 = api.coord([i + 1, b1]);
+              const p4 = api.coord([i, b0]);
+              const bullish = (a0 + a1) >= (b0 + b1);
+              return {
+                type: 'polygon',
+                shape: { points: [p1, p2, p3, p4] },
+                style: { fill: bullish ? 'rgba(68,184,137,0.14)' : 'rgba(224,82,99,0.14)' }
+              };
+            },
+            data: cloudSegs
+          });
+          sList.push({ name: '선행스팬A', type: 'line', data: spanA, showSymbol: false, lineStyle: { width: 1, color: 'rgba(68,184,137,0.65)' }, z: 3 });
+          sList.push({ name: '선행스팬B', type: 'line', data: spanB, showSymbol: false, lineStyle: { width: 1, color: 'rgba(224,82,99,0.65)' }, z: 3 });
         }
+
         if (showVp) {
           sList[0].markLine = {
-            silent: true, symbol: 'none',
-            lineStyle: { color: cssv('--watch'), type: 'dotted', width: 2 },
-            label: { formatter: `핵심 매물대(POC) ${fmtInt(pocPrice)}`, color: cssv('--watch'), fontWeight: 700, position: 'insideEndTop' },
+            silent: true,
+            symbol: 'none',
+            lineStyle: { color: 'rgba(212,160,82,0.85)', type: 'dashed', width: 1.4 },
+            label: {
+              formatter: `POC ${fmtInt(pocPrice)}`,
+              color: '#e5b869',
+              backgroundColor: 'rgba(13,18,28,0.85)',
+              padding: [2, 6],
+              borderRadius: 4,
+              fontSize: 10.5,
+              fontWeight: 700,
+              position: 'insideStartTop'
+            },
             data: [{ yAxis: pocPrice }]
           };
         }
+
         c.setOption({
-          animation: false, tooltip: { trigger: 'axis' },
-          legend: { top: 0, textStyle: { color: cssv('--muted'), fontSize: 12 } },
-          grid: { left: 56, right: 18, top: 34, bottom: 26 },
-          xAxis: { type: 'category', data: dates, axisLabel: { color: cssv('--faint'), fontSize: 11 }, axisLine: { lineStyle: { color: cssv('--line') } } },
-          yAxis: { type: 'value', scale: true, axisLabel: { color: cssv('--faint'), fontSize: 11 }, splitLine: { lineStyle: { color: cssv('--line') } } },
+          animation: false,
+          tooltip: {
+            trigger: 'axis',
+            axisPointer: { type: 'cross', lineStyle: { color: 'rgba(148,163,184,0.35)', width: 1 }, crossStyle: { color: 'rgba(148,163,184,0.35)' } },
+            backgroundColor: 'rgba(11,16,25,0.94)',
+            borderColor: 'rgba(255,255,255,0.12)',
+            textStyle: { color: '#e2e8f0', fontSize: 12 },
+            formatter: (params) => {
+              const idx = params && params[0] ? params[0].dataIndex : -1;
+              if (idx < 0 || !series[idx]) return '';
+              const r = series[idx];
+              const chg = idx > 0 ? ((r.c / series[idx - 1].c - 1) * 100) : 0;
+              const chgCol = chg >= 0 ? '#e05263' : '#5b8def';
+              const sign = chg >= 0 ? '+' : '';
+              return `<div style="font-weight:700;margin-bottom:4px;color:#fff">${fullDates[idx]} <span style="color:${chgCol};font-weight:600;margin-left:6px">${sign}${chg.toFixed(2)}%</span></div>`
+                + `<div style="display:grid;grid-template-columns:auto auto;gap:2px 14px;font-variant-numeric:tabular-nums">`
+                + `<span style="color:#94a3b8">시가</span><b>${fmtInt(r.o || r.c)}</b>`
+                + `<span style="color:#94a3b8">고가</span><b style="color:#e05263">${fmtInt(r.h || r.c)}</b>`
+                + `<span style="color:#94a3b8">저가</span><b style="color:#5b8def">${fmtInt(r.l || r.c)}</b>`
+                + `<span style="color:#94a3b8">종가</span><b>${fmtInt(r.c)}</b>`
+                + (r.m120 ? `<span style="color:#d49a4a">120일선</span><span>${fmtInt(r.m120)}</span>` : '')
+                + (r.m200 ? `<span style="color:#c96a84">200일선</span><span>${fmtInt(r.m200)}</span>` : '')
+                + `</div>`;
+            }
+          },
+          legend: {
+            top: 0, left: 0, itemWidth: 12, itemHeight: 8,
+            textStyle: { color: cssv('--muted'), fontSize: 11.5 }
+          },
+          grid: { left: 12, right: 58, top: 32, bottom: 24 },
+          xAxis: {
+            type: 'category',
+            data: dates,
+            boundaryGap: true,
+            axisLabel: { color: cssv('--faint'), fontSize: 10.5 },
+            axisLine: { lineStyle: { color: cssv('--line') } },
+            axisTick: { show: false }
+          },
+          yAxis: {
+            type: 'value',
+            position: 'right',
+            scale: true,
+            axisLabel: { color: cssv('--faint'), fontSize: 10.5, formatter: v => fmtInt(v) },
+            splitLine: { lineStyle: { color: 'rgba(255,255,255,0.05)' } }
+          },
           series: sList
-        });
+        }, true);
       }
 
       const vpc = initChart('vpChart');
       if (vpc) {
         vpc.setOption({
           animation: false,
-          grid: { left: 48, right: 10, top: 6, bottom: 6 },
+          grid: { left: 50, right: 10, top: 6, bottom: 6 },
           xAxis: { type: 'value', show: false },
           yAxis: { type: 'category', data: vpLabels, axisLabel: { color: cssv('--muted'), fontSize: 10.5 }, axisLine: { show: false }, axisTick: { show: false } },
           series: [{
-            type: 'bar', barWidth: '68%',
+            type: 'bar', barWidth: '66%',
             data: vpCounts.map((v, i) => ({
               value: v,
-              itemStyle: { color: i === pocIdx ? cssv('--watch') : 'rgba(56,189,248,0.45)', borderRadius: [0, 4, 4, 0] }
+              itemStyle: { color: i === pocIdx ? '#d4a052' : 'rgba(91,141,239,0.42)', borderRadius: [0, 3, 3, 0] }
             }))
           }]
-        });
+        }, true);
       }
     }
-    ['chkCloud', 'chkMa200', 'chkVp'].forEach(id => $(id).addEventListener('change', drawTechAndVolumeProfile));
+    ['chkCandle', 'chkMa120', 'chkMa200', 'chkCloud', 'chkVp'].forEach(id => {
+      const el = $(id);
+      if (el) el.addEventListener('change', drawTechAndVolumeProfile);
+    });
 
     // ================= 01. Portfolio Comparator (CAGR, MDD, Sharpe, Beta) =================
     const ASSETS = [
@@ -3234,7 +3933,7 @@
 
       const cfg = window.IB_MONETIZE || {};
 
-      // 1) GA4 (v8: monetize_config.js 중첩 키 ga4.measurementId 및 구버전 키 모두 호환)
+      // 1) GA4 (v9.2 unified: monetize_config.js 자동 로더와 중복 실행 방지)
       const _ga4Id = (cfg.ga4 && cfg.ga4.enabled && cfg.ga4.measurementId) ? cfg.ga4.measurementId : (cfg.ga4Id || '');
       if (!window.__ibGa4Booted && _ga4Id && _ga4Id.startsWith('G-') && !_ga4Id.includes('XXXX')) {
         window.__ibGa4Booted = true;
@@ -3243,12 +3942,12 @@
         s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(_ga4Id);
         document.head.appendChild(s);
         window.dataLayer = window.dataLayer || [];
-        window.gtag = function(){ window.dataLayer.push(arguments); };
+        window.gtag = window.gtag || function(){ window.dataLayer.push(arguments); };
         window.gtag('js', new Date());
         window.gtag('config', _ga4Id);
       }
 
-      // 2) AdSense (v8: monetize_config.js 중첩 키 adsense.client & slots 호환)
+      // 2) AdSense (nested adsense.client & slots compatible)
       const _adsClient = (cfg.adsense && cfg.adsense.enabled && cfg.adsense.client) ? cfg.adsense.client : (cfg.adsenseClient || '');
       const _adsSlots = (cfg.adsense && cfg.adsense.slots) ? cfg.adsense.slots : (cfg.adsenseSlots || {});
       if (_adsClient && _adsClient.startsWith('ca-pub-') && !_adsClient.includes('XXXX')) {
@@ -3272,16 +3971,13 @@
           wrap.appendChild(ins);
           try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (_) {}
         };
-        mountSlot('adSlotTop', _adsSlots.top);
-        mountSlot('adSlotInContent', cfg.adsenseSlots?.inContent);
-        mountSlot('adSlotFooter', _adsSlots.footer);
+        mountSlot('adSlotTop', _adsSlots?.top);
+        mountSlot('adSlotInContent', _adsSlots?.inContent);
+        mountSlot('adSlotFooter', _adsSlots?.footer);
       }
 
-      // 3) Finance Affiliate Ad-Link Cards
-      const renderAff = (elId, item) => {
-        const el = document.getElementById(elId);
-        if (!el || !item || !item.url) return;
-        el.innerHTML = `
+      // 3) Finance Affiliate Ad-Link Cards (ID slots + all data-aff slots including Coupang Books)
+      const buildAffHtml = (item) => `
           <div class="aff-card">
             <div class="aff-body">
               <span class="aff-badge">${item.badge || '추천 도구'}</span>
@@ -3291,11 +3987,25 @@
             </div>
             <a class="aff-btn" href="${item.url}" target="_blank" rel="noopener sponsored nofollow">${item.cta || '바로가기 →'}</a>
           </div>`;
+      const renderAff = (elId, item) => {
+        const el = document.getElementById(elId);
+        if (!el || !item || !item.url) return;
+        el.innerHTML = buildAffHtml(item);
       };
-      renderAff('affSlotTemp', cfg.affiliates?.tradingView || cfg.affiliates?.tradingview);
-      renderAff('affSlotPf', cfg.affiliates?.seekingAlpha || cfg.affiliates?.seekingalpha);
-      renderAff('affSlotDiv', cfg.affiliates?.seekingAlpha || cfg.affiliates?.seekingalpha);
-      renderAff('affSlotTax', cfg.affiliates?.coupangBook || cfg.affiliates?.books_tax);
+      const aff = cfg.affiliates || {};
+      const tvItem = aff.tradingView || aff.tradingview;
+      const saItem = aff.seekingAlpha || aff.seekingalpha;
+      const cpItem = aff.coupangBook || aff.books_tax;
+      renderAff('affSlotTemp', tvItem);
+      renderAff('affSlotPf', saItem);
+      renderAff('affSlotDiv', saItem);
+      renderAff('affSlotTax', cpItem);
+      document.querySelectorAll('.aff-slot[data-aff]').forEach((el) => {
+        if (el.style.display === 'none') return;
+        const key = (el.dataset.aff || '').toLowerCase();
+        const item = key === 'coupang' ? cpItem : key === 'tradingview' ? tvItem : key === 'seekingalpha' ? saItem : null;
+        if (item && item.url) el.innerHTML = buildAffHtml(item);
+      });
     })();
   
 
@@ -3629,8 +4339,8 @@
       if (l) { l.href = item.url; l.textContent = item.cta; }
     }
     document.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-tab]');
-      if (btn) setTimeout(() => syncAffiliateForTab(btn.dataset.tab), 60);
+      const btn = e.target.closest('[data-tab],[data-v9tab]');
+      if (btn) setTimeout(() => syncAffiliateForTab(btn.dataset.tab || btn.dataset.v9tab), 60);
     });
 
     // 5. Newsletter Form Handler (Stibee/Mailiy ready + graceful local confirmation)
@@ -3689,7 +4399,7 @@
             <p style="font-size:13.5px;color:var(--muted);line-height:1.6">${tip}</p>
             <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px">
               <button type="button" class="v5-chip-btn accent" id="btnGoStrategy">🪜 8단계 전략 탭 보기</button>
-              <button type="button" class="v5-chip-btn" id="btnGoNl">📩 월요일 온도계 레터 구독</button>
+              
               <button type="button" class="v5-chip-btn" id="btnRetryTest">↻ 다시 하기</button>
             </div>
           </div>`;
@@ -3721,6 +4431,399 @@
     setTimeout(updateBriefing, 1600);
   })();
   </script>
+
+
+  <script>
+  (() => {
+    // 1. 8-Category Nav Binding + Sub-pills for multi-tool category (절세·배당)
+    const V9_SUBS = {
+      'tab-worker': [
+        { id: 'tab-worker', label: 'ISA · FIRE · 환율 계산기' },
+        { id: 'tab-div', label: '고배당 · 월배당 계산기' },
+        { id: 'tab-tax', label: '미국주식 양도세 계산기' }
+      ],
+      'tab-div': [
+        { id: 'tab-worker', label: 'ISA · FIRE · 환율 계산기' },
+        { id: 'tab-div', label: '고배당 · 월배당 계산기' },
+        { id: 'tab-tax', label: '미국주식 양도세 계산기' }
+      ],
+      'tab-tax': [
+        { id: 'tab-worker', label: 'ISA · FIRE · 환율 계산기' },
+        { id: 'tab-div', label: '고배당 · 월배당 계산기' },
+        { id: 'tab-tax', label: '미국주식 양도세 계산기' }
+      ]
+    };
+
+    function syncV9Nav(tabId) {
+      const activeTop = (tabId === 'tab-div' || tabId === 'tab-tax') ? 'tab-worker' : tabId;
+      document.querySelectorAll('.v9-nav-pill').forEach(p => {
+        p.classList.toggle('active', p.dataset.v9tab === activeTop);
+      });
+      const wrap = document.getElementById('subTabWrap');
+      const bar = document.getElementById('subTabBar');
+      if (wrap && bar) {
+        const subs = V9_SUBS[tabId];
+        if (subs) {
+          wrap.style.display = 'block';
+          bar.innerHTML = subs.map(s => `<button type="button" class="sub-pill ${s.id === tabId ? 'active' : ''}" data-subtab="${s.id}">${s.label}</button>`).join('');
+          bar.querySelectorAll('.sub-pill').forEach(b => b.addEventListener('click', () => goV9Tab(b.dataset.subtab)));
+        } else {
+          wrap.style.display = 'none';
+        }
+      }
+    }
+
+    function goV9Tab(tabId) {
+      if (window.switchTab) window.switchTab(tabId, false);
+      syncV9Nav(tabId);
+    }
+
+    document.querySelectorAll('.v9-nav-pill').forEach(btn => {
+      btn.addEventListener('click', () => goV9Tab(btn.dataset.v9tab));
+    });
+
+    // 2. Top-Right Live Search Index (Tabs + Indicators + Glossary Footnotes)
+    const SEARCH_ITEMS = [
+      { title: '오늘의 미국 증시 온도 (공포탐욕 · 낙폭 · 종합온도)', cat: '메뉴', kw: '온도 공포탐욕 나스닥 요약', tab: 'tab-temp' },
+      { title: '밸류에이션 · 투자심리 · 마진뎁트 · 하이일드', cat: '메뉴', kw: '밸류 PER VIX 풋콜 신용 마진', tab: 'tab-macro' },
+      { title: '추세 차트 · 200일선 · 피보나치 · 일목균형표', cat: '메뉴', kw: '차트 추세 200일선 이격도 일목', tab: 'tab-chart' },
+      { title: '과거 백테스트 (지금 같은 날 샀다면?)', cat: '메뉴', kw: '백테스트 수익률 승률 과거', tab: 'tab-bt' },
+      { title: '8단계 분할매수 전략 & 리밸런싱 계산기', cat: '메뉴', kw: '8단계 분할매수 적립식 DCA 리밸런싱', tab: 'tab-strategy' },
+      { title: '포트폴리오 비교기 (CAGR · MDD · 샤프)', cat: '메뉴', kw: '포트폴리오 MDD CAGR QQQ SCHD', tab: 'tab-pf' },
+      { title: '직장인 ISA · 연금저축 · FIRE · 환율 계산기', cat: '계산기', kw: 'ISA 연금저축 FIRE 은퇴 환율 환헤지 절세', tab: 'tab-worker' },
+      { title: '미국 고배당 · 월배당 계산기 (세후 15%/15.4%)', cat: '계산기', kw: '배당 월배당 JEPQ SCHD 배당세', tab: 'tab-div' },
+      { title: '미국주식 양도소득세 · 250만 공제 계산기', cat: '계산기', kw: '양도세 세금 250만 환차익', tab: 'tab-tax' },
+      { title: '미국 증시 빅이벤트 D-Day (FOMC · CPI · 실적)', cat: '일정', kw: 'FOMC CPI 고용 실적 캘린더 일정', tab: 'tab-events' },
+      { title: '용어 주석: 공포탐욕지수 (Fear & Greed)', cat: '주석', kw: '공포탐욕 CNN 심리 주석', hash: '#fn-fg' },
+      { title: '용어 주석: 104주 고점 낙폭 & 8단계', cat: '주석', kw: '낙폭 drawdown 104주 주석', hash: '#fn-dd' },
+      { title: '용어 주석: 200일 이동평균선 & 이격도', cat: '주석', kw: '200일선 이격도 200MA 주석', hash: '#fn-ma200' },
+      { title: '용어 주석: VIX 변동성 & 풋/콜 비율(PCR)', cat: '주석', kw: 'VIX 변동성 풋콜 PCR 주석', hash: '#fn-vix' },
+      { title: '용어 주석: 하이일드 스프레드 (bp)', cat: '주석', kw: '하이일드 스프레드 bp 신용 주석', hash: '#fn-hy' },
+      { title: '용어 주석: 일목균형표 & 매물대 (POC)', cat: '주석', kw: '일목 매물대 POC 지지 저항 주석', hash: '#fn-poc' }
+    ];
+
+    const sInp = document.getElementById('v9SearchInp');
+    const sPop = document.getElementById('v9SearchPop');
+    function renderSearch(q) {
+      if (!sPop) return;
+      const query = (q || '').trim().toLowerCase();
+      const hits = query
+        ? SEARCH_ITEMS.filter(it => (it.title + ' ' + it.kw + ' ' + it.cat).toLowerCase().includes(query))
+        : SEARCH_ITEMS.slice(0, 7);
+      if (!hits.length) {
+        sPop.innerHTML = '<div style="padding:10px;font-size:12px;color:var(--faint);text-align:center;">일치하는 지표나 계산기가 없습니다.</div>';
+      } else {
+        sPop.innerHTML = hits.slice(0, 8).map((it, idx) => `
+          <button type="button" class="v9-sr-item" data-idx="${idx}">
+            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${it.title}</span>
+            <span class="v9-sr-cat">${it.cat}</span>
+          </button>`).join('');
+        sPop.querySelectorAll('.v9-sr-item').forEach((btn, i) => {
+          btn.addEventListener('click', () => {
+            const target = hits[i];
+            sPop.classList.remove('open');
+            if (sInp) sInp.value = '';
+            if (target.tab) goV9Tab(target.tab);
+            if (target.hash) {
+              const el = document.querySelector(target.hash);
+              if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+          });
+        });
+      }
+      sPop.classList.add('open');
+    }
+    sInp?.addEventListener('focus', () => renderSearch(sInp.value));
+    sInp?.addEventListener('input', () => renderSearch(sInp.value));
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.v9-search-wrap')) sPop?.classList.remove('open');
+    });
+
+    // 3. Sparkline Helper
+    function makeAreaSpark(vals, strokeCol, fillId) {
+      const nums = (vals || []).filter(v => v !== null && v !== undefined && !Number.isNaN(Number(v))).map(Number);
+      if (nums.length < 2) return '';
+      const w = 240, h = 64, min = Math.min(...nums), max = Math.max(...nums), span = (max - min) || 1;
+      const pts = nums.map((v, i) => `${((i / (nums.length - 1)) * w).toFixed(1)},${(h - 6 - ((v - min) / span) * (h - 14)).toFixed(1)}`);
+      const poly = pts.join(' ');
+      return `<svg class="lv-spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="${fillId}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${strokeCol}" stop-opacity="0.26"/><stop offset="100%" stop-color="${strokeCol}" stop-opacity="0"/></linearGradient></defs>
+        <polygon points="0,${h} ${poly} ${w},${h}" fill="url(#${fillId})"/>
+        <polyline fill="none" stroke="${strokeCol}" stroke-width="1.8" points="${poly}"/>
+      </svg>`;
+    }
+
+    // 4. Render 4-Cell Visual Summary + 4-Col Sparkline Grid
+    function renderV9Main() {
+      const D = (window.LegacyNDX && window.LegacyNDX.getData && window.LegacyNDX.getData()) || null;
+      if (!D || !D.latest) return;
+      const L = D.latest, P = D.peak_info || {}, S = (D.series || []).slice(-60);
+      const fg = Number(L.fg);
+      const fgZone = !isFinite(fg) ? '중립' : fg < 25 ? '극단적 공포' : fg < 45 ? '공포' : fg <= 55 ? '중립' : fg < 75 ? '탐욕' : '극단적 탐욕';
+      const below = Number(L.disp200) < 0;
+
+      const setTxt = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+      setTxt('v9SumDate', `${L.date || '-'} 미국 장 마감 기준`);
+      setTxt('v9FgAsOf', `As of ${L.date || '-'} · CNN Fear & Greed`);
+      setTxt('v9SumRegime', `${below ? '하락 추세' : '상승 추세'} 속 ${fgZone}`);
+      setTxt('v9SumRegimeDesc', below && fg < 30 ? '투매형 공포 구간 · 바닥 확인 전 분할 관찰' : below ? '200일선 하회 조정 구간 · 반등 시 저항 확인' : '장기 추세 유지 중 · 심리 과열 여부 점검');
+      setTxt('v9SumTrend', `8단계 ${L.stage > 0 ? '+' : ''}${L.stage}단계`);
+      setTxt('v9SumTrendDesc', `200일선 ${Number(L.disp200) >= 0 ? '+' : ''}${Number(L.disp200 || 0).toFixed(2)}% · 고점 대비 ${Number(P.drawdown_104w_pct || 0).toFixed(1)}%`);
+
+      const comps = (D.fg_components && D.fg_components.items) ? Object.values(D.fg_components.items) : [];
+      const weak = comps.filter(c => c.score < 30).sort((a, b) => a.score - b.score).slice(0, 2);
+      setTxt('v9SumDriver', weak.length ? `${weak[0].label} ${Math.round(weak[0].score)}점` : `공포탐욕 ${Number(L.fg || 0).toFixed(1)}점`);
+      setTxt('v9SumDriverDesc', weak.length > 1 ? `약세 요인: ${weak.map(c => c.label + ' ' + Math.round(c.score)).join(', ')}` : '7대 투자심리 세부 지표 종합');
+
+      const stEl = document.getElementById('v9SumStress');
+      if (stEl) {
+        const active = (D.stress || []).filter(s => s.status === 'alert' || s.status === 'watch');
+        if (!active.length) {
+          stEl.innerHTML = '<span class="v9-sp ok">● 모든 스트레스 지표 정상</span>';
+        } else {
+          stEl.innerHTML = active.slice(0, 3).map(s => {
+            const sym = s.status === 'alert' ? '■' : '▲';
+            const lbl = String(s.label || '').replace(/\s*\(.*?\)/g, '').replace('나스닥 ', '');
+            return `<span class="v9-sp ${s.status}">${sym} ${lbl}</span>`;
+          }).join('');
+        }
+        setTxt('v9SumStressNote', `총 ${active.length}개 경고등 켜짐 · 하이일드 ${Number(L.hy || 0).toFixed(2)}%`);
+      }
+
+      // Live3x-style 4-Col Sparkline Grid
+      const grid = document.getElementById('v9LiveGrid');
+      if (grid) {
+        const upCol = getComputedStyle(document.documentElement).getPropertyValue('--up').trim() || '#ef4444';
+        const dnCol = getComputedStyle(document.documentElement).getPropertyValue('--down').trim() || '#3b82f6';
+        const fmtN = (v, d = 2) => (v !== null && v !== undefined && !isNaN(Number(v))) ? Number(v).toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d }) : '-';
+        const fmtP = (v, d = 2) => (v !== null && v !== undefined && !isNaN(Number(v))) ? `${Number(v) >= 0 ? '+' : ''}${Number(v).toFixed(d)}%` : '-';
+        const cards = [
+          { tk: 'NDX', nm: '나스닥100 지수', tag: '대표지수', val: fmtN(L.close, 2), unit: 'pt', chg: fmtP(L.change_pct, 2), sub: '전일 대비', isUp: Number(L.change_pct) >= 0, series: S.map(r => r.c), foot: `최근 60거래일 · ${L.date || ''}` },
+          { tk: '200MA', nm: '200일 이동평균 이격도', tag: '추세', val: fmtP(L.disp200, 2), unit: '', chg: `기준 ${fmtN(L.ma200, 0)}`, sub: Number(L.disp200) >= 0 ? '추세 상회' : '추세 하회', isUp: Number(L.disp200) >= 0, series: S.map(r => r.d200), foot: '주석 [4] 참고' },
+          { tk: '104W DD', nm: '104주 고점 대비 낙폭', tag: `${L.stage > 0 ? '+' : ''}${L.stage}단계`, val: fmtP(P.drawdown_104w_pct, 2), unit: '', chg: `고점 ${fmtN(P.high_104w, 0)}`, sub: P.high_104w_date || '', isUp: Number(P.drawdown_104w_pct) > -5, series: S.map(r => r.dd), foot: '주석 [2] 참고' },
+          { tk: 'VIX', nm: 'S&P500 변동성 지수', tag: '공포', val: fmtN(L.vix, 2), unit: '', chg: fmtP(L.vix_jump20_pct, 1), sub: '20일 저점 대비', isUp: Number(L.vix) < 20, series: S.map(r => r.vix), foot: '주석 [5] 참고' },
+          { tk: 'US10Y', nm: '미국 10년물 국채금리', tag: '금리', val: fmtN(L.t10, 2), unit: '%', chg: Number(L.t10) >= 5 ? '고금리 부담' : '보통 구간', sub: 'Watch ≥ 5.0%', isUp: Number(L.t10) < 4.5, series: S.map(r => r.t10), foot: 'FRED DGS10 기준' },
+          { tk: 'HY SPREAD', nm: '미 하이일드 스프레드', tag: '신용', val: fmtN(L.hy, 2), unit: '%', chg: L.hy_chg20_bp != null ? `${Number(L.hy_chg20_bp) >= 0 ? '+' : ''}${Math.round(L.hy_chg20_bp)}bp` : '-', sub: '20영업일 변화', isUp: Number(L.hy) < 3.5, series: S.map(r => r.hy), foot: '주석 [6] 참고' },
+          { tk: 'RSI (14)', nm: '상대강도지수', tag: '모멘텀', val: fmtN(L.rsi, 1), unit: '', chg: Number(L.rsi) <= 30 ? '과매도' : Number(L.rsi) >= 70 ? '과매수' : '중립', sub: '30↓ 과매도', isUp: Number(L.rsi) >= 50, series: S.map(r => r.rsi), foot: '주석 [7] 참고' },
+          { tk: 'PUT/CALL', nm: '옵션 풋/콜 비율', tag: '옵션', val: fmtN(L.pcr, 3), unit: '', chg: `20일 평균 ${fmtN(L.pcr_ma20, 3)}`, sub: '1.0↑ 방어 쏠림', isUp: Number(L.pcr) < 0.85, series: S.map(r => r.pcr), foot: '주석 [5] 참고' }
+        ];
+        grid.innerHTML = cards.map((c, idx) => {
+          const col = c.isUp ? upCol : dnCol;
+          return `<div class="lv-card">
+            <div><div class="lv-top"><span class="lv-tk">${c.tk}</span><span class="lv-tag">${c.tag}</span></div><div class="lv-nm">${c.nm}</div></div>
+            <div class="lv-mid"><div class="lv-val num">${c.val}<span class="lv-unit">${c.unit}</span></div><div class="lv-chg num" style="color:${col}">${c.chg} <span>${c.sub}</span></div></div>
+            <div class="lv-foot">${c.foot}</div>
+            ${makeAreaSpark(c.series, col, 'v9g' + idx)}
+          </div>`;
+        }).join('');
+      }
+    }
+
+    // 5. Crisp Vector Thumbnail Generator for Blog (16:9) & Shorts (9:15) so thumbnails ALWAYS render visibly!
+    function blogThumbSvg(tag, cat, accent, metric) {
+      return `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bg_${tag}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#141c2c"/><stop offset="100%" stop-color="#0b101b"/>
+          </linearGradient>
+          <linearGradient id="ar_${tag}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${accent}" stop-opacity="0.32"/><stop offset="100%" stop-color="${accent}" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <rect width="320" height="180" fill="url(#bg_${tag})"/>
+        <g stroke="rgba(255,255,255,0.05)" stroke-width="1">
+          <line x1="0" y1="45" x2="320" y2="45"/><line x1="0" y1="90" x2="320" y2="90"/><line x1="0" y1="135" x2="320" y2="135"/>
+        </g>
+        <polygon points="0,180 0,132 55,118 110,138 165,92 220,104 275,62 320,70 320,180" fill="url(#ar_${tag})"/>
+        <polyline fill="none" stroke="${accent}" stroke-width="2.6" points="0,132 55,118 110,138 165,92 220,104 275,62 320,70"/>
+        <rect x="16" y="16" width="70" height="22" rx="6" fill="rgba(255,255,255,0.08)"/>
+        <text x="51" y="31" text-anchor="middle" fill="${accent}" font-size="11" font-weight="800" font-family="Pretendard,sans-serif">${cat}</text>
+        <text x="16" y="76" fill="#ffffff" font-size="30" font-weight="900" font-family="Pretendard,sans-serif" letter-spacing="-0.5">${tag}</text>
+        <text x="16" y="100" fill="#9ca3af" font-size="12" font-weight="600" font-family="Pretendard,sans-serif">핵심 체크 · ${metric}</text>
+        <text x="304" y="31" text-anchor="end" fill="#6b7280" font-size="10.5" font-weight="700" font-family="Pretendard,sans-serif">INVESTINGBABY</text>
+      </svg>`;
+    }
+
+    function shortPosterSvg(ticker, stat, accent) {
+      return `<svg class="v9-short-poster" viewBox="0 0 180 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="sp_${ticker}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#172033"/><stop offset="100%" stop-color="#090d16"/>
+          </linearGradient>
+        </defs>
+        <rect width="180" height="300" fill="url(#sp_${ticker})"/>
+        <g stroke="rgba(255,255,255,0.05)" stroke-width="1">
+          <line x1="0" y1="80" x2="180" y2="80"/><line x1="0" y1="140" x2="180" y2="140"/><line x1="0" y1="200" x2="180" y2="200"/>
+        </g>
+        <g fill="${accent}" opacity="0.85">
+          <rect x="22" y="128" width="9" height="32" rx="2"/><rect x="42" y="114" width="9" height="44" rx="2"/>
+          <rect x="62" y="136" width="9" height="28" rx="2" fill="#ef4444"/><rect x="82" y="102" width="9" height="52" rx="2"/>
+          <rect x="102" y="90" width="9" height="48" rx="2"/><rect x="122" y="108" width="9" height="36" rx="2" fill="#ef4444"/>
+          <rect x="142" y="76" width="9" height="58" rx="2"/>
+        </g>
+        <polyline fill="none" stroke="${accent}" stroke-width="2" stroke-dasharray="4 3" points="16,154 66,142 116,120 164,96"/>
+        <text x="90" y="64" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="900" font-family="Pretendard,sans-serif">${ticker}</text>
+        <text x="90" y="182" text-anchor="middle" fill="${accent}" font-size="11.5" font-weight="700" font-family="Pretendard,sans-serif">${stat}</text>
+      </svg>`;
+    }
+
+    function renderV9Feeds() {
+      const cfg = window.IB_MONETIZE || {};
+      const blogGrid = document.getElementById('v9BlogGrid');
+      const fallback = cfg.latestBlogFallback || [];
+
+      const paintBlogs = (items) => {
+        if (!blogGrid) return;
+        blogGrid.innerHTML = items.slice(0, 4).map((p, i) => {
+          const thumb = p.thumbnail
+            ? `<img src="${p.thumbnail}" alt="${p.title}" loading="lazy" />`
+            : blogThumbSvg(p.tag || ('POST' + (i + 1)), p.cat || '미국주식', p.accent || '#60a5fa', p.metric || '분석');
+          return `<a class="v9-blog-card" href="${p.url}" target="_blank" rel="noopener">
+            <div class="v9-blog-thumb">${thumb}</div>
+            <div class="v9-blog-body">
+              <div class="v9-blog-meta"><span class="v9-blog-cat">${p.cat || p.tag || '블로그'}</span><span>${p.date || ''}</span></div>
+              <div class="v9-blog-ttl">${p.title}</div>
+            </div>
+          </a>`;
+        }).join('');
+      };
+      paintBlogs(fallback);
+
+      if (cfg.blogRssUrl) {
+        fetch('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(cfg.blogRssUrl))
+          .then(r => r.ok ? r.json() : null)
+          .then(data => {
+            if (data && data.status === 'ok' && Array.isArray(data.items) && data.items.length) {
+              const live = data.items.slice(0, 4).map((it, i) => ({
+                date: (it.pubDate || '').slice(0, 10).replace(/-/g, '.'),
+                tag: 'BLOG',
+                cat: (it.categories && it.categories[0]) ? it.categories[0] : '미국주식',
+                title: it.title || '재테크베이비 최신 분석',
+                url: it.link || cfg.blogUrl,
+                thumbnail: it.thumbnail || '',
+                accent: ['#22c55e', '#60a5fa', '#a78bfa', '#f59e0b'][i % 4],
+                metric: '최신 글'
+              }));
+              paintBlogs(live);
+            }
+          }).catch(() => {});
+      }
+
+      const shortsGrid = document.getElementById('v9ShortsGrid');
+      const shorts = cfg.latestShorts || [];
+      if (shortsGrid) {
+        shortsGrid.innerHTML = shorts.slice(0, 3).map(s => {
+          const href = s.videoId ? `https://www.youtube.com/shorts/${s.videoId}` : (s.url || cfg.youtubeShortsUrl);
+          const poster = s.videoId
+            ? `<img class="v9-short-poster" src="https://i.ytimg.com/vi/${s.videoId}/hqdefault.jpg" alt="${s.title}" loading="lazy" />`
+            : shortPosterSvg(s.ticker || 'SHORTS', s.stat || '30초 요약', s.accent || '#60a5fa');
+          return `<a class="v9-short-card" href="${href}" target="_blank" rel="noopener">
+            ${poster}
+            <div class="v9-short-overlay">
+              <div class="v9-short-top">
+                <span class="v9-short-tk">${s.ticker || 'SHORTS'}</span>
+                <span class="v9-short-play">▶</span>
+              </div>
+              <div>
+                <div class="v9-short-ttl">${s.title}</div>
+                <div class="v9-short-dt">${s.date || '최신'} · 30초 쇼츠</div>
+              </div>
+            </div>
+          </a>`;
+        }).join('');
+      }
+    }
+
+    window.addEventListener('load', () => {
+      syncV9Nav('tab-temp');
+      renderV9Feeds();
+      setTimeout(renderV9Main, 200);
+      setTimeout(renderV9Main, 900);
+      setTimeout(() => {
+        if (window.LegacyNDX && window.LegacyNDX.drawTab) window.LegacyNDX.drawTab('tab-temp');
+      }, 350);
+    });
+    document.getElementById('btnTheme')?.addEventListener('click', () => setTimeout(renderV9Main, 150));
+    document.getElementById('btnRefresh')?.addEventListener('click', () => setTimeout(renderV9Main, 600));
+  })();
+  
+// === v9.2 Unified Dropdown Jump + US Capital Gains Tax Calculator ===
+window.v9Jump = function(tabId, subKey) {
+  if (typeof window.switchTab === 'function') {
+    window.switchTab(tabId);
+  }
+  // Highlight matching top category pill
+  const tabToPill = {
+    'tab-temp': 'tab-temp',
+    'tab-macro': 'tab-macro',
+    'tab-chart': 'tab-chart',
+    'tab-strategy': 'tab-strategy',
+    'tab-bt': 'tab-strategy',
+    'tab-pf': 'tab-strategy',
+    'tab-tax': 'tab-tax',
+    'tab-div': 'tab-div',
+    'tab-worker': 'tab-worker',
+    'tab-events': 'tab-events'
+  };
+  const pillTarget = tabToPill[tabId] || tabId;
+  document.querySelectorAll('.v9-nav-pill').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('data-v9tab') === pillTarget);
+  });
+  document.querySelectorAll('.v9-nav-item.open').forEach(el => el.classList.remove('open'));
+  if (tabId === 'tab-worker' && subKey) {
+    setTimeout(() => {
+      const idxMap = { 'wk-isa': 0, 'wk-fire': 1, 'wk-fx': 2 };
+      const btns = document.querySelectorAll('#tab-worker .wk-tab-btn, #tab-worker [data-wk]');
+      const idx = idxMap[subKey];
+      if (btns[idx]) btns[idx].click();
+    }, 60);
+  }
+  if (tabId === 'tab-tax') {
+    window.calcUsTax();
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+window.setTaxPreset = function(gain, loss, harvest) {
+  const g = document.getElementById('taxGain');
+  const l = document.getElementById('taxLoss');
+  const h = document.getElementById('taxHarvest');
+  if (g) g.value = gain;
+  if (l) l.value = loss;
+  if (h) h.value = harvest;
+  window.calcUsTax();
+};
+
+window.calcUsTax = function() {
+  const gain = Math.max(0, Number(document.getElementById('taxGain')?.value || 0));
+  const loss = Math.max(0, Number(document.getElementById('taxLoss')?.value || 0));
+  const harvest = Math.max(0, Number(document.getElementById('taxHarvest')?.value || 0));
+  const netBefore = Math.max(0, gain - loss);
+  const netAfter = Math.max(0, gain - loss - harvest);
+  const baseBefore = Math.max(0, netBefore - 250);
+  const baseAfter = Math.max(0, netAfter - 250);
+  const taxBefore = Math.round(baseBefore * 0.22);
+  const taxAfter = Math.round(baseAfter * 0.22);
+  const savedTotal = Math.max(0, Math.round(Math.max(0, gain - 250) * 0.22) - taxAfter);
+  const afterNet = Math.max(0, netAfter - taxAfter);
+  const effRate = netAfter > 0 ? ((taxAfter / netAfter) * 100).toFixed(1) : '0.0';
+  const fmtMan = v => Math.round(v).toLocaleString('ko-KR') + '만 원';
+  const elBase = document.getElementById('taxBaseVal');
+  const elNetSub = document.getElementById('taxNetSub');
+  const elDue = document.getElementById('taxDueVal');
+  const elSaved = document.getElementById('taxSavedVal');
+  const elAfter = document.getElementById('taxAfterVal');
+  const elEff = document.getElementById('taxEffRate');
+  if (elBase) elBase.textContent = fmtMan(baseAfter);
+  if (elNetSub) elNetSub.textContent = `순실현수익 ${fmtMan(netAfter)} - 기본공제 250만 원`;
+  if (elDue) elDue.textContent = fmtMan(taxAfter);
+  if (elSaved) elSaved.textContent = fmtMan(savedTotal);
+  if (elAfter) elAfter.textContent = fmtMan(afterNet);
+  if (elEff) elEff.textContent = `실효세율 ${effRate}%` + (harvest > 0 ? ` (추가 손절로 ${fmtMan(Math.max(0, taxBefore - taxAfter))} 추가 절감)` : '');
+};
+setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(); }, 120);
+
+</script>
 
 </body>
 </html>
