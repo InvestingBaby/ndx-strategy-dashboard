@@ -4,6 +4,8 @@ window.IB_MONETIZE = {
   brand: "재테크베이비",
   blogUrl: "https://blog.naver.com/investingbaby",
   youtubeUrl: "https://www.youtube.com/@investingbaby",
+  clipUrl: "https://clip.naver.com/@investingbaby",
+  xUrl: "https://x.com/investingbaby",
   customDomain: "https://investingbaby.com", // 예: "https://investingbaby.kr" (도메인 연결 후 입력)
   ga4: {
     enabled: false,

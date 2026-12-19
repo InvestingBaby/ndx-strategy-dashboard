@@ -713,12 +713,12 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="재테크베이비 | 나스닥 온도계 & 직장인 미국주식 투자 허브" />
   <meta property="og:description" content="오늘의 나스닥 공포탐욕지수·200일선·백테스트·양도세·월배당·ISA 절세 계산기 한눈에 보기" />
-  <meta property="og:site_name" content="재테크베이비" />
-  <meta property="og:url" content="https://investingbaby.com/" />
-  <meta property="og:image" content="https://investingbaby.com/assets/og.png" />
   <link rel="canonical" href="https://investingbaby.com/" />
   <link rel="alternate" type="application/rss+xml" title="재테크베이비 투자 허브" href="https://investingbaby.com/feed.xml" />
+  <meta property="og:url" content="https://investingbaby.com/" />
+  <meta property="og:image" content="https://investingbaby.com/assets/og.png" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://investingbaby.com/assets/og.png" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -727,7 +727,20 @@
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "Web",
     "inLanguage": "ko",
+    "url": "https://investingbaby.com/",
+    "image": "https://investingbaby.com/assets/og.png",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "publisher": {
+      "@type": "Organization",
+      "name": "재테크베이비",
+      "url": "https://investingbaby.com/",
+      "sameAs": [
+        "https://blog.naver.com/investingbaby",
+        "https://www.youtube.com/@investingbaby",
+        "https://clip.naver.com/@investingbaby",
+        "https://x.com/investingbaby"
+      ]
+    },
     "description": "나스닥100 시장 온도계, 공포탐욕지수, 과거 백테스트, 8단계 분할 전략, 미국주식 양도세·월배당·ISA 절세 계산기"
   }
   </script>
@@ -1505,7 +1518,7 @@
           <tbody>
             <tr><td><b>QQQ</b></td><td>미국 직투</td><td>0.20%</td><td>환노출</td><td>불가 (일반계좌)</td><td>압도적 유동성 · 단기/스윙</td></tr>
             <tr><td><b>QQQM</b></td><td>미국 직투</td><td>0.15%</td><td>환노출</td><td>불가 (일반계좌)</td><td>미국 직투 장기 적립식</td></tr>
-            <tr><td><b>TIGER 미국나스닥100</b></td><td>국내 상장</td><td>0.0068%</td><td>환노출</td><td><b>가능 (절세)</b></td><td>ISA·연금저축 핵심 모으기</td></tr>
+            <tr><td><b>TIGER 미국나스닥100</b></td><td>국내 상장</td><td>0.07%</td><td>환노출</td><td><b>가능 (절세)</b></td><td>ISA·연금저축 핵심 모으기</td></tr>
             <tr><td><b>KODEX 미국나스닥100</b></td><td>국내 상장</td><td>0.0062%</td><td>환노출</td><td><b>가능 (절세)</b></td><td>초저보수 장기 적립식</td></tr>
           </tbody>
         </table>
@@ -1588,9 +1601,13 @@
     <div id="srcList" style="margin-bottom:12px;"></div>
     <p style="margin:6px 0;">© 2026 재테크베이비 · 본 대시보드는 정보 제공 목적이며 투자 권유가 아닙니다. 모든 투자 판단의 책임은 본인에게 있습니다.</p>
     <p style="margin:6px 0;">
+      <a href="./about/">운영자 소개</a> ·
+      <a href="./links/">링크 허브</a> ·
       <a href="./privacy.html">개인정보처리방침</a> ·
-      <a href="./privacy.html#disclaimer">면책고지</a> ·
-      <a href="https://blog.naver.com/investingbaby" target="_blank" rel="noopener">재테크베이비 네이버 블로그</a>
+      <a href="https://blog.naver.com/investingbaby" target="_blank" rel="noopener">네이버 블로그</a> ·
+      <a href="https://www.youtube.com/@investingbaby" target="_blank" rel="noopener">유튜브</a> ·
+      <a href="https://clip.naver.com/@investingbaby" target="_blank" rel="noopener">네이버 클립</a> ·
+      <a href="https://x.com/investingbaby" target="_blank" rel="noopener">X(트위터)</a>
     </p>
   </footer>
 
@@ -3215,25 +3232,27 @@
 
       const cfg = window.IB_MONETIZE || {};
 
-      // 1) GA4
-      const ga4Id = (cfg.ga4 && cfg.ga4.enabled && cfg.ga4.measurementId) || cfg.ga4Id || '';
-      if (ga4Id.startsWith('G-') && !ga4Id.includes('XXXX')) {
+      // 1) GA4 (v8: monetize_config.js 중첩 키 ga4.measurementId 및 구버전 키 모두 호환)
+      const _ga4Id = (cfg.ga4 && cfg.ga4.enabled && cfg.ga4.measurementId) ? cfg.ga4.measurementId : (cfg.ga4Id || '');
+      if (_ga4Id && _ga4Id.startsWith('G-') && !_ga4Id.includes('XXXX')) {
         const s = document.createElement('script');
         s.async = true;
-        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ga4Id);
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(_ga4Id);
         document.head.appendChild(s);
         window.dataLayer = window.dataLayer || [];
-        function gtag(){ window.dataLayer.push(arguments); }
-        gtag('js', new Date());
-        gtag('config', ga4Id);
+        window.gtag = function(){ window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', _ga4Id);
       }
 
-      // 2) AdSense (activates automatically once adsenseClient is set)
-      if (cfg.adsenseClient && cfg.adsenseClient.startsWith('ca-pub-')) {
+      // 2) AdSense (v8: monetize_config.js 중첩 키 adsense.client & slots 호환)
+      const _adsClient = (cfg.adsense && cfg.adsense.enabled && cfg.adsense.client) ? cfg.adsense.client : (cfg.adsenseClient || '');
+      const _adsSlots = (cfg.adsense && cfg.adsense.slots) ? cfg.adsense.slots : (cfg.adsenseSlots || {});
+      if (_adsClient && _adsClient.startsWith('ca-pub-') && !_adsClient.includes('XXXX')) {
         const as = document.createElement('script');
         as.async = true;
         as.crossOrigin = 'anonymous';
-        as.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(cfg.adsenseClient);
+        as.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(_adsClient);
         document.head.appendChild(as);
 
         const mountSlot = (elId, slotId) => {
@@ -3243,16 +3262,16 @@
           const ins = document.createElement('ins');
           ins.className = 'adsbygoogle';
           ins.style.display = 'block';
-          ins.setAttribute('data-ad-client', cfg.adsenseClient);
+          ins.setAttribute('data-ad-client', _adsClient);
           ins.setAttribute('data-ad-slot', slotId);
           ins.setAttribute('data-ad-format', 'auto');
           ins.setAttribute('data-full-width-responsive', 'true');
           wrap.appendChild(ins);
           try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (_) {}
         };
-        mountSlot('adSlotTop', cfg.adsenseSlots?.top);
+        mountSlot('adSlotTop', _adsSlots.top);
         mountSlot('adSlotInContent', cfg.adsenseSlots?.inContent);
-        mountSlot('adSlotFooter', cfg.adsenseSlots?.footer);
+        mountSlot('adSlotFooter', _adsSlots.footer);
       }
 
       // 3) Finance Affiliate Ad-Link Cards
