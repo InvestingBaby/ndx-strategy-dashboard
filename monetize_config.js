@@ -8,8 +8,8 @@ window.IB_MONETIZE = {
   xUrl: "https://x.com/investingbaby",
   customDomain: "https://investingbaby.com", // 예: "https://investingbaby.kr" (도메인 연결 후 입력)
   ga4: {
-    enabled: false,
-    measurementId: "G-XXXXXXXXXX"
+    enabled: true,
+    measurementId: "G-LLL58NH3H5"
   },
   adsense: {
     enabled: false, // 커스텀 도메인 연결 + 애드센스 승인 후 true로 변경
@@ -65,3 +65,22 @@ window.ibTrack = function(eventName, params) {
     }
   } catch (_e) {}
 };
+
+// 모든 페이지(홈 + 계산기 6종 + 링크 허브) 자동 GA4 로더 (중복 실행 방지)
+(function() {
+  try {
+    if (window.__ibGa4Booted) return;
+    var g = window.IB_MONETIZE && window.IB_MONETIZE.ga4;
+    var id = (g && g.enabled && g.measurementId) ? String(g.measurementId).trim() : "";
+    if (!id || !id.startsWith("G-") || id.indexOf("XXXX") !== -1) return;
+    window.__ibGa4Booted = true;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
+    (document.head || document.documentElement).appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function(){ window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", id);
+  } catch (_e) {}
+})();

@@ -3236,7 +3236,8 @@
 
       // 1) GA4 (v8: monetize_config.js 중첩 키 ga4.measurementId 및 구버전 키 모두 호환)
       const _ga4Id = (cfg.ga4 && cfg.ga4.enabled && cfg.ga4.measurementId) ? cfg.ga4.measurementId : (cfg.ga4Id || '');
-      if (_ga4Id && _ga4Id.startsWith('G-') && !_ga4Id.includes('XXXX')) {
+      if (!window.__ibGa4Booted && _ga4Id && _ga4Id.startsWith('G-') && !_ga4Id.includes('XXXX')) {
+        window.__ibGa4Booted = true;
         const s = document.createElement('script');
         s.async = true;
         s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(_ga4Id);
