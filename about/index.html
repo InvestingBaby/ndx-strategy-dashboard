@@ -28,7 +28,7 @@
     .v9-nav-pill:hover { background:#131b26; border-color:#334155; color:#f8fafc; }
     .v9-nav-pill.active { background:rgba(56,189,248,.14); border-color:rgba(56,189,248,.55); color:#f8fafc; }
     .v9-nav-pill.active .ico { color:#38bdf8; opacity:1; }
-    .v9-dd-menu { display:none; position:absolute; top:calc(100% + 6px); left:0; min-width:210px; background:#0d121a; border:1px solid #2b3a50; border-radius:12px; padding:6px; box-shadow:0 16px 36px rgba(0,0,0,.55); z-index:60; }
+    .v9-dd-menu { display:none; position:absolute; top:calc(100% + 4px); left:0; min-width:210px; background:#0d121a; border:1px solid #2b3a50; border-radius:12px; padding:6px; box-shadow:0 16px 36px rgba(0,0,0,.55); z-index:60; }
     .v9-nav-item.has-dd:hover .v9-dd-menu, .v9-nav-item.has-dd:focus-within .v9-dd-menu { display:block; }
     .v9-dd-btn { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 10px; border-radius:8px; text-decoration:none; color:#e2e8f0; font-size:12.5px; font-weight:700; }
     .v9-dd-btn:hover { background:#162030; color:#fff; }
@@ -63,7 +63,10 @@
     p, li { color:#cbd5e1; font-size:14.5px; }
     .back { display:inline-block; margin-top:20px; padding:8px 14px; border:1px solid #2b3a50; border-radius:10px; font-weight:700; text-decoration:none; color:#f1f5f9; background:#131b26; }
     .back:hover { border-color:#38bdf8; }
-</style>
+
+    .v9-dd-menu::before { content:""; position:absolute; top:-14px; left:-8px; right:-8px; height:16px; }
+    .v9-nav-item.open .v9-dd-menu { display:block; }
+  </style>
   <script src="../monetize_config.js"></script>
 </head>
 <body>
@@ -138,7 +141,7 @@
     <h2>4. 공식 채널 연결</h2>
     <ul>
       <li>네이버 블로그: <a href="https://blog.naver.com/investingbaby" target="_blank" rel="noopener">blog.naver.com/investingbaby</a></li>
-      <li>유튜브 (쇼츠·롱폼): <a href="https://www.youtube.com/@investingbaby" target="_blank" rel="noopener">youtube.com/@investingbaby</a></li>
+      <li>유튜브 (쇼츠·롱폼): <a href="https://www.youtube.com/@Invest_ing_Baby" target="_blank" rel="noopener">youtube.com/@Invest_ing_Baby</a></li>
       <li>네이버 클립: <a href="https://clip.naver.com/@investingbaby" target="_blank" rel="noopener">clip.naver.com/@investingbaby</a></li>
       <li>X (트위터): <a href="https://x.com/investingbaby" target="_blank" rel="noopener">x.com/investingbaby</a></li>
       <li>개인정보처리방침: <a href="../privacy.html">privacy.html</a></li>
@@ -146,5 +149,27 @@
 
     <a class="back" href="../">← 투자 허브 메인으로 돌아가기</a>
   </div>
+
+  <script>
+  (function(){
+    document.querySelectorAll('.v9-nav-item.has-dd').forEach(function(item){
+      var link = item.querySelector('.v9-nav-pill');
+      if (!link) return;
+      link.addEventListener('click', function(e){
+        if (window.innerWidth <= 980 && !item.classList.contains('open')) {
+          e.preventDefault();
+          document.querySelectorAll('.v9-nav-item.open').forEach(function(el){ el.classList.remove('open'); });
+          item.classList.add('open');
+        }
+      });
+    });
+    document.addEventListener('click', function(e){
+      if (!e.target.closest('.v9-nav-item')) {
+        document.querySelectorAll('.v9-nav-item.open').forEach(function(el){ el.classList.remove('open'); });
+      }
+    });
+  })();
+  </script>
+
 </body>
 </html>
