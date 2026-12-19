@@ -1,0 +1,33 @@
+# 재테크베이비 (InvestingBaby) — 미국증시 투자 허브 & 36종 무료 금융·세금 계산기
+
+> URL: https://investingbaby.com/
+> 운영자: 재테크베이비 (InvestingBaby)
+> 공식 네이버 블로그: https://blog.naver.com/investingbaby
+> 공식 유튜브 채널: https://www.youtube.com/@Invest_ing_Baby
+> 공식 네이버 클립: https://clip.naver.com/@investingbaby
+> 기준일: 2026년 12월
+> 성격: 100% 브라우저 로컬 계산 기반 무료 정보 제공 도구 (비자문·투자 권유 아님)
+
+## 핵심 대시보드
+- [미국 증시 시장 온도 대시보드](https://investingbaby.com/): CNN 공포탐욕지수, S&P 500 200일선 이격도, VIX 안정도, 미국 하이일드 스프레드, S&P 500 선행 PER 5대 지표 종합 온도, 52주 전고점 대비 낙폭 게이지, 코스톨라니 달걀 모형, S&P 500·나스닥100 5년 추세 차트.
+- [36종 전체 계산기 디렉터리](https://investingbaby.com/calculators/): 카테고리별 검색·필터 지원 마스터 허브.
+
+## 핵심 미국주식·절세 도구 6종
+- [오늘의 공포탐욕지수 가이드](https://investingbaby.com/fear-greed/)
+- [나스닥 200일선 이격도 계산기](https://investingbaby.com/nasdaq-200ma/)
+- [2026 미국주식 양도소득세 계산기](https://investingbaby.com/capital-gains-tax/)
+- [2026 미국 고배당·월배당 ETF 계산기](https://investingbaby.com/dividend-calc/)
+- [2026 ISA·연금저축 절세 비교 계산기](https://investingbaby.com/isa-pension/)
+- [한·미 대표 ETF 심층 비교](https://investingbaby.com/etf-compare/)
+
+## 한국 직장인·가계·투자자 확장 계산기 30종 (2026~2027 법정 요율 반영)
+- 월급·연봉·퇴직: `/salary-net-2026/`, `/severance-irp/`, `/job-switch-offer/`, `/unemployment-benefit/`, `/parental-leave/`
+- 세금·연말정산: `/year-end-tax-2026/`, `/financial-income-tax/`, `/freelancer-tax/`, `/side-hustle-tax/`, `/gift-tax-planner/`
+- 대출·부동산·DSR: `/stress-dsr-calc/`, `/mortgage-compare/`, `/refinance-breakeven/`, `/jeonse-vs-wolse/`, `/housing-cost-calc/`
+- 가계부·재무진단: `/card-deduction-ratio/`, `/budget-health-check/`, `/car-buy-compare/`, `/emergency-fund-cma/`, `/subscription-leak/`
+- 미국주식·ETF: `/stock-averaging/`, `/leverage-decay/`, `/drip-compound/`, `/lump-vs-dca/`, `/us-stock-fx-return/`
+- 은퇴·연금·절세: `/tax-account-order/`, `/national-pension-bep/`, `/retirement-drawdown/`, `/child-gift-compound/`, `/dc-vs-db-pension/`
+
+## 정책 및 안내
+- [사이트 소개](https://investingbaby.com/about/)
+- [개인정보처리방침](https://investingbaby.com/privacy.html)
