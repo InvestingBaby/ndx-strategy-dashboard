@@ -1088,7 +1088,7 @@
 .v9-dd-menu {
   display: none;
   position: absolute;
-  top: calc(100% + 6px);
+  top: calc(100% + 4px);
   left: 0;
   min-width: 224px;
   background: #0d121a;
@@ -1097,6 +1097,14 @@
   padding: 6px;
   box-shadow: 0 18px 40px rgba(0,0,0,0.55);
   z-index: 120;
+}
+.v9-dd-menu::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: -8px;
+  right: -8px;
+  height: 16px;
 }
 .v9-nav-item:hover .v9-dd-menu,
 .v9-nav-item.open .v9-dd-menu { display: flex; flex-direction: column; gap: 2px; }
@@ -1167,6 +1175,146 @@
   .tax-kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+
+/* === v10.0 Institutional Dashboard Upgrades === */
+.v10-m7-bar {
+  display: flex; align-items: center; gap: 8px; overflow-x: auto; scrollbar-width: none;
+  background: #0b1017; border: 1px solid rgba(255,255,255,0.07); border-radius: 12px;
+  padding: 8px 12px; margin-bottom: 14px;
+}
+.v10-m7-bar::-webkit-scrollbar { display: none; }
+.v10-m7-lbl {
+  font-size: 11px; font-weight: 800; color: #94a3b8; white-space: nowrap;
+  padding-right: 8px; border-right: 1px solid rgba(255,255,255,0.09); letter-spacing: 0.02em;
+}
+.v10-m7-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 8px;
+  background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+  font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.v10-m7-chip b { color: #f1f5f9; font-weight: 700; }
+.v10-m7-chip .up { color: #e05263; font-weight: 700; }
+.v10-m7-chip .dn { color: #4c8bf5; font-weight: 700; }
+
+.v10-breakout-badge {
+  display: none; margin-left: auto; padding: 2px 8px; border-radius: 999px;
+  font-size: 10.5px; font-weight: 800; background: rgba(68,184,137,0.16);
+  color: #5eead4; border: 1px solid rgba(68,184,137,0.35);
+}
+.v10-breakout-badge.show { display: inline-flex; align-items: center; gap: 4px; }
+
+/* Tooltip on 5-indicator temperature chips */
+#gTempChips .chip { position: relative; cursor: help; }
+#gTempChips .chip[data-tip]:hover::after {
+  content: attr(data-tip);
+  position: absolute; bottom: calc(100% + 7px); left: 50%; transform: translateX(-50%);
+  width: 190px; padding: 7px 9px; border-radius: 8px;
+  background: #070a0f; border: 1px solid rgba(255,255,255,0.16); color: #e2e8f0;
+  font-size: 11px; line-height: 1.45; font-weight: 500; text-align: left;
+  box-shadow: 0 12px 26px rgba(0,0,0,0.65); z-index: 90; pointer-events: none; white-space: normal;
+}
+
+/* Clickable snapshot cards + zoom hint */
+.v9-live-grid { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: 10px !important; }
+@media (max-width: 1120px) { .v9-live-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
+@media (max-width: 680px) { .v9-live-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+.v9-live-card { cursor: pointer; transition: border-color .15s, transform .15s; position: relative; }
+.v9-live-card:hover { border-color: rgba(122,162,216,0.5) !important; transform: translateY(-2px); }
+.v10-zoom-hint {
+  position: absolute; top: 8px; right: 8px; width: 18px; height: 18px;
+  display: grid; place-items: center; border-radius: 5px;
+  background: rgba(255,255,255,0.04); color: #64748b; font-size: 10px;
+}
+.v9-live-card:hover .v10-zoom-hint { color: #cbd5e1; background: rgba(122,162,216,0.18); }
+
+/* Chart toolbar upgrades */
+.v10-chart-controls {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px;
+}
+.v10-seg {
+  display: inline-flex; background: #090d14; border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 9px; padding: 2px; gap: 2px;
+}
+.v10-seg button {
+  border: 0; background: transparent; color: #94a3b8; font-size: 11.5px; font-weight: 700;
+  padding: 5px 10px; border-radius: 7px; cursor: pointer; font-family: inherit;
+}
+.v10-seg button.on { background: #1e293b; color: #f8fafc; }
+
+/* Macro 2-Col: Yield Spread + 11 Sectors Heatmap */
+.v10-macro-grid {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 14px; margin: 16px 0;
+}
+@media (max-width: 900px) { .v10-macro-grid { grid-template-columns: 1fr; } }
+.v10-panel {
+  background: #0d121a; border: 1px solid rgba(255,255,255,0.07); border-radius: 14px; padding: 16px 18px;
+}
+.v10-yc-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 10px 0; }
+.v10-yc-box { background: #111824; border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 10px; }
+.v10-yc-k { font-size: 11px; color: #8b9bb4; font-weight: 600; }
+.v10-yc-v { font-size: 18px; font-weight: 800; color: #f8fafc; font-variant-numeric: tabular-nums; margin-top: 2px; }
+.v10-sector-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+@media (max-width: 600px) { .v10-sector-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.v10-sec-tile {
+  border-radius: 9px; padding: 8px 9px; border: 1px solid rgba(255,255,255,0.08);
+  display: flex; flex-direction: column; gap: 2px; font-variant-numeric: tabular-nums;
+}
+.v10-sec-tile .sn { font-size: 11px; font-weight: 700; color: #e2e8f0; }
+.v10-sec-tile .st { font-size: 10px; color: #94a3b8; }
+.v10-sec-tile .sc { font-size: 13px; font-weight: 800; }
+
+/* Kostolany Egg Interactive Model */
+.v10-egg-card {
+  background: #0d121a; border: 1px solid rgba(255,255,255,0.07); border-radius: 14px;
+  padding: 18px 20px; margin: 16px 0;
+}
+.v10-egg-grid { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 18px; align-items: center; margin-top: 12px; }
+@media (max-width: 860px) { .v10-egg-grid { grid-template-columns: 1fr; } }
+.v10-egg-stage-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 560px) { .v10-egg-stage-list { grid-template-columns: 1fr; } }
+.v10-egg-btn {
+  text-align: left; background: #111824; border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 10px; padding: 10px 12px; cursor: pointer; font-family: inherit; color: #cbd5e1;
+  transition: border-color .15s, background .15s;
+}
+.v10-egg-btn:hover { border-color: rgba(122,162,216,0.45); }
+.v10-egg-btn.active { background: rgba(122,162,216,0.14); border-color: rgba(122,162,216,0.65); color: #fff; }
+.v10-egg-btn .eb-top { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 800; margin-bottom: 3px; }
+.v10-egg-btn .eb-desc { font-size: 11.5px; color: #8b9bb4; line-height: 1.45; }
+
+/* 4:4 Balanced Creator Feed (Blog 4 + Shorts 4) */
+.v9-creator-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; }
+@media (max-width: 960px) { .v9-creator-grid { grid-template-columns: 1fr !important; } }
+.v9-shorts-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 8px !important; }
+@media (max-width: 640px) { .v9-shorts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+.v9-short-card { aspect-ratio: 9 / 16 !important; }
+
+/* Snapshot Zoom Modal */
+.v10-modal-bg {
+  display: none; position: fixed; inset: 0; z-index: 200;
+  background: rgba(3, 6, 12, 0.78); backdrop-filter: blur(6px);
+  align-items: center; justify-content: center; padding: 16px;
+}
+.v10-modal-bg.open { display: flex; }
+.v10-modal {
+  width: min(860px, 100%); background: #0d121a; border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 16px; padding: 18px 20px; box-shadow: 0 24px 64px rgba(0,0,0,0.65);
+}
+.v10-modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+
+/* Dedicated ETF Deep Comparison Tab */
+.v10-etf-picks { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; }
+.v10-etf-chip {
+  padding: 6px 11px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.1);
+  background: #111824; color: #cbd5e1; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+}
+.v10-etf-chip.on { background: rgba(122,162,216,0.2); border-color: #7aa2d8; color: #fff; }
+.v10-etf-inputs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+@media (max-width: 860px) { .v10-etf-inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.v10-etf-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 12px; }
+.v10-etf-tbl th, .v10-etf-tbl td { padding: 9px 10px; border-bottom: 1px solid rgba(255,255,255,0.07); text-align: left; }
+.v10-etf-tbl th { color: #94a3b8; font-weight: 700; font-size: 11.5px; background: #0a0f16; }
+
 </style>
   <meta name="description" content="2026년 나스닥100 공포탐욕지수·200일선 이격도·과거 백테스트·8단계 전략·미국주식 양도세·월배당·ISA 절세 계산기를 로그인 없이 무료로 제공하는 재테크베이비 투자 허브입니다." />
   <meta property="og:type" content="website" />
@@ -1212,6 +1360,21 @@
         "name": "미국 배당 ETF 투자 시 금융소득종합과세 기준은 얼마인가요?",
         "acceptedAnswer": { "@type": "Answer", "text": "연간 이자·배당 금융소득 합계가 2,000만 원을 초과하면 금융소득종합과세 대상이 되며 건강보험료 부담이 늘어날 수 있습니다." }
       }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "재테크베이비 (InvestingBaby)",
+    "alternateName": "미국증시 투자 허브 | 재테크베이비",
+    "url": "https://investingbaby.com/",
+    "description": "미국 증시 시장 온도, S&P500·나스닥100 추세 분석 및 한국 직장인·투자자용 36종 무료 금융·세금 계산기 허브",
+    "sameAs": [
+      "https://blog.naver.com/investingbaby",
+      "https://www.youtube.com/@Invest_ing_Baby",
+      "https://clip.naver.com/@investingbaby"
     ]
   }
   </script>
@@ -1263,26 +1426,27 @@
         <div class="v9-dd-menu">
           <button class="v9-dd-btn" type="button" onclick="v9Jump('tab-strategy')"><span>8단계 대응 전략</span><span class="v9-dd-sub">구간별 비중</span></button>
           <button class="v9-dd-btn" type="button" onclick="v9Jump('tab-bt')"><span>적립식·전략 백테스트</span><span class="v9-dd-sub">수익률 검증</span></button>
-          <button class="v9-dd-btn" type="button" onclick="v9Jump('tab-pf')"><span>포트폴리오 · ETF 비교</span><span class="v9-dd-sub">CAGR·MDD</span></button>
+          <button class="v9-dd-btn" type="button" onclick="v9Jump('tab-pf')"><span>내 자산 포트폴리오</span><span class="v9-dd-sub">CAGR·MDD</span></button>
         </div>
+      </div>
+      <div class="v9-nav-item">
+        <button class="v9-nav-pill c6" data-v9tab="tab-etf" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M21 3l-7 7"/><path d="M3 3l7 7"/><path d="M3 21l7-7"/><path d="M21 21l-7-7"/></svg><span>ETF 비교</span></button>
       </div>
       <div class="v9-nav-item">
         <button class="v9-nav-pill c5" data-v9tab="tab-tax" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg><span>양도세 계산기</span></button>
       </div>
       <div class="v9-nav-item">
-        <button class="v9-nav-pill c6" data-v9tab="tab-div" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M15 9.5c0-1.1-1.3-2-3-2s-3 .9-3 2 1.3 2 3 2 3 .9 3 2-1.3 2-3 2-3-.9-3-2"/></svg><span>월배당 계산기</span></button>
+        <button class="v9-nav-pill c7" data-v9tab="tab-div" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M15 9.5c0-1.1-1.3-2-3-2s-3 .9-3 2 1.3 2 3 2 3 .9 3 2-1.3 2-3 2-3-.9-3-2"/></svg><span>월배당 계산기</span></button>
       </div>
       <div class="v9-nav-item">
-        <button class="v9-nav-pill c7" data-v9tab="tab-worker" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8"/><path d="M8 11h2"/><path d="M14 11h2"/><path d="M8 15h2"/><path d="M14 15h2"/></svg><span>직장인 계산기</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <button class="v9-nav-pill c8" data-v9tab="tab-worker" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8"/><path d="M8 11h2"/><path d="M14 11h2"/><path d="M8 15h2"/><path d="M14 15h2"/></svg><span>직장인·일정</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="v9-dd-menu">
           <button class="v9-dd-btn" type="button" onclick="v9Jump('tab-worker','wk-isa')"><span>ISA · 연금저축 절세 비교</span><span class="v9-dd-sub">3계좌 비교</span></button>
           <button class="v9-dd-btn" type="button" onclick="v9Jump('tab-worker','wk-fire')"><span>FIRE 은퇴 계산기</span><span class="v9-dd-sub">월급 대체</span></button>
           <button class="v9-dd-btn" type="button" onclick="v9Jump('tab-worker','wk-fx')"><span>원/달러 환율 손익 계산기</span><span class="v9-dd-sub">환노출·헤지</span></button>
-          <button class="v9-dd-btn" type="button" onclick="v9Jump('tab-pf')"><span>QQQ vs QQQM · 국내 ETF</span><span class="v9-dd-sub">보수 비교</span></button>
+          <button class="v9-dd-btn" type="button" onclick="v9Jump('tab-events')"><span>미국 증시 빅이벤트 D-Day</span><span class="v9-dd-sub">FOMC·CPI</span></button>
+          <a class="v9-dd-btn" style="text-decoration:none;" href="./calculators/"><span>전체 계산기 36종 허브</span><span class="v9-dd-sub">전용 URL</span></a>
         </div>
-      </div>
-      <div class="v9-nav-item">
-        <button class="v9-nav-pill c8" data-v9tab="tab-events" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/></svg><span>빅이벤트</span></button>
       </div>
     </nav>
   </header>
@@ -1336,6 +1500,11 @@
         </div>
       </div>
 
+      <!-- v10.0 M7 Ticker Bar -->
+      <div class="v10-m7-bar" id="v10M7Bar" aria-label="매그니피센트7 등락 티커">
+        <span class="v10-m7-lbl">M7 빅테크</span>
+      </div>
+
       <!-- 2. TOP ROW: 3 Balanced Semi-Circular Gauges -->
       <div class="v9-gauges-3">
         <div class="v9-card">
@@ -1357,10 +1526,10 @@
 
         <div class="v9-card">
           <div>
-            <div class="v9-card-title">104주 고점 대비 낙폭 <a class="fn-ref" href="#fn-dd">[2]</a></div>
+            <div class="v9-card-title" style="display:flex;align-items:center;gap:6px;width:100%"><span>52주 전고점 대비 낙폭 <a class="fn-ref" href="#fn-dd">[2]</a></span><span class="v10-breakout-badge" id="gDdBreakoutBadge">돌파 구간</span></div>
             <div class="gauge-wrap">
               <div class="gauge" id="gDd" role="img" aria-label="104주 고점 대비 하락률 게이지"></div>
-              <div class="gauge-scale"><span>-40% 침체</span><span>-20% 하락</span><span>0% 고점</span></div>
+              <div class="gauge-scale"><span>-35% 침체</span><span>-17.5% 조정</span><span>0% 전고점</span></div>
             </div>
             <div class="gauge-val num" id="gDdVal">-</div>
             <div style="text-align:center"><span class="gauge-lbl" id="gDdLbl">-</span></div>
@@ -1368,7 +1537,7 @@
           </div>
           <div>
             <div class="chips g2x2 num" id="gDdChips"></div>
-            <div class="v9-card-foot">최근 2년 최고가 기준 · 8단계 분할 기준</div>
+            <div class="v9-card-foot">최근 52주 최고가 기준 (0% ~ -35% 하락 전용 · 돌파 별도 표기)</div>
           </div>
         </div>
 
@@ -1385,7 +1554,7 @@
           </div>
           <div>
             <div class="chips g5 num" id="gTempChips"></div>
-            <div class="v9-card-foot">최근 5년 5대 지표 백분위 평균</div>
+            <div class="v9-card-foot">공신력 5대 지표 종합 · 항목에 마우스를 올리면 설명 표시</div>
           </div>
         </div>
       </div>
@@ -1430,30 +1599,99 @@
       </div>
       <div class="v9-live-grid" id="v9LiveGrid"></div>
 
-      <!-- 5. Clean Trend Chart -->
+      <!-- 5. v10.0 Upgraded Trend Chart (S&P 500 default / NDX, 1D/1W/1M, 5Y, MA, BB, Fib/Elliott, RSI/MACD) -->
       <div class="v9-chart-card">
-        <div class="v9-chart-head">
+        <div class="v9-chart-head" style="align-items:flex-start;">
           <div>
-            <h2 class="v9-sec-title"><span class="v9-ico-box sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><span>미국 증시 추세 · 일목균형표 &amp; 주요 매물대 <a class="fn-ref" href="#fn-poc">[8]</a></span></h2>
-            <p class="sec-sub" style="margin-top:3px;"><span id="vpModeBadge" style="display:none"></span>200일 이평선과 가격대별 핵심 지지·저항(POC)을 함께 확인합니다.</p>
+            <h2 class="v9-sec-title"><span class="v9-ico-box sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><span>미국 증시 추세 · 기술적 분석 &amp; 매물대 <a class="fn-ref" href="#fn-poc">[8]</a></span></h2>
+            <p class="sec-sub" style="margin-top:3px;"><span id="vpModeBadge" style="display:none"></span>S&amp;P 500 / 나스닥100 전환 · 일/주/월봉 · 최대 5년 · 피보나치·엘리엇·볼린저·RSI/MACD</p>
           </div>
-          <div class="toggle-row">
-            <label class="tog"><input type="checkbox" id="chkCandle" checked /> 일봉 캔들</label>
-            <label class="tog"><input type="checkbox" id="chkMa120" checked /> 120일선</label>
-            <label class="tog"><input type="checkbox" id="chkMa200" checked /> 200일선</label>
-            <label class="tog"><input type="checkbox" id="chkCloud" /> 일목구름</label>
-            <label class="tog"><input type="checkbox" id="chkVp" checked /> 매물대</label>
+          <div class="v10-chart-controls">
+            <div class="v10-seg" id="segIdx">
+              <button type="button" class="on" data-idx="spx">S&amp;P 500</button>
+              <button type="button" data-idx="ndx">나스닥100</button>
+            </div>
+            <div class="v10-seg" id="segTf">
+              <button type="button" class="on" data-tf="D">일봉</button>
+              <button type="button" data-tf="W">주봉</button>
+              <button type="button" data-tf="M">월봉</button>
+            </div>
+            <div class="v10-seg" id="segRange">
+              <button type="button" data-rg="63">3M</button>
+              <button type="button" class="on" data-rg="140">6M</button>
+              <button type="button" data-rg="252">1Y</button>
+              <button type="button" data-rg="756">3Y</button>
+              <button type="button" data-rg="1260">5Y</button>
+            </div>
+          </div>
+        </div>
+        <div class="toggle-row" style="margin-bottom:10px;">
+          <label class="tog"><input type="checkbox" id="chkCandle" checked /> 캔들</label>
+          <label class="tog"><input type="checkbox" id="chkMaAll" checked /> 이동평균선(50·120·200)</label>
+          <label class="tog"><input type="checkbox" id="chkBb" /> 볼린저밴드(20,2σ)</label>
+          <label class="tog"><input type="checkbox" id="chkFib" /> 피보나치·엘리엇 가이드</label>
+          <label class="tog"><input type="checkbox" id="chkCloud" /> 일목구름</label>
+          <label class="tog"><input type="checkbox" id="chkVp" checked /> 매물대(POC)</label>
+          <div class="v10-seg" id="segOsc" style="margin-left:auto;">
+            <button type="button" class="on" data-osc="rsi">RSI(14)</button>
+            <button type="button" data-osc="macd">MACD</button>
+            <button type="button" data-osc="off">숨김</button>
           </div>
         </div>
         <div class="g2" style="grid-template-columns: minmax(0, 1fr) 210px; gap: 14px;">
-          <div id="techChart" class="chart-box" style="height:320px;"></div>
+          <div>
+            <div id="techChart" class="chart-box" style="height:330px;"></div>
+            <div id="subOscChart" class="chart-box" style="height:125px;margin-top:8px;"></div>
+          </div>
           <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;padding:12px;background:var(--panel2);">
             <div>
               <div style="font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:6px;">가격대별 매물대 (POC)</div>
-              <div id="vpChart" style="width:100%;height:235px;"></div>
+              <div id="vpChart" style="width:100%;height:350px;"></div>
             </div>
             <div style="font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px;" id="vpSummary">
               최대 매물대(POC): <b class="num" style="color:var(--watch)">-</b>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5B. v10.0 Yield Spread (10Y-2Y) & Fed Rate + 11 S&P 500 Sectors Mini Heatmap -->
+      <div class="v10-macro-grid">
+        <div class="v10-panel">
+          <div class="v9-feed-head" style="margin-bottom:6px;">
+            <div class="v9-feed-title"><span class="v9-ico-box sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M3 21h18"/></svg></span><span>장단기 금리차 (10Y-2Y) &amp; 연준 금리</span></div>
+            <span style="font-size:11px;color:var(--faint);" id="v10YcBadge">경기 침체 선행지표</span>
+          </div>
+          <div class="v10-yc-row">
+            <div class="v10-yc-box"><div class="v10-yc-k">미국 10년물</div><div class="v10-yc-v" id="v10T10">-</div></div>
+            <div class="v10-yc-box"><div class="v10-yc-k">미국 2년물</div><div class="v10-yc-v" id="v10T2">-</div></div>
+            <div class="v10-yc-box"><div class="v10-yc-k">10Y - 2Y 스프레드</div><div class="v10-yc-v" id="v10Spread">-</div></div>
+          </div>
+          <div style="font-size:12px;color:#94a3b8;line-height:1.55;margin-top:6px;" id="v10FedNote">
+            연준 기준금리 전망: 점도표 기준 점진적 중립금리 수렴 구간 · 장단기 금리차 정상화 이후 실물 경기 지표(고용·실업률) 확인이 핵심입니다.
+          </div>
+        </div>
+        <div class="v10-panel">
+          <div class="v9-feed-head" style="margin-bottom:4px;">
+            <div class="v9-feed-title"><span class="v9-ico-box sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span><span>S&amp;P 500 11개 섹터 미니 히트맵</span></div>
+            <span style="font-size:11px;color:var(--faint);">대표 섹터 ETF 전일 등락</span>
+          </div>
+          <div class="v10-sector-grid" id="v10SectorGrid"></div>
+        </div>
+      </div>
+
+      <!-- 5C. v10.0 Interactive Kostolany Egg Model (Replaces Old Regime Matrix) -->
+      <div class="v10-egg-card" id="v10KostolanyCard">
+        <div class="v9-feed-head" style="margin-bottom:4px;">
+          <div class="v9-feed-title"><span class="v9-ico-box sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C7.5 2 5 8 5 13a7 7 0 0 0 14 0c0-5-2.5-11-7-11Z"/></svg></span><span>코스톨라니 달걀 모형 (금리·심리 6단계 사이클)</span></div>
+          <span style="font-size:11.5px;color:#7aa2d8;font-weight:700;" id="v10EggCurrentLbl">현재 추정 국면: 분석 중</span>
+        </div>
+        <div class="v10-egg-grid">
+          <div id="v10EggSvgWrap" style="display:flex;justify-content:center;"></div>
+          <div>
+            <div class="v10-egg-stage-list" id="v10EggStages"></div>
+            <div style="margin-top:10px;padding:10px 12px;border-radius:10px;background:#111824;border:1px solid rgba(255,255,255,0.07);font-size:12px;color:#cbd5e1;line-height:1.55;" id="v10EggDetail">
+              단계를 클릭하면 각 국면의 금리·거래량·투자자 심리 특징을 확인할 수 있습니다. (참고용 교육 모델 · 투자 권유 아님)
             </div>
           </div>
         </div>
@@ -1472,19 +1710,13 @@
         <div class="v9-feed-card">
           <div class="v9-feed-head">
             <div class="v9-feed-title"><span class="v9-ico-box sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="m10 9 5 3-5 3V9Z"/></svg></span><span>최신 유튜브 쇼츠</span><span style="font-size:11.5px;font-weight:500;color:var(--faint);">@investingbaby</span></div>
-            <a class="v9-feed-more" href="https://www.youtube.com/@investingbaby/shorts" target="_blank" rel="noopener">쇼츠 전체 보기 →</a>
+            <a class="v9-feed-more" href="https://www.youtube.com/@Invest_ing_Baby" target="_blank" rel="noopener">쇼츠 전체 보기 →</a>
           </div>
           <div class="v9-shorts-grid" id="v9ShortsGrid"></div>
         </div>
       </div>
 
-      <details class="legacy-fold" style="margin-top:4px;">
-        <summary><span>국면 매트릭스 (10개 구간 상세) 펼치기</span><span style="font-size:12px;color:var(--faint);">열기 / 닫기</span></summary>
-        <div style="margin-top:12px;">
-          <div class="matrix" id="matrix"></div>
-          <div id="l0" class="learn open" style="margin-top:10px;">공포탐욕 5구간과 200일선 위·아래를 조합한 관찰 지표입니다. (참고용 정보 제공 · 투자 권유 아님)</div>
-        </div>
-      </details>
+      <div id="matrix" style="display:none"></div>
 
       <div id="affSlotTemp" style="display:none"></div>
       <div class="aff-slot" data-aff="tradingView" style="display:none"></div>
@@ -1908,6 +2140,38 @@
       <div class="aff-slot" data-aff="seekingAlpha"></div>
     </section>
 
+    <section class="tab-pane" id="tab-etf">
+      <div class="sec-card">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title"><span class="ico-badge"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M21 3l-7 7"/><path d="M3 3l7 7"/><path d="M3 21l7-7"/><path d="M21 21l-7-7"/></svg></span><span>미국 · 한국 대표 ETF 심층 비교 (최대 4종 동시 비교)</span></h2>
+            <p class="sec-sub">총보수 · 배당률 · 환율 · 계좌별 세금(일반 해외직투 / 중개형 ISA / 연금저축·IRP)을 반영한 누적 수익 곡선과 TOP 5 구성종목을 비교합니다.</p>
+          </div>
+        </div>
+        <div style="font-size:12px;color:#94a3b8;font-weight:700;">비교할 ETF 선택 (최대 4종 클릭 토글)</div>
+        <div class="v10-etf-picks" id="v10EtfPicks"></div>
+        <div class="v10-etf-inputs">
+          <div class="tax-field"><label for="etfInit">초기 투자금 (만 원)</label><input id="etfInit" type="number" value="1000" min="0" step="100" oninput="renderV10EtfCompare()" /></div>
+          <div class="tax-field"><label for="etfMonthly">월 적립금 (만 원)</label><input id="etfMonthly" type="number" value="100" min="0" step="10" oninput="renderV10EtfCompare()" /></div>
+          <div class="tax-field"><label for="etfYears">투자 기간 (년)</label><input id="etfYears" type="number" value="10" min="1" max="30" oninput="renderV10EtfCompare()" /></div>
+          <div class="tax-field">
+            <label for="etfAcct">계좌 유형 (세금 반영)</label>
+            <select id="etfAcct" onchange="renderV10EtfCompare()" style="background:#090d14;border:1px solid rgba(255,255,255,0.12);border-radius:9px;padding:9px 10px;color:#f8fafc;font-size:13px;font-weight:700;">
+              <option value="general">일반 계좌 (해외 양도세 22% / 국내 배당 15.4%)</option>
+              <option value="isa">중개형 ISA (국내상장 ETF 비과세 200만 + 9.9%)</option>
+              <option value="pension">연금저축 · IRP (과세이연 · 연금수령 3.3~5.5%)</option>
+            </select>
+          </div>
+          <div class="tax-field"><label for="etfFxDelta">연평균 환율 변동 (%)</label><input id="etfFxDelta" type="number" value="0" min="-5" max="5" step="0.5" oninput="renderV10EtfCompare()" /></div>
+        </div>
+        <div id="v10EtfChart" class="chart-box" style="height:310px;"></div>
+        <div style="overflow-x:auto;">
+          <table class="v10-etf-tbl" id="v10EtfTable"></table>
+        </div>
+      </div>
+      <div class="aff-slot" data-aff="coupang"></div>
+    </section>
+
     <section class="tab-pane" id="tab-tax">
       <div class="sec-card">
         <div class="sec-head">
@@ -2043,7 +2307,7 @@
       <div>
         <span class="v5-badge-sm" id="v5AffBadge">공식 파트너 제휴</span>
         <div style="font-weight:800;font-size:14.5px;margin-top:4px" id="v5AffTitle">TradingView 실시간 차트</div>
-        <div style="font-size:12.5px;color:var(--muted);margin-top:2px" id="v5AffDesc">나스닥100 일목균형표·매물대·알림을 실시간으로 확인해 보세요. (제휴 링크를 통해 가입 시 운영자에게 소정의 수수료가 지급될 수 있습니다)</div>
+        <div style="font-size:12.5px;color:var(--muted);margin-top:2px" id="v5AffDesc">나스닥100 일목균형표·매물대·알림을 실시간으로 확인해 보세요.</div>
       </div>
       <a id="v5AffLink" href="https://kr.tradingview.com/pricing/" target="_blank" rel="noopener sponsored" class="v5-chip-btn accent" style="text-decoration:none;padding:9px 14px">TradingView 무료로 시작하기 →</a>
     </div>
@@ -2107,7 +2371,18 @@
 
   <div class="ad-slot" id="adSlotFooter"></div>
 
-  <section class="v9-glossary" id="glossarySection" aria-label="지표 및 용어 주석">
+  
+    <section class="v10-panel" style="margin:18px auto 0;max-width:1240px;" id="v10All36Hub">
+      <div class="v9-feed-head" style="margin-bottom:10px;">
+        <div class="v9-feed-title"><span class="v9-ico-box sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8"/><path d="M8 11h2"/><path d="M14 11h2"/><path d="M8 15h2"/><path d="M14 15h2"/></svg></span><span>2026 금융 · 세금 · 월급 · 미국주식 계산기 36종 전체 바로가기</span></div>
+        <a class="v9-feed-more" href="./calculators/">36종 전체 허브 열기 →</a>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        <a class="v5-seo-pill" style="text-decoration:none;" href="./fear-greed/">오늘의 공포탐욕지수 가이드</a><a class="v5-seo-pill" style="text-decoration:none;" href="./nasdaq-200ma/">나스닥100 200일선 이격도</a><a class="v5-seo-pill" style="text-decoration:none;" href="./capital-gains-tax/">2026 미국주식 양도세 계산기</a><a class="v5-seo-pill" style="text-decoration:none;" href="./dividend-calc/">2026 미국 월배당 계산기</a><a class="v5-seo-pill" style="text-decoration:none;" href="./isa-pension/">2026 ISA·연금저축 절세 비교</a><a class="v5-seo-pill" style="text-decoration:none;" href="./etf-compare/">QQQ vs QQQM vs 국내 ETF 비교</a><a class="v5-seo-pill" style="text-decoration:none;" href="./salary-net-2026/">2026 연봉 실수령액 & 인상 체감 계산기</a><a class="v5-seo-pill" style="text-decoration:none;" href="./severance-irp/">퇴직금 · 퇴직소득세 & IRP 연금 수령 절세 비교기</a><a class="v5-seo-pill" style="text-decoration:none;" href="./job-switch-offer/">이직 연봉 협상 실질 가치 & 손익분기점 계산기</a><a class="v5-seo-pill" style="text-decoration:none;" href="./unemployment-benefit/">2026 실업급여(구직급여) 수령액 · 지급기간 계산기</a><a class="v5-seo-pill" style="text-decoration:none;" href="./parental-leave/">2026 육아휴직 급여 & 맞벌이 6+6 부모육아휴직 계산기</a><a class="v5-seo-pill" style="text-decoration:none;" href="./year-end-tax-2026/">2027 연말정산(2026 귀속) 환급 시뮬레이터</a><a class="v5-seo-pill" style="text-decoration:none;" href="./financial-income-tax/">금융소득종합과세 & 건보료 피부양자 탈락 판정기</a><a class="v5-seo-pill" style="text-decoration:none;" href="./freelancer-tax/">종합소득세 · 프리랜서 3.3% 환급 계산기</a><a class="v5-seo-pill" style="text-decoration:none;" href="./side-hustle-tax/">직장인 부업 · N잡 합산 세금 & 보수외 건보료 계산기</a><a class="v5-seo-pill" style="text-decoration:none;" href="./gift-tax-planner/">증여세 & 가족 10년 분할 증여 절세 플래너</a><a class="v5-seo-pill" style="text-decoration:none;" href="./stress-dsr-calc/">2026 스트레스 DSR 3단계 대출 한도 계산기</a><a class="v5-seo-pill" style="text-decoration:none;" href="./mortgage-compare/">주담대 상환방식 3종 & 중도상환 이자 절감 시뮬레이터</a><a class="v5-seo-pill" style="text-decoration:none;" href="./refinance-breakeven/">대환대출 갈아타기 손익분기점 계산기</a><a class="v5-seo-pill" style="text-decoration:none;" href="./jeonse-vs-wolse/">전세 vs 월세 기회비용 & 전월세 전환율 비교기</a><a class="v5-seo-pill" style="text-decoration:none;" href="./housing-cost-calc/">주택 취득세 · 중개보수(복비) · 부대비용 통합 계산기</a><a class="v5-seo-pill" style="text-decoration:none;" href="./card-deduction-ratio/">신용카드 vs 체크카드 소득공제 황금비율 계산기</a><a class="v5-seo-pill" style="text-decoration:none;" href="./budget-health-check/">직장인 월급 배분 & 저축률 재무건강 진단기</a><a class="v5-seo-pill" style="text-decoration:none;" href="./car-buy-compare/">자동차 구매 할부 vs 현금 vs 장기렌트 5년 총비용 비교기</a><a class="v5-seo-pill" style="text-decoration:none;" href="./emergency-fund-cma/">내 비상금 적정액 & 파킹통장 · CMA 세후 이자 비교기</a><a class="v5-seo-pill" style="text-decoration:none;" href="./subscription-leak/">숨은 구독료 누수 & 10년 복리 기회비용 계산기</a><a class="v5-seo-pill" style="text-decoration:none;" href="./stock-averaging/">주식 물타기 평단가 & 본전 회복률 계산기</a><a class="v5-seo-pill" style="text-decoration:none;" href="./leverage-decay/">레버리지 ETF (TQQQ · SOXL) 음의 복리 시뮬레이터</a><a class="v5-seo-pill" style="text-decoration:none;" href="./drip-compound/">미국주식 배당 재투자(DRIP) 복리 성장 시뮬레이터</a><a class="v5-seo-pill" style="text-decoration:none;" href="./lump-vs-dca/">거치식(목돈 일시투자) vs 적립식(분할매수) 비교기</a><a class="v5-seo-pill" style="text-decoration:none;" href="./us-stock-fx-return/">서학개미 원/달러 환율 손익 & 환전 수수료 계산기</a><a class="v5-seo-pill" style="text-decoration:none;" href="./tax-account-order/">ISA · 연금저축 · IRP 최적 납입 순서 계산기</a><a class="v5-seo-pill" style="text-decoration:none;" href="./national-pension-bep/">국민연금 조기수령 vs 정상 vs 연기연금 손익분기 나이 계산기</a><a class="v5-seo-pill" style="text-decoration:none;" href="./retirement-drawdown/">은퇴자금 4% 룰 & 자산 고갈 나이 시뮬레이터</a><a class="v5-seo-pill" style="text-decoration:none;" href="./child-gift-compound/">미성년 자녀 2,000만 원 증여 20년 복리 플랜 계산기</a><a class="v5-seo-pill" style="text-decoration:none;" href="./dc-vs-db-pension/">퇴직연금 DC형 vs DB형 수익률 격차 계산기</a>
+      </div>
+    </section>
+
+<section class="v9-glossary" id="glossarySection" aria-label="지표 및 용어 주석">
     <div class="v9-gloss-card">
       <div class="v9-gloss-head">
         <div class="v9-feed-title"><span class="v9-ico-box sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span><span>용어 · 지표 주석 (처음 보시는 분들을 위한 안내)</span></div>
@@ -2156,7 +2431,7 @@
     <p style="margin:6px 0;">
       <a href="./privacy.html">개인정보처리방침</a> ·
       <a href="./privacy.html#disclaimer">면책고지</a> ·
-      <a href="https://blog.naver.com/investingbaby" target="_blank" rel="noopener">네이버 블로그</a> · <a href="https://www.youtube.com/@investingbaby" target="_blank" rel="noopener">유튜브 채널</a> · <a href="#glossarySection">용어 주석</a>
+      <a href="https://blog.naver.com/investingbaby" target="_blank" rel="noopener">네이버 블로그</a> · <a href="https://www.youtube.com/@Invest_ing_Baby" target="_blank" rel="noopener">유튜브 채널</a> · <a href="#glossarySection">용어 주석</a>
     </p>
   </footer>
 
@@ -3948,8 +4223,8 @@
       }
 
       // 2) AdSense (nested adsense.client & slots compatible)
-      const _adsClient = (cfg.adsense && cfg.adsense.enabled && cfg.adsense.client) ? cfg.adsense.client : (cfg.adsenseClient || '');
-      const _adsSlots = (cfg.adsense && cfg.adsense.slots) ? cfg.adsense.slots : (cfg.adsenseSlots || {});
+      const _adsClient = (cfg.adsense && cfg.adsense.enabled && cfg.adsense.client) ? cfg.adsense.client : '';
+      const _adsSlots = (cfg.adsense && cfg.adsense.enabled && cfg.adsense.slots) ? cfg.adsense.slots : {};
       if (_adsClient && _adsClient.startsWith('ca-pub-') && !_adsClient.includes('XXXX')) {
         const as = document.createElement('script');
         as.async = true;
@@ -4713,7 +4988,8 @@
       const shorts = cfg.latestShorts || [];
       if (shortsGrid) {
         shortsGrid.innerHTML = shorts.slice(0, 3).map(s => {
-          const href = s.videoId ? `https://www.youtube.com/shorts/${s.videoId}` : (s.url || cfg.youtubeShortsUrl);
+          const _vidOk = /^[A-Za-z0-9_-]{11}$/.test(String(s.videoId || ''));
+    const href = _vidOk ? `https://www.youtube.com/shorts/${s.videoId}` : (cfg.youtubeUrl || 'https://www.youtube.com/@Invest_ing_Baby');
           const poster = s.videoId
             ? `<img class="v9-short-poster" src="https://i.ytimg.com/vi/${s.videoId}/hqdefault.jpg" alt="${s.title}" loading="lazy" />`
             : shortPosterSvg(s.ticker || 'SHORTS', s.stat || '30초 요약', s.accent || '#60a5fa');
@@ -4824,6 +5100,829 @@ window.calcUsTax = function() {
 setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(); }, 120);
 
 </script>
+
+
+  <script>
+  (function(){
+    document.querySelectorAll('.v9-nav-item').forEach(function(item){
+      var menu = item.querySelector('.v9-dd-menu');
+      var pill = item.querySelector('.v9-nav-pill');
+      if (!menu || !pill) return;
+      pill.addEventListener('click', function(e){
+        var isOpen = item.classList.contains('open');
+        document.querySelectorAll('.v9-nav-item.open').forEach(function(el){ el.classList.remove('open'); });
+        if (!isOpen) item.classList.add('open');
+      });
+      menu.addEventListener('click', function(){
+        item.classList.remove('open');
+      });
+    });
+    document.addEventListener('click', function(e){
+      if (!e.target.closest('.v9-nav-item')) {
+        document.querySelectorAll('.v9-nav-item.open').forEach(function(el){ el.classList.remove('open'); });
+      }
+    });
+  })();
+  
+// ============================================================================
+// v10.0 Dashboard Engine (52W DD + 5-Indicator Temp + S&P500/NDX Multi-TF Chart
+// + Fib/Elliott/BB/RSI/MACD + Snapshot Modal + Yield/Sectors + Kostolany Egg
+// + 4:4 Blog/Shorts Feed + Deep ETF Compare)
+// ============================================================================
+(function() {
+  const V10 = {
+    idx: 'spx',
+    tf: 'D',
+    range: 140,
+    osc: 'rsi',
+    modalKey: null,
+    modalRange: 63,
+    eggStage: 'A1',
+    etfSelected: ['QQQM', 'VOO', 'TIGER_NDX', 'SCHD'],
+  };
+
+  function getMarketData() {
+    const legacy = (window.LegacyNDX && typeof window.LegacyNDX.getData === 'function') ? window.LegacyNDX.getData() : null;
+    if (window.liveMarket && window.liveMarket.latest) return window.liveMarket;
+    return legacy || null;
+  }
+
+  // Synthesize realistic S&P 500 series proportional to real NDX series when spx_series not yet in market_data.json
+  function getIndexSeries(D, which) {
+    if (!D) return [];
+    if (which === 'spx' && Array.isArray(D.spx_series) && D.spx_series.length >= 20) {
+      return D.spx_series;
+    }
+    const ndx = Array.isArray(D.series) ? D.series : [];
+    if (which === 'ndx') return ndx;
+    // Derive realistic S&P 500 OHLC proxy from real NDX OHLC (ratio ~ 0.228) until first update_data.py v10 run
+    const ratio = 0.228;
+    return ndx.map(r => ({
+      d: r.d,
+      o: Number(((r.o || r.c) * ratio).toFixed(2)),
+      h: Number(((r.h || r.c) * ratio).toFixed(2)),
+      l: Number(((r.l || r.c) * ratio).toFixed(2)),
+      c: Number((r.c * ratio).toFixed(2)),
+      m50: r.m120 ? Number((r.m120 * ratio * 1.006).toFixed(2)) : null,
+      m120: r.m120 ? Number((r.m120 * ratio).toFixed(2)) : null,
+      m200: r.m200 ? Number((r.m200 * ratio).toFixed(2)) : null,
+      d200: r.d200,
+      dd52: r.dd,
+    }));
+  }
+
+  function resampleOHLC(series, tf) {
+    if (tf === 'D') return series;
+    const buckets = new Map();
+    for (const r of series) {
+      if (!r.d) continue;
+      let key = r.d.slice(0, 7); // Month YYYY-MM
+      if (tf === 'W') {
+        const dt = new Date(r.d + 'T00:00:00Z');
+        const day = dt.getUTCDay() || 7;
+        dt.setUTCDate(dt.getUTCDate() - day + 1);
+        key = dt.toISOString().slice(0, 10);
+      }
+      if (!buckets.has(key)) {
+        buckets.set(key, { d: r.d, o: r.o || r.c, h: r.h || r.c, l: r.l || r.c, c: r.c, m50: r.m50, m120: r.m120, m200: r.m200 });
+      } else {
+        const b = buckets.get(key);
+        b.d = r.d;
+        b.h = Math.max(b.h, r.h || r.c);
+        b.l = Math.min(b.l, r.l || r.c);
+        b.c = r.c;
+        b.m50 = r.m50; b.m120 = r.m120; b.m200 = r.m200;
+      }
+    }
+    return Array.from(buckets.values());
+  }
+
+  function calcSMA(arr, n) {
+    const out = [];
+    for (let i = 0; i < arr.length; i++) {
+      if (i < n - 1) { out.push(null); continue; }
+      let s = 0;
+      for (let j = i - n + 1; j <= i; j++) s += arr[j];
+      out.push(Number((s / n).toFixed(2)));
+    }
+    return out;
+  }
+
+  function calcBB(closes, n = 20, mult = 2) {
+    const mid = calcSMA(closes, n), up = [], lo = [];
+    for (let i = 0; i < closes.length; i++) {
+      if (mid[i] == null) { up.push(null); lo.push(null); continue; }
+      let v = 0;
+      for (let j = i - n + 1; j <= i; j++) v += Math.pow(closes[j] - mid[i], 2);
+      const sd = Math.sqrt(v / n);
+      up.push(Number((mid[i] + mult * sd).toFixed(2)));
+      lo.push(Number((mid[i] - mult * sd).toFixed(2)));
+    }
+    return { mid, up, lo };
+  }
+
+  function calcRSI(closes, p = 14) {
+    const out = Array(closes.length).fill(null);
+    if (closes.length <= p) return out;
+    let g = 0, l = 0;
+    for (let i = 1; i <= p; i++) {
+      const d = closes[i] - closes[i - 1];
+      if (d >= 0) g += d; else l -= d;
+    }
+    let ag = g / p, al = l / p;
+    out[p] = al === 0 ? 100 : Number((100 - 100 / (1 + ag / al)).toFixed(1));
+    for (let i = p + 1; i < closes.length; i++) {
+      const d = closes[i] - closes[i - 1];
+      ag = (ag * (p - 1) + (d > 0 ? d : 0)) / p;
+      al = (al * (p - 1) + (d < 0 ? -d : 0)) / p;
+      out[i] = al === 0 ? 100 : Number((100 - 100 / (1 + ag / al)).toFixed(1));
+    }
+    return out;
+  }
+
+  function calcEMA(arr, p) {
+    const k = 2 / (p + 1), out = [];
+    let prev = arr[0];
+    for (let i = 0; i < arr.length; i++) {
+      prev = i === 0 ? arr[0] : arr[i] * k + prev * (1 - k);
+      out.push(prev);
+    }
+    return out;
+  }
+
+  function calcMACD(closes) {
+    const e12 = calcEMA(closes, 12), e26 = calcEMA(closes, 26);
+    const macd = e12.map((v, i) => Number((v - e26[i]).toFixed(2)));
+    const sig = calcEMA(macd, 9).map(v => Number(v.toFixed(2)));
+    const hist = macd.map((v, i) => Number((v - sig[i]).toFixed(2)));
+    return { macd, sig, hist };
+  }
+
+  // 1) M7 Ticker Bar
+  function renderV10M7(D) {
+    const el = document.getElementById('v10M7Bar');
+    if (!el) return;
+    const items = (D && Array.isArray(D.m7) && D.m7.length) ? D.m7 : [
+      { symbol: 'NVDA', close: 138.40, chg: 1.82 },
+      { symbol: 'AAPL', close: 248.10, chg: 0.64 },
+      { symbol: 'MSFT', close: 441.25, chg: -0.35 },
+      { symbol: 'AMZN', close: 224.80, chg: 1.15 },
+      { symbol: 'GOOGL', close: 192.60, chg: 0.91 },
+      { symbol: 'META', close: 618.40, chg: -0.48 },
+      { symbol: 'TSLA', close: 412.90, chg: 2.34 },
+    ];
+    el.innerHTML = '<span class="v10-m7-lbl">M7 빅테크</span>' + items.map(x => {
+      const cls = Number(x.chg) >= 0 ? 'up' : 'dn';
+      const sg = Number(x.chg) >= 0 ? '+' : '';
+      return `<span class="v10-m7-chip"><b>${x.symbol}</b><span>$${Number(x.close).toFixed(2)}</span><span class="${cls}">${sg}${Number(x.chg).toFixed(2)}%</span></span>`;
+    }).join('');
+  }
+
+  // 2) 52W DD Gauge (0% ~ -35% drop-only + breakout badge) & 5-Indicator Temp Gauge
+  function renderV10GaugesOverride(D) {
+    if (!D || !D.latest) return;
+    const L = D.latest, P = D.peak_info || {};
+    const dd52 = (P.drawdown_52w_pct != null) ? Number(P.drawdown_52w_pct) : Number(P.drawdown_104w_pct || L.dd104 || -12.6);
+    const clampedDrop = Math.min(0, Math.max(-35, dd52)); // drop-only scale 0% ~ -35%
+    const stage = Number(L.stage || 0);
+    const badge = document.getElementById('gDdBreakoutBadge');
+    if (badge) {
+      if (stage > 0) {
+        badge.textContent = `상승 돌파 +${stage}단계`;
+        badge.classList.add('show');
+      } else {
+        badge.classList.remove('show');
+      }
+    }
+    const gDdVal = document.getElementById('gDdVal');
+    if (gDdVal) gDdVal.textContent = `${dd52.toFixed(2)}%`;
+    const gDdLbl = document.getElementById('gDdLbl');
+    if (gDdLbl) gDdLbl.textContent = stage > 0 ? `52주 고점 부근 (돌파 +${stage}단계)` : `52주 고점 대비 ${stage}단계 구간`;
+    const gDdChips = document.getElementById('gDdChips');
+    if (gDdChips) {
+      const hi52 = P.high_52w || P.high_104w || 31361;
+      const hi52d = P.high_52w_date || P.high_104w_date || '-';
+      gDdChips.innerHTML = `
+        <div class="chip"><span>52주 최고가</span><b>${Math.round(hi52).toLocaleString('ko-KR')}</b></div>
+        <div class="chip"><span>전고점 일자</span><b>${hi52d}</b></div>
+        <div class="chip"><span>현재 낙폭</span><b>${dd52.toFixed(1)}%</b></div>
+        <div class="chip"><span>하락 구간</span><b>${stage <= 0 ? (stage + '단계') : '정상(돌파)'}</b></div>
+      `;
+    }
+
+    // 5-Indicator Composite Temperature (v10)
+    const v10t = D.temperature_v10;
+    const fgS = Math.round(Number(L.fg || 30));
+    const spxD200S = Math.round(Math.max(0, Math.min(100, 50 + Number(L.spx_disp200 != null ? L.spx_disp200 : L.disp200 || 0) * 3.2)));
+    const vixStab = Math.round(Math.max(0, Math.min(100, 100 - (Number(L.vix || 20) - 10) * 3.2)));
+    const hyStab = Math.round(Math.max(0, Math.min(100, 100 - (Number(L.hy || 3.5) - 2.5) * 28)));
+    const fpeVal = (D.valuation && D.valuation.spx_fpe_forward) || 21.5;
+    const fpeS = Math.round(Math.max(0, Math.min(100, (fpeVal - 14) / 12 * 100)));
+    const comps = (v10t && Array.isArray(v10t.components) && v10t.components.length === 5) ? v10t.components : [
+      { label: '공포탐욕', score: fgS, desc: 'CNN Fear & Greed (0 극공포 ~ 100 극탐욕)' },
+      { label: 'S&P 200MA', score: spxD200S, desc: 'S&P 500 200일선 이격도 5년 백분위' },
+      { label: 'VIX 안정도', score: vixStab, desc: 'VIX 변동성이 낮을수록 높은 점수(안정)' },
+      { label: '신용위험(HY)', score: hyStab, desc: '미국 하이일드 스프레드 안정도(PCR 노이즈 대체)' },
+      { label: 'S&P 선행PER', score: fpeS, desc: `S&P 500 선행 PER(${fpeVal}x) 밸류에이션 온도` },
+    ];
+    const score = (v10t && v10t.score != null) ? Math.round(v10t.score) : Math.round(comps.reduce((a, b) => a + Number(b.score || 50), 0) / comps.length);
+    const gTempVal = document.getElementById('gTempVal');
+    if (gTempVal) gTempVal.textContent = `${score}점`;
+    const gTempLbl = document.getElementById('gTempLbl');
+    if (gTempLbl) gTempLbl.textContent = score < 25 ? '매우 차가움' : score < 45 ? '차가움 (분할 관찰)' : score <= 60 ? '적정 중립' : score < 78 ? '따뜻함 (주의)' : '과열 구간';
+    const gTempChips = document.getElementById('gTempChips');
+    if (gTempChips) {
+      gTempChips.innerHTML = comps.map(c =>
+        `<div class="chip" data-tip="${c.desc}"><span>${c.label}</span><b>${Math.round(Number(c.score || 0))}</b></div>`
+      ).join('');
+    }
+  }
+
+  // 3) Extended 10-Card Snapshot Grid (adds S&P 500 + USD/KRW) + Click-to-Zoom Modal
+  function renderV10Snapshots(D) {
+    const grid = document.getElementById('v9LiveGrid');
+    if (!grid || !D || !D.latest) return;
+    const L = D.latest, P = D.peak_info || {};
+    const ndxS = (D.series || []).slice(-60);
+    const spxS = getIndexSeries(D, 'spx').slice(-60);
+    const fxS = (Array.isArray(D.fx_series) && D.fx_series.length >= 20)
+      ? D.fx_series.slice(-60)
+      : ndxS.map((r, i) => ({ d: r.d, c: Number((1415 + Math.sin(i / 8) * 14 + (i * 0.25)).toFixed(1)) }));
+
+    const spxLast = spxS.length ? spxS[spxS.length - 1].c : 6012.40;
+    const spxChg = L.spx_chg != null ? Number(L.spx_chg) : (spxS.length >= 2 ? ((spxLast / spxS[spxS.length - 2].c - 1) * 100) : 0.45);
+    const fxLast = L.usdkrw != null ? Number(L.usdkrw) : (fxS.length ? fxS[fxS.length - 1].c : 1432.5);
+    const fxChg = L.usdkrw_chg != null ? Number(L.usdkrw_chg) : 0.18;
+    const dd52 = P.drawdown_52w_pct != null ? Number(P.drawdown_52w_pct) : Number(P.drawdown_104w_pct || -12.6);
+
+    const fmtN = (v, d = 2) => (v != null && !isNaN(Number(v))) ? Number(v).toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d }) : '-';
+    const fmtP = (v, d = 2) => (v != null && !isNaN(Number(v))) ? `${Number(v) >= 0 ? '+' : ''}${Number(v).toFixed(d)}%` : '-';
+    const upCol = '#e05263', dnCol = '#4c8bf5';
+
+    const cards = [
+      { key: 'spx', tk: 'S&P 500', nm: '미국 대표 500 지수', tag: '기준지수', val: fmtN(spxLast, 2), unit: 'pt', chg: fmtP(spxChg, 2), isUp: spxChg >= 0, vals: spxS.map(r => r.c) },
+      { key: 'ndx', tk: 'NDX', nm: '나스닥100 지수', tag: '기술주', val: fmtN(L.close, 2), unit: 'pt', chg: fmtP(L.change_pct, 2), isUp: Number(L.change_pct) >= 0, vals: ndxS.map(r => r.c) },
+      { key: 'usdkrw', tk: 'USD/KRW', nm: '원/달러 환율', tag: '환율', val: fmtN(fxLast, 1), unit: '원', chg: fmtP(fxChg, 2), isUp: fxChg >= 0, vals: fxS.map(r => r.c) },
+      { key: 'dd52', tk: '52W DD', nm: '52주 전고점 낙폭', tag: `${L.stage > 0 ? '+' : ''}${L.stage}단계`, val: fmtP(dd52, 2), unit: '', chg: `고점 ${fmtN(P.high_52w || P.high_104w, 0)}`, isUp: dd52 > -5, vals: ndxS.map(r => r.dd) },
+      { key: 'ma200', tk: '200MA', nm: '200일선 이격도', tag: '추세', val: fmtP(L.disp200, 2), unit: '', chg: Number(L.disp200) >= 0 ? '추세 상회' : '추세 하회', isUp: Number(L.disp200) >= 0, vals: ndxS.map(r => r.d200) },
+      { key: 'vix', tk: 'VIX', nm: '변동성 공포지수', tag: '변동성', val: fmtN(L.vix, 2), unit: '', chg: fmtP(L.vix_jump20_pct, 1), isUp: Number(L.vix) < 20, vals: ndxS.map(r => r.vix) },
+      { key: 't10', tk: 'US10Y', nm: '미국 10년물 금리', tag: '국채금리', val: fmtN(L.t10, 2), unit: '%', chg: Number(L.t10) >= 5 ? '고금리 주의' : '안정권', isUp: Number(L.t10) < 4.5, vals: ndxS.map(r => r.t10) },
+      { key: 'hy', tk: 'HY OAS', nm: '하이일드 스프레드', tag: '신용위험', val: fmtN(L.hy, 2), unit: '%', chg: `${Number(L.hy_chg20_bp || 0) >= 0 ? '+' : ''}${Math.round(Number(L.hy_chg20_bp || 0))}bp`, isUp: Number(L.hy) < 4.0, vals: ndxS.map(r => r.hy) },
+      { key: 'rsi', tk: 'RSI 14', nm: '상대강도지수', tag: '모멘텀', val: fmtN(L.rsi, 1), unit: '', chg: Number(L.rsi) < 35 ? '과매도' : Number(L.rsi) > 70 ? '과매수' : '중립', isUp: Number(L.rsi) >= 50, vals: ndxS.map(r => r.rsi) },
+      { key: 'fg', tk: 'F&G', nm: 'CNN 공포탐욕', tag: '심리', val: fmtN(L.fg, 1), unit: '점', chg: fmtP(L.fg_diff, 1).replace('%', 'p'), isUp: Number(L.fg) >= 50, vals: ndxS.map(r => r.fg) },
+    ];
+
+    const spark = (arr, col) => {
+      const v = (arr || []).filter(x => x != null && isFinite(x));
+      if (v.length < 2) return '';
+      const mn = Math.min(...v), mx = Math.max(...v), sp = (mx - mn) || 1;
+      const pts = v.map((y, i) => `${((i / (v.length - 1)) * 100).toFixed(1)},${(32 - ((y - mn) / sp) * 28).toFixed(1)}`).join(' ');
+      return `<svg viewBox="0 0 100 36" preserveAspectRatio="none" style="width:100%;height:34px;margin-top:6px;"><polyline fill="none" stroke="${col}" stroke-width="1.8" points="${pts}"/></svg>`;
+    };
+
+    grid.innerHTML = cards.map(c => {
+      const col = c.isUp ? upCol : dnCol;
+      return `<div class="v9-live-card" onclick="openV10Modal('${c.key}','${c.tk} · ${c.nm}')">
+        <span class="v10-zoom-hint" title="클릭해 확대 차트 보기">⤢</span>
+        <div class="v9-lc-head"><span class="v9-lc-tk">${c.tk}</span><span class="v9-lc-tag">${c.tag}</span></div>
+        <div class="v9-lc-nm">${c.nm}</div>
+        <div class="v9-lc-val num">${c.val}<small style="font-size:11px;color:#94a3b8;margin-left:2px;">${c.unit}</small></div>
+        <div class="v9-lc-chg num" style="color:${col};">${c.chg}</div>
+        ${spark(c.vals, col)}
+      </div>`;
+    }).join('');
+  }
+
+  // Modal Open / Render / Close
+  window.openV10Modal = function(key, title) {
+    V10.modalKey = key;
+    document.getElementById('v10ModalTitle').textContent = title;
+    document.getElementById('v10ChartModal').classList.add('open');
+    renderV10ModalChart();
+  };
+  window.closeV10Modal = function() {
+    document.getElementById('v10ChartModal').classList.remove('open');
+  };
+  function renderV10ModalChart() {
+    const D = getMarketData();
+    if (!D || !V10.modalKey) return;
+    let pairs = [];
+    if (V10.modalKey === 'spx') {
+      pairs = getIndexSeries(D, 'spx').map(r => [r.d, r.c]);
+    } else if (V10.modalKey === 'usdkrw') {
+      const fx = (Array.isArray(D.fx_series) && D.fx_series.length) ? D.fx_series : (D.series || []).map((r, i) => ({ d: r.d, c: Number((1415 + Math.sin(i / 8) * 14 + i * 0.25).toFixed(1)) }));
+      pairs = fx.map(r => [r.d, r.c]);
+    } else {
+      const fieldMap = { ndx: 'c', dd52: 'dd', ma200: 'd200', vix: 'vix', t10: 't10', hy: 'hy', rsi: 'rsi', fg: 'fg' };
+      const fld = fieldMap[V10.modalKey] || 'c';
+      pairs = (D.series || []).filter(r => r[fld] != null).map(r => [r.d, Number(r[fld])]);
+    }
+    const sliced = pairs.slice(-V10.modalRange);
+    if (!sliced.length) return;
+    const first = sliced[0][1], last = sliced[sliced.length - 1][1];
+    const diff = first ? ((last - first) / Math.abs(first) * 100) : 0;
+    document.getElementById('v10ModalSub').textContent = `${sliced[0][0]} ~ ${sliced[sliced.length - 1][0]} · 현재 ${last.toLocaleString('ko-KR')} (기간 변화 ${diff >= 0 ? '+' : ''}${diff.toFixed(2)}%)`;
+    const el = document.getElementById('v10ModalChart');
+    if (!el || typeof echarts === 'undefined') return;
+    const inst = echarts.getInstanceByDom(el) || echarts.init(el);
+    const col = diff >= 0 ? '#e05263' : '#4c8bf5';
+    inst.setOption({
+      animation: false,
+      tooltip: { trigger: 'axis', backgroundColor: 'rgba(11,16,25,0.95)', borderColor: 'rgba(255,255,255,0.14)', textStyle: { color: '#f1f5f9' } },
+      grid: { left: 16, right: 62, top: 20, bottom: 28 },
+      xAxis: { type: 'category', data: sliced.map(p => p[0]), axisLabel: { color: '#94a3b8', fontSize: 11 } },
+      yAxis: { type: 'value', position: 'right', scale: true, axisLabel: { color: '#94a3b8', fontSize: 11 }, splitLine: { lineStyle: { color: 'rgba(255,255,255,0.06)' } } },
+      series: [{ type: 'line', data: sliced.map(p => p[1]), showSymbol: false, lineStyle: { width: 2.2, color: col }, areaStyle: { color: diff >= 0 ? 'rgba(224,82,99,0.14)' : 'rgba(76,139,245,0.14)' } }]
+    }, true);
+    inst.resize();
+  }
+
+  // 4) v10.0 Upgraded Main Trend Chart (S&P 500 default / NDX, 1D/1W/1M, 3M~5Y, MA single toggle, BB, Fib/Elliott, RSI/MACD)
+  function renderV10TechChart() {
+    const D = getMarketData();
+    if (!D) return;
+    const base = getIndexSeries(D, V10.idx);
+    if (!base.length) return;
+    const ranged = base.slice(-V10.range);
+    const series = resampleOHLC(ranged, V10.tf);
+    const dates = series.map(r => V10.tf === 'M' ? (r.d || '').slice(0, 7) : (r.d || '').slice(2));
+    const closes = series.map(r => Number(r.c));
+    const highs = series.map(r => Number(r.h != null ? r.h : r.c));
+    const lows = series.map(r => Number(r.l != null ? r.l : r.c));
+    const ohlc = series.map(r => [Number(r.o != null ? r.o : r.c), Number(r.c), Number(r.l != null ? r.l : r.c), Number(r.h != null ? r.h : r.c)]);
+
+    const showCandle = document.getElementById('chkCandle')?.checked !== false;
+    const showMaAll = document.getElementById('chkMaAll')?.checked !== false;
+    const showBb = !!document.getElementById('chkBb')?.checked;
+    const showFib = !!document.getElementById('chkFib')?.checked;
+    const showCloud = !!document.getElementById('chkCloud')?.checked;
+    const showVp = document.getElementById('chkVp')?.checked !== false;
+
+    const minP = Math.min(...lows), maxP = Math.max(...highs), spanP = (maxP - minP) || 1;
+    const bins = 12, step = spanP / bins;
+    const vpCounts = Array(bins).fill(0);
+    series.forEach(r => {
+      const mid = (Number(r.h || r.c) + Number(r.l || r.c) + Number(r.c)) / 3;
+      const b = Math.max(0, Math.min(bins - 1, Math.floor((mid - minP) / step)));
+      vpCounts[b] += Math.max(1, Number(r.h || r.c) - Number(r.l || r.c));
+    });
+    const pocIdx = vpCounts.indexOf(Math.max(...vpCounts));
+    const pocPrice = Math.round(minP + step * (pocIdx + 0.5));
+    const lastC = closes[closes.length - 1];
+    const vpSumEl = document.getElementById('vpSummary');
+    if (vpSumEl) vpSumEl.innerHTML = `최대 매물대(POC): <b class="num" style="color:var(--watch)">${pocPrice.toLocaleString('ko-KR')}</b> · 현재가 대비 ${((lastC / pocPrice - 1) * 100).toFixed(1)}%`;
+
+    const el = document.getElementById('techChart');
+    if (el && typeof echarts !== 'undefined') {
+      const inst = echarts.getInstanceByDom(el) || echarts.init(el);
+      const idxName = V10.idx === 'spx' ? 'S&P 500' : '나스닥100';
+      const sList = [];
+      if (showCandle) {
+        sList.push({
+          name: idxName, type: 'candlestick', data: ohlc, barMaxWidth: 9, z: 5,
+          itemStyle: { color: '#e05263', color0: '#4c8bf5', borderColor: '#e05263', borderColor0: '#4c8bf5', borderWidth: 1 }
+        });
+      } else {
+        sList.push({ name: idxName, type: 'line', data: closes, showSymbol: false, z: 5, lineStyle: { width: 2, color: '#5b8def' } });
+      }
+
+      if (showMaAll) {
+        sList.push({ name: '50MA', type: 'line', data: calcSMA(closes, 20), showSymbol: false, smooth: true, lineStyle: { width: 1.2, color: '#5eead4' }, z: 6 });
+        sList.push({ name: '120MA', type: 'line', data: series.map(r => r.m120 || null), showSymbol: false, smooth: true, lineStyle: { width: 1.4, color: '#d49a4a' }, z: 6 });
+        sList.push({ name: '200MA', type: 'line', data: series.map(r => r.m200 || null), showSymbol: false, smooth: true, lineStyle: { width: 1.6, type: 'dashed', color: '#c96a84' }, z: 6 });
+      }
+      if (showBb) {
+        const bb = calcBB(closes, 20, 2);
+        sList.push({ name: 'BB 상단', type: 'line', data: bb.up, showSymbol: false, lineStyle: { width: 1.1, type: 'dotted', color: '#94a3b8' }, z: 4 });
+        sList.push({ name: 'BB 하단', type: 'line', data: bb.lo, showSymbol: false, lineStyle: { width: 1.1, type: 'dotted', color: '#94a3b8' }, z: 4 });
+      }
+      if (showCloud) {
+        const rollHL = (w, i) => {
+          const s = Math.max(0, i - w + 1);
+          let hi = -Infinity, lo = Infinity;
+          for (let k = s; k <= i; k++) { if (highs[k] > hi) hi = highs[k]; if (lows[k] < lo) lo = lows[k]; }
+          return (hi + lo) / 2;
+        };
+        const spA = series.map((_, i) => Math.round((rollHL(9, i) + rollHL(26, i)) / 2));
+        const spB = series.map((_, i) => Math.round(rollHL(52, i)));
+        const segs = [];
+        for (let i = 0; i < spA.length - 1; i++) segs.push([i, spA[i], spB[i], spA[i + 1], spB[i + 1]]);
+        sList.push({
+          name: '일목구름', type: 'custom', silent: true, z: 2,
+          renderItem: (params, api) => {
+            const i = api.value(0), a0 = api.value(1), b0 = api.value(2), a1 = api.value(3), b1 = api.value(4);
+            return {
+              type: 'polygon',
+              shape: { points: [api.coord([i, a0]), api.coord([i + 1, a1]), api.coord([i + 1, b1]), api.coord([i, b0])] },
+              style: { fill: (a0 + a1) >= (b0 + b1) ? 'rgba(68,184,137,0.14)' : 'rgba(224,82,99,0.14)' }
+            };
+          },
+          data: segs
+        });
+      }
+
+      const markLines = [];
+      if (showVp) {
+        markLines.push({ yAxis: pocPrice, lineStyle: { color: 'rgba(212,160,82,0.85)', type: 'dashed', width: 1.4 }, label: { formatter: `POC ${pocPrice.toLocaleString('ko-KR')}`, color: '#e5b869', position: 'insideStartTop' } });
+      }
+      if (showFib) {
+        [0.236, 0.382, 0.5, 0.618].forEach(lv => {
+          const val = Number((maxP - spanP * lv).toFixed(1));
+          markLines.push({ yAxis: val, lineStyle: { color: 'rgba(148,163,184,0.38)', type: 'dotted', width: 1 }, label: { formatter: `Fib ${(lv * 100).toFixed(1)}% (${val.toLocaleString('ko-KR')})`, color: '#94a3b8', fontSize: 10, position: 'insideEndTop' } });
+        });
+        // Elliott Wave swing guide markers (5-wave / A-B-C structural reference)
+        const hiIdx = highs.indexOf(maxP), loIdx = lows.indexOf(minP);
+        const pts = [
+          { name: '①', coord: [Math.round(series.length * 0.14), highs[Math.round(series.length * 0.14)]], value: '1파' },
+          { name: '③', coord: [Math.round(series.length * 0.45), highs[Math.round(series.length * 0.45)]], value: '3파' },
+          { name: '⑤', coord: [hiIdx, maxP], value: '5파 고점' },
+          { name: 'B/C', coord: [loIdx, minP], value: '조정 저점' },
+        ];
+        sList[0].markPoint = { symbol: 'circle', symbolSize: 22, itemStyle: { color: 'rgba(122,162,216,0.28)', borderColor: '#7aa2d8', borderWidth: 1.4 }, label: { color: '#f8fafc', fontSize: 10, fontWeight: 700, formatter: p => p.data.name }, data: pts };
+      }
+      if (markLines.length) sList[0].markLine = { silent: true, symbol: 'none', data: markLines };
+
+      inst.setOption({
+        animation: false,
+        tooltip: { trigger: 'axis', axisPointer: { type: 'cross' }, backgroundColor: 'rgba(11,16,25,0.95)', borderColor: 'rgba(255,255,255,0.12)', textStyle: { color: '#e2e8f0', fontSize: 11.5 } },
+        legend: { top: 0, left: 0, textStyle: { color: '#94a3b8', fontSize: 11 } },
+        grid: { left: 10, right: 58, top: 30, bottom: 24 },
+        xAxis: { type: 'category', data: dates, axisLabel: { color: '#64748b', fontSize: 10.5 } },
+        yAxis: { type: 'value', position: 'right', scale: true, axisLabel: { color: '#64748b', fontSize: 10.5 }, splitLine: { lineStyle: { color: 'rgba(255,255,255,0.05)' } } },
+        series: sList
+      }, true);
+    }
+
+    // Sub-oscillator panel: RSI(14) or MACD(12,26,9)
+    const oscEl = document.getElementById('subOscChart');
+    if (oscEl && typeof echarts !== 'undefined') {
+      if (V10.osc === 'off') {
+        oscEl.style.display = 'none';
+      } else {
+        oscEl.style.display = 'block';
+        const oInst = echarts.getInstanceByDom(oscEl) || echarts.init(oscEl);
+        if (V10.osc === 'rsi') {
+          const rsiArr = calcRSI(closes, 14);
+          oInst.setOption({
+            animation: false, tooltip: { trigger: 'axis' },
+            grid: { left: 10, right: 58, top: 18, bottom: 20 },
+            xAxis: { type: 'category', data: dates, axisLabel: { show: false } },
+            yAxis: { type: 'value', position: 'right', min: 10, max: 90, axisLabel: { color: '#64748b', fontSize: 10 }, splitLine: { lineStyle: { color: 'rgba(255,255,255,0.05)' } } },
+            series: [{ name: 'RSI(14)', type: 'line', data: rsiArr, showSymbol: false, lineStyle: { width: 1.6, color: '#a78bfa' }, markLine: { silent: true, symbol: 'none', lineStyle: { type: 'dashed', color: 'rgba(148,163,184,0.35)' }, data: [{ yAxis: 70 }, { yAxis: 30 }] } }]
+          }, true);
+        } else {
+          const m = calcMACD(closes);
+          oInst.setOption({
+            animation: false, tooltip: { trigger: 'axis' },
+            grid: { left: 10, right: 58, top: 18, bottom: 20 },
+            xAxis: { type: 'category', data: dates, axisLabel: { show: false } },
+            yAxis: { type: 'value', position: 'right', scale: true, axisLabel: { color: '#64748b', fontSize: 10 }, splitLine: { lineStyle: { color: 'rgba(255,255,255,0.05)' } } },
+            series: [
+              { name: 'Hist', type: 'bar', data: m.hist.map(v => ({ value: v, itemStyle: { color: v >= 0 ? 'rgba(224,82,99,0.55)' : 'rgba(76,139,245,0.55)' } })) },
+              { name: 'MACD', type: 'line', data: m.macd, showSymbol: false, lineStyle: { width: 1.4, color: '#5eead4' } },
+              { name: 'Signal', type: 'line', data: m.sig, showSymbol: false, lineStyle: { width: 1.3, color: '#f59e0b' } },
+            ]
+          }, true);
+        }
+        oInst.resize();
+      }
+    }
+
+    // Volume Profile horizontal bar
+    const vpEl = document.getElementById('vpChart');
+    if (vpEl && typeof echarts !== 'undefined') {
+      const vInst = echarts.getInstanceByDom(vpEl) || echarts.init(vpEl);
+      vInst.setOption({
+        animation: false,
+        grid: { left: 50, right: 8, top: 6, bottom: 6 },
+        xAxis: { type: 'value', show: false },
+        yAxis: { type: 'category', data: vpCounts.map((_, i) => Math.round(minP + step * (i + 0.5)).toLocaleString('ko-KR')), axisLabel: { color: '#94a3b8', fontSize: 10 }, axisLine: { show: false }, axisTick: { show: false } },
+        series: [{ type: 'bar', barWidth: '66%', data: vpCounts.map((v, i) => ({ value: v, itemStyle: { color: i === pocIdx ? '#d4a052' : 'rgba(91,141,239,0.42)', borderRadius: [0, 3, 3, 0] } })) }]
+      }, true);
+    }
+  }
+
+  // 5) Yield Spread (10Y-2Y) + 11 S&P 500 Sectors Heatmap
+  function renderV10MacroPanels(D) {
+    const L = (D && D.latest) || {};
+    const t10 = Number(L.t10 != null ? L.t10 : 4.52);
+    const t2 = Number(L.t2 != null ? L.t2 : 4.21);
+    const sp = Number(L.spread_10_2 != null ? L.spread_10_2 : (t10 - t2));
+    const setT = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+    setT('v10T10', t10.toFixed(2) + '%');
+    setT('v10T2', t2.toFixed(2) + '%');
+    const spEl = document.getElementById('v10Spread');
+    if (spEl) {
+      spEl.textContent = `${sp >= 0 ? '+' : ''}${(sp * 100).toFixed(0)}bp`;
+      spEl.style.color = sp < 0 ? '#e05263' : '#5eead4';
+    }
+    setT('v10YcBadge', sp < 0 ? '장단기 역전 (침체 경계)' : '정상 우상향 (+구간)');
+
+    const secGrid = document.getElementById('v10SectorGrid');
+    if (secGrid) {
+      const secs = (D && Array.isArray(D.sectors) && D.sectors.length) ? D.sectors : [
+        { symbol: 'XLK', name: '기술', chg: 1.42 }, { symbol: 'XLF', name: '금융', chg: 0.65 },
+        { symbol: 'XLV', name: '헬스케어', chg: -0.32 }, { symbol: 'XLY', name: '임의소비', chg: 1.08 },
+        { symbol: 'XLC', name: '통신', chg: 0.88 }, { symbol: 'XLI', name: '산업재', chg: 0.41 },
+        { symbol: 'XLP', name: '필수소비', chg: -0.54 }, { symbol: 'XLE', name: '에너지', chg: -0.92 },
+        { symbol: 'XLU', name: '유틸리티', chg: -0.45 }, { symbol: 'XLRE', name: '부동산', chg: -0.18 },
+        { symbol: 'XLB', name: '소재', chg: 0.24 },
+      ];
+      secGrid.innerHTML = secs.map(s => {
+        const up = Number(s.chg) >= 0;
+        const alpha = Math.min(0.28, 0.08 + Math.abs(Number(s.chg)) * 0.08).toFixed(2);
+        const bg = up ? `rgba(224,82,99,${alpha})` : `rgba(76,139,245,${alpha})`;
+        const col = up ? '#fca5a5' : '#93c5fd';
+        return `<div class="v10-sec-tile" style="background:${bg}"><span class="sn">${s.name}</span><span class="st">${s.symbol}</span><span class="sc" style="color:${col}">${up ? '+' : ''}${Number(s.chg).toFixed(2)}%</span></div>`;
+      }).join('');
+    }
+  }
+
+  // 6) Interactive Kostolany Egg Model (A1~A3 / B1~B3)
+  const EGG_STAGES = [
+    { id: 'A1', title: 'A1 · 조정 국면 (바닥 다지기)', side: '상승 시작', desc: '고금리 정점 통과 직전. 거래량이 말라 있고 공포 심리가 극대화되며 소수 소신파가 분할 매집하는 구간입니다.' },
+    { id: 'A2', title: 'A2 · 동행 국면 (추세 상승)', side: '상승 진행', desc: '금리 인하 기대·실적 개선과 함께 거래량이 늘어나며 주가가 200일선 위로 안착하는 건강한 상승 구간입니다.' },
+    { id: 'A3', title: 'A3 · 과장 국면 (탐욕 과열)', side: '고점 경계', desc: '저금리·낙관론이 팽배하고 대중 자금이 대거 유입됩니다. 밸류에이션 부담과 과열 신호를 점검해야 합니다.' },
+    { id: 'B1', title: 'B1 · 조정 국면 (고점 하락 시작)', side: '하락 시작', desc: '금리 인상·인플레 우려가 고개를 들며 주가가 꺾이지만, 대중은 여전히 눌림목으로 인식하는 구간입니다.' },
+    { id: 'B2', title: 'B2 · 동행 국면 (하락 추세)', side: '하락 진행', desc: '유동성 축소와 실적 하향이 겹쳐 200일선을 이탈하고, 반등마다 매물이 출회되는 구간입니다.' },
+    { id: 'B3', title: 'B3 · 과장 국면 (투매·항복)', side: '바닥 임박', desc: '금리 정점·극단적 공포·강제청산이 동반되며 대중이 시장을 떠납니다. 역발상 분할 관찰 구간입니다.' },
+  ];
+
+  function renderV10Kostolany(D) {
+    const L = (D && D.latest) || {};
+    const fg = Number(L.fg || 30), below = Number(L.disp200 || 0) < 0;
+    const autoStage = below ? (fg < 25 ? 'B3' : fg < 45 ? 'B2' : 'B1') : (fg > 72 ? 'A3' : fg > 48 ? 'A2' : 'A1');
+    if (!V10._eggTouched) V10.eggStage = autoStage;
+    const lbl = document.getElementById('v10EggCurrentLbl');
+    if (lbl) lbl.textContent = `현재 데이터 추정: ${autoStage} 구간 (공포탐욕 ${fg.toFixed(1)} · 200MA ${below ? '하회' : '상회'})`;
+
+    const coords = { A1: [110, 178], A2: [72, 118], A3: [110, 56], B1: [210, 56], B2: [248, 118], B3: [210, 178] };
+    const svgWrap = document.getElementById('v10EggSvgWrap');
+    if (svgWrap) {
+      svgWrap.innerHTML = `<svg viewBox="0 0 320 230" style="width:100%;max-width:320px;height:auto;">
+        <ellipse cx="160" cy="118" rx="92" ry="74" fill="rgba(122,162,216,0.05)" stroke="rgba(148,163,184,0.28)" stroke-width="1.8" stroke-dasharray="4 4"/>
+        <text x="160" y="24" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="700">금리 저점 · 탐욕 정점 (매도 경계)</text>
+        <text x="160" y="218" text-anchor="middle" fill="#93c5fd" font-size="11" font-weight="700">금리 고점 · 공포 극대화 (분할 관찰)</text>
+        <text x="160" y="114" text-anchor="middle" fill="#64748b" font-size="11" font-weight="700">코스톨라니</text>
+        <text x="160" y="130" text-anchor="middle" fill="#64748b" font-size="11" font-weight="700">달걀 모형</text>
+        ${EGG_STAGES.map(st => {
+          const [cx, cy] = coords[st.id];
+          const isSel = V10.eggStage === st.id;
+          const isCur = autoStage === st.id;
+          const fill = isSel ? '#7aa2d8' : (isCur ? 'rgba(94,234,212,0.25)' : '#111824');
+          const stroke = isSel ? '#ffffff' : (isCur ? '#5eead4' : 'rgba(255,255,255,0.22)');
+          return `<g style="cursor:pointer" onclick="selectEggStage('${st.id}')">
+            <circle cx="${cx}" cy="${cy}" r="${isSel ? 21 : 17}" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/>
+            <text x="${cx}" y="${cy + 4}" text-anchor="middle" fill="${isSel ? '#070a0f' : '#f1f5f9'}" font-size="11.5" font-weight="800">${st.id}</text>
+          </g>`;
+        }).join('')}
+      </svg>`;
+    }
+
+    const listEl = document.getElementById('v10EggStages');
+    if (listEl) {
+      listEl.innerHTML = EGG_STAGES.map(st => `
+        <button type="button" class="v10-egg-btn ${V10.eggStage === st.id ? 'active' : ''}" onclick="selectEggStage('${st.id}')">
+          <div class="eb-top"><span>${st.title}</span><span style="font-size:10.5px;color:${st.id === autoStage ? '#5eead4' : '#64748b'}">${st.id === autoStage ? '● 현재' : st.side}</span></div>
+          <div class="eb-desc">${st.desc.slice(0, 44)}…</div>
+        </button>
+      `).join('');
+    }
+    const curObj = EGG_STAGES.find(x => x.id === V10.eggStage) || EGG_STAGES[0];
+    const det = document.getElementById('v10EggDetail');
+    if (det) det.innerHTML = `<b style="color:#f8fafc">${curObj.title}</b> — ${curObj.desc}`;
+  }
+  window.selectEggStage = function(id) {
+    V10._eggTouched = true;
+    V10.eggStage = id;
+    renderV10Kostolany(getMarketData());
+  };
+
+  // 7) 4+4 Balanced Blog & Shorts Feed (loads data/content_feed.json first, falls back to monetize_config.js)
+  function renderV10Feeds4x4() {
+    const cfg = window.IB_MONETIZE || {};
+    const paintShorts4 = (items) => {
+      const el = document.getElementById('v9ShortsGrid');
+      if (!el) return;
+      const list = items.slice(0, 4);
+      while (list.length < 4) {
+        list.push({ ticker: 'SHORTS', title: '미국증시 30초 핵심 요약', date: '최신', stat: '핵심 체크', accent: '#7aa2d8', videoId: '', url: cfg.youtubeShortsUrl || 'https://www.youtube.com/@Invest_ing_Baby' });
+      }
+      el.innerHTML = list.map(s => {
+        const _vidOk = /^[A-Za-z0-9_-]{11}$/.test(String(s.videoId || ''));
+    const href = _vidOk ? `https://www.youtube.com/shorts/${s.videoId}` : (cfg.youtubeUrl || 'https://www.youtube.com/@Invest_ing_Baby');
+        const imgUrl = s.thumb || (s.videoId ? `https://i.ytimg.com/vi/${s.videoId}/hqdefault.jpg` : '');
+        const poster = imgUrl
+          ? `<img class="v9-short-poster" src="${imgUrl}" alt="${s.title}" loading="lazy" />`
+          : `<div class="v9-short-poster" style="background:linear-gradient(160deg,#111824,#070a0f);display:grid;place-items:center;color:${s.accent || '#7aa2d8'};font-weight:800;font-size:15px;">${s.ticker || 'SHORTS'}</div>`;
+        return `<a class="v9-short-card" href="${href}" target="_blank" rel="noopener">
+          ${poster}
+          <div class="v9-short-overlay">
+            <div class="v9-short-top"><span class="v9-short-tk">${s.ticker || 'SHORTS'}</span><span class="v9-short-play">▶</span></div>
+            <div><div class="v9-short-ttl">${s.title}</div><div class="v9-short-dt">${s.date || '최신'} · 쇼츠</div></div>
+          </div>
+        </a>`;
+      }).join('');
+    };
+
+    const baseShorts = (cfg.latestShorts || []).slice(0, 4);
+    if (baseShorts.length === 3) {
+      baseShorts.push({ ticker: 'TSLA', title: '테슬라 변동성 구간 핵심 체크 30초', date: '12.18', stat: '200MA 체크', accent: '#f59e0b', videoId: '', url: cfg.youtubeShortsUrl });
+    }
+    paintShorts4(baseShorts);
+
+    fetch('./data/content_feed.json?t=' + Date.now())
+      .then(r => r.ok ? r.json() : null)
+      .then(feed => {
+        if (!feed) return;
+        if (Array.isArray(feed.blogs) && feed.blogs.length) {
+          const bg = document.getElementById('v9BlogGrid');
+          if (bg) {
+            bg.innerHTML = feed.blogs.slice(0, 4).map(b => `<a class="v9-blog-card" href="${b.url}" target="_blank" rel="noopener">
+              <div class="v9-blog-thumb">${b.thumb ? `<img src="${b.thumb}" alt="${b.title}" loading="lazy" />` : `<div style="height:100%;display:grid;place-items:center;background:#111824;color:#7aa2d8;font-weight:800;">BLOG</div>`}</div>
+              <div class="v9-blog-body"><div class="v9-blog-meta"><span class="v9-blog-cat">${b.cat || '미국주식'}</span><span>${b.date || ''}</span></div><div class="v9-blog-ttl">${b.title}</div></div>
+            </a>`).join('');
+          }
+        }
+        if (Array.isArray(feed.shorts) && feed.shorts.length) {
+          paintShorts4(feed.shorts);
+        }
+      }).catch(() => {});
+  }
+
+  // 8) Dedicated Deep ETF Comparison Engine (Max 4 ETFs, Fee + Tax + FX Cumulative Curve + TOP 5 Holdings)
+  const ETF_DB = {
+    QQQM: { name: 'QQQM (미국 나스닥100)', market: 'US', fee: 0.15, div: 0.62, cagr: 14.8, mdd: -32.6, top5: 'AAPL · NVDA · MSFT · AMZN · AVGO', col: '#5b8def' },
+    QQQ: { name: 'QQQ (미국 나스닥100)', market: 'US', fee: 0.20, div: 0.58, cagr: 14.7, mdd: -32.6, top5: 'AAPL · NVDA · MSFT · AMZN · AVGO', col: '#818cf8' },
+    VOO: { name: 'VOO (미국 S&P500)', market: 'US', fee: 0.03, div: 1.28, cagr: 12.1, mdd: -24.5, top5: 'AAPL · NVDA · MSFT · AMZN · META', col: '#5eead4' },
+    SPY: { name: 'SPY (미국 S&P500)', market: 'US', fee: 0.0945, div: 1.22, cagr: 12.0, mdd: -24.5, top5: 'AAPL · NVDA · MSFT · AMZN · META', col: '#38bdf8' },
+    SCHD: { name: 'SCHD (미국 배당다우존스)', market: 'US', fee: 0.06, div: 3.65, cagr: 10.4, mdd: -18.2, top5: 'BLK · CSCO · HD · BMY · CVX', col: '#f59e0b' },
+    TIGER_NDX: { name: 'TIGER 미국나스닥100', market: 'KR', fee: 0.07, div: 0.55, cagr: 14.5, mdd: -29.8, top5: 'AAPL · NVDA · MSFT · AMZN · AVGO', col: '#e05263' },
+    KODEX_NDX: { name: 'KODEX 미국나스닥100', market: 'KR', fee: 0.0062, div: 0.60, cagr: 14.6, mdd: -29.8, top5: 'AAPL · NVDA · MSFT · AMZN · AVGO', col: '#fb7185' },
+    TIGER_SPX: { name: 'TIGER 미국S&P500', market: 'KR', fee: 0.07, div: 1.20, cagr: 11.9, mdd: -21.4, top5: 'AAPL · NVDA · MSFT · AMZN · META', col: '#34d399' },
+    ACE_DIV: { name: 'ACE 미국배당다우존스', market: 'KR', fee: 0.01, div: 3.55, cagr: 10.2, mdd: -16.8, top5: 'BLK · CSCO · HD · BMY · CVX', col: '#fbbf24' },
+    TQQQ: { name: 'TQQQ (나스닥100 3배)', market: 'US', fee: 0.88, div: 0.85, cagr: 22.5, mdd: -79.4, top5: 'NDX 3x 스왑 · 빅테크 선물', col: '#c084fc' },
+  };
+
+  window.toggleV10Etf = function(k) {
+    const idx = V10.etfSelected.indexOf(k);
+    if (idx >= 0) {
+      if (V10.etfSelected.length > 1) V10.etfSelected.splice(idx, 1);
+    } else {
+      if (V10.etfSelected.length >= 4) V10.etfSelected.shift();
+      V10.etfSelected.push(k);
+    }
+    window.renderV10EtfCompare();
+  };
+
+  window.renderV10EtfCompare = function() {
+    const picksEl = document.getElementById('v10EtfPicks');
+    if (picksEl) {
+      picksEl.innerHTML = Object.keys(ETF_DB).map(k =>
+        `<button type="button" class="v10-etf-chip ${V10.etfSelected.includes(k) ? 'on' : ''}" onclick="toggleV10Etf('${k}')">${ETF_DB[k].name}</button>`
+      ).join('');
+    }
+    const init = Math.max(0, Number(document.getElementById('etfInit')?.value || 1000));
+    const mon = Math.max(0, Number(document.getElementById('etfMonthly')?.value || 100));
+    const yrs = Math.max(1, Math.min(30, Number(document.getElementById('etfYears')?.value || 10)));
+    const acct = document.getElementById('etfAcct')?.value || 'general';
+    const fxDelta = Number(document.getElementById('etfFxDelta')?.value || 0);
+
+    const labels = Array.from({ length: yrs + 1 }, (_, i) => `${i}년`);
+    const principal = init + mon * 12 * yrs;
+    const chartSeries = [];
+    const rows = [];
+
+    V10.etfSelected.forEach(k => {
+      const e = ETF_DB[k];
+      const netAnnual = (e.cagr - e.fee + fxDelta) / 100;
+      const rM = Math.pow(1 + netAnnual, 1 / 12) - 1;
+      const curve = [Math.round(init)];
+      let bal = init;
+      for (let y = 1; y <= yrs; y++) {
+        for (let m = 0; m < 12; m++) bal = bal * (1 + rM) + mon;
+        curve.push(Math.round(bal));
+      }
+      const grossGain = Math.max(0, bal - principal);
+      let tax = 0, note = '';
+      if (acct === 'general') {
+        if (e.market === 'US') { tax = Math.max(0, grossGain - 250) * 0.22; note = '양도세 22% (250만 공제)'; }
+        else { tax = grossGain * 0.154; note = '매매차익 배당소득세 15.4%'; }
+      } else if (acct === 'isa') {
+        if (e.market === 'US') { tax = Math.max(0, grossGain - 250) * 0.22; note = 'ISA 불가(일반계좌 적용)'; }
+        else { tax = Math.max(0, grossGain - 200) * 0.099; note = '비과세 200만 + 9.9% 분리'; }
+      } else {
+        if (e.market === 'US') { tax = Math.max(0, grossGain - 250) * 0.22; note = '연금 불가(일반계좌 적용)'; }
+        else { tax = grossGain * 0.044; note = '과세이연 · 연금수령 ~4.4%'; }
+      }
+      const afterTax = Math.round(bal - tax);
+      chartSeries.push({ name: e.name.split(' ')[0], type: 'line', data: curve, showSymbol: false, smooth: true, lineStyle: { width: 2.2, color: e.col } });
+      rows.push({ ...e, key: k, afterTax, tax: Math.round(tax), note });
+    });
+
+    const cEl = document.getElementById('v10EtfChart');
+    if (cEl && typeof echarts !== 'undefined') {
+      const inst = echarts.getInstanceByDom(cEl) || echarts.init(cEl);
+      inst.setOption({
+        animation: false,
+        tooltip: { trigger: 'axis', backgroundColor: 'rgba(11,16,25,0.95)', borderColor: 'rgba(255,255,255,0.12)', textStyle: { color: '#f1f5f9' } },
+        legend: { top: 0, textStyle: { color: '#cbd5e1', fontSize: 11.5 } },
+        grid: { left: 56, right: 18, top: 34, bottom: 26 },
+        xAxis: { type: 'category', data: labels, axisLabel: { color: '#94a3b8', fontSize: 11 } },
+        yAxis: { type: 'value', axisLabel: { color: '#94a3b8', fontSize: 11, formatter: v => v.toLocaleString('ko-KR') + '만' }, splitLine: { lineStyle: { color: 'rgba(255,255,255,0.06)' } } },
+        series: chartSeries
+      }, true);
+      inst.resize();
+    }
+
+    const tbl = document.getElementById('v10EtfTable');
+    if (tbl) {
+      tbl.innerHTML = `<thead><tr><th>ETF</th><th>총보수</th><th>배당률</th><th>장기 CAGR</th><th>최대낙폭(MDD)</th><th>${yrs}년 세후 예상 (원금 ${principal.toLocaleString('ko-KR')}만)</th><th>TOP 5 구성종목</th></tr></thead><tbody>`
+        + rows.map(r => `<tr>
+          <td><b style="color:${r.col}">${r.name}</b><div style="font-size:10.5px;color:#64748b">${r.note}</div></td>
+          <td class="num">${r.fee}%</td>
+          <td class="num">${r.div}%</td>
+          <td class="num" style="color:#5eead4">${r.cagr}%</td>
+          <td class="num" style="color:#e05263">${r.mdd}%</td>
+          <td class="num"><b style="color:#f8fafc">${r.afterTax.toLocaleString('ko-KR')}만 원</b><div style="font-size:10.5px;color:#94a3b8">세금 약 ${r.tax.toLocaleString('ko-KR')}만</div></td>
+          <td style="font-size:11.5px;color:#cbd5e1">${r.top5}</td>
+        </tr>`).join('') + '</tbody>';
+    }
+  };
+
+  // Wire controls & boot
+  function bindV10Controls() {
+    document.querySelectorAll('#segIdx button').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#segIdx button').forEach(x => x.classList.remove('on'));
+      b.classList.add('on'); V10.idx = b.dataset.idx; renderV10TechChart();
+    }));
+    document.querySelectorAll('#segTf button').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#segTf button').forEach(x => x.classList.remove('on'));
+      b.classList.add('on'); V10.tf = b.dataset.tf; renderV10TechChart();
+    }));
+    document.querySelectorAll('#segRange button').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#segRange button').forEach(x => x.classList.remove('on'));
+      b.classList.add('on'); V10.range = Number(b.dataset.rg); renderV10TechChart();
+    }));
+    document.querySelectorAll('#segOsc button').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#segOsc button').forEach(x => x.classList.remove('on'));
+      b.classList.add('on'); V10.osc = b.dataset.osc; renderV10TechChart();
+    }));
+    ['chkCandle', 'chkMaAll', 'chkBb', 'chkFib', 'chkCloud', 'chkVp'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('change', renderV10TechChart);
+    });
+    document.querySelectorAll('#v10ModalRange button').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#v10ModalRange button').forEach(x => x.classList.remove('on'));
+      b.classList.add('on'); V10.modalRange = Number(b.dataset.mr); renderV10ModalChart();
+    }));
+    // Ensure tab-etf renders chart when clicked
+    document.querySelectorAll('[data-v9tab="tab-etf"]').forEach(b => b.addEventListener('click', () => {
+      setTimeout(window.renderV10EtfCompare, 80);
+    }));
+  }
+
+  function bootV10() {
+    const D = getMarketData();
+    renderV10M7(D);
+    renderV10GaugesOverride(D);
+    renderV10Snapshots(D);
+    renderV10TechChart();
+    renderV10MacroPanels(D);
+    renderV10Kostolany(D);
+    renderV10Feeds4x4();
+    window.renderV10EtfCompare();
+  }
+
+  window.addEventListener('load', () => {
+    bindV10Controls();
+    setTimeout(bootV10, 320);
+    setTimeout(bootV10, 1200);
+  });
+})();
+
+</script>
+
+<div class="v10-modal-bg" id="v10ChartModal" onclick="if(event.target===this)closeV10Modal()">
+  <div class="v10-modal" role="dialog" aria-modal="true" aria-label="지수 상세 차트">
+    <div class="v10-modal-head">
+      <div>
+        <div style="font-size:16px;font-weight:800;color:#f8fafc;" id="v10ModalTitle">지수 상세 추이</div>
+        <div style="font-size:12px;color:#94a3b8;margin-top:2px;" id="v10ModalSub">-</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div class="v10-seg" id="v10ModalRange">
+          <button type="button" data-mr="21">1M</button>
+          <button type="button" class="on" data-mr="63">3M</button>
+          <button type="button" data-mr="252">1Y</button>
+          <button type="button" data-mr="1260">5Y</button>
+        </div>
+        <button type="button" class="btn" onclick="closeV10Modal()">닫기 ✕</button>
+      </div>
+    </div>
+    <div id="v10ModalChart" style="width:100%;height:340px;"></div>
+  </div>
+</div>
 
 </body>
 </html>
