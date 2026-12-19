@@ -1010,14 +1010,231 @@ def atomic_write(path: Path, obj: dict) -> None:
     tmp.replace(path)
 
 
+
+# ----------------------------------------------------------------------------
+# v10.0 확장 수집기: S&P 500 5년 OHLC · 원/달러 · 장단기금리차(10Y-2Y) · M7 · 11개 섹터 · 블로그/쇼츠 실 썸네일
+# ----------------------------------------------------------------------------
+CONTENT_FEED_PATH = DATA_DIR / "content_feed.json"
+WINDOW_52W = 252
+M7_TICKERS = ["NVDA", "AAPL", "MSFT", "AMZN", "GOOGL", "META", "TSLA"]
+SECTOR_ETFS = [
+    ("XLK", "기술"), ("XLF", "금융"), ("XLV", "헬스케어"), ("XLY", "임의소비재"),
+    ("XLC", "커뮤니케이션"), ("XLI", "산업재"), ("XLP", "필수소비재"), ("XLE", "에너지"),
+    ("XLU", "유틸리티"), ("XLRE", "부동산"), ("XLB", "소재"),
+]
+
+def _build_ohlc_series_v10(rows: List[dict], keep: int = SERIES_ROWS) -> List[dict]:
+    if not rows:
+        return []
+    closes = [r["c"] for r in rows]
+    highs = [r["h"] for r in rows]
+    m50 = sma(closes, 50)
+    m120 = sma(closes, 120)
+    m200 = sma(closes, 200)
+    hi52 = rolling_max(highs, WINDOW_52W)
+    out = []
+    start = max(0, len(rows) - keep)
+    for i in range(start, len(rows)):
+        c = closes[i]
+        d200 = r2((c / m200[i] - 1.0) * 100.0) if m200[i] else None
+        dd52 = r2((c / hi52[i] - 1.0) * 100.0) if hi52[i] else None
+        out.append({
+            "d": rows[i]["d"],
+            "o": r2(rows[i]["o"]),
+            "h": r2(rows[i]["h"]),
+            "l": r2(rows[i]["l"]),
+            "c": r2(c),
+            "m50": r2(m50[i]),
+            "m120": r2(m120[i]),
+            "m200": r2(m200[i]),
+            "d200": d200,
+            "dd52": dd52,
+        })
+    return out
+
+def _fetch_latest_snapshot(symbol: str) -> Optional[dict]:
+    try:
+        rows = fetch_yahoo_ohlc(symbol)
+        if len(rows) < 2:
+            return None
+        cur, prev = rows[-1], rows[-2]
+        chg = r2((cur["c"] / prev["c"] - 1.0) * 100.0) if prev["c"] else 0.0
+        return {"symbol": symbol, "date": cur["d"], "close": r2(cur["c"]), "chg": chg}
+    except Exception as exc:  # noqa: BLE001
+        log(f"[WARN v10] snapshot {symbol} failed: {exc}")
+        return None
+
+def collect_v10_extras(market: dict, existing: dict) -> None:
+    """market_data.json에 v10.0 확장 필드(S&P500, USD/KRW, 52W낙폭, 10Y-2Y, M7, 11섹터, v10 종합온도) 안전 병합"""
+    # 1) NDX 52주 전고점 대비 낙폭 추가
+    try:
+        series = market.get("series") or []
+        if series:
+            win = series[-WINDOW_52W:]
+            hi_row = max(win, key=lambda x: x.get("h") or x.get("c") or 0)
+            hi52 = float(hi_row.get("h") or hi_row.get("c") or 0)
+            cur_c = float(series[-1]["c"])
+            dd52_ndx = r2((cur_c / hi52 - 1.0) * 100.0) if hi52 else None
+            market["peak_info"]["high_52w"] = r2(hi52)
+            market["peak_info"]["high_52w_date"] = hi_row["d"]
+            market["peak_info"]["drawdown_52w_pct"] = dd52_ndx
+            market["latest"]["dd52"] = dd52_ndx
+    except Exception as exc:  # noqa: BLE001
+        log(f"[WARN v10] NDX 52w calc failed: {exc}")
+
+    # 2) S&P 500 (^GSPC) 5년 OHLC
+    spx_series = existing.get("spx_series") or []
+    try:
+        spx_raw = fetch_yahoo_ohlc("^GSPC")
+        spx_series = _build_ohlc_series_v10(spx_raw, SERIES_ROWS)
+        if spx_series:
+            last_spx = spx_series[-1]
+            prev_spx = spx_series[-2] if len(spx_series) >= 2 else last_spx
+            spx_chg = r2((last_spx["c"] / prev_spx["c"] - 1.0) * 100.0) if prev_spx["c"] else 0.0
+            spx_win = spx_series[-WINDOW_52W:]
+            spx_hi = max(spx_win, key=lambda x: x.get("h") or x.get("c") or 0)
+            market["latest"]["spx_close"] = last_spx["c"]
+            market["latest"]["spx_chg"] = spx_chg
+            market["latest"]["spx_m200"] = last_spx["m200"]
+            market["latest"]["spx_disp200"] = last_spx["d200"]
+            market["latest"]["spx_dd52"] = last_spx["dd52"]
+            market["latest"]["spx_high52"] = spx_hi["h"]
+            market["latest"]["spx_high52_date"] = spx_hi["d"]
+    except Exception as exc:  # noqa: BLE001
+        log(f"[WARN v10] ^GSPC fetch failed (keep existing): {exc}")
+    market["spx_series"] = spx_series
+
+    # 3) 원/달러 환율 (KRW=X) 5년 일봉
+    fx_series = existing.get("fx_series") or []
+    try:
+        fx_raw = fetch_yahoo_ohlc("KRW=X")
+        fx_series = [{"d": r["d"], "c": r2(r["c"])} for r in fx_raw[-SERIES_ROWS:]]
+        if fx_series:
+            cur_fx = fx_series[-1]["c"]
+            prev_fx = fx_series[-2]["c"] if len(fx_series) >= 2 else cur_fx
+            market["latest"]["usdkrw"] = cur_fx
+            market["latest"]["usdkrw_chg"] = r2((cur_fx / prev_fx - 1.0) * 100.0) if prev_fx else 0.0
+    except Exception as exc:  # noqa: BLE001
+        log(f"[WARN v10] KRW=X fetch failed: {exc}")
+    market["fx_series"] = fx_series
+
+    # 4) 미국 2년물 국채금리 (DGS2) -> 10Y-2Y 장단기 금리차
+    try:
+        t2_map, _ = fetch_fred("DGS2", "2020-01-01")
+        if t2_map:
+            last_t2_d = sorted(t2_map.keys())[-1]
+            t2_val = r2(t2_map[last_t2_d])
+            t10_val = market["latest"].get("t10")
+            market["latest"]["t2"] = t2_val
+            market["latest"]["spread_10_2"] = r2(t10_val - t2_val) if (t10_val is not None and t2_val is not None) else None
+    except Exception as exc:  # noqa: BLE001
+        log(f"[WARN v10] FRED DGS2 fetch failed: {exc}")
+
+    # 5) M7 등락 티커 & 11개 섹터 미니 히트맵
+    m7_out = []
+    for sym in M7_TICKERS:
+        snap = _fetch_latest_snapshot(sym)
+        if snap:
+            m7_out.append(snap)
+    market["m7"] = m7_out if m7_out else (existing.get("m7") or [])
+
+    sec_out = []
+    for sym, ko_name in SECTOR_ETFS:
+        snap = _fetch_latest_snapshot(sym)
+        if snap:
+            snap["name"] = ko_name
+            sec_out.append(snap)
+    market["sectors"] = sec_out if sec_out else (existing.get("sectors") or [])
+
+    # 6) v10.0 공신력 5대 지표 종합 온도 (공포탐욕 · S&P200MA이격 · VIX안정 · 하이일드신용 · S&P선행PER)
+    try:
+        L = market["latest"]
+        fg_s = L.get("fg")
+        spx_d200_hist = [r["d200"] for r in spx_series if r.get("d200") is not None]
+        spx_d200_p = pct_rank(spx_d200_hist, L.get("spx_disp200")) if spx_d200_hist else None
+        pcts = market.get("percentiles") or {}
+        vix_stab = r2(100.0 - pcts["vix"]) if pcts.get("vix") is not None else None
+        hy_hist = [r["hy"] for r in (market.get("series") or []) if r.get("hy") is not None]
+        hy_p = pct_rank(hy_hist, L.get("hy")) if hy_hist and L.get("hy") is not None else None
+        hy_stab = r2(100.0 - hy_p) if hy_p is not None else None
+        # S&P 500 선행 PER (manual_inputs or default 21.5x -> 14x=0점 ~ 26x=100점 정규화)
+        spx_fpe = (market.get("valuation") or {}).get("spx_fpe_forward") or 21.5
+        fpe_score = r2(max(0.0, min(100.0, (float(spx_fpe) - 14.0) / 12.0 * 100.0)))
+        parts = [
+            {"key": "fg", "label": "공포탐욕", "score": r2(fg_s), "desc": "CNN Fear & Greed (0 극공포 ~ 100 극탐욕)"},
+            {"key": "spx_ma200", "label": "S&P 200MA", "score": r2(spx_d200_p), "desc": "S&P 500 200일선 이격도 5년 백분위"},
+            {"key": "vix_stab", "label": "VIX 안정도", "score": vix_stab, "desc": "VIX 낮을수록(안정) 높은 점수 (역산 백분위)"},
+            {"key": "hy_credit", "label": "신용위험(HY)", "score": hy_stab, "desc": "미국 하이일드 스프레드 안정도 (낮을수록 안전)"},
+            {"key": "spx_fpe", "label": "S&P 선행PER", "score": fpe_score, "desc": f"S&P 500 선행 PER ({spx_fpe}x) 밸류에이션 온도"},
+        ]
+        valid = [p["score"] for p in parts if p["score"] is not None]
+        score_v10 = round(sum(valid) / len(valid)) if valid else market["temperature"]["score"]
+        market["temperature_v10"] = {"score": score_v10, "components": parts}
+    except Exception as exc:  # noqa: BLE001
+        log(f"[WARN v10] temperature_v10 calc failed: {exc}")
+
+def fetch_content_feed_v10() -> Optional[dict]:
+    """네이버 블로그 RSS & 유튜브 쇼츠 실제 썸네일 수집 -> data/content_feed.json"""
+    import re
+    import xml.etree.ElementTree as ET
+    now_str = datetime.now(KST).strftime("%Y-%m-%d %H:%M KST")
+    blogs, shorts = [], []
+
+    # 1) Naver Blog RSS
+    try:
+        rss_xml = http_get("https://rss.blog.naver.com/investingbaby.xml", timeout=15).text
+        root = ET.fromstring(rss_xml)
+        for item in root.findall(".//item")[:4]:
+            title = (item.findtext("title") or "").strip()
+            link = (item.findtext("link") or "https://blog.naver.com/investingbaby").strip()
+            pub = (item.findtext("pubDate") or "")[:16]
+            desc = item.findtext("description") or ""
+            m_img = re.search(r'<img[^>]+src=["\']([^"\']+)["\']', desc)
+            thumb = m_img.group(1) if m_img else ""
+            blogs.append({"title": title, "url": link, "date": pub, "thumb": thumb, "cat": "미국주식"})
+    except Exception as exc:  # noqa: BLE001
+        log(f"[WARN v10] Naver RSS failed: {exc}")
+
+    # 2) YouTube @investingbaby/shorts HTML scrape for latest 4 Shorts videoIds
+    try:
+        yt_html = http_get("https://www.youtube.com/@Invest_ing_Baby/shorts", timeout=15).text
+        vids = []
+        for m in re.finditer(r'"videoId":"([a-zA-Z0-9_-]{11})"', yt_html):
+            vid = m.group(1)
+            if vid not in vids:
+                vids.append(vid)
+            if len(vids) >= 4:
+                break
+        for idx, vid in enumerate(vids):
+            shorts.append({
+                "videoId": vid,
+                "title": f"재테크베이비 최신 쇼츠 #{idx + 1}",
+                "url": f"https://www.youtube.com/shorts/{vid}",
+                "thumb": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
+            })
+    except Exception as exc:  # noqa: BLE001
+        log(f"[WARN v10] YouTube Shorts fetch failed: {exc}")
+
+    if not blogs and not shorts:
+        return None
+    return {"updated_at_kst": now_str, "blogs": blogs, "shorts": shorts}
+
+
 def main() -> int:
     try:
         market, bt = build()
     except Exception as exc:  # noqa: BLE001
         log(f"[ERROR] 업데이트 실패 - 기존 파일 보존: {exc}")
         return 1
+    collect_v10_extras(market, load_existing())
     atomic_write(BACKTEST_PATH, bt)
     atomic_write(OUTPUT_PATH, market)
+    try:
+        feed = fetch_content_feed_v10()
+        if feed:
+            atomic_write(CONTENT_FEED_PATH, feed)
+    except Exception as exc:  # noqa: BLE001
+        log(f"[WARN v10] content_feed write skipped: {exc}")
     l, p, t = market["latest"], market["peak_info"], market["temperature"]
     size_kb = OUTPUT_PATH.stat().st_size // 1024
     print(
