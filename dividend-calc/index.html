@@ -41,7 +41,7 @@
     .v9-nav-pill:hover { background:#131b26; border-color:#334155; color:#f8fafc; }
     .v9-nav-pill.active { background:rgba(56,189,248,.14); border-color:rgba(56,189,248,.55); color:#f8fafc; }
     .v9-nav-pill.active .ico { color:#38bdf8; opacity:1; }
-    .v9-dd-menu { display:none; position:absolute; top:calc(100% + 6px); left:0; min-width:210px; background:#0d121a; border:1px solid #2b3a50; border-radius:12px; padding:6px; box-shadow:0 16px 36px rgba(0,0,0,.55); z-index:60; }
+    .v9-dd-menu { display:none; position:absolute; top:calc(100% + 4px); left:0; min-width:210px; background:#0d121a; border:1px solid #2b3a50; border-radius:12px; padding:6px; box-shadow:0 16px 36px rgba(0,0,0,.55); z-index:60; }
     .v9-nav-item.has-dd:hover .v9-dd-menu, .v9-nav-item.has-dd:focus-within .v9-dd-menu { display:block; }
     .v9-dd-btn { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 10px; border-radius:8px; text-decoration:none; color:#e2e8f0; font-size:12.5px; font-weight:700; }
     .v9-dd-btn:hover { background:#162030; color:#fff; }
@@ -70,7 +70,32 @@
     footer { max-width:960px; margin:0 auto; padding:20px 16px 38px; border-top:1px solid #1e293b; font-size:12px; color:#94a3b8; }
     footer a { color:#38bdf8; text-decoration:none; }
     footer a:hover { text-decoration:underline; }
-</style>
+
+    .v9-dd-menu::before { content:""; position:absolute; top:-14px; left:-8px; right:-8px; height:16px; }
+    .v9-nav-item.open .v9-dd-menu { display:block; }
+    .v9-slot1-cta { margin:40px 0 20px; padding:18px 20px; border-radius:14px; background:#0d121a; border:1px solid #2b3a50; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+    .v9-slot1-badge { display:inline-block; font-size:11px; font-weight:800; color:#38bdf8; background:rgba(56,189,248,.12); border:1px solid rgba(56,189,248,.3); padding:3px 9px; border-radius:999px; margin-bottom:6px; }
+    .v9-slot1-title { font-size:15.5px; font-weight:800; color:#f8fafc; margin-bottom:4px; }
+    .v9-slot1-desc { font-size:13px; color:#94a3b8; line-height:1.55; max-width:620px; }
+    .v9-slot1-btn { display:inline-flex; align-items:center; gap:6px; padding:10px 16px; border-radius:10px; background:#0284c7; color:#ffffff !important; text-decoration:none !important; font-size:13px; font-weight:800; white-space:nowrap; transition:.15s; }
+    .v9-slot1-btn:hover { background:#0369a1; }
+    .v9-faq-card { background:#0d121a; border:1px solid #1e293b; border-radius:14px; padding:22px 20px; margin:20px 0; }
+    .v9-faq-card h2 { margin:0 0 12px; font-size:18px; color:#f8fafc; }
+    .v9-faq-card p { font-size:14px; color:#cbd5e1; line-height:1.75; margin:0 0 12px; }
+    .v9-faq-item { border-top:1px solid #1e293b; padding:12px 0; }
+    .v9-faq-item:first-of-type { border-top:0; padding-top:4px; }
+    .v9-faq-q { font-size:14.5px; font-weight:800; color:#e2e8f0; margin-bottom:6px; }
+    .v9-faq-a { font-size:13.5px; color:#94a3b8; line-height:1.7; margin:0; }
+    .v9-rel-sec { margin:24px 0 16px; }
+    .v9-rel-sec h2 { font-size:17px; color:#f8fafc; margin:0 0 12px; }
+    .v9-rel-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+    .v9-rel-card { display:block; padding:14px 15px; border-radius:12px; background:#0d121a; border:1px solid #1e293b; text-decoration:none !important; transition:.15s; }
+    .v9-rel-card:hover { border-color:#38bdf8; background:#111824; }
+    .v9-rel-t { font-size:14px; font-weight:800; color:#f8fafc; margin-bottom:4px; }
+    .v9-rel-d { font-size:12px; color:#94a3b8; line-height:1.45; }
+    .ad-slot { min-height:120px; }
+
+  </style>
 <link rel="canonical" href="https://investingbaby.com/dividend-calc/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://investingbaby.com/dividend-calc/" />
@@ -85,6 +110,38 @@
       {"@type": "ListItem", "position": 2, "name": "미국 고배당·월배당 ETF 계산기", "item": "https://investingbaby.com/dividend-calc/"}
     ]
   }
+  </script>
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "연간 배당소득이 정확히 2,000만 원이면 금융소득종합과세 대상인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "소득세법상 금융소득종합과세 기준은 연 2,000만 원 '초과'입니다. 세전 배당이 정확히 2,000만 원이라면 기준액과 같아 단독으로는 분리과세 대상이지만, 예적금 이자 등 다른 금융소득이 1원이라도 합산되면 종합과세 대상이 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "미국 고배당 ETF(SCHD, JEPI 등)를 일반계좌에서 받으면 세금이 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "미국 현지에서 배당소득세 15%가 원천징수되어 입금됩니다. 한국 원천징수세율(14%, 지방세 포함 15.4%)보다 미국 현지 세율이 높아 추가 징수는 없으나, 연 금융소득 2,000만 원 초과 시 종합소득세 합산 대상이 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "배당률이 0%인 성장주나 ETF도 월배당 목표를 계산할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "배당률이 0%인 경우 배당금만으로 목표 월 현금흐름을 달성할 수 없으므로 '현재 배당률로 목표 달성 불가'로 안내하며, 주가 차익 매도 전략이나 배당 ETF 병행을 별도로 검토해야 합니다."
+      }
+    }
+  ]
+}
   </script>
 </head>
 <body>
@@ -159,6 +216,14 @@
             <div id="dvDetail" style="font-size:13px;color:var(--muted);margin-top:4px"></div>
           </div>
         </div>
+    <aside class="v9-slot1-cta" aria-label="추천 절세 도서 제휴 안내">
+      <div>
+        <span class="v9-slot1-badge">쿠팡 파트너스 · 절세 추천 도서</span>
+        <div class="v9-slot1-title">직장인 미국주식 절세 · 자산배분 필독서 모음</div>
+        <div class="v9-slot1-desc">양도소득세 손익통산, ISA·연금저축 계좌 활용, 배당 포트폴리오 설계를 체계적으로 정리한 베스트셀러 목록입니다. (이 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.)</div>
+      </div>
+      <a class="v9-slot1-btn" href="https://link.coupang.com/a/jB9Z64767M" target="_blank" rel="noopener sponsored nofollow">추천 도서 보기 →</a>
+    </aside>
     <div class="ad-slot" id="subAdSlot">AD SLOT</div>
     <article class="card">
       
@@ -202,21 +267,77 @@
       <a href="../about/" style="padding:6px 12px;border:1px solid #33486b;border-radius:8px;color:#94a3b8;text-decoration:none">운영자 · 데이터 출처</a>
     </div>
   </section>
-  <script>
-  document.addEventListener('DOMContentLoaded', function() {
-    document.querySelectorAll('input, select').forEach(function(el) {
-      el.addEventListener('change', function() {
-        if (window.ibTrack) ibTrack('calc_submit', { tool: 'dividend-calc' });
-      });
-    });
-  });
-  </script>
+  
 <div class="card"><h2>법령 출처 및 세율 기준 (2026년)</h2><p>미국 상장 ETF 분배금은 <b>한미조세조약 제12조</b>에 따라 미국 현지에서 15% 원천징수되며, 국내 상장 해외주식 ETF는 <b>소득세법 제129조</b>에 따라 15.4%(배당소득세 14% + 지방소득세 1.4%)가 적용됩니다. 연간 이자·배당소득 합계가 2,000만 원을 초과하면 금융소득종합과세 대상이 됩니다.</p></div>
+
+<section class="v9-faq-card">
+      <h2>미국주식 배당소득세 구조와 월배당 포트폴리오 설계 가이드</h2>
+      <p>미국 상장 주식이나 ETF(SCHD, JEPI, JEPQ, O 등)에서 배당금을 받을 때는 한·미 조세조약에 따라 미국 현지에서 <b>15%가 원천징수</b>된 뒤 한국 계좌로 입금됩니다. 국내 배당소득세율(14% + 지방세 1.4% = 15.4%)보다 미국 현지 원천징수 세율(15%)이 높기 때문에, 일반 계좌에서 소액 배당을 받을 때는 한국에서 추가 원천징수가 발생하지 않습니다. 다만 연간 이자·배당소득 합계가 <b>2,000만 원을 초과</b>하면 금융소득종합과세 대상자가 되어 다른 근로·사업소득과 합산해 누진세율(6.6%~49.5%)과 건강보험료 피부양자 탈락 여부를 점검해야 합니다.</p>
+      <div class="v9-faq-item">
+        <div class="v9-faq-q">Q1. ISA나 연금저축 계좌에서 미국 배당 ETF를 사면 세금이 더 유리한가요?</div>
+        <p class="v9-faq-a">국내 상장 미국 배당 ETF(예: 한국판 SCHD)를 ISA·연금저축에 담으면 매매차익과 국내 과세분에서 절세 효과가 큽니다. 다만 2025년 외국납부세액 공제 개편 이후 미국 현지 15% 원천징수분은 계좌 내에서 선차감되므로, 과세이연과 저율과세(ISA 9.9%, 연금 3.3~5.5%) 혜택을 함께 비교해야 합니다.</p>
+      </div>
+      <div class="v9-faq-item">
+        <div class="v9-faq-q">Q2. 월 100만 원 배당을 받으려면 투자금이 얼마나 필요할까요?</div>
+        <p class="v9-faq-a">세전 배당수익률 4% 기준 세후 수익률은 약 3.4%(15% 공제)이므로 연 1,200만 원 수령에는 약 3억 5,300만 원이 필요합니다. 배당성장주(연 8~10% 배당 인상)에 장기 적립하면 초기 투자 원금 대비 시가배당률(YoC)이 빠르게 올라 필요 원금을 줄일 수 있습니다.</p>
+      </div>
+      <div class="v9-faq-item">
+        <div class="v9-faq-q">Q3. 배당락일(Ex-Dividend Date)에 매수해도 이번 배당을 받을 수 있나요?</div>
+        <p class="v9-faq-a">받을 수 없습니다. 미국 주식 배당을 받으려면 반드시 <b>배당락일 전 영업일 장 마감 전</b>까지 매수 체결을 완료해야 합니다. 배당락일 당일에 매수하면 다음 분기(또는 다음 달) 배당부터 지급됩니다.</p>
+      </div>
+      <div class="v9-faq-item">
+        <div class="v9-faq-q">Q4. 고배당 커버드콜 ETF(JEPI·JEPQ) 선택 시 주의할 점은?</div>
+        <p class="v9-faq-a">연 7~10%대 높은 분배금이 매력이지만 상승장에서 원금 상승폭이 제한될 수 있습니다. 현금흐름이 당장 필요한 구간과 자산 증식 구간을 분리해 배당성장 ETF와 혼합 배치하는 전략이 안정적입니다.</p>
+      </div>
+    </section>
+<section class="v9-rel-sec" aria-label="연관 금융 계산기">
+      <h2>함께 쓰면 좋은 무료 미국주식 계산기</h2>
+      <div class="v9-rel-grid"><a class="v9-rel-card" href="../capital-gains-tax/"><div class="v9-rel-t">미국주식 양도소득세 계산기</div><div class="v9-rel-d">250만 원 공제 · 22% 세율 · 손익통산 절세액</div></a><a class="v9-rel-card" href="../isa-pension/"><div class="v9-rel-t">ISA · 연금저축 절세 비교</div><div class="v9-rel-d">직투 vs 중개형 ISA vs 연금저축 3계좌 실수령 비교</div></a><a class="v9-rel-card" href="../etf-compare/"><div class="v9-rel-t">미국 ETF 보수·수익 비교</div><div class="v9-rel-d">QQQ vs QQQM vs 국내 상장 나스닥100 장기 복리</div></a><a class="v9-rel-card" href="../fear-greed/"><div class="v9-rel-t">미국 증시 공포·탐욕 지수</div><div class="v9-rel-d">CNN 7대 심리 지표 해석 및 역발상 분할매수 구간</div></a><a class="v9-rel-card" href="../nasdaq-200ma/"><div class="v9-rel-t">나스닥 200일선 이격도 전략</div><div class="v9-rel-d">장기 추세선 대비 과열·침체 진단 및 비중 조절</div></a><a class="v9-rel-card" href="../index.html"><div class="v9-rel-t">오늘의 미국 증시 온도계</div><div class="v9-rel-d">3대 게이지 · 일봉 캔들 · 8단계 매수전략 대시보드</div></a></div>
+    </section>
 </main>
-  <footer>
+  
+<section class="ib-nl-slot" id="toolNewsletterSlot" style="margin:24px 0;padding:20px 22px;background:#0d121a;border:1px solid #1e293b;border-radius:14px;">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+    <div style="flex:1 1 280px;">
+      <div style="font-size:12px;font-weight:700;color:#38bdf8;margin-bottom:4px;">📩 무료 주간 리포트 · 월요일 07:30</div>
+      <div style="font-size:16px;font-weight:800;color:#f1f5f9;">월요일 아침 미국증시 온도계 레터</div>
+      <div style="font-size:13px;color:#94a3b8;margin-top:4px;line-height:1.5;">공포탐욕지수·200일선 이격도·주요 세법 변경점을 1분 요약으로 받아보세요.</div>
+    </div>
+    <form class="ib-nl-form" style="display:flex;gap:8px;flex:1 1 260px;max-width:400px;" onsubmit="return window.ibSubmitNl(event, this)">
+      <input type="email" name="email" required placeholder="이메일 주소 입력 (예: you@email.com)" style="flex:1;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid #334155;background:#070a0f;color:#f1f5f9;font-size:13.5px;" />
+      <button type="submit" style="padding:10px 16px;border-radius:10px;border:0;background:#38bdf8;color:#070a0f;font-weight:800;font-size:13.5px;cursor:pointer;white-space:nowrap;">무료 신청</button>
+    </form>
+  </div>
+  <div class="ib-nl-msg" style="font-size:12px;color:#94a3b8;margin-top:8px;"></div>
+</section>
+<script>
+window.ibSubmitNl = window.ibSubmitNl || function(e, form) {
+  e.preventDefault();
+  var msg = form.parentNode.parentNode.querySelector('.ib-nl-msg');
+  var cfg = window.IB_MONETIZE && window.IB_MONETIZE.newsletter;
+  if (cfg && cfg.formAction) {
+    form.action = cfg.formAction;
+    form.method = 'POST';
+    form.target = '_blank';
+    form.submit();
+    if (window.ibTrack) window.ibTrack('newsletter_submit', { page: location.pathname });
+    if (msg) msg.textContent = '구독 확인 창이 열렸습니다. 이메일 인증을 완료해 주세요.';
+  } else {
+    if (msg) msg.textContent = '뉴스레터 정식 오픈 준비 중입니다. 오픈 즉시 네이버 블로그(@investingbaby)와 유튜브(@Invest_ing_Baby)에서 안내해 드립니다.';
+  }
+  return false;
+};
+</script>
+
+<section class="ib-source-box" style="margin:20px 0;padding:16px 20px;background:#0b111c;border:1px solid #1e293b;border-radius:12px;font-size:12.5px;color:#94a3b8;line-height:1.6;">
+  <strong style="color:#cbd5e1;">공식 출처 및 기준일</strong> · 한·미 조세조약 배당소득 원천징수세율(미국 15%), 대한민국 소득세법 제14조(금융소득종합과세 기준 연 2,000만 원 초과), ISA·연금저축 과세특례 (기준일: 2026년 12월)<br />
+  본 계산기는 일반 정보 제공을 목적으로 하며, 개별 세무·투자 자문이 아닙니다. 실제 신고·투자 전 국세청 홈택스 및 금융기관 최신 공시를 확인하세요.
+</section>
+
+<footer>
     <p>※ 본 페이지는 공개 데이터와 공식에 기반한 정보 제공 목적이며 투자 권유가 아닙니다. 최종 투자·세무 판단은 본인 책임입니다.</p>
     <p><a href="../index.html">← 전체 대시보드</a> · <a href="../privacy.html">개인정보처리방침·면책고지</a> · <a href="https://blog.naver.com/investingbaby" target="_blank" rel="noopener">재테크베이비 네이버 블로그</a></p>
-  <p style="margin-top:8px;">공식 채널: <a href="https://blog.naver.com/investingbaby" target="_blank" rel="noopener">네이버 블로그</a> · <a href="https://www.youtube.com/@investingbaby" target="_blank" rel="noopener">유튜브</a> · <a href="https://clip.naver.com/@investingbaby" target="_blank" rel="noopener">네이버 클립</a> · <a href="https://x.com/investingbaby" target="_blank" rel="noopener">X(트위터)</a> · <a href="../about/">운영자 소개</a> · <a href="../privacy.html">개인정보처리방침</a></p>
+  <p style="margin-top:8px;">공식 채널: <a href="https://blog.naver.com/investingbaby" target="_blank" rel="noopener">네이버 블로그</a> · <a href="https://www.youtube.com/@Invest_ing_Baby" target="_blank" rel="noopener">유튜브</a> · <a href="https://clip.naver.com/@investingbaby" target="_blank" rel="noopener">네이버 클립</a> · <a href="https://x.com/investingbaby" target="_blank" rel="noopener">X(트위터)</a> · <a href="../about/">운영자 소개</a> · <a href="../privacy.html">개인정보처리방침</a></p>
 </footer>
   <script>
   (() => {
@@ -224,22 +345,93 @@
       const s = document.getElementById('subAdSlot'); if (s) s.style.display = 'flex';
     }
     
-        function calcDiv() {
-          const p = Math.max(0, Number(document.getElementById('dvPrin').value) || 0);
-          const y = Math.max(0, Number(document.getElementById('dvYield').value) || 0) / 100;
-          const t = Number(document.getElementById('dvTax').value) || 0;
-          const target = Math.max(0, Number(document.getElementById('dvTarget').value) || 0);
-          const grossYr = p * y;
-          const netYr = grossYr * (1 - t);
+        function calcDiv(fromUserChange) {
+          const rawP = document.getElementById('dvPrin').value;
+          const rawY = document.getElementById('dvYield').value;
+          const rawT = document.getElementById('dvTax').value;
+          const rawTarget = document.getElementById('dvTarget').value;
+          const p = Number(rawP);
+          const yPct = Number(rawY);
+          const t = Number(rawT);
+          const target = Number(rawTarget);
+
+          const outEl = document.getElementById('dvOut');
+          const detEl = document.getElementById('dvDetail');
+
+          if (
+            rawP === '' || rawY === '' || rawTarget === '' ||
+            !Number.isFinite(p) || !Number.isFinite(yPct) || !Number.isFinite(t) || !Number.isFinite(target) ||
+            p < 0 || yPct < 0 || target < 0 || t < 0 || t >= 1
+          ) {
+            outEl.textContent = '입력 오류';
+            detEl.textContent = '투자 원금, 연 배당률, 목표 월배당은 0 이상의 숫자만 입력할 수 있습니다.';
+            return false;
+          }
+
+          const y = yPct / 100;
+          const grossWon = Math.round(p * 10000 * y);
+          const netWon = Math.round(grossWon * (1 - t));
+          const grossYr = grossWon / 10000;
+          const netYr = netWon / 10000;
           const netMo = netYr / 12;
-          const reqPrin = (y > 0 && (1 - t) > 0) ? (target * 12) / (y * (1 - t)) : 0;
-          const warn = grossYr >= 2000 ? ' ⚠️ 세전 연 금융소득 2,000만 원 초과(종합과세 주의)!' : ' ✅ 금융소득종합과세(2,000만 원) 미만';
-          document.getElementById('dvOut').textContent = netMo.toFixed(1) + '만 원 / 월';
-          document.getElementById('dvDetail').textContent = `세전 연 ${Math.round(grossYr).toLocaleString()}만 원 · 세후 연 ${Math.round(netYr).toLocaleString()}만 원 · 목표 월 ${target}만 원 달성 필요원금 약 ${Math.round(reqPrin).toLocaleString()}만 원 · ${warn}`;
+
+          let reqText;
+          if (target === 0) {
+            reqText = '목표 월배당 0만 원(필요원금 0만 원)';
+          } else if (yPct === 0) {
+            reqText = '현재 배당률로 목표 달성 불가';
+          } else {
+            const reqPrin = (target * 12) / (y * (1 - t));
+            reqText = `목표 월 ${target.toLocaleString()}만 원 달성 필요원금 약 ${Math.round(reqPrin).toLocaleString()}만 원`;
+          }
+
+          const THRESHOLD_WON = 20000000;
+          let warn;
+          if (grossWon > THRESHOLD_WON) {
+            warn = '⚠️ 세전 연 금융소득 2,000만 원 초과(종합과세 대상 · 타 이자·배당 합산 미반영)';
+          } else if (grossWon === THRESHOLD_WON) {
+            warn = '⚖️ 금융소득종합과세 기준액(2,000만 원)과 같음(타 이자·배당 합산 미반영 — 1원이라도 추가 시 종합과세)';
+          } else {
+            warn = '✅ 금융소득종합과세(2,000만 원) 미만(타 이자·배당 합산 미반영)';
+          }
+
+          outEl.textContent = (yPct === 0 && target > 0) ? '0.0만 원 / 월 (목표 달성 불가)' : (netMo.toFixed(1) + '만 원 / 월');
+          detEl.textContent = `세전 연 ${Math.round(grossYr).toLocaleString()}만 원(${grossWon.toLocaleString()}원) · 세후 연 ${Math.round(netYr).toLocaleString()}만 원 · ${reqText} · ${warn}`;
+
+          if (fromUserChange && window.ibTrack) {
+            window.ibTrack('calc_submit', { tool: 'dividend-calc' });
+          }
+          return true;
         }
-        ['dvPrin','dvYield','dvTax','dvTarget'].forEach(id => document.getElementById(id).addEventListener('input', calcDiv));
-        calcDiv();
+        ['dvPrin','dvYield','dvTax','dvTarget'].forEach(id => {
+          const el = document.getElementById(id);
+          el.addEventListener('input', () => calcDiv(false));
+          el.addEventListener('change', () => calcDiv(true));
+        });
+        calcDiv(false);
   })();
   </script>
+
+  <script>
+  (function(){
+    document.querySelectorAll('.v9-nav-item.has-dd').forEach(function(item){
+      var link = item.querySelector('.v9-nav-pill');
+      if (!link) return;
+      link.addEventListener('click', function(e){
+        if (window.innerWidth <= 980 && !item.classList.contains('open')) {
+          e.preventDefault();
+          document.querySelectorAll('.v9-nav-item.open').forEach(function(el){ el.classList.remove('open'); });
+          item.classList.add('open');
+        }
+      });
+    });
+    document.addEventListener('click', function(e){
+      if (!e.target.closest('.v9-nav-item')) {
+        document.querySelectorAll('.v9-nav-item.open').forEach(function(el){ el.classList.remove('open'); });
+      }
+    });
+  })();
+  </script>
+
 </body>
 </html>
