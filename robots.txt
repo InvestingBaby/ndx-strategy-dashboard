@@ -1,3 +1,7 @@
+User-agent: Yeti
+Allow: /
+
 User-agent: *
 Allow: /
-Sitemap: https://investingbaby.github.io/ndx-strategy-dashboard/sitemap.xml
+
+Sitemap: https://investingbaby.com/sitemap.xml

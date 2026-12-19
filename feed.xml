@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>재테크베이비 투자 허브</title>
+    <link>https://investingbaby.com/</link>
+    <description>나스닥100 시장 온도계·공포탐욕·200일선·미국주식 양도세·월배당·ISA 절세 계산기</description>
+    <language>ko</language>
+    <lastBuildDate>Sat, 19 Dec 2026 23:35:00 +0900</lastBuildDate>
+    <item>
+      <title>공포탐욕지수 · 시장 온도계 | 재테크베이비 투자 허브</title>
+      <link>https://investingbaby.com/fear-greed/</link>
+      <guid>https://investingbaby.com/fear-greed/</guid>
+      <description>나스닥·미국증시 공포탐욕지수 5단계 구간별 해석 표와 200일선 결합 가이드</description>
+      <pubDate>Sat, 19 Dec 2026 23:35:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>나스닥100 200일선 이격도 | 재테크베이비 투자 허브</title>
+      <link>https://investingbaby.com/nasdaq-200ma/</link>
+      <guid>https://investingbaby.com/nasdaq-200ma/</guid>
+      <description>나스닥100 200일 이동평균선 대비 이격도 구간별 역사적 해석 표</description>
+      <pubDate>Sat, 19 Dec 2026 23:35:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>미국주식 양도소득세 계산기 | 재테크베이비 투자 허브</title>
+      <link>https://investingbaby.com/capital-gains-tax/</link>
+      <guid>https://investingbaby.com/capital-gains-tax/</guid>
+      <description>2026년 해외주식 양도세(250만 원 공제 후 22%) 시나리오별 예시 계산표</description>
+      <pubDate>Sat, 19 Dec 2026 23:35:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>미국 고배당·월배당 ETF 계산기 | 재테크베이비 투자 허브</title>
+      <link>https://investingbaby.com/dividend-calc/</link>
+      <guid>https://investingbaby.com/dividend-calc/</guid>
+      <description>투자금·배당률별 세후 월 실수령액 및 금융소득종합과세 2,000만 원 점검표</description>
+      <pubDate>Sat, 19 Dec 2026 23:35:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>ISA·연금저축·해외직투 절세 비교 | 재테크베이비 투자 허브</title>
+      <link>https://investingbaby.com/isa-pension/</link>
+      <guid>https://investingbaby.com/isa-pension/</guid>
+      <description>2026년 기준 계좌별 세제 혜택·비과세·분리과세 비교표</description>
+      <pubDate>Sat, 19 Dec 2026 23:35:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>나스닥100 ETF 4종 비교 | 재테크베이비 투자 허브</title>
+      <link>https://investingbaby.com/etf-compare/</link>
+      <guid>https://investingbaby.com/etf-compare/</guid>
+      <description>QQQ · QQQM · TIGER · KODEX 미국나스닥100 핵심 비교표 (참고용)</description>
+      <pubDate>Sat, 19 Dec 2026 23:35:00 +0900</pubDate>
+    </item>
+  </channel>
+</rss>
