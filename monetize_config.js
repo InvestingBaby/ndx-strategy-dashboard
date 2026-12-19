@@ -3,11 +3,11 @@
 window.IB_MONETIZE = {
   brand: "재테크베이비",
   blogUrl: "https://blog.naver.com/investingbaby",
-  youtubeUrl: "https://www.youtube.com/@investingbaby",
+  youtubeUrl: "https://www.youtube.com/@Invest_ing_Baby",
   clipUrl: "https://clip.naver.com/@investingbaby",
   xUrl: "https://x.com/investingbaby",
   blogRssUrl: "https://rss.blog.naver.com/investingbaby.xml",
-  youtubeShortsUrl: "https://www.youtube.com/@investingbaby/shorts",
+  youtubeShortsUrl: "https://www.youtube.com/@Invest_ing_Baby",
   latestBlogFallback: [
     { date: "2026.12.19", tag: "NVDA", cat: "미국 개별주", title: "엔비디아(NVDA) 주가 전망 · 밸류에이션 & 200일선 핵심 체크", url: "https://blog.naver.com/investingbaby", accent: "#22c55e", metric: "200MA" },
     { date: "2026.12.19", tag: "AMD", cat: "AI 반도체", title: "AMD 실적·AI 가속기 점유율 분석 및 분할 접근 구간 정리", url: "https://blog.naver.com/investingbaby", accent: "#60a5fa", metric: "PER" },
@@ -15,9 +15,9 @@ window.IB_MONETIZE = {
     { date: "2026.12.18", tag: "MU", cat: "메모리", title: "마이크론(MU) HBM 사이클 체크 · 지금 사도 될까?", url: "https://blog.naver.com/investingbaby", accent: "#f59e0b", metric: "HBM" }
   ],
   latestShorts: [
-    { ticker: "NVDA", title: "엔비디아 지금 사면 안 되는 1가지 조건", date: "12.19", stat: "-2.9% vs 200MA", accent: "#22c55e", videoId: "", url: "https://www.youtube.com/@investingbaby/shorts" },
-    { ticker: "AMD", title: "AMD 30초 핵심 지표 & 무효화 라인", date: "12.19", stat: "AI GPU 체크", accent: "#60a5fa", videoId: "", url: "https://www.youtube.com/@investingbaby/shorts" },
-    { ticker: "AAPL", title: "애플 조정장 분할매수 기준선 30초 요약", date: "12.19", stat: "8단계 -2구간", accent: "#a78bfa", videoId: "", url: "https://www.youtube.com/@investingbaby/shorts" }
+    { ticker: "NVDA", title: "엔비디아 지금 사면 안 되는 1가지 조건", date: "12.19", stat: "-2.9% vs 200MA", accent: "#22c55e", videoId: "", url: "https://www.youtube.com/@Invest_ing_Baby" },
+    { ticker: "AMD", title: "AMD 30초 핵심 지표 & 무효화 라인", date: "12.19", stat: "AI GPU 체크", accent: "#60a5fa", videoId: "", url: "https://www.youtube.com/@Invest_ing_Baby" },
+    { ticker: "AAPL", title: "애플 조정장 분할매수 기준선 30초 요약", date: "12.19", stat: "8단계 -2구간", accent: "#a78bfa", videoId: "", url: "https://www.youtube.com/@Invest_ing_Baby" }
   ],
   customDomain: "https://investingbaby.com", // 예: "https://investingbaby.kr" (도메인 연결 후 입력)
   ga4: {
@@ -40,7 +40,7 @@ window.IB_MONETIZE = {
     provider: "stibee"
   },
   coupangBanner: {
-    enabled: true,
+    enabled: false, // [1단계 애드센스 심사 보호] 승인 완료 후 true로 전환 시 홈+계산기 6종 하단 자동 재활성화
     id: 1069414,
     template: "carousel",
     trackingCode: "AF3424710",
@@ -53,7 +53,7 @@ window.IB_MONETIZE = {
     tradingview: {
       name: "TradingView 실시간 차트",
       badge: "공식 파트너 제휴",
-      desc: "나스닥100 일목균형표·매물대·알림을 실시간으로 확인해 보세요. (제휴 링크를 통해 가입 시 운영자에게 소정의 수수료가 지급될 수 있습니다)",
+      desc: "나스닥100 일목균형표·매물대·알림을 실시간으로 확인해 보세요.",
       url: "https://kr.tradingview.com/pricing/",
       cta: "TradingView 무료로 시작하기 →"
     },
@@ -66,8 +66,8 @@ window.IB_MONETIZE = {
     },
     books_tax: {
       name: "직장인 미국주식 절세 · 자산배분 추천 도서",
-      badge: "쿠팡 파트너스",
-      desc: "ISA·연금저축·해외주식 양도세 전략을 체계적으로 정리한 베스트셀러 모음입니다. (쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받습니다)",
+      badge: "추천 도서",
+      desc: "ISA·연금저축·해외주식 양도세 전략을 체계적으로 정리한 추천 도서 모음입니다.",
       url: "https://link.coupang.com/a/jB9Z64767M",
       cta: "추천 도서 목록 보기 →"
     },
