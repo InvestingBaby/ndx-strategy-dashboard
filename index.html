@@ -3,146 +3,84 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2026년 직장인 ISA · 연금저축 · 해외직투 절세 비교 계산기 | 재테크베이비 투자 허브</title>
-  <meta name="description" content="연금저축 세액공제(13.2~16.5%), ISA 비과세·9.9% 분리과세, 해외직투 22% 양도세의 장기 세후 수익 차이를 즉시 비교합니다." />
-  <meta property="og:title" content="2026년 직장인 ISA · 연금저축 · 해외직투 절세 비교 계산기 | 재테크베이비" />
-  <meta property="og:description" content="연금저축 세액공제(13.2~16.5%), ISA 비과세·9.9% 분리과세, 해외직투 22% 양도세의 장기 세후 수익 차이를 즉시 비교합니다." />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "2026년 직장인 ISA · 연금저축 · 해외직투 절세 비교 계산기",
-    "applicationCategory": "FinanceApplication",
-    "operatingSystem": "Web",
-    "inLanguage": "ko",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
-    "description": "연봉 구간과 월 적립액을 입력하면 연금저축 세액공제(13.2%~16.5%), ISA 비과세·9.9% 분리과세, 일반 해외직투 22% 양도세의 장기 세후 차이를 비교합니다."
-  }
-  </script>
-  <style>
-    :root { --bg:#070a0f; --panel:#0d121a; --panel2:#131b26; --line:#1e293b; --line2:#2b3a50; --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --ok:#22c55e; }
-    * { box-sizing:border-box; }
-    body { margin:0; background:var(--bg); color:var(--text); font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif; line-height:1.65; }
-    .v9-hdr { position:sticky; top:0; z-index:40; background:rgba(7,10,15,.92); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
-    .v9-hdr-top { max-width:1120px; margin:0 auto; padding:12px 16px 8px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
-    .v9-brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); }
-    .v9-brand-logo { width:28px; height:28px; border-radius:8px; background:linear-gradient(135deg,#0284c7,#2563eb); display:grid; place-items:center; flex-shrink:0; }
-    .v9-brand-txt { display:flex; align-items:center; gap:8px; font-size:15px; }
-    .v9-brand-main { font-weight:800; color:#f8fafc; letter-spacing:-.3px; }
-    .v9-brand-sep { color:#475569; font-weight:400; }
-    .v9-brand-sub { color:#94a3b8; font-weight:600; font-size:13.5px; }
-    .v9-home-link { font-size:12.5px; font-weight:700; color:#94a3b8; text-decoration:none; padding:6px 11px; border:1px solid var(--line2); border-radius:9px; transition:.15s; white-space:nowrap; }
-    .v9-home-link:hover { color:#f8fafc; border-color:#475569; background:#131b26; }
-    .v9-nav-bar { max-width:1120px; margin:0 auto; padding:4px 16px 10px; display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:6px; }
-    .v9-nav-item { position:relative; }
-    .v9-nav-pill { display:flex; align-items:center; justify-content:center; gap:5px; width:100%; padding:8px 6px; border-radius:10px; border:1px solid var(--line); background:#0d121a; color:#cbd5e1; text-decoration:none; font-size:12.5px; font-weight:700; white-space:nowrap; transition:.15s; }
-    .v9-nav-pill .ico { width:14px; height:14px; flex-shrink:0; opacity:.85; }
-    .v9-nav-pill .caret { width:12px; height:12px; opacity:.65; margin-left:-2px; }
-    .v9-nav-pill:hover { background:#131b26; border-color:#334155; color:#f8fafc; }
-    .v9-nav-pill.active { background:rgba(56,189,248,.14); border-color:rgba(56,189,248,.55); color:#f8fafc; }
-    .v9-nav-pill.active .ico { color:#38bdf8; opacity:1; }
-    .v9-dd-menu { display:none; position:absolute; top:calc(100% + 4px); left:0; min-width:210px; background:#0d121a; border:1px solid #2b3a50; border-radius:12px; padding:6px; box-shadow:0 16px 36px rgba(0,0,0,.55); z-index:60; }
-    .v9-nav-item.has-dd:hover .v9-dd-menu, .v9-nav-item.has-dd:focus-within .v9-dd-menu { display:block; }
-    .v9-dd-btn { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 10px; border-radius:8px; text-decoration:none; color:#e2e8f0; font-size:12.5px; font-weight:700; }
-    .v9-dd-btn:hover { background:#162030; color:#fff; }
-    .v9-dd-sub { font-size:11px; color:#64748b; font-weight:600; }
-    @media(max-width:980px){ .v9-nav-bar { grid-template-columns:repeat(4,minmax(0,1fr)); } }
-    @media(max-width:560px){ .v9-nav-bar { grid-template-columns:repeat(2,minmax(0,1fr)); } .v9-brand-sub,.v9-brand-sep { display:none; } }
-    main { max-width:960px; margin:0 auto; padding:24px 16px 40px; }
-    .trust { font-size:12px; color:#94a3b8; background:rgba(34,197,94,.07); border:1px solid rgba(34,197,94,.22); padding:9px 13px; border-radius:10px; margin-bottom:16px; }
-    h1 { font-size:25px; margin:0 0 8px; letter-spacing:-.4px; color:#f8fafc; font-weight:800; }
-    .lead { color:#94a3b8; font-size:14.5px; margin:0 0 18px; }
-    .card { background:#0d121a; border:1px solid #1e293b; border-radius:14px; padding:20px; margin-bottom:16px; }
-    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-    @media(max-width:680px){ .grid2 { grid-template-columns:1fr; } }
-    label { display:block; font-size:12.5px; color:#94a3b8; margin-bottom:5px; font-weight:600; }
-    input, select { width:100%; padding:10px 12px; border-radius:10px; border:1px solid #2b3a50; background:#070a0f; color:#f1f5f9; font-size:15px; font-weight:700; }
-    input:focus, select:focus { outline:none; border-color:#38bdf8; }
-    .res-box { margin-top:16px; padding:16px; border-radius:12px; background:#111824; border:1px solid rgba(56,189,248,.45); }
-    .big { font-size:28px; font-weight:900; color:#38bdf8; }
-    .ad-slot { margin:24px 0; min-height:100px; border:1px dashed #2b3a50; border-radius:12px; display:none; align-items:center; justify-content:center; color:#64748b; font-size:12px; }
-    table { width:100%; border-collapse:collapse; font-size:13px; margin:10px 0; }
-    th, td { padding:9px 10px; border-bottom:1px solid #1e293b; text-align:left; }
-    th { color:#94a3b8; font-weight:700; }
-    h2 { font-size:17.5px; margin:18px 0 8px; color:#f8fafc; font-weight:800; }
-    .card h2:first-child { margin-top:0; }
-    a { color:#38bdf8; }
-    footer { max-width:960px; margin:0 auto; padding:20px 16px 38px; border-top:1px solid #1e293b; font-size:12px; color:#94a3b8; }
-    footer a { color:#38bdf8; text-decoration:none; }
-    footer a:hover { text-decoration:underline; }
-
-    .v9-dd-menu::before { content:""; position:absolute; top:-14px; left:-8px; right:-8px; height:16px; }
-    .v9-nav-item.open .v9-dd-menu { display:block; }
-    .v9-slot1-cta { margin:40px 0 20px; padding:18px 20px; border-radius:14px; background:#0d121a; border:1px solid #2b3a50; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
-    .v9-slot1-badge { display:inline-block; font-size:11px; font-weight:800; color:#38bdf8; background:rgba(56,189,248,.12); border:1px solid rgba(56,189,248,.3); padding:3px 9px; border-radius:999px; margin-bottom:6px; }
-    .v9-slot1-title { font-size:15.5px; font-weight:800; color:#f8fafc; margin-bottom:4px; }
-    .v9-slot1-desc { font-size:13px; color:#94a3b8; line-height:1.55; max-width:620px; }
-    .v9-slot1-btn { display:inline-flex; align-items:center; gap:6px; padding:10px 16px; border-radius:10px; background:#0284c7; color:#ffffff !important; text-decoration:none !important; font-size:13px; font-weight:800; white-space:nowrap; transition:.15s; }
-    .v9-slot1-btn:hover { background:#0369a1; }
-    .v9-faq-card { background:#0d121a; border:1px solid #1e293b; border-radius:14px; padding:22px 20px; margin:20px 0; }
-    .v9-faq-card h2 { margin:0 0 12px; font-size:18px; color:#f8fafc; }
-    .v9-faq-card p { font-size:14px; color:#cbd5e1; line-height:1.75; margin:0 0 12px; }
-    .v9-faq-item { border-top:1px solid #1e293b; padding:12px 0; }
-    .v9-faq-item:first-of-type { border-top:0; padding-top:4px; }
-    .v9-faq-q { font-size:14.5px; font-weight:800; color:#e2e8f0; margin-bottom:6px; }
-    .v9-faq-a { font-size:13.5px; color:#94a3b8; line-height:1.7; margin:0; }
-    .v9-rel-sec { margin:24px 0 16px; }
-    .v9-rel-sec h2 { font-size:17px; color:#f8fafc; margin:0 0 12px; }
-    .v9-rel-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
-    .v9-rel-card { display:block; padding:14px 15px; border-radius:12px; background:#0d121a; border:1px solid #1e293b; text-decoration:none !important; transition:.15s; }
-    .v9-rel-card:hover { border-color:#38bdf8; background:#111824; }
-    .v9-rel-t { font-size:14px; font-weight:800; color:#f8fafc; margin-bottom:4px; }
-    .v9-rel-d { font-size:12px; color:#94a3b8; line-height:1.45; }
-    .ad-slot { min-height:120px; }
-
-  </style>
-<link rel="canonical" href="https://investingbaby.com/isa-pension/" />
+  <title>전세 vs 월세 기회비용 & 전월세 전환율 비교기 | 미국증시 투자 허브 · 재테크베이비</title>
+  <meta name="description" content="전세대출 이자뿐 아니라 내 보증금을 미국 ETF·예금에 투자했을 때의 기회비용과 월세 세액공제(최대 17%)까지 반영해 전세와 월세 중 진짜 유리한 쪽을 판정합니다." />
+  <meta name="keywords" content="전세 vs 월세 계산기, 전월세 전환율, 월세 세액공제 비교" />
+  <meta name="google-site-verification" content="fgZoa6Tv4-49OJO8ACsJl1tcf7sHwGTnaSdmNBcetck" />
+  <meta name="naver-site-verification" content="4dcfb4bbea3d2187ac1053751640afae8da4c5cd" />
+  <link rel="canonical" href="https://investingbaby.com/jeonse-vs-wolse/" />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://investingbaby.com/isa-pension/" />
-  <meta property="og:image" content="https://investingbaby.com/assets/og.png" />
+  <meta property="og:title" content="전세 vs 월세 기회비용 & 전월세 전환율 비교기 | 재테크베이비" />
+  <meta property="og:description" content="전세대출 이자뿐 아니라 내 보증금을 미국 ETF·예금에 투자했을 때의 기회비용과 월세 세액공제(최대 17%)까지 반영해 전세와 월세 중 진짜 유리한 쪽을 판정합니다." />
+  <meta property="og:url" content="https://investingbaby.com/jeonse-vs-wolse/" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <script src="../monetize_config.js"></script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {"@type": "ListItem", "position": 1, "name": "재테크베이비 홈", "item": "https://investingbaby.com/"},
-      {"@type": "ListItem", "position": 2, "name": "ISA·연금저축·해외직투 절세 비교", "item": "https://investingbaby.com/isa-pension/"}
-    ]
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "중개형 ISA와 연금저축펀드 중 무엇을 먼저 채우는 것이 유리한가요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "3년 의무보유 후 자금 인출 유연성이 필요하면 중개형 ISA를, 연말정산 세액공제(최대 16.5%)와 노후 장기 과세이연이 우선이라면 연금저축펀드(연 600만 원 한도)를 우선 활용하는 경우가 많습니다."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "ISA 계좌에서 미국 상장 ETF(QQQ, VOO)를 직접 매수할 수 있나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "중개형 ISA에서는 해외 직접 상장 주식·ETF 매수가 불가하며, 한국 거래소에 상장된 미국지수 추종 ETF(TIGER·KODEX 미국S&P500, 미국나스닥100 등)로 투자해야 비과세·분리과세 혜택을 받을 수 있습니다."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "ISA 만기 자금을 연금계좌로 전환하면 추가 혜택이 있나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "ISA 만기(3년 이상) 해지 후 60일 이내에 연금저축 또는 IRP로 이체하면 이체 금액의 10%(최대 300만 원)까지 추가 세액공제 혜택을 받을 수 있습니다."
-      }
-    }
-  ]
-}
-  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "전세 vs 월세 기회비용 & 전월세 전환율 비교기", "url": "https://investingbaby.com/jeonse-vs-wolse/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "전세대출 이자뿐 아니라 내 보증금을 미국 ETF·예금에 투자했을 때의 기회비용과 월세 세액공제(최대 17%)까지 반영해 전세와 월세 중 진짜 유리한 쪽을 판정합니다."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "전월세 전환율이 몇 % 이하면 월세가 유리한가요?", "acceptedAnswer": {"@type": "Answer", "text": "전월세 전환율이 본인의 전세대출 금리나 예금·투자 세후 수익률보다 낮으면 월세가, 높으면 전세가 수학적으로 유리합니다."}}, {"@type": "Question", "name": "월세 세액공제는 전입신고만 하면 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "무주택 세대주·총급여 8,000만 원 이하·국민주택규모(85㎡) 또는 기준시가 4억 원 이하 주택에 전입신고 및 계좌이체 증빙이 필요합니다."}}, {"@type": "Question", "name": "전세보증보험료도 고려해야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "전세 사기 예방을 위한 HUG·SGI 보증료(보증금의 연 0.1~0.15%)도 전세 실질 비용에 포함해 비교하는 것이 정확합니다."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "미국증시 투자 허브", "item": "https://investingbaby.com/"}, {"@type": "ListItem", "position": 2, "name": "전체 계산기 36종", "item": "https://investingbaby.com/calculators/"}, {"@type": "ListItem", "position": 3, "name": "전세 vs 월세 기회비용 & 전월세 전환율 비교기", "item": "https://investingbaby.com/jeonse-vs-wolse/"}]}]}</script>
+  <style>
+:root { --bg:#070a0f; --panel:#0d121a; --panel2:#111824; --line:rgba(255,255,255,0.08); --line2:rgba(255,255,255,0.14); --text:#f1f5f9; --muted:#94a3b8; --faint:#64748b; --accent:#7aa2d8; --ok:#5eead4; --warn:#f59e0b; --bad:#e05263; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif; line-height:1.65; -webkit-font-smoothing:antialiased; }
+.num { font-variant-numeric:tabular-nums; }
+.v9-hdr { position:sticky; top:0; z-index:40; background:rgba(7,10,15,.94); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+.v9-hdr-top { max-width:1120px; margin:0 auto; padding:12px 16px 8px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.v9-brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); }
+.v9-brand-logo { width:28px; height:28px; border-radius:8px; background:linear-gradient(135deg,#2563eb,#0d9488); display:grid; place-items:center; flex-shrink:0; }
+.v9-brand-txt { display:flex; align-items:center; gap:8px; font-size:15px; }
+.v9-brand-main { font-weight:800; color:#f8fafc; letter-spacing:-.3px; }
+.v9-brand-sep { color:#475569; }
+.v9-brand-sub { color:#94a3b8; font-weight:600; font-size:13.5px; }
+.hdr-links { display:flex; gap:8px; align-items:center; }
+.v9-home-link { font-size:12px; font-weight:700; color:#cbd5e1; text-decoration:none; padding:6px 11px; border:1px solid var(--line2); border-radius:9px; background:#0d121a; }
+.v9-home-link:hover { color:#fff; border-color:var(--accent); }
+.v9-home-link.pri { background:rgba(122,162,216,0.16); border-color:rgba(122,162,216,0.5); color:#f8fafc; }
+main { max-width:980px; margin:0 auto; padding:24px 16px 48px; }
+.bc { font-size:12px; color:var(--faint); margin-bottom:10px; }
+.bc a { color:var(--muted); text-decoration:none; }
+h1 { font-size:24px; margin:0 0 8px; letter-spacing:-0.03em; color:#f8fafc; font-weight:800; }
+.lead { color:var(--muted); font-size:14px; margin:0 0 18px; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px; margin-bottom:16px; }
+.inp-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-bottom:14px; }
+@media(max-width:640px){ .inp-grid { grid-template-columns:1fr; } }
+.fld label { display:block; font-size:12px; color:var(--muted); font-weight:700; margin-bottom:5px; }
+.fld input { width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--line2); background:#070a0f; color:#f8fafc; font-size:15px; font-weight:700; font-variant-numeric:tabular-nums; }
+.fld input:focus { outline:none; border-color:var(--accent); }
+.kpi-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:12px; }
+@media(max-width:640px){ .kpi-grid { grid-template-columns:1fr; } }
+.kpi { background:var(--panel2); border:1px solid var(--line); border-radius:11px; padding:13px 15px; }
+.kpi .kl { font-size:11.5px; color:var(--muted); font-weight:600; }
+.kpi .kv { font-size:21px; font-weight:800; color:#f8fafc; margin:3px 0; font-variant-numeric:tabular-nums; }
+.kpi .ks { font-size:11.5px; color:var(--faint); }
+.verdict { margin-top:12px; padding:13px 15px; border-radius:11px; background:rgba(122,162,216,0.08); border:1px solid rgba(122,162,216,0.25); font-size:13px; color:#e2e8f0; line-height:1.6; }
+h2 { font-size:16px; font-weight:800; color:#f8fafc; margin:0 0 10px; }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th, td { padding:9px 10px; border-bottom:1px solid var(--line); text-align:left; }
+th { background:#0a0f16; color:var(--muted); font-size:12px; font-weight:700; }
+.faq-item { border-bottom:1px solid var(--line); padding:10px 0; }
+.faq-item:last-child { border-bottom:0; }
+.faq-q { font-weight:700; color:#f1f5f9; font-size:13.5px; margin-bottom:4px; }
+.faq-a { color:var(--muted); font-size:13px; }
+.rel-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+@media(max-width:680px){ .rel-grid { grid-template-columns:1fr; } }
+.rel-card { display:block; text-decoration:none; background:var(--panel2); border:1px solid var(--line); border-radius:11px; padding:12px 14px; color:var(--text); }
+.rel-card:hover { border-color:var(--accent); }
+.rel-card b { display:block; font-size:13px; margin-bottom:3px; color:#f8fafc; }
+.rel-card span { font-size:11.5px; color:var(--muted); }
+.foot-note { font-size:11.5px; color:var(--faint); margin-top:14px; line-height:1.6; }
+
+  .v9-nav-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px auto 0;max-width:1120px;padding:0 16px}
+  .v9-nav-item{position:relative}
+  .v9-nav-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:700;color:#cbd5e1;background:#0f172a;border:1px solid #1e293b;text-decoration:none;cursor:pointer;transition:all .15s}
+  .v9-nav-pill:hover,.v9-nav-pill.active{color:#f8fafc;background:#1e293b;border-color:#38bdf8}
+  .v9-nav-pill .ico{width:14px;height:14px;flex-shrink:0}
+  .v9-nav-pill .caret{width:12px;height:12px;opacity:.7}
+  .v9-dd-menu{display:none;position:absolute;top:100%;left:0;min-width:235px;max-height:70vh;overflow-y:auto;background:#0d1422;border:1px solid #1e293b;border-radius:12px;padding:6px;box-shadow:0 16px 36px rgba(0,0,0,.45);z-index:200;margin-top:6px}
+  .v9-dd-menu::before{content:'';position:absolute;top:-10px;left:0;right:0;height:10px}
+  .v9-nav-item.has-dd:hover .v9-dd-menu{display:block}
+  .v9-dd-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:8px 10px;border-radius:8px;color:#e2e8f0;text-decoration:none;font-size:12.5px;font-weight:600;border:0;background:transparent;text-align:left}
+  .v9-dd-btn:hover{background:rgba(56,189,248,.12);color:#fff}
+  .v9-dd-sub{font-size:11px;color:#64748b;white-space:nowrap}
+
+</style>
 <style id="v10-5-sub-mobile">
 html, body { max-width: 100%; overflow-x: clip; }
 @media (max-width: 768px) {
@@ -154,21 +92,19 @@ html, body { max-width: 100%; overflow-x: clip; }
 </style>
 </head>
 <body>
-    <header class="v9-hdr">
+  <header class="v9-hdr">
     <div class="v9-hdr-top">
-      <a class="v9-brand" href="../index.html">
-        <div class="v9-brand-logo" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
-        </div>
-        <div class="v9-brand-txt">
-          <span class="v9-brand-main">미국증시 투자 허브</span>
-          <span class="v9-brand-sep">|</span>
-          <span class="v9-brand-sub">재테크베이비</span>
-        </div>
+      <a class="v9-brand" href="../">
+        <div class="v9-brand-logo" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
+        <div class="v9-brand-txt"><span class="v9-brand-main">미국증시 투자 허브</span><span class="v9-brand-sep">|</span><span class="v9-brand-sub">재테크베이비</span></div>
       </a>
-      <a class="v9-home-link" href="../index.html">전체 대시보드 →</a>
+      <div class="hdr-links">
+        <a class="v9-home-link" href="../">시장 온도계 홈</a>
+        <a class="v9-home-link pri" href="../calculators/">전체 계산기 36종</a>
+      </div>
     </div>
-    <nav class="v9-nav-bar" aria-label="8대 카테고리 메뉴">
+  
+<nav class="v9-nav-bar" aria-label="8대 카테고리 메뉴">
       <div class="v9-nav-item">
         <a class="v9-nav-pill c1" href="../"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="M2 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M12 12 16 8"/><path d="M5.6 18.4A9 9 0 1 1 18.4 18.4"/></svg><span>시장 온도</span></a>
       </div>
@@ -200,11 +136,11 @@ html, body { max-width: 100%; overflow-x: clip; }
         <div class="v9-dd-menu"><a class="v9-dd-btn" href="../?tab=tab-hub-salary"><span>📊 월급·퇴직 5종 대시보드</span><span class="v9-dd-sub">한눈에 보기</span></a><a class="v9-dd-btn" href="../salary-net-2026/"><span>2026 연봉 실수령액 계산기</span><span class="v9-dd-sub">2026 개정</span></a><a class="v9-dd-btn" href="../severance-irp/"><span>퇴직금 · IRP 퇴직소득세 절세 계산기</span><span class="v9-dd-sub">절세 핵심</span></a><a class="v9-dd-btn" href="../job-switch-offer/"><span>이직 연봉 인상률 · 실질 체감 계산기</span><span class="v9-dd-sub">이직 필수</span></a><a class="v9-dd-btn" href="../unemployment-benefit/"><span>실업급여 수급액 · 기간 계산기</span><span class="v9-dd-sub">2026 기준</span></a><a class="v9-dd-btn" href="../parental-leave/"><span>육아휴직 급여 · 6+6 부모육아 계산기</span><span class="v9-dd-sub">2026 개정</span></a></div>
       </div>
       <div class="v9-nav-item has-dd">
-        <a class="v9-nav-pill c6 active" href="../?tab=tab-hub-tax"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg><span>세금·연금</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
+        <a class="v9-nav-pill c6" href="../?tab=tab-hub-tax"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg><span>세금·연금</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
         <div class="v9-dd-menu"><a class="v9-dd-btn" href="../?tab=tab-hub-tax"><span>📊 세금·연금 11종 대시보드</span><span class="v9-dd-sub">한눈에 보기</span></a><a class="v9-dd-btn" href="../year-end-tax-2026/"><span>2026 연말정산 환급액 시뮬레이터</span><span class="v9-dd-sub">2026 개정</span></a><a class="v9-dd-btn" href="../isa-pension/"><span>ISA · 연금저축 절세 비교 계산기</span><span class="v9-dd-sub">필수 절세</span></a><a class="v9-dd-btn" href="../financial-income-tax/"><span>금융소득종합과세 2,000만 원 계산기</span><span class="v9-dd-sub">고액 투자</span></a><a class="v9-dd-btn" href="../freelancer-tax/"><span>프리랜서 3.3% 종소세 환급 계산기</span><span class="v9-dd-sub">N잡·프리</span></a><a class="v9-dd-btn" href="../side-hustle-tax/"><span>직장인 부업 · 합산 종합소득세 계산기</span><span class="v9-dd-sub">부업 필수</span></a><a class="v9-dd-btn" href="../gift-tax-planner/"><span>증여세 10년 공제 플래너</span><span class="v9-dd-sub">자산 이전</span></a><a class="v9-dd-btn" href="../calculators/"><span>나머지 연금·절세 5종 더보기 →</span><span class="v9-dd-sub">전체 11종</span></a></div>
       </div>
       <div class="v9-nav-item has-dd">
-        <a class="v9-nav-pill c7" href="../?tab=tab-hub-loan"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/><path d="M9 22V12h6v10"/></svg><span>대출·부동산</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
+        <a class="v9-nav-pill c7 active" href="../?tab=tab-hub-loan"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/><path d="M9 22V12h6v10"/></svg><span>대출·부동산</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
         <div class="v9-dd-menu"><a class="v9-dd-btn" href="../?tab=tab-hub-loan"><span>📊 대출·부동산 5종 대시보드</span><span class="v9-dd-sub">한눈에 보기</span></a><a class="v9-dd-btn" href="../stress-dsr-calc/"><span>스트레스 DSR 3단계 대출 한도 계산기</span><span class="v9-dd-sub">3단계 반영</span></a><a class="v9-dd-btn" href="../mortgage-compare/"><span>주담대 원리금 vs 원금균등 vs 체증식</span><span class="v9-dd-sub">이자 절감</span></a><a class="v9-dd-btn" href="../refinance-breakeven/"><span>대환대출 갈아타기 손익분기 계산기</span><span class="v9-dd-sub">금리 절약</span></a><a class="v9-dd-btn" href="../jeonse-vs-wolse/"><span>전세 vs 월세 기회비용 비교 계산기</span><span class="v9-dd-sub">주거 결정</span></a><a class="v9-dd-btn" href="../housing-cost-calc/"><span>내집마련 취득세 · 중개보수 부대비용</span><span class="v9-dd-sub">매수 필수</span></a></div>
       </div>
       <div class="v9-nav-item has-dd">
@@ -212,264 +148,84 @@ html, body { max-width: 100%; overflow-x: clip; }
         <div class="v9-dd-menu"><a class="v9-dd-btn" href="../?tab=tab-hub-budget"><span>📊 가계·전체 36종 대시보드</span><span class="v9-dd-sub">한눈에 보기</span></a><a class="v9-dd-btn" href="../card-deduction-ratio/"><span>신용·체크카드 소득공제 황금비율</span><span class="v9-dd-sub">연말정산</span></a><a class="v9-dd-btn" href="../budget-health-check/"><span>월급 가계부 건강진단 (50/30/20)</span><span class="v9-dd-sub">가계 관리</span></a><a class="v9-dd-btn" href="../car-buy-compare/"><span>자동차 현금 vs 할부 vs 리스·렌트</span><span class="v9-dd-sub">큰 지출</span></a><a class="v9-dd-btn" href="../emergency-fund-cma/"><span>비상금 목표액 · CMA/파킹통장 이자</span><span class="v9-dd-sub">현금 관리</span></a><a class="v9-dd-btn" href="../subscription-leak/"><span>고정비 · 구독료 누수 진단기</span><span class="v9-dd-sub">지출 절감</span></a><a class="v9-dd-btn" href="../calculators/"><span>🧭 전체 36종 계산기 디렉터리</span><span class="v9-dd-sub">검색·필터</span></a></div>
       </div>
     </nav>
-  </header>
+</header>
   <main>
-    <div class="trust">🛡️ <b>100% 브라우저 로컬 계산</b> · 입력값은 외부 서버에 저장되지 않습니다 · 과거 데이터 및 현행 세법 기준 참고용</div>
-    <h1>2026년 직장인 ISA · 연금저축 · 해외직투 절세 비교</h1>
-    <p class="lead">연봉 구간과 월 적립액을 입력하면 연금저축 세액공제(13.2%~16.5%), ISA 비과세·9.9% 분리과세, 일반 해외직투 22% 양도세의 장기 세후 차이를 비교합니다.</p>
-    
-        <div class="card">
-          <div class="grid2">
-            <div><label for="isSal">총급여 (연봉 구간)</label>
-              <select id="isSal"><option value="0.165">5,500만 원 이하 (세액공제 16.5%)</option><option value="0.132">5,500만 원 초과 (세액공제 13.2%)</option></select>
-            </div>
-            <div><label for="isMo">월 적립 투자금 (만 원)</label><input id="isMo" type="number" value="100" min="10" /></div>
-            <div><label for="isYr">투자 기간 (년)</label><input id="isYr" type="number" value="10" min="1" max="35" /></div>
-            <div><label for="isRet">연 기대수익률 (%)</label><input id="isRet" type="number" value="9" step="0.5" min="1" max="20" /></div>
-          </div>
-          <div class="res-box">
-            <div style="font-size:12.5px;color:var(--muted)">장기 세후 예상 자산 비교 (가정 수익률 기반 예시)</div>
-            <div class="big" id="isOut">계산 중...</div>
-            <div id="isDetail" style="font-size:13px;color:var(--muted);margin-top:6px"></div>
-          </div>
-        </div>
-    <aside class="v9-slot1-cta" aria-label="추천 절세 도서 제휴 안내">
-      <div>
-        <span class="v9-slot1-badge">쿠팡 파트너스 · 절세 추천 도서</span>
-        <div class="v9-slot1-title">직장인 미국주식 절세 · 자산배분 필독서 모음</div>
-        <div class="v9-slot1-desc">양도소득세 손익통산, ISA·연금저축 계좌 활용, 배당 포트폴리오 설계를 체계적으로 정리한 베스트셀러 목록입니다. (이 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.)</div>
-      </div>
-      <a class="v9-slot1-btn" href="https://link.coupang.com/a/jB9Z64767M" target="_blank" rel="noopener sponsored nofollow">추천 도서 보기 →</a>
-    </aside>
-    <div class="ad-slot" id="subAdSlot">AD SLOT</div>
-    <article class="card">
-      
-        <h2>직장인 절세 3대 계좌 핵심 비교표</h2>
-        <table>
-          <thead><tr><th>계좌</th><th>연 납입 한도</th><th>핵심 세제 혜택</th><th>주의사항</th></tr></thead>
-          <tbody>
-            <tr><td><b>중개형 ISA</b></td><td>연 2,000만 원 (총 1억)</td><td>순익 200만(서민형 400만) 비과세 · 초과 9.9% 분리과세</td><td>3년 의무보유 · 국내 상장 ETF만 가능</td></tr>
-            <tr><td><b>연금저축펀드</b></td><td>연 1,800만 원 (공제 600만)</td><td>연 최대 99만 원 세액공제 + 과세이연 + 연금소득세 3.3~5.5%</td><td>만 55세 이전 중도인출 시 16.5% 기타소득세</td></tr>
-            <tr><td><b>해외주식 일반계좌</b></td><td>제한 없음</td><td>미국 본토 개별주·QQQ·SCHD 직접 매수 · 연 250만 공제</td><td>초과 차익 22% 양도세 · 배당 15%</td></tr>
-          </tbody>
-        </table>
-        
-    
-      <div class="ib-seo-deep" style="margin-top:26px;padding-top:22px;border-top:1px solid rgba(148,163,184,0.16);line-height:1.78;color:#cbd5e1;font-size:14.5px;">
-        <h2 style="font-size:18px;color:#f8fafc;margin:0 0 12px;">2026년 중개형 ISA · 연금저축 · IRP 절세 계좌 비교 및 납입 순서</h2>
-        <p>직장인이 미국 지수 ETF(국내 상장 S&amp;P500·나스닥100·미국배당 ETF)에 장기 투자할 때 가장 큰 수익률 차이를 만드는 변수는 종목 선택보다 <b>계좌 구조(세액공제 · 비과세 · 과세이연)</b>입니다. 같은 수익률이라도 일반 계좌에서 매년 15.4% 배당세나 22% 양도세를 떼는 것과 절세 계좌에서 복리로 굴리는 것은 10~20년 뒤 수천만 원의 세후 자산 차이를 만듭니다.</p>
-        <div style="overflow-x:auto;margin:14px 0;">
-          <table style="width:100%;border-collapse:collapse;font-size:13.5px;background:#0b1120;border:1px solid rgba(148,163,184,0.2);">
-            <thead>
-              <tr style="background:#131f35;color:#f8fafc;">
-                <th style="padding:10px;border-bottom:1px solid rgba(148,163,184,0.2);text-align:left;">구분</th>
-                <th style="padding:10px;border-bottom:1px solid rgba(148,163,184,0.2);text-align:left;">중개형 ISA</th>
-                <th style="padding:10px;border-bottom:1px solid rgba(148,163,184,0.2);text-align:left;">연금저축펀드</th>
-                <th style="padding:10px;border-bottom:1px solid rgba(148,163,184,0.2);text-align:left;">개인형 IRP</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td style="padding:9px 10px;border-bottom:1px solid rgba(148,163,184,0.12);">연간 납입한도</td><td style="padding:9px 10px;border-bottom:1px solid rgba(148,163,184,0.12);">연 2,000만 원 (총 1억, 이월 가능)</td><td style="padding:9px 10px;border-bottom:1px solid rgba(148,163,184,0.12);">연금 합산 연 1,800만 원</td><td style="padding:9px 10px;border-bottom:1px solid rgba(148,163,184,0.12);">연금 합산 연 1,800만 원</td></tr>
-              <tr><td style="padding:9px 10px;border-bottom:1px solid rgba(148,163,184,0.12);">세액공제 한도</td><td style="padding:9px 10px;border-bottom:1px solid rgba(148,163,184,0.12);">없음 (만기 연금전환 시 10%, 최대 300만)</td><td style="padding:9px 10px;border-bottom:1px solid rgba(148,163,184,0.12);">연 600만 원</td><td style="padding:9px 10px;border-bottom:1px solid rgba(148,163,184,0.12);">연금 합산 연 900만 원</td></tr>
-              <tr><td style="padding:9px 10px;border-bottom:1px solid rgba(148,163,184,0.12);">과세 혜택</td><td style="padding:9px 10px;border-bottom:1px solid rgba(148,163,184,0.12);">순수익 200만/400만 비과세 + 9.9% 분리과세</td><td style="padding:9px 10px;border-bottom:1px solid rgba(148,163,184,0.12);">과세이연 + 연금소득세 3.3~5.5%</td><td style="padding:9px 10px;border-bottom:1px solid rgba(148,163,184,0.12);">과세이연 + 연금소득세 3.3~5.5%</td></tr>
-              <tr><td style="padding:9px 10px;">자금 유동성</td><td style="padding:9px 10px;">의무 3년 · 납입 원금 중도인출 가능</td><td style="padding:9px 10px;">만 55세까지 묶임 (중도해지 16.5%)</td><td style="padding:9px 10px;">만 55세 · 위험자산 70% 한도</td></tr>
-            </tbody>
-          </table>
-        </div>
+    <div class="bc"><a href="../">홈</a> › <a href="../calculators/">전체 계산기 36종</a> › 대출·부동산·DSR</div>
+    <h1>전세 vs 월세 기회비용 & 전월세 전환율 비교기</h1>
+    <p class="lead">전세대출 이자뿐 아니라 내 보증금을 미국 ETF·예금에 투자했을 때의 기회비용과 월세 세액공제(최대 17%)까지 반영해 전세와 월세 중 진짜 유리한 쪽을 판정합니다.</p>
 
-        <h3 style="font-size:16px;color:#f8fafc;margin:20px 0 8px;">실전 절세 시뮬레이션 예시 3가지</h3>
-        <ul style="padding-left:18px;margin:0 0 14px;display:grid;gap:8px;">
-          <li><b>사례 ① 총급여 5,500만 원 이하 직장인 (16.5% 세액공제)</b>: 연금저축 600만 원 + IRP 300만 원(총 900만 원) 납입 시 연말정산에서 <b>최대 148만 5,000원</b>을 환급받습니다. 환급금을 다시 ISA에 재투자하면 복리 효과가 한층 커집니다.</li>
-          <li><b>사례 ② 총급여 5,500만 원 초과 직장인 (13.2% 세액공제)</b>: 동일하게 900만 원 납입 시 <b>최대 118만 8,000원</b>을 환급받으며, 3년 뒤 주택·결혼 등 목돈이 필요할 가능성이 있다면 연금 한도 외 자금은 원금 인출이 자유로운 중개형 ISA에 우선 배분하는 구조가 유리합니다.</li>
-          <li><b>사례 ③ ISA 만기 자금 연금전환 3년 풍차돌리기</b>: 3년 의무기간을 채운 ISA 만기 자금을 60일 이내 연금저축/IRP로 이체하면 이체 금액의 10%(최대 300만 원) 추가 세액공제를 받고, 새 ISA를 다시 열어 비과세 한도를 리셋할 수 있습니다.</li>
-        </ul>
-
-        <h3 style="font-size:16px;color:#f8fafc;margin:20px 0 8px;">자주 묻는 질문 (FAQ)</h3>
-        <div style="display:grid;gap:10px;">
-          <div style="padding:12px 14px;background:#0b1120;border-radius:10px;border:1px solid rgba(148,163,184,0.14);">
-            <b style="color:#f8fafc;">Q1. ISA 계좌에서 미국 개별주(엔비디아·애플)나 QQQ를 직접 살 수 있나요?</b>
-            <p style="margin:4px 0 0;">아니요. 중개형 ISA와 연금저축·IRP에서는 해외 상장 주식·ETF 직접 매수가 불가능하며, 대신 한국 거래소에 상장된 미국지수 ETF(예: TIGER·KODEX·ACE 미국S&amp;P500, 미국나스닥100 등)에 투자할 수 있습니다.</p>
-          </div>
-          <div style="padding:12px 14px;background:#0b1120;border-radius:10px;border:1px solid rgba(148,163,184,0.14);">
-            <b style="color:#f8fafc;">Q2. ISA 의무가입기간 3년을 못 채우고 해지하면 어떻게 되나요?</b>
-            <p style="margin:4px 0 0;">3년 미만 중도 해지 시 비과세·9.9% 분리과세 혜택이 취소되고 일반 계좌와 동일하게 15.4% 배당소득세가 추징됩니다. 다만 <b>납입 원금 범위 내 부분 인출</b>은 계좌를 유지한 채 페널티 없이 가능합니다(인출한 만큼 납입한도는 복원되지 않음).</p>
-          </div>
-          <div style="padding:12px 14px;background:#0b1120;border-radius:10px;border:1px solid rgba(148,163,184,0.14);">
-            <b style="color:#f8fafc;">Q3. 연금저축에서 세액공제를 안 받은 원금은 중도 인출해도 세금이 없나요?</b>
-            <p style="margin:4px 0 0;">네, 세액공제를 받지 않은 납입 원금은 중도 인출 시 기타소득세(16.5%)가 부과되지 않습니다. 다만 세액공제를 받은 원금과 운용 수익을 중도 해지하면 16.5%가 과세되므로 주의해야 합니다.</p>
-          </div>
-          <div style="padding:12px 14px;background:#0b1120;border-radius:10px;border:1px solid rgba(148,163,184,0.14);">
-            <b style="color:#f8fafc;">Q4. 서민형 ISA 가입 기준은 어떻게 되나요?</b>
-            <p style="margin:4px 0 0;">직전 연도 총급여 5,000만 원 이하(종합소득금액 3,800만 원 이하)이면 서민형으로 가입해 비과세 한도가 일반형 200만 원에서 <b>400만 원</b>으로 2배 늘어납니다.</p>
-          </div>
-          <div style="padding:12px 14px;background:#0b1120;border-radius:10px;border:1px solid rgba(148,163,184,0.14);">
-            <b style="color:#f8fafc;">Q5. 해외직투와 ISA·연금저축 중 어디부터 채우는 게 좋나요?</b>
-            <p style="margin:4px 0 0;">일반적으로 연말정산 환급 구간(연금저축 600만/IRP 300만) → 중개형 ISA(연 2,000만 한도) → 미국 직투(연 250만 양도세 비과세 활용) 순서를 많이 비교합니다. 본인의 자금 인출 시기에 맞춰 상단 계산기에서 세후 수령액을 직접 비교해 보세요.</p>
-          </div>
-        </div>
-        <p style="margin:14px 0 0;font-size:12px;color:#94a3b8;">기준일: 2026년 12월 · 근거 출처: 조세특례제한법 제91조의18(개인종합자산관리계좌), 소득세법 제59조의3(연금계좌 세액공제) 및 국세청 연말정산 안내.</p>
-      </div>
-
-    </article>
-  
-  <section class="card" aria-label="핵심 시나리오 예시표">
-    <h2 style="margin-top:0">📊 2026년 기준 계좌별 세제 혜택·비과세·분리과세 비교표</h2>
-    <div style="overflow-x:auto">
-      <table>
-        <thead><tr><th>구분 / 조건</th><th>핵심 수치</th><th>해석 및 참고 기준</th></tr></thead>
-        <tbody><tr><td><b>중개형 ISA (일반형)</b></td><td>연 2,000만 / 총 1억 원</td><td>순이익 200만 원 비과세 + 초과분 9.9% 분리과세</td></tr>
-<tr><td><b>연금저축계좌</b></td><td>연 세액공제 최대 600만 원</td><td>연봉 5,500만 이하 16.5% / 초과 13.2% 공제, 과세이연</td></tr>
-<tr><td><b>일반 해외직투 계좌</b></td><td>납입 한도 없음</td><td>양도차익 연 250만 원 공제 후 22% 분리과세</td></tr></tbody>
-      </table>
-    </div>
-    <p style="font-size:12px;color:#94a3b8;margin-bottom:0">기준일: 2026-12-20 · 위 표는 이해를 돕기 위한 정적 예시 데이터이며 실제 세액·수익률은 환율·거래 수수료·개별 소득 요건에 따라 달라질 수 있습니다.</p>
-  </section>
-  <section class="card" aria-label="관련 해설 및 도구">
-    <h2 style="margin-top:0">🔗 함께 확인하면 좋은 해설 · 도구</h2>
-    <p style="margin:0 0 12px">
-      <a href="https://blog.naver.com/PostSearchList.naver?blogId=investingbaby&SearchText=ISA&utm_source=investingbaby_site&utm_medium=tool_result&utm_campaign=isa-pension" target="_blank" rel="noopener"
-         onclick="if(window.ibTrack)ibTrack('blog_click',{tool:'isa-pension'});"
-         style="display:inline-block;padding:10px 14px;border-radius:10px;background:#0284c7;color:#fff;text-decoration:none;font-weight:700;font-size:13.5px">ISA 만기 연금전환 300만 원 공제 진실·비교 글 보기 →</a>
-    </p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:13px">
-      <a href="../capital-gains-tax/" style="padding:6px 12px;border:1px solid #33486b;border-radius:8px;color:#38bdf8;text-decoration:none">→ 미국주식 양도세</a>
-      <a href="../dividend-calc/" style="padding:6px 12px;border:1px solid #33486b;border-radius:8px;color:#38bdf8;text-decoration:none">→ 월배당 계산기</a>
-      <a href="../etf-compare/" style="padding:6px 12px;border:1px solid #33486b;border-radius:8px;color:#38bdf8;text-decoration:none">→ 나스닥 ETF 비교</a>
-      <a href="../about/" style="padding:6px 12px;border:1px solid #33486b;border-radius:8px;color:#94a3b8;text-decoration:none">운영자 · 데이터 출처</a>
-    </div>
-  </section>
-  <script>
-  document.addEventListener('DOMContentLoaded', function() {
-    document.querySelectorAll('input, select').forEach(function(el) {
-      el.addEventListener('change', function() {
-        if (window.ibTrack) ibTrack('calc_submit', { tool: 'isa-pension' });
-      });
-    });
-  });
-  </script>
-<div class="card"><h2>법령 출처 및 세제 혜택 기준 (2026년)</h2><p>중개형 ISA 비과세 한도(일반형 200만 원·서민형 400만 원, 초과분 9.9% 분리과세)는 <b>조세특례제한법 제91조의18</b>을, 연금저축·IRP 세액공제(총급여 5,500만 원 이하 16.5% / 초과 13.2%, 연금 수령 시 3.3%~5.5% 저율과세)는 <b>소득세법 제59조의3</b>을 기준으로 반영했습니다.</p></div>
-
-<section class="v9-faq-card">
-      <h2>직장인 3대 계좌(해외직투 vs 중개형 ISA vs 연금저축) 절세 비교 가이드</h2>
-      <p>미국 나스닥100이나 S&amp;P500에 장기 적립식 투자를 할 때 수익률만큼 큰 차이를 만드는 변수가 바로 <b>계좌 선택</b>입니다. 해외직투 일반 계좌는 연간 250만 원 기본공제 후 양도차익의 22%를 매년 정산하지만, <b>중개형 ISA</b>는 3년 의무보유 시 순이익 200만 원(서민형 400만 원)까지 비과세이고 초과분도 9.9% 분리과세로 끝납니다. <b>연금저축펀드</b>는 연 600만 원(IRP 합산 900만 원) 한도로 13.2%~16.5% 세액공제를 즉시 환급받고, 만 55세 이후 연금 수령 시 3.3%~5.5% 저율과세로 과세이연 복리 효과를 극대화합니다.</p>
-      <div class="v9-faq-item">
-        <div class="v9-faq-q">Q1. 직장인이라면 어떤 순서로 계좌를 채우는 게 유리할까요?</div>
-        <p class="v9-faq-a">일반적으로 ① 연금저축 600만 원(세액공제 한도) → ② 중개형 ISA 연 2,000만 원(3년 만기 후 연금전환 시 추가 300만 원 세액공제) → ③ 나머지 여유 자금은 해외직투(연 250만 원 비과세 활용) 순서가 가장 널리 쓰이는 절세 로드맵입니다.</p>
-      </div>
-      <div class="v9-faq-item">
-        <div class="v9-faq-q">Q2. ISA 만기 자금을 연금저축으로 옮기면 어떤 혜택이 있나요?</div>
-        <p class="v9-faq-a">ISA 의무가입기간(3년) 종료 후 만기 해지일로부터 60일 이내에 연금계좌로 이체하면, 이체 금액의 10%(최대 300만 원 한도)에 대해 추가 세액공제를 받을 수 있습니다. 기존 연 900만 원 한도와 별도로 적용됩니다.</p>
-      </div>
-      <div class="v9-faq-item">
-        <div class="v9-faq-q">Q3. 연금저축은 중도 해지하면 불이익이 큰가요?</div>
-        <p class="v9-faq-a">세액공제를 받은 납입금과 운용수익을 만 55세 이전에 일반 해지하면 16.5% 기타소득세가 부과됩니다. 따라서 3~5년 내 주택 자금 등 목돈이 필요할 수 있는 자금은 중도 인출(원금 한도)이 자유로운 중개형 ISA에 우선 배분하는 것이 안전합니다.</p>
-      </div>
-      <div class="v9-faq-item">
-        <div class="v9-faq-q">Q4. 서민형 ISA 가입 기준은 어떻게 되나요?</div>
-        <p class="v9-faq-a">직전 연도 총급여 5,000만 원 이하 근로소득자 또는 종합소득금액 3,800만 원 이하 사업자는 서민형 ISA로 전환할 수 있으며, 비과세 한도가 일반형 200만 원에서 400만 원으로 2배 확대됩니다.</p>
-      </div>
+    <section class="card">
+      <div class="inp-grid"><div class="fld"><label for="inp_jDep">전세 보증금 (만 원)</label><input id="inp_jDep" type="number" value="35000" step="1000" oninput="runCalc()" /></div>
+<div class="fld"><label for="inp_jLoan">전세대출 금액 (만 원)</label><input id="inp_jLoan" type="number" value="20000" step="1000" oninput="runCalc()" /></div>
+<div class="fld"><label for="inp_jRate">전세대출 금리 (%)</label><input id="inp_jRate" type="number" value="3.8" step="0.1" oninput="runCalc()" /></div>
+<div class="fld"><label for="inp_wDep">월세 보증금 (만 원)</label><input id="inp_wDep" type="number" value="5000" step="500" oninput="runCalc()" /></div>
+<div class="fld"><label for="inp_wRent">월세 금액 (만 원)</label><input id="inp_wRent" type="number" value="110" step="5" oninput="runCalc()" /></div>
+<div class="fld"><label for="inp_oppR">여유 보증금 기대 투자수익률 (%)</label><input id="inp_oppR" type="number" value="5.0" step="0.5" oninput="runCalc()" /></div></div>
+      <div class="kpi-grid" id="kpiOut"></div>
+      <div class="verdict" id="verdictOut"></div>
     </section>
-<section class="v9-rel-sec" aria-label="연관 금융 계산기">
-      <h2>함께 쓰면 좋은 무료 미국주식 계산기</h2>
-      <div class="v9-rel-grid"><a class="v9-rel-card" href="../capital-gains-tax/"><div class="v9-rel-t">미국주식 양도소득세 계산기</div><div class="v9-rel-d">250만 원 공제 · 22% 세율 · 손익통산 절세액</div></a><a class="v9-rel-card" href="../dividend-calc/"><div class="v9-rel-t">미국주식 월배당 계산기</div><div class="v9-rel-d">15% 원천징수 · 세후 월 현금흐름 · 금융소득종합과세</div></a><a class="v9-rel-card" href="../etf-compare/"><div class="v9-rel-t">미국 ETF 보수·수익 비교</div><div class="v9-rel-d">QQQ vs QQQM vs 국내 상장 나스닥100 장기 복리</div></a><a class="v9-rel-card" href="../fear-greed/"><div class="v9-rel-t">미국 증시 공포·탐욕 지수</div><div class="v9-rel-d">CNN 7대 심리 지표 해석 및 역발상 분할매수 구간</div></a><a class="v9-rel-card" href="../nasdaq-200ma/"><div class="v9-rel-t">나스닥 200일선 이격도 전략</div><div class="v9-rel-d">장기 추세선 대비 과열·침체 진단 및 비중 조절</div></a><a class="v9-rel-card" href="../index.html"><div class="v9-rel-t">오늘의 미국 증시 온도계</div><div class="v9-rel-d">3대 게이지 · 일봉 캔들 · 8단계 매수전략 대시보드</div></a></div>
+
+    <section class="card">
+      <h2>2026~2027 기준 시나리오별 참고표</h2>
+      <div style="overflow-x:auto;"><table><thead><tr><th>전세 3.5억 vs 보증금 5천</th><th>월세 100만(4.0%)</th><th>월세 120만(4.8%)</th><th>월세 150만(6.0%)</th></tr></thead><tbody><tr><td>기회비용 3.5% 가정</td><td>월세 소폭 유리</td><td>전세 유리</td><td>전세 압도적 유리</td></tr><tr><td>기회비용 5.5% 가정</td><td>월세 유리</td><td>비슷(공제 시 월세)</td><td>전세 유리</td></tr></tbody></table></div>
     </section>
-</main>
-  
-<section class="ib-nl-slot" id="toolNewsletterSlot" style="margin:24px 0;padding:20px 22px;background:#0d121a;border:1px solid #1e293b;border-radius:14px;">
-  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
-    <div style="flex:1 1 280px;">
-      <div style="font-size:12px;font-weight:700;color:#38bdf8;margin-bottom:4px;">📩 무료 주간 리포트 · 월요일 07:30</div>
-      <div style="font-size:16px;font-weight:800;color:#f1f5f9;">월요일 아침 미국증시 온도계 레터</div>
-      <div style="font-size:13px;color:#94a3b8;margin-top:4px;line-height:1.5;">공포탐욕지수·200일선 이격도·주요 세법 변경점을 1분 요약으로 받아보세요.</div>
+
+    <section class="card">
+      <h2>자주 묻는 질문 (FAQ)</h2>
+      <div class="faq-item"><div class="faq-q">Q. 전월세 전환율이 몇 % 이하면 월세가 유리한가요?</div><div class="faq-a">전월세 전환율이 본인의 전세대출 금리나 예금·투자 세후 수익률보다 낮으면 월세가, 높으면 전세가 수학적으로 유리합니다.</div></div><div class="faq-item"><div class="faq-q">Q. 월세 세액공제는 전입신고만 하면 되나요?</div><div class="faq-a">무주택 세대주·총급여 8,000만 원 이하·국민주택규모(85㎡) 또는 기준시가 4억 원 이하 주택에 전입신고 및 계좌이체 증빙이 필요합니다.</div></div><div class="faq-item"><div class="faq-q">Q. 전세보증보험료도 고려해야 하나요?</div><div class="faq-a">전세 사기 예방을 위한 HUG·SGI 보증료(보증금의 연 0.1~0.15%)도 전세 실질 비용에 포함해 비교하는 것이 정확합니다.</div></div>
+    </section>
+
+    <section class="card">
+      <h2>함께 쓰면 좋은 연관 계산기</h2>
+      <div class="rel-grid"><a class="rel-card" href="../stress-dsr-calc/"><b>2026 스트레스 DSR 3단계 대출 한도 계산기</b><span>대출·부동산·DSR · 바로 계산하기 →</span></a><a class="rel-card" href="../year-end-tax-2026/"><b>2027 연말정산(2026 귀속) 환급 시뮬레이터</b><span>세금·연말정산 · 바로 계산하기 →</span></a><a class="rel-card" href="../housing-cost-calc/"><b>주택 취득세 · 중개보수(복비) · 부대비용 통합 계산기</b><span>대출·부동산·DSR · 바로 계산하기 →</span></a></div>
+    </section>
+
+    <div class="foot-note">
+      <b>기준 출처:</b> 주택임대차보호법 법정 전월세 전환율(기준금리+2%) · 조세특례제한법 월세 세액공제 15~17%<br />
+      ※ 본 계산기는 100% 브라우저 로컬에서 동작하며 입력 정보는 서버에 저장되지 않습니다. 법령·세율·금융사 조건에 따라 실제 금액과 차이가 있을 수 있으며, 순수 정보 제공·시뮬레이션 목적(투자·세무 자문 아님)으로만 참고해 주세요.
     </div>
-    <form class="ib-nl-form" style="display:flex;gap:8px;flex:1 1 260px;max-width:400px;" onsubmit="return window.ibSubmitNl(event, this)">
-      <input type="email" name="email" required placeholder="이메일 주소 입력 (예: you@email.com)" style="flex:1;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid #334155;background:#070a0f;color:#f1f5f9;font-size:13.5px;" />
-      <button type="submit" style="padding:10px 16px;border-radius:10px;border:0;background:#38bdf8;color:#070a0f;font-weight:800;font-size:13.5px;cursor:pointer;white-space:nowrap;">무료 신청</button>
-    </form>
-  </div>
-  <div class="ib-nl-msg" style="font-size:12px;color:#94a3b8;margin-top:8px;"></div>
-</section>
-<script>
-window.ibSubmitNl = window.ibSubmitNl || function(e, form) {
-  e.preventDefault();
-  var msg = form.parentNode.parentNode.querySelector('.ib-nl-msg');
-  var cfg = window.IB_MONETIZE && window.IB_MONETIZE.newsletter;
-  if (cfg && cfg.formAction) {
-    form.action = cfg.formAction;
-    form.method = 'POST';
-    form.target = '_blank';
-    form.submit();
-    if (window.ibTrack) window.ibTrack('newsletter_submit', { page: location.pathname });
-    if (msg) msg.textContent = '구독 확인 창이 열렸습니다. 이메일 인증을 완료해 주세요.';
-  } else {
-    if (msg) msg.textContent = '뉴스레터 정식 오픈 준비 중입니다. 오픈 즉시 네이버 블로그(@investingbaby)와 유튜브(@Invest_ing_Baby)에서 안내해 드립니다.';
-  }
-  return false;
-};
-</script>
-
-<section class="ib-source-box" style="margin:20px 0;padding:16px 20px;background:#0b111c;border:1px solid #1e293b;border-radius:12px;font-size:12.5px;color:#94a3b8;line-height:1.6;">
-  <strong style="color:#cbd5e1;">공식 출처 및 기준일</strong> · 조세특례제한법 제91조의18(중개형 ISA 비과세 일반형 200만 원·서민형 400만 원, 초과분 9.9% 분리과세), 소득세법 제59조의3(연금저축·IRP 세액공제 연 600만/900만 원, 총급여 5,500만 원 이하 16.5%·초과 13.2%) (기준일: 2026년 12월)<br />
-  본 계산기는 일반 정보 제공을 목적으로 하며, 개별 세무·투자 자문이 아닙니다. 실제 신고·투자 전 국세청 홈택스 및 금융기관 최신 공시를 확인하세요.
-</section>
-
-<footer>
-    <p>※ 본 페이지는 공개 데이터와 공식에 기반한 정보 제공 목적이며 투자 권유가 아닙니다. 최종 투자·세무 판단은 본인 책임입니다.</p>
-    <p><a href="../index.html">← 전체 대시보드</a> · <a href="../privacy.html">개인정보처리방침·면책고지</a> · <a href="https://blog.naver.com/investingbaby" target="_blank" rel="noopener">재테크베이비 네이버 블로그</a></p>
-  <p style="margin-top:8px;">공식 채널: <a href="https://blog.naver.com/investingbaby" target="_blank" rel="noopener">네이버 블로그</a> · <a href="https://www.youtube.com/@Invest_ing_Baby" target="_blank" rel="noopener">유튜브</a> · <a href="https://clip.naver.com/@investingbaby" target="_blank" rel="noopener">네이버 클립</a> · <a href="https://x.com/investingbaby" target="_blank" rel="noopener">X(트위터)</a> · <a href="../about/">운영자 소개</a> · <a href="../privacy.html">개인정보처리방침</a></p>
-</footer>
+  </main>
   <script>
-  (() => {
-    if (window.IB_MONETIZE?.adsense?.enabled) {
-      const s = document.getElementById('subAdSlot'); if (s) s.style.display = 'flex';
-    }
-    
-        function calcIsa() {
-          const creditRate = Number(document.getElementById('isSal').value);
-          const rawMo = document.getElementById('isMo').value;
-          const mo = Math.max(0, rawMo === '' ? 0 : Number(rawMo));
-          const yr = Math.max(1, Number(document.getElementById('isYr').value) || 1);
-          const rawRet = document.getElementById('isRet').value;
-          const retPct = rawRet === '' ? 9 : Number(rawRet);
-          const r = retPct / 100 / 12;
-          const n = yr * 12;
-          const prin = mo * n;
-          const fv = Math.abs(r) < 1e-12 ? (mo * n) : mo * ((Math.pow(1 + r, n) - 1) / r);
-          const gain = Math.max(0, fv - prin);
-          const taxDirect = Math.max(0, gain - 250) * 0.22;
-          const taxIsa = Math.max(0, gain - 200) * 0.099;
-          const annualCredit = Math.min(mo * 12, 600) * creditRate;
-          const netDirect = fv - taxDirect;
-          const netIsa = fv - taxIsa;
-          const netPension = fv * (1 - 0.055) + annualCredit * yr;
-          document.getElementById('isOut').textContent = `ISA 약 ${Math.round(netIsa).toLocaleString()}만 원 vs 직투 약 ${Math.round(netDirect).toLocaleString()}만 원`;
-          document.getElementById('isDetail').textContent = `총 원금 ${prin.toLocaleString()}만 원 · 연금저축(세액공제 연 ${Math.round(annualCredit)}만 원 합산, 연금수령 5.5% 가정) 약 ${Math.round(netPension).toLocaleString()}만 원 · ISA 절세 우위 약 +${Math.round(netIsa - netDirect).toLocaleString()}만 원`;
-        }
-        ['isSal','isMo','isYr','isRet'].forEach(id => document.getElementById(id).addEventListener('input', calcIsa));
-        calcIsa();
-  })();
-  </script>
-
-  <script>
-  (function(){
-    document.querySelectorAll('.v9-nav-item.has-dd').forEach(function(item){
-      var link = item.querySelector('.v9-nav-pill');
-      if (!link) return;
-      link.addEventListener('click', function(e){
-        if (window.innerWidth <= 980 && !item.classList.contains('open')) {
-          e.preventDefault();
-          document.querySelectorAll('.v9-nav-item.open').forEach(function(el){ el.classList.remove('open'); });
-          item.classList.add('open');
-        }
-      });
-    });
-    document.addEventListener('click', function(e){
-      if (!e.target.closest('.v9-nav-item')) {
-        document.querySelectorAll('.v9-nav-item.open').forEach(function(el){ el.classList.remove('open'); });
+    function val(id) { return Number(document.getElementById('inp_' + id)?.value || 0); }
+    function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
+    function man(n) {
+      const v = Math.round(n);
+      if (Math.abs(v) >= 10000) {
+        const eok = Math.floor(Math.abs(v) / 10000);
+        const rem = Math.abs(v) % 10000;
+        return (v < 0 ? '-' : '') + eok + '억' + (rem ? ' ' + rem.toLocaleString('ko-KR') + '만 원' : ' 원');
       }
-    });
-  })();
+      return v.toLocaleString('ko-KR') + '만 원';
+    }
+    function computeModel() {
+      
+          const jd = val('jDep'), jl = Math.min(jd, val('jLoan')), jr = val('jRate');
+          const wd = val('wDep'), wr = val('wRent'), opp = val('oppR');
+          const jMyCash = Math.max(0, jd - jl);
+          const jCostM = Math.round((jl * jr / 100 + jMyCash * opp / 100) / 12);
+          const wCreditM = Math.round(Math.min(1000, wr * 12) * 0.15 / 12);
+          const wCostM = Math.round(wr - wCreditM + (wd * opp / 100) / 12);
+          const convRate = jd > wd ? ((wr * 12) / (jd - wd) * 100).toFixed(2) : '0.00';
+          const diff = jCostM - wCostM;
+          return {
+            kpis: [
+              { lbl: '전세 실질 월 주거비', val: man(jCostM), sub: `대출이자+자기자본 ${opp}% 기회비용` },
+              { lbl: '월세 실질 월 주거비', val: man(wCostM), sub: `월세공제 약 ${man(wCreditM)}/월 차감 반영` },
+              { lbl: '적용 전월세 전환율', val: `${convRate}%`, sub: Number(convRate) < 4.5 ? '월세 전환율 낮음(월세 유리)' : '전환율 높음(전세 유리)', col: '#7aa2d8' },
+              { lbl: '월간 유리한 선택', val: diff > 0 ? `월세 ${man(diff)} 유리` : `전세 ${man(Math.abs(diff))} 유리`, sub: `2년 누적 약 ${man(Math.abs(diff) * 24)} 차이`, col: '#5eead4' },
+            ],
+            verdict: `보증금 투자 기회비용(연 ${opp}%)과 월세 세액공제를 모두 반영하면 ${diff > 0 ? '월세(또는 반전세)' : '전세'}가 월 약 ${man(Math.abs(diff))}(2년 약 ${man(Math.abs(diff) * 24)}) 유리합니다.`
+          };
+        
+    }
+    function runCalc() {
+      const res = computeModel();
+      document.getElementById('kpiOut').innerHTML = res.kpis.map(k =>
+        `<div class="kpi"><div class="kl">${k.lbl}</div><div class="kv" style="color:${k.col || '#f8fafc'}">${k.val}</div><div class="ks">${k.sub || ''}</div></div>`
+      ).join('');
+      document.getElementById('verdictOut').textContent = res.verdict;
+    }
+    runCalc();
   </script>
-
 </body>
 </html>
