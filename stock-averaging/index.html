@@ -81,6 +81,16 @@ th { background:#0a0f16; color:var(--muted); font-size:12px; font-weight:700; }
   .v9-dd-sub{font-size:11px;color:#64748b;white-space:nowrap}
 
 </style>
+<style id="v10-5-sub-mobile">
+html, body { max-width: 100%; overflow-x: clip; }
+@media (max-width: 768px) {
+  .v9-nav-bar { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 8px !important; padding: 8px 10px !important; }
+  .v9-nav-bar::-webkit-scrollbar { display: none; }
+  .v9-nav-item { flex: 0 0 auto !important; }
+  .v9-nav-pill { white-space: nowrap !important; padding: 7px 12px !important; font-size: 12.5px !important; }
+}
+</style>
+  <meta property="og:image" content="https://investingbaby.com/assets/brand-mark.png" />
 </head>
 <body>
   <header class="v9-hdr">
@@ -196,12 +206,12 @@ th { background:#0a0f16; color:var(--muted); font-size:12px; font-weight:700; }
           const newNeed = (newAvg / cp - 1) * 100;
           return {
             kpis: [
-              { lbl: '물타기 후 새 평단가', val: newAvg.toLocaleString('ko-KR', {maximumFractionDigits:2}), sub: `기존 ${ap} → ${(newAvg - ap).toFixed(2)} 하향`, col: '#5eead4' },
+              { lbl: cp > ap ? '추가 매수 후 새 평단가' : '물타기 후 새 평단가', val: newAvg.toLocaleString('ko-KR', {maximumFractionDigits:2}), sub: cp > ap ? `기존 ${ap} → +${(newAvg - ap).toFixed(2)} 상향` : `기존 ${ap} → ${(newAvg - ap).toFixed(2)} 하향`, col: '#5eead4' },
               { lbl: '현재 손실률 변화', val: `${newLoss.toFixed(1)}%`, sub: `기존 ${oldLoss.toFixed(1)}% → 개선`, col: '#7aa2d8' },
               { lbl: '본전 필요 상승률', val: `+${Math.max(0, newNeed).toFixed(1)}%`, sub: `기존 +${Math.max(0, oldNeed).toFixed(1)}%에서 축소`, col: '#f59e0b' },
               { lbl: '총 투자원금 (합산)', val: Math.round(ap * q + cp * aq).toLocaleString('ko-KR'), sub: `총 ${(q + aq).toLocaleString('ko-KR')}주 보유` },
             ],
-            verdict: `현재가 ${cp}에서 ${aq}주를 추가 매수하면 평단가가 ${newAvg.toFixed(2)}로 낮아져, 본전 회복에 필요한 상승률이 +${Math.max(0, oldNeed).toFixed(1)}%에서 +${Math.max(0, newNeed).toFixed(1)}%로 줄어듭니다.`
+            verdict: cp > ap ? `현재가 ${cp}에서 ${aq}주를 추가 매수(불타기)하면 평단가가 ${ap}에서 ${newAvg.toFixed(2)}로 상승합니다. 현재가 기준 이미 수익 구간(+${newLoss.toFixed(1)}%)입니다.` : `현재가 ${cp}에서 ${aq}주를 추가 매수하면 평단가가 ${newAvg.toFixed(2)}로 낮아져, 본전 회복에 필요한 상승률이 +${Math.max(0, oldNeed).toFixed(1)}%에서 +${Math.max(0, newNeed).toFixed(1)}%로 줄어듭니다.`
           };
         
     }
