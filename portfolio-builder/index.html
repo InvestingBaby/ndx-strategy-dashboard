@@ -21,7 +21,7 @@
     --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --good:#34d399; --warn:#f59e0b; --bad:#fb7185;
   }
   * { box-sizing:border-box; }
-  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR",sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  body { margin:0; font-family:"Pretendard", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
   .wrap { max-width:980px; margin:0 auto; padding:16px 16px 64px; }
   .hero { margin-bottom:16px; }
   .badge { display:inline-block; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:700; background:rgba(56,189,248,0.14); color:#7dd3fc; border:1px solid rgba(56,189,248,0.3); }
@@ -60,7 +60,10 @@
     .wrap { padding:12px 12px 56px; }
     .card { padding:14px; }
   }
-</style>
+
+    .num, .kpi .v, .kpi .kv, .k-val, input[type="number"] { font-variant-numeric: tabular-nums; }
+  </style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 </head>
 <body>
   <header class="v9-hdr">

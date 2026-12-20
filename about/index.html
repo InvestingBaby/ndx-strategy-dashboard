@@ -9,7 +9,7 @@
   <style>
     :root { --bg:#070a0f; --panel:#0d121a; --panel2:#131b26; --line:#1e293b; --line2:#2b3a50; --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --ok:#22c55e; }
     * { box-sizing:border-box; }
-    body { margin:0; background:var(--bg); color:var(--text); font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif; line-height:1.65; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:"Pretendard", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif; line-height:1.65; }
     .v9-hdr { position:sticky; top:0; z-index:40; background:rgba(7,10,15,.92); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
     .v9-hdr-top { max-width:1120px; margin:0 auto; padding:12px 16px 8px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
     .v9-brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); }
@@ -66,6 +66,8 @@
 
     .v9-dd-menu::before { content:""; position:absolute; top:-14px; left:-8px; right:-8px; height:16px; }
     .v9-nav-item.open .v9-dd-menu { display:block; }
+  
+    .num, .kpi .v, .kpi .kv, .k-val, input[type="number"] { font-variant-numeric: tabular-nums; }
   </style>
   <script src="../monetize_config.js"></script>
 <style id="v10-5-sub-mobile">
@@ -81,6 +83,7 @@ html, body { max-width: 100%; overflow-x: clip; }
   <meta property="og:title" content="재테크베이비 소개 · 데이터 출처 및 운영 원칙" />
   <meta property="og:description" content="재테크베이비 미국증시 투자 허브와 36종 무료 금융 계산기의 데이터 출처, 산식 공개 원칙 및 공식 채널 안내." />
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "AboutPage", "name": "재테크베이비 소개", "url": "https://investingbaby.com/about/"}</script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 </head>
 <body>
   <header class="v9-hdr">

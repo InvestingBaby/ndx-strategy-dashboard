@@ -59,7 +59,7 @@
       margin: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
       font-size: 14.5px;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
@@ -1422,6 +1422,38 @@
     color: #f8fafc;
     letter-spacing: -0.025em;
   }
+  .v103-hub-hero-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .v103-hub-hero .v9-head-actions {
+    margin-top: 4px;
+    flex-shrink: 0;
+  }
+  html[data-theme='light'] .v103-hub-hero {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    border-color: rgba(15, 23, 42, 0.12);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  }
+  html[data-theme='light'] .v103-hub-h2 { color: #0f172a; }
+  html[data-theme='light'] .v103-hub-sub { color: #475569; }
+  section.tab-pane > .sub-tab-wrap {
+    margin: -10px 0 18px;
+    border-bottom: 1px solid var(--line);
+    padding: 0;
+  }
+  section.tab-pane > .sub-tab-wrap .sub-tab-bar {
+    padding: 4px 0 12px;
+    max-width: 100%;
+  }
+  @media (max-width: 760px) {
+    .v103-hub-hero { padding: 18px 16px !important; margin: 10px 0 16px !important; border-radius: 16px !important; }
+    .v103-hub-h2 { font-size: 20px !important; }
+    .v103-hub-sub { font-size: 13px !important; }
+  }
   .v103-hub-sub {
     margin: 0;
     font-size: 14.5px;
@@ -2118,6 +2150,8 @@ section.tab-pane .toggle-row .btn {
 }
 .v9-nav-item.has-dd .v9-dd-menu,
 .v9-dd-menu {
+  top: 100% !important;
+  margin-top: 2px !important;
   min-width: 268px !important;
   max-width: min(320px, 92vw) !important;
   max-height: 70vh !important;
@@ -2125,9 +2159,20 @@ section.tab-pane .toggle-row .btn {
   overflow-x: hidden !important;
   box-sizing: border-box !important;
 }
+/* 부모(.v9-nav-item)에 투명 호버 브리지를 걸어 메뉴 overflow 클리핑과 무관하게 틈새 차단 */
+.v9-nav-item.has-dd:hover::after,
+.v9-nav-item.has-dd.open::after {
+  content: "";
+  position: absolute;
+  left: -6px;
+  right: -6px;
+  top: 100%;
+  height: 14px;
+  z-index: 119;
+  background: transparent;
+}
 .v9-dd-menu::before {
-  left: 0 !important;
-  right: 0 !important;
+  display: none !important;
 }
 .v9-nav-item:nth-last-child(-n+2) .v9-dd-menu {
   left: auto !important;
@@ -2282,260 +2327,7 @@ section.tab-pane .toggle-row .btn {
     </nav>
   </header>
 
-<!-- === IB MOBILE RETENTION & PLAYGROUND HUB (V1) === -->
-<style id="ibMobileRetentionStyle">
-.ib-ret-hub { max-width:1260px; margin:14px auto 18px; padding:0 18px; }
-.ib-ret-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
-.ib-ret-card { background:var(--panel,#0d121a); border:1px solid var(--line,rgba(148,163,184,0.18)); border-radius:16px; padding:16px 18px; }
-.ib-ret-card h3 { margin:0 0 8px; font-size:16px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
-.ib-ret-sub { margin:0 0 10px; font-size:12.5px; color:var(--muted,#94a3b8); }
-.ib-pill-sm { display:inline-block; padding:3px 9px; border-radius:999px; font-size:11.5px; font-weight:700; background:rgba(56,189,248,0.14); color:#7dd3fc; border:1px solid rgba(56,189,248,0.3); white-space:nowrap; }
-.ib-carousel { display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; padding:4px 2px 8px; scrollbar-width:none; }
-.ib-carousel::-webkit-scrollbar { display:none; }
-.ib-play-card { flex:0 0 210px; scroll-snap-align:start; display:flex; flex-direction:column; gap:5px; padding:13px 14px; border-radius:14px; border:1px solid rgba(148,163,184,0.2); background:linear-gradient(145deg,rgba(15,23,42,0.92),rgba(17,26,43,0.75)); text-decoration:none; color:inherit; }
-.ib-play-card:hover { border-color:#38bdf8; }
-.ib-play-card .pt { font-size:14px; font-weight:800; color:#f1f5f9; }
-.ib-play-card .pd { font-size:12px; color:#94a3b8; line-height:1.45; }
-.ib-chk-list { display:flex; flex-direction:column; gap:7px; }
-.ib-chk-item { display:flex; align-items:center; gap:8px; min-height:40px; padding:6px 10px; border-radius:10px; background:rgba(148,163,184,0.07); cursor:pointer; font-size:13px; }
-.ib-chk-item input { width:18px; height:18px; accent-color:#34d399; }
-.ib-ox-row { display:flex; gap:8px; margin-top:8px; }
-.ib-ox-btn { flex:1; min-height:44px; border-radius:10px; border:1px solid rgba(148,163,184,0.28); background:rgba(30,41,59,0.72); color:#f1f5f9; font-size:14px; font-weight:800; cursor:pointer; }
-.ib-ox-btn.o-btn:hover { border-color:#34d399; background:rgba(52,211,153,0.16); }
-.ib-ox-btn.x-btn:hover { border-color:#fb7185; background:rgba(251,113,133,0.16); }
-.ib-mini-inps { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-bottom:8px; }
-.ib-mini-inps input { width:100%; min-height:44px; padding:7px 10px; border-radius:10px; border:1px solid rgba(148,163,184,0.24); background:#080e18; color:#f1f5f9; font-size:14px; font-weight:700; }
-.ib-bar-track { width:100%; height:10px; border-radius:999px; background:rgba(148,163,184,0.16); overflow:hidden; margin:6px 0; }
-.ib-bar-fill { height:100%; border-radius:999px; background:linear-gradient(90deg,#38bdf8,#34d399); transition:width .25s ease; }
-.ib-vote-row { display:flex; gap:8px; flex-wrap:wrap; }
-.ib-vote-btn { flex:1; min-width:95px; min-height:44px; padding:8px 10px; border-radius:10px; border:1px solid rgba(148,163,184,0.26); background:rgba(30,41,59,0.7); color:#e2e8f0; font-size:12.5px; font-weight:700; cursor:pointer; white-space:nowrap; }
-.ib-vote-btn.active { border-color:#38bdf8; background:rgba(56,189,248,0.18); color:#e0f2fe; }
-html[data-theme='light'] .ib-play-card { background:#f8fafc; border-color:rgba(15,23,42,0.12); }
-html[data-theme='light'] .ib-play-card .pt { color:#0f172a; }
-html[data-theme='light'] .ib-mini-inps input { background:#f8fafc; color:#0f172a; border-color:rgba(15,23,42,0.18); }
-html[data-theme='light'] .ib-ox-btn, html[data-theme='light'] .ib-vote-btn { background:#f1f5f9; color:#0f172a; border-color:rgba(15,23,42,0.16); }
-@media (max-width:760px) {
-  .ib-ret-hub { padding:0 12px; margin:10px auto 14px; }
-  .ib-ret-grid { grid-template-columns:1fr; gap:10px; }
-  .ib-ret-card { padding:14px; }
-  .ib-play-card { flex:0 0 190px; }
-}
-</style>
-
-<section class="ib-ret-hub" id="ibMobileRetentionHub" aria-label="모바일 투자 놀이터 및 데일리 루틴">
-  <!-- #8 Mobile Swipeable Playground Carousel -->
-  <div class="ib-ret-card" style="margin-bottom:12px;">
-    <h3><span>🎮 손가락으로 갖고 노는 투자 놀이터 6종</span><span class="ib-pill-sm">좌우 스와이프</span></h3>
-    <div class="ib-carousel">
-      <a class="ib-play-card" href="crash-test/"><span class="ib-pill-sm" style="width:fit-content;">1분 미니게임</span><span class="pt">폭락장 멘탈 생존 게임</span><span class="pd">2008·2020·2022 블라인드 차트 생존 테스트</span></a>
-      <a class="ib-play-card" href="guru-portfolio/"><span class="ib-pill-sm" style="width:fit-content;">거장 모델</span><span class="pt">투자거장 포폴 따라하기</span><span class="pd">올웨더·버핏 90/10 내 돈 몇 주 계산</span></a>
-      <a class="ib-play-card" href="portfolio-builder/"><span class="ib-pill-sm" style="width:fit-content;">슬라이더</span><span class="pt">성향별 포트폴리오 빌더</span><span class="pd">나이·하락 허용치로 도넛 차트 즉시 생성</span></a>
-      <a class="ib-play-card" href="dividend-calendar/"><span class="ib-pill-sm" style="width:fit-content;">월배당</span><span class="pt">나만의 월배당 캘린더</span><span class="pd">1~12월 배당 막대그래프 + 월세 달성률</span></a>
-      <a class="ib-play-card" href="net-worth-rank/"><span class="ib-pill-sm" style="width:fit-content;">FIRE 시계</span><span class="pt">내 자산 연령대 상위 %</span><span class="pd">연령대 순자산 위치 + 경제적 자유 카운트다운</span></a>
-      <a class="ib-play-card" href="if-bought-stock/"><span class="ib-pill-sm" style="width:fit-content;">기회비용</span><span class="pt">그때 이거 대신 주식 샀다면?</span><span class="pd">아이폰·신차 대신 엔비디아·QQQ 평가액</span></a>
-    </div>
-  </div>
-
-  <div class="ib-ret-grid">
-    <!-- #2 Daily Streak & 1-Min Routine -->
-    <div class="ib-ret-card">
-      <h3><span>🔥 오늘의 미국증시 1분 루틴</span><span class="ib-pill-sm" id="ibStreakBadge">1일 연속 방문</span></h3>
-      <p class="ib-ret-sub">매일 3가지만 체크하면 투자 습관이 완성됩니다. (브라우저 로컬 저장)</p>
-      <div class="ib-chk-list" id="ibRoutineList">
-        <label class="ib-chk-item"><input type="checkbox" data-rk="temp" /> ① 오늘의 미국증시 종합 온도 확인</label>
-        <label class="ib-chk-item"><input type="checkbox" data-rk="calc" /> ② 계산기·백테스트 1회 시뮬레이션</label>
-        <label class="ib-chk-item"><input type="checkbox" data-rk="quiz" /> ③ 오늘의 투자 OX 퀴즈 1문제 풀기</label>
-      </div>
-    </div>
-
-    <!-- #3 Daily Investing OX Quiz -->
-    <div class="ib-ret-card">
-      <h3><span>🧠 오늘의 투자 OX 퀴즈</span><span class="ib-pill-sm" id="ibQuizStat">정답 0/0</span></h3>
-      <div id="ibQuizQ" style="font-size:14px;font-weight:700;min-height:42px;"></div>
-      <div class="ib-ox-row">
-        <button type="button" class="ib-ox-btn o-btn" onclick="window.ibAnswerQuiz(true)">⭕ 맞다 (O)</button>
-        <button type="button" class="ib-ox-btn x-btn" onclick="window.ibAnswerQuiz(false)">❌ 틀리다 (X)</button>
-        <button type="button" class="ib-ox-btn" style="flex:0.65;font-size:12.5px;" onclick="window.ibNextQuiz()">다음 ↻</button>
-      </div>
-      <div id="ibQuizAns" style="margin-top:8px;font-size:12.5px;color:#94a3b8;min-height:20px;"></div>
-    </div>
-
-    <!-- #5 Personal Goal Asset Progress Tracker -->
-    <div class="ib-ret-card">
-      <h3><span>🎯 내 목표자산 진행률 트래커</span><span class="ib-pill-sm" id="ibGoalPct">0%</span></h3>
-      <p class="ib-ret-sub">목표 자산과 현재 자산을 저장해 두면 방문할 때마다 진행률을 보여드립니다.</p>
-      <div class="ib-mini-inps">
-        <input type="number" id="ibGoalCur" inputmode="decimal" placeholder="현재 자산(만 원)" />
-        <input type="number" id="ibGoalTgt" inputmode="decimal" placeholder="목표 자산(만 원)" />
-      </div>
-      <div class="ib-bar-track"><div class="ib-bar-fill" id="ibGoalBar" style="width:0%;"></div></div>
-      <div id="ibGoalMsg" style="font-size:12.5px;color:#cbd5e1;"></div>
-    </div>
-
-    <!-- #6 Inline 1-Second Return / Breakeven + #7 Daily Sentiment Vote -->
-    <div class="ib-ret-card">
-      <h3><span>⚡ 1초 수익률·본전 계산 &amp; 오늘의 심리 투표</span></h3>
-      <div class="ib-mini-inps">
-        <input type="number" id="ibQBuy" inputmode="decimal" value="100" placeholder="매수가" />
-        <input type="number" id="ibQNow" inputmode="decimal" value="85" placeholder="현재가" />
-      </div>
-      <div id="ibQOut" style="font-size:13px;font-weight:700;margin-bottom:10px;color:#38bdf8;"></div>
-      <div style="border-top:1px solid rgba(148,163,184,0.16);padding-top:10px;">
-        <div style="font-size:12.5px;color:#94a3b8;margin-bottom:6px;">오늘 내 투자 스탠스 기록하기 (최근 7일 로컬 기록)</div>
-        <div class="ib-vote-row" id="ibVoteRow">
-          <button type="button" class="ib-vote-btn" data-vote="buy">🔥 오늘 줍줍</button>
-          <button type="button" class="ib-vote-btn" data-vote="wait">🛡️ 관망 대기</button>
-          <button type="button" class="ib-vote-btn" data-vote="cash">💰 현금 확보</button>
-        </div>
-        <div id="ibVoteOut" style="font-size:12px;color:#94a3b8;margin-top:6px;"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<script id="ibMobileRetentionScript">
-(function(){
-  try {
-    var today = new Date().toISOString().slice(0,10);
-
-    // #2 Attendance Streak & Daily Checklist
-    var stKey = "ib_streak_v1";
-    var st = JSON.parse(localStorage.getItem(stKey) || '{"last":"","cnt":0,"checks":{}}');
-    if (st.last !== today) {
-      var prev = st.last ? new Date(st.last) : null;
-      var diffDays = prev ? Math.round((new Date(today) - prev) / 86400000) : 99;
-      st.cnt = (diffDays === 1) ? (st.cnt + 1) : 1;
-      st.last = today;
-      st.checks = {};
-      localStorage.setItem(stKey, JSON.stringify(st));
-    }
-    var badge = document.getElementById("ibStreakBadge");
-    if (badge) badge.textContent = "🔥 " + st.cnt + "일 연속 방문";
-    document.querySelectorAll("#ibRoutineList input[data-rk]").forEach(function(cb){
-      var k = cb.getAttribute("data-rk");
-      cb.checked = !!st.checks[k];
-      cb.addEventListener("change", function(){
-        st.checks[k] = cb.checked;
-        localStorage.setItem(stKey, JSON.stringify(st));
-      });
-    });
-
-    // #3 Daily Investing OX Quiz (15 practical high-frequency questions)
-    var QUIZZES = [
-      { q:"미국주식 양도소득세는 연간 순수익 250만 원까지 기본공제되어 세금이 0원이다.", a:true, exp:"맞습니다! 연간 손익통산 후 250만 원 초과분에 22%(지방세 포함)가 과세됩니다.", link:"capital-gains-tax/" },
-      { q:"Invesco QQQ의 운용보수는 0.20%이며 QQQM과 0.05%p 차이가 난다.", a:false, exp:"틀립니다! QQQ 현대화 이후 보수는 0.18%이며 QQQM(0.15%)과 0.03%p 차이입니다.", link:"etf-compare/qqq-vs-qqqm/" },
-      { q:"SCHD ETF는 매월 배당금을 지급하는 월배당 ETF이다.", a:false, exp:"틀립니다! SCHD는 3·6·9·12월 연 4회 분기배당 ETF입니다.", link:"dividend-calc/schd/" },
-      { q:"3배 레버리지 ETF(TQQQ 등)는 기초지수가 횡보해도 일간 리밸런싱으로 원금이 녹을 수 있다.", a:true, exp:"맞습니다! 변동성이 클수록 음의 복리(변동성 끌림) 손실이 커집니다.", link:"leverage-decay/" },
-      { q:"스트레스 DSR 3단계에서는 실제 대출금리에 가산 스트레스 금리를 더해 한도를 계산한다.", a:true, exp:"맞습니다! 금리 상승 위험을 반영해 대출 한도가 보수적으로 산정됩니다.", link:"stress-dsr-calc/" },
-      { q:"연간 이자·배당 금융소득이 2,000만 원을 넘으면 종합소득세 합산 대상이 된다.", a:true, exp:"맞습니다! 2,000만 원 초과분은 다른 소득과 합산 과세됩니다.", link:"financial-income-tax/" },
-      { q:"ISA 계좌는 수익 전액이 한도 없이 평생 비과세된다.", a:false, exp:"틀립니다! 일반형 200만 원(서민형 400만 원) 비과세 후 초과분은 9.9% 분리과세입니다.", link:"isa-pension/" },
-      { q:"주가가 -50% 하락했을 때 원금을 회복하려면 +50%만 오르면 된다.", a:false, exp:"틀립니다! -50% 하락 후 원금 회복에는 +100% 상승이 필요합니다.", link:"stock-averaging/" },
-      { q:"미국주식 투자 시 원/달러 환율이 하락하면 원화 환산 수익률도 낮아진다.", a:true, exp:"맞습니다! 주가가 올라도 환율이 크게 내리면 환차손이 발생합니다.", link:"us-stock-fx-return/" },
-      { q:"4% 룰(FIRE)에서 연간 생활비의 25배가 경제적 자유 목표 자산의 기준이다.", a:true, exp:"맞습니다! 연 4% 인출 시 25배 자산이 기준선으로 활용됩니다.", link:"net-worth-rank/" }
-    ];
-    var qStatKey = "ib_quiz_stat_v1";
-    var qStat = JSON.parse(localStorage.getItem(qStatKey) || '{"ok":0,"tot":0}');
-    var dayIdx = Math.floor(Date.now() / 86400000) % QUIZZES.length;
-    var qIdx = dayIdx;
-    function renderQuiz() {
-      var item = QUIZZES[qIdx];
-      var qEl = document.getElementById("ibQuizQ");
-      var aEl = document.getElementById("ibQuizAns");
-      var sEl = document.getElementById("ibQuizStat");
-      if (qEl) qEl.textContent = "Q" + (qIdx + 1) + ". " + item.q;
-      if (aEl) aEl.innerHTML = "";
-      if (sEl) sEl.textContent = "정답 " + qStat.ok + "/" + qStat.tot;
-    }
-    window.ibAnswerQuiz = function(ans) {
-      var item = QUIZZES[qIdx];
-      var right = (ans === item.a);
-      qStat.tot++;
-      if (right) qStat.ok++;
-      localStorage.setItem(qStatKey, JSON.stringify(qStat));
-      var aEl = document.getElementById("ibQuizAns");
-      if (aEl) {
-        aEl.innerHTML = '<strong style="color:' + (right ? '#34d399' : '#fb7185') + ';">' + (right ? '정답입니다! ' : '아쉽네요! ') + '</strong>' + item.exp + ' <a href="' + item.link + '" style="color:#38bdf8;font-weight:700;">관련 도구 →</a>';
-      }
-      var sEl = document.getElementById("ibQuizStat");
-      if (sEl) sEl.textContent = "정답 " + qStat.ok + "/" + qStat.tot;
-      var qCb = document.querySelector('#ibRoutineList input[data-rk="quiz"]');
-      if (qCb && !qCb.checked) { qCb.checked = true; st.checks.quiz = true; localStorage.setItem(stKey, JSON.stringify(st)); }
-    };
-    window.ibNextQuiz = function() { qIdx = (qIdx + 1) % QUIZZES.length; renderQuiz(); };
-    renderQuiz();
-
-    // #5 Goal Asset Progress Tracker
-    var gKey = "ib_goal_v1";
-    var gData = JSON.parse(localStorage.getItem(gKey) || '{"cur":3000,"tgt":10000}');
-    var curEl = document.getElementById("ibGoalCur"), tgtEl = document.getElementById("ibGoalTgt");
-    if (curEl && tgtEl) {
-      curEl.value = gData.cur; tgtEl.value = gData.tgt;
-      function updateGoal() {
-        var c = Math.max(0, parseFloat(curEl.value) || 0);
-        var t = Math.max(1, parseFloat(tgtEl.value) || 10000);
-        var pct = Math.min(100, (c / t) * 100);
-        localStorage.setItem(gKey, JSON.stringify({ cur: c, tgt: t }));
-        document.getElementById("ibGoalPct").textContent = pct.toFixed(1) + "%";
-        document.getElementById("ibGoalBar").style.width = pct.toFixed(1) + "%";
-        var rem = Math.max(0, Math.round(t - c));
-        document.getElementById("ibGoalMsg").textContent = rem === 0 ? "🎉 목표 자산 달성 완료!" : "목표까지 남은 금액: " + rem.toLocaleString() + "만 원 (로컬 자동 저장)";
-      }
-      curEl.addEventListener("input", updateGoal);
-      tgtEl.addEventListener("input", updateGoal);
-      updateGoal();
-    }
-
-    // #6 Inline 1-Second Return / Breakeven
-    var qb = document.getElementById("ibQBuy"), qn = document.getElementById("ibQNow"), qo = document.getElementById("ibQOut");
-    if (qb && qn && qo) {
-      function updateQ() {
-        var b = parseFloat(qb.value) || 0, n = parseFloat(qn.value) || 0;
-        if (b <= 0 || n <= 0) { qo.textContent = "매수가와 현재가를 입력해 주세요."; return; }
-        var ret = ((n - b) / b) * 100;
-        var need = n < b ? ((b - n) / n) * 100 : 0;
-        qo.innerHTML = '수익률 <span style="color:' + (ret>=0?'#34d399':'#fb7185') + ';">' + (ret>=0?'+':'') + ret.toFixed(1) + '%</span>' +
-          (need > 0 ? ' · 본전 회복 필요 +' + need.toFixed(1) + '%' : ' · 수익 구간!') +
-          ' <a href="stock-averaging/" style="color:#7dd3fc;margin-left:6px;font-size:12px;">물타기 계산 →</a>';
-      }
-      qb.addEventListener("input", updateQ);
-      qn.addEventListener("input", updateQ);
-      updateQ();
-    }
-
-    // #7 Daily Market Sentiment Vote (7-day local mood history)
-    var vKey = "ib_mood_v1";
-    var moods = JSON.parse(localStorage.getItem(vKey) || '{}');
-    var vLabels = { buy:"🔥 줍줍", wait:"🛡️ 관망", cash:"💰 현금" };
-    function renderMood() {
-      var my = moods[today] || "";
-      document.querySelectorAll("#ibVoteRow button").forEach(function(b){
-        b.classList.toggle("active", b.getAttribute("data-vote") === my);
-      });
-      var keys = Object.keys(moods).sort().slice(-7);
-      var out = document.getElementById("ibVoteOut");
-      if (out) {
-        out.textContent = my
-          ? "오늘 선택: " + vLabels[my] + " · 최근 기록(" + keys.length + "일): " + keys.map(function(k){ return k.slice(5) + " " + vLabels[moods[k]]; }).join(" / ")
-          : "오늘 내 시장 스탠스를 눌러 7일 심리 기록을 남겨보세요.";
-      }
-    }
-    var vr = document.getElementById("ibVoteRow");
-    if (vr) {
-      vr.addEventListener("click", function(e){
-        var b = e.target.closest("button[data-vote]");
-        if (!b) return;
-        moods[today] = b.getAttribute("data-vote");
-        localStorage.setItem(vKey, JSON.stringify(moods));
-        renderMood();
-      });
-      renderMood();
-    }
-  } catch (_e) {}
-})();
-</script>
-
-
-  <div class="sub-tab-wrap" id="subTabWrap" style="display:none">
+<div class="sub-tab-wrap" id="subTabWrap" style="display:none">
     <div class="sub-tab-bar" id="subTabBar"></div>
   </div>
 
@@ -2562,19 +2354,19 @@ html[data-theme='light'] .ib-ox-btn, html[data-theme='light'] .ib-vote-btn { bac
         <div id="summaryBox"></div><div id="a7"></div><ul id="stressList"></ul>
       </div>
 
-      <!-- 1. Title Bar -->
-      <div class="v9-head">
-        <div>
-          <div class="v9-h1-row">
-            <span class="v9-ico-box"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="M2 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M12 12 16 8"/><path d="M5.6 18.4A9 9 0 1 1 18.4 18.4"/></svg></span>
-            <h1 class="v9-h1">오늘의 미국 증시 온도</h1>
+      <!-- 1. Unified Tab Hero Card (Tab 1: 시장 온도) -->
+      <div class="v103-hub-hero" style="border-top:3px solid #38bdf8;">
+        <div class="v103-hub-hero-row">
+          <div>
+            <div class="v103-hub-badge" style="color:#38bdf8;background:#38bdf818;border-color:#38bdf840;">미국 증시 · 시장 온도 · 실시간 진단</div>
+            <h1 class="v103-hub-h2">오늘의 미국 증시 온도</h1>
+            <p class="v103-hub-sub">공포탐욕 · 고점 낙폭 · 5대 지표 종합 온도로 미국 증시 현재 위치를 한눈에 진단합니다.</p>
           </div>
-          <p class="v9-sub">공포탐욕 · 고점 낙폭 · 5대 지표 종합 온도로 미국 증시 현재 위치를 한눈에 진단합니다.</p>
-        </div>
-        <div class="v9-head-actions">
-          <button type="button" class="v9-ghost-btn" id="btnExportPng"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg><span>요약 PNG</span></button>
-          <button type="button" class="v9-ghost-btn" id="btnOpenTest"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span>버티기 테스트</span></button>
-          <button type="button" class="v9-ghost-btn" id="btnCopyStateUrl"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>링크 복사</span></button>
+          <div class="v9-head-actions">
+            <button type="button" class="v9-ghost-btn" id="btnExportPng"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg><span>요약 PNG</span></button>
+            <button type="button" class="v9-ghost-btn" id="btnOpenTest"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span>버티기 테스트</span></button>
+            <button type="button" class="v9-ghost-btn" id="btnCopyStateUrl"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>링크 복사</span></button>
+          </div>
         </div>
       </div>
 
@@ -2807,7 +2599,7 @@ html[data-theme='light'] .ib-ox-btn, html[data-theme='light'] .ib-vote-btn { bac
             <div class="v10-yc-box"><div class="v10-yc-k">10Y - 2Y 스프레드</div><div class="v10-yc-v" id="v10Spread">-</div></div>
           </div>
           <div style="font-size:12px;color:#94a3b8;line-height:1.55;margin-top:6px;" id="v10FedNote">
-            연준 기준금리 전망: 점도표 기준 점진적 중립금리 수렴 구간 · 장단기 금리차 정상화 이후 실물 경기 지표(고용·실업률) 확인이 핵심입니다.
+            장단기 금리차(10Y-2Y) 실데이터 수신 상태를 확인 중입니다.
           </div>
         </div>
         <div class="v10-panel">
@@ -2862,6 +2654,11 @@ html[data-theme='light'] .ib-ox-btn, html[data-theme='light'] .ib-vote-btn { bac
     </section>
 
     <section class="tab-pane" id="tab-macro">
+      <div class="v103-hub-hero" style="border-top:3px solid #818cf8;">
+        <div class="v103-hub-badge" style="color:#818cf8;background:#818cf818;border-color:#818cf840;">추세 · 밸류 · 거시지표</div>
+        <h2 class="v103-hub-h2">미국 증시 밸류에이션 · 거시지표 대시보드</h2>
+        <p class="v103-hub-sub">선행 PER·버핏지수·마진뎁트·하이일드 스프레드·VIX 등 미국 증시 과열과 위험 신호를 점검하세요.</p>
+      </div>
       <div class="legacy-wrap">
         <section class="sec" id="s1" aria-labelledby="h-s1">
         <div class="sec-h"><span class="idx">1</span><h2 id="h-s1">밸류에이션</h2>
@@ -2920,6 +2717,11 @@ html[data-theme='light'] .ib-ox-btn, html[data-theme='light'] .ib-vote-btn { bac
     </section>
 
     <section class="tab-pane" id="tab-chart">
+      <div class="v103-hub-hero" style="border-top:3px solid #818cf8;">
+        <div class="v103-hub-badge" style="color:#818cf8;background:#818cf818;border-color:#818cf840;">추세 · 밸류 · 200일선 차트</div>
+        <h2 class="v103-hub-h2">나스닥100 추세 · 200일선 기술적 분석</h2>
+        <p class="v103-hub-sub">나스닥100 200일 이동평균선 이격도, 피보나치 되돌림, 일목균형표로 중장기 추세를 확인하세요.</p>
+      </div>
       <div class="legacy-wrap">
         <section class="sec" id="s3" aria-labelledby="h-s3">
         <div class="sec-h"><span class="idx">3</span><h2 id="h-s3">추세</h2>
@@ -2948,6 +2750,11 @@ html[data-theme='light'] .ib-ox-btn, html[data-theme='light'] .ib-vote-btn { bac
 
     <!-- GROUP 2: 전략 · 백테스트 -->
     <section class="tab-pane" id="tab-bt">
+      <div class="v103-hub-hero" style="border-top:3px solid #2dd4bf;">
+        <div class="v103-hub-badge" style="color:#2dd4bf;background:#2dd4bf18;border-color:#2dd4bf40;">전략 · ETF · 과거 백테스트</div>
+        <h2 class="v103-hub-h2">나스닥100 과거 백테스트 대시보드</h2>
+        <p class="v103-hub-sub">현재와 유사한 시장 온도·200일선 구간에서 진입했을 때의 과거 수익률과 최대낙폭(MDD)을 검증합니다.</p>
+      </div>
       <div class="legacy-wrap">
         <section class="sec" id="s4" aria-labelledby="h-s4">
         <div class="sec-h"><span class="idx">4</span><h2 id="h-s4">과거 백테스트</h2>
@@ -2969,6 +2776,11 @@ html[data-theme='light'] .ib-ox-btn, html[data-theme='light'] .ib-vote-btn { bac
     </section>
 
     <section class="tab-pane" id="tab-strategy">
+      <div class="v103-hub-hero" style="border-top:3px solid #2dd4bf;">
+        <div class="v103-hub-badge" style="color:#2dd4bf;background:#2dd4bf18;border-color:#2dd4bf40;">전략 · ETF · 분할매수</div>
+        <h2 class="v103-hub-h2">8단계 분할매수 전략 & 수익률 시뮬레이션</h2>
+        <p class="v103-hub-sub">적립식(DCA)과 하락장 가중 8단계 분할매수 전략, 미국주식 양도세·환차익을 한 화면에서 시뮬레이션하세요.</p>
+      </div>
       <div class="g2">
         <!-- 적립식 vs 8단계 분할매수 -->
         <div class="sec-card">
@@ -3038,6 +2850,11 @@ html[data-theme='light'] .ib-ox-btn, html[data-theme='light'] .ib-vote-btn { bac
     </section>
 
     <section class="tab-pane" id="tab-pf">
+      <div class="v103-hub-hero" style="border-top:3px solid #2dd4bf;">
+        <div class="v103-hub-badge" style="color:#2dd4bf;background:#2dd4bf18;border-color:#2dd4bf40;">전략 · ETF · 포트폴리오</div>
+        <h2 class="v103-hub-h2">내 자산 포트폴리오 비교 & 리밸런싱</h2>
+        <p class="v103-hub-sub">포트폴리오 A/B의 비중을 조절해 연평균 수익률(CAGR)·최대낙폭(MDD)·샤프지수를 즉시 비교하세요.</p>
+      </div>
       
       <div class="sec-card">
         <div class="sec-head">
@@ -3232,9 +3049,10 @@ html[data-theme='light'] .ib-ox-btn, html[data-theme='light'] .ib-vote-btn { bac
               <input class="inp num" id="divYield" type="number" value="9.4" step="0.1" />
             </div>
             <div class="result-box">
-              <div style="font-size:12px;color:var(--muted);font-weight:700;">세후 예상 월배당금 (배당소득세 15.4% 제외)</div>
-              <div class="num" id="divMonthlyOut" style="font-size:28px;font-weight:800;color:var(--ok);margin-top:4px;">월 66.3만 원</div>
-              <div class="num" id="divAnnualOut" style="font-size:12.5px;color:var(--muted);margin-top:4px;">연간 세후 795.2만 원 · 세전 940.0만 원</div>
+              <div id="divTaxRateLbl" style="font-size:12px;color:var(--muted);font-weight:700;">세후 월평균 환산 배당금 (미국 직투 원천징수 15.0% 제외 · 월배당 기준)</div>
+              <div class="num" id="divMonthlyOut" style="font-size:28px;font-weight:800;color:var(--ok);margin-top:4px;">월평균 66.6만 원</div>
+              <div class="num" id="divAnnualOut" style="font-size:12.5px;color:var(--muted);margin-top:4px;">연간 세후 799.0만 원 (미국 직투 15.0%) · 세전 940.0만 원</div>
+              <div id="divPayoutModeNote" style="font-size:11.5px;color:var(--faint);margin-top:4px;">월평균 환산액이며, 분기·반기 배당 종목은 실제 지급월에만 집중 수령됩니다.</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px;align-items:center;">
             <span style="font-size:12px;color:var(--muted);font-weight:700;">세율 기준:</span>
             <button type="button" class="btn active" id="btnTaxUS" onclick="setDivTaxRate(0.15)">미국 직투 (15%)</button>
@@ -3280,6 +3098,11 @@ html[data-theme='light'] .ib-ox-btn, html[data-theme='light'] .ib-vote-btn { bac
     </section>
 
     <section class="tab-pane" id="tab-etf">
+      <div class="v103-hub-hero" style="border-top:3px solid #2dd4bf;">
+        <div class="v103-hub-badge" style="color:#2dd4bf;background:#2dd4bf18;border-color:#2dd4bf40;">전략 · ETF · 한·미 ETF 비교</div>
+        <h2 class="v103-hub-h2">한·미 대표 ETF 심층 비교 대시보드</h2>
+        <p class="v103-hub-sub">QQQ·QQQM·SCHD·VOO 등 미국 본토 ETF와 국내 상장 ETF의 수수료·배당·절세 효과를 비교하세요.</p>
+      </div>
       <div class="sec-card">
         <div class="sec-head">
           <div>
@@ -3674,9 +3497,9 @@ html[data-theme='light'] .ib-ox-btn, html[data-theme='light'] .ib-vote-btn { bac
 
   <section class="tab-pane v103-hub-pane" id="tab-hub-budget">
     <div class="v103-hub-hero" style="border-top:3px solid #f43f5e;">
-      <div class="v103-hub-badge" style="color:#f43f5e;background:#f43f5e18;border-color:#f43f5e40;">가계부 · 재무진단 · 전체 38종</div>
+      <div class="v103-hub-badge" style="color:#f43f5e;background:#f43f5e18;border-color:#f43f5e40;">가계부 · 재무진단 · 전체 44종</div>
       <h2 class="v103-hub-h2">가계부 · 재무진단 & 44종 전체 도구 허브</h2>
-      <p class="v103-hub-sub">신용·체크카드 황금비율, 가계부 50/30/20 건강진단, 자동차 구매 비교, 비상금 CMA, 구독료 누수 점검과 36종 전체 검색으로 이동하세요.</p>
+      <p class="v103-hub-sub">신용·체크카드 황금비율, 가계부 50/30/20 건강진단, 자동차 구매 비교, 비상금 CMA, 구독료 누수 점검과 44종 전체 도구 검색으로 이동하세요.</p>
       <div class="v103-quick-row"><button type="button" class="v103-quick-btn" onclick="v9Jump('tab-events')">📅 미국 증시 빅이벤트 D-Day</button></div>
     </div>
     <div class="v103-tool-grid">
@@ -3799,7 +3622,7 @@ html[data-theme='light'] .ib-ox-btn, html[data-theme='light'] .ib-vote-btn { bac
             <tr><th>ETF</th><th>상장 시장</th><th>총보수(연)</th><th>환노출</th><th>ISA·연금저축</th><th>추천 활용</th></tr>
           </thead>
           <tbody>
-            <tr><td><b>QQQ</b></td><td>미국 직투</td><td>0.20%</td><td>환노출</td><td>불가 (일반계좌)</td><td>압도적 유동성 · 단기/스윙</td></tr>
+            <tr><td><b>QQQ</b></td><td>미국 직투</td><td>0.18%</td><td>환노출</td><td>불가 (일반계좌)</td><td>압도적 유동성 · 단기/스윙 (현대화 0.18%)</td></tr>
             <tr><td><b>QQQM</b></td><td>미국 직투</td><td>0.15%</td><td>환노출</td><td>불가 (일반계좌)</td><td>미국 직투 장기 적립식</td></tr>
             <tr><td><b>TIGER 미국나스닥100</b></td><td>국내 상장</td><td>0.07%</td><td>환노출</td><td><b>가능 (절세)</b></td><td>ISA·연금저축 핵심 모으기</td></tr>
             <tr><td><b>KODEX 미국나스닥100</b></td><td>국내 상장</td><td>0.0062%</td><td>환노출</td><td><b>가능 (절세)</b></td><td>초저보수 장기 적립식</td></tr>
@@ -4127,15 +3950,38 @@ html[data-theme='light'] .ib-ox-btn, html[data-theme='light'] .ib-vote-btn { bac
     if (!state.data) { $('summaryBox').innerHTML = '<div class="line1">데이터를 불러오지 못했습니다.</div>'; return; }
     renderAll();
   }
-  async function loadBacktest() {
-    if (state.btTried) return; state.btTried = true;
-    try {
-      if (location.protocol === 'file:') throw new Error('file');
-      const res = await fetch(`./data/backtest.json?t=${Date.now()}`, { cache: 'no-store' });
-      if (!res.ok) throw new Error('http');
-      state.bt = await res.json();
-    } catch (_) { state.bt = null; }
+  async function loadBacktest(force = false) {
+    if (state.btInFlight) return;
+    if (!force && state.btStatus === 'ok' && state.bt) { renderS4(); return; }
+    state.btInFlight = true;
+    state.btTried = true;
+    state.btStatus = 'loading';
+    state.btError = '';
     renderS4();
+    try {
+      const res = await fetch(`./data/backtest.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      let data;
+      try {
+        data = await res.json();
+      } catch (_je) {
+        throw new Error('JSON_PARSE_ERROR');
+      }
+      if (!data || !data.meta || !data.combos || !Object.keys(data.combos).length) {
+        state.bt = null;
+        state.btStatus = 'empty';
+      } else {
+        state.bt = data;
+        state.btStatus = 'ok';
+      }
+    } catch (err) {
+      state.bt = null;
+      state.btStatus = 'error';
+      state.btError = (err && err.message) ? String(err.message) : 'NETWORK_ERROR';
+    } finally {
+      state.btInFlight = false;
+      renderS4();
+    }
   }
 
   // ---------- 렌더 ----------
@@ -4566,8 +4412,22 @@ html[data-theme='light'] .ib-ox-btn, html[data-theme='light'] .ib-vote-btn { bac
     const B = state.bt;
     $('btConds').innerHTML = BT_KEYS.map(([k, t]) => `<label class="tog"><input type="checkbox" data-bt="${k}" ${state.btSel.has(k) ? 'checked' : ''}/> ${t}</label>`).join('');
     if (!B) {
-      $('a4').innerHTML = state.sample ? '샘플 모드에서는 백테스트를 계산하지 않습니다. 배포 사이트에서 확인해 주세요.' : '백테스트 데이터를 불러오는 중이거나 아직 생성되지 않았습니다.';
-      ['btCards', 'analogs', 'btTable'].forEach((id) => { $(id).innerHTML = ''; });
+      const st = state.btStatus || (state.btInFlight ? 'loading' : 'idle');
+      if (st === 'loading') {
+        $('a4').innerHTML = '<span class="muted">⏳ 과거 백테스트 데이터를 불러오는 중입니다...</span>';
+      } else if (st === 'empty') {
+        $('a4').innerHTML = '<span>백테스트 데이터는 수신되었으나 표시할 조건별 표본이 비어 있습니다.</span> <button type="button" class="btn" id="btnBtRetry" style="margin-left:8px;padding:4px 10px;font-size:12px;">다시 불러오기</button>';
+      } else if (st === 'error') {
+        const reason = state.btError === 'JSON_PARSE_ERROR'
+          ? '데이터 형식 오류(JSON 파싱 실패)'
+          : (String(state.btError || '').startsWith('HTTP ') ? `서버 응답 오류(${esc(state.btError)})` : '네트워크·오프라인 또는 파일 미수신');
+        $('a4').innerHTML = `<span style="color:#fda4af;">⚠️ 백테스트 데이터를 불러오지 못했습니다 (${reason}).</span> <button type="button" class="btn primary" id="btnBtRetry" style="margin-left:8px;padding:4px 12px;font-size:12px;">다시 시도</button>`;
+      } else {
+        $('a4').innerHTML = '<span class="muted">백테스트 데이터를 준비 중입니다.</span> <button type="button" class="btn" id="btnBtRetry" style="margin-left:8px;padding:4px 10px;font-size:12px;">불러오기</button>';
+      }
+      ['btCards', 'analogs', 'btTable'].forEach((id) => { if ($(id)) $(id).innerHTML = ''; });
+      const rBtn = $('btnBtRetry');
+      if (rBtn) rBtn.addEventListener('click', () => loadBacktest(true));
       return;
     }
     const C = B.current, H = B.meta.horizons, HL = B.meta.horizon_labels;
@@ -4698,7 +4558,7 @@ html[data-theme='light'] .ib-ox-btn, html[data-theme='light'] .ib-vote-btn { bac
   function observeLazy() {
     if (io) io.disconnect();
     io = new IntersectionObserver((ents) => ents.forEach((e) => { if (e.isIntersecting) drawSection(e.target.id); }), { rootMargin: '200px' });
-    ['s0', 's2', 's3', 's4', 's5'].forEach((id) => io.observe($(id)));
+    ['s0', 's2', 's3', 's4', 's5'].forEach((id) => { const el = $(id); if (el) io.observe(el); });
     if (!window.echarts || !window.LightweightCharts) {
       const wait = setInterval(() => { if (window.echarts && window.LightweightCharts) { clearInterval(wait); observeLazy(); } }, 150);
       setTimeout(() => clearInterval(wait), 15000);
@@ -4821,11 +4681,18 @@ html[data-theme='light'] .ib-ox-btn, html[data-theme='light'] .ib-vote-btn { bac
       try { drawMdChart(); } catch(e) {}
       try { redrawAll(); } catch(e) {}
     },
+    loadBacktest: function(force) {
+      return loadBacktest(Boolean(force));
+    },
+    getBtState: function() {
+      return { status: state.btStatus || 'idle', inFlight: Boolean(state.btInFlight), error: state.btError || '', hasData: Boolean(state.bt) };
+    },
     drawTab: function(tabId) {
       try {
         if (tabId === 'tab-temp') { drawGauges(); }
         if (tabId === 'tab-macro') { drawFgChart(); drawMdChart(); }
         if (tabId === 'tab-chart') { drawMainCharts(); }
+        if (tabId === 'tab-bt') { loadBacktest(false); }
         setTimeout(() => { try { redrawAll(); } catch(_e){} }, 120);
       } catch(e) {}
     },
@@ -4917,7 +4784,7 @@ html[data-theme='light'] .ib-ox-btn, html[data-theme='light'] .ib-vote-btn { bac
       document.querySelectorAll('.nav-group.open').forEach(el => el.classList.remove('open'));
     }
 
-    function switchTab(tabId, updateUrl = true) {
+    function switchTab(tabId, updateUrl = true, pushHistory = false) {
       const aliasMap = { 'tab-signal': 'tab-macro', 'tab-trend': 'tab-chart', 'tab-calc': 'tab-div' };
       if (aliasMap[tabId]) tabId = aliasMap[tabId];
       if (!document.getElementById(tabId)) tabId = 'tab-temp';
@@ -4936,18 +4803,24 @@ html[data-theme='light'] .ib-ox-btn, html[data-theme='light'] .ib-vote-btn { bac
       // Render sub-tab pills for this group
       renderSubBar(grpId, tabId);
 
-      // Show active pane
+      // Show active pane (strictly 1 active .tab-pane)
       document.querySelectorAll('.tab-pane').forEach(p => {
         p.classList.toggle('active', p.id === tabId);
       });
+      try { if (typeof window.syncV9Nav === 'function') window.syncV9Nav(tabId); } catch (_e) {}
 
-      // Safe URL update (never throws in sandboxed iframe / file://)
+      // Safe URL update (supports http/https pushState & replaceState)
       if (updateUrl) {
         try {
-          if (window.history && window.history.replaceState && location.protocol.startsWith('http')) {
+          if (window.history && location.protocol.startsWith('http')) {
             const u = new URL(window.location.href);
+            const curParam = u.searchParams.get('tab');
             u.searchParams.set('tab', tabId);
-            window.history.replaceState(null, '', u.toString());
+            if (pushHistory && curParam !== tabId && window.history.pushState) {
+              window.history.pushState({ tab: tabId }, '', u.toString());
+            } else if (window.history.replaceState) {
+              window.history.replaceState({ tab: tabId }, '', u.toString());
+            }
           }
         } catch (_e) {}
       }
@@ -5575,6 +5448,31 @@ html[data-theme='light'] .ib-ox-btn, html[data-theme='light'] .ib-vote-btn { bac
           <td style="color:var(--muted);font-size:12.5px;">${e.tip}</td>
         </tr>`).join('');
     }
+    const DIVS = [
+      { t:'JEPQ', n:'나스닥 커버드콜', cat:'monthly', catLbl:'월배당 ETF', y:9.4, g5:'-', freq:'월배당', safe:'보통' },
+      { t:'JEPI', n:'S&P500 커버드콜', cat:'monthly', catLbl:'월배당 ETF', y:7.4, g5:'-', freq:'월배당', safe:'양호' },
+      { t:'SPYI', n:'S&P500 고배당 옵션', cat:'monthly', catLbl:'월배당 ETF', y:11.5, g5:'-', freq:'월배당', safe:'주의' },
+      { t:'O', n:'리얼티인컴 (리츠)', cat:'monthly', catLbl:'월배당 ETF', y:5.6, g5:'+3.6%', freq:'월배당', safe:'양호' },
+      { t:'SCHD', n:'미국 배당다우존스', cat:'growth', catLbl:'배당성장 ETF', y:3.6, g5:'+11.2%', freq:'분기배당', safe:'최상' },
+      { t:'VIG', n:'미국 배당귀족 성장', cat:'growth', catLbl:'배당성장 ETF', y:1.8, g5:'+9.1%', freq:'분기배당', safe:'최상' },
+      { t:'DGRO', n:'배당성장 코어', cat:'growth', catLbl:'배당성장 ETF', y:2.3, g5:'+9.5%', freq:'분기배당', safe:'최상' },
+      { t:'KO', n:'코카콜라', cat:'aristocrat', catLbl:'배당귀족주', y:3.0, g5:'+4.1%', freq:'분기배당', safe:'최상' },
+      { t:'JNJ', n:'존슨앤존슨', cat:'aristocrat', catLbl:'배당귀족주', y:3.2, g5:'+5.5%', freq:'분기배당', safe:'최상' },
+      { t:'PG', n:'프록터앤갬블', cat:'aristocrat', catLbl:'배당귀족주', y:2.4, g5:'+6.0%', freq:'분기배당', safe:'최상' },
+      { t:'SGOV', n:'미국 초단기 국채 0-3M', cat:'bond', catLbl:'채권·파킹형', y:4.3, g5:'-', freq:'월배당', safe:'최상' },
+      { t:'TLT', n:'미국 장기국채 20Y+', cat:'bond', catLbl:'채권·파킹형', y:4.2, g5:'-', freq:'월배당', safe:'보통' }
+    ];
+    let divCat = 'all';
+    function renderDividends() {
+      const tb = $('divTableBody');
+      if (!tb) return;
+      const rows = divCat === 'all' ? DIVS : DIVS.filter(x => x.cat === divCat);
+      tb.innerHTML = rows.map(x => `<tr style="cursor:pointer;" onclick="pickDiv('${x.t}','${x.n}',${x.y})">
+        <td><b>${x.t}</b></td><td>${x.n}</td><td><span class="badge b-info">${x.catLbl}</span></td>
+        <td class="r num"><b>${x.y.toFixed(1)}%</b></td><td class="r num">${x.g5}</td>
+        <td>${x.freq}</td><td><span class="badge ${x.safe === '최상' ? 'b-ok' : (x.safe === '주의' ? 'b-alert' : 'b-watch')}">${x.safe}</span></td>
+      </tr>`).join('');
+    }
     window.pickDiv = (t, n, y) => {
       $('divSelectedName').value = `${t} (${n})`;
       $('divYield').value = y;
@@ -5582,12 +5480,12 @@ html[data-theme='light'] .ib-ox-btn, html[data-theme='light'] .ib-vote-btn { bac
     };
     let divTaxRate = 0.15;
     window.setDivTaxRate = function(rate) {
-      divTaxRate = rate;
-      $('btnTaxUS')?.classList.toggle('active', rate === 0.15);
-      $('btnTaxKR')?.classList.toggle('active', rate === 0.154);
+      divTaxRate = Number(rate) === 0.154 ? 0.154 : 0.15;
+      $('btnTaxUS')?.classList.toggle('active', divTaxRate === 0.15);
+      $('btnTaxKR')?.classList.toggle('active', divTaxRate === 0.154);
       calcDividend();
     };
-    function drawMonthlyDividendChart(annualNet, freq) {
+    function drawMonthlyDividendChart(annualNet, freq, ratePct) {
       const el = document.getElementById('divMonthlyChart');
       if (!el || typeof echarts === 'undefined') return;
       const chart = initChart('divMonthlyChart');
@@ -5600,8 +5498,9 @@ html[data-theme='light'] .ib-ox-btn, html[data-theme='light'] .ib-vote-btn { bac
       const vals = weights.map(w => Math.round((annualNet * w / sumW) * 10) / 10);
       chart.setOption({
         backgroundColor: 'transparent',
-        tooltip: { trigger: 'axis', formatter: p => `${p[0].name}: 세후 <b>${Number(p[0].value).toLocaleString()}만 원</b>` },
-        grid: { left: 48, right: 16, top: 22, bottom: 26 },
+        title: { text: `월별 실제 지급 예정액 (세율 ${ratePct}% · ${freq})`, left: 4, top: 0, textStyle: { color: cssv('--muted'), fontSize: 11.5, fontWeight: 700 } },
+        tooltip: { trigger: 'axis', formatter: p => `${p[0].name} 실제 수령액 (세율 ${ratePct}%): 세후 <b>${Number(p[0].value).toLocaleString()}만 원</b>` },
+        grid: { left: 48, right: 16, top: 28, bottom: 26 },
         xAxis: { type: 'category', data: months, axisLabel: { color: cssv('--muted'), fontSize: 11 } },
         yAxis: { type: 'value', axisLabel: { color: cssv('--muted'), fontSize: 11, formatter: v => v + '만' }, splitLine: { lineStyle: { color: cssv('--line') } } },
         series: [{
@@ -5614,20 +5513,33 @@ html[data-theme='light'] .ib-ox-btn, html[data-theme='light'] .ib-vote-btn { bac
     function calcDividend() {
       const p = Number($('divPrincipal').value) || 0;
       const y = Number($('divYield').value) || 0;
+      const ratePct = (divTaxRate * 100).toFixed(1);
+      const rateTag = divTaxRate === 0.15 ? '미국 직투 원천징수 15.0%' : '국내상장 ETF 배당소득세 15.4%';
       const grossYear = p * (y / 100);
       const netYear = grossYear * (1 - divTaxRate);
       const netMonth = netYear / 12;
-      $('divMonthlyOut').textContent = `월 ${fmt(netMonth, 1)}만 원`;
-      $('divAnnualOut').textContent = `연간 세후 ${fmt(netYear, 1)}만 원 (세율 ${(divTaxRate*100).toFixed(1)}%) · 세전 ${fmt(grossYear, 1)}만 원`;
+      const selName = $('divSelectedName')?.value || '';
+      const match = DIVS.find(x => selName.includes(x.t));
+      const freq = match ? match.freq : '월배당';
+      const payCount = freq.includes('분기') ? 4 : (freq.includes('반기') ? 2 : 12);
+      const perPay = netYear / payCount;
+      const lblEl = $('divTaxRateLbl');
+      if (lblEl) lblEl.textContent = `세후 월평균 환산 배당금 (${rateTag} 제외 · ${freq})`;
+      $('divMonthlyOut').textContent = `월평균 ${fmt(netMonth, 1)}만 원`;
+      $('divAnnualOut').textContent = `연간 세후 ${fmt(netYear, 1)}만 원 (세율 ${ratePct}%) · 세전 ${fmt(grossYear, 1)}만 원`;
+      const modeEl = $('divPayoutModeNote');
+      if (modeEl) {
+        modeEl.textContent = payCount === 12
+          ? `월배당 기준 매월 세후 약 ${fmt(perPay, 1)}만 원 수령 (월평균과 동일 · 세율 ${ratePct}% 반영)`
+          : `${freq} 기준 실제 지급월(연 ${payCount}회) 회당 세후 약 ${fmt(perPay, 1)}만 원 수령 · 위 금액은 연 합계÷12 월평균 환산액`;
+      }
       const warn = $('divTaxWarn');
       if (warn) warn.style.display = grossYear >= 2000 ? 'block' : 'none';
       const targetM = Number($('divTargetMonth')?.value || 100);
       const needSeed = y > 0 ? (targetM * 12) / ((y / 100) * (1 - divTaxRate)) : 0;
       const nsEl = $('divNeedSeed');
       if (nsEl) nsEl.textContent = y > 0 ? `필요 투자 원금: 약 ${fmtInt(needSeed)}만 원 (${(needSeed/10000).toFixed(2)}억)` : '-';
-      const selName = $('divSelected')?.value || '';
-      const match = DIVS.find(x => selName.includes(x.t));
-      drawMonthlyDividendChart(netYear, match ? match.freq : '월배당');
+      drawMonthlyDividendChart(netYear, freq, ratePct);
     }
     ['divPrincipal', 'divYield', 'divTargetMonth'].filter(id=>$(id)).forEach(id => $(id).addEventListener('input', calcDividend));
     $('divFilters').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
@@ -5940,12 +5852,38 @@ html[data-theme='light'] .ib-ox-btn, html[data-theme='light'] .ib-vote-btn { bac
       try { if (activeWk === 'wk-fire') calcWorkerFire(); } catch(e) {}
       try { if (activeWk === 'wk-fx') calcWorkerFx(); } catch(e) {}
     };
-    document.querySelectorAll('#wkSwitcher button').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const target = btn.dataset.wk;
-        document.querySelectorAll('#wkSwitcher button').forEach(b => b.classList.toggle('primary', b === btn));
-        document.querySelectorAll('.wk-panel').forEach(p => p.classList.toggle('active', p.id === target));
+    const wkBtns = Array.from(document.querySelectorAll('#wkSwitcher button'));
+    function activateWorkerPanel(targetId) {
+      if (!targetId || !document.getElementById(targetId)) targetId = 'wk-isa';
+      wkBtns.forEach(b => {
+        const on = b.dataset.wk === targetId;
+        b.classList.toggle('primary', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      document.querySelectorAll('.wk-panel').forEach(p => {
+        const on = p.id === targetId;
+        p.classList.toggle('active', on);
+        p.hidden = !on;
+      });
+      if (typeof window.renderWorkerTools === 'function') {
+        window.renderWorkerTools();
         setTimeout(window.renderWorkerTools, 30);
+      }
+    }
+    window.activateWorkerPanel = activateWorkerPanel;
+    wkBtns.forEach((btn, idx) => {
+      btn.setAttribute('aria-pressed', String(btn.classList.contains('primary')));
+      btn.addEventListener('click', () => activateWorkerPanel(btn.dataset.wk));
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'Home' || e.key === 'End') {
+          e.preventDefault();
+          const nextIdx = e.key === 'Home' ? 0 : e.key === 'End' ? wkBtns.length - 1 : (idx + (e.key === 'ArrowRight' ? 1 : -1) + wkBtns.length) % wkBtns.length;
+          wkBtns[nextIdx].focus();
+          activateWorkerPanel(wkBtns[nextIdx].dataset.wk);
+        } else if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          activateWorkerPanel(btn.dataset.wk);
+        }
       });
     });
     ['wkSalary','wkMonthly','wkYears','wkReturn'].forEach(id => $(id)?.addEventListener('input', calcWorkerIsa));
@@ -6000,7 +5938,16 @@ html[data-theme='light'] .ib-ox-btn, html[data-theme='light'] .ib-vote-btn { bac
         if (pTab) initTab = pTab;
         else if (location.hash && hashMap[location.hash]) initTab = hashMap[location.hash];
       } catch(_e) {}
-      switchTab(initTab, false);
+      switchTab(initTab, false, false);
+
+      window.addEventListener('popstate', (ev) => {
+        let nextTab = (ev.state && ev.state.tab) || '';
+        if (!nextTab) {
+          try { nextTab = new URLSearchParams(location.search).get('tab') || ''; } catch (_e) {}
+        }
+        if (!nextTab && location.hash && hashMap[location.hash]) nextTab = hashMap[location.hash];
+        switchTab(nextTab || 'tab-temp', false, false);
+      });
 
       // Redraw legacy gauges when details fold opens
       document.querySelector('details.legacy-fold')?.addEventListener('toggle', (e) => {
@@ -6317,6 +6264,8 @@ html[data-theme='light'] .ib-ox-btn, html[data-theme='light'] .ib-vote-btn { bac
       if (wrap && bar) {
         const subs = V9_SUBS[tabId];
         if (subs) {
+          const activeHero = document.querySelector('#' + tabId + ' > .v103-hub-hero');
+          if (activeHero) activeHero.insertAdjacentElement('afterend', wrap);
           wrap.style.display = 'block';
           bar.innerHTML = subs.map(s => `<button type="button" class="sub-pill ${s.id === tabId ? 'active' : ''}" data-subtab="${s.id}">${s.label}</button>`).join('');
           bar.querySelectorAll('.sub-pill').forEach(b => b.addEventListener('click', () => goV9Tab(b.dataset.subtab)));
@@ -6326,10 +6275,15 @@ html[data-theme='light'] .ib-ox-btn, html[data-theme='light'] .ib-vote-btn { bac
       }
     }
 
+    window.syncV9Nav = syncV9Nav;
     function goV9Tab(tabId) {
-      if (window.switchTab) window.switchTab(tabId, false);
+      if (window.switchTab) window.switchTab(tabId, true, true);
       syncV9Nav(tabId);
     }
+    try {
+      const curActive = document.querySelector('.tab-pane.active')?.id;
+      if (curActive) syncV9Nav(curActive);
+    } catch (_e) {}
 
     document.querySelectorAll('.v9-nav-pill').forEach(btn => {
       btn.addEventListener('click', () => goV9Tab(btn.dataset.v9tab));
@@ -6686,6 +6640,16 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
       var menu = item.querySelector('.v9-dd-menu');
       var pill = item.querySelector('.v9-nav-pill');
       if (!menu || !pill) return;
+      var closeTimer = null;
+      item.addEventListener('mouseenter', function(){
+        if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+        document.querySelectorAll('.v9-nav-item.open').forEach(function(el){ if (el !== item) el.classList.remove('open'); });
+        item.classList.add('open');
+      });
+      item.addEventListener('mouseleave', function(){
+        if (closeTimer) clearTimeout(closeTimer);
+        closeTimer = setTimeout(function(){ item.classList.remove('open'); }, 180);
+      });
       pill.addEventListener('click', function(e){
         var isOpen = item.classList.contains('open');
         document.querySelectorAll('.v9-nav-item.open').forEach(function(el){ el.classList.remove('open'); });
@@ -6897,7 +6861,12 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
     if (gTempLbl) {
       const missCnt = 5 - validScores.length;
       const baseLbl = score == null ? '수집 대기' : (score < 25 ? '매우 차가움' : score < 45 ? '차가움 (분할 관찰)' : score <= 60 ? '적정 중립' : score < 78 ? '따뜻함 (주의)' : '과열 구간');
-      gTempLbl.textContent = score == null ? '수집 대기' : `${baseLbl} · v10 유효 ${validScores.length}/5${missCnt > 0 ? ' (결측 ' + missCnt + ')' : ''}`;
+      const eqW = validScores.length > 0 ? (100 / validScores.length).toFixed(1) : '0.0';
+      gTempLbl.textContent = score == null
+        ? '수집 대기'
+        : (missCnt > 0
+            ? `${baseLbl} · 유효 ${validScores.length}/5 균등 가중(각 ${eqW}%, 결측 ${missCnt}개 제외)`
+            : `${baseLbl} · v10 유효 5/5 균등 가중(각 20.0%)`);
     }
     const gTempChips = document.getElementById('gTempChips');
     if (gTempChips) {
@@ -7274,7 +7243,21 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
       spEl.textContent = sp != null ? `${sp >= 0 ? '+' : ''}${(sp * 100).toFixed(0)}bp` : '-';
       spEl.style.color = sp == null ? '#94a3b8' : (sp < 0 ? '#e05263' : '#5eead4');
     }
-    setT('v10YcBadge', sp == null ? '2년물 수집 대기' : (sp < 0 ? '장단기 역전 (침체 경계)' : '정상 우상향 (+구간)'));
+    setT('v10YcBadge', sp == null ? '2년물 미수신 · 해석 보류' : (sp < 0 ? '장단기 역전 (침체 경계)' : '정상 우상향 (+구간)'));
+    const fedNoteEl = document.getElementById('v10FedNote');
+    if (fedNoteEl) {
+      const asOf = L.date || (D && D.meta && D.meta.latest_date) || '기준일 미상';
+      if (t2 == null || sp == null) {
+        fedNoteEl.dataset.guardState = 'held';
+        fedNoteEl.innerHTML = `<span style="color:#fbbf24;font-weight:700;">해석 보류 (기준일 ${asOf})</span> · 미국 2년물(US2Y) 데이터 미수신으로 장단기 금리차(10Y-2Y) 해석을 표시하지 않습니다. 수신 완료된 미국 10년물(${t10 != null ? t10.toFixed(2) + '%' : '-'}) 및 타 지표 카드만 정상 표시됩니다.`;
+      } else if (sp < 0) {
+        fedNoteEl.dataset.guardState = 'inverted';
+        fedNoteEl.textContent = `기준일 ${asOf} · 장단기 금리차 역전(${(sp * 100).toFixed(0)}bp) 구간입니다. 과거 경기 둔화 선행 신호로 활용되어 고용·실업률 추이를 함께 점검해야 합니다.`;
+      } else {
+        fedNoteEl.dataset.guardState = 'normal';
+        fedNoteEl.textContent = `기준일 ${asOf} · 장단기 금리차 정상 우상향(+${(sp * 100).toFixed(0)}bp) 구간입니다. 금리차 정상화 이후 실물 경기 지표(고용·실업률) 확인이 핵심입니다.`;
+      }
+    }
 
     const secGrid = document.getElementById('v10SectorGrid');
     if (secGrid) {
@@ -7408,7 +7391,7 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
   // 8) Dedicated Deep ETF Comparison Engine (Max 4 ETFs, Fee + Tax + FX Cumulative Curve + TOP 5 Holdings)
   const ETF_DB = {
     QQQM: { name: 'QQQM (미국 나스닥100)', market: 'US', fee: 0.15, div: 0.62, cagr: 14.8, mdd: -32.6, top5: 'AAPL · NVDA · MSFT · AMZN · AVGO', col: '#5b8def' },
-    QQQ: { name: 'QQQ (미국 나스닥100)', market: 'US', fee: 0.20, div: 0.58, cagr: 14.7, mdd: -32.6, top5: 'AAPL · NVDA · MSFT · AMZN · AVGO', col: '#818cf8' },
+    QQQ: { name: 'QQQ (미국 나스닥100)', market: 'US', fee: 0.18, div: 0.58, cagr: 14.7, mdd: -32.6, top5: 'AAPL · NVDA · MSFT · AMZN · AVGO', col: '#818cf8' },
     VOO: { name: 'VOO (미국 S&P500)', market: 'US', fee: 0.03, div: 1.28, cagr: 12.1, mdd: -24.5, top5: 'AAPL · NVDA · MSFT · AMZN · META', col: '#5eead4' },
     SPY: { name: 'SPY (미국 S&P500)', market: 'US', fee: 0.0945, div: 1.22, cagr: 12.0, mdd: -24.5, top5: 'AAPL · NVDA · MSFT · AMZN · META', col: '#38bdf8' },
     SCHD: { name: 'SCHD (미국 배당다우존스)', market: 'US', fee: 0.06, div: 3.65, cagr: 10.4, mdd: -18.2, top5: 'BLK · CSCO · HD · BMY · CVX', col: '#f59e0b' },
