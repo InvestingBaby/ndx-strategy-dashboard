@@ -81,6 +81,15 @@ th { background:#0a0f16; color:var(--muted); font-size:12px; font-weight:700; }
   .v9-dd-sub{font-size:11px;color:#64748b;white-space:nowrap}
 
 </style>
+<style id="v10-5-sub-mobile">
+html, body { max-width: 100%; overflow-x: clip; }
+@media (max-width: 768px) {
+  .v9-nav-bar { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 8px !important; padding: 8px 10px !important; }
+  .v9-nav-bar::-webkit-scrollbar { display: none; }
+  .v9-nav-item { flex: 0 0 auto !important; }
+  .v9-nav-pill { white-space: nowrap !important; padding: 7px 12px !important; font-size: 12.5px !important; }
+}
+</style>
 </head>
 <body>
   <header class="v9-hdr">
@@ -169,7 +178,7 @@ th { background:#0a0f16; color:var(--muted); font-size:12px; font-weight:700; }
     </section>
 
     <div class="foot-note">
-      <b>기준 출처:</b> 고용보험법 · 2026년 최저임금 시급 10,320원(1일 8시간 기준 하한액 80% = 66,048원, 상한액 66,000원 기준 참고)<br />
+      <b>기준 출처:</b> 고용보험법 · 2026년 1일 8시간 기준 상한액 68,100원 · 하한액 66,048원(최저임금 시급 10,320원 × 8시간 × 80%)<br />
       ※ 본 계산기는 100% 브라우저 로컬에서 동작하며 입력 정보는 서버에 저장되지 않습니다. 법령·세율·금융사 조건에 따라 실제 금액과 차이가 있을 수 있으며, 순수 정보 제공·시뮬레이션 목적(투자·세무 자문 아님)으로만 참고해 주세요.
     </div>
   </main>
@@ -189,9 +198,9 @@ th { background:#0a0f16; color:var(--muted); font-size:12px; font-weight:700; }
       
           const avgm = Math.max(100, val('avg3m')), age = Math.max(18, val('age')), yrs = Math.max(0.5, val('insYrs'));
           const daily60 = Math.round((avgm * 10000 / 30) * 0.6);
-          const minDaily = 66048; // 2026 최저임금 10320 * 8 * 0.8
-          const maxDaily = 66048; // 하한액이 상한액(66,000)을 상회 시 하한액 적용 구조 반영
-          const daily = Math.max(minDaily, Math.min(Math.max(maxDaily, minDaily), daily60));
+          const minDaily = 66048; // 2026 최저임금 10,320원 × 8시간 × 80%
+          const maxDaily = 68100; // 2026 1일 구직급여 상한액(8시간 기준)
+          const daily = Math.max(minDaily, Math.min(maxDaily, daily60));
           let days = 120;
           if (yrs < 1) days = 120;
           else if (yrs < 3) days = age >= 50 ? 180 : 150;
@@ -203,7 +212,7 @@ th { background:#0a0f16; color:var(--muted); font-size:12px; font-weight:700; }
           const earlyBonus = Math.round(daily * (days * 0.5) * 0.5);
           return {
             kpis: [
-              { lbl: '1일 구직급여액', val: won(daily), sub: '2026 최저임금 80% 기준 반영', col: '#5eead4' },
+              { lbl: '1일 구직급여액', val: won(daily), sub: '2026 상한 68,100원 · 하한 66,048원 반영', col: '#5eead4' },
               { lbl: '소정급여일수', val: `${days}일`, sub: `약 ${(days / 30).toFixed(1)}개월 수령` },
               { lbl: '총 예상 수령액', val: won(total), sub: `월 환산 약 ${won(monthly)}`, col: '#7aa2d8' },
               { lbl: '조기재취업수당(절반 시)', val: won(earlyBonus), sub: '잔여일수 1/2 이상 남기고 12개월 근속 시' },
