@@ -90,6 +90,7 @@ html, body { max-width: 100%; overflow-x: clip; }
   .v9-nav-pill { white-space: nowrap !important; padding: 7px 12px !important; font-size: 12.5px !important; }
 }
 </style>
+  <meta property="og:image" content="https://investingbaby.com/assets/brand-mark.png" />
 </head>
 <body>
   <header class="v9-hdr">
@@ -199,20 +200,19 @@ html, body { max-width: 100%; overflow-x: clip; }
       
           const p = Math.max(500, val('price')), r = val('rate') / 100 / 12, rm = val('rentM'), opp = val('opp') / 100;
           const acq = Math.round(p * 0.07);
-          const ins5 = 500; // 5년 보험+자동차세 추정
+          const ins5 = 500; // 5년 보험+자동차세 추정 (취득비 acq와 별도 합산, 중복 차감 없음)
           const resale = Math.round(p * 0.45);
-          // 1) 현금 일시불 (기회비용 포함)
+          // 1) 현금 일시불 (취득비(7%) + 5년 보험·세금(500만) + 기회비용 포함)
           const cashOpp = Math.round((p + acq) * (Math.pow(1 + opp, 5) - 1));
           const cashNet = p + acq + ins5 + cashOpp - resale;
-          // 2) 60개월 전액 할부 (0% 무이자 분모 0 방지)
-          const mInst = r <= 0 ? (p / 60) : (p * r * Math.pow(1 + r, 60) / (Math.pow(1 + r, 60) - 1));
-          const instInt = r <= 0 ? 0 : Math.round(mInst * 60 - p);
+          // 2) 60개월 전액 할부
+          const mInst = p * r * Math.pow(1 + r, 60) / (Math.pow(1 + r, 60) - 1);
+          const instInt = Math.round(mInst * 60 - p);
           const instNet = p + acq + ins5 + instInt - resale;
           // 3) 60개월 장기렌트 (인수 안함)
           const rentNet = Math.round(rm * 60);
-          const allFinite = [cashNet, instNet, rentNet].every(Number.isFinite);
-          const best = allFinite ? Math.min(cashNet, instNet, rentNet) : NaN;
-          const bestNm = !allFinite ? '계산 불가' : (best === instNet ? '할부 구매' : (best === cashNet ? '현금 일시불' : '장기렌트'));
+          const best = Math.min(cashNet, instNet, rentNet);
+          const bestNm = best === instNet ? '할부 구매' : (best === cashNet ? '현금 일시불' : '장기렌트');
           return {
             kpis: [
               { lbl: '현금 구매 5년 순비용', val: man(cashNet), sub: `투자 기회비용 ${man(cashOpp)} 포함` },
