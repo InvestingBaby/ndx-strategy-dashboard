@@ -54,7 +54,7 @@ window.IB_MONETIZE = {
     provider: "stibee"
   },
   coupangBanner: {
-    enabled: true, // 애드센스 신청 직전에만 false로 전환
+    enabled: false, // 쿠팡 파트너스 OFF 원칙 준수
     id: 1069414,
     template: "carousel",
     trackingCode: "AF3424710",
@@ -125,12 +125,31 @@ window.IB_MONETIZE = {
   }
 };
 
-window.ibTrack = function(eventName, params) {
+// 안전한 GA4 단일 트래킹(금융 입력값·금액·개인정보 절대 전송 금지 화이트리스트)
+window.ibTrackEvent = function(eventName, payload) {
   try {
-    if (window.gtag && window.IB_MONETIZE && window.IB_MONETIZE.ga4 && window.IB_MONETIZE.ga4.enabled) {
-      window.gtag("event", eventName, params || {});
+    var ALLOWED_KEYS = {
+      tool_slug: 1, target_slug: 1, preset_id: 1, cta_slot: 1, source_page: 1,
+      slot: 1, page: 1, partner: 1, label: 1, category: 1, event_category: 1, event_label: 1
+    };
+    var safe = {};
+    if (payload && typeof payload === "object") {
+      Object.keys(payload).forEach(function(k) {
+        if (ALLOWED_KEYS[k] && typeof payload[k] === "string") {
+          safe[k] = payload[k].slice(0, 64);
+        }
+      });
+    }
+    var fn = (typeof window.gtag === "function") ? window.gtag : (typeof gtag === "function" ? gtag : null);
+    var gaEnabled = !(window.IB_MONETIZE && window.IB_MONETIZE.ga4 && window.IB_MONETIZE.ga4.enabled === false);
+    if (fn && gaEnabled) {
+      fn("event", eventName, safe);
     }
   } catch (_e) {}
+};
+
+window.ibTrack = function(eventName, params) {
+  return window.ibTrackEvent(eventName, params);
 };
 
 // 0) 뉴스레터 비노출 제어 (enabled: false 또는 formAction 빈 값일 때 1스위치 일괄 숨김)
@@ -738,23 +757,7 @@ window.ibTrack = function(eventName, params) {
     if (window.__ibPhase5Booted) return;
     window.__ibPhase5Booted = true;
 
-    // A. 안전한 GA4 5종 이벤트 (금융 입력값·금액·개인정보 절대 전송 금지)
-    var ALLOWED_KEYS = { tool_slug: 1, target_slug: 1, preset_id: 1, cta_slot: 1, source_page: 1 };
-    window.ibTrackEvent = function(eventName, payload) {
-      try {
-        var safe = {};
-        if (payload && typeof payload === "object") {
-          Object.keys(payload).forEach(function(k) {
-            if (ALLOWED_KEYS[k] && typeof payload[k] === "string") {
-              safe[k] = payload[k].slice(0, 64);
-            }
-          });
-        }
-        if (typeof gtag === "function") {
-          gtag("event", eventName, safe);
-        }
-      } catch (_e) {}
-    };
+    // A. GA4 단일 트래킹은 상단 window.ibTrackEvent / window.ibTrack 화이트리스트 공용 사용
 
     var rawPath = (window.location.pathname || "/").replace(/index\.html$/i, "");
     if (!rawPath.endsWith("/")) rawPath += "/";
@@ -932,12 +935,16 @@ window.ibTrack = function(eventName, params) {
             btn.style.cssText = "padding:5px 10px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.32);color:#e0f2fe;font-size:11.5px;font-weight:700;cursor:pointer;min-height:30px;";
             btn.addEventListener("click", function() {
               window.__ibPresetTriggered = true;
-              Object.keys(pr.vals).forEach(function(id) {
-                var el = document.getElementById(id);
-                if (el) { el.value = String(pr.vals[id]); el.dispatchEvent(new Event("input", { bubbles: true })); }
-              });
-              if (typeof window.runCalc === "function") window.runCalc();
-              else if (typeof window.runSchd === "function") window.runSchd();
+              try {
+                Object.keys(pr.vals).forEach(function(id) {
+                  var el = document.getElementById(id);
+                  if (el) { el.value = String(pr.vals[id]); el.dispatchEvent(new Event("input", { bubbles: true })); }
+                });
+                if (typeof window.runCalc === "function") window.runCalc();
+                else if (typeof window.runSchd === "function") window.runSchd();
+              } finally {
+                window.__ibPresetTriggered = false;
+              }
               window.ibTrackEvent("example_preset_click", { tool_slug: slug, preset_id: pr.id });
             });
             pbar.appendChild(btn);
