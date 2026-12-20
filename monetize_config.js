@@ -30,14 +30,23 @@ window.IB_MONETIZE = {
     enabled: true,
     measurementId: "G-LLL58NH3H5"
   },
+  contactEmail: "hayoun3332@gmail.com",
   adsense: {
-    enabled: false, // 애드센스 승인 완료 후 true + client/slots 입력 시 [슬롯 1]/[슬롯 2] 수동 슬롯 자동 활성화
+    enabled: false, // 애드센스 승인 완료 후 true + client/slots 입력 시 결과 하단·와이드 하단·닫기 가능한 바닥 스티키 자동 활성화
     client: "ca-pub-XXXXXXXXXXXXXXXX",
+    stickyEnabled: true, // 환산주스탯식 ✕ 닫기 가능한 바닥 고정 앵커 배너
     slots: {
       top: "1111111111",
       inContent: "2222222222",
-      footer: "3333333333"
+      footer: "3333333333",
+      wideFooter: "4444444444",
+      stickyBottom: "5555555555"
     }
+  },
+  adfit: {
+    enabled: false, // 카카오 애드핏(adfit.kakao.com) 승인 후 DAN-xxxx 광고단위 ID 입력 + true 전환 시 즉시 활성화
+    unitWide: "",   // PC 728x90 또는 970x250 광고단위 ID
+    unitMobile: ""  // 모바일 320x100 광고단위 ID
   },
   newsletter: {
     enabled: false, // 스티비(Stibee)/메일리 폼 URL 연결 시 true로 전환하면 전 페이지 즉시 재노출
@@ -388,6 +397,8 @@ window.ibTrack = function(eventName, params) {
           '<a href="/about/" style="color:#cbd5e1;text-decoration:none;">소개</a>' +
           '<span style="color:#334155;">·</span>' +
           '<a href="/privacy.html" style="color:#94a3b8;text-decoration:none;">개인정보처리방침</a>' +
+          '<span style="color:#334155;">·</span>' +
+          '<a href="mailto:' + (cfg.contactEmail || "hayoun3332@gmail.com") + '?subject=%5B%EC%9E%AC%ED%85%8C%ED%81%AC%EB%B2%A0%EC%9D%B4%EB%B9%84%5D%20%EA%B4%91%EA%B3%A0%C2%B7%EC%A0%9C%ED%9C%B4%20%EB%AC%B8%EC%9D%98" style="color:#38bdf8;text-decoration:none;">광고·제휴 문의</a>' +
         '</div>';
 
       var disc = document.createElement("div");
@@ -512,6 +523,122 @@ window.ibTrack = function(eventName, params) {
       document.addEventListener("DOMContentLoaded", mountSlimTv);
     } else {
       mountSlimTv();
+    }
+  } catch (_e) {}
+})();
+
+// 7) 환산주스탯식 하단 와이드 배너 + ✕ 닫기 가능한 바닥 고정 스티키 배너 (애드센스 / 카카오 애드핏 1스위치 연동)
+(function() {
+  try {
+    if (window.__ibDisplayStackBooted) return;
+    var cfg = window.IB_MONETIZE || {};
+    var p = (window.location.pathname || "").toLowerCase();
+    if (p.indexOf("/links") !== -1 || p.indexOf("/privacy") !== -1 || p.indexOf("/about") !== -1) return;
+
+    var ads = cfg.adsense || {};
+    var useAds = Boolean(ads.enabled && ads.client && String(ads.client).indexOf("XXXX") === -1);
+    var af = cfg.adfit || {};
+    var useAdfit = Boolean(!useAds && af.enabled && (af.unitWide || af.unitMobile));
+    if (!useAds && !useAdfit) return;
+    window.__ibDisplayStackBooted = true;
+
+    function mountDisplayStack() {
+      var footer = document.querySelector("footer") || document.querySelector(".foot-note");
+      var parent = (footer && footer.parentNode) ? footer.parentNode : document.body;
+
+      // (A) 푸터 직전 와이드 가로 배너 (970x250 / 728x90)
+      if (!document.getElementById("ibWideFooterAd")) {
+        var wide = document.createElement("section");
+        wide.id = "ibWideFooterAd";
+        wide.setAttribute("aria-label", "하단 디스플레이 광고");
+        wide.style.cssText = "max-width:970px;margin:24px auto 14px;padding:8px;min-height:106px;background:#0d1424;border:1px solid rgba(148,163,184,0.14);border-radius:14px;text-align:center;box-sizing:border-box;overflow:hidden;";
+        if (useAds && ads.slots && ads.slots.wideFooter) {
+          wide.innerHTML = '<ins class="adsbygoogle" style="display:block;min-height:90px;" data-ad-client="' + ads.client + '" data-ad-slot="' + ads.slots.wideFooter + '" data-ad-format="horizontal" data-full-width-responsive="true"></ins>';
+        } else if (useAdfit) {
+          var isMob = (window.innerWidth || 1024) < 768;
+          var unit = (isMob && af.unitMobile) ? af.unitMobile : (af.unitWide || af.unitMobile);
+          var w = isMob ? "320" : "728";
+          var h = isMob ? "100" : "90";
+          wide.innerHTML = '<ins class="kakao_ad_area" style="display:none;" data-ad-unit="' + unit + '" data-ad-width="' + w + '" data-ad-height="' + h + '"></ins>';
+        }
+        if (footer && footer.parentNode) {
+          parent.insertBefore(wide, footer);
+        } else {
+          parent.appendChild(wide);
+        }
+        if (useAds && window.adsbygoogle) {
+          try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (_e) {}
+        }
+        if (useAdfit && !document.getElementById("ibKakaoAdfitJs")) {
+          var ks = document.createElement("script");
+          ks.id = "ibKakaoAdfitJs";
+          ks.async = true;
+          ks.src = "https://t1.daumcdn.net/kas/static/ba.min.js";
+          document.body.appendChild(ks);
+        }
+      }
+
+      // (B) 화면 바닥 고정 스티키 배너 (✕ 닫기 버튼 포함, 닫으면 현재 세션 동안 숨김)
+      if (useAds && ads.stickyEnabled && ads.slots && ads.slots.stickyBottom) {
+        try { if (sessionStorage.getItem("ibStickyClosed") === "1") return; } catch (_e) {}
+        if (document.getElementById("ibStickyAnchorBar")) return;
+        var st = document.createElement("div");
+        st.id = "ibStickyAnchorBar";
+        st.style.cssText = "position:fixed;left:0;right:0;bottom:0;z-index:9990;background:rgba(8,13,24,0.95);border-top:1px solid rgba(148,163,184,0.22);padding:6px 40px 6px 10px;display:flex;align-items:center;justify-content:center;min-height:60px;box-sizing:border-box;backdrop-filter:blur(8px);";
+        st.innerHTML =
+          '<div style="width:100%;max-width:728px;min-height:50px;display:flex;align-items:center;justify-content:center;overflow:hidden;">' +
+            '<ins class="adsbygoogle" style="display:inline-block;width:100%;max-width:728px;height:60px;" data-ad-client="' + ads.client + '" data-ad-slot="' + ads.slots.stickyBottom + '"></ins>' +
+          '</div>' +
+          '<button type="button" id="ibStickyCloseBtn" aria-label="하단 배너 닫기" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:8px;border:1px solid rgba(148,163,184,0.3);background:#1e293b;color:#e2e8f0;font-size:14px;cursor:pointer;line-height:1;">✕</button>';
+        document.body.appendChild(st);
+        document.body.style.paddingBottom = "76px";
+        var cbBtn = document.getElementById("ibStickyCloseBtn");
+        if (cbBtn) {
+          cbBtn.addEventListener("click", function() {
+            st.remove();
+            document.body.style.paddingBottom = "";
+            try { sessionStorage.setItem("ibStickyClosed", "1"); } catch (_e) {}
+          });
+        }
+        if (window.adsbygoogle) {
+          try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (_e) {}
+        }
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", mountDisplayStack);
+    } else {
+      mountDisplayStack();
+    }
+  } catch (_e) {}
+})();
+
+// 8) 전 페이지 우측 하단 깔끔한 ^ TOP 맨 위로 플로팅 버튼
+(function() {
+  try {
+    if (window.__ibTopBtnBooted) return;
+    window.__ibTopBtnBooted = true;
+    function mountTopBtn() {
+      if (document.getElementById("ibScrollTopBtn")) return;
+      var btn = document.createElement("button");
+      btn.id = "ibScrollTopBtn";
+      btn.type = "button";
+      btn.setAttribute("aria-label", "맨 위로 이동");
+      btn.innerHTML = '<span style="font-size:13px;line-height:1;">▲</span><span style="font-size:9.5px;font-weight:800;letter-spacing:.03em;margin-top:2px;">TOP</span>';
+      btn.style.cssText = "position:fixed;right:16px;bottom:22px;z-index:9980;width:44px;height:44px;border-radius:999px;border:1px solid rgba(148,163,184,0.28);background:rgba(15,23,42,0.9);color:#e2e8f0;display:none;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,0.4);backdrop-filter:blur(6px);transition:opacity .2s;";
+      btn.addEventListener("click", function() {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      document.body.appendChild(btn);
+      window.addEventListener("scroll", function() {
+        btn.style.display = (window.scrollY || document.documentElement.scrollTop || 0) > 260 ? "flex" : "none";
+      }, { passive: true });
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", mountTopBtn);
+    } else {
+      mountTopBtn();
     }
   } catch (_e) {}
 })();
