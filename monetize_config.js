@@ -82,13 +82,13 @@ window.IB_MONETIZE = {
   },
   affiliates: {
     tradingview: {
-      partnerId: "", // TradingView 파트너 승인 후 ID/추천 URL 반영
+      partnerId: "1178037", // TradingView 공식 파트너 ID (2026-10-30 규정 준수: 임베드 위젯 외부 독립 CTA 카드 전용)
       name: "TradingView 실시간 차트 · 지표 알림",
-      badge: "차트 도구 안내",
-      desc: "나스닥100 200일선·이격도·매물대와 종목별 가격 알림을 실시간 차트로 바로 확인해 보세요.",
-      url: "https://kr.tradingview.com/pricing/",
-      cta: "TradingView 차트 살펴보기 →",
-      notice: ""
+      badge: "공식 파트너 · $15 할인",
+      desc: "나스닥100 200일선·이격도·매물대와 가격 알림을 실시간 차트로 확인하세요. 아래 링크로 가입 후 첫 결제 시 $15 할인 쿠폰이 적용됩니다.",
+      url: "https://www.tradingview.com/?aff_id=1178037&source=investingbaby",
+      cta: "TradingView $15 할인 받기 →",
+      notice: "이 링크는 TradingView 공식 파트너 제휴 링크이며, 가입·결제 시 일정 수수료를 제공받습니다."
     },
     seekingalpha: {
       partnerId: "",
