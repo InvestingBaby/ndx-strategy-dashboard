@@ -81,6 +81,16 @@ th { background:#0a0f16; color:var(--muted); font-size:12px; font-weight:700; }
   .v9-dd-sub{font-size:11px;color:#64748b;white-space:nowrap}
 
 </style>
+<style id="v10-5-sub-mobile">
+html, body { max-width: 100%; overflow-x: clip; }
+@media (max-width: 768px) {
+  .v9-nav-bar { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 8px !important; padding: 8px 10px !important; }
+  .v9-nav-bar::-webkit-scrollbar { display: none; }
+  .v9-nav-item { flex: 0 0 auto !important; }
+  .v9-nav-pill { white-space: nowrap !important; padding: 7px 12px !important; font-size: 12.5px !important; }
+}
+</style>
+  <meta property="og:image" content="https://investingbaby.com/assets/brand-mark.png" />
 </head>
 <body>
   <header class="v9-hdr">
@@ -187,21 +197,21 @@ th { background:#0a0f16; color:var(--muted); font-size:12px; font-weight:700; }
     }
     function computeModel() {
       
-          const inv = Math.max(100, val('inv')), v = Math.max(0.2, val('vol')) / 100, d = Math.max(10, val('days'));
-          const pairs = Math.floor(d / 2);
+          const inv = Math.max(100, val('inv')), v = Math.max(0.2, val('vol')) / 100, d = Math.max(1, Math.round(val('days')));
+          const pairs = Math.floor(d / 2), oddDay = d % 2;
           // 1배가 +v, -v/(1+v)로 정확히 제자리(0%) 횡보할 때 2배/3배 결과
           const rUp = v, rDn = -v / (1 + v);
-          const x1 = inv * Math.pow((1 + rUp) * (1 + rDn), pairs);
-          const x2 = inv * Math.pow((1 + 2 * rUp) * (1 + 2 * rDn), pairs);
-          const x3 = inv * Math.pow((1 + 3 * rUp) * (1 + 3 * rDn), pairs);
+          const x1 = inv * Math.pow((1 + rUp) * (1 + rDn), pairs) * (oddDay ? (1 + rUp) : 1);
+          const x2 = inv * Math.pow((1 + 2 * rUp) * (1 + 2 * rDn), pairs) * (oddDay ? (1 + 2 * rUp) : 1);
+          const x3 = inv * Math.pow((1 + 3 * rUp) * (1 + 3 * rDn), pairs) * (oddDay ? (1 + 3 * rUp) : 1);
           return {
             kpis: [
-              { lbl: '1배 지수 (QQQ) 잔액', val: man(Math.round(x1)), sub: '지수 원점 횡보 (0.0%)' },
+              { lbl: '1배 지수 (QQQ) 잔액', val: man(Math.round(x1)), sub: oddDay ? '홀수 거래일(+1일 상승 마감 반영)' : '지수 원점 횡보 (0.0%)' },
               { lbl: '2배 레버리지 (QLD) 잔액', val: man(Math.round(x2)), sub: `음의 복리 ${((x2 / inv - 1) * 100).toFixed(1)}%`, col: '#f59e0b' },
               { lbl: '3배 레버리지 (TQQQ) 잔액', val: man(Math.round(x3)), sub: `음의 복리 ${((x3 / inv - 1) * 100).toFixed(1)}%`, col: '#e05263' },
               { lbl: '3배 순수 변동성 손실액', val: '-' + man(Math.round(inv - x3)), sub: `${d}거래일 일간 ±${val('vol')}% 횡보 시`, col: '#e05263' },
             ],
-            verdict: `기초 지수가 ${d}거래일 동안 일간 ±${val('vol')}% 변동으로 제자리에 머물러도, 3배 레버리지는 일간 리밸런싱 구조 때문에 원금의 ${((1 - x3 / inv) * 100).toFixed(1)}%(${man(Math.round(inv - x3))})가 자연 녹아내립니다.`
+            verdict: oddDay && x3 >= inv ? `홀수 거래일(${d}일, +1일 상승 마감) 효과로 3배 레버리지가 ${man(Math.round(x3))}(+${((x3 / inv - 1) * 100).toFixed(1)}%)이나, 짝수 횡보 구간에서는 일간 리밸런싱 구조로 변동성 손실이 누적됩니다.` : `기초 지수가 ${d}거래일 동안 일간 ±${val('vol')}% 변동으로 제자리에 머물러도, 3배 레버리지는 일간 리밸런싱 구조 때문에 원금의 ${((1 - x3 / inv) * 100).toFixed(1)}%(${man(Math.round(inv - x3))})가 자연 녹아내립니다.`
           };
         
     }
