@@ -206,7 +206,7 @@ html, body { max-width: 100%; overflow-x: clip; }
           const cashOpp = Math.round((p + acq) * (Math.pow(1 + opp, 5) - 1));
           const cashNet = p + acq + ins5 + cashOpp - resale;
           // 2) 60개월 전액 할부
-          const mInst = p * r * Math.pow(1 + r, 60) / (Math.pow(1 + r, 60) - 1);
+          const mInst = r === 0 ? (p / 60) : (p * r * Math.pow(1 + r, 60) / (Math.pow(1 + r, 60) - 1));
           const instInt = Math.round(mInst * 60 - p);
           const instNet = p + acq + ins5 + instInt - resale;
           // 3) 60개월 장기렌트 (인수 안함)
