@@ -161,7 +161,8 @@ html, body { max-width: 100%; overflow-x: clip; }
 <div class="fld"><label for="inp_jRate">전세대출 금리 (%)</label><input id="inp_jRate" type="number" value="3.8" step="0.1" oninput="runCalc()" /></div>
 <div class="fld"><label for="inp_wDep">월세 보증금 (만 원)</label><input id="inp_wDep" type="number" value="5000" step="500" oninput="runCalc()" /></div>
 <div class="fld"><label for="inp_wRent">월세 금액 (만 원)</label><input id="inp_wRent" type="number" value="110" step="5" oninput="runCalc()" /></div>
-<div class="fld"><label for="inp_oppR">여유 보증금 기대 투자수익률 (%)</label><input id="inp_oppR" type="number" value="5.0" step="0.5" oninput="runCalc()" /></div></div>
+<div class="fld"><label for="inp_oppR">여유 보증금 기대 투자수익률 (%)</label><input id="inp_oppR" type="number" value="5.0" step="0.5" oninput="runCalc()" /></div>
+      <div class="field" style="grid-column:1/-1;display:flex;align-items:center;gap:8px;margin-top:4px;"><input type="checkbox" id="inp_wCredit" onchange="runCalc()" style="width:18px;height:18px;accent-color:#38bdf8;" /><label for="inp_wCredit" style="font-size:12.5px;color:#cbd5e1;cursor:pointer;">월세 세액공제 적용 (무주택 세대주 · 총급여 8,000만 원 이하 해당 시)</label></div></div>
       <div class="kpi-grid" id="kpiOut"></div>
       <div class="verdict" id="verdictOut"></div>
     </section>
@@ -204,18 +205,19 @@ html, body { max-width: 100%; overflow-x: clip; }
           const wd = val('wDep'), wr = val('wRent'), opp = val('oppR');
           const jMyCash = Math.max(0, jd - jl);
           const jCostM = Math.round((jl * jr / 100 + jMyCash * opp / 100) / 12);
-          const wCreditM = Math.round(Math.min(1000, wr * 12) * 0.15 / 12);
+          const applyCredit = !!(document.getElementById('inp_wCredit') && document.getElementById('inp_wCredit').checked);
+          const wCreditM = applyCredit ? Math.round(Math.min(1000, wr * 12) * 0.15 / 12) : 0;
           const wCostM = Math.round(wr - wCreditM + (wd * opp / 100) / 12);
           const convRate = jd > wd ? ((wr * 12) / (jd - wd) * 100).toFixed(2) : '0.00';
           const diff = jCostM - wCostM;
           return {
             kpis: [
               { lbl: '전세 실질 월 주거비', val: man(jCostM), sub: `대출이자+자기자본 ${opp}% 기회비용` },
-              { lbl: '월세 실질 월 주거비', val: man(wCostM), sub: `월세공제 약 ${man(wCreditM)}/월 차감 반영` },
+              { lbl: '월세 실질 월 주거비', val: man(wCostM), sub: applyCredit ? `월세공제 약 ${man(wCreditM)}/월 차감 반영` : '월세 세액공제 미적용 (무주택·총급여 8천↓ 시 선택)' },
               { lbl: '적용 전월세 전환율', val: `${convRate}%`, sub: Number(convRate) < 4.5 ? '월세 전환율 낮음(월세 유리)' : '전환율 높음(전세 유리)', col: '#7aa2d8' },
               { lbl: '월간 유리한 선택', val: diff > 0 ? `월세 ${man(diff)} 유리` : `전세 ${man(Math.abs(diff))} 유리`, sub: `2년 누적 약 ${man(Math.abs(diff) * 24)} 차이`, col: '#5eead4' },
             ],
-            verdict: `보증금 투자 기회비용(연 ${opp}%)과 월세 세액공제를 모두 반영하면 ${diff > 0 ? '월세(또는 반전세)' : '전세'}가 월 약 ${man(Math.abs(diff))}(2년 약 ${man(Math.abs(diff) * 24)}) 유리합니다.`
+            verdict: `보증금 투자 기회비용(연 ${opp}%)${applyCredit ? '과 월세 세액공제' : '(월세 세액공제 미적용 기준)'}를 반영하면 ${diff > 0 ? '월세(또는 반전세)' : '전세'}가 월 약 ${man(Math.abs(diff))}(2년 약 ${man(Math.abs(diff) * 24)}) 유리합니다.`
           };
         
     }
