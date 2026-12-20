@@ -706,8 +706,9 @@ window.ibTrack = function(eventName, params) {
       bar.id = "ibRecentToolsBar";
       bar.style.cssText = "max-width:1240px;margin:10px auto 0;padding:8px 14px;border-radius:11px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.22);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:#cbd5e1;";
       var linksHtml = items.map(function(it) {
-        return '<a href="' + it.path + '" style="display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);color:#e0f2fe;text-decoration:none;font-weight:700;min-height:28px;">' +
-          it.title.replace(/[<>&"]/g, "") + ' <span style="font-size:10.5px;opacity:0.7;">(' + it.date.slice(5) + ')</span></a>';
+        return '<a href="' + it.path + '" style="display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:5px 11px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);color:#e0f2fe;text-decoration:none;font-weight:700;min-height:30px;white-space:nowrap;overflow:hidden;">' +
+          '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + it.title.replace(/[<>&"]/g, "") + '</span>' +
+          '<span style="font-size:10.5px;opacity:0.75;white-space:nowrap;flex-shrink:0;">(' + it.date.slice(5) + ')</span></a>';
       }).join("");
       bar.innerHTML =
         '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
