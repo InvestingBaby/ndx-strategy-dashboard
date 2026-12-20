@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>미국 ETF 포트폴리오 백테스트 · CAGR·MDD·샤프 비교기 | 재테크베이비</title>
+  <meta name="description" content="QQQ·SPY·SCHD·SGOV·QLD 등 미국 대표 ETF 조합의 장기 연평균 수익률(CAGR), 최대낙폭(MDD), 샤프지수, 베타를 포트폴리오 A vs B로 무료 비교 시뮬레이션합니다." />
+  <link rel="canonical" href="https://investingbaby.com/portfolio-backtest/" />
+  <meta property="og:title" content="미국 ETF 포트폴리오 백테스트 · CAGR·MDD·샤프 비교기 | 재테크베이비" />
+  <meta property="og:description" content="QQQ·SPY·SCHD·SGOV 등 미국 ETF 비중을 조합해 포트폴리오 A와 B의 수익률과 폭락장 방어력(MDD)을 한눈에 비교합니다." />
+  <meta property="og:url" content="https://investingbaby.com/portfolio-backtest/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://investingbaby.com/assets/brand-mark.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "미국 ETF 포트폴리오 백테스트 · 비교기",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "ko",
+    "url": "https://investingbaby.com/portfolio-backtest/",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "description": "미국 대표 ETF(QQQ·SPY·SCHD·SGOV·QLD) 조합의 예상 CAGR, 최대낙폭(MDD), 샤프지수를 비교하는 무료 포트폴리오 시뮬레이터입니다."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://investingbaby.com/" },
+      { "@type": "ListItem", "position": 2, "name": "계산기 허브", "item": "https://investingbaby.com/calculators/" },
+      { "@type": "ListItem", "position": 3, "name": "미국 ETF 포트폴리오 백테스트", "item": "https://investingbaby.com/portfolio-backtest/" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "QQQ와 SCHD·SGOV를 섞으면 수익률과 최대낙폭(MDD)이 어떻게 달라지나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "성장주 비중이 높은 QQQ 단독 대비 배당가치주(SCHD)나 단기국채(SGOV)를 20~40% 편입하면 상승장 연복리(CAGR)는 소폭 낮아지지만 하락장 최대낙폭(MDD)이 크게 줄어 변동성 대비 수익률(샤프지수)이 개선되는 경향이 있습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "포트폴리오 백테스트 결과를 실제 투자 수익률로 봐도 되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "아니요. 본 도구는 과거 장기 자산군 특성치를 바탕으로 한 가상 시뮬레이션이며 미래 수익을 보장하지 않습니다. 환율 변동, 세금(배당소득세·양도소득세), 매매 수수료 및 리밸런싱 시점에 따라 실제 성과는 달라집니다."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { --bg:#070a0f; --card:#0d1422; --panel:#111b2e; --line:rgba(148,163,184,0.18); --txt:#f8fafc; --muted:#94a3b8; --acc:#38bdf8; --ok:#34d399; --bad:#fb7185; }
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; max-width:100%; overflow-x:clip; background:var(--bg); color:var(--txt); font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; line-height:1.6; }
+    .wrap { max-width:920px; margin:0 auto; padding:20px 16px 48px; }
+    .top-nav { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:18px; padding-bottom:12px; border-bottom:1px solid var(--line); }
+    .top-nav a { color:#cbd5e1; text-decoration:none; font-size:13px; font-weight:700; }
+    .top-nav a.cta { background:#132038; padding:7px 12px; border-radius:999px; color:var(--acc); border:1px solid rgba(56,189,248,0.32); }
+    h1 { font-size:24px; line-height:1.3; margin:0 0 8px; }
+    .lead { font-size:14px; color:var(--muted); margin:0 0 18px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; margin-bottom:16px; }
+    .card h2 { font-size:16.5px; margin:0 0 12px; }
+    .card p { font-size:14px; color:#cbd5e1; margin:0 0 10px; line-height:1.72; }
+    .presets { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px; }
+    .pbtn { padding:6px 11px; border-radius:999px; border:1px solid rgba(56,189,248,0.32); background:rgba(56,189,248,0.1); color:#e0f2fe; font-size:12px; font-weight:700; cursor:pointer; min-height:34px; }
+    .pbtn:hover { background:rgba(56,189,248,0.22); }
+    .cols { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px; }
+    .box { background:#09101d; border:1px solid var(--line); border-radius:12px; padding:12px; }
+    .box h3 { margin:0 0 10px; font-size:14px; color:#e2e8f0; display:flex; justify-content:space-between; }
+    .row { display:grid; grid-template-columns:1fr 90px; align-items:center; gap:8px; margin-bottom:8px; font-size:13px; color:#cbd5e1; }
+    input[type="number"] { width:100%; background:#060a12; border:1px solid rgba(148,163,184,0.28); border-radius:8px; padding:8px 10px; color:#f8fafc; font-size:14px; font-weight:700; text-align:right; }
+    .inp-top { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px; }
+    .inp-top label { display:flex; flex-direction:column; gap:5px; font-size:12.5px; color:var(--muted); font-weight:600; }
+    .kpi-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:10px; margin-bottom:12px; }
+    .kpi { background:#09101d; border:1px solid var(--line); border-radius:11px; padding:10px 12px; }
+    .kl { font-size:11.5px; color:var(--muted); }
+    .kv { font-size:18px; font-weight:800; margin-top:4px; }
+    .ks { font-size:11.5px; color:#94a3b8; margin-top:2px; }
+    .verdict { background:#09101d; border:1px solid rgba(56,189,248,0.28); border-radius:12px; padding:13px 14px; font-size:13.5px; color:#e2e8f0; line-height:1.65; }
+    .rel-links { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; margin-top:10px; }
+    .rel-links a { display:block; padding:12px; border-radius:12px; background:#09101d; border:1px solid var(--line); color:#e2e8f0; text-decoration:none; font-size:13px; font-weight:700; }
+    .rel-links a small { display:block; color:var(--muted); font-weight:500; margin-top:3px; font-size:11.5px; }
+    footer { text-align:center; font-size:12px; color:var(--muted); margin-top:20px; }
+    @media (max-width: 640px) {
+      .cols, .inp-top { grid-template-columns:1fr; }
+      .kpi-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+  <script src="/monetize_config.js" defer></script>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="top-nav">
+      <a href="/">← 미국증시온도 홈</a>
+      <a class="cta" href="/calculators/">전체 계산기 허브 →</a>
+    </nav>
+    <h1>미국 ETF 포트폴리오 백테스트 · CAGR·MDD 비교기</h1>
+    <p class="lead">포트폴리오 A(내 조합)와 포트폴리오 B(비교 조합)의 ETF 비중을 조절해 예상 연복리(CAGR), 폭락장 최대낙폭(MDD), 샤프지수, 최종 자산을 한눈에 비교합니다.</p>
+
+    <section class="card">
+      <div class="presets">
+        <button type="button" class="pbtn" onclick="applyPfPreset('growth')">성장형(QQQ 70 + QLD 30) vs 균형형</button>
+        <button type="button" class="pbtn" onclick="applyPfPreset('dividend')">배당방어(SCHD 60 + SGOV 40) vs QQQ</button>
+        <button type="button" class="pbtn" onclick="applyPfPreset('allweather')">올웨더 Lite vs SPY 100%</button>
+      </div>
+      <div class="inp-top">
+        <label>초기 투자 원금 (만 원)<input id="inp_pfAmt" type="number" value="5000" min="0" step="100" oninput="runCalc()" /></label>
+        <label>투자 기간 (년)<input id="inp_pfYrs" type="number" value="10" min="1" max="30" step="1" oninput="runCalc()" /></label>
+      </div>
+      <div class="cols">
+        <div class="box">
+          <h3><span>포트폴리오 A (내 조합)</span><span id="sumA" style="color:#38bdf8;">합계 100%</span></h3>
+          <div class="row"><span>QQQ (나스닥100)</span><input id="inp_aQqq" type="number" value="50" min="0" max="100" oninput="runCalc()" /></div>
+          <div class="row"><span>SPY (S&amp;P 500)</span><input id="inp_aSpy" type="number" value="30" min="0" max="100" oninput="runCalc()" /></div>
+          <div class="row"><span>SCHD (배당성장)</span><input id="inp_aSchd" type="number" value="10" min="0" max="100" oninput="runCalc()" /></div>
+          <div class="row"><span>SGOV (미국 단기채)</span><input id="inp_aSgov" type="number" value="10" min="0" max="100" oninput="runCalc()" /></div>
+          <div class="row"><span>QLD (나스닥 2배)</span><input id="inp_aQld" type="number" value="0" min="0" max="100" oninput="runCalc()" /></div>
+        </div>
+        <div class="box">
+          <h3><span>포트폴리오 B (비교 조합)</span><span id="sumB" style="color:#34d399;">합계 100%</span></h3>
+          <div class="row"><span>QQQ (나스닥100)</span><input id="inp_bQqq" type="number" value="20" min="0" max="100" oninput="runCalc()" /></div>
+          <div class="row"><span>SPY (S&amp;P 500)</span><input id="inp_bSpy" type="number" value="20" min="0" max="100" oninput="runCalc()" /></div>
+          <div class="row"><span>SCHD (배당성장)</span><input id="inp_bSchd" type="number" value="40" min="0" max="100" oninput="runCalc()" /></div>
+          <div class="row"><span>SGOV (미국 단기채)</span><input id="inp_bSgov" type="number" value="20" min="0" max="100" oninput="runCalc()" /></div>
+          <div class="row"><span>QLD (나스닥 2배)</span><input id="inp_bQld" type="number" value="0" min="0" max="100" oninput="runCalc()" /></div>
+        </div>
+      </div>
+      <div class="kpi-grid" id="kpiOut"></div>
+      <div class="verdict" id="verdictOut"></div>
+    </section>
+
+    <article class="card">
+      <h2>포트폴리오 비교 시 반드시 확인할 3가지 핵심 지표</h2>
+      <p><b>1. CAGR(연평균 복리 수익률)과 MDD(최대낙폭)의 균형:</b> 나스닥100(QQQ)이나 2배 레버리지(QLD) 비중을 높이면 상승장 기대 수익률은 올라가지만, 2022년 같은 금리 급등기에는 -30% ~ -60%대 낙폭을 견뎌야 합니다. 본인이 버틸 수 있는 최대 손실 폭(MDD)을 먼저 정한 뒤 비중을 설계해야 중도 손절을 피할 수 있습니다.</p>
+      <p><b>2. 샤프지수(위험 대비 수익률):</b> 무위험 수익률(단기 국채 금리) 대비 변동성 1단위당 얼마나 효율적으로 수익을 냈는지 보여줍니다. 단기채(SGOV)나 배당가치 ETF(SCHD)를 20~30% 조합하면 단순 수익률보다 샤프지수가 개선되는 경우가 많습니다.</p>
+      <p><b>3. 계좌·세금 최적화 연계:</b> 동일한 미국 ETF 조합이라도 일반 해외직투 계좌(양도세 22% · 250만 원 공제)와 중개형 ISA·연금저축(국내 상장 ETF 과세이연)의 장기 세후 자산 격차가 큽니다.</p>
+      <div class="rel-links">
+        <a href="/nasdaq-backtest/">나스닥100 과거 백테스트 →<small>지금 같은 구간에서 샀을 때 1년·2년 수익률</small></a>
+        <a href="/etf-compare/">QQQ vs QQQM vs 국내 ETF 비교 →<small>총보수 0.03%p 차이 및 계좌별 세후 비교</small></a>
+        <a href="/isa-pension/">ISA · 연금저축 · 직투 절세 비교 →<small>3계좌 세후 최종 자산 시뮬레이션</small></a>
+      </div>
+    </article>
+  </main>
+  <footer>
+    <p>© 재테크베이비 · 과거 자산군 장기 통계치 기반 가상 시뮬레이션이며 미래 수익을 보장하지 않습니다. 투자·세무 자문이 아닙니다.</p>
+  </footer>
+  <script>
+    const ASSETS = {
+      qqq:  { cagr: 14.5, vol: 21.5, mdd: -35.0, beta: 1.18 },
+      spy:  { cagr: 10.5, vol: 15.5, mdd: -24.5, beta: 1.00 },
+      schd: { cagr: 10.0, vol: 13.5, mdd: -21.0, beta: 0.78 },
+      sgov: { cagr:  4.2, vol:  0.8, mdd:  -0.5, beta: 0.02 },
+      qld:  { cagr: 21.5, vol: 43.0, mdd: -64.0, beta: 2.35 }
+    };
+    const RF = 4.0;
+    function g(id) { return Number(document.getElementById('inp_' + id)?.value || 0); }
+    function man(n) {
+      const v = Math.round(n);
+      if (Math.abs(v) >= 10000) {
+        const eok = Math.floor(Math.abs(v) / 10000), rem = Math.abs(v) % 10000;
+        return (v < 0 ? '-' : '') + eok + '억' + (rem ? ' ' + rem.toLocaleString('ko-KR') + '만 원' : ' 원');
+      }
+      return v.toLocaleString('ko-KR') + '만 원';
+    }
+    function calcPf(w, amt, yrs) {
+      const sum = w.qqq + w.spy + w.schd + w.sgov + w.qld;
+      if (sum <= 0) return { sum: 0, cagr: 0, vol: 0, mdd: 0, sharpe: 0, beta: 0, finalAmt: amt };
+      const nw = { qqq: w.qqq/sum, spy: w.spy/sum, schd: w.schd/sum, sgov: w.sgov/sum, qld: w.qld/sum };
+      let cagr = 0, vol = 0, mdd = 0, beta = 0;
+      Object.keys(ASSETS).forEach(k => {
+        cagr += nw[k] * ASSETS[k].cagr;
+        vol  += nw[k] * ASSETS[k].vol;
+        mdd  += nw[k] * ASSETS[k].mdd;
+        beta += nw[k] * ASSETS[k].beta;
+      });
+      // Diversification reduction when mixing uncorrelated SGOV/SCHD with equity
+      const divFactor = (nw.sgov > 0 && (nw.qqq + nw.spy + nw.qld) > 0) ? 0.94 : 1.0;
+      vol = Math.max(0.5, vol * divFactor);
+      mdd = mdd * divFactor;
+      const sharpe = (cagr - RF) / vol;
+      const finalAmt = amt * Math.pow(1 + cagr / 100, yrs);
+      return { sum, cagr, vol, mdd, sharpe, beta, finalAmt };
+    }
+    function runCalc() {
+      const amt = g('pfAmt'), yrs = g('pfYrs');
+      const wA = { qqq: Math.max(0,g('aQqq')), spy: Math.max(0,g('aSpy')), schd: Math.max(0,g('aSchd')), sgov: Math.max(0,g('aSgov')), qld: Math.max(0,g('aQld')) };
+      const wB = { qqq: Math.max(0,g('bQqq')), spy: Math.max(0,g('bSpy')), schd: Math.max(0,g('bSchd')), sgov: Math.max(0,g('bSgov')), qld: Math.max(0,g('bQld')) };
+      const sA = wA.qqq + wA.spy + wA.schd + wA.sgov + wA.qld;
+      const sB = wB.qqq + wB.spy + wB.schd + wB.sgov + wB.qld;
+      document.getElementById('sumA').textContent = '합계 ' + sA + '%';
+      document.getElementById('sumB').textContent = '합계 ' + sB + '%';
+      if (!Number.isFinite(amt) || !Number.isFinite(yrs) || amt < 0 || yrs < 1 || yrs > 30 || sA <= 0 || sB <= 0) {
+        document.getElementById('kpiOut').innerHTML = '';
+        document.getElementById('verdictOut').textContent = '투자 기간(1~30년)과 각 포트폴리오 비중 합계(0% 초과)를 올바르게 입력해 주세요.';
+        return;
+      }
+      const rA = calcPf(wA, amt, yrs), rB = calcPf(wB, amt, yrs);
+      const diffAmt = rA.finalAmt - rB.finalAmt;
+      document.getElementById('kpiOut').innerHTML = [
+        { l: 'A 예상 CAGR / 자산', v: rA.cagr.toFixed(1) + '%', s: yrs + '년 후 ' + man(rA.finalAmt), c: '#38bdf8' },
+        { l: 'B 예상 CAGR / 자산', v: rB.cagr.toFixed(1) + '%', s: yrs + '년 후 ' + man(rB.finalAmt), c: '#34d399' },
+        { l: '예상 최대낙폭 (MDD)', v: 'A ' + rA.mdd.toFixed(1) + '%', s: 'B ' + rB.mdd.toFixed(1) + '% (방어력 비교)', c: '#fb7185' },
+        { l: '샤프지수 (효율성)', v: 'A ' + rA.sharpe.toFixed(2), s: 'B ' + rB.sharpe.toFixed(2) + ' · 베타 ' + rA.beta.toFixed(2) + ' vs ' + rB.beta.toFixed(2), c: '#f8fafc' }
+      ].map(k => `<div class="kpi"><div class="kl">${k.l}</div><div class="kv" style="color:${k.c}">${k.v}</div><div class="ks">${k.s}</div></div>`).join('');
+      const winner = diffAmt >= 0 ? `포트폴리오 A가 ${yrs}년 후 약 ${man(Math.abs(diffAmt))} 더 크지만` : `포트폴리오 B가 ${yrs}년 후 약 ${man(Math.abs(diffAmt))} 더 크지만`;
+      const mddNote = Math.abs(rA.mdd) < Math.abs(rB.mdd) ? `하락장 방어력(MDD)은 A(${rA.mdd.toFixed(1)}%)가 B(${rB.mdd.toFixed(1)}%)보다 우수합니다.` : `하락장 방어력(MDD)은 B(${rB.mdd.toFixed(1)}%)가 A(${rA.mdd.toFixed(1)}%)보다 우수합니다.`;
+      const normNote = (sA !== 100 || sB !== 100) ? ' ※ 합계가 100%가 아닌 경우 입력 비율대로 정규화해 계산했습니다.' : '';
+      document.getElementById('verdictOut').textContent = `세전 가상 시뮬레이션 기준 ${winner}, ${mddNote}${normNote}`;
+    }
+    function applyPfPreset(type) {
+      const map = {
+        growth:     { aQqq:70, aSpy:0,  aSchd:0,  aSgov:0,  aQld:30, bQqq:35, bSpy:35, bSchd:15, bSgov:15, bQld:0 },
+        dividend:   { aQqq:0,  aSpy:0,  aSchd:60, aSgov:40, aQld:0,  bQqq:100,bSpy:0,  bSchd:0,  bSgov:0,  bQld:0 },
+        allweather: { aQqq:15, aSpy:25, aSchd:20, aSgov:40, aQld:0,  bQqq:0,  bSpy:100,bSchd:0,  bSgov:0,  bQld:0 }
+      }[type];
+      if (!map) return;
+      window.__ibPresetTriggered = true;
+      try {
+        Object.keys(map).forEach(k => {
+          const el = document.getElementById('inp_' + k);
+          if (el) { el.value = String(map[k]); el.dispatchEvent(new Event('input', { bubbles: true })); }
+        });
+        runCalc();
+      } finally {
+        window.__ibPresetTriggered = false;
+      }
+    }
+    runCalc();
+  </script>
+</body>
+</html>
