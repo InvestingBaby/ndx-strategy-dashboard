@@ -1227,13 +1227,48 @@ def validate_market_contract(market: dict, existing: dict) -> dict:
     if valid_cnt < 5:
         issues.append(f"temp_v10_valid={valid_cnt}/5")
 
+    # [A15 P0] 명시적 결측 메타(missing_fields) 및 지수별 기준일(as_of) 생성 (!사이트 P0-5 호환)
+    missing_fields: List[str] = []
+    if len(market.get("m7") or []) < 7:
+        missing_fields.append("m7")
+    if len(market.get("sectors") or []) < 11:
+        missing_fields.append("sectors")
+    if L.get("spx_disp200") is None:
+        missing_fields.append("spx_disp200")
+    if len(market.get("spx_series") or []) < 200:
+        missing_fields.append("spx_series")
+    if V.get("spx_fpe_forward") is None:
+        missing_fields.append("spx_fpe_forward")
+    if L.get("t2") is None:
+        missing_fields.append("t2")
+    if L.get("spread_10_2") is None:
+        missing_fields.append("spread_10_2")
+
+    spx_ser = market.get("spx_series") or []
+    ndx_ser = market.get("series") or market.get("ndx_series") or []
+    spx_last_dt = (spx_ser[-1].get("date") or spx_ser[-1].get("d")) if spx_ser and isinstance(spx_ser[-1], dict) else None
+    ndx_last_dt = (ndx_ser[-1].get("date") or ndx_ser[-1].get("d")) if ndx_ser and isinstance(ndx_ser[-1], dict) else L.get("date")
+    as_of_map = {
+        "overall": L.get("date") or market.get("updated_at") or "",
+        "ndx": ndx_last_dt or L.get("date") or "",
+        "spx": spx_last_dt or "",
+        "t2": L.get("t2_date") or L.get("date") or "",
+        "spx_fpe_source": V.get("spx_fpe_source") or "",
+    }
+    market["missing_fields"] = missing_fields
+    market["as_of"] = as_of_map
+
     report = {
-        "ok": len(issues) == 0,
+        "ok": len(issues) == 0 and len(missing_fields) == 0,
         "v10_valid_components": valid_cnt,
         "m7_count": len(market.get("m7") or []),
         "sectors_count": len(market.get("sectors") or []),
+        "spx_series_count": len(spx_ser),
+        "missing_fields": missing_fields,
+        "as_of": as_of_map,
         "issues": issues,
     }
+    market["contract_report"] = report
     market.setdefault("meta", {})["contract_v10"] = report
     if issues:
         log(f"[CONTRACT WARN] v10 issues: {', '.join(issues)}")
