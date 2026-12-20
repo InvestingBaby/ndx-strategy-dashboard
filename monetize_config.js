@@ -246,26 +246,14 @@ window.ibTrack = function(eventName, params) {
 
       var wrap = document.createElement("section");
       wrap.id = "ibCoupangDynamicWrap";
-      wrap.setAttribute("aria-label", "쿠팡 파트너스 추천 상품");
-      wrap.style.cssText = "max-width:740px;margin:28px auto 16px;padding:14px 16px 12px;background:#111827;border:1px solid rgba(148,163,184,0.18);border-radius:16px;text-align:center;box-sizing:border-box;overflow:hidden;";
-
-      var head = document.createElement("div");
-      head.style.cssText = "display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;padding:0 2px;";
-      head.innerHTML =
-        '<span style="font-size:11px;font-weight:700;letter-spacing:.03em;color:#94a3b8;background:rgba(148,163,184,0.12);padding:2px 9px;border-radius:999px;">AD · 쿠팡 파트너스 추천</span>' +
-        '<span style="font-size:11px;color:#64748b;">관심 기반 상품 추천</span>';
+      wrap.setAttribute("aria-label", "추천 상품 배너");
+      wrap.style.cssText = "max-width:740px;margin:28px auto 16px;padding:10px;background:#111827;border:1px solid rgba(148,163,184,0.16);border-radius:14px;text-align:center;box-sizing:border-box;overflow:hidden;";
 
       var slot = document.createElement("div");
       slot.id = "ibCoupangBannerSlot";
-      slot.style.cssText = "min-height:156px;display:flex;justify-content:center;align-items:center;overflow:hidden;border-radius:10px;background:#0b1120;";
+      slot.style.cssText = "min-height:150px;display:flex;justify-content:center;align-items:center;overflow:hidden;border-radius:10px;background:#0b1120;";
 
-      var note = document.createElement("p");
-      note.style.cssText = "margin:10px 0 0;font-size:11.5px;color:#94a3b8;line-height:1.45;";
-      note.textContent = cb.notice || "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.";
-
-      wrap.appendChild(head);
       wrap.appendChild(slot);
-      wrap.appendChild(note);
       if (anchor.before) {
         anchor.parent.insertBefore(wrap, anchor.before);
       } else {
@@ -343,18 +331,26 @@ window.ibTrack = function(eventName, params) {
           '<a href="/privacy.html" style="color:#94a3b8;text-decoration:none;">개인정보처리방침</a>' +
         '</div>';
 
+      var disc = document.createElement("div");
+      disc.id = "ibAffiliateMicroNotice";
+      disc.style.cssText = "max-width:740px;margin:4px auto 10px;text-align:center;font-size:10px;color:rgba(148,163,184,0.42);line-height:1.4;";
+      disc.textContent = (cfg.coupangBanner && cfg.coupangBanner.notice) || "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.";
+
       var footer = document.querySelector("footer");
       if (footer) {
         footer.insertBefore(bar, footer.firstChild);
+        footer.appendChild(disc);
         return;
       }
       var footNote = document.querySelector(".foot-note");
       if (footNote && footNote.parentNode) {
         footNote.parentNode.insertBefore(bar, footNote.nextSibling);
+        bar.parentNode.insertBefore(disc, bar.nextSibling);
         return;
       }
       var main = document.querySelector("main") || document.querySelector(".wrap") || document.body;
       main.appendChild(bar);
+      main.appendChild(disc);
     }
 
     if (document.readyState === "loading") {
