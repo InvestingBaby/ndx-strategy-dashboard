@@ -209,7 +209,7 @@ html, body { max-width: 100%; overflow-x: clip; }
               { lbl: '1배 지수 (QQQ) 잔액', val: man(Math.round(x1)), sub: oddDay ? '홀수 거래일(+1일 상승 마감 반영)' : '지수 원점 횡보 (0.0%)' },
               { lbl: '2배 레버리지 (QLD) 잔액', val: man(Math.round(x2)), sub: `음의 복리 ${((x2 / inv - 1) * 100).toFixed(1)}%`, col: '#f59e0b' },
               { lbl: '3배 레버리지 (TQQQ) 잔액', val: man(Math.round(x3)), sub: `음의 복리 ${((x3 / inv - 1) * 100).toFixed(1)}%`, col: '#e05263' },
-              { lbl: '3배 순수 변동성 손실액', val: '-' + man(Math.round(inv - x3)), sub: `${d}거래일 일간 ±${val('vol')}% 횡보 시`, col: '#e05263' },
+              { lbl: x3 >= inv ? '3배 홀수일 마감 손익' : '3배 순수 변동성 손실액', val: x3 >= inv ? '+' + man(Math.round(x3 - inv)) : '-' + man(Math.round(inv - x3)), sub: `${d}거래일 일간 ±${val('vol')}% 횡보 시`, col: x3 >= inv ? '#5eead4' : '#e05263' },
             ],
             verdict: oddDay && x3 >= inv ? `홀수 거래일(${d}일, +1일 상승 마감) 효과로 3배 레버리지가 ${man(Math.round(x3))}(+${((x3 / inv - 1) * 100).toFixed(1)}%)이나, 짝수 횡보 구간에서는 일간 리밸런싱 구조로 변동성 손실이 누적됩니다.` : `기초 지수가 ${d}거래일 동안 일간 ±${val('vol')}% 변동으로 제자리에 머물러도, 3배 레버리지는 일간 리밸런싱 구조 때문에 원금의 ${((1 - x3 / inv) * 100).toFixed(1)}%(${man(Math.round(inv - x3))})가 자연 녹아내립니다.`
           };
