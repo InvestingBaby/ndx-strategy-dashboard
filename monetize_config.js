@@ -474,3 +474,44 @@ window.ibTrack = function(eventName, params) {
     }
   } catch (_e) {}
 })();
+
+// 6) 메인 홈 '추세·차트' 탭(#tab-chart) 하단 슬림 TradingView 1줄 바
+(function() {
+  try {
+    if (window.__ibHomeTvBarBooted) return;
+    var cfg = window.IB_MONETIZE || {};
+    var tv = cfg.affiliates && cfg.affiliates.tradingview;
+    if (!tv || !tv.url) return;
+    var p = (window.location.pathname || "/").toLowerCase();
+    if (p !== "/" && p !== "/index.html") return;
+    window.__ibHomeTvBarBooted = true;
+
+    function mountSlimTv() {
+      var tabChart = document.getElementById("tab-chart");
+      if (!tabChart || document.getElementById("ibHomeTvSlimBar")) return;
+      var bar = document.createElement("div");
+      bar.id = "ibHomeTvSlimBar";
+      bar.style.cssText = "margin:14px 0 4px;padding:9px 14px;background:rgba(15,23,42,0.75);border:1px solid rgba(56,189,248,0.22);border-radius:11px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;box-sizing:border-box;";
+      bar.innerHTML =
+        '<div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 220px;">' +
+          '<span style="font-size:10.5px;font-weight:800;color:#38bdf8;background:rgba(56,189,248,0.12);padding:2px 7px;border-radius:999px;white-space:nowrap;">$15 할인</span>' +
+          '<span style="font-size:12.5px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">실시간 200일선·매물대·가격 알림은 <b>TradingView</b>에서 바로 설정</span>' +
+        '</div>' +
+        '<div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">' +
+          '<span style="font-size:10px;color:rgba(148,163,184,0.5);">제휴 링크</span>' +
+          '<a href="' + tv.url + '" target="_blank" rel="noopener sponsored nofollow" ' +
+             'onclick=\"if(window.ibTrack)window.ibTrack(\'slot_cta_click\',{slot:\'home_chart_tv_slim\',page:\'/\'});\" ' +
+             'style="display:inline-flex;align-items:center;padding:6px 12px;border-radius:8px;background:#38bdf8;color:#061018;font-size:12px;font-weight:800;text-decoration:none;white-space:nowrap;">' +
+            '할인 받고 열기 →' +
+          '</a>' +
+        '</div>';
+      tabChart.appendChild(bar);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", mountSlimTv);
+    } else {
+      mountSlimTv();
+    }
+  } catch (_e) {}
+})();
