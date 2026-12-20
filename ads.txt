@@ -1,2 +1,1 @@
-# 구글 애드센스 승인 후 pub-XXXXXXXXXXXXXXXX 부분을 본인 게시자 ID로 교체하세요.
-google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+google.com, pub-4059561725095326, DIRECT, f08c47fec0942fa0
