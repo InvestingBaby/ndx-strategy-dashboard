@@ -81,6 +81,15 @@ th { background:#0a0f16; color:var(--muted); font-size:12px; font-weight:700; }
   .v9-dd-sub{font-size:11px;color:#64748b;white-space:nowrap}
 
 </style>
+<style id="v10-5-sub-mobile">
+html, body { max-width: 100%; overflow-x: clip; }
+@media (max-width: 768px) {
+  .v9-nav-bar { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 8px !important; padding: 8px 10px !important; }
+  .v9-nav-bar::-webkit-scrollbar { display: none; }
+  .v9-nav-item { flex: 0 0 auto !important; }
+  .v9-nav-pill { white-space: nowrap !important; padding: 7px 12px !important; font-size: 12.5px !important; }
+}
+</style>
 </head>
 <body>
   <header class="v9-hdr">
@@ -187,11 +196,13 @@ th { background:#0a0f16; color:var(--muted); font-size:12px; font-weight:700; }
     function computeModel() {
       
           const bm = Math.max(30, val('baseM')), life = Math.max(70, Math.min(100, val('life')));
-          const earlyM = Math.round(bm * 0.70); // 60세 개시
-          const delayM = Math.round(bm * 1.36); // 70세 개시
-          const totEarly = earlyM * 12 * Math.max(0, life - 60);
-          const totNorm = bm * 12 * Math.max(0, life - 65);
-          const totDelay = delayM * 12 * Math.max(0, life - 70);
+          const earlyExact = (bm * 70) / 100; // 60세 개시 (부동소수점 오차 방지)
+          const delayExact = (bm * 136) / 100; // 70세 개시 (부동소수점 오차 방지)
+          const earlyM = Math.round(earlyExact + 1e-9);
+          const delayM = Math.round(delayExact + 1e-9);
+          const totEarly = Math.round(earlyExact * 12 * Math.max(0, life - 60));
+          const totNorm = Math.round(bm * 12 * Math.max(0, life - 65));
+          const totDelay = Math.round(delayExact * 12 * Math.max(0, life - 70));
           // 조기 vs 정상 역전 나이: 0.7*(age-60) = 1.0*(age-65) => 0.3*age = 23 => 76.7세
           // 정상 vs 연기 역전 나이: 1.0*(age-65) = 1.36*(age-70) => 0.36*age = 30.2 => 83.9세
           return {
