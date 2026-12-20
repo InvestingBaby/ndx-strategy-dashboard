@@ -1671,6 +1671,19 @@ html.light .v10-sig-light.neutral { color: #334155; }
   .v10-sig-verdict { padding: 10px 11px; }
 }
 
+
+/* Phase 3 (S10): Mobile header compaction & minimum touch target accessibility */
+a.fn-ref, .v9-ghost-btn, .v10-seg button, .v10-sig-chip {
+  min-height: 28px; min-width: 28px;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+@media (max-width: 640px) {
+  .hdr-top { padding: 8px 12px !important; gap: 6px !important; }
+  .v9-nav-bar { padding: 2px 10px 8px !important; gap: 5px !important; }
+  .v9-nav-pill { min-height: 36px; padding: 6px 8px !important; font-size: 12px !important; }
+  .v10-seg button, .v10-sig-chip { min-height: 34px; padding: 5px 10px !important; }
+}
+
 </style>
   <meta name="description" content="오늘의 미국증시온도(공포탐욕·200일선 이격도)와 미국주식 양도세·월배당·ISA 절세 계산기를 무료로 제공하는 재테크베이비 투자 허브입니다." />
   <meta property="og:type" content="website" />
@@ -2173,7 +2186,7 @@ html, body { max-width: 100%; overflow-x: clip; }
           </div>
           <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;padding:12px;background:var(--panel2);">
             <div>
-              <div style="font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:6px;">가격대별 매물대 (POC)</div>
+              <div style="font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:6px;">가격대별 변동폭 집중도 (POC · 고저폭 가중)</div>
               <div id="vpChart" style="width:100%;height:350px;"></div>
             </div>
             <div style="font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px;" id="vpSummary">
@@ -2245,7 +2258,7 @@ html, body { max-width: 100%; overflow-x: clip; }
 
         <div class="v9-feed-card">
           <div class="v9-feed-head">
-            <div class="v9-feed-title"><span class="v9-ico-box sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="m10 9 5 3-5 3V9Z"/></svg></span><span>최신 유튜브 쇼츠</span><span style="font-size:11.5px;font-weight:500;color:var(--faint);">@investingbaby</span></div>
+            <div class="v9-feed-title"><span class="v9-ico-box sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="m10 9 5 3-5 3V9Z"/></svg></span><span>최신 유튜브 쇼츠</span><span style="font-size:11.5px;font-weight:500;color:var(--faint);">@Invest_ing_Baby</span></div>
             <a class="v9-feed-more" href="https://www.youtube.com/@Invest_ing_Baby" target="_blank" rel="noopener">쇼츠 전체 보기 →</a>
           </div>
           <div class="v9-shorts-grid" id="v9ShortsGrid"></div>
@@ -4823,12 +4836,15 @@ html, body { max-width: 100%; overflow-x: clip; }
     function calcPortfolioMetrics(weights) {
       const sum = Object.values(weights).reduce((a, b) => a + b, 0) || 1;
       let cagr = 0, vol = 0, beta = 0, mdd = 0;
+      const activeAssets = ASSETS.filter(a => (weights[a.id] || 0) > 0).length;
+      const divVolFactor = activeAssets > 1 ? 0.92 : 1.0;
+      const divMddFactor = activeAssets > 1 ? 0.94 : 1.0;
       ASSETS.forEach(a => {
         const w = (weights[a.id] || 0) / sum;
         cagr += w * a.cagr;
-        vol += w * a.vol * 0.92; // diversification factor
+        vol += w * a.vol * divVolFactor;
         beta += w * a.beta;
-        mdd += w * a.mdd * 0.94;
+        mdd += w * a.mdd * divMddFactor;
       });
       const sharpe = vol > 0.5 ? (cagr - 4.0) / vol : 0;
       // Generate 60 monthly points with realistic 2022 bear market dip
@@ -4850,7 +4866,7 @@ html, body { max-width: 100%; overflow-x: clip; }
     function updatePortfolioCharts() {
       const mA = calcPortfolioMetrics(pfState.A);
       const mB = calcPortfolioMetrics(pfState.B);
-      $('sumA').textContent = `합계 ${mA.sum}% (자동 정규화)`;
+      $('sumA').textContent = `합계 ${mA.sum}% (가정 기반 예시 시뮬레이션 · 실제 과거 실적 아님)`;
       $('sumB').textContent = `합계 ${mB.sum}% (자동 정규화)`;
 
       $('pfKpis').innerHTML = [
@@ -6226,8 +6242,9 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
   function renderV10GaugesOverride(D) {
     if (!D || !D.latest) return;
     const L = D.latest, P = D.peak_info || {};
-    const dd52 = (P.drawdown_52w_pct != null) ? Number(P.drawdown_52w_pct) : Number(P.drawdown_104w_pct || L.dd104 || -12.6);
-    const clampedDrop = Math.min(0, Math.max(-35, dd52)); // drop-only scale 0% ~ -35%
+    const has52w = P.drawdown_52w_pct != null;
+    const dd52 = has52w ? Number(P.drawdown_52w_pct) : (P.drawdown_104w_pct != null ? Number(P.drawdown_104w_pct) : (L.dd104 != null ? Number(L.dd104) : null));
+    const clampedDrop = dd52 != null ? Math.min(0, Math.max(-35, dd52)) : 0;
     const stage = Number(L.stage || 0);
     const badge = document.getElementById('gDdBreakoutBadge');
     if (badge) {
@@ -6238,24 +6255,25 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
         badge.classList.remove('show');
       }
     }
+    const periodLbl = has52w ? '52주' : '104주';
     const gDdVal = document.getElementById('gDdVal');
-    if (gDdVal) gDdVal.textContent = `${dd52.toFixed(2)}%`;
+    if (gDdVal) gDdVal.textContent = dd52 != null ? `${dd52.toFixed(2)}%` : '수집 대기';
     const gDdLbl = document.getElementById('gDdLbl');
-    if (gDdLbl) gDdLbl.textContent = stage > 0 ? `52주 고점 부근 (돌파 +${stage}단계)` : `52주 고점 대비 ${stage}단계 구간`;
+    if (gDdLbl) gDdLbl.textContent = dd52 == null ? '고점 데이터 수집 대기' : (stage > 0 ? `${periodLbl} 고점 부근 (돌파 +${stage}단계)` : `${periodLbl} 고점 대비 ${stage}단계 구간`);
     const gDdChips = document.getElementById('gDdChips');
     if (gDdChips) {
-      const hi52 = P.high_52w || P.high_104w || 31361;
-      const hi52d = P.high_52w_date || P.high_104w_date || '-';
+      const hiVal = has52w ? P.high_52w : P.high_104w;
+      const hiDate = has52w ? P.high_52w_date : P.high_104w_date;
       gDdChips.innerHTML = `
-        <div class="chip"><span>52주 최고가</span><b>${Math.round(hi52).toLocaleString('ko-KR')}</b></div>
-        <div class="chip"><span>전고점 일자</span><b>${hi52d}</b></div>
-        <div class="chip"><span>현재 낙폭</span><b>${dd52.toFixed(1)}%</b></div>
+        <div class="chip"><span>${periodLbl} 최고가</span><b>${hiVal != null ? Math.round(Number(hiVal)).toLocaleString('ko-KR') : '수집 대기'}</b></div>
+        <div class="chip"><span>전고점 일자</span><b>${hiDate || '-'}</b></div>
+        <div class="chip"><span>현재 낙폭</span><b>${dd52 != null ? dd52.toFixed(1) + '%' : '-'}</b></div>
         <div class="chip"><span>하락 구간</span><b>${stage <= 0 ? (stage + '단계') : '정상(돌파)'}</b></div>
       `;
     }
 
-    // 5-Indicator Composite Temperature (v10)
-    const v10t = D.temperature_v10;
+    // 5-Indicator Composite Temperature (v10 — unified key lookup)
+    const v10t = D.temperature_v10 || D.v10_temperature;
     const fgS = Math.round(Number(L.fg || 30));
     const spxD200S = Math.round(Math.max(0, Math.min(100, 50 + Number(L.spx_disp200 != null ? L.spx_disp200 : L.disp200 || 0) * 3.2)));
     const vixStab = Math.round(Math.max(0, Math.min(100, 100 - (Number(L.vix || 20) - 10) * 3.2)));
@@ -6274,7 +6292,11 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
     const gTempVal = document.getElementById('gTempVal');
     if (gTempVal) gTempVal.textContent = score != null ? `${score}점` : '-';
     const gTempLbl = document.getElementById('gTempLbl');
-    if (gTempLbl) gTempLbl.textContent = score == null ? '수집 대기' : (score < 25 ? '매우 차가움' : score < 45 ? '차가움 (분할 관찰)' : score <= 60 ? '적정 중립' : score < 78 ? '따뜻함 (주의)' : '과열 구간');
+    if (gTempLbl) {
+      const missCnt = 5 - validScores.length;
+      const baseLbl = score == null ? '수집 대기' : (score < 25 ? '매우 차가움' : score < 45 ? '차가움 (분할 관찰)' : score <= 60 ? '적정 중립' : score < 78 ? '따뜻함 (주의)' : '과열 구간');
+      gTempLbl.textContent = score == null ? '수집 대기' : `${baseLbl} · v10 유효 ${validScores.length}/5${missCnt > 0 ? ' (결측 ' + missCnt + ')' : ''}`;
+    }
     const gTempChips = document.getElementById('gTempChips');
     if (gTempChips) {
       gTempChips.innerHTML = comps.map(c =>
@@ -6404,7 +6426,29 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
       }
     }
     const base = getIndexSeries(D, V10.idx);
-    if (!base.length) return;
+    if (!base.length) {
+      ['techChart', 'subOscChart', 'vpChart'].forEach(cid => {
+        const cel = document.getElementById(cid);
+        if (cel && typeof echarts !== 'undefined') {
+          const ci = echarts.getInstanceByDom(cel) || echarts.init(cel);
+          ci.clear();
+          if (cid === 'techChart') {
+            ci.setOption({
+              graphic: [{
+                type: 'text', left: 'center', top: 'middle',
+                style: {
+                  text: 'S&P 500 5년 실데이터 수집 대기 중입니다.\n나스닥100 탭으로 전환하면 실시간 차트를 확인할 수 있습니다.',
+                  fill: '#94a3b8', font: '600 13px Pretendard, sans-serif', textAlign: 'center', lineHeight: 22
+                }
+              }]
+            }, true);
+          }
+        }
+      });
+      const vpSumEl0 = document.getElementById('vpSummary');
+      if (vpSumEl0) vpSumEl0.innerHTML = '최대 변동폭 집중 구간(POC): <b class="num" style="color:var(--muted)">실데이터 수집 대기</b>';
+      return;
+    }
 
     // 1) 전체 구간 리샘플링 후 이동평균/볼린저/RSI/MACD를 먼저 계산해야 좌측 공백이 생기지 않음
     const fullSeries = resampleOHLC(base, V10.tf);
@@ -6412,6 +6456,17 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
     const fullMa50 = calcSMA(fullCloses, 50);
     const fullMa120 = calcSMA(fullCloses, 120);
     const fullMa200 = calcSMA(fullCloses, 200);
+    if (modeBadge && V10.tf === 'M' && fullCloses.length < 200 && !(V10.idx === 'spx' && !hasRealSpx)) {
+      modeBadge.style.display = 'inline-block';
+      modeBadge.style.marginRight = '8px';
+      modeBadge.style.padding = '1px 7px';
+      modeBadge.style.borderRadius = '999px';
+      modeBadge.style.fontSize = '10.5px';
+      modeBadge.style.fontWeight = '700';
+      modeBadge.style.background = 'rgba(148,163,184,0.16)';
+      modeBadge.style.color = '#cbd5e1';
+      modeBadge.textContent = `월봉 5년(${fullCloses.length}봉) 이력 부족으로 200개월선 미표시`;
+    }
     const fullBb = calcBB(fullCloses, 20, 2);
     const fullRsi = calcRSI(fullCloses, 14);
     const fullMacd = calcMACD(fullCloses);
@@ -6460,7 +6515,7 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
     const pocPrice = Math.round(minP + step * (pocIdx + 0.5));
     const lastC = closes[closes.length - 1];
     const vpSumEl = document.getElementById('vpSummary');
-    if (vpSumEl) vpSumEl.innerHTML = `최대 매물대(POC): <b class="num" style="color:var(--watch)">${pocPrice.toLocaleString('ko-KR')}</b> · 현재가 대비 ${((lastC / pocPrice - 1) * 100).toFixed(1)}%`;
+    if (vpSumEl) vpSumEl.innerHTML = `최대 변동폭 집중 구간(POC·고저폭 가중): <b class="num" style="color:var(--watch)">${pocPrice.toLocaleString('ko-KR')}</b> · POC 대비 현재가 ${((lastC / pocPrice - 1) * 100 >= 0 ? '+' : '')}${((lastC / pocPrice - 1) * 100).toFixed(1)}%`;
 
     const el = document.getElementById('techChart');
     if (el && typeof echarts !== 'undefined') {
@@ -6519,14 +6574,13 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
           const val = Number((maxP - spanP * lv).toFixed(1));
           markLines.push({ yAxis: val, lineStyle: { color: 'rgba(148,163,184,0.38)', type: 'dotted', width: 1 }, label: { formatter: `Fib ${(lv * 100).toFixed(1)}% (${val.toLocaleString('ko-KR')})`, color: '#94a3b8', fontSize: 10, position: 'insideEndTop' } });
         });
+        // T009: 고정 14%/45% 가상 엘리엇 표식 제거 — 실제 구간 최고점/최저점만 표시
         const hiIdx = highs.indexOf(maxP), loIdx = lows.indexOf(minP);
         const pts = [
-          { name: '①', coord: [Math.round(series.length * 0.14), highs[Math.round(series.length * 0.14)]], value: '1파' },
-          { name: '③', coord: [Math.round(series.length * 0.45), highs[Math.round(series.length * 0.45)]], value: '3파' },
-          { name: '⑤', coord: [hiIdx, maxP], value: '5파 고점' },
-          { name: 'B/C', coord: [loIdx, minP], value: '조정 저점' },
+          { name: '고점', coord: [hiIdx, maxP], value: '구간 고점' },
+          { name: '저점', coord: [loIdx, minP], value: '구간 저점' },
         ];
-        sList[0].markPoint = { symbol: 'circle', symbolSize: 22, itemStyle: { color: 'rgba(122,162,216,0.28)', borderColor: '#7aa2d8', borderWidth: 1.4 }, label: { color: '#f8fafc', fontSize: 10, fontWeight: 700, formatter: p => p.data.name }, data: pts };
+        sList[0].markPoint = { symbol: 'circle', symbolSize: 24, itemStyle: { color: 'rgba(122,162,216,0.28)', borderColor: '#7aa2d8', borderWidth: 1.4 }, label: { color: '#f8fafc', fontSize: 9.5, fontWeight: 700, formatter: p => p.data.name }, data: pts };
       }
       if (markLines.length) sList[0].markLine = { silent: true, symbol: 'none', data: markLines };
 
@@ -6891,7 +6945,7 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
         sigBadge.style.background = 'rgba(245,158,11,0.16)';
         sigBadge.style.color = '#fbbf24';
         sigBadge.style.border = '1px solid rgba(245,158,11,0.35)';
-        sigBadge.textContent = 'S&P 500 실데이터 첫 갱신 대기(임시 환산)';
+        sigBadge.textContent = 'S&P 500 실데이터 수집 대기 중 (임시 합성 비활성화)';
       } else {
         sigBadge.style.display = 'none';
         sigBadge.textContent = '';
@@ -6899,7 +6953,26 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
     }
 
     const base = getIndexSeries(D, SIG.idx);
-    if (!base.length) return;
+    if (!base.length) {
+      let insEmpty = echarts.getInstanceByDom(el) || echarts.init(el);
+      insEmpty.clear();
+      insEmpty.setOption({
+        graphic: [{
+          type: 'text', left: 'center', top: 'middle',
+          style: {
+            text: 'S&P 500 5년 실데이터 수집 대기 중입니다.\n나스닥100 버튼으로 전환해 실시간 오버레이를 확인하세요.',
+            fill: '#94a3b8', font: '600 13px Pretendard, sans-serif', textAlign: 'center', lineHeight: 22
+          }
+        }]
+      }, true);
+      const lb0 = document.getElementById('sigLightBadge');
+      const hl0 = document.getElementById('sigHeadline');
+      const mp0 = document.getElementById('sigMetricPills');
+      if (lb0) { lb0.className = 'v10-sig-light neutral'; lb0.innerHTML = '<i></i>S&P 500 수집 대기'; }
+      if (hl0) hl0.textContent = 'S&P 500 5년 실데이터가 아직 수신되지 않아 이전 지수 수치를 비웠습니다. 나스닥100으로 전환해 확인하세요.';
+      if (mp0) mp0.innerHTML = '<span class="v10-sig-pill">S&P 500 <b>수집 대기</b></span>';
+      return;
+    }
 
     // Build date-indexed macro/sentiment lookup from D.series (real 5Y daily fg/rsi/vix/pcr/d200)
     const ndxAll = Array.isArray(D.series) ? D.series : [];
@@ -6949,9 +7022,12 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
     const curMa200 = ma200[lastIdx];
     const curFg = (D.latest && D.latest.fg != null) ? Number(D.latest.fg) : fgs[lastIdx];
     const curDd = dd52[lastIdx];
-    const curTemp = (D.v10_temperature && D.v10_temperature.score != null)
-      ? Number(D.v10_temperature.score)
+    const _v10Obj = D.temperature_v10 || D.v10_temperature;
+    const isV10Temp = Boolean(_v10Obj && _v10Obj.score != null);
+    const curTemp = isV10Temp
+      ? Number(_v10Obj.score)
       : ((D.temperature && D.temperature.score != null) ? Number(D.temperature.score) : temps[lastIdx]);
+    const tempModelTag = isV10Temp ? '종합온도(v10 5/5)' : '나스닥온도(v2 5/5)';
     const disp200 = (curMa200 && curPrice) ? Number((((curPrice / curMa200) - 1) * 100).toFixed(2)) : null;
 
     // Composite signal classification (objective historical zone reading)
@@ -6988,7 +7064,7 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
         `<span class="v10-sig-pill">${idxLabel} <b>${curPrice != null ? curPrice.toLocaleString('en-US', {maximumFractionDigits:2}) : '-'}</b></span>` +
         `<span class="v10-sig-pill">공탐 <b style="color:${fgNum<=40?'#38bdf8':fgNum>=65?'#fb7185':'var(--text)'}">${curFg != null ? curFg.toFixed(1) : '-'}</b></span>` +
         `<span class="v10-sig-pill">52주 낙폭 <b style="color:${ddNum<=-10?'#34d399':'#fb7185'}">${ddNum != null ? ddNum.toFixed(1)+'%' : '-'}</b></span>` +
-        `<span class="v10-sig-pill">종합온도 <b style="color:#a78bfa">${curTemp != null ? curTemp.toFixed(1)+'점' : '-'}</b></span>` +
+        `<span class="v10-sig-pill">${tempModelTag} <b style="color:#a78bfa">${curTemp != null ? curTemp.toFixed(1)+'점' : '-'}</b></span>` +
         (disp200 != null ? `<span class="v10-sig-pill">200일선 <b>${disp200>=0?'+':''}${disp200}%</b></span>` : '');
     }
 
