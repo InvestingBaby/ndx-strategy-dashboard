@@ -426,15 +426,12 @@ window.ibSubmitNl = window.ibSubmitNl || function(e, form) {
     
         function calcIsa() {
           const creditRate = Number(document.getElementById('isSal').value);
-          const rawMo = document.getElementById('isMo').value;
-          const mo = Math.max(0, rawMo === '' ? 0 : Number(rawMo));
+          const mo = Math.max(1, Number(document.getElementById('isMo').value) || 0);
           const yr = Math.max(1, Number(document.getElementById('isYr').value) || 1);
-          const rawRet = document.getElementById('isRet').value;
-          const retPct = rawRet === '' ? 9 : Number(rawRet);
-          const r = retPct / 100 / 12;
+          const r = (Number(document.getElementById('isRet').value) || 9) / 100 / 12;
           const n = yr * 12;
           const prin = mo * n;
-          const fv = Math.abs(r) < 1e-12 ? (mo * n) : mo * ((Math.pow(1 + r, n) - 1) / r);
+          const fv = r === 0 ? (mo * n) : (mo * ((Math.pow(1 + r, n) - 1) / r));
           const gain = Math.max(0, fv - prin);
           const taxDirect = Math.max(0, gain - 250) * 0.22;
           const taxIsa = Math.max(0, gain - 200) * 0.099;
