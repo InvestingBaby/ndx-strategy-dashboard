@@ -1531,3 +1531,130 @@ window.ibTrack = function(eventName, params) {
     }
   } catch (_e) {}
 })();
+
+// === IB_UI_POLISH_261221_START ===
+(function() {
+  if (typeof document === "undefined") return;
+  if (document.getElementById("ib-ui-polish-261221")) return;
+  var st = document.createElement("style");
+  st.id = "ib-ui-polish-261221";
+  st.textContent = `
+/* === IB_UI_POLISH_261221: 8-Tab Equal Grid + Dropdown No-X-Scroll + Mobile Typography === */
+.v9-nav-bar {
+  display: grid !important;
+  grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  align-items: stretch !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+}
+.v9-nav-item {
+  width: 100% !important;
+  min-width: 0 !important;
+  display: flex !important;
+  position: relative !important;
+}
+.v9-nav-pill {
+  width: 100% !important;
+  min-width: 0 !important;
+  justify-content: center !important;
+  text-align: center !important;
+  padding: 8px 6px !important;
+  font-size: 12px !important;
+  gap: 4px !important;
+  box-sizing: border-box !important;
+  white-space: nowrap !important;
+  text-decoration: none !important;
+}
+.v9-nav-pill span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.v9-nav-item.has-dd .v9-dd-menu,
+.v9-dd-menu {
+  min-width: 268px !important;
+  max-width: min(320px, 92vw) !important;
+  max-height: 70vh !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  box-sizing: border-box !important;
+}
+.v9-dd-menu::before {
+  left: 0 !important;
+  right: 0 !important;
+}
+.v9-nav-item:nth-last-child(-n+2) .v9-dd-menu {
+  left: auto !important;
+  right: 0 !important;
+}
+.v9-dd-btn {
+  text-decoration: none !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  gap: 8px !important;
+}
+.v9-dd-btn > span:first-child {
+  min-width: 0;
+  word-break: keep-all;
+  line-height: 1.35;
+}
+.v9-dd-sub {
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
+}
+@media (max-width: 1080px) {
+  .v9-nav-bar {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+  .v9-nav-item:nth-child(4n) .v9-dd-menu,
+  .v9-nav-item:nth-child(4n-1) .v9-dd-menu {
+    left: auto !important;
+    right: 0 !important;
+  }
+  .v9-nav-item:nth-child(4n-3) .v9-dd-menu,
+  .v9-nav-item:nth-child(4n-2) .v9-dd-menu {
+    left: 0 !important;
+    right: auto !important;
+  }
+}
+@media (max-width: 640px) {
+  body { font-size: 13.5px !important; line-height: 1.55 !important; }
+  h1 { font-size: 19px !important; line-height: 1.32 !important; }
+  h2 { font-size: 16px !important; line-height: 1.35 !important; }
+  h3 { font-size: 14.5px !important; line-height: 1.38 !important; }
+  .hero p, .sub, .card p, .ib-editorial-guide p, .ib-editorial-guide div { font-size: 13px !important; line-height: 1.65 !important; }
+  .v9-brand-title, .v9-brand span { font-size: 13px !important; }
+  .v9-util-btn { font-size: 11.5px !important; padding: 5px 8px !important; min-height: 32px !important; }
+  .v9-nav-bar {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 5px !important;
+    padding: 4px 10px 8px !important;
+    overflow: visible !important;
+  }
+  .v9-nav-pill {
+    min-height: 36px !important;
+    padding: 6px 3px !important;
+    font-size: 11px !important;
+    gap: 3px !important;
+    border-radius: 8px !important;
+  }
+  .v9-nav-pill .ico { width: 12px !important; height: 12px !important; }
+  .v9-nav-pill .caret { width: 10px !important; height: 10px !important; }
+  .v9-dd-menu { min-width: 230px !important; max-width: 88vw !important; }
+  .v9-dd-btn { font-size: 12px !important; padding: 7px 8px !important; }
+  .kpi .kv, .kpi .k-val { font-size: 17px !important; }
+  .kpi .kl, .kpi .k-lbl, .kpi .ks { font-size: 11px !important; }
+  .sec-hd h2, .section-title { font-size: 16px !important; }
+  .pg-title, .hero-title { font-size: 19px !important; }
+}
+@media (max-width: 400px) {
+  .v9-nav-pill .ico { display: none !important; }
+  .v9-nav-pill { font-size: 10.8px !important; padding: 6px 2px !important; }
+}
+/* === IB_UI_POLISH_261221_END === */
+`;
+  (document.head || document.documentElement).appendChild(st);
+})();
+// === IB_UI_POLISH_261221_END ===
