@@ -1892,6 +1892,188 @@ html, body { max-width: 100%; overflow-x: clip; }
     }
   }
 </style>
+
+<style id="ibUnifiedTabHeaderStyle">
+:root {
+  --ib-hdr-max: 1260px;
+  --ib-tab-top-gap: 14px;
+  --ib-card-radius: 16px;
+  --ib-card-pad: 20px;
+}
+/* 1) Unified sticky top header across all 16 home tabs (zero CLS) */
+header.hdr {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 60 !important;
+  backdrop-filter: blur(12px);
+}
+header.hdr .hdr-top {
+  max-width: var(--ib-hdr-max) !important;
+  margin: 0 auto !important;
+  padding: 10px 18px !important;
+  min-height: 58px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  flex-wrap: nowrap !important;
+}
+header.hdr .brand {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
+}
+header.hdr .hdr-right {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-shrink: 0 !important;
+}
+header.hdr .hdr-right .btn {
+  min-height: 36px !important;
+  padding: 6px 12px !important;
+  white-space: nowrap !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 10px !important;
+}
+header.hdr .v9-nav-bar {
+  max-width: var(--ib-hdr-max) !important;
+  margin: 0 auto !important;
+  padding: 6px 18px 10px !important;
+  gap: 8px !important;
+  align-items: center !important;
+}
+header.hdr .v9-nav-pill {
+  white-space: nowrap !important;
+  min-height: 38px !important;
+  flex-shrink: 0 !important;
+}
+
+/* 2) Unified top spacing & first-section title block across ALL 16 tabs */
+main, .wrap, .container {
+  scroll-margin-top: 120px;
+}
+section.tab-pane {
+  padding-top: var(--ib-tab-top-gap) !important;
+  margin-top: 0 !important;
+}
+section.tab-pane > .legacy-wrap,
+section.tab-pane > .legacy-wrap > .sec:first-child,
+section.tab-pane > .sec-card:first-child,
+section.tab-pane > .v103-hub-hero,
+section.tab-pane > .card:first-child,
+section.tab-pane > .g2:first-child,
+section.tab-pane > .v9-hero:first-child {
+  margin-top: 0 !important;
+}
+section.tab-pane > .v103-hub-hero,
+section.tab-pane > .sec-card:first-child,
+section.tab-pane > .card:first-child {
+  border-radius: var(--ib-card-radius) !important;
+  padding: var(--ib-card-pad) !important;
+  margin-bottom: 16px !important;
+}
+section.tab-pane > .legacy-wrap > .sec:first-child > .sec-h {
+  background: var(--panel, #0d121a);
+  border: 1px solid var(--line, rgba(148,163,184,0.16));
+  border-radius: var(--ib-card-radius);
+  padding: 16px 20px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+section.tab-pane > .legacy-wrap > .sec:first-child > .sec-h h2,
+section.tab-pane .sec-head .sec-title,
+section.tab-pane .v103-hub-h2 {
+  font-size: clamp(18px, 2.2vw, 22px) !important;
+  line-height: 1.32 !important;
+  letter-spacing: -0.02em !important;
+  margin: 0 !important;
+}
+section.tab-pane .sec-head {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  flex-wrap: wrap !important;
+  margin-bottom: 14px !important;
+}
+section.tab-pane .sec-sub,
+section.tab-pane .v103-hub-sub {
+  font-size: 13.5px !important;
+  line-height: 1.55 !important;
+  margin: 6px 0 0 !important;
+}
+section.tab-pane .sec-tools,
+section.tab-pane .toggle-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+}
+section.tab-pane .sec-tools .btn,
+section.tab-pane .toggle-row .btn {
+  white-space: nowrap !important;
+}
+
+/* 3) Mobile 390px zero-CLS & 44px touch targets */
+@media (max-width: 640px) {
+  :root {
+    --ib-tab-top-gap: 10px;
+    --ib-card-pad: 14px;
+  }
+  header.hdr .hdr-top {
+    padding: 8px 12px !important;
+    min-height: 52px !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+  header.hdr .hdr-right {
+    width: 100%;
+    justify-content: flex-start !important;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  header.hdr .hdr-right::-webkit-scrollbar { display: none; }
+  header.hdr .hdr-right .btn {
+    min-height: 44px !important;
+    min-width: 44px !important;
+    padding: 8px 12px !important;
+    font-size: 13px !important;
+  }
+  header.hdr .v9-nav-bar {
+    padding: 4px 12px 8px !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  header.hdr .v9-nav-bar::-webkit-scrollbar { display: none; }
+  header.hdr .v9-nav-pill {
+    min-height: 44px !important;
+    padding: 8px 13px !important;
+    font-size: 13px !important;
+  }
+  section.tab-pane > .legacy-wrap > .sec:first-child > .sec-h {
+    padding: 14px !important;
+  }
+  section.tab-pane .sec-tools .btn,
+  section.tab-pane .toggle-row .btn {
+    min-height: 44px !important;
+    padding: 8px 12px !important;
+  }
+}
+</style>
+
 </head>
 <body>
   <header class="hdr">
@@ -1967,8 +2149,8 @@ html, body { max-width: 100%; overflow-x: clip; }
         <div class="v9-dd-menu"><button class="v9-dd-btn" type="button" onclick="v9Jump('tab-hub-loan')"><span>📊 대출·부동산 5종 대시보드</span><span class="v9-dd-sub">한눈에 보기</span></button><a class="v9-dd-btn" href="./stress-dsr-calc/"><span>스트레스 DSR 3단계 대출 한도 계산기</span><span class="v9-dd-sub">3단계 반영</span></a><a class="v9-dd-btn" href="./mortgage-compare/"><span>주담대 원리금 vs 원금균등 vs 체증식</span><span class="v9-dd-sub">이자 절감</span></a><a class="v9-dd-btn" href="./refinance-breakeven/"><span>대환대출 갈아타기 손익분기 계산기</span><span class="v9-dd-sub">금리 절약</span></a><a class="v9-dd-btn" href="./jeonse-vs-wolse/"><span>전세 vs 월세 기회비용 비교 계산기</span><span class="v9-dd-sub">주거 결정</span></a><a class="v9-dd-btn" href="./housing-cost-calc/"><span>내집마련 취득세 · 중개보수 부대비용</span><span class="v9-dd-sub">매수 필수</span></a></div>
       </div>
       <div class="v9-nav-item has-dd">
-        <button class="v9-nav-pill c8" data-v9tab="tab-hub-budget" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>가계·전체 36종</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
-        <div class="v9-dd-menu"><button class="v9-dd-btn" type="button" onclick="v9Jump('tab-hub-budget')"><span>📊 가계·전체 36종 대시보드</span><span class="v9-dd-sub">한눈에 보기</span></button><a class="v9-dd-btn" href="./card-deduction-ratio/"><span>신용·체크카드 소득공제 황금비율</span><span class="v9-dd-sub">연말정산</span></a><a class="v9-dd-btn" href="./budget-health-check/"><span>월급 가계부 건강진단 (50/30/20)</span><span class="v9-dd-sub">가계 관리</span></a><a class="v9-dd-btn" href="./car-buy-compare/"><span>자동차 현금 vs 할부 vs 리스·렌트</span><span class="v9-dd-sub">큰 지출</span></a><a class="v9-dd-btn" href="./emergency-fund-cma/"><span>비상금 목표액 · CMA/파킹통장 이자</span><span class="v9-dd-sub">현금 관리</span></a><a class="v9-dd-btn" href="./subscription-leak/"><span>고정비 · 구독료 누수 진단기</span><span class="v9-dd-sub">지출 절감</span></a><a class="v9-dd-btn" href="./calculators/"><span>🧭 전체 36종 계산기 디렉터리</span><span class="v9-dd-sub">검색·필터</span></a></div>
+        <button class="v9-nav-pill c8" data-v9tab="tab-hub-budget" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>가계·전체 38종</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="v9-dd-menu"><button class="v9-dd-btn" type="button" onclick="v9Jump('tab-hub-budget')"><span>📊 가계·전체 38종 대시보드</span><span class="v9-dd-sub">한눈에 보기</span></button><a class="v9-dd-btn" href="./card-deduction-ratio/"><span>신용·체크카드 소득공제 황금비율</span><span class="v9-dd-sub">연말정산</span></a><a class="v9-dd-btn" href="./budget-health-check/"><span>월급 가계부 건강진단 (50/30/20)</span><span class="v9-dd-sub">가계 관리</span></a><a class="v9-dd-btn" href="./car-buy-compare/"><span>자동차 현금 vs 할부 vs 리스·렌트</span><span class="v9-dd-sub">큰 지출</span></a><a class="v9-dd-btn" href="./emergency-fund-cma/"><span>비상금 목표액 · CMA/파킹통장 이자</span><span class="v9-dd-sub">현금 관리</span></a><a class="v9-dd-btn" href="./subscription-leak/"><span>고정비 · 구독료 누수 진단기</span><span class="v9-dd-sub">지출 절감</span></a><a class="v9-dd-btn" href="./calculators/"><span>🧭 전체 38종 계산기 디렉터리</span><span class="v9-dd-sub">검색·필터</span></a></div>
       </div>
     </nav>
   </header>
@@ -3112,8 +3294,8 @@ html, body { max-width: 100%; overflow-x: clip; }
 
   <section class="tab-pane v103-hub-pane" id="tab-hub-budget">
     <div class="v103-hub-hero" style="border-top:3px solid #f43f5e;">
-      <div class="v103-hub-badge" style="color:#f43f5e;background:#f43f5e18;border-color:#f43f5e40;">가계부 · 재무진단 · 전체 36종</div>
-      <h2 class="v103-hub-h2">가계부 · 재무진단 & 36종 전체 도구 허브</h2>
+      <div class="v103-hub-badge" style="color:#f43f5e;background:#f43f5e18;border-color:#f43f5e40;">가계부 · 재무진단 · 전체 38종</div>
+      <h2 class="v103-hub-h2">가계부 · 재무진단 & 38종 전체 도구 허브</h2>
       <p class="v103-hub-sub">신용·체크카드 황금비율, 가계부 50/30/20 건강진단, 자동차 구매 비교, 비상금 CMA, 구독료 누수 점검과 36종 전체 검색으로 이동하세요.</p>
       <div class="v103-quick-row"><button type="button" class="v103-quick-btn" onclick="v9Jump('tab-events')">📅 미국 증시 빅이벤트 D-Day</button></div>
     </div>
@@ -5732,7 +5914,7 @@ html, body { max-width: 100%; overflow-x: clip; }
         { id: 'tab-worker', label: 'ISA · FIRE · 환율 도구' }
       ],
       'tab-events': [
-        { id: 'tab-hub-budget', label: '← 가계·전체 36종 허브' },
+        { id: 'tab-hub-budget', label: '← 가계·전체 38종 허브' },
         { id: 'tab-events', label: '빅이벤트 D-Day' }
       ]
     };
