@@ -81,6 +81,16 @@ th { background:#0a0f16; color:var(--muted); font-size:12px; font-weight:700; }
   .v9-dd-sub{font-size:11px;color:#64748b;white-space:nowrap}
 
 </style>
+<style id="v10-5-sub-mobile">
+html, body { max-width: 100%; overflow-x: clip; }
+@media (max-width: 768px) {
+  .v9-nav-bar { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 8px !important; padding: 8px 10px !important; }
+  .v9-nav-bar::-webkit-scrollbar { display: none; }
+  .v9-nav-item { flex: 0 0 auto !important; }
+  .v9-nav-pill { white-space: nowrap !important; padding: 7px 12px !important; font-size: 12.5px !important; }
+}
+</style>
+  <meta property="og:image" content="https://investingbaby.com/assets/brand-mark.png" />
 </head>
 <body>
   <header class="v9-hdr">
@@ -188,17 +198,27 @@ th { background:#0a0f16; color:var(--muted); font-size:12px; font-weight:700; }
     }
     function computeModel() {
       
-          const P = Math.max(100, val('loan')), r = Math.max(0.1, val('rate')) / 100 / 12, n = Math.max(1, val('yrs')) * 12;
-          const pre = Math.min(P * 0.9, Math.max(0, val('prepay')));
-          // 원리금균등
-          const mEq = P * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
-          const totIntEq = Math.round(mEq * n - P);
-          // 원금균등
+          const rawP = Math.max(0, val('loan')), rawRate = Math.max(0, val('rate')), rawYrs = Math.max(0, val('yrs'));
+          if (rawP <= 0 || rawYrs <= 0) {
+            return {
+              kpis: [
+                { lbl: '원리금균등 월 납입액', val: '0만 원', sub: '대출 원금과 기간을 1 이상 입력해 주세요', col: '#94a3b8' },
+                { lbl: '원금균등 첫 달 납입액', val: '0만 원', sub: '총 이자 0만 원' },
+                { lbl: '원금균등 총 이자 절감', val: '0만 원', sub: '대출 원금 0원 입력 상태', col: '#94a3b8' },
+                { lbl: '중도상환 절감', val: '0만 원', sub: '대출 원금 입력 후 계산됩니다' }
+              ],
+              rows: [['안내', '대출 원금 또는 기간이 0입니다. 1 이상 숫자를 입력하면 상환 비교표가 계산됩니다.']],
+              verdict: '대출 원금과 기간을 0보다 큰 값으로 입력해 주세요.'
+            };
+          }
+          const P = rawP, r = rawRate / 100 / 12, n = rawYrs * 12;
+          const pre = Math.min(P, Math.max(0, val('prepay')));
+          const mEq = r === 0 ? (P / n) : (P * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1));
+          const totIntEq = Math.max(0, Math.round(mEq * n - P));
           const pFix = P / n;
           const firstPrin = Math.round(pFix + P * r);
           const totIntPrin = Math.round(P * r * (n + 1) / 2);
-          // 중도상환 이자 절감 (초기 원금 축소 효과)
-          const savedPre = Math.round(totIntEq * (pre / P));
+          const savedPre = P > 0 ? Math.round(totIntEq * (pre / P)) : 0;
           return {
             kpis: [
               { lbl: '원리금균등 월 납입액', val: man(Math.round(mEq)), sub: `총 이자 ${man(totIntEq)}`, col: '#7aa2d8' },
