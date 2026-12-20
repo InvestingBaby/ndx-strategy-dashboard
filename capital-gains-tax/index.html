@@ -430,14 +430,21 @@ window.ibSubmitNl = window.ibSubmitNl || function(e, form) {
 
           const rawNet = g - l;
           const taxable = Math.max(0, rawNet - 250);
-          const tax = Math.round(taxable * 0.22);
-          const saved = Math.round(Math.min(Math.max(0, g - 250), l) * 0.22);
+          const taxWon = Math.round(taxable * 10000 * 0.22);
+          const savedWon = Math.round(Math.min(Math.max(0, g - 250), l) * 10000 * 0.22);
+          const fmtWonExact = (w) => {
+            if (w <= 0) return '0원';
+            if (w < 10000) return `${w.toLocaleString('ko-KR')}원`;
+            const manPart = Math.floor(w / 10000);
+            const remPart = w % 10000;
+            return remPart === 0 ? `${manPart.toLocaleString('ko-KR')}만 원` : `${manPart.toLocaleString('ko-KR')}만 ${remPart.toLocaleString('ko-KR')}원`;
+          };
           const netLabel = rawNet < 0 ? `-${Math.abs(rawNet).toLocaleString('ko-KR')}만 원` : `${rawNet.toLocaleString('ko-KR')}만 원`;
           const taxableLabel = taxable === 0 ? '0원' : `${taxable.toLocaleString('ko-KR')}만 원`;
-          const taxLabel = tax === 0 ? '0원' : `${tax.toLocaleString('ko-KR')}만 원`;
+          const taxLabel = fmtWonExact(taxWon);
 
           outEl.textContent = taxLabel;
-          detEl.textContent = `순손익 ${netLabel} · 기본공제 250만 원 적용 → 과세표준 ${taxableLabel} (손익통산 절세액 약 ${saved.toLocaleString('ko-KR')}만 원)`;
+          detEl.textContent = `순손익 ${netLabel} · 기본공제 250만 원 적용 → 과세표준 ${taxableLabel} (손익통산 절세액 약 ${fmtWonExact(savedWon)})`;
 
           if (fromUserChange && window.ibTrack) {
             window.ibTrack('calc_submit', { tool: 'capital-gains-tax' });
