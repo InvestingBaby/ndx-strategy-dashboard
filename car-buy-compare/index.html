@@ -81,6 +81,15 @@ th { background:#0a0f16; color:var(--muted); font-size:12px; font-weight:700; }
   .v9-dd-sub{font-size:11px;color:#64748b;white-space:nowrap}
 
 </style>
+<style id="v10-5-sub-mobile">
+html, body { max-width: 100%; overflow-x: clip; }
+@media (max-width: 768px) {
+  .v9-nav-bar { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 8px !important; padding: 8px 10px !important; }
+  .v9-nav-bar::-webkit-scrollbar { display: none; }
+  .v9-nav-item { flex: 0 0 auto !important; }
+  .v9-nav-pill { white-space: nowrap !important; padding: 7px 12px !important; font-size: 12.5px !important; }
+}
+</style>
 </head>
 <body>
   <header class="v9-hdr">
@@ -195,14 +204,15 @@ th { background:#0a0f16; color:var(--muted); font-size:12px; font-weight:700; }
           // 1) 현금 일시불 (기회비용 포함)
           const cashOpp = Math.round((p + acq) * (Math.pow(1 + opp, 5) - 1));
           const cashNet = p + acq + ins5 + cashOpp - resale;
-          // 2) 60개월 전액 할부
-          const mInst = p * r * Math.pow(1 + r, 60) / (Math.pow(1 + r, 60) - 1);
-          const instInt = Math.round(mInst * 60 - p);
+          // 2) 60개월 전액 할부 (0% 무이자 분모 0 방지)
+          const mInst = r <= 0 ? (p / 60) : (p * r * Math.pow(1 + r, 60) / (Math.pow(1 + r, 60) - 1));
+          const instInt = r <= 0 ? 0 : Math.round(mInst * 60 - p);
           const instNet = p + acq + ins5 + instInt - resale;
           // 3) 60개월 장기렌트 (인수 안함)
           const rentNet = Math.round(rm * 60);
-          const best = Math.min(cashNet, instNet, rentNet);
-          const bestNm = best === instNet ? '할부 구매' : (best === cashNet ? '현금 일시불' : '장기렌트');
+          const allFinite = [cashNet, instNet, rentNet].every(Number.isFinite);
+          const best = allFinite ? Math.min(cashNet, instNet, rentNet) : NaN;
+          const bestNm = !allFinite ? '계산 불가' : (best === instNet ? '할부 구매' : (best === cashNet ? '현금 일시불' : '장기렌트'));
           return {
             kpis: [
               { lbl: '현금 구매 5년 순비용', val: man(cashNet), sub: `투자 기회비용 ${man(cashOpp)} 포함` },
