@@ -205,8 +205,9 @@ html, body { max-width: 100%; overflow-x: clip; }
           const mAmt = L / sm;
           let eq = 0, cash = L;
           for (let m = 1; m <= yrs * 12; m++) {
-            eq = eq * (1 + r / 12);
-            cash = cash * (1 + cma / 12);
+            const rM = Math.pow(1 + r, 1 / 12) - 1, cmaM = Math.pow(1 + cma, 1 / 12) - 1;
+            eq = eq * (1 + rM);
+            cash = cash * (1 + cmaM);
             if (m <= sm) { const mv = Math.min(cash, mAmt); cash -= mv; eq += mv; }
           }
           const dca5 = Math.round(eq + cash);
