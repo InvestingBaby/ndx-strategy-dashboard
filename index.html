@@ -3,225 +3,86 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>레버리지 ETF (TQQQ · SOXL) 음의 복리 시뮬레이터 | 미국증시 투자 허브 · 재테크베이비</title>
-  <meta name="description" content="일간 등락 변동성이 반복되는 횡보장·하락장에서 1배 지수 대비 2배(QLD)·3배(TQQQ) 레버리지 ETF에 발생하는 음의 복리(Volatility Drag)를 계산합니다." />
-  <meta name="keywords" content="TQQQ 음의 복리, 3배 레버리지 횡보 손실, 레버리지 ETF 시뮬레이터" />
-  <meta name="google-site-verification" content="fgZoa6Tv4-49OJO8ACsJl1tcf7sHwGTnaSdmNBcetck" />
-  <meta name="naver-site-verification" content="4dcfb4bbea3d2187ac1053751640afae8da4c5cd" />
-  <link rel="canonical" href="https://investingbaby.com/leverage-decay/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="레버리지 ETF (TQQQ · SOXL) 음의 복리 시뮬레이터 | 재테크베이비" />
-  <meta property="og:description" content="일간 등락 변동성이 반복되는 횡보장·하락장에서 1배 지수 대비 2배(QLD)·3배(TQQQ) 레버리지 ETF에 발생하는 음의 복리(Volatility Drag)를 계산합니다." />
-  <meta property="og:url" content="https://investingbaby.com/leverage-decay/" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <meta name="description" content="재테크베이비 공식 채널 링크 허브 — 미국증시 대시보드, 36종 무료 금융·세금 계산기, 네이버 블로그 및 유튜브 바로가기." />
+  <title>재테크베이비 링크 허브 | 무료 미국주식 계산기 · 블로그</title>
+  <link rel="canonical" href="https://investingbaby.com/links/" />
+  <meta name="robots" content="noindex,nofollow" />
   <script src="../monetize_config.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "레버리지 ETF (TQQQ · SOXL) 음의 복리 시뮬레이터", "url": "https://investingbaby.com/leverage-decay/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "일간 등락 변동성이 반복되는 횡보장·하락장에서 1배 지수 대비 2배(QLD)·3배(TQQQ) 레버리지 ETF에 발생하는 음의 복리(Volatility Drag)를 계산합니다."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "레버리지 ETF는 왜 장기 횡보장에서 녹나요?", "acceptedAnswer": {"@type": "Answer", "text": "레버리지 ETF는 기간 전체 수익률의 3배가 아니라 '매일 종가 대비 일간 수익률'의 3배를 추종하기 때문에 등락이 반복되면 원금 기준이 계속 낮아집니다."}}, {"@type": "Question", "name": "반대로 추세 상승장에서는 어떤가요?", "acceptedAnswer": {"@type": "Answer", "text": "연속 상승이 이어지는 강세장에서는 반대로 양의 복리 효과가 발생해 3배 이상 수익이 나기도 합니다. 그래서 200일선 추세·변동성 필터가 중요합니다."}}, {"@type": "Question", "name": "레버리지 ETF의 운용 보수도 높은가요?", "acceptedAnswer": {"@type": "Answer", "text": "네, TQQQ·SOXL 등은 연 0.85~0.95% 수준의 높은 보수와 스왑 이자 비용이 매일 기준가에 차감됩니다."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "미국증시 투자 허브", "item": "https://investingbaby.com/"}, {"@type": "ListItem", "position": 2, "name": "전체 계산기 36종", "item": "https://investingbaby.com/calculators/"}, {"@type": "ListItem", "position": 3, "name": "레버리지 ETF (TQQQ · SOXL) 음의 복리 시뮬레이터", "item": "https://investingbaby.com/leverage-decay/"}]}]}</script>
   <style>
-:root { --bg:#070a0f; --panel:#0d121a; --panel2:#111824; --line:rgba(255,255,255,0.08); --line2:rgba(255,255,255,0.14); --text:#f1f5f9; --muted:#94a3b8; --faint:#64748b; --accent:#7aa2d8; --ok:#5eead4; --warn:#f59e0b; --bad:#e05263; }
-* { box-sizing:border-box; }
-body { margin:0; background:var(--bg); color:var(--text); font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif; line-height:1.65; -webkit-font-smoothing:antialiased; }
-.num { font-variant-numeric:tabular-nums; }
-.v9-hdr { position:sticky; top:0; z-index:40; background:rgba(7,10,15,.94); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
-.v9-hdr-top { max-width:1120px; margin:0 auto; padding:12px 16px 8px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
-.v9-brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); }
-.v9-brand-logo { width:28px; height:28px; border-radius:8px; background:linear-gradient(135deg,#2563eb,#0d9488); display:grid; place-items:center; flex-shrink:0; }
-.v9-brand-txt { display:flex; align-items:center; gap:8px; font-size:15px; }
-.v9-brand-main { font-weight:800; color:#f8fafc; letter-spacing:-.3px; }
-.v9-brand-sep { color:#475569; }
-.v9-brand-sub { color:#94a3b8; font-weight:600; font-size:13.5px; }
-.hdr-links { display:flex; gap:8px; align-items:center; }
-.v9-home-link { font-size:12px; font-weight:700; color:#cbd5e1; text-decoration:none; padding:6px 11px; border:1px solid var(--line2); border-radius:9px; background:#0d121a; }
-.v9-home-link:hover { color:#fff; border-color:var(--accent); }
-.v9-home-link.pri { background:rgba(122,162,216,0.16); border-color:rgba(122,162,216,0.5); color:#f8fafc; }
-main { max-width:980px; margin:0 auto; padding:24px 16px 48px; }
-.bc { font-size:12px; color:var(--faint); margin-bottom:10px; }
-.bc a { color:var(--muted); text-decoration:none; }
-h1 { font-size:24px; margin:0 0 8px; letter-spacing:-0.03em; color:#f8fafc; font-weight:800; }
-.lead { color:var(--muted); font-size:14px; margin:0 0 18px; }
-.card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px; margin-bottom:16px; }
-.inp-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-bottom:14px; }
-@media(max-width:640px){ .inp-grid { grid-template-columns:1fr; } }
-.fld label { display:block; font-size:12px; color:var(--muted); font-weight:700; margin-bottom:5px; }
-.fld input { width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--line2); background:#070a0f; color:#f8fafc; font-size:15px; font-weight:700; font-variant-numeric:tabular-nums; }
-.fld input:focus { outline:none; border-color:var(--accent); }
-.kpi-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:12px; }
-@media(max-width:640px){ .kpi-grid { grid-template-columns:1fr; } }
-.kpi { background:var(--panel2); border:1px solid var(--line); border-radius:11px; padding:13px 15px; }
-.kpi .kl { font-size:11.5px; color:var(--muted); font-weight:600; }
-.kpi .kv { font-size:21px; font-weight:800; color:#f8fafc; margin:3px 0; font-variant-numeric:tabular-nums; }
-.kpi .ks { font-size:11.5px; color:var(--faint); }
-.verdict { margin-top:12px; padding:13px 15px; border-radius:11px; background:rgba(122,162,216,0.08); border:1px solid rgba(122,162,216,0.25); font-size:13px; color:#e2e8f0; line-height:1.6; }
-h2 { font-size:16px; font-weight:800; color:#f8fafc; margin:0 0 10px; }
-table { width:100%; border-collapse:collapse; font-size:13px; }
-th, td { padding:9px 10px; border-bottom:1px solid var(--line); text-align:left; }
-th { background:#0a0f16; color:var(--muted); font-size:12px; font-weight:700; }
-.faq-item { border-bottom:1px solid var(--line); padding:10px 0; }
-.faq-item:last-child { border-bottom:0; }
-.faq-q { font-weight:700; color:#f1f5f9; font-size:13.5px; margin-bottom:4px; }
-.faq-a { color:var(--muted); font-size:13px; }
-.rel-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
-@media(max-width:680px){ .rel-grid { grid-template-columns:1fr; } }
-.rel-card { display:block; text-decoration:none; background:var(--panel2); border:1px solid var(--line); border-radius:11px; padding:12px 14px; color:var(--text); }
-.rel-card:hover { border-color:var(--accent); }
-.rel-card b { display:block; font-size:13px; margin-bottom:3px; color:#f8fafc; }
-.rel-card span { font-size:11.5px; color:var(--muted); }
-.foot-note { font-size:11.5px; color:var(--faint); margin-top:14px; line-height:1.6; }
-
-  .v9-nav-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px auto 0;max-width:1120px;padding:0 16px}
-  .v9-nav-item{position:relative}
-  .v9-nav-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:700;color:#cbd5e1;background:#0f172a;border:1px solid #1e293b;text-decoration:none;cursor:pointer;transition:all .15s}
-  .v9-nav-pill:hover,.v9-nav-pill.active{color:#f8fafc;background:#1e293b;border-color:#38bdf8}
-  .v9-nav-pill .ico{width:14px;height:14px;flex-shrink:0}
-  .v9-nav-pill .caret{width:12px;height:12px;opacity:.7}
-  .v9-dd-menu{display:none;position:absolute;top:100%;left:0;min-width:235px;max-height:70vh;overflow-y:auto;background:#0d1422;border:1px solid #1e293b;border-radius:12px;padding:6px;box-shadow:0 16px 36px rgba(0,0,0,.45);z-index:200;margin-top:6px}
-  .v9-dd-menu::before{content:'';position:absolute;top:-10px;left:0;right:0;height:10px}
-  .v9-nav-item.has-dd:hover .v9-dd-menu{display:block}
-  .v9-dd-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:8px 10px;border-radius:8px;color:#e2e8f0;text-decoration:none;font-size:12.5px;font-weight:600;border:0;background:transparent;text-align:left}
-  .v9-dd-btn:hover{background:rgba(56,189,248,.12);color:#fff}
-  .v9-dd-sub{font-size:11px;color:#64748b;white-space:nowrap}
-
-</style>
-<style id="v10-5-sub-mobile">
-html, body { max-width: 100%; overflow-x: clip; }
-@media (max-width: 768px) {
-  .v9-nav-bar { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 8px !important; padding: 8px 10px !important; }
-  .v9-nav-bar::-webkit-scrollbar { display: none; }
-  .v9-nav-item { flex: 0 0 auto !important; }
-  .v9-nav-pill { white-space: nowrap !important; padding: 7px 12px !important; font-size: 12.5px !important; }
-}
-</style>
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Malgun Gothic",sans-serif; background:#070a0f; color:#f1f5f9; padding:24px 16px 48px; }
+    .wrap { max-width:460px; margin:0 auto; text-align:center; }
+    .avatar { width:72px; height:72px; border-radius:20px; margin:0 auto 12px; background:linear-gradient(135deg,#38bdf8,#22c55e); display:grid; place-items:center; font-size:32px; }
+    h1 { margin:0 0 6px; font-size:21px; }
+    .bio { margin:0 0 20px; font-size:13.5px; color:#94a3b8; line-height:1.5; }
+    .sec { text-align:left; font-size:11.5px; color:#64748b; font-weight:700; margin:18px 0 8px 4px; letter-spacing:.5px; }
+    .btn { display:block; width:100%; padding:14px 16px; margin-bottom:10px; border-radius:14px; text-decoration:none; font-weight:700; font-size:14.5px; color:#f1f5f9; background:#0d121a; border:1px solid #1e293b; transition:transform .12s, border-color .12s; }
+    .btn:hover { border-color:#38bdf8; transform:translateY(-1px); }
+    .btn.primary { background:linear-gradient(135deg,#0284c7,#0f766e); border:none; color:#fff; }
+    .btn small { display:block; font-size:12px; font-weight:500; color:#94a3b8; margin-top:2px; }
+    .btn.primary small { color:#e0f2fe; }
+    footer { margin-top:24px; font-size:11.5px; color:#64748b; }
+    footer a { color:#38bdf8; text-decoration:none; }
+  </style>
 </head>
 <body>
-  <header class="v9-hdr">
-    <div class="v9-hdr-top">
-      <a class="v9-brand" href="../">
-        <div class="v9-brand-logo" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
-        <div class="v9-brand-txt"><span class="v9-brand-main">미국증시 투자 허브</span><span class="v9-brand-sep">|</span><span class="v9-brand-sub">재테크베이비</span></div>
-      </a>
-      <div class="hdr-links">
-        <a class="v9-home-link" href="../">시장 온도계 홈</a>
-        <a class="v9-home-link pri" href="../calculators/">전체 계산기 36종</a>
-      </div>
-    </div>
-  
-<nav class="v9-nav-bar" aria-label="8대 카테고리 메뉴">
-      <div class="v9-nav-item">
-        <a class="v9-nav-pill c1" href="../"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="M2 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M12 12 16 8"/><path d="M5.6 18.4A9 9 0 1 1 18.4 18.4"/></svg><span>시장 온도</span></a>
-      </div>
-      <div class="v9-nav-item has-dd">
-        <a class="v9-nav-pill c2" href="../?tab=tab-macro"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>추세·밸류</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
-        <div class="v9-dd-menu">
-          <a class="v9-dd-btn" href="../?tab=tab-macro"><span>밸류에이션 · 심리 · 신용</span><span class="v9-dd-sub">PER·VIX·스프레드</span></a>
-          <a class="v9-dd-btn" href="../?tab=tab-chart"><span>나스닥·S&P 5년 추세 차트</span><span class="v9-dd-sub">200일선·피보나치</span></a>
-          <a class="v9-dd-btn" href="../fear-greed/"><span>오늘의 공포탐욕지수 가이드</span><span class="v9-dd-sub">독립 페이지</span></a>
-          <a class="v9-dd-btn" href="../nasdaq-200ma/"><span>나스닥 200일선 이격도</span><span class="v9-dd-sub">독립 페이지</span></a>
-        </div>
-      </div>
-      <div class="v9-nav-item has-dd">
-        <a class="v9-nav-pill c3" href="../?tab=tab-strategy"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/></svg><span>전략·ETF</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
-        <div class="v9-dd-menu">
-          <a class="v9-dd-btn" href="../?tab=tab-strategy"><span>8단계 분할매수 전략</span><span class="v9-dd-sub">구간별 비중</span></a>
-          <a class="v9-dd-btn" href="../?tab=tab-bt"><span>과거 백테스트 (지금 샀다면?)</span><span class="v9-dd-sub">역사적 수익률</span></a>
-          <a class="v9-dd-btn" href="../?tab=tab-etf"><span>한·미 ETF 심층 비교</span><span class="v9-dd-sub">최대 4종 비교</span></a>
-          <a class="v9-dd-btn" href="../?tab=tab-pf"><span>포트폴리오 · 리밸런싱</span><span class="v9-dd-sub">자산배분</span></a>
-          <a class="v9-dd-btn" href="../etf-compare/"><span>QQQ vs QQQM vs 국내 ETF</span><span class="v9-dd-sub">독립 페이지</span></a>
-        </div>
-      </div>
-      <div class="v9-nav-item has-dd">
-        <a class="v9-nav-pill c4 active" href="../?tab=tab-hub-us"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9a2.5 2.5 0 0 0-2.5-2h-1a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4h-1a2.5 2.5 0 0 1-2.5-2"/><path d="M12 5v2m0 10v2"/></svg><span>미국주식·배당</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
-        <div class="v9-dd-menu"><a class="v9-dd-btn" href="../?tab=tab-hub-us"><span>📊 미국주식·배당 7종 대시보드</span><span class="v9-dd-sub">한눈에 보기</span></a><a class="v9-dd-btn" href="../capital-gains-tax/"><span>미국주식 양도소득세 계산기</span><span class="v9-dd-sub">2026 세법</span></a><a class="v9-dd-btn" href="../dividend-calc/"><span>미국 고배당 · 월배당 계산기</span><span class="v9-dd-sub">인기 1위</span></a><a class="v9-dd-btn" href="../stock-averaging/"><span>미국주식 물타기 · 평단가 계산기</span><span class="v9-dd-sub">실전 필수</span></a><a class="v9-dd-btn" href="../leverage-decay/"><span>레버리지 ETF 음의복리 시뮬레이터</span><span class="v9-dd-sub">리스크</span></a><a class="v9-dd-btn" href="../drip-compound/"><span>배당 재투자(DRIP) 복리 계산기</span><span class="v9-dd-sub">장기 복리</span></a><a class="v9-dd-btn" href="../lump-vs-dca/"><span>거치식 vs 적립식 수익률 비교</span><span class="v9-dd-sub">전략 비교</span></a><a class="v9-dd-btn" href="../us-stock-fx-return/"><span>미국주식 환율·환차익 실질수익률</span><span class="v9-dd-sub">환율 반영</span></a></div>
-      </div>
-      <div class="v9-nav-item has-dd">
-        <a class="v9-nav-pill c5" href="../?tab=tab-hub-salary"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg><span>월급·퇴직</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
-        <div class="v9-dd-menu"><a class="v9-dd-btn" href="../?tab=tab-hub-salary"><span>📊 월급·퇴직 5종 대시보드</span><span class="v9-dd-sub">한눈에 보기</span></a><a class="v9-dd-btn" href="../salary-net-2026/"><span>2026 연봉 실수령액 계산기</span><span class="v9-dd-sub">2026 개정</span></a><a class="v9-dd-btn" href="../severance-irp/"><span>퇴직금 · IRP 퇴직소득세 절세 계산기</span><span class="v9-dd-sub">절세 핵심</span></a><a class="v9-dd-btn" href="../job-switch-offer/"><span>이직 연봉 인상률 · 실질 체감 계산기</span><span class="v9-dd-sub">이직 필수</span></a><a class="v9-dd-btn" href="../unemployment-benefit/"><span>실업급여 수급액 · 기간 계산기</span><span class="v9-dd-sub">2026 기준</span></a><a class="v9-dd-btn" href="../parental-leave/"><span>육아휴직 급여 · 6+6 부모육아 계산기</span><span class="v9-dd-sub">2026 개정</span></a></div>
-      </div>
-      <div class="v9-nav-item has-dd">
-        <a class="v9-nav-pill c6" href="../?tab=tab-hub-tax"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg><span>세금·연금</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
-        <div class="v9-dd-menu"><a class="v9-dd-btn" href="../?tab=tab-hub-tax"><span>📊 세금·연금 11종 대시보드</span><span class="v9-dd-sub">한눈에 보기</span></a><a class="v9-dd-btn" href="../year-end-tax-2026/"><span>2026 연말정산 환급액 시뮬레이터</span><span class="v9-dd-sub">2026 개정</span></a><a class="v9-dd-btn" href="../isa-pension/"><span>ISA · 연금저축 절세 비교 계산기</span><span class="v9-dd-sub">필수 절세</span></a><a class="v9-dd-btn" href="../financial-income-tax/"><span>금융소득종합과세 2,000만 원 계산기</span><span class="v9-dd-sub">고액 투자</span></a><a class="v9-dd-btn" href="../freelancer-tax/"><span>프리랜서 3.3% 종소세 환급 계산기</span><span class="v9-dd-sub">N잡·프리</span></a><a class="v9-dd-btn" href="../side-hustle-tax/"><span>직장인 부업 · 합산 종합소득세 계산기</span><span class="v9-dd-sub">부업 필수</span></a><a class="v9-dd-btn" href="../gift-tax-planner/"><span>증여세 10년 공제 플래너</span><span class="v9-dd-sub">자산 이전</span></a><a class="v9-dd-btn" href="../calculators/"><span>나머지 연금·절세 5종 더보기 →</span><span class="v9-dd-sub">전체 11종</span></a></div>
-      </div>
-      <div class="v9-nav-item has-dd">
-        <a class="v9-nav-pill c7" href="../?tab=tab-hub-loan"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/><path d="M9 22V12h6v10"/></svg><span>대출·부동산</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
-        <div class="v9-dd-menu"><a class="v9-dd-btn" href="../?tab=tab-hub-loan"><span>📊 대출·부동산 5종 대시보드</span><span class="v9-dd-sub">한눈에 보기</span></a><a class="v9-dd-btn" href="../stress-dsr-calc/"><span>스트레스 DSR 3단계 대출 한도 계산기</span><span class="v9-dd-sub">3단계 반영</span></a><a class="v9-dd-btn" href="../mortgage-compare/"><span>주담대 원리금 vs 원금균등 vs 체증식</span><span class="v9-dd-sub">이자 절감</span></a><a class="v9-dd-btn" href="../refinance-breakeven/"><span>대환대출 갈아타기 손익분기 계산기</span><span class="v9-dd-sub">금리 절약</span></a><a class="v9-dd-btn" href="../jeonse-vs-wolse/"><span>전세 vs 월세 기회비용 비교 계산기</span><span class="v9-dd-sub">주거 결정</span></a><a class="v9-dd-btn" href="../housing-cost-calc/"><span>내집마련 취득세 · 중개보수 부대비용</span><span class="v9-dd-sub">매수 필수</span></a></div>
-      </div>
-      <div class="v9-nav-item has-dd">
-        <a class="v9-nav-pill c8" href="../?tab=tab-hub-budget"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>가계·전체 36종</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
-        <div class="v9-dd-menu"><a class="v9-dd-btn" href="../?tab=tab-hub-budget"><span>📊 가계·전체 36종 대시보드</span><span class="v9-dd-sub">한눈에 보기</span></a><a class="v9-dd-btn" href="../card-deduction-ratio/"><span>신용·체크카드 소득공제 황금비율</span><span class="v9-dd-sub">연말정산</span></a><a class="v9-dd-btn" href="../budget-health-check/"><span>월급 가계부 건강진단 (50/30/20)</span><span class="v9-dd-sub">가계 관리</span></a><a class="v9-dd-btn" href="../car-buy-compare/"><span>자동차 현금 vs 할부 vs 리스·렌트</span><span class="v9-dd-sub">큰 지출</span></a><a class="v9-dd-btn" href="../emergency-fund-cma/"><span>비상금 목표액 · CMA/파킹통장 이자</span><span class="v9-dd-sub">현금 관리</span></a><a class="v9-dd-btn" href="../subscription-leak/"><span>고정비 · 구독료 누수 진단기</span><span class="v9-dd-sub">지출 절감</span></a><a class="v9-dd-btn" href="../calculators/"><span>🧭 전체 36종 계산기 디렉터리</span><span class="v9-dd-sub">검색·필터</span></a></div>
-      </div>
-    </nav>
-</header>
-  <main>
-    <div class="bc"><a href="../">홈</a> › <a href="../calculators/">전체 계산기 36종</a> › 미국주식·ETF</div>
-    <h1>레버리지 ETF (TQQQ · SOXL) 음의 복리 시뮬레이터</h1>
-    <p class="lead">일간 등락 변동성이 반복되는 횡보장·하락장에서 1배 지수 대비 2배(QLD)·3배(TQQQ) 레버리지 ETF에 발생하는 음의 복리(Volatility Drag)를 계산합니다.</p>
+  <div class="wrap">
+    <div class="avatar">📈</div>
+    <h1>재테크베이비 투자 허브</h1>
+    <p class="bio">로그인 없는 무료 미국주식·나스닥 진단기 &amp; 절세 계산기<br>모든 투자 판단의 책임은 본인에게 있습니다.</p>
 
-    <section class="card">
-      <div class="inp-grid"><div class="fld"><label for="inp_inv">투자 원금 (만 원)</label><input id="inp_inv" type="number" value="1000" step="100" oninput="runCalc()" /></div>
-<div class="fld"><label for="inp_vol">일간 평균 등락폭 (%, 예: 2%)</label><input id="inp_vol" type="number" value="2.0" step="0.2" oninput="runCalc()" /></div>
-<div class="fld"><label for="inp_days">횡보 반복 거래일 수 (일)</label><input id="inp_days" type="number" value="120" step="20" oninput="runCalc()" /></div></div>
-      <div class="kpi-grid" id="kpiOut"></div>
-      <div class="verdict" id="verdictOut"></div>
-    </section>
+    <div class="sec">가장 많이 찾는 무료 도구</div>
+    <a class="btn primary" href="../" onclick="if(window.ibTrack)ibTrack('links_hub_click',{target:'main'});">
+      🌡️ 미국증시온도 전체 보기
+      <small>공포탐욕 · 200일선 · 백테스트 · 8단계 전략</small>
+    </a>
+    <a class="btn" href="../capital-gains-tax/">
+      🧮 미국주식 양도소득세 계산기
+      <small>250만 원 공제 · 손익통산 절세 시뮬레이션</small>
+    </a>
+    <a class="btn" href="../dividend-calc/">
+      💰 월배당 ETF 세후 계산기
+      <small>세후 월 실수령액 · 종합과세 2,000만 원 체크</small>
+    </a>
+    <a class="btn" href="../isa-pension/">
+      🏦 ISA · 연금저축 · 해외직투 절세 비교
+      <small>연봉 구간별 세액공제 &amp; 분리과세 비교</small>
+    </a>
+    <a class="btn" href="../fear-greed/">
+      😱 오늘의 공포탐욕지수
+      <small>5단계 구간별 역사적 해석 &amp; 대응 기준</small>
+    </a>
+    <a class="btn" href="../nasdaq-200ma/">
+      📏 나스닥100 200일선 이격도
+      <small>장기 추세 과열 · 눌림목 객관 점검</small>
+    </a>
+    <a class="btn" href="../etf-compare/">
+      ⚖️ QQQ · QQQM · TIGER · KODEX 비교
+      <small>총보수 · 절세 계좌 가능 여부 한눈에</small>
+    </a>
 
-    <section class="card">
-      <h2>2026~2027 기준 시나리오별 참고표</h2>
-      <div style="overflow-x:auto;"><table><thead><tr><th>일간 변동폭 (120일 횡보)</th><th>1배 지수</th><th>2배 (QLD)</th><th>3배 (TQQQ)</th></tr></thead><tbody><tr><td>±1.0% 횡보</td><td>0.0%</td><td>-1.2%</td><td>-3.5%</td></tr><tr><td>±2.0% 횡보</td><td>0.0%</td><td>-4.7%</td><td>-13.4%</td></tr><tr><td>±3.0% 횡보</td><td>0.0%</td><td>-10.2%</td><td>-27.8%</td></tr></tbody></table></div>
-    </section>
+    <div class="sec">공식 채널</div>
+    <a class="btn" href="https://blog.naver.com/investingbaby" target="_blank" rel="noopener">
+      📝 재테크베이비 네이버 블로그
+      <small>미국 개별주 · 매크로 · 절세 심화 해설</small>
+    </a>
+    <a class="btn" href="https://www.youtube.com/@Invest_ing_Baby" target="_blank" rel="noopener">
+      🎬 유튜브 채널 (쇼츠 · 롱폼)
+      <small>30초 핵심 숫자 요약 · 주간 심층 분석</small>
+    </a>
+    <a class="btn" href="https://clip.naver.com/@investingbaby" target="_blank" rel="noopener">
+      🎞️ 네이버 클립
+      <small>블로그 연동 30초 세로형 투자 브리핑</small>
+    </a>
+    <a class="btn" href="https://x.com/investingbaby" target="_blank" rel="noopener">
+      𝕏 X (트위터)
+      <small>실시간 미국주식·나스닥 핵심 요약</small>
+    </a>
 
-    <section class="card">
-      <h2>자주 묻는 질문 (FAQ)</h2>
-      <div class="faq-item"><div class="faq-q">Q. 레버리지 ETF는 왜 장기 횡보장에서 녹나요?</div><div class="faq-a">레버리지 ETF는 기간 전체 수익률의 3배가 아니라 '매일 종가 대비 일간 수익률'의 3배를 추종하기 때문에 등락이 반복되면 원금 기준이 계속 낮아집니다.</div></div><div class="faq-item"><div class="faq-q">Q. 반대로 추세 상승장에서는 어떤가요?</div><div class="faq-a">연속 상승이 이어지는 강세장에서는 반대로 양의 복리 효과가 발생해 3배 이상 수익이 나기도 합니다. 그래서 200일선 추세·변동성 필터가 중요합니다.</div></div><div class="faq-item"><div class="faq-q">Q. 레버리지 ETF의 운용 보수도 높은가요?</div><div class="faq-a">네, TQQQ·SOXL 등은 연 0.85~0.95% 수준의 높은 보수와 스왑 이자 비용이 매일 기준가에 차감됩니다.</div></div>
-    </section>
-
-    <section class="card">
-      <h2>함께 쓰면 좋은 연관 계산기</h2>
-      <div class="rel-grid"><a class="rel-card" href="../stock-averaging/"><b>주식 물타기 평단가 & 본전 회복률 계산기</b><span>미국주식·ETF · 바로 계산하기 →</span></a><a class="rel-card" href="../etf-compare/"><b>QQQ vs QQQM vs 국내 ETF 비교</b><span>미국주식·ETF · 바로 계산하기 →</span></a><a class="rel-card" href="../lump-vs-dca/"><b>거치식(목돈 일시투자) vs 적립식(분할매수) 비교기</b><span>미국주식·ETF · 바로 계산하기 →</span></a></div>
-    </section>
-
-    <div class="foot-note">
-      <b>기준 출처:</b> 일간 리밸런싱 레버리지 ETF 수익률 수학 모델 (1 + k*r) 누적곱<br />
-      ※ 본 계산기는 100% 브라우저 로컬에서 동작하며 입력 정보는 서버에 저장되지 않습니다. 법령·세율·금융사 조건에 따라 실제 금액과 차이가 있을 수 있으며, 순수 정보 제공·시뮬레이션 목적(투자·세무 자문 아님)으로만 참고해 주세요.
-    </div>
-  </main>
-  <script>
-    function val(id) { return Number(document.getElementById('inp_' + id)?.value || 0); }
-    function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
-    function man(n) {
-      const v = Math.round(n);
-      if (Math.abs(v) >= 10000) {
-        const eok = Math.floor(Math.abs(v) / 10000);
-        const rem = Math.abs(v) % 10000;
-        return (v < 0 ? '-' : '') + eok + '억' + (rem ? ' ' + rem.toLocaleString('ko-KR') + '만 원' : ' 원');
-      }
-      return v.toLocaleString('ko-KR') + '만 원';
-    }
-    function computeModel() {
-      
-          const inv = Math.max(100, val('inv')), v = Math.max(0.2, val('vol')) / 100, d = Math.max(10, val('days'));
-          const pairs = Math.floor(d / 2);
-          // 1배가 +v, -v/(1+v)로 정확히 제자리(0%) 횡보할 때 2배/3배 결과
-          const rUp = v, rDn = -v / (1 + v);
-          const x1 = inv * Math.pow((1 + rUp) * (1 + rDn), pairs);
-          const x2 = inv * Math.pow((1 + 2 * rUp) * (1 + 2 * rDn), pairs);
-          const x3 = inv * Math.pow((1 + 3 * rUp) * (1 + 3 * rDn), pairs);
-          return {
-            kpis: [
-              { lbl: '1배 지수 (QQQ) 잔액', val: man(Math.round(x1)), sub: '지수 원점 횡보 (0.0%)' },
-              { lbl: '2배 레버리지 (QLD) 잔액', val: man(Math.round(x2)), sub: `음의 복리 ${((x2 / inv - 1) * 100).toFixed(1)}%`, col: '#f59e0b' },
-              { lbl: '3배 레버리지 (TQQQ) 잔액', val: man(Math.round(x3)), sub: `음의 복리 ${((x3 / inv - 1) * 100).toFixed(1)}%`, col: '#e05263' },
-              { lbl: '3배 순수 변동성 손실액', val: '-' + man(Math.round(inv - x3)), sub: `${d}거래일 일간 ±${val('vol')}% 횡보 시`, col: '#e05263' },
-            ],
-            verdict: `기초 지수가 ${d}거래일 동안 일간 ±${val('vol')}% 변동으로 제자리에 머물러도, 3배 레버리지는 일간 리밸런싱 구조 때문에 원금의 ${((1 - x3 / inv) * 100).toFixed(1)}%(${man(Math.round(inv - x3))})가 자연 녹아내립니다.`
-          };
-        
-    }
-    function runCalc() {
-      const res = computeModel();
-      document.getElementById('kpiOut').innerHTML = res.kpis.map(k =>
-        `<div class="kpi"><div class="kl">${k.lbl}</div><div class="kv" style="color:${k.col || '#f8fafc'}">${k.val}</div><div class="ks">${k.sub || ''}</div></div>`
-      ).join('');
-      document.getElementById('verdictOut').textContent = res.verdict;
-    }
-    runCalc();
-  </script>
+    <footer>
+      <a href="../about/">운영자 소개 · 데이터 출처</a> · <a href="../privacy.html">개인정보처리방침</a><br>
+      최종 업데이트: 2026-12-20
+    </footer>
+  </div>
 </body>
 </html>
