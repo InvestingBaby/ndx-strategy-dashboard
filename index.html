@@ -1860,6 +1860,38 @@ html, body { max-width: 100%; overflow-x: clip; }
   .tbl-wrap { width: 100% !important; overflow-x: auto !important; }
 }
 </style>
+<style id="v10-6-mobile-hotfix">
+  .settings { z-index: 9995 !important; box-shadow: 0 20px 48px rgba(0, 0, 0, 0.72) !important; }
+  @media (max-width: 640px) {
+    body { padding-bottom: 68px !important; }
+    .chips.g5 {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 8px !important;
+    }
+    .chips.g5 .chip {
+      padding: 9px 10px !important;
+      min-width: 0 !important;
+    }
+    .chips.g5 .chip span {
+      font-size: 11.5px !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+    }
+    .chips.g5 .chip:last-child {
+      grid-column: 1 / -1 !important;
+    }
+    .v9-feed-head {
+      flex-wrap: wrap !important;
+      gap: 4px 10px !important;
+      align-items: center !important;
+    }
+    #v10YcBadge {
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+    }
+  }
+</style>
 </head>
 <body>
   <header class="hdr">
@@ -2014,7 +2046,7 @@ html, body { max-width: 100%; overflow-x: clip; }
 
         <div class="v9-card">
           <div>
-            <div class="v9-card-title" style="display:flex;align-items:center;gap:6px;width:100%"><span>52주 전고점 대비 낙폭 <a class="fn-ref" href="#fn-dd" title="지표 산출 기준 보기" aria-label="지표 산출 기준 보기">ⓘ</a></span><span class="v10-breakout-badge" id="gDdBreakoutBadge">돌파 구간</span></div>
+            <div class="v9-card-title" style="display:flex;align-items:center;gap:6px;width:100%"><span>104주(2년) 전고점 대비 낙폭 <a class="fn-ref" href="#fn-dd" title="지표 산출 기준 보기" aria-label="지표 산출 기준 보기">ⓘ</a></span><span class="v10-breakout-badge" id="gDdBreakoutBadge">돌파 구간</span></div>
             <div class="gauge-wrap">
               <div class="gauge" id="gDd" role="img" aria-label="104주 고점 대비 하락률 게이지"></div>
               <div class="gauge-scale"><span>-35% 침체</span><span>-17.5% 조정</span><span>0% 전고점</span></div>
@@ -2025,7 +2057,7 @@ html, body { max-width: 100%; overflow-x: clip; }
           </div>
           <div>
             <div class="chips g2x2 num" id="gDdChips"></div>
-            <div class="v9-card-foot">최근 52주 최고가 기준 (0% ~ -35% 하락 전용 · 돌파 별도 표기)</div>
+            <div class="v9-card-foot">최근 104주(2년) 최고가 기준 (0% ~ -35% 하락 전용 · 돌파 별도 표기)</div>
           </div>
         </div>
 
@@ -2048,7 +2080,7 @@ html, body { max-width: 100%; overflow-x: clip; }
       </div>
 
 
-      <!-- 2.5 HERO SIGNAL OVERLAY: S&P 500 / NDX × 공포탐욕 · 52주 낙폭 · 종합온도 통합 판독 차트 -->
+      <!-- 2.5 HERO SIGNAL OVERLAY: S&P 500 / NDX × 공포탐욕 · 104주 낙폭 · 종합온도 통합 판독 차트 -->
       <div class="v10-sig-card" id="v10SignalCard">
         <div class="v10-sig-head">
           <div>
@@ -2056,7 +2088,7 @@ html, body { max-width: 100%; overflow-x: clip; }
               <span class="v9-ico-box sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
               <span>지금 사도 될까? · 지수 × 공탐·낙폭·온도 오버레이</span>
             </h2>
-            <p class="sec-sub" style="margin-top:3px;"><span id="sigSpxBadge" style="display:none"></span>위 3대 게이지(공포탐욕 · 52주 낙폭 · 종합온도)를 주가 차트에 겹쳐 과거 저점·과열 구간과 지금 위치를 바로 비교합니다.</p>
+            <p class="sec-sub" style="margin-top:3px;"><span id="sigSpxBadge" style="display:none"></span>위 3대 게이지(공포탐욕 · 104주 낙폭 · 종합온도)를 주가 차트에 겹쳐 과거 저점·과열 구간과 지금 위치를 바로 비교합니다.</p>
           </div>
           <div class="v10-chart-controls">
             <div class="v10-seg" id="sigIdx">
@@ -2087,7 +2119,7 @@ html, body { max-width: 100%; overflow-x: clip; }
           <button type="button" class="v10-sig-chip on" data-ov="ma200"><span class="v10-sig-dot" style="background:#f59e0b"></span>200일선</button>
           <button type="button" class="v10-sig-chip on" data-ov="fg"><span class="v10-sig-dot" style="background:#38bdf8"></span>공포탐욕 곡선</button>
           <button type="button" class="v10-sig-chip on" data-ov="temp"><span class="v10-sig-dot" style="background:#a78bfa"></span>종합온도 곡선</button>
-          <button type="button" class="v10-sig-chip on" data-ov="dd"><span class="v10-sig-dot" style="background:#f43f5e"></span>52주 낙폭(%)</button>
+          <button type="button" class="v10-sig-chip on" data-ov="dd"><span class="v10-sig-dot" style="background:#f43f5e"></span>104주 낙폭(%)</button>
         </div>
 
         <div id="v10SignalOverlayChart" class="chart-box" style="height:375px;"></div>
@@ -2209,7 +2241,7 @@ html, body { max-width: 100%; overflow-x: clip; }
         <div class="v10-panel">
           <div class="v9-feed-head" style="margin-bottom:6px;">
             <div class="v9-feed-title"><span class="v9-ico-box sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M3 21h18"/></svg></span><span>장단기 금리차 (10Y-2Y) &amp; 연준 금리</span></div>
-            <span style="font-size:11px;color:var(--faint);" id="v10YcBadge">경기 침체 선행지표</span>
+            <span style="font-size:11px;color:var(--faint);white-space:nowrap;flex-shrink:0;" id="v10YcBadge">경기 침체 선행지표</span>
           </div>
           <div class="v10-yc-row">
             <div class="v10-yc-box"><div class="v10-yc-k">미국 10년물</div><div class="v10-yc-v" id="v10T10">-</div></div>
@@ -2223,7 +2255,7 @@ html, body { max-width: 100%; overflow-x: clip; }
         <div class="v10-panel">
           <div class="v9-feed-head" style="margin-bottom:4px;">
             <div class="v9-feed-title"><span class="v9-ico-box sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span><span>S&amp;P 500 11개 섹터 미니 히트맵</span></div>
-            <span style="font-size:11px;color:var(--faint);">대표 섹터 ETF 전일 등락</span>
+            <span style="font-size:11px;color:var(--faint);white-space:nowrap;flex-shrink:0;">대표 섹터 ETF 전일 등락</span>
           </div>
           <div class="v10-sector-grid" id="v10SectorGrid"></div>
         </div>
@@ -6246,8 +6278,8 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
   function renderV10GaugesOverride(D) {
     if (!D || !D.latest) return;
     const L = D.latest, P = D.peak_info || {};
-    const has52w = P.drawdown_52w_pct != null;
-    const dd52 = has52w ? Number(P.drawdown_52w_pct) : (P.drawdown_104w_pct != null ? Number(P.drawdown_104w_pct) : (L.dd104 != null ? Number(L.dd104) : null));
+    const has52w = false;
+    const dd52 = P.drawdown_104w_pct != null ? Number(P.drawdown_104w_pct) : (L.dd104 != null ? Number(L.dd104) : null);
     const clampedDrop = dd52 != null ? Math.min(0, Math.max(-35, dd52)) : 0;
     const stage = Number(L.stage || 0);
     const badge = document.getElementById('gDdBreakoutBadge');
@@ -6259,7 +6291,7 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
         badge.classList.remove('show');
       }
     }
-    const periodLbl = has52w ? '52주' : '104주';
+    const periodLbl = '104주';
     const gDdVal = document.getElementById('gDdVal');
     if (gDdVal) gDdVal.textContent = dd52 != null ? `${dd52.toFixed(2)}%` : '수집 대기';
     const gDdLbl = document.getElementById('gDdLbl');
@@ -6332,7 +6364,7 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
       { key: 'spx', tk: 'S&P 500', nm: '미국 대표 500 지수', tag: '기준지수', val: fmtN(spxLast, 2), unit: 'pt', chg: fmtP(spxChg, 2), isUp: spxChg >= 0, vals: spxS.map(r => r.c) },
       { key: 'ndx', tk: 'NDX', nm: '나스닥100 지수', tag: '기술주', val: fmtN(L.close, 2), unit: 'pt', chg: fmtP(L.change_pct, 2), isUp: Number(L.change_pct) >= 0, vals: ndxS.map(r => r.c) },
       { key: 'usdkrw', tk: 'USD/KRW', nm: '원/달러 환율', tag: '환율', val: fmtN(fxLast, 1), unit: '원', chg: fmtP(fxChg, 2), isUp: fxChg >= 0, vals: fxS.map(r => r.c) },
-      { key: 'dd52', tk: '52W DD', nm: '52주 전고점 낙폭', tag: `${L.stage > 0 ? '+' : ''}${L.stage}단계`, val: fmtP(dd52, 2), unit: '', chg: `고점 ${fmtN(P.high_52w || P.high_104w, 0)}`, isUp: dd52 > -5, vals: ndxS.map(r => r.dd) },
+      { key: 'dd52', tk: '104W DD', nm: '104주 전고점 낙폭', tag: `${L.stage > 0 ? '+' : ''}${L.stage}단계`, val: fmtP(dd52, 2), unit: '', chg: `고점 ${fmtN(P.high_104w, 0)}`, isUp: dd52 > -5, vals: ndxS.map(r => r.dd) },
       { key: 'ma200', tk: '200MA', nm: '200일선 이격도', tag: '추세', val: fmtP(L.disp200, 2), unit: '', chg: Number(L.disp200) >= 0 ? '추세 상회' : '추세 하회', isUp: Number(L.disp200) >= 0, vals: ndxS.map(r => r.d200) },
       { key: 'vix', tk: 'VIX', nm: '변동성 공포지수', tag: '변동성', val: fmtN(L.vix, 2), unit: '', chg: fmtP(L.vix_jump20_pct, 1), isUp: Number(L.vix) < 20, vals: ndxS.map(r => r.vix) },
       { key: 't10', tk: 'US10Y', nm: '미국 10년물 금리', tag: '국채금리', val: fmtN(L.t10, 2), unit: '%', chg: Number(L.t10) >= 5 ? '고금리 주의' : '안정권', isUp: Number(L.t10) < 4.5, vals: ndxS.map(r => r.t10) },
@@ -7067,7 +7099,7 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
       mp.innerHTML =
         `<span class="v10-sig-pill">${idxLabel} <b>${curPrice != null ? curPrice.toLocaleString('en-US', {maximumFractionDigits:2}) : '-'}</b></span>` +
         `<span class="v10-sig-pill">공탐 <b style="color:${fgNum<=40?'#38bdf8':fgNum>=65?'#fb7185':'var(--text)'}">${curFg != null ? curFg.toFixed(1) : '-'}</b></span>` +
-        `<span class="v10-sig-pill">52주 낙폭 <b style="color:${ddNum<=-10?'#34d399':'#fb7185'}">${ddNum != null ? ddNum.toFixed(1)+'%' : '-'}</b></span>` +
+        `<span class="v10-sig-pill">104주 낙폭 <b style="color:${ddNum<=-10?'#34d399':'#fb7185'}">${ddNum != null ? ddNum.toFixed(1)+'%' : '-'}</b></span>` +
         `<span class="v10-sig-pill">${tempModelTag} <b style="color:#a78bfa">${curTemp != null ? curTemp.toFixed(1)+'점' : '-'}</b></span>` +
         (disp200 != null ? `<span class="v10-sig-pill">200일선 <b>${disp200>=0?'+':''}${disp200}%</b></span>` : '');
     }
@@ -7201,7 +7233,7 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
     }
     if (SIG.ov.dd) {
       seriesList.push({
-        name: '52주 낙폭(%)',
+        name: '104주 낙폭(%)',
         type: 'line',
         xAxisIndex: 1, yAxisIndex: 2,
         data: dd52,
@@ -7234,7 +7266,7 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
             <div style="font-weight:800;margin-bottom:4px;border-bottom:1px solid rgba(148,163,184,0.2);padding-bottom:3px;">${d}${zoneTxt}</div>
             <div>${idxTitle}: <b>${p != null ? p.toLocaleString('en-US', {maximumFractionDigits:2}) : '-'}</b>${m2 != null ? ` <span style="opacity:.75">(200일선 ${m2.toLocaleString('en-US',{maximumFractionDigits:0})})</span>` : ''}</div>
             <div>공포탐욕: <b style="color:#38bdf8">${fv != null ? fv.toFixed(1) : '-'}</b> · 종합온도: <b style="color:#a78bfa">${tv != null ? tv.toFixed(1)+'점' : '-'}</b></div>
-            <div>52주 고점 대비 낙폭: <b style="color:#fb7185">${dv != null ? dv.toFixed(2)+'%' : '-'}</b></div>
+            <div>104주 고점 대비 낙폭: <b style="color:#fb7185">${dv != null ? dv.toFixed(2)+'%' : '-'}</b></div>
           </div>`;
         }
       },
