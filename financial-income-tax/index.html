@@ -81,6 +81,16 @@ th { background:#0a0f16; color:var(--muted); font-size:12px; font-weight:700; }
   .v9-dd-sub{font-size:11px;color:#64748b;white-space:nowrap}
 
 </style>
+<style id="v10-5-sub-mobile">
+html, body { max-width: 100%; overflow-x: clip; }
+@media (max-width: 768px) {
+  .v9-nav-bar { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 8px !important; padding: 8px 10px !important; }
+  .v9-nav-bar::-webkit-scrollbar { display: none; }
+  .v9-nav-item { flex: 0 0 auto !important; }
+  .v9-nav-pill { white-space: nowrap !important; padding: 7px 12px !important; font-size: 12.5px !important; }
+}
+</style>
+  <meta property="og:image" content="https://investingbaby.com/assets/brand-mark.png" />
 </head>
 <body>
   <header class="v9-hdr">
@@ -188,9 +198,10 @@ th { background:#0a0f16; color:var(--muted); font-size:12px; font-weight:700; }
     function computeModel() {
       
           const fin = Math.max(0, val('finInc')), oth = Math.max(0, val('otherInc')), prop = Math.max(0, val('prop'));
+          const sepTax = Math.round(fin * 0.154); // 2,000만 이하 분리과세 15.4% 원천징수 기준
           const excess = Math.max(0, fin - 2000);
           const totalInc = fin + oth;
-          // 추가 누진세 근사 (15.4% 기납부 대비 한계세율 차이)
+          // 분리과세(15.4%) 기납부 대비 종합과세 비교과세 근사 (15.4% 기납부 대비 한계세율 차이)
           let marg = 0.165;
           if (totalInc > 8800) marg = 0.385;
           else if (totalInc > 5000) marg = 0.264;
