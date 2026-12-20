@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>나스닥100 과거 백테스트 · 지금 사면 1년·2년 뒤 수익률은? | 재테크베이비</title>
+  <meta name="description" content="현재 나스닥100(NDX)의 104주 고점 대비 낙폭·200일선 이격도 구간과 유사했던 과거 시점에 투자했을 때 3개월·6개월·1년·2년 후 평균 수익률과 승률을 실데이터로 확인합니다." />
+  <link rel="canonical" href="https://investingbaby.com/nasdaq-backtest/" />
+  <meta property="og:title" content="나스닥100 과거 백테스트 · 지금 사면 1년·2년 뒤 수익률은? | 재테크베이비" />
+  <meta property="og:description" content="나스닥100 현재 낙폭·200일선 구간별 과거 3M·6M·1Y·2Y 평균 수익률과 승률을 실데이터로 조회합니다." />
+  <meta property="og:url" content="https://investingbaby.com/nasdaq-backtest/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://investingbaby.com/assets/brand-mark.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "나스닥100 과거 백테스트",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "ko",
+    "url": "https://investingbaby.com/nasdaq-backtest/",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "description": "나스닥100 지수의 현재 낙폭·200일 이동평균선 이격도 기준 과거 이후 수익률과 승률을 분석하는 무료 백테스트 페이지입니다."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://investingbaby.com/" },
+      { "@type": "ListItem", "position": 2, "name": "계산기 허브", "item": "https://investingbaby.com/calculators/" },
+      { "@type": "ListItem", "position": 3, "name": "나스닥100 과거 백테스트", "item": "https://investingbaby.com/nasdaq-backtest/" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "나스닥100이 전고점 대비 -10% 이상 조정받을 때 매수하면 과거 승률은 어땠나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "역사적으로 나스닥100이 전고점 대비 -10% ~ -20% 조정 구간에 진입했을 때 1년~2년 장기 보유 시 평균 수익률과 플러스 승률이 전고점 추격 매수 구간보다 높게 나타나는 경향이 있습니다. 다만 침체기(-30% 이상)에는 단기 추가 하락 변동성이 크므로 분할 매수 대응이 필요합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "과거 백테스트 결과를 투자 판단에 어떻게 활용해야 하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "과거 수익률은 미래 성과를 보장하지 않으므로 단기 타이밍 예측이 아닌 '현재 시장 위치(낙폭·200일선 이격도)에서 분할 매수 비중을 조절하는 참고 지표'로 활용하는 것이 안전합니다."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { --bg:#070a0f; --card:#0d1422; --line:rgba(148,163,184,0.18); --txt:#f8fafc; --muted:#94a3b8; --acc:#38bdf8; --ok:#34d399; --bad:#fb7185; --warn:#fbbf24; }
+    * { box-sizing:border-box; }
+    html, body { margin:0; padding:0; max-width:100%; overflow-x:clip; background:var(--bg); color:var(--txt); font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; line-height:1.6; }
+    .wrap { max-width:920px; margin:0 auto; padding:20px 16px 48px; }
+    .top-nav { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:18px; padding-bottom:12px; border-bottom:1px solid var(--line); }
+    .top-nav a { color:#cbd5e1; text-decoration:none; font-size:13px; font-weight:700; }
+    .top-nav a.cta { background:#132038; padding:7px 12px; border-radius:999px; color:var(--acc); border:1px solid rgba(56,189,248,0.32); }
+    h1 { font-size:24px; line-height:1.3; margin:0 0 8px; }
+    .lead { font-size:14px; color:var(--muted); margin:0 0 16px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; margin-bottom:16px; }
+    .card h2 { font-size:16.5px; margin:0 0 12px; }
+    .card p { font-size:14px; color:#cbd5e1; margin:0 0 10px; line-height:1.72; }
+    .meta-bar { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:12px; font-size:12px; color:var(--muted); }
+    .badge { padding:3px 9px; border-radius:999px; background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.3); color:#7dd3fc; font-weight:700; font-size:11.5px; }
+    .badge.warn { background:rgba(251,191,36,0.14); border-color:rgba(251,191,36,0.4); color:#fbbf24; }
+    .kpi-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:10px; margin-bottom:14px; }
+    .kpi { background:#09101d; border:1px solid var(--line); border-radius:11px; padding:10px 12px; }
+    .kl { font-size:11.5px; color:var(--muted); }
+    .kv { font-size:18px; font-weight:800; margin-top:4px; }
+    .ks { font-size:11.5px; color:#94a3b8; margin-top:2px; }
+    .tbl-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:13px; min-width:520px; }
+    th, td { padding:10px 8px; border-bottom:1px solid var(--line); text-align:center; }
+    th { background:#111c30; color:#e2e8f0; font-weight:700; }
+    tr.active-row { background:rgba(56,189,248,0.12); font-weight:700; }
+    .verdict { background:#09101d; border:1px solid rgba(56,189,248,0.28); border-radius:12px; padding:13px 14px; font-size:13.5px; color:#e2e8f0; line-height:1.65; margin-top:12px; }
+    .rel-links { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; margin-top:10px; }
+    .rel-links a { display:block; padding:12px; border-radius:12px; background:#09101d; border:1px solid var(--line); color:#e2e8f0; text-decoration:none; font-size:13px; font-weight:700; }
+    .rel-links a small { display:block; color:var(--muted); font-weight:500; margin-top:3px; font-size:11.5px; }
+    footer { text-align:center; font-size:12px; color:var(--muted); margin-top:20px; }
+    @media (max-width: 640px) { .kpi-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+  </style>
+  <script src="/monetize_config.js" defer></script>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="top-nav">
+      <a href="/">← 미국증시온도 홈</a>
+      <a class="cta" href="/nasdaq-200ma/">나스닥 200일선 이격도 →</a>
+    </nav>
+    <h1>나스닥100 과거 백테스트 · 지금 사면 1년·2년 뒤 수익률은?</h1>
+    <p class="lead">현재 나스닥100(NDX)의 104주 전고점 대비 낙폭과 200일 이동평균선 이격도를 기준으로, 과거 유사 구간에서 매수했을 때 이후 기간별 평균 수익률과 승률을 실데이터로 확인합니다.</p>
+
+    <section class="card">
+      <div class="meta-bar">
+        <span class="badge" id="btDateBadge">데이터 기준일: 확인 중</span>
+        <span class="badge warn" id="btStaleBadge" style="display:none;"></span>
+      </div>
+      <div class="kpi-grid" id="kpiOut">
+        <div class="kpi"><div class="kl">나스닥100 종가</div><div class="kv" id="btClose">-</div><div class="ks">실데이터 연동</div></div>
+        <div class="kpi"><div class="kl">104주 고점 대비 낙폭</div><div class="kv" id="btDd">-</div><div class="ks">현재 위치</div></div>
+        <div class="kpi"><div class="kl">200일선 이격도</div><div class="kv" id="btDisp">-</div><div class="ks">추세 강도</div></div>
+        <div class="kpi"><div class="kl">현재 구간 판정</div><div class="kv" id="btBucket">-</div><div class="ks">과거 유사 표본 대조</div></div>
+      </div>
+
+      <h2>104주 고점 낙폭 구간별 과거 이후 수익률 · 승률 (실데이터 집계)</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>낙폭 구간</th><th>표본(거래일)</th><th>3개월 후 평균(승률)</th><th>6개월 후 평균(승률)</th><th>1년 후 평균(승률)</th><th>2년 후 평균(승률)</th></tr>
+          </thead>
+          <tbody id="btTableBody">
+            <tr><td colspan="6" style="color:#94a3b8;padding:18px;">실데이터(market_data.json)를 불러오는 중입니다...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="verdict" id="verdictOut">실데이터 로드 후 현재 구간 해석이 표시됩니다.</div>
+    </section>
+
+    <article class="card">
+      <h2>나스닥100 백테스트 해석 가이드 &amp; 3각 지표 연계 전략</h2>
+      <p><b>1. 단일 지표보다 3각 교차 확인:</b> 과거 낙폭 백테스트는 <a href="/nasdaq-200ma/" style="color:#38bdf8;">나스닥 200일선 이격도</a>와 <a href="/fear-greed/" style="color:#38bdf8;">CNN 공포탐욕지수</a>를 함께 볼 때 신호 신뢰도가 높아집니다. 200일선 하회 + 극공포(25 이하) + 낙폭 -15% 이하가 겹치는 구간은 역사적으로 장기 분할매수 기대값이 높았습니다.</p>
+      <p><b>2. 표본 편향과 하락장 리스크 주의:</b> 최근 5년 실데이터 기반 집계는 특정 강세장·급락장 사이클의 영향을 받습니다. 과거 평균 승률이 높더라도 단기 추가 낙폭(-20%~-35%)을 버틸 현금 비중과 분할 매수 원칙이 반드시 동반되어야 합니다.</p>
+      <div class="rel-links">
+        <a href="/nasdaq-200ma/">나스닥100 200일선 이격도 →<small>현재 지수와 200일 이동평균선 간격 실시간 확인</small></a>
+        <a href="/fear-greed/">오늘의 공포탐욕지수 가이드 →<small>CNN 5단계 심리 구간과 분할매수 기준</small></a>
+        <a href="/portfolio-backtest/">미국 ETF 포트폴리오 백테스트 →<small>QQQ·SCHD·SGOV 조합 CAGR·MDD 비교</small></a>
+      </div>
+    </article>
+  </main>
+  <footer>
+    <p>© 재테크베이비 · 과거 실데이터 집계 결과는 미래 수익을 보장하지 않으며 투자 자문이 아닙니다.</p>
+  </footer>
+  <script>
+    (function() {
+      const BUCKETS = [
+        { id: 'b0', label: '0% ~ -5% (고점 부근)', min: -5, max: 999 },
+        { id: 'b1', label: '-5% ~ -10% (초기 눌림)', min: -10, max: -5 },
+        { id: 'b2', label: '-10% ~ -20% (조정 구간)', min: -20, max: -10 },
+        { id: 'b3', label: '-20% 이하 (약세·침체)', min: -999, max: -20 }
+      ];
+      function fmtCell(arr) {
+        if (!arr.length) return '<span style="color:#64748b;">표본 없음</span>';
+        const avg = arr.reduce((a, b) => a + b, 0) / arr.length;
+        const win = (arr.filter(v => v > 0).length / arr.length) * 100;
+        const col = avg >= 0 ? '#34d399' : '#fb7185';
+        return `<span style="color:${col};font-weight:700;">${avg >= 0 ? '+' : ''}${avg.toFixed(1)}%</span><br><span style="font-size:11px;color:#94a3b8;">승률 ${win.toFixed(0)}%</span>`;
+      }
+      function renderErr(msg) {
+        document.getElementById('btDateBadge').textContent = '데이터 기준일: 미확인';
+        document.getElementById('btTableBody').innerHTML = `<tr><td colspan="6" style="color:#fbbf24;padding:18px;">${msg}</td></tr>`;
+        document.getElementById('verdictOut').textContent = msg;
+      }
+      if (typeof fetch !== 'function') { renderErr('실데이터(market_data.json) 수집 대기 중입니다.'); return; }
+      fetch('../data/market_data.json', { cache: 'no-store' })
+        .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(D => {
+          const S = (D && Array.isArray(D.series)) ? D.series : [];
+          const L = (D && D.latest) ? D.latest : null;
+          if (!S.length || !L) { renderErr('실데이터(market_data.json)가 비어 있어 백테스트를 계산할 수 없습니다.'); return; }
+          const dtStr = String(L.date || S[S.length - 1].date || '');
+          document.getElementById('btDateBadge').textContent = '데이터 기준일: ' + (dtStr || '미확인');
+          if (dtStr) {
+            const diffDays = Math.floor((Date.now() - new Date(dtStr).getTime()) / 86400000);
+            if (Number.isFinite(diffDays) && diffDays >= 5) {
+              const sb = document.getElementById('btStaleBadge');
+              sb.textContent = `데이터 지연 주의 (${diffDays}일 경과)`;
+              sb.style.display = 'inline-block';
+            }
+          }
+          const closeV = Number(L.close);
+          const ddV = Number(L.dd104 != null ? L.dd104 : (D.peak_info && D.peak_info.drawdown_104w_pct));
+          const dispV = Number(L.disp200);
+          document.getElementById('btClose').textContent = Number.isFinite(closeV) ? Math.round(closeV).toLocaleString('ko-KR') : '미확인';
+          document.getElementById('btDd').textContent = Number.isFinite(ddV) ? ddV.toFixed(2) + '%' : '미확인';
+          document.getElementById('btDisp').textContent = Number.isFinite(dispV) ? (dispV >= 0 ? '+' : '') + dispV.toFixed(2) + '%' : '미확인';
+          const curB = Number.isFinite(ddV) ? (BUCKETS.find(b => ddV > b.min && ddV <= b.max) || BUCKETS[BUCKETS.length - 1]) : null;
+          document.getElementById('btBucket').textContent = curB ? curB.label.split(' ')[0] : '미확인';
+
+          // Compute forward returns (63d=3M, 126d=6M, 252d=1Y, 504d=2Y) from real series
+          const stats = BUCKETS.map(b => ({ ...b, n: 0, m3: [], m6: [], y1: [], y2: [] }));
+          for (let i = 0; i < S.length; i++) {
+            const c0 = Number(S[i].close);
+            const dd = Number(S[i].dd104 != null ? S[i].dd104 : S[i].dd);
+            if (!Number.isFinite(c0) || c0 <= 0 || !Number.isFinite(dd)) continue;
+            const st = stats.find(b => dd > b.min && dd <= b.max) || stats[stats.length - 1];
+            st.n++;
+            if (i + 63  < S.length && Number.isFinite(Number(S[i + 63].close)))  st.m3.push((Number(S[i + 63].close) / c0 - 1) * 100);
+            if (i + 126 < S.length && Number.isFinite(Number(S[i + 126].close))) st.m6.push((Number(S[i + 126].close) / c0 - 1) * 100);
+            if (i + 252 < S.length && Number.isFinite(Number(S[i + 252].close))) st.y1.push((Number(S[i + 252].close) / c0 - 1) * 100);
+            if (i + 504 < S.length && Number.isFinite(Number(S[i + 504].close))) st.y2.push((Number(S[i + 504].close) / c0 - 1) * 100);
+          }
+          document.getElementById('btTableBody').innerHTML = stats.map(st =>
+            `<tr class="${curB && curB.id === st.id ? 'active-row' : ''}">` +
+            `<td style="text-align:left;">${st.label}${curB && curB.id === st.id ? ' <span class="badge">현재</span>' : ''}</td>` +
+            `<td>${st.n.toLocaleString('ko-KR')}일</td>` +
+            `<td>${fmtCell(st.m3)}</td><td>${fmtCell(st.m6)}</td><td>${fmtCell(st.y1)}</td><td>${fmtCell(st.y2)}</td></tr>`
+          ).join('');
+          const curSt = curB ? stats.find(s => s.id === curB.id) : null;
+          if (curSt && curSt.y1.length) {
+            const avg1y = curSt.y1.reduce((a, b) => a + b, 0) / curSt.y1.length;
+            const win1y = (curSt.y1.filter(v => v > 0).length / curSt.y1.length) * 100;
+            document.getElementById('verdictOut').textContent =
+              `현재 나스닥100은 '${curSt.label}' 구간(낙폭 ${ddV.toFixed(2)}%)에 위치합니다. 최근 보유 시계열(${S.length}거래일) 내 동일 구간 표본의 1년 후 평균 수익률은 ${avg1y >= 0 ? '+' : ''}${avg1y.toFixed(1)}%(승률 ${win1y.toFixed(0)}%)였습니다. (과거 통계 참고용 · 미래 수익 보장 아님)`;
+          } else {
+            document.getElementById('verdictOut').textContent = `현재 나스닥100 낙폭은 ${Number.isFinite(ddV) ? ddV.toFixed(2) + '%' : '미확인'}이며, 해당 구간의 1년 이상 경과 표본이 충분하지 않아 참고용으로만 확인해 주세요.`;
+          }
+        })
+        .catch(() => renderErr('실데이터(market_data.json)를 불러오지 못해 백테스트 표를 표시할 수 없습니다. 잠시 후 다시 시도해 주세요.'));
+    })();
+  </script>
+</body>
+</html>
