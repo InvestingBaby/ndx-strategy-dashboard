@@ -81,6 +81,16 @@ th { background:#0a0f16; color:var(--muted); font-size:12px; font-weight:700; }
   .v9-dd-sub{font-size:11px;color:#64748b;white-space:nowrap}
 
 </style>
+<style id="v10-5-sub-mobile">
+html, body { max-width: 100%; overflow-x: clip; }
+@media (max-width: 768px) {
+  .v9-nav-bar { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 8px !important; padding: 8px 10px !important; }
+  .v9-nav-bar::-webkit-scrollbar { display: none; }
+  .v9-nav-item { flex: 0 0 auto !important; }
+  .v9-nav-pill { white-space: nowrap !important; padding: 7px 12px !important; font-size: 12.5px !important; }
+}
+</style>
+  <meta property="og:image" content="https://investingbaby.com/assets/brand-mark.png" />
 </head>
 <body>
   <header class="v9-hdr">
@@ -188,20 +198,21 @@ th { background:#0a0f16; color:var(--muted); font-size:12px; font-weight:700; }
     }
     function computeModel() {
       
-          const c = Math.max(1000, val('cSal')), n = Math.max(1000, val('nSal')), wd = val('wDiff'), cd = val('commDiff');
+          const c = Math.max(0, val('cSal')), n = Math.max(0, val('nSal')), wd = val('wDiff'), cd = val('commDiff');
           const afterDiff = Math.round((n - c) * 0.78 + wd);
           const hourly = (n * 10000) / 2080;
           const commCostMan = Math.round((cd / 60) * 240 * hourly / 10000);
           const realGain = afterDiff - commCostMan;
-          const pct = ((n / c - 1) * 100).toFixed(1);
+          const pct = c > 0 ? ((n / c - 1) * 100).toFixed(1) : null;
+          const diffSign = (n - c) >= 0 ? '+' : '';
           return {
             kpis: [
-              { lbl: '명목 연봉 인상률', val: `${Number(pct) >= 0 ? '+' : ''}${pct}%`, sub: `세전 +${man(n - c)}` },
+              { lbl: '명목 연봉 인상률', val: pct !== null ? `${Number(pct) >= 0 ? '+' : ''}${pct}%` : '산출 불가 (현재 연봉 0)', sub: `세전 차이 ${diffSign}${man(n - c)}` },
               { lbl: '세후+복지 순증가액', val: man(afterDiff), sub: `월 세후 약 ${man(Math.round(afterDiff / 12))}`, col: '#7aa2d8' },
               { lbl: '출퇴근 시간 환산 비용', val: (commCostMan >= 0 ? '-' : '+') + man(Math.abs(commCostMan)), sub: `연 240일 기준 왕복 ${cd}분 변화`, col: commCostMan > 0 ? '#e05263' : '#5eead4' },
               { lbl: '시간 가치 반영 실질 이득', val: (realGain >= 0 ? '+' : '') + man(realGain), sub: realGain >= 300 ? '이직 매력 구간' : '조건 추가 협상 권장', col: realGain >= 0 ? '#5eead4' : '#e05263' },
             ],
-            verdict: `명목상 연봉이 ${pct}% 오르지만 세금과 출퇴근 시간 비용(${man(commCostMan)})을 차감한 실질 연간 순이득은 ${man(realGain)}입니다. ${realGain < 300 ? '사이닝 보너스나 재택근무 조건을 추가로 협상해 보세요.' : '시간 비용을 감안해도 충분히 매력적인 조건입니다.'}`
+            verdict: pct === null ? `현재 연봉이 0원으로 입력되어 상승률 대신 세금과 출퇴근 시간 비용(${man(commCostMan)})을 차감한 연간 실질 순이득(${man(realGain)}) 기준으로 표시합니다.` : `명목상 연봉이 ${pct}% 오르지만 세금과 출퇴근 시간 비용(${man(commCostMan)})을 차감한 실질 연간 순이득은 ${man(realGain)}입니다. ${realGain < 300 ? '사이닝 보너스나 재택근무 조건을 추가로 협상해 보세요.' : '시간 비용을 감안해도 충분히 매력적인 조건입니다.'}`
           };
         
     }
