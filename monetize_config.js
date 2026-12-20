@@ -21,9 +21,7 @@ window.IB_MONETIZE = {
     { date: "2026.12.18", tag: "MU", cat: "메모리", title: "마이크론(MU) HBM 사이클 체크 · 지금 사도 될까?", url: "https://blog.naver.com/PostSearchList.naver?blogId=investingbaby&SearchText=MU", accent: "#f59e0b", metric: "HBM" }
   ],
   latestShorts: [
-    { ticker: "NVDA", title: "엔비디아 지금 사면 안 되는 1가지 조건", date: "12.19", stat: "-2.9% vs 200MA", accent: "#22c55e", videoId: "", url: "https://www.youtube.com/@Invest_ing_Baby/shorts" },
-    { ticker: "AMD", title: "AMD 30초 핵심 지표 & 무효화 라인", date: "12.19", stat: "AI GPU 체크", accent: "#60a5fa", videoId: "", url: "https://www.youtube.com/@Invest_ing_Baby/shorts" },
-    { ticker: "AAPL", title: "애플 조정장 분할매수 기준선 30초 요약", date: "12.19", stat: "8단계 -2구간", accent: "#a78bfa", videoId: "", url: "https://www.youtube.com/@Invest_ing_Baby/shorts" }
+    // S12: videoId 미확정 더미 카드 제거 완료 — 실영상 ID 확정 시 !영상/!자동화 협업 후 추가
   ],
   customDomain: "https://investingbaby.com",
   ga4: {
@@ -655,6 +653,76 @@ window.ibTrack = function(eventName, params) {
       s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(client);
       s.crossOrigin = "anonymous";
       (document.head || document.documentElement).appendChild(s);
+    }
+  } catch (_e) {}
+})();
+
+// 8) Phase 4 (S14 & S15): 최근 본 도구 3개 (경로·제목·방문일만 로컬 저장, 금융 입력값 일절 저장·전송 금지)
+(function() {
+  try {
+    if (window.__ibRecentToolsBooted) return;
+    window.__ibRecentToolsBooted = true;
+    var KEY = "ib_recent_tools_v1";
+    var path = (window.location.pathname || "/").replace(/index\.html$/i, "");
+    if (!path.endsWith("/")) path += "/";
+    var isTool = (path !== "/" && path !== "/about/" && path !== "/links/" && path !== "/privacy.html/" && path !== "/calculators/");
+
+    function loadList() {
+      try {
+        var raw = localStorage.getItem(KEY);
+        var arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr.filter(function(x){ return x && typeof x.path === "string" && x.path.startsWith("/"); }).slice(0, 3) : [];
+      } catch (_e) { return []; }
+    }
+    function saveList(arr) {
+      try { localStorage.setItem(KEY, JSON.stringify(arr.slice(0, 3))); } catch (_e) {}
+    }
+
+    if (isTool) {
+      var title = (document.querySelector("h1") && document.querySelector("h1").textContent || document.title || path).trim().split("|")[0].trim().slice(0, 40);
+      var today = new Date().toISOString().slice(0, 10);
+      var cur = loadList().filter(function(x){ return x.path !== path; });
+      cur.unshift({ path: path, title: title, date: today });
+      saveList(cur);
+      // S15: GA4 도구 방문 이벤트 (금융 입력값 전송 금지 — tool_slug만 전송)
+      try {
+        if (typeof gtag === "function") {
+          gtag("event", "tool_view", { tool_slug: path.replace(/^\/|\/$/g, "") });
+        }
+      } catch (_e) {}
+    }
+
+    function renderRecentBar() {
+      if (path !== "/" && path !== "/calculators/") return;
+      var items = loadList();
+      var prev = document.getElementById("ibRecentToolsBar");
+      if (prev) prev.remove();
+      if (!items.length) return;
+      var anchor = document.querySelector("main") || document.body;
+      var bar = document.createElement("div");
+      bar.id = "ibRecentToolsBar";
+      bar.style.cssText = "max-width:1240px;margin:10px auto 0;padding:8px 14px;border-radius:11px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.22);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:#cbd5e1;";
+      var linksHtml = items.map(function(it) {
+        return '<a href="' + it.path + '" style="display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);color:#e0f2fe;text-decoration:none;font-weight:700;min-height:28px;">' +
+          it.title.replace(/[<>&"]/g, "") + ' <span style="font-size:10.5px;opacity:0.7;">(' + it.date.slice(5) + ')</span></a>';
+      }).join("");
+      bar.innerHTML =
+        '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+          '<span style="font-weight:800;color:#94a3b8;">최근 본 도구</span>' + linksHtml +
+        '</div>' +
+        '<button type="button" id="ibRecentClearBtn" style="background:none;border:1px solid rgba(148,163,184,0.3);color:#94a3b8;border-radius:8px;padding:4px 9px;font-size:11px;cursor:pointer;min-height:28px;">기록 삭제</button>';
+      anchor.insertBefore(bar, anchor.firstChild);
+      var btn = document.getElementById("ibRecentClearBtn");
+      if (btn) btn.addEventListener("click", function() {
+        try { localStorage.removeItem(KEY); } catch (_e) {}
+        bar.remove();
+      });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", renderRecentBar);
+    } else {
+      renderRecentBar();
     }
   } catch (_e) {}
 })();
