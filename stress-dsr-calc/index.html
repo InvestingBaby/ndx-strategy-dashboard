@@ -81,6 +81,15 @@ th { background:#0a0f16; color:var(--muted); font-size:12px; font-weight:700; }
   .v9-dd-sub{font-size:11px;color:#64748b;white-space:nowrap}
 
 </style>
+<style id="v10-5-sub-mobile">
+html, body { max-width: 100%; overflow-x: clip; }
+@media (max-width: 768px) {
+  .v9-nav-bar { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 8px !important; padding: 8px 10px !important; }
+  .v9-nav-bar::-webkit-scrollbar { display: none; }
+  .v9-nav-item { flex: 0 0 auto !important; }
+  .v9-nav-pill { white-space: nowrap !important; padding: 7px 12px !important; font-size: 12.5px !important; }
+}
+</style>
 </head>
 <body>
   <header class="v9-hdr">
@@ -194,7 +203,7 @@ th { background:#0a0f16; color:var(--muted); font-size:12px; font-weight:700; }
             if (r <= 0) return Math.round(mPay * n);
             return Math.round(mPay * (1 - Math.pow(1 + r, -n)) / r);
           }
-          const inc = Math.max(1000, val('inc')), rate = Math.max(1, val('rate')), yrs = Math.max(5, val('yrs'));
+          const inc = Math.max(0, val('inc')), rate = Math.max(1, val('rate')), yrs = Math.max(5, val('yrs'));
           const ex = Math.max(0, val('exist')), stRatio = Math.min(100, Math.max(0, val('stype'))) / 100;
           const availY = Math.max(0, inc * 0.40 - ex);
           const baseLim = maxLoan(availY, rate, yrs);
@@ -209,7 +218,7 @@ th { background:#0a0f16; color:var(--muted); font-size:12px; font-weight:700; }
               { lbl: '연간 허용 원리금 (DSR 40%)', val: man(Math.round(availY)), sub: `월 상환 여력 약 ${man(mPay)}` },
               { lbl: '적용 스트레스 가산금리', val: `+${stressAdd.toFixed(2)}%p`, sub: '변동 100% · 혼합 80% · 주기 40%', col: '#7aa2d8' },
             ],
-            verdict: `연봉 ${man(inc)} 기준 스트레스 DSR 3단계 적용 시 최대 한도는 약 ${man(lim3)}으로, 가산금리(+${stressAdd.toFixed(2)}%p) 때문에 약 ${man(drop)}의 한도가 줄어듭니다. 주기형·고정금리 선택 시 한도를 높일 수 있습니다.`
+            verdict: inc <= 0 ? '연봉이 0만 원 이하이면 DSR 기준 대출 가능 한도는 0원입니다. 실제 증빙 가능한 연소득을 입력해 주세요.' : `연봉 ${man(inc)} 기준 스트레스 DSR 3단계 적용 시 최대 한도는 약 ${man(lim3)}으로, 가산금리(+${stressAdd.toFixed(2)}%p) 때문에 약 ${man(drop)}의 한도가 줄어듭니다. 주기형·고정금리 선택 시 한도를 높일 수 있습니다.`
           };
         
     }
