@@ -40,4 +40,16 @@
   <url><loc>https://investingbaby.com/retirement-drawdown/</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://investingbaby.com/child-gift-compound/</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://investingbaby.com/dc-vs-db-pension/</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq></url>
+  <url>
+    <loc>https://investingbaby.com/etf-compare/qqq-vs-qqqm/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://investingbaby.com/dividend-calc/schd/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
