@@ -54,4 +54,40 @@
   </url>
   <url><loc>https://investingbaby.com/portfolio-backtest/</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://investingbaby.com/nasdaq-backtest/</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq></url>
+  <url>
+    <loc>https://investingbaby.com/portfolio-builder/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://investingbaby.com/guru-portfolio/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://investingbaby.com/crash-test/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://investingbaby.com/dividend-calendar/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://investingbaby.com/net-worth-rank/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://investingbaby.com/if-bought-stock/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
 </urlset>
