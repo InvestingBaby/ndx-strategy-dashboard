@@ -2246,6 +2246,41 @@ section.tab-pane .toggle-row .btn {
 }
 /* === IB_UI_POLISH_261221_END === */
 </style>
+
+<style id="ibStrategyToolsStyle">
+.ib-strat-ret { margin: 8px 0 22px; }
+.ib-ret-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.ib-ret-card { background:var(--panel,#0d121a); border:1px solid var(--line,rgba(148,163,184,0.18)); border-radius:16px; padding:16px 18px; }
+.ib-ret-card h3 { margin:0 0 8px; font-size:15.5px; font-weight:800; display:flex; align-items:center; justify-content:space-between; gap:8px; color:var(--text,#f1f5f9); }
+.ib-ret-sub { margin:0 0 10px; font-size:12.5px; color:var(--muted,#94a3b8); }
+.ib-pill-sm { display:inline-block; padding:3px 9px; border-radius:999px; font-size:11.5px; font-weight:700; background:rgba(45,212,191,0.14); color:#5eead4; border:1px solid rgba(45,212,191,0.32); white-space:nowrap; }
+.ib-chk-list { display:flex; flex-direction:column; gap:7px; }
+.ib-chk-item { display:flex; align-items:center; gap:8px; min-height:40px; padding:6px 10px; border-radius:10px; background:rgba(148,163,184,0.07); cursor:pointer; font-size:13px; }
+.ib-chk-item input { width:18px; height:18px; accent-color:#2dd4bf; }
+.ib-ox-row { display:flex; gap:8px; margin-top:8px; }
+.ib-ox-btn { flex:1; min-height:44px; border-radius:10px; border:1px solid rgba(148,163,184,0.28); background:rgba(30,41,59,0.72); color:#f1f5f9; font-size:13.5px; font-weight:800; cursor:pointer; }
+.ib-ox-btn.o-btn:hover { border-color:#34d399; background:rgba(52,211,153,0.16); }
+.ib-ox-btn.x-btn:hover { border-color:#fb7185; background:rgba(251,113,133,0.16); }
+.ib-mini-inps { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-bottom:8px; }
+.ib-mini-inps input { width:100%; min-height:44px; padding:7px 10px; border-radius:10px; border:1px solid rgba(148,163,184,0.24); background:#080e18; color:#f1f5f9; font-size:14px; font-weight:700; font-variant-numeric:tabular-nums; }
+.ib-bar-track { width:100%; height:10px; border-radius:999px; background:rgba(148,163,184,0.16); overflow:hidden; margin:6px 0; }
+.ib-bar-fill { height:100%; border-radius:999px; background:linear-gradient(90deg,#2dd4bf,#38bdf8); transition:width .25s ease; }
+.ib-vote-row { display:flex; gap:8px; flex-wrap:wrap; }
+.ib-vote-btn { flex:1; min-width:95px; min-height:44px; padding:8px 10px; border-radius:10px; border:1px solid rgba(148,163,184,0.26); background:rgba(30,41,59,0.7); color:#e2e8f0; font-size:12.5px; font-weight:700; cursor:pointer; white-space:nowrap; }
+.ib-vote-btn.active { border-color:#2dd4bf; background:rgba(45,212,191,0.18); color:#ccfbf1; }
+.ib-strat-sec-lbl { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:20px 0 10px; font-size:14px; font-weight:800; color:var(--text,#e2e8f0); }
+.ib-strat-sec-lbl span.sub { font-size:12px; font-weight:600; color:var(--muted,#94a3b8); }
+html[data-theme='light'] .ib-ret-card { background:#ffffff; border-color:rgba(15,23,42,0.12); }
+html[data-theme='light'] .ib-mini-inps input { background:#f8fafc; color:#0f172a; border-color:rgba(15,23,42,0.18); }
+html[data-theme='light'] .ib-ox-btn, html[data-theme='light'] .ib-vote-btn { background:#f1f5f9; color:#0f172a; border-color:rgba(15,23,42,0.16); }
+html[data-theme='light'] .v103-tool-card { background:#ffffff; border-color:rgba(15,23,42,0.12); }
+html[data-theme='light'] .v103-tool-title { color:#0f172a; }
+html[data-theme='light'] .v103-tool-desc { color:#475569; }
+@media (max-width:760px) {
+  .ib-ret-grid { grid-template-columns:1fr; gap:10px; }
+  .ib-ret-card { padding:14px; }
+}
+</style>
 </head>
 <body>
   <header class="hdr">
@@ -2655,9 +2690,70 @@ section.tab-pane .toggle-row .btn {
 
     <section class="tab-pane" id="tab-macro">
       <div class="v103-hub-hero" style="border-top:3px solid #818cf8;">
-        <div class="v103-hub-badge" style="color:#818cf8;background:#818cf818;border-color:#818cf840;">추세 · 밸류 · 거시지표</div>
-        <h2 class="v103-hub-h2">미국 증시 밸류에이션 · 거시지표 대시보드</h2>
-        <p class="v103-hub-sub">선행 PER·버핏지수·마진뎁트·하이일드 스프레드·VIX 등 미국 증시 과열과 위험 신호를 점검하세요.</p>
+        <div class="v103-hub-badge" style="color:#818cf8;background:#818cf818;border-color:#818cf840;">추세 · 밸류 · 거시지표 · 6종</div>
+        <h2 class="v103-hub-h2">추세 · 밸류 · 거시지표 분석 대시보드</h2>
+        <p class="v103-hub-sub">선행 PER·버핏지수·마진뎁트·하이일드 스프레드·국채금리·200일선 이격도를 카드별로 바로 이동해 진단하세요.</p>
+        <div class="v103-quick-row">
+          <button type="button" class="v103-quick-btn" onclick="document.getElementById('s1')?.scrollIntoView({behavior:'smooth'})">⚡ 내장 밸류에이션·거시지표</button>
+          <button type="button" class="v103-quick-btn" onclick="v9Jump('tab-chart')">⚡ 내장 200일선 추세 차트</button>
+          <button type="button" class="v103-quick-btn" onclick="v9Jump('tab-temp')">⚡ 오늘의 증시 종합 온도</button>
+        </div>
+      </div>
+      <div class="v103-tool-grid" style="margin-bottom:20px;">
+        <a class="v103-tool-card" href="#s1" onclick="event.preventDefault();document.getElementById('s1')?.scrollIntoView({behavior:'smooth'});">
+          <div class="v103-tool-top">
+            <span class="v103-tool-ico" style="border-color:#818cf844;background:#818cf814;">📊</span>
+            <span class="v103-tool-tag" style="color:#818cf8;background:#818cf818;border-color:#818cf838;">밸류</span>
+          </div>
+          <h3 class="v103-tool-title">선행 PER · 과열 지표</h3>
+          <p class="v103-tool-desc">나스닥100 · S&amp;P500 선행 PER과 24개월 평균 괴리율</p>
+          <div class="v103-tool-cta" style="color:#818cf8;">바로 보기 →</div>
+        </a>
+        <a class="v103-tool-card" href="#s2" onclick="event.preventDefault();document.getElementById('s2')?.scrollIntoView({behavior:'smooth'});">
+          <div class="v103-tool-top">
+            <span class="v103-tool-ico" style="border-color:#818cf844;background:#818cf814;">🧭</span>
+            <span class="v103-tool-tag" style="color:#818cf8;background:#818cf818;border-color:#818cf838;">심리</span>
+          </div>
+          <h3 class="v103-tool-title">투자심리 · 마진뎁트 · 금리</h3>
+          <p class="v103-tool-desc">VIX · 풋콜비율 · 신용잔고 · 장단기 금리차(10Y-2Y)</p>
+          <div class="v103-tool-cta" style="color:#818cf8;">바로 보기 →</div>
+        </a>
+        <button type="button" class="v103-tool-card" style="text-align:left;cursor:pointer;font-family:inherit;" onclick="v9Jump('tab-chart')">
+          <div class="v103-tool-top">
+            <span class="v103-tool-ico" style="border-color:#818cf844;background:#818cf814;">📈</span>
+            <span class="v103-tool-tag" style="color:#818cf8;background:#818cf818;border-color:#818cf838;">차트</span>
+          </div>
+          <h3 class="v103-tool-title">200일선 · 피보나치 · 일목</h3>
+          <p class="v103-tool-desc">나스닥100 · S&amp;P500 중장기 추세와 지지·저항 구간</p>
+          <div class="v103-tool-cta" style="color:#818cf8;">차트 열기 →</div>
+        </button>
+        <a class="v103-tool-card" href="./nasdaq-200ma/">
+          <div class="v103-tool-top">
+            <span class="v103-tool-ico" style="border-color:#818cf844;background:#818cf814;">🎯</span>
+            <span class="v103-tool-tag" style="color:#818cf8;background:#818cf818;border-color:#818cf838;">핵심 전략</span>
+          </div>
+          <h3 class="v103-tool-title">나스닥 200일선 이격도 도구</h3>
+          <p class="v103-tool-desc">200MA 상·하회 구간별 분할매수 시그널 독립 계산기</p>
+          <div class="v103-tool-cta" style="color:#818cf8;">도구 열기 →</div>
+        </a>
+        <a class="v103-tool-card" href="./fear-greed/">
+          <div class="v103-tool-top">
+            <span class="v103-tool-ico" style="border-color:#818cf844;background:#818cf814;">🌡️</span>
+            <span class="v103-tool-tag" style="color:#818cf8;background:#818cf818;border-color:#818cf838;">실시간</span>
+          </div>
+          <h3 class="v103-tool-title">공포탐욕지수 심층 분석</h3>
+          <p class="v103-tool-desc">CNN 7대 세부 구성 지표와 과거 극공포 구간 비교</p>
+          <div class="v103-tool-cta" style="color:#818cf8;">도구 열기 →</div>
+        </a>
+        <a class="v103-tool-card" href="./nasdaq-backtest/">
+          <div class="v103-tool-top">
+            <span class="v103-tool-ico" style="border-color:#818cf844;background:#818cf814;">🕰️</span>
+            <span class="v103-tool-tag" style="color:#818cf8;background:#818cf818;border-color:#818cf838;">백테스트</span>
+          </div>
+          <h3 class="v103-tool-title">나스닥 과거 국면 백테스트</h3>
+          <p class="v103-tool-desc">지금과 유사한 이격도·심리일 때의 이후 1년·3년 성과</p>
+          <div class="v103-tool-cta" style="color:#818cf8;">도구 열기 →</div>
+        </a>
       </div>
       <div class="legacy-wrap">
         <section class="sec" id="s1" aria-labelledby="h-s1">
@@ -2777,9 +2873,147 @@ section.tab-pane .toggle-row .btn {
 
     <section class="tab-pane" id="tab-strategy">
       <div class="v103-hub-hero" style="border-top:3px solid #2dd4bf;">
-        <div class="v103-hub-badge" style="color:#2dd4bf;background:#2dd4bf18;border-color:#2dd4bf40;">전략 · ETF · 분할매수</div>
-        <h2 class="v103-hub-h2">8단계 분할매수 전략 & 수익률 시뮬레이션</h2>
-        <p class="v103-hub-sub">적립식(DCA)과 하락장 가중 8단계 분할매수 전략, 미국주식 양도세·환차익을 한 화면에서 시뮬레이션하세요.</p>
+        <div class="v103-hub-badge" style="color:#2dd4bf;background:#2dd4bf18;border-color:#2dd4bf40;">전략 · ETF · 시뮬레이션 · 8종</div>
+        <h2 class="v103-hub-h2">전략 · ETF · 시뮬레이션 도구 대시보드</h2>
+        <p class="v103-hub-sub">8단계 분할매수·과거 백테스트부터 하락장 대응 시뮬레이터, 투자거장 13F 포트폴리오, 자산배분·은퇴 점검까지 한곳에 모았습니다.</p>
+        <div class="v103-quick-row">
+          <button type="button" class="v103-quick-btn" onclick="document.getElementById('ibStratCalcAnchor')?.scrollIntoView({behavior:'smooth'})">⚡ 내장 8단계 분할매수</button>
+          <button type="button" class="v103-quick-btn" onclick="v9Jump('tab-bt')">⚡ 과거 백테스트</button>
+          <button type="button" class="v103-quick-btn" onclick="v9Jump('tab-etf')">⚡ 한·미 ETF 심층 비교</button>
+          <button type="button" class="v103-quick-btn" onclick="v9Jump('tab-pf')">⚡ 포트폴리오·리밸런싱</button>
+        </div>
+      </div>
+
+      <div class="v103-tool-grid" style="margin-bottom:20px;">
+        <a class="v103-tool-card" href="./crash-test/">
+          <div class="v103-tool-top">
+            <span class="v103-tool-ico" style="border-color:#2dd4bf44;background:#2dd4bf14;">🛡️</span>
+            <span class="v103-tool-tag" style="color:#2dd4bf;background:#2dd4bf18;border-color:#2dd4bf38;">과거 국면</span>
+          </div>
+          <h3 class="v103-tool-title">하락장 대응 시뮬레이터</h3>
+          <p class="v103-tool-desc">2008·2020·2022 실제 하락 국면 매수·비중 시뮬레이션</p>
+          <div class="v103-tool-cta" style="color:#2dd4bf;">도구 열기 →</div>
+        </a>
+        <a class="v103-tool-card" href="./guru-portfolio/">
+          <div class="v103-tool-top">
+            <span class="v103-tool-ico" style="border-color:#2dd4bf44;background:#2dd4bf14;">🏛️</span>
+            <span class="v103-tool-tag" style="color:#2dd4bf;background:#2dd4bf18;border-color:#2dd4bf38;">13F 공시</span>
+          </div>
+          <h3 class="v103-tool-title">투자거장 13F 포트폴리오</h3>
+          <p class="v103-tool-desc">버핏·드러켄밀러·달리오·애크먼 보유 종목 &amp; 비중</p>
+          <div class="v103-tool-cta" style="color:#2dd4bf;">도구 열기 →</div>
+        </a>
+        <a class="v103-tool-card" href="./portfolio-builder/">
+          <div class="v103-tool-top">
+            <span class="v103-tool-ico" style="border-color:#2dd4bf44;background:#2dd4bf14;">🧩</span>
+            <span class="v103-tool-tag" style="color:#2dd4bf;background:#2dd4bf18;border-color:#2dd4bf38;">모델 설계</span>
+          </div>
+          <h3 class="v103-tool-title">자산배분 포트폴리오 설계기</h3>
+          <p class="v103-tool-desc">연령·변동성 허용치별 자산 비중 도넛 차트 설계</p>
+          <div class="v103-tool-cta" style="color:#2dd4bf;">도구 열기 →</div>
+        </a>
+        <a class="v103-tool-card" href="./dividend-calendar/">
+          <div class="v103-tool-top">
+            <span class="v103-tool-ico" style="border-color:#2dd4bf44;background:#2dd4bf14;">📅</span>
+            <span class="v103-tool-tag" style="color:#2dd4bf;background:#2dd4bf18;border-color:#2dd4bf38;">월배당</span>
+          </div>
+          <h3 class="v103-tool-title">나만의 월배당 캘린더</h3>
+          <p class="v103-tool-desc">1~12월 월별 배당 막대그래프 · 월세 대체 목표 점검</p>
+          <div class="v103-tool-cta" style="color:#2dd4bf;">도구 열기 →</div>
+        </a>
+        <a class="v103-tool-card" href="./net-worth-rank/">
+          <div class="v103-tool-top">
+            <span class="v103-tool-ico" style="border-color:#2dd4bf44;background:#2dd4bf14;">⏱️</span>
+            <span class="v103-tool-tag" style="color:#2dd4bf;background:#2dd4bf18;border-color:#2dd4bf38;">은퇴 시계</span>
+          </div>
+          <h3 class="v103-tool-title">연령대 자산 위치 · 은퇴 시계</h3>
+          <p class="v103-tool-desc">연령대 순자산 분포 확인 및 FIRE 목표 달성 카운트다운</p>
+          <div class="v103-tool-cta" style="color:#2dd4bf;">도구 열기 →</div>
+        </a>
+        <a class="v103-tool-card" href="./if-bought-stock/">
+          <div class="v103-tool-top">
+            <span class="v103-tool-ico" style="border-color:#2dd4bf44;background:#2dd4bf14;">💹</span>
+            <span class="v103-tool-tag" style="color:#2dd4bf;background:#2dd4bf18;border-color:#2dd4bf38;">기회비용</span>
+          </div>
+          <h3 class="v103-tool-title">그때 이 주식 샀다면?</h3>
+          <p class="v103-tool-desc">지출 금액을 대표 ETF·빅테크에 투자했을 때의 현재가치</p>
+          <div class="v103-tool-cta" style="color:#2dd4bf;">도구 열기 →</div>
+        </a>
+        <a class="v103-tool-card" href="./portfolio-backtest/">
+          <div class="v103-tool-top">
+            <span class="v103-tool-ico" style="border-color:#2dd4bf44;background:#2dd4bf14;">⚖️</span>
+            <span class="v103-tool-tag" style="color:#2dd4bf;background:#2dd4bf18;border-color:#2dd4bf38;">백테스트</span>
+          </div>
+          <h3 class="v103-tool-title">포트폴리오 백테스트</h3>
+          <p class="v103-tool-desc">폭락장 타임머신 · 거치식 vs 적립식 · MDD 비교</p>
+          <div class="v103-tool-cta" style="color:#2dd4bf;">도구 열기 →</div>
+        </a>
+        <a class="v103-tool-card" href="./nasdaq-backtest/">
+          <div class="v103-tool-top">
+            <span class="v103-tool-ico" style="border-color:#2dd4bf44;background:#2dd4bf14;">🚀</span>
+            <span class="v103-tool-tag" style="color:#2dd4bf;background:#2dd4bf18;border-color:#2dd4bf38;">나스닥100</span>
+          </div>
+          <h3 class="v103-tool-title">나스닥100 전략 백테스트</h3>
+          <p class="v103-tool-desc">이평선·하락폭 기반 분할매수 장기 수익률 시뮬레이션</p>
+          <div class="v103-tool-cta" style="color:#2dd4bf;">도구 열기 →</div>
+        </a>
+      </div>
+
+      <div class="ib-strat-sec-lbl">
+        <span>데일리 투자 점검 · 학습 도구</span>
+        <span class="sub">브라우저 로컬 자동 저장 (전략·ETF 탭 전용)</span>
+      </div>
+      <div class="ib-strat-ret" id="ibStrategyRetentionBox">
+        <div class="ib-ret-grid">
+          <div class="ib-ret-card">
+            <h3><span>오늘의 미국증시 1분 점검</span><span class="ib-pill-sm" id="ibStreakBadge">1일 연속 방문</span></h3>
+            <p class="ib-ret-sub">매일 3가지를 확인하며 투자 루틴을 점검해 보세요.</p>
+            <div class="ib-chk-list">
+              <label class="ib-chk-item"><input type="checkbox" data-rk="temp" /> ① 오늘의 미국증시 종합 온도 확인</label>
+              <label class="ib-chk-item"><input type="checkbox" data-rk="calc" /> ② 계산기·백테스트 1회 시뮬레이션</label>
+              <label class="ib-chk-item"><input type="checkbox" data-rk="quiz" /> ③ 오늘의 투자 OX 퀴즈 1문제 점검</label>
+            </div>
+          </div>
+          <div class="ib-ret-card">
+            <h3><span>오늘의 투자 OX 퀴즈</span><span class="ib-pill-sm" id="ibQuizScore">정답 0/0</span></h3>
+            <p id="ibQuizQ" style="margin:0 0 8px;font-size:13.5px;line-height:1.5;font-weight:700;min-height:42px;">질문을 불러오는 중...</p>
+            <div class="ib-ox-row">
+              <button type="button" class="ib-ox-btn o-btn" data-ans="O">O 맞다</button>
+              <button type="button" class="ib-ox-btn x-btn" data-ans="X">X 틀리다</button>
+              <button type="button" class="ib-ox-btn" id="ibQuizNext" style="flex:0 0 74px;">다음 ↻</button>
+            </div>
+            <p id="ibQuizRes" class="ib-ret-sub" style="margin:8px 0 0;min-height:18px;"></p>
+          </div>
+          <div class="ib-ret-card">
+            <h3><span>내 목표자산 진행률 트래커</span><span class="ib-pill-sm" id="ibGoalPct">30.0%</span></h3>
+            <p class="ib-ret-sub">현재 자산과 목표 자산(만 원)을 입력하면 달성률을 계산합니다.</p>
+            <div class="ib-mini-inps">
+              <input type="number" id="ibGoalCur" inputmode="decimal" value="3000" aria-label="현재 자산 만원" placeholder="현재 자산(만 원)" />
+              <input type="number" id="ibGoalTgt" inputmode="decimal" value="10000" aria-label="목표 자산 만원" placeholder="목표 자산(만 원)" />
+            </div>
+            <div class="ib-bar-track"><div class="ib-bar-fill" id="ibGoalBar" style="width:30%;"></div></div>
+            <p class="ib-ret-sub" id="ibGoalNote" style="margin:4px 0 0;">목표까지 남은 금액: 7,000만 원</p>
+          </div>
+          <div class="ib-ret-card">
+            <h3><span>1초 수익률·본전 계산 &amp; 투자 스탠스</span></h3>
+            <div class="ib-mini-inps">
+              <input type="number" id="ibQBuy" inputmode="decimal" value="100" aria-label="매수가" placeholder="매수가" />
+              <input type="number" id="ibQNow" inputmode="decimal" value="85" aria-label="현재가" placeholder="현재가" />
+            </div>
+            <p class="ib-ret-sub" id="ibQRes" style="margin:0 0 10px;font-weight:700;color:#38bdf8;">수익률 -15.0% · 본전 회복 필요 +17.6%</p>
+            <div class="ib-vote-row" id="ibStanceRow">
+              <button type="button" class="ib-vote-btn" data-st="buy">분할 매수</button>
+              <button type="button" class="ib-vote-btn" data-st="hold">관망 대기</button>
+              <button type="button" class="ib-vote-btn" data-st="cash">현금 확보</button>
+            </div>
+            <p class="ib-ret-sub" id="ibStanceNote" style="margin:6px 0 0;">오늘 내 투자 스탠스를 기록해 보세요. (로컬 저장)</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="ibStratCalcAnchor" class="ib-strat-sec-lbl">
+        <span>내장 전략 시뮬레이터</span>
+        <span class="sub">아래에서 8단계 분할매수·양도세 계산기를 바로 실행할 수 있습니다.</span>
       </div>
       <div class="g2">
         <!-- 적립식 vs 8단계 분할매수 -->
@@ -7973,6 +8207,120 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
       });
     }, 120);
   });
+})();
+</script>
+
+<script id="ibStrategyRetentionScript">
+(function () {
+  var box = document.getElementById('ibStrategyRetentionBox');
+  if (!box) return;
+  try {
+    // 1) Daily checklist & visit streak
+    var today = new Date().toISOString().slice(0, 10);
+    var lastDay = localStorage.getItem('ib_last_visit') || '';
+    var streak = parseInt(localStorage.getItem('ib_streak') || '1', 10) || 1;
+    if (lastDay && lastDay !== today) {
+      var diff = Math.round((new Date(today) - new Date(lastDay)) / 86400000);
+      streak = (diff === 1) ? streak + 1 : 1;
+    }
+    localStorage.setItem('ib_last_visit', today);
+    localStorage.setItem('ib_streak', String(streak));
+    var sb = document.getElementById('ibStreakBadge');
+    if (sb) sb.textContent = streak + '일 연속 방문';
+
+    var chkKey = 'ib_chk_' + today;
+    var chkState = JSON.parse(localStorage.getItem(chkKey) || '{}');
+    box.querySelectorAll('input[data-rk]').forEach(function (inp) {
+      var k = inp.dataset.rk;
+      inp.checked = !!chkState[k];
+      inp.addEventListener('change', function () {
+        chkState[k] = inp.checked;
+        localStorage.setItem(chkKey, JSON.stringify(chkState));
+      });
+    });
+
+    // 2) OX Quiz
+    var quizData = [
+      { q: 'Q1. 주가가 -50% 하락했을 때 원금을 회복하려면 +50%만 오르면 된다.', a: 'X', ex: '원금 회복에는 +100% 상승이 필요합니다.' },
+      { q: 'Q2. 해외주식 양도소득세 기본공제는 연간 250만 원이다.', a: 'O', ex: '연간 실현손익 합산 후 250만 원 초과분에 22%(지방세 포함)가 과세됩니다.' },
+      { q: 'Q3. 미국 3배 레버리지 ETF(TQQQ 등)는 횡보장에서 변동성 끌림(음의 복리)이 발생할 수 있다.', a: 'O', ex: '일일 수익률의 3배를 추종하므로 등락이 반복되면 원금이 줄어듭니다.' },
+      { q: 'Q4. 연금저축·IRP 계좌에서 미국 지수 ETF를 매수하면 배당소득세 15.4%가 매달 즉시 원천징수된다.', a: 'X', ex: '연금계좌 내에서는 과세가 이연되어 연금 수령 시 저율(3.3~5.5%) 과세됩니다.' },
+      { q: 'Q5. 환율이 오르면(원화 약세) 달러로 보유한 미국주식의 원화 환산 수익률은 상승한다.', a: 'O', ex: '주가 수익과 환차익이 합산되어 원화 기준 수익률이 높아집니다.' }
+    ];
+    var qIdx = 0, qOk = 0, qTot = 0;
+    var qEl = document.getElementById('ibQuizQ');
+    var qRes = document.getElementById('ibQuizRes');
+    var qScore = document.getElementById('ibQuizScore');
+    function renderQuiz() {
+      if (!qEl) return;
+      qEl.textContent = quizData[qIdx].q;
+      if (qRes) qRes.textContent = '';
+    }
+    box.querySelectorAll('.ib-ox-btn[data-ans]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var cur = quizData[qIdx];
+        var right = (btn.dataset.ans === cur.a);
+        qTot += 1; if (right) qOk += 1;
+        if (qScore) qScore.textContent = '정답 ' + qOk + '/' + qTot;
+        if (qRes) {
+          qRes.style.color = right ? '#34d399' : '#fb7185';
+          qRes.textContent = (right ? '정답입니다! ' : '아쉽네요. ') + cur.ex;
+        }
+      });
+    });
+    var qNext = document.getElementById('ibQuizNext');
+    if (qNext) qNext.addEventListener('click', function () { qIdx = (qIdx + 1) % quizData.length; renderQuiz(); });
+    renderQuiz();
+
+    // 3) Goal tracker
+    var gCur = document.getElementById('ibGoalCur');
+    var gTgt = document.getElementById('ibGoalTgt');
+    var gBar = document.getElementById('ibGoalBar');
+    var gPct = document.getElementById('ibGoalPct');
+    var gNote = document.getElementById('ibGoalNote');
+    var savedG = JSON.parse(localStorage.getItem('ib_goal_tracker') || 'null');
+    if (savedG && gCur && gTgt) { gCur.value = savedG.c; gTgt.value = savedG.t; }
+    function calcGoal() {
+      var c = Math.max(0, Number(gCur.value) || 0);
+      var t = Math.max(1, Number(gTgt.value) || 1);
+      var pct = Math.min(100, (c / t) * 100);
+      if (gBar) gBar.style.width = pct.toFixed(1) + '%';
+      if (gPct) gPct.textContent = pct.toFixed(1) + '%';
+      var rem = Math.max(0, t - c);
+      if (gNote) gNote.textContent = rem > 0 ? ('목표까지 남은 금액: ' + rem.toLocaleString('ko-KR') + '만 원 (로컬 자동 저장)') : '목표 자산을 달성했습니다!';
+      localStorage.setItem('ib_goal_tracker', JSON.stringify({ c: c, t: t }));
+    }
+    if (gCur && gTgt) { gCur.addEventListener('input', calcGoal); gTgt.addEventListener('input', calcGoal); calcGoal(); }
+
+    // 4) 1-sec return / breakeven calc & stance vote
+    var bEl = document.getElementById('ibQBuy'), nEl = document.getElementById('ibQNow'), rEl = document.getElementById('ibQRes');
+    function calcRet() {
+      var b = Number(bEl.value) || 0, n = Number(nEl.value) || 0;
+      if (b <= 0 || n <= 0) { rEl.textContent = '양수 가격을 입력해 주세요.'; return; }
+      var roi = ((n / b) - 1) * 100;
+      var need = roi < 0 ? ((b / n) - 1) * 100 : 0;
+      rEl.textContent = '수익률 ' + (roi >= 0 ? '+' : '') + roi.toFixed(1) + '%' + (need > 0 ? (' · 본전 회복 필요 +' + need.toFixed(1) + '%') : ' · 수익 구간');
+      rEl.style.color = roi >= 0 ? '#34d399' : '#fb7185';
+    }
+    if (bEl && nEl && rEl) { bEl.addEventListener('input', calcRet); nEl.addEventListener('input', calcRet); calcRet(); }
+
+    var stanceKey = 'ib_stance_' + today;
+    var curSt = localStorage.getItem(stanceKey) || '';
+    var stNote = document.getElementById('ibStanceNote');
+    var stMap = { buy: '분할 매수', hold: '관망 대기', cash: '현금 확보' };
+    function paintStance(s) {
+      box.querySelectorAll('.ib-vote-btn[data-st]').forEach(function (b) { b.classList.toggle('active', b.dataset.st === s); });
+      if (stNote && s) stNote.textContent = '오늘 기록한 투자 스탠스: ' + (stMap[s] || s) + ' (' + today + ')';
+    }
+    box.querySelectorAll('.ib-vote-btn[data-st]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        curSt = b.dataset.st;
+        localStorage.setItem(stanceKey, curSt);
+        paintStance(curSt);
+      });
+    });
+    if (curSt) paintStance(curSt);
+  } catch (_e) {}
 })();
 </script>
 </body>
