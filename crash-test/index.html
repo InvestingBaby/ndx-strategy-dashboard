@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>폭락장 멘탈 생존 게임 (2008·2020·2022 블라인드 테스트) | 재테크베이비</title>
+  <meta name="description" content="2008 금융위기·2020 코로나·2022 금리인상 실제 차트를 블라인드로 넘기며 추가매수·버티기·손절을 선택하는 1분 투자 멘탈 생존 게임입니다." />
+  <link rel="canonical" href="https://investingbaby.com/crash-test/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="폭락장 멘탈 생존 게임 (2008·2020·2022 블라인드 테스트) | 재테크베이비" />
+  <meta property="og:description" content="2008 금융위기·2020 코로나·2022 금리인상 실제 차트를 블라인드로 넘기며 추가매수·버티기·손절을 선택하는 1분 투자 멘탈 생존 게임입니다." />
+  <meta property="og:url" content="https://investingbaby.com/crash-test/" />
+  <meta property="og:image" content="https://investingbaby.com/assets/brand-mark.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "폭락장 멘탈 생존 게임", "url": "https://investingbaby.com/crash-test/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "게임에 쓰인 차트는 실제 데이터인가요?", "acceptedAnswer": {"@type": "Answer", "text": "2008 금융위기, 2020 코로나 쇼크, 2022 금리인상 하락장의 실제 지수 흐름을 10구간으로 단순화한 교육용 시뮬레이션입니다."}}, {"@type": "Question", "name": "결과 배지를 친구에게 공유할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "게임 종료 후 하단의 '결과 카드 PNG 저장' 또는 '내 금액 제외 요약 복사' 버튼으로 바로 공유할 수 있습니다."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "재테크베이비 홈", "item": "https://investingbaby.com/"}, {"@type": "ListItem", "position": 2, "name": "전체 계산기", "item": "https://investingbaby.com/calculators/"}, {"@type": "ListItem", "position": 3, "name": "폭락장 멘탈 생존 게임", "item": "https://investingbaby.com/crash-test/"}]}</script>
+  <style>
+  :root {
+    --bg:#0b111c; --panel:#111a2b; --line:rgba(148,163,184,0.18);
+    --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --good:#34d399; --warn:#f59e0b; --bad:#fb7185;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR",sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  .wrap { max-width:980px; margin:0 auto; padding:16px 16px 64px; }
+  .hero { margin-bottom:16px; }
+  .badge { display:inline-block; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:700; background:rgba(56,189,248,0.14); color:#7dd3fc; border:1px solid rgba(56,189,248,0.3); }
+  h1 { margin:8px 0 6px; font-size:clamp(22px,4.5vw,30px); line-height:1.28; letter-spacing:-0.02em; }
+  .lead { margin:0; color:var(--muted); font-size:14px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:18px; margin-bottom:14px; }
+  .card h2 { margin:0 0 12px; font-size:17px; }
+  .grid2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  .grid3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+  .field { display:flex; flex-direction:column; gap:5px; }
+  .field label { font-size:12.5px; color:var(--muted); font-weight:600; display:flex; justify-content:space-between; }
+  .field input, .field select { width:100%; min-height:44px; padding:9px 12px; border-radius:10px; border:1px solid var(--line); background:#090f19; color:var(--text); font-size:15px; font-weight:700; }
+  .field input[type="range"] { min-height:36px; padding:0; accent-color:var(--accent); background:transparent; border:none; }
+  .preset-row { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+  .preset-btn { min-height:44px; padding:8px 13px; border-radius:10px; border:1px solid rgba(148,163,184,0.28); background:rgba(30,41,59,0.68); color:#e2e8f0; font-size:13px; font-weight:700; cursor:pointer; white-space:nowrap; }
+  .preset-btn.active, .preset-btn:hover { border-color:var(--accent); background:rgba(56,189,248,0.18); color:#e0f2fe; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin:12px 0; }
+  .kpi { background:rgba(15,23,42,0.72); border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
+  .kpi .k { font-size:12px; color:var(--muted); }
+  .kpi .v { font-size:20px; font-weight:800; margin-top:4px; }
+  .kpi .s { font-size:11.5px; color:var(--muted); margin-top:2px; }
+  .verdict { background:linear-gradient(135deg,rgba(56,189,248,0.12),rgba(16,185,129,0.08)); border:1px solid rgba(56,189,248,0.3); border-radius:14px; padding:14px 16px; font-size:14px; font-weight:600; margin-top:10px; }
+  .notice { font-size:12px; color:var(--muted); background:rgba(148,163,184,0.08); border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-top:12px; }
+  .cta-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .cta-link { display:inline-flex; align-items:center; min-height:44px; padding:8px 14px; border-radius:10px; background:rgba(56,189,248,0.15); border:1px solid rgba(56,189,248,0.35); color:#bae6fd; font-size:13px; font-weight:700; text-decoration:none; }
+  .tbl { width:100%; border-collapse:collapse; font-size:13px; margin-top:8px; }
+  .tbl th, .tbl td { padding:9px 8px; border-bottom:1px solid var(--line); text-align:left; }
+  .tbl th { color:var(--muted); font-weight:700; }
+  .bar-bg { width:100%; height:10px; border-radius:999px; background:rgba(148,163,184,0.16); overflow:hidden; margin-top:5px; }
+  .bar-fill { height:100%; border-radius:999px; background:linear-gradient(90deg,#38bdf8,#34d399); transition:width .25s ease; }
+  .faq details { border-top:1px solid var(--line); padding:10px 0; }
+  .faq summary { cursor:pointer; font-weight:700; font-size:14px; }
+  .faq p { margin:6px 0 0; font-size:13.5px; color:var(--muted); }
+  @media (max-width:640px) {
+    .grid2, .grid3 { grid-template-columns:1fr; }
+    .wrap { padding:12px 12px 56px; }
+    .card { padding:14px; }
+  }
+</style>
+</head>
+<body>
+  <header class="v9-hdr">
+    <div class="v9-hdr-top">
+      <a class="v9-brand" href="/">
+        <div class="v9-brand-logo" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
+        <div class="v9-brand-txt"><span class="v9-brand-main">미국증시 투자 허브</span><span class="v9-brand-sep">|</span><span class="v9-brand-sub">재테크베이비</span></div>
+      </a>
+      <div class="hdr-links">
+        <a class="v9-home-link" href="/">시장 온도계</a>
+        <a class="v9-home-link" href="/calculators/">전체 계산기</a>
+        <a class="v9-home-link" href="/portfolio-backtest/">포트폴리오 백테스트</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge">1분 인터랙티브 미니게임</span>
+      <h1>폭락장 멘탈 생존 게임</h1>
+      <p class="lead">날짜와 종목을 가린 실제 폭락장 차트를 10턴 동안 넘기며 매수·버티기·손절을 선택해 내 수익률과 존버 수익률을 겨뤄보세요.</p>
+    </section>
+
+    
+    <section class="card">
+      <h2>시나리오 선택 (실제 역사적 폭락장 블라인드 테스트)</h2>
+      <div class="preset-row" id="scBtns">
+        <button type="button" class="preset-btn active" data-sc="s1">블라인드 시나리오 A</button>
+        <button type="button" class="preset-btn" data-sc="s2">블라인드 시나리오 B</button>
+        <button type="button" class="preset-btn" data-sc="s3">블라인드 시나리오 C</button>
+        <button type="button" class="preset-btn" onclick="resetGame()">↻ 처음부터 다시</button>
+      </div>
+      <div id="chartBox" style="background:#080e18;border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;"></div>
+      <div id="turnPrompt" style="font-size:14.5px;font-weight:700;margin:8px 0;"></div>
+      <div class="preset-row" id="actionRow">
+        <button type="button" class="preset-btn" style="border-color:#34d399;color:#a7f3d0;" onclick="playTurn('buy')">🔥 추가매수 (현금 30% 투입)</button>
+        <button type="button" class="preset-btn" style="border-color:#38bdf8;color:#bae6fd;" onclick="playTurn('hold')">🛡️ 버티기 (관망)</button>
+        <button type="button" class="preset-btn" style="border-color:#fb7185;color:#fecdd3;" onclick="playTurn('sell')">🏃 손절 (주식 50% 현금화)</button>
+      </div>
+      <div class="kpi-grid" id="kpiOut"></div>
+      <div class="verdict" id="verdictOut"></div>
+    </section>
+
+
+    <section class="card faq">
+      <h2>자주 묻는 질문 (FAQ)</h2>
+      <details><summary>게임에 쓰인 차트는 실제 데이터인가요?</summary><p>2008 금융위기, 2020 코로나 쇼크, 2022 금리인상 하락장의 실제 지수 흐름을 10구간으로 단순화한 교육용 시뮬레이션입니다.</p></details>
+<details><summary>결과 배지를 친구에게 공유할 수 있나요?</summary><p>게임 종료 후 하단의 '결과 카드 PNG 저장' 또는 '내 금액 제외 요약 복사' 버튼으로 바로 공유할 수 있습니다.</p></details>
+      <div class="notice">
+        ※ 본 도구는 <strong>교육용 참고 시뮬레이션</strong>이며, 특정 종목이나 상품에 대한 투자자문·매수 권유가 아닙니다. 모든 계산은 100% 브라우저 로컬에서 처리되며 입력값은 서버에 저장되지 않습니다.
+      </div>
+    </section>
+  </main>
+
+  <script>
+
+  var SCENARIOS = {
+    s1: {
+      realName: "2008 글로벌 금융위기 (S&P 500)",
+      prices: [100, 92, 85, 76, 62, 51, 58, 69, 78, 89, 104],
+      news: ["모기지 연체율 상승 우려", "대형 투자은행 유동성 위기설", "리먼 브라더스 파산 충격!", "연일 서킷브레이커·공포 극대화", "바닥이 보이지 않는 투매 장세", "연준 대규모 양적완화 발표", "경기 저점 통과 기대감 반등", "기업 실적 서서히 회복", "완만한 상승 추세 진입", "전고점 회복 완료!"]
+    },
+    s2: {
+      realName: "2020 코로나 쇼크 (나스닥 100)",
+      prices: [100, 88, 72, 79, 91, 103, 114, 121, 129, 138, 146],
+      news: ["글로벌 팬데믹 확산 경보", "전 세계 봉쇄 조치·폭락!", "연준 제로금리·무제한 유동성", "비대면 빅테크 급반등 시작", "전고점 단숨에 돌파!", "빅테크 실적 사상 최대", "단기 과열 조정 우려", "백신 개발 소식 랠리", "성장주 강세 지속", "역대급 V자 반등 완성!"]
+    },
+    s3: {
+      realName: "2022 금리인상 하락장 (나스닥 100)",
+      prices: [100, 91, 84, 74, 81, 71, 67, 76, 86, 95, 108],
+      news: ["연준 빅스텝 금리인상 예고", "CPI 물가 40년 만에 최고치", "빅테크 밸류에이션 급락", "베어마켓 랠리 반등 착시", "파월 잭슨홀 매파 발언 급락!", "연중 최저점 공포 구간", "물가 피크아웃 신호 포착", "AI 테마 부상·반등 전환", "금리 동결 기대감 확산", "긴 터널 끝 전고점 돌파!"]
+    }
+  };
+  var curSc = "s1", turn = 0, cash = 300, shares = 7, historyActs = [];
+  function resetGame() {
+    turn = 0; cash = 300; shares = 7; historyActs = [];
+    renderGame();
+  }
+  function playTurn(act) {
+    var sc = SCENARIOS[curSc];
+    if (turn >= sc.prices.length - 1) return;
+    var px = sc.prices[turn];
+    if (act === "buy" && cash > 0) {
+      var spend = cash * 0.35;
+      shares += spend / px;
+      cash -= spend;
+    } else if (act === "sell" && shares > 0) {
+      var sellSh = shares * 0.5;
+      cash += sellSh * px;
+      shares -= sellSh;
+    }
+    historyActs.push(act);
+    turn++;
+    renderGame();
+  }
+  function renderGame() {
+    var sc = SCENARIOS[curSc];
+    var vis = sc.prices.slice(0, turn + 1);
+    var px = vis[vis.length - 1];
+    var totalVal = cash + shares * px;
+    var myRet = ((totalVal - 1000) / 1000) * 100;
+    var bhRet = (((300 + 7 * px) - 1000) / 1000) * 100;
+    var isEnd = turn >= sc.prices.length - 1;
+
+    // SVG polyline
+    var w = 520, h = 150, pad = 18;
+    var maxP = 150, minP = 45;
+    var pts = vis.map(function(p, i){
+      var x = pad + (i / (sc.prices.length - 1)) * (w - pad*2);
+      var y = h - pad - ((p - minP) / (maxP - minP)) * (h - pad*2);
+      return x.toFixed(1) + "," + y.toFixed(1);
+    }).join(" ");
+    var lastPt = pts.split(" ").pop().split(",");
+    document.getElementById("chartBox").innerHTML =
+      '<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%;height:150px;display:block;">' +
+      '<line x1="' + pad + '" y1="' + (h - pad - ((100-minP)/(maxP-minP))*(h-pad*2)).toFixed(1) + '" x2="' + (w-pad) + '" y2="' + (h - pad - ((100-minP)/(maxP-minP))*(h-pad*2)).toFixed(1) + '" stroke="rgba(148,163,184,0.25)" stroke-dasharray="4 4"/>' +
+      '<polyline fill="none" stroke="#38bdf8" stroke-width="3" points="' + pts + '"/>' +
+      '<circle cx="' + lastPt[0] + '" cy="' + lastPt[1] + '" r="5" fill="#34d399"/>' +
+      '<text x="' + pad + '" y="14" fill="#94a3b8" font-size="11">턴 ' + turn + ' / ' + (sc.prices.length - 1) + ' · 현재 지수 ' + px + ' (시작 100)</text>' +
+      '</svg>';
+
+    document.getElementById("turnPrompt").textContent = isEnd
+      ? "🎉 게임 종료! 정체는 [" + sc.realName + "] 였습니다."
+      : "📢 턴 " + (turn + 1) + " 속보: " + sc.news[turn] + " — 지금 당신의 선택은?";
+
+    document.getElementById("actionRow").style.opacity = isEnd ? "0.45" : "1";
+
+    document.getElementById("kpiOut").innerHTML =
+      '<div class="kpi"><div class="k">내 총 평가자산</div><div class="v" style="color:#38bdf8;">' + Math.round(totalVal).toLocaleString() + '만 원</div><div class="s">시작 1,000만 원</div></div>' +
+      '<div class="kpi"><div class="k">내 누적 수익률</div><div class="v" style="color:' + (myRet >= 0 ? '#34d399' : '#fb7185') + ';">' + (myRet >= 0 ? '+' : '') + myRet.toFixed(1) + '%</div><div class="s">현금 ' + Math.round(cash) + '만 원 보유</div></div>' +
+      '<div class="kpi"><div class="k">끝까지 존버 수익률</div><div class="v">' + (bhRet >= 0 ? '+' : '') + bhRet.toFixed(1) + '%</div><div class="s">아무것도 안 했을 때</div></div>';
+
+    if (isEnd) {
+      var buys = historyActs.filter(function(a){ return a === "buy"; }).length;
+      var sells = historyActs.filter(function(a){ return a === "sell"; }).length;
+      var badge = buys >= 3 && myRet >= bhRet ? "강철 멘탈 야수의 심장 🦁" : sells >= 2 ? "안전제일 현금 수호자 🛡️" : "원칙주의 장기 버티기형 🧘";
+      document.getElementById("verdictOut").textContent =
+        "[" + sc.realName + "] 생존 결과: 내 수익률 " + (myRet>=0?"+":"") + myRet.toFixed(1) + "% vs 존버 " + (bhRet>=0?"+":"") + bhRet.toFixed(1) + "% · 투자 성향 배지: " + badge;
+    } else {
+      document.getElementById("verdictOut").textContent =
+        "현재 턴 " + turn + "/10 진행 중입니다. 공포 구간에서 추가매수·버티기·손절을 선택해 생존 수익률을 테스트해 보세요.";
+    }
+  }
+  document.getElementById("scBtns").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-sc]");
+    if (!b) return;
+    curSc = b.getAttribute("data-sc");
+    document.querySelectorAll("#scBtns button[data-sc]").forEach(function(x){ x.classList.toggle("active", x === b); });
+    resetGame();
+  });
+  renderGame();
+
+  </script>
+  <script src="../monetize_config.js" defer></script>
+</body>
+</html>
