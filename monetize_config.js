@@ -33,7 +33,7 @@ window.IB_MONETIZE = {
   contactEmail: "hayoun3332@gmail.com",
   adsense: {
     enabled: false, // 애드센스 승인 완료 후 true + client/slots 입력 시 결과 하단·와이드 하단·닫기 가능한 바닥 스티키 자동 활성화
-    client: "ca-pub-XXXXXXXXXXXXXXXX",
+    client: "ca-pub-4059561725095326",
     stickyEnabled: true, // 환산주스탯식 ✕ 닫기 가능한 바닥 고정 앵커 배너
     slots: {
       top: "1111111111",
@@ -639,6 +639,22 @@ window.ibTrack = function(eventName, params) {
       document.addEventListener("DOMContentLoaded", mountTopBtn);
     } else {
       mountTopBtn();
+    }
+  } catch (_e) {}
+})();
+
+// 7) 애드센스 소유권 확인 및 자동 광고용 스크립트 전 페이지 자동 주입 (ca-pub 실제 ID 등록 시)
+(function() {
+  try {
+    var cfg = window.IB_MONETIZE || {};
+    var client = cfg.adsense && cfg.adsense.client;
+    if (!client || client.indexOf("XXXX") !== -1) return;
+    if (!document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')) {
+      var s = document.createElement("script");
+      s.async = true;
+      s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(client);
+      s.crossOrigin = "anonymous";
+      (document.head || document.documentElement).appendChild(s);
     }
   } catch (_e) {}
 })();
