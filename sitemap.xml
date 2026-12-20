@@ -52,4 +52,6 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url><loc>https://investingbaby.com/portfolio-backtest/</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://investingbaby.com/nasdaq-backtest/</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq></url>
 </urlset>
