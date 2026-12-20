@@ -177,6 +177,7 @@ window.ibTrack = function(eventName, params) {
 
     function buildCardHtml(card, accent, accentBg, slotType, isSponsored) {
       var hasUrl = Boolean(card.url && String(card.url).trim() && card.url !== "#newsletterBox");
+      if (!hasUrl) return "";
       var relAttr = isSponsored ? 'noopener sponsored nofollow' : 'noopener';
       var btnHtml = hasUrl
         ? '<a href="' + card.url + '" target="_blank" rel="' + relAttr + '" ' +
@@ -232,15 +233,17 @@ window.ibTrack = function(eventName, params) {
           wrap.innerHTML = buildCardHtml(cfg.affiliates.books_tax, "#34d399", "rgba(52,211,153,0.12)", "books_result_cta", true);
         }
 
-        var subSlot = document.getElementById("subAdSlot");
-        if (subSlot && subSlot.parentNode) {
-          subSlot.parentNode.insertBefore(wrap, subSlot);
-        } else {
-          var verdict = document.getElementById("verdictOut");
-          if (verdict) {
-            var resultCard = verdict.closest ? verdict.closest("section, .card") : verdict.parentNode;
-            if (resultCard && resultCard.parentNode) {
-              resultCard.parentNode.insertBefore(wrap, resultCard.nextSibling);
+        if (wrap.innerHTML && wrap.innerHTML.trim()) {
+          var subSlot = document.getElementById("subAdSlot");
+          if (subSlot && subSlot.parentNode) {
+            subSlot.parentNode.insertBefore(wrap, subSlot);
+          } else {
+            var verdict = document.getElementById("verdictOut");
+            if (verdict) {
+              var resultCard = verdict.closest ? verdict.closest("section, .card") : verdict.parentNode;
+              if (resultCard && resultCard.parentNode) {
+                resultCard.parentNode.insertBefore(wrap, resultCard.nextSibling);
+              }
             }
           }
         }
@@ -269,7 +272,7 @@ window.ibTrack = function(eventName, params) {
               wrap2.innerHTML = buildCardHtml(cfg.affiliates.books_tax, "#34d399", "rgba(52,211,153,0.12)", "books_faq_below_cta", true);
             }
 
-            lastArticle.parentNode.insertBefore(wrap2, lastArticle.nextSibling);
+            if (wrap2.innerHTML && wrap2.innerHTML.trim()) lastArticle.parentNode.insertBefore(wrap2, lastArticle.nextSibling);
             if (useAdsense && ads.slots.footer && window.adsbygoogle) {
               try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (_e) {}
             }
@@ -838,26 +841,48 @@ window.ibTrack = function(eventName, params) {
     };
 
     function mountPhase5UI() {
-      // 1) 계산 완료 이벤트(calc_complete) 바인딩 — 버튼 클릭/변경 시 slug만 전송
+      // 1) 계산 완료 이벤트(calc_complete) 바인딩 — 초기 자동값 제외, 사용자 입력 변경 후 최초 유효 계산 1회만 전송(금액 비전송)
       if (slug && NEXT_TOOL_MAP[slug]) {
+        var userModified = false;
+        var firstValidCalcSent = false;
+        var calcDebounceTimer = null;
+
+        function isResultValid() {
+          var box = document.getElementById("verdictOut") || document.getElementById("kpiOut") || document.getElementById("resultArea");
+          if (!box) return true;
+          var txt = (box.textContent || "").trim();
+          if (!txt) return false;
+          if (/입력해 주세요|입력 필요|0보다 큰|사이의 숫자로|NaN|undefined|Infinity/.test(txt)) return false;
+          return true;
+        }
+
+        function tryFireFirstValidCalc() {
+          if (firstValidCalcSent || !userModified) return;
+          if (isResultValid()) {
+            firstValidCalcSent = true;
+            window.ibTrackEvent("calc_complete", { tool_slug: slug });
+          }
+        }
+
+        document.querySelectorAll("input, select").forEach(function(inp) {
+          ["input", "change"].forEach(function(evName) {
+            inp.addEventListener(evName, function(ev) {
+              if (ev && ev.isTrusted === false && !window.__ibPresetTriggered) return;
+              userModified = true;
+              if (calcDebounceTimer) clearTimeout(calcDebounceTimer);
+              calcDebounceTimer = setTimeout(tryFireFirstValidCalc, 350);
+            });
+          });
+        });
+
         var calcBtns = document.querySelectorAll("button");
-        var calcSent = false;
         calcBtns.forEach(function(b) {
           var t = (b.textContent || "").trim();
           if (/계산|비교|진단|시뮬레이션|확인/.test(t)) {
             b.addEventListener("click", function() {
-              window.ibTrackEvent("calc_complete", { tool_slug: slug });
+              if (userModified) setTimeout(tryFireFirstValidCalc, 100);
             });
           }
-        });
-        document.querySelectorAll("input, select").forEach(function(inp) {
-          inp.addEventListener("change", function() {
-            if (!calcSent) {
-              calcSent = true;
-              window.ibTrackEvent("calc_complete", { tool_slug: slug });
-              setTimeout(function() { calcSent = false; }, 4000);
-            }
-          });
         });
       }
 
@@ -905,6 +930,7 @@ window.ibTrack = function(eventName, params) {
             btn.textContent = pr.label;
             btn.style.cssText = "padding:5px 10px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.32);color:#e0f2fe;font-size:11.5px;font-weight:700;cursor:pointer;min-height:30px;";
             btn.addEventListener("click", function() {
+              window.__ibPresetTriggered = true;
               Object.keys(pr.vals).forEach(function(id) {
                 var el = document.getElementById(id);
                 if (el) { el.value = String(pr.vals[id]); el.dispatchEvent(new Event("input", { bubbles: true })); }
