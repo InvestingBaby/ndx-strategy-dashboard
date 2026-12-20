@@ -204,7 +204,7 @@ html, body { max-width: 100%; overflow-x: clip; }
             if (r <= 0) return Math.round(mPay * n);
             return Math.round(mPay * (1 - Math.pow(1 + r, -n)) / r);
           }
-          const inc = Math.max(1000, val('inc')), rate = Math.max(1, val('rate')), yrs = Math.max(5, val('yrs'));
+          const inc = Math.max(0, val('inc')), rate = Math.max(0, val('rate')), yrs = Math.max(1, val('yrs'));
           const ex = Math.max(0, val('exist')), stRatio = Math.min(100, Math.max(0, val('stype'))) / 100;
           const availY = Math.max(0, inc * 0.40 - ex);
           const baseLim = maxLoan(availY, rate, yrs);
@@ -215,11 +215,11 @@ html, body { max-width: 100%; overflow-x: clip; }
           return {
             kpis: [
               { lbl: '스트레스 DSR 3단계 최대 한도', val: man(lim3), sub: `심사금리 ${(rate + stressAdd).toFixed(2)}% 적용`, col: '#5eead4' },
-              { lbl: '스트레스 미적용 대비 감소액', val: '-' + man(drop), sub: `기본 한도 ${man(baseLim)} 대비`, col: '#e05263' },
+              { lbl: '스트레스 미적용 대비 감소액', val: drop > 0 ? '-' + man(drop) : '0만 원', sub: `기본 한도 ${man(baseLim)} 대비 (2025.07 3단계 기준)`, col: drop > 0 ? '#e05263' : '#94a3b8' },
               { lbl: '연간 허용 원리금 (DSR 40%)', val: man(Math.round(availY)), sub: `월 상환 여력 약 ${man(mPay)}` },
               { lbl: '적용 스트레스 가산금리', val: `+${stressAdd.toFixed(2)}%p`, sub: '변동 100% · 혼합 80% · 주기 40%', col: '#7aa2d8' },
             ],
-            verdict: `연봉 ${man(inc)} 기준 스트레스 DSR 3단계 적용 시 최대 한도는 약 ${man(lim3)}으로, 가산금리(+${stressAdd.toFixed(2)}%p) 때문에 약 ${man(drop)}의 한도가 줄어듭니다. 주기형·고정금리 선택 시 한도를 높일 수 있습니다.`
+            verdict: inc <= 0 ? '연 소득이 0원으로 입력되어 대출 가능 한도는 0원입니다. 본인(또는 부부 합산) 연 소득을 입력해 주세요.' : `연봉 ${man(inc)} 기준 스트레스 DSR 3단계(수도권 +1.50%p 기준) 적용 시 최대 한도는 약 ${man(lim3)}으로, 가산금리(+${stressAdd.toFixed(2)}%p) 때문에 약 ${man(drop)}의 한도가 줄어듭니다. 지방(비수도권) 및 주기형·고정금리 선택 시 한도가 달라집니다.`
           };
         
     }
