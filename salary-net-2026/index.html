@@ -10,8 +10,8 @@
   <meta name="naver-site-verification" content="4dcfb4bbea3d2187ac1053751640afae8da4c5cd" />
   <link rel="canonical" href="https://investingbaby.com/salary-net-2026/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="2026 연봉 실수령액 & 인상 체감 계산기 | 재테크베이비" />
-  <meta property="og:description" content="2026년 국민연금 9.5%(근로자 4.75%) · 건강보험 7.19%(3.595%) · 장기요양 0.9448% 인상 요율을 반영해 월 실수령액과 연봉 인상 시 세후 실체감 증가액을 비교합니다." />
+  <meta property="og:title" content="2026 4대보험 인상 반영 · 내 연봉 월 실수령액 계산기" />
+  <meta property="og:description" content="국민연금 4.75%·건보 3.595%·장기요양 반영! 연봉이 올라도 통장에 실제로 얼마가 더 찍히는지 로그인 없이 바로 확인하세요." />
   <meta property="og:url" content="https://investingbaby.com/salary-net-2026/" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <script src="../monetize_config.js"></script>
@@ -91,6 +91,9 @@ html, body { max-width: 100%; overflow-x: clip; }
 }
 </style>
   <meta property="og:image" content="https://investingbaby.com/assets/brand-mark.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="2026 연봉 실수령액 & 인상 체감 계산기" />
+  <meta name="twitter:description" content="2026년 4대보험 인상 요율과 근로소득세액공제를 반영한 월 실수령액 계산기." />
 </head>
 <body>
   <header class="v9-hdr">
@@ -166,7 +169,7 @@ html, body { max-width: 100%; overflow-x: clip; }
 
     <section class="card">
       <h2>2026~2027 기준 시나리오별 참고표</h2>
-      <div style="overflow-x:auto;"><table><thead><tr><th>연봉</th><th>월 세전</th><th>4대보험+세금(2026)</th><th>월 실수령액(1인·식대20만)</th></tr></thead><tbody><tr><td>4,000만 원</td><td>333만 원</td><td>약 45만 원</td><td>약 288만 원</td></tr><tr><td>6,000만 원</td><td>500만 원</td><td>약 83만 원</td><td>약 417만 원</td></tr><tr><td>8,000만 원</td><td>667만 원</td><td>약 128만 원</td><td>약 539만 원</td></tr><tr><td>1억 원</td><td>833만 원</td><td>약 182만 원</td><td>약 651만 원</td></tr></tbody></table></div>
+      <div style="overflow-x:auto;"><table><thead><tr><th>연봉</th><th>월 세전</th><th>4대보험+세금(2026 공식)</th><th>월 실수령액(1인·식대20만)</th></tr></thead><tbody><tr><td>4,000만 원</td><td>333만 원</td><td>약 41만 원 (408,999원)</td><td>약 292만 원 (2,924,334원)</td></tr><tr><td>6,000만 원</td><td>500만 원</td><td>약 80만 원 (799,269원)</td><td>약 420만 원 (4,200,731원)</td></tr><tr><td>8,000만 원</td><td>667만 원</td><td>약 125만 원 (1,251,086원)</td><td>약 542만 원 (5,415,581원)</td></tr><tr><td>1억 원</td><td>833만 원</td><td>약 173만 원 (1,734,330원)</td><td>약 660만 원 (6,599,003원)</td></tr></tbody></table></div><p style="font-size:12px;color:#94a3b8;margin-top:8px;">※ 2026년 소득세법 제47조 근로소득공제·제59조 근로소득세액공제·표준세액공제(13만 원) 반영 연말정산 추정 기준입니다. 실제 매월 원천징수되는 근로소득 간이세액표와는 소폭 차이가 발생할 수 있습니다.</p>
     </section>
 
     <section class="card">
@@ -198,22 +201,43 @@ html, body { max-width: 100%; overflow-x: clip; }
     }
     function computeModel() {
       
+          function earnedIncomeDeduction(grossY) {
+            if (grossY <= 5000000) return grossY * 0.70;
+            if (grossY <= 15000000) return 3500000 + (grossY - 5000000) * 0.40;
+            if (grossY <= 45000000) return 7500000 + (grossY - 15000000) * 0.15;
+            if (grossY <= 100000000) return 12000000 + (grossY - 45000000) * 0.05;
+            return Math.min(20000000, 14750000 + (grossY - 100000000) * 0.02);
+          }
+          function earnedTaxCredit(grossY, calcTax) {
+            const raw = calcTax <= 1300000 ? calcTax * 0.55 : 715000 + (calcTax - 1300000) * 0.30;
+            let cap = 740000;
+            if (grossY > 120000000) cap = Math.max(200000, 500000 - (grossY - 120000000) * 0.5);
+            else if (grossY > 70000000) cap = Math.max(500000, 660000 - (grossY - 70000000) * 0.5);
+            else if (grossY > 33000000) cap = Math.max(660000, 740000 - (grossY - 33000000) * 0.008);
+            return Math.round(Math.min(raw, cap));
+          }
           function netMonthly(annualMan, nontaxMan, dep) {
             const grossM = annualMan * 10000 / 12;
             const taxBaseM = Math.max(0, grossM - nontaxMan * 10000);
+            const grossY = taxBaseM * 12;
             const npBase = Math.min(6590000, Math.max(410000, taxBaseM));
             const np = Math.round(npBase * 0.0475);
             const hi = Math.min(4591740, Math.round(taxBaseM * 0.03595));
             const ltc = Math.round(hi * 0.1314);
             const ei = Math.round(taxBaseM * 0.009);
-            const yTaxable = Math.max(0, taxBaseM * 12 - 1500000 * Math.max(1, dep) - (np + hi + ltc + ei) * 12 - 9000000);
-            let yTax = 0;
-            if (yTaxable <= 14000000) yTax = yTaxable * 0.06;
-            else if (yTaxable <= 50000000) yTax = 840000 + (yTaxable - 14000000) * 0.15;
-            else if (yTaxable <= 88000000) yTax = 6240000 + (yTaxable - 50000000) * 0.24;
-            else if (yTaxable <= 150000000) yTax = 15360000 + (yTaxable - 88000000) * 0.35;
-            else yTax = 37060000 + (yTaxable - 150000000) * 0.38;
-            const incM = Math.round(yTax / 12);
+            const eid = earnedIncomeDeduction(grossY);
+            const yTaxable = Math.max(0, grossY - eid - 1500000 * Math.max(1, dep) - (np + hi + ltc + ei) * 12);
+            let calcTax = 0;
+            if (yTaxable <= 14000000) calcTax = yTaxable * 0.06;
+            else if (yTaxable <= 50000000) calcTax = 840000 + (yTaxable - 14000000) * 0.15;
+            else if (yTaxable <= 88000000) calcTax = 6240000 + (yTaxable - 50000000) * 0.24;
+            else if (yTaxable <= 150000000) calcTax = 15360000 + (yTaxable - 88000000) * 0.35;
+            else if (yTaxable <= 300000000) calcTax = 37060000 + (yTaxable - 150000000) * 0.38;
+            else calcTax = 94060000 + (yTaxable - 300000000) * 0.40;
+            const etc = earnedTaxCredit(grossY, calcTax);
+            const stdCredit = 130000;
+            const finalTaxY = Math.max(0, calcTax - etc - stdCredit);
+            const incM = Math.round(finalTaxY / 12);
             const locM = Math.round(incM * 0.1);
             const ded = np + hi + ltc + ei + incM + locM;
             return { grossM, netM: Math.round(grossM - ded), ded, np, hi: hi + ltc, ei, tax: incM + locM };

@@ -54,14 +54,7 @@ window.IB_MONETIZE = {
     provider: "stibee"
   },
   coupangBanner: {
-    enabled: false, // 쿠팡 파트너스 OFF 원칙 준수
-    id: 1069414,
-    template: "carousel",
-    trackingCode: "AF3424710",
-    width: 680,
-    height: 140,
-    tsource: "",
-    notice: "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
+    enabled: false
   },
   retentionBanner: {
     enabled: false, // 텔레그램 알림방 URL 확정 시 true + telegramUrl 입력으로 즉시 재노출
@@ -106,11 +99,11 @@ window.IB_MONETIZE = {
       cta: "Seeking Alpha 살펴보기 →"
     },
     books_tax: {
-      name: "직장인 미국주식 절세 · 자산배분 추천 도서",
-      badge: "추천 도서",
-      desc: "ISA·연금저축·해외주식 양도세와 월급·은퇴 자산배분 전략을 한 권으로 정리한 필독서 모음입니다.",
-      url: "https://link.coupang.com/a/jB9Z64767M",
-      cta: "추천 도서 목록 보기 →",
+      name: "직장인 미국주식 절세 · 자산배분 계산기 모음",
+      badge: "무료 도구 허브",
+      desc: "ISA·연금저축·해외주식 양도세와 월급·은퇴 자산배분 계산기 44종을 로그인 없이 바로 비교해 보세요.",
+      url: "/calculators/",
+      cta: "전체 계산기 허브 보기 →",
       notice: ""
     },
     digital_sheet: {
@@ -368,7 +361,7 @@ window.ibTrack = function(eventName, params) {
         initWidget();
       } else {
         var s = document.createElement("script");
-        s.src = "https://ads-partners.coupang.com/g.js";
+        s.src = "";
         s.async = true;
         s.onload = initWidget;
         (document.head || document.body).appendChild(s);
@@ -424,7 +417,7 @@ window.ibTrack = function(eventName, params) {
       var disc = document.createElement("div");
       disc.id = "ibAffiliateMicroNotice";
       disc.style.cssText = "max-width:740px;margin:4px auto 10px;text-align:center;font-size:10px;color:rgba(148,163,184,0.42);line-height:1.4;";
-      disc.textContent = (cfg.coupangBanner && cfg.coupangBanner.notice) || "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.";
+      disc.textContent = (cfg.coupangBanner && cfg.coupangBanner.notice) || "";
 
       var footer = document.querySelector("footer");
       if (footer) {
@@ -1173,7 +1166,8 @@ window.ibTrack = function(eventName, params) {
 
       // 4) Top 2: Restore calculator inputs from URL query parameters (?inp_krw=2000...)
       try {
-        var qs = new URLSearchParams(window.location.search || "");
+        var rawHash = (window.location.hash || "").replace(/^#/, "");
+        var qs = new URLSearchParams(rawHash && rawHash.indexOf("=") !== -1 ? rawHash : (window.location.search || ""));
         var restored = false;
         qs.forEach(function(val, key) {
           if (/^utm_/i.test(key)) return;
@@ -1217,7 +1211,7 @@ window.ibTrack = function(eventName, params) {
             if (el.type === "checkbox") p.set(k, el.checked ? "1" : "0");
             else if (el.value !== "") p.set(k, el.value);
           });
-          var shareUrl = window.location.origin + window.location.pathname + (p.toString() ? "?" + p.toString() : "");
+          var shareUrl = window.location.origin + window.location.pathname + (p.toString() ? "#" + p.toString() : "");
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(shareUrl).then(function() { showMiniToast("계산 조건 링크가 복사되었습니다!"); }).catch(function() { window.prompt("링크를 복사하세요", shareUrl); });
           } else {
@@ -1240,13 +1234,25 @@ window.ibTrack = function(eventName, params) {
         btnTxt.type = "button";
         btnTxt.textContent = "📋 내 금액 제외 요약 복사";
         btnTxt.style.cssText = "padding:8px 13px;border-radius:10px;border:1px solid rgba(148,163,184,0.32);background:rgba(15,23,42,0.85);color:#cbd5e1;font-size:12.5px;font-weight:700;cursor:pointer;min-height:44px;white-space:nowrap;";
+        var SAFE_SHARE_TEXT = {
+          "capital-gains-tax": "[해외주식 양도세 점검 완료] 올해 250만 원 공제·손익통산 기준을 확인했어요. 연말 T+1 결제일 전에 내 계좌도 10초 만에 체크해 보세요 👉 https://investingbaby.com/capital-gains-tax/",
+          "us-stock-fx-return": "[미국주식 환율 실수령 체크] 달러 수익률과 환율·수수료 반영 원화 실수령률 차이를 확인했어요! 환전 전·후 비교해 보기 👉 https://investingbaby.com/us-stock-fx-return/",
+          "salary-net-2026": "[2026 연봉 실수령 체감 체크] 4대보험 인상 요율(국민연금 4.75%·건보 3.595%) 반영 시 세후 공제율과 인상 유지율을 확인했어요 👉 https://investingbaby.com/salary-net-2026/",
+          "year-end-tax-2026": "[2027 연말정산(2026 귀속) 사전 점검] 연금·월세·카드 공제 한도 달성 여부를 미리 체크했어요! 로그인 없이 10초 시뮬레이션 👉 https://investingbaby.com/year-end-tax-2026/",
+          "dividend-calc/schd": "[SCHD 배당성장 시뮬레이션] 분기 실분배와 미국 15% 원천징수 반영 세후 현금흐름·배당 재투자(DRIP) 효과를 확인했어요 👉 https://investingbaby.com/dividend-calc/schd/",
+          "etf-compare/qqq-vs-qqqm": "[QQQ vs QQQM 비교 완료] QQQ 보수 0.18% vs QQQM 0.15%(0.03%p 차이)와 기존 보유자 양도세 갈아타기 손익을 비교해 봤어요 👉 https://investingbaby.com/etf-compare/qqq-vs-qqqm/"
+        };
         btnTxt.addEventListener("click", function() {
-          var ttl = (document.querySelector("h1") && document.querySelector("h1").textContent || document.title).trim();
-          var rawTxt = (document.getElementById("verdictOut") && document.getElementById("verdictOut").textContent)
-            || (anchor && anchor.textContent)
-            || "";
-          var cleanTxt = sanitizePersonalAmounts(rawTxt);
-          var summary = "[" + ttl + "]\n" + (cleanTxt || "재테크베이비 2026 기준 시뮬레이션 완료") + "\n👉 " + window.location.origin + window.location.pathname;
+          var subSlug = (window.location.pathname || "/").replace(/^\/+|\/+$/g, "").replace(/\/index\.html$/i, "");
+          var summary = SAFE_SHARE_TEXT[subSlug] || SAFE_SHARE_TEXT[slug];
+          if (!summary) {
+            var ttl = (document.querySelector("h1") && document.querySelector("h1").textContent || document.title).trim();
+            var rawTxt = (document.getElementById("verdictOut") && document.getElementById("verdictOut").textContent)
+              || (anchor && anchor.textContent)
+              || "";
+            var cleanTxt = sanitizePersonalAmounts(rawTxt);
+            summary = "[" + ttl + "]\n" + (cleanTxt || "재테크베이비 2026 기준 시뮬레이션 완료") + "\n👉 " + window.location.origin + window.location.pathname;
+          }
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(summary).then(function() { showMiniToast("내 금액을 제외한 결과 요약을 복사했습니다!"); }).catch(function() { window.prompt("요약을 복사하세요", summary); });
           } else {

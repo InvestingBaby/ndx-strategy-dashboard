@@ -160,7 +160,7 @@ html, body { max-width: 100%; overflow-x: clip; }
 <div class="fld"><label for="inp_mon">월 추가 적립금 (만 원)</label><input id="inp_mon" type="number" value="100" step="10" oninput="runCalc()" /></div>
 <div class="fld"><label for="inp_yld">초기 배당률 (%, SCHD 약 3.6%)</label><input id="inp_yld" type="number" value="3.6" step="0.2" oninput="runCalc()" /></div>
 <div class="fld"><label for="inp_dgr">연 배당성장률 (%)</label><input id="inp_dgr" type="number" value="8.0" step="0.5" oninput="runCalc()" /></div>
-<div class="fld"><label for="inp_yrs">투자 기간 (년)</label><input id="inp_yrs" type="number" value="15" step="1" oninput="runCalc()" /></div></div>
+<div class="fld"><label for="inp_yrs">투자 기간 (년)</label><input id="inp_yrs" type="number" value="15" step="1" oninput="runCalc()" /></div><div class="fld"><label for="inp_priceG">연 예상 주가상승률 (% · 0% 입력 가능)</label><input id="inp_priceG" type="number" value="6.0" step="0.5" oninput="runCalc()" /></div></div>
       <div class="kpi-grid" id="kpiOut"></div>
       <div class="verdict" id="verdictOut"></div>
     </section>
@@ -200,7 +200,8 @@ html, body { max-width: 100%; overflow-x: clip; }
     function computeModel() {
       
           const init = Math.max(0, val('init')), mon = Math.max(0, val('mon')), y0 = val('yld') / 100, dgr = val('dgr') / 100, yrs = Math.max(1, Math.min(35, val('yrs')));
-          let bal = init, priceG = 0.06;
+          const priceGPct = Math.max(-10, Math.min(20, val('priceG')));
+          let bal = init, priceG = priceGPct / 100;
           for (let y = 1; y <= yrs; y++) {
             const curYld = y0 * Math.pow(1 + dgr, y - 1);
             for (let m = 1; m <= 12; m++) {
@@ -208,18 +209,20 @@ html, body { max-width: 100%; overflow-x: clip; }
             }
           }
           const finalYld = Math.min(0.12, y0 * Math.pow(1 + dgr, yrs) / Math.pow(1 + priceG, yrs));
-          const netDivY = Math.round(bal * finalYld * 0.85);
+          const grossDivY = Math.round(bal * finalYld);
+          const netDivY = Math.round(grossDivY * 0.85);
           const netDivM = Math.round(netDivY / 12);
           const prin = init + mon * 12 * yrs;
           const yoc = (netDivY / Math.max(1, prin) * 100).toFixed(1);
+          const over2000 = grossDivY > 2000;
           return {
             kpis: [
-              { lbl: `${yrs}년 뒤 예상 평가자산`, val: man(Math.round(bal)), sub: `총 납입원금 ${man(prin)}`, col: '#7aa2d8' },
-              { lbl: `${yrs}년 뒤 세후 월배당`, val: man(netDivM), sub: `연 세후 배당 ${man(netDivY)} (15% 공제)`, col: '#5eead4' },
-              { lbl: '원금 대비 시가배당률(YoC)', val: `${yoc}%`, sub: '배당성장 + 재투자 복리 효과' },
-              { lbl: '금융소득 2,000만 점검', val: netDivY > 2000 ? '초과 (ISA·연금 분산)' : '안전 구간', sub: '일반계좌 기준 연 2,000만 원', col: netDivY > 2000 ? '#f59e0b' : '#5eead4' },
+              { lbl: `${yrs}년 뒤 예상 평가자산`, val: man(Math.round(bal)), sub: `총 납입원금 ${man(prin)} · 연 주가상승률 ${priceGPct}% 가정`, col: '#7aa2d8' },
+              { lbl: `${yrs}년 뒤 세후 월배당`, val: man(netDivM), sub: `연 세전 ${man(grossDivY)} / 세후 ${man(netDivY)} (15% 공제)`, col: '#5eead4' },
+              { lbl: '원금 대비 시가배당률(YoC)', val: `${yoc}%`, sub: '배당성장 + 재투자(DRIP) 복리 효과' },
+              { lbl: '금융소득 2,000만 점검(세전)', val: over2000 ? '세전 초과 (ISA·연금 분산)' : '세전 2,000만 이하', sub: `세전 배당 ${man(grossDivY)} 기준 · 타 금융기관 이자·배당 합산 미반영`, col: over2000 ? '#f59e0b' : '#5eead4' },
             ],
-            verdict: `초기 ${man(init)} + 월 ${man(mon)}을 배당률 ${val('yld')}% · 연 ${val('dgr')}% 배당성장 ETF에 ${yrs}년간 재투자하면, 세후 월배당이 약 ${man(netDivM)}(연 ${man(netDivY)})까지 성장합니다.`
+            verdict: `초기 ${man(init)} + 월 ${man(mon)}을 배당률 ${val('yld')}% · 연 배당성장 ${val('dgr')}% · 연 주가상승 ${priceGPct}% 가정으로 ${yrs}년간 재투자(DRIP)하면, 세후 월배당 약 ${man(netDivM)}(연 세전 ${man(grossDivY)})에 도달합니다. (금융소득종합과세는 세전 2,000만 원 기준이며 타 금융기관 이자·배당 합산 미반영)`
           };
         
     }

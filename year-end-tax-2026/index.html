@@ -10,8 +10,8 @@
   <meta name="naver-site-verification" content="4dcfb4bbea3d2187ac1053751640afae8da4c5cd" />
   <link rel="canonical" href="https://investingbaby.com/year-end-tax-2026/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="2027 연말정산(2026 귀속) 환급 시뮬레이터 | 재테크베이비" />
-  <meta property="og:description" content="2026년 귀속 개정 세법(자녀 수 연동 카드 공제 한도 350~400만 원 · 주말부부 월세 각자 공제 · 초등 저학년 예체능 교육비)을 반영해 예상 환급액(기납부 결정세액 한도 내 추정)을 계산합니다." />
+  <meta property="og:title" content="2027 연말정산(2026 귀속) 예상 환급액 10초 시뮬레이터" />
+  <meta property="og:description" content="연금저축·IRP·월세·자녀·카드 공제 한도를 한 번에 반영! 로그인·입력값 저장 없이 예상 절세액을 바로 확인하세요." />
   <meta property="og:url" content="https://investingbaby.com/year-end-tax-2026/" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <script src="../monetize_config.js"></script>
@@ -91,6 +91,9 @@ html, body { max-width: 100%; overflow-x: clip; }
 }
 </style>
   <meta property="og:image" content="https://investingbaby.com/assets/brand-mark.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="2027 연말정산(2026 귀속) 환급 시뮬레이터" />
+  <meta name="twitter:description" content="연금·월세·카드·자녀 공제를 합산해 예상 환급액을 10초 만에 점검합니다." />
 </head>
 <body>
   <header class="v9-hdr">
@@ -211,7 +214,25 @@ html, body { max-width: 100%; overflow-x: clip; }
           const cardCap = g <= 7000 ? (kids >= 2 ? 400 : kids === 1 ? 350 : 300) : 250;
           const cardExcess = Math.max(0, card - g * 0.25);
           const cardDed = Math.min(cardCap, Math.round(cardExcess * 0.22));
-          const margRate = g <= 5500 ? 0.165 : (g <= 9500 ? 0.264 : 0.385);
+          function estimateTaxable(grossMan, kidCnt) {
+            const grossY = grossMan * 10000;
+            let eid = 0;
+            if (grossY <= 5000000) eid = grossY * 0.70;
+            else if (grossY <= 15000000) eid = 3500000 + (grossY - 5000000) * 0.40;
+            else if (grossY <= 45000000) eid = 7500000 + (grossY - 15000000) * 0.15;
+            else if (grossY <= 100000000) eid = 12000000 + (grossY - 45000000) * 0.05;
+            else eid = Math.min(20000000, 14750000 + (grossY - 100000000) * 0.02);
+            const m = grossY / 12;
+            const np = Math.round(Math.min(6590000, Math.max(410000, m)) * 0.0475);
+            const hi = Math.min(4591740, Math.round(m * 0.03595));
+            const ltc = Math.round(hi * 0.1314);
+            const ei = Math.round(m * 0.009);
+            const insY = (np + hi + ltc + ei) * 12;
+            const pers = 1500000 * (1 + Math.max(0, kidCnt));
+            return Math.max(0, Math.round((grossY - eid - insY - pers) / 10000));
+          }
+          const estTaxable = estimateTaxable(g, kids);
+          const margRate = estTaxable <= 1400 ? 0.066 : (estTaxable <= 5000 ? 0.165 : (estTaxable <= 8800 ? 0.264 : (estTaxable <= 15000 ? 0.385 : 0.418)));
           const cardSave = Math.round(cardDed * margRate);
           const kidCredit = kids === 0 ? 0 : (kids === 1 ? 25 : kids === 2 ? 55 : 55 + (kids - 2) * 40);
           const totalSave = penCredit + rentCredit + cardSave + kidCredit;
@@ -220,7 +241,7 @@ html, body { max-width: 100%; overflow-x: clip; }
               { lbl: '핵심 항목 예상 절세 합계', val: man(totalSave), sub: '기납부세액 범위 내 환급', col: '#5eead4' },
               { lbl: '연금·IRP 세액공제', val: man(penCredit), sub: `공제율 ${(penRate * 100).toFixed(1)}% 적용`, col: '#7aa2d8' },
               { lbl: '월세 + 자녀 세액공제', val: man(rentCredit + kidCredit), sub: `월세 ${man(rentCredit)} · 자녀 ${man(kidCredit)}` },
-              { lbl: '신용·체크카드 절세 효과', val: man(cardSave), sub: `2026 카드 한도 ${cardCap}만 원 적용` },
+              { lbl: '신용·체크카드 절세 효과', val: man(cardSave), sub: `추정 과세표준 ${man(estTaxable)} 기준 한계세율 ${(margRate * 100).toFixed(1)}% · 한도 ${cardCap}만 원` },
             ],
             verdict: `총급여 ${man(g)} · 자녀 ${kids}명 기준, 2026 귀속 상향된 카드 한도(${cardCap}만 원)와 연금·월세 공제를 합산해 약 ${man(totalSave)}의 세금 절감 효과가 예상됩니다.`
           };

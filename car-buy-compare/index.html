@@ -198,29 +198,35 @@ html, body { max-width: 100%; overflow-x: clip; }
     }
     function computeModel() {
       
-          const p = Math.max(500, val('price')), r = val('rate') / 100 / 12, rm = val('rentM'), opp = val('opp') / 100;
+          const p = Math.max(500, val('price')), r = Math.max(0, val('rate')) / 100 / 12, rm = Math.max(0, val('rentM')), opp = Math.max(0, val('opp')) / 100;
           const acq = Math.round(p * 0.07);
-          const ins5 = 500; // 5년 보험+자동차세 추정 (취득비 acq와 별도 합산, 중복 차감 없음)
+          const ins5 = 500; // 5년 보험+자동차세 추정 (연 100만 원 × 5년)
+          const extra5 = acq + ins5; // 부대비용 합계
           const resale = Math.round(p * 0.45);
-          // 1) 현금 일시불 (취득비(7%) + 5년 보험·세금(500만) + 기회비용 포함)
-          const cashOpp = Math.round((p + acq) * (Math.pow(1 + opp, 5) - 1));
-          const cashNet = p + acq + ins5 + cashOpp - resale;
-          // 2) 60개월 전액 할부
           const mInst = r === 0 ? (p / 60) : (p * r * Math.pow(1 + r, 60) / (Math.pow(1 + r, 60) - 1));
           const instInt = Math.round(mInst * 60 - p);
-          const instNet = p + acq + ins5 + instInt - resale;
-          // 3) 60개월 장기렌트 (인수 안함)
-          const rentNet = Math.round(rm * 60);
+          // 1) 명목 현금흐름 (기회비용 0% 기준)
+          const nomCash = p + acq + ins5 - resale;
+          const nomInst = p + acq + ins5 + instInt - resale;
+          const nomRent = Math.round(rm * 60);
+          // 2) 통일 5년 말 미래가치 (FV, 모든 시점별 현금유출에 동일 기회비용률 opp 적용)
+          const fvFactor5 = Math.pow(1 + opp, 5);
+          const mOpp = opp > 0 ? (Math.pow(1 + opp, 1 / 12) - 1) : 0;
+          const fvAnnM = opp > 0 ? ((fvFactor5 - 1) / mOpp) : 60;
+          const fvIns5 = opp > 0 ? ((ins5 / 5) * ((fvFactor5 - 1) / opp) * (1 + opp)) : ins5;
+          const cashNet = Math.round((p + acq) * fvFactor5 + fvIns5 - resale);
+          const instNet = Math.round(acq * fvFactor5 + mInst * fvAnnM + fvIns5 - resale);
+          const rentNet = Math.round(rm * fvAnnM);
           const best = Math.min(cashNet, instNet, rentNet);
           const bestNm = best === instNet ? '할부 구매' : (best === cashNet ? '현금 일시불' : '장기렌트');
           return {
             kpis: [
-              { lbl: '현금 구매 5년 순비용', val: man(cashNet), sub: `투자 기회비용 ${man(cashOpp)} 포함` },
-              { lbl: '60개월 할부 5년 순비용', val: man(instNet), sub: `월 ${man(Math.round(mInst))} · 총 이자 ${man(instInt)}`, col: '#7aa2d8' },
-              { lbl: '장기렌트 5년 총비용', val: man(rentNet), sub: `월 ${rm}만 원 × 60개월 (보험·세금 포함)` },
-              { lbl: '5년 TCO 최적 방식', val: bestNm, sub: `5년 잔존가치 ${man(resale)} 회수 가정`, col: '#5eead4' },
+              { lbl: '현금 구매 5년 FV 순비용', val: man(cashNet), sub: `명목 ${man(nomCash)} · 부대비 ${man(extra5)} (취득 ${man(acq)}+보험·세 ${man(ins5)})` },
+              { lbl: '60개월 할부 5년 FV 순비용', val: man(instNet), sub: `명목 ${man(nomInst)} · 월 ${man(Math.round(mInst))} (총 이자 ${man(instInt)})`, col: '#7aa2d8' },
+              { lbl: '장기렌트 5년 FV 총비용', val: man(rentNet), sub: `명목 ${man(nomRent)} · 월 ${rm}만 원 × 60개월 (보험·세금 포함)` },
+              { lbl: '동일 기준(FV) 최적 방식', val: bestNm, sub: `5년 잔존가치 ${man(resale)} 회수 · 연 ${val('opp')}% 동일 복리`, col: '#5eead4' },
             ],
-            verdict: `차량가 ${man(p)} 기준 5년 뒤 중고 매각(${man(resale)})과 투자 기회비용(연 ${val('opp')}%)을 반영하면 '${bestNm}'의 5년 실질 순비용이 가장 낮습니다.`
+            verdict: `차량가 ${man(p)} 기준 부대비용 ${man(extra5)}(취득비용 7% ${man(acq)} + 5년 보험·자동차세 ${man(ins5)})과 모든 시점 현금유출에 동일한 기회비용(연 ${val('opp')}%)을 적용한 5년 말 미래가치(FV) 기준 '${bestNm}'이 가장 유리합니다. (명목 지출: 현금 ${man(nomCash)} / 할부 ${man(nomInst)} / 렌트 ${man(nomRent)})`
           };
         
     }

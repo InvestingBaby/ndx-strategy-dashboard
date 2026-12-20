@@ -207,14 +207,32 @@ html, body { max-width: 100%; overflow-x: clip; }
           const dbAfter = Math.max(0, db - remTh);
           const rawDed = Math.round(crAfter * 0.15 + dbAfter * 0.30);
           const finalDed = Math.min(cap, rawDed);
-          const marg = g <= 5500 ? 0.165 : (g <= 9500 ? 0.264 : 0.385);
+          function estimateTaxable(grossMan, kidCnt) {
+            const grossY = grossMan * 10000;
+            let eid = 0;
+            if (grossY <= 5000000) eid = grossY * 0.70;
+            else if (grossY <= 15000000) eid = 3500000 + (grossY - 5000000) * 0.40;
+            else if (grossY <= 45000000) eid = 7500000 + (grossY - 15000000) * 0.15;
+            else if (grossY <= 100000000) eid = 12000000 + (grossY - 45000000) * 0.05;
+            else eid = Math.min(20000000, 14750000 + (grossY - 100000000) * 0.02);
+            const m = grossY / 12;
+            const np = Math.round(Math.min(6590000, Math.max(410000, m)) * 0.0475);
+            const hi = Math.min(4591740, Math.round(m * 0.03595));
+            const ltc = Math.round(hi * 0.1314);
+            const ei = Math.round(m * 0.009);
+            const insY = (np + hi + ltc + ei) * 12;
+            const pers = 1500000 * (1 + Math.max(0, kidCnt));
+            return Math.max(0, Math.round((grossY - eid - insY - pers) / 10000));
+          }
+          const estTaxable = estimateTaxable(g, kids);
+          const marg = estTaxable <= 1400 ? 0.066 : (estTaxable <= 5000 ? 0.165 : (estTaxable <= 8800 ? 0.264 : (estTaxable <= 15000 ? 0.385 : 0.418)));
           const save = Math.round(finalDed * marg);
           const needDb = Math.max(0, Math.ceil((cap - rawDed) / 0.30));
           return {
             kpis: [
               { lbl: '카드 공제 문턱 (총급여 25%)', val: man(th), sub: '이 금액까지는 신용카드 혜택 집중', col: '#7aa2d8' },
               { lbl: '예상 카드 소득공제액', val: man(finalDed), sub: `한도 ${man(cap)} 중 ${Math.round(finalDed / cap * 100)}% 달성`, col: '#5eead4' },
-              { lbl: '예상 세금 환급 효과', val: man(save), sub: `한계세율 ${(marg * 100).toFixed(1)}% 기준` },
+              { lbl: '예상 세금 환급 효과', val: man(save), sub: `추정 과세표준 ${man(estTaxable)} 기준 한계세율 ${(marg * 100).toFixed(1)}%` },
               { lbl: '한도 100%까지 체크카드 여력', val: needDb > 0 ? man(needDb) : '한도 달성 완료!', sub: '체크카드 30% 공제율 기준', col: needDb === 0 ? '#5eead4' : '#f59e0b' },
             ],
             verdict: `총급여 ${man(g)}의 25% 문턱은 ${man(th)}입니다. 현재 공제액은 ${man(finalDed)}(환급 약 ${man(save)})이며, ${needDb > 0 ? `앞으로 체크카드·현금영수증을 ${man(needDb)} 더 쓰면 공제 한도를 100% 채웁니다.` : '이미 공제 한도를 모두 채웠으므로 남은 기간은 할인·적립률이 높은 신용카드가 유리합니다.'}`
