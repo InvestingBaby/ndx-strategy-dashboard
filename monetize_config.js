@@ -1,9 +1,9 @@
-// 재테크베이비 투자 허브 v10.4 수익화·브랜드 배지·배너 최적화 설정
-// 261220 24개 사이트 벤치마킹 설계서 반영:
-// - 첫 화면(Above the Fold) 광고 0개 유지
-// - 계산 결과 하단(여백 40px+) 황금 전환 슬롯: 애드센스 승인 전 맥락형 제휴 카드(TradingView / 다크모드 추천 도서), 승인 후 수동 애드센스 1슬롯 자동 전환
-// - 푸터 직전 쿠팡 파트너스 다이나믹 배너(다크 프레임 + CLS 고정 min-height + 공정위 문구) 재활성화 (애드센스 심사 시 enabled: false 1스위치 숨김)
-// - 전 페이지 하단 재테크베이비 브랜드 배지(/assets/brand-mark.png) 자동 마운트
+// 재테크베이비 투자 허브 v10.6 수익화·퍼널·브랜드 배지 설정
+// - 뉴스레터/텔레그램: formAction·telegramUrl 연결 전까지 enabled: false 1스위치 비노출
+// - 쿠팡 다이나믹 배너: 애드센스 신청 전 임시 ON (배너 위아래 문구 제거, 최하단 푸터 10px 연한 안내만 유지)
+// - 파트너 ID 미확보 외부 도구(TradingView/Seeking Alpha): 제휴 오인 문구 제거 (ID 발급 시 1줄 연동)
+// - 양도세·ISA·월배당 결과 하단 [슬롯 1]: 무료 엑셀 프로시트 다운로드 카드 준비
+// - 계산기 해설/FAQ 아래 [슬롯 2]: 애드센스 승인 전 다크모드 추천 도서 카드 / 승인 후 수동 애드센스 2슬롯
 window.IB_MONETIZE = {
   brand: "재테크베이비",
   brandSlogan: "성장하는 투자습관 · 미국증시 데이터 & 36종 금융 계산기",
@@ -13,17 +13,17 @@ window.IB_MONETIZE = {
   clipUrl: "https://clip.naver.com/@investingbaby",
   xUrl: "https://x.com/investingbaby",
   blogRssUrl: "https://rss.blog.naver.com/investingbaby.xml",
-  youtubeShortsUrl: "https://www.youtube.com/@Invest_ing_Baby",
+  youtubeShortsUrl: "https://www.youtube.com/@Invest_ing_Baby/shorts",
   latestBlogFallback: [
-    { date: "2026.12.19", tag: "NVDA", cat: "미국 개별주", title: "엔비디아(NVDA) 주가 전망 · 밸류에이션 & 200일선 핵심 체크", url: "https://blog.naver.com/investingbaby", accent: "#22c55e", metric: "200MA" },
-    { date: "2026.12.19", tag: "AMD", cat: "AI 반도체", title: "AMD 실적·AI 가속기 점유율 분석 및 분할 접근 구간 정리", url: "https://blog.naver.com/investingbaby", accent: "#60a5fa", metric: "PER" },
-    { date: "2026.12.19", tag: "AAPL", cat: "빅테크", title: "애플(AAPL) 현금흐름·자사주 매입과 현 주가 위치 점검", url: "https://blog.naver.com/investingbaby", accent: "#a78bfa", metric: "FCF" },
-    { date: "2026.12.18", tag: "MU", cat: "메모리", title: "마이크론(MU) HBM 사이클 체크 · 지금 사도 될까?", url: "https://blog.naver.com/investingbaby", accent: "#f59e0b", metric: "HBM" }
+    { date: "2026.12.19", tag: "NVDA", cat: "미국 개별주", title: "엔비디아(NVDA) 주가 전망 · 밸류에이션 & 200일선 핵심 체크", url: "https://blog.naver.com/PostSearchList.naver?blogId=investingbaby&SearchText=NVDA", accent: "#22c55e", metric: "200MA" },
+    { date: "2026.12.19", tag: "AMD", cat: "AI 반도체", title: "AMD 실적·AI 가속기 점유율 분석 및 분할 접근 구간 정리", url: "https://blog.naver.com/PostSearchList.naver?blogId=investingbaby&SearchText=AMD", accent: "#60a5fa", metric: "PER" },
+    { date: "2026.12.19", tag: "AAPL", cat: "빅테크", title: "애플(AAPL) 현금흐름·자사주 매입과 현 주가 위치 점검", url: "https://blog.naver.com/PostSearchList.naver?blogId=investingbaby&SearchText=AAPL", accent: "#a78bfa", metric: "FCF" },
+    { date: "2026.12.18", tag: "MU", cat: "메모리", title: "마이크론(MU) HBM 사이클 체크 · 지금 사도 될까?", url: "https://blog.naver.com/PostSearchList.naver?blogId=investingbaby&SearchText=MU", accent: "#f59e0b", metric: "HBM" }
   ],
   latestShorts: [
-    { ticker: "NVDA", title: "엔비디아 지금 사면 안 되는 1가지 조건", date: "12.19", stat: "-2.9% vs 200MA", accent: "#22c55e", videoId: "", url: "https://www.youtube.com/@Invest_ing_Baby" },
-    { ticker: "AMD", title: "AMD 30초 핵심 지표 & 무효화 라인", date: "12.19", stat: "AI GPU 체크", accent: "#60a5fa", videoId: "", url: "https://www.youtube.com/@Invest_ing_Baby" },
-    { ticker: "AAPL", title: "애플 조정장 분할매수 기준선 30초 요약", date: "12.19", stat: "8단계 -2구간", accent: "#a78bfa", videoId: "", url: "https://www.youtube.com/@Invest_ing_Baby" }
+    { ticker: "NVDA", title: "엔비디아 지금 사면 안 되는 1가지 조건", date: "12.19", stat: "-2.9% vs 200MA", accent: "#22c55e", videoId: "", url: "https://www.youtube.com/@Invest_ing_Baby/shorts" },
+    { ticker: "AMD", title: "AMD 30초 핵심 지표 & 무효화 라인", date: "12.19", stat: "AI GPU 체크", accent: "#60a5fa", videoId: "", url: "https://www.youtube.com/@Invest_ing_Baby/shorts" },
+    { ticker: "AAPL", title: "애플 조정장 분할매수 기준선 30초 요약", date: "12.19", stat: "8단계 -2구간", accent: "#a78bfa", videoId: "", url: "https://www.youtube.com/@Invest_ing_Baby/shorts" }
   ],
   customDomain: "https://investingbaby.com",
   ga4: {
@@ -31,7 +31,7 @@ window.IB_MONETIZE = {
     measurementId: "G-LLL58NH3H5"
   },
   adsense: {
-    enabled: false, // 애드센스 승인 완료 후 true + client/slots 입력 시 결과 하단(inContent) 수동 슬롯 자동 활성화
+    enabled: false, // 애드센스 승인 완료 후 true + client/slots 입력 시 [슬롯 1]/[슬롯 2] 수동 슬롯 자동 활성화
     client: "ca-pub-XXXXXXXXXXXXXXXX",
     slots: {
       top: "1111111111",
@@ -40,13 +40,14 @@ window.IB_MONETIZE = {
     }
   },
   newsletter: {
+    enabled: false, // 스티비(Stibee)/메일리 폼 URL 연결 시 true로 전환하면 전 페이지 즉시 재노출
     title: "월요일 아침 미국증시온도 레터",
     subtitle: "매주 월요일 오전 07:30 · 공포탐욕·200일선·서학개미 TOP10을 1분 요약으로 받아보세요.",
-    formAction: "", // 스티비(Stibee) 또는 메일리(Mailiy) 구독 폼 URL 입력 시 자동 연동
+    formAction: "",
     provider: "stibee"
   },
   coupangBanner: {
-    enabled: true, // 쿠팡 파트너스 다이나믹 배너 활성화 (애드센스 심사 기간 임시 숨김 필요 시 false로 전환)
+    enabled: true, // 애드센스 신청 직전에만 false로 전환
     id: 1069414,
     template: "carousel",
     trackingCode: "AF3424710",
@@ -56,13 +57,14 @@ window.IB_MONETIZE = {
     notice: "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
   },
   retentionBanner: {
-    enabled: true, // 메인 대시보드 및 양도세 계산기 하단 0원 리텐션(텔레그램/북마크) 슬롯
-    telegramUrl: "", // 추후 텔레그램 채널/알림방 URL 입력 시 즉시 라이브 버튼으로 전환
+    enabled: false, // 텔레그램 알림방 URL 확정 시 true + telegramUrl 입력으로 즉시 재노출
+    telegramUrl: "",
     title: "매일 아침 미국증시온도 · 절세 체크 알림 받기",
-    subtitle: "시장 급변 구간과 연말 양도세·배당 절세 일정을 놓치지 않도록 북마크하거나 무료 텔레그램 알림을 받아보세요."
+    subtitle: "시장 급변 구간과 연말 양도세·배당 절세 일정을 놓치지 않도록 무료 텔레그램 알림을 받아보세요."
   },
   resultSlot: {
-    enabled: true, // 계산 결과 아래 황금 전환 지점(여백 40px+, CLS 고정 min-height) 맥락형 카드 / 수동 애드센스 슬롯
+    enabled: true, // 계산 결과 아래 [슬롯 1] (여백 40px+, CLS 고정 min-height)
+    secondaryEnabled: true, // 해설/FAQ 아래 [슬롯 2] (애드센스 승인 전 추천 도서 / 승인 후 수동 2슬롯)
     chartSlugs: [
       "nasdaq-200ma",
       "fear-greed",
@@ -71,38 +73,47 @@ window.IB_MONETIZE = {
       "leverage-decay",
       "lump-vs-dca",
       "us-stock-fx-return"
+    ],
+    freeSheetSlugs: [
+      "capital-gains-tax",
+      "isa-pension",
+      "dividend-calc"
     ]
   },
   affiliates: {
     tradingview: {
+      partnerId: "", // TradingView 파트너 승인 후 ID/추천 URL 반영
       name: "TradingView 실시간 차트 · 지표 알림",
-      badge: "차트 파트너 추천",
+      badge: "차트 도구 안내",
       desc: "나스닥100 200일선·이격도·매물대와 종목별 가격 알림을 실시간 차트로 바로 확인해 보세요.",
-      url: "https://kr.tradingview.com/pricing/", // 파트너 승인 후 본인 추천 링크로 교체(위젯 외부 독립 CTA — 2026-10-30 규정 준수)
-      cta: "TradingView 무료로 시작하기 →",
-      notice: "외부 파트너 도구 안내이며, 공식 파트너 링크 연동 시 수수료를 받을 수 있습니다."
+      url: "https://kr.tradingview.com/pricing/",
+      cta: "TradingView 차트 살펴보기 →",
+      notice: ""
     },
     seekingalpha: {
+      partnerId: "",
       name: "Seeking Alpha 퀀트 리서치",
-      badge: "글로벌 리서치 제휴",
+      badge: "글로벌 리서치 도구",
       desc: "미국 개별주 밸류에이션·배당 안전도·월가 실적 컨센서스를 한눈에 비교할 수 있습니다.",
       url: "https://seekingalpha.com/",
       cta: "Seeking Alpha 살펴보기 →"
     },
     books_tax: {
       name: "직장인 미국주식 절세 · 자산배분 추천 도서",
-      badge: "추천 도서 · 쿠팡 파트너스",
+      badge: "추천 도서",
       desc: "ISA·연금저축·해외주식 양도세와 월급·은퇴 자산배분 전략을 한 권으로 정리한 필독서 모음입니다.",
       url: "https://link.coupang.com/a/jB9Z64767M",
       cta: "추천 도서 목록 보기 →",
-      notice: "이 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
+      notice: ""
     },
     digital_sheet: {
-      name: "ISA · 연금저축 · 해외직투 절세 엑셀 시트 (출시 예정)",
-      badge: "비자문 계산 도구",
-      desc: "종목 추천이 아닌 순수 계산 자동화 템플릿입니다. 뉴스레터 구독 시 얼리버드 알림을 드립니다.",
-      url: "#newsletterBox",
-      cta: "출시 알림 받기 →"
+      name: "재테크베이비 절세 · 미국증시온도 엑셀 프로시트 (무료 배포)",
+      badge: "무료 다운로드 · 비자문 계산 도구",
+      desc: "방금 계산한 해외주식 양도세·ISA·월배당과 나스닥 200일선 점검표를 내 포트폴리오에 그대로 저장해 관리할 수 있는 무료 엑셀 시트입니다.",
+      url: "", // !자동화 검수 완료 후 무료 다운로드 URL 입력 시 즉시 원클릭 다운로드 활성화
+      cta: "무료 엑셀 시트 받기 →",
+      pendingCta: "무료 배포 링크 연결 준비 중",
+      notice: "종목 추천이 아닌 순수 개인 계산·기록용 무료 엑셀 템플릿입니다."
     }
   }
 };
@@ -114,6 +125,19 @@ window.ibTrack = function(eventName, params) {
     }
   } catch (_e) {}
 };
+
+// 0) 뉴스레터 비노출 제어 (enabled: false 또는 formAction 빈 값일 때 1스위치 일괄 숨김)
+(function() {
+  try {
+    var nl = window.IB_MONETIZE && window.IB_MONETIZE.newsletter;
+    var active = Boolean(nl && nl.enabled && nl.formAction && String(nl.formAction).trim());
+    if (active) return;
+    var st = document.createElement("style");
+    st.id = "ibHideNewsletterStyle";
+    st.textContent = "#newsletterBox, #toolNewsletterSlot, .v5-newsletter, .ib-nl-slot { display: none !important; }";
+    (document.head || document.documentElement).appendChild(st);
+  } catch (_e) {}
+})();
 
 // 1) 전 페이지 자동 GA4 로더 (중복 실행 방지)
 (function() {
@@ -134,93 +158,128 @@ window.ibTrack = function(eventName, params) {
   } catch (_e) {}
 })();
 
-// 2) 계산 결과 아래 황금 전환 슬롯 자동 마운트 (261220 벤치마킹 설계서 반영: 여백 40px+, CLS 고정, 맥락 일치형)
+// 2) 계산 결과 아래 [슬롯 1] + 해설/FAQ 아래 [슬롯 2] 자동 마운트
 (function() {
   try {
     if (window.__ibResultSlotBooted) return;
     var cfg = window.IB_MONETIZE || {};
     if (!cfg.resultSlot || !cfg.resultSlot.enabled) return;
     var p = (window.location.pathname || "/").toLowerCase();
-    // 홈, 링크 허브, 소개, 개인정보처리방침, 전체 계산기 허브에서는 제외 (단독 계산기 36종만 노출)
     if (p === "/" || p === "/index.html" || p.indexOf("/links") !== -1 || p.indexOf("/privacy") !== -1 || p.indexOf("/about") !== -1 || p.indexOf("/calculators") !== -1) return;
     window.__ibResultSlotBooted = true;
 
-    function mountResultSlot() {
-      if (document.getElementById("ibResultPromoWrap")) return;
-      var chartSlugs = (cfg.resultSlot && cfg.resultSlot.chartSlugs) || [];
-      var isChartTool = chartSlugs.some(function(slug) { return p.indexOf("/" + slug) !== -1; });
-      var aff = isChartTool ? cfg.affiliates.tradingview : cfg.affiliates.books_tax;
-      if (!aff) return;
+    function buildCardHtml(card, accent, accentBg, slotType, isSponsored) {
+      var hasUrl = Boolean(card.url && String(card.url).trim() && card.url !== "#newsletterBox");
+      var relAttr = isSponsored ? 'noopener sponsored nofollow' : 'noopener';
+      var btnHtml = hasUrl
+        ? '<a href="' + card.url + '" target="_blank" rel="' + relAttr + '" ' +
+            'onclick="if(window.ibTrack)window.ibTrack(\'slot_cta_click\',{slot:\'' + slotType + '\',page:location.pathname});" ' +
+            'style="display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border-radius:12px;background:' + accent + ';color:#061018;font-size:13.5px;font-weight:800;text-decoration:none;white-space:nowrap;flex-shrink:0;">' +
+            card.cta +
+          '</a>'
+        : '<span style="display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:12px;background:rgba(148,163,184,0.14);border:1px solid rgba(148,163,184,0.28);color:#cbd5e1;font-size:12.5px;font-weight:700;white-space:nowrap;flex-shrink:0;">' +
+            (card.pendingCta || "무료 배포 준비 중") +
+          '</span>';
 
-      var wrap = document.createElement("section");
-      wrap.id = "ibResultPromoWrap";
-      wrap.setAttribute("aria-label", "추천 도구 및 스폰서");
-      wrap.style.cssText = "margin:40px auto 24px;padding:18px 20px;min-height:112px;background:linear-gradient(135deg,#0f172a 0%,#131e33 100%);border:1px solid rgba(56,189,248,0.22);border-radius:16px;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;";
+      return (
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">' +
+          '<div style="flex:1 1 280px;min-width:0;">' +
+            '<span style="display:inline-block;font-size:11px;font-weight:800;color:' + accent + ';background:' + accentBg + ';border:1px solid ' + accent + '44;padding:3px 9px;border-radius:999px;margin-bottom:6px;">' + card.badge + '</span>' +
+            '<div style="font-size:15.5px;font-weight:800;color:#f8fafc;line-height:1.35;">' + card.name + '</div>' +
+            '<div style="font-size:13px;color:#94a3b8;margin-top:4px;line-height:1.5;">' + card.desc + '</div>' +
+          '</div>' +
+          btnHtml +
+        '</div>' +
+        (card.notice ? '<div style="font-size:11px;color:#64748b;line-height:1.45;border-top:1px solid rgba(148,163,184,0.12);padding-top:8px;">' + card.notice + '</div>' : '')
+      );
+    }
+
+    function mountSlots() {
+      var chartSlugs = (cfg.resultSlot && cfg.resultSlot.chartSlugs) || [];
+      var freeSheetSlugs = (cfg.resultSlot && cfg.resultSlot.freeSheetSlugs) || [];
+      var isChartTool = chartSlugs.some(function(slug) { return p.indexOf("/" + slug) !== -1; });
+      var isFreeSheetTool = freeSheetSlugs.some(function(slug) { return p.indexOf("/" + slug) !== -1; });
 
       var ads = cfg.adsense || {};
       var useAdsense = Boolean(ads.enabled && ads.client && String(ads.client).indexOf("XXXX") === -1 && ads.slots && ads.slots.inContent);
 
-      if (useAdsense) {
-        wrap.innerHTML =
-          '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
-            '<span style="font-size:11px;font-weight:700;letter-spacing:.04em;color:#94a3b8;background:rgba(148,163,184,0.12);padding:2px 8px;border-radius:999px;">AD</span>' +
-            '<span style="font-size:11px;color:#64748b;">계산 결과 참고 광고</span>' +
-          '</div>' +
-          '<div style="min-height:100px;display:flex;align-items:center;justify-content:center;">' +
-            '<ins class="adsbygoogle" style="display:block;width:100%;min-height:100px;" data-ad-client="' + ads.client + '" data-ad-slot="' + ads.slots.inContent + '" data-ad-format="auto" data-full-width-responsive="true"></ins>' +
-          '</div>';
-      } else {
-        var accent = isChartTool ? "#38bdf8" : "#34d399";
-        var accentBg = isChartTool ? "rgba(56,189,248,0.12)" : "rgba(52,211,153,0.12)";
-        var slotType = isChartTool ? "tradingview_result_cta" : "books_result_cta";
-        wrap.innerHTML =
-          '<div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">' +
-            '<div style="flex:1 1 280px;min-width:0;">' +
-              '<span style="display:inline-block;font-size:11px;font-weight:800;color:' + accent + ';background:' + accentBg + ';border:1px solid ' + accent + '44;padding:3px 9px;border-radius:999px;margin-bottom:6px;">' + aff.badge + '</span>' +
-              '<div style="font-size:15.5px;font-weight:800;color:#f8fafc;line-height:1.35;">' + aff.name + '</div>' +
-              '<div style="font-size:13px;color:#94a3b8;margin-top:4px;line-height:1.5;">' + aff.desc + '</div>' +
-            '</div>' +
-            '<a href="' + aff.url + '" target="_blank" rel="noopener sponsored nofollow" ' +
-               'onclick="if(window.ibTrack)window.ibTrack(\'affiliate_click\',{slot:\'' + slotType + '\',page:location.pathname});" ' +
-               'style="display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border-radius:12px;background:' + accent + ';color:#061018;font-size:13.5px;font-weight:800;text-decoration:none;white-space:nowrap;flex-shrink:0;">' +
-              aff.cta +
-            '</a>' +
-          '</div>' +
-          (aff.notice ? '<div style="font-size:11px;color:#64748b;line-height:1.45;border-top:1px solid rgba(148,163,184,0.12);padding-top:8px;">' + aff.notice + '</div>' : '');
-      }
+      // [슬롯 1] 계산 결과 카드 바로 아래
+      if (!document.getElementById("ibResultPromoWrap")) {
+        var wrap = document.createElement("section");
+        wrap.id = "ibResultPromoWrap";
+        wrap.setAttribute("aria-label", "추천 도구 안내");
+        wrap.style.cssText = "margin:40px auto 24px;padding:18px 20px;min-height:112px;background:linear-gradient(135deg,#0f172a 0%,#131e33 100%);border:1px solid rgba(56,189,248,0.22);border-radius:16px;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;";
 
-      // 1순위: 기존 6종 핵심 계산기의 #subAdSlot 위치
-      var subSlot = document.getElementById("subAdSlot");
-      if (subSlot && subSlot.parentNode) {
-        subSlot.parentNode.insertBefore(wrap, subSlot);
+        if (useAdsense) {
+          wrap.innerHTML =
+            '<div style="min-height:100px;display:flex;align-items:center;justify-content:center;">' +
+              '<ins class="adsbygoogle" style="display:block;width:100%;min-height:100px;" data-ad-client="' + ads.client + '" data-ad-slot="' + ads.slots.inContent + '" data-ad-format="auto" data-full-width-responsive="true"></ins>' +
+            '</div>';
+        } else if (isFreeSheetTool && cfg.affiliates.digital_sheet) {
+          wrap.style.borderColor = "rgba(52,211,153,0.32)";
+          wrap.innerHTML = buildCardHtml(cfg.affiliates.digital_sheet, "#34d399", "rgba(52,211,153,0.12)", "free_excel_sheet_cta", false);
+        } else if (isChartTool && cfg.affiliates.tradingview) {
+          var tvSponsored = Boolean(cfg.affiliates.tradingview.partnerId);
+          wrap.innerHTML = buildCardHtml(cfg.affiliates.tradingview, "#38bdf8", "rgba(56,189,248,0.12)", "tradingview_result_cta", tvSponsored);
+        } else if (cfg.affiliates.books_tax) {
+          wrap.innerHTML = buildCardHtml(cfg.affiliates.books_tax, "#34d399", "rgba(52,211,153,0.12)", "books_result_cta", true);
+        }
+
+        var subSlot = document.getElementById("subAdSlot");
+        if (subSlot && subSlot.parentNode) {
+          subSlot.parentNode.insertBefore(wrap, subSlot);
+        } else {
+          var verdict = document.getElementById("verdictOut");
+          if (verdict) {
+            var resultCard = verdict.closest ? verdict.closest("section, .card") : verdict.parentNode;
+            if (resultCard && resultCard.parentNode) {
+              resultCard.parentNode.insertBefore(wrap, resultCard.nextSibling);
+            }
+          }
+        }
         if (useAdsense && window.adsbygoogle) {
           try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (_e) {}
         }
-        return;
       }
 
-      // 2순위: 신규 30종 계산기의 결과 카드(#verdictOut 소속 .card) 바로 뒤
-      var verdict = document.getElementById("verdictOut");
-      if (verdict) {
-        var resultCard = verdict.closest ? verdict.closest("section, .card") : verdict.parentNode;
-        if (resultCard && resultCard.parentNode) {
-          resultCard.parentNode.insertBefore(wrap, resultCard.nextSibling);
-          if (useAdsense && window.adsbygoogle) {
-            try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (_e) {}
+      // [슬롯 2] 해설/FAQ 아래 ~ 연관 계산기 위 (핵심 6종 등 article.card 존재 페이지)
+      if (cfg.resultSlot.secondaryEnabled && !document.getElementById("ibSecondaryPromoWrap")) {
+        var articles = document.querySelectorAll("main article.card");
+        if (articles && articles.length > 0) {
+          var lastArticle = articles[articles.length - 1];
+          if (lastArticle && lastArticle.parentNode) {
+            var wrap2 = document.createElement("section");
+            wrap2.id = "ibSecondaryPromoWrap";
+            wrap2.setAttribute("aria-label", "추가 참고 도구");
+            wrap2.style.cssText = "margin:24px auto 20px;padding:16px 20px;min-height:104px;background:linear-gradient(135deg,#0e1627 0%,#141f35 100%);border:1px solid rgba(148,163,184,0.2);border-radius:16px;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;";
+
+            if (useAdsense && ads.slots.footer) {
+              wrap2.innerHTML =
+                '<div style="min-height:100px;display:flex;align-items:center;justify-content:center;">' +
+                  '<ins class="adsbygoogle" style="display:block;width:100%;min-height:100px;" data-ad-client="' + ads.client + '" data-ad-slot="' + ads.slots.footer + '" data-ad-format="auto" data-full-width-responsive="true"></ins>' +
+                '</div>';
+            } else if (cfg.affiliates.books_tax) {
+              wrap2.innerHTML = buildCardHtml(cfg.affiliates.books_tax, "#34d399", "rgba(52,211,153,0.12)", "books_faq_below_cta", true);
+            }
+
+            lastArticle.parentNode.insertBefore(wrap2, lastArticle.nextSibling);
+            if (useAdsense && ads.slots.footer && window.adsbygoogle) {
+              try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (_e) {}
+            }
           }
         }
       }
     }
 
     if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", mountResultSlot);
+      document.addEventListener("DOMContentLoaded", mountSlots);
     } else {
-      mountResultSlot();
+      mountSlots();
     }
   } catch (_e) {}
 })();
 
-// 3) 쿠팡 파트너스 다이나믹 배너 자동 마운트 (다크모드 프레임 + CLS 고정 + 공정위 문구)
+// 3) 쿠팡 파트너스 다이나믹 배너 자동 마운트 (배너 위아래 문구 제거 · 깔끔한 다크 프레임)
 (function() {
   try {
     if (window.__ibCoupangBannerBooted) return;
@@ -295,7 +354,7 @@ window.ibTrack = function(eventName, params) {
   } catch (_e) {}
 })();
 
-// 4) 전 페이지 하단 재테크베이비 공식 브랜드 배지 자동 마운트
+// 4) 전 페이지 하단 재테크베이비 공식 브랜드 배지 + 최하단 10px 연한 안내 문구
 (function() {
   try {
     if (window.__ibBrandFooterBooted) return;
@@ -361,7 +420,7 @@ window.ibTrack = function(eventName, params) {
   } catch (_e) {}
 })();
 
-// 5) 메인 대시보드 & 양도세 계산기 하단 무료 텔레그램/북마크 알림 슬롯 (0원 리텐션)
+// 5) 무료 텔레그램/북마크 리텐션 슬롯 (retentionBanner.enabled: true 전환 시 즉시 활성화)
 (function() {
   try {
     if (window.__ibRetentionBooted) return;
@@ -392,7 +451,7 @@ window.ibTrack = function(eventName, params) {
 
       box.innerHTML =
         '<div style="flex:1 1 280px;min-width:0;">' +
-          '<div style="display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:#38bdf8;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);padding:2px 9px;border-radius:999px;margin-bottom:6px;">무료 리텐션 알림' + (tgUrl ? ' · 텔레그램 연동' : ' · 텔레그램 오픈 예정') + '</div>' +
+          '<div style="display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:#38bdf8;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);padding:2px 9px;border-radius:999px;margin-bottom:6px;">무료 리텐션 알림</div>' +
           '<div style="font-size:15px;font-weight:800;color:#f8fafc;line-height:1.35;">' + rb.title + '</div>' +
           '<div style="font-size:12.5px;color:#94a3b8;margin-top:3px;line-height:1.5;">' + rb.subtitle + '</div>' +
         '</div>' +
@@ -405,21 +464,6 @@ window.ibTrack = function(eventName, params) {
         parent.appendChild(box);
       } else {
         parent.insertBefore(box, target);
-      }
-
-      var bBtn = document.getElementById("ibBookmarkBtn");
-      if (bBtn) {
-        bBtn.addEventListener("click", function() {
-          var isMac = /mac/i.test(navigator.platform || "");
-          var hint = isMac ? "⌘+D로 북마크 저장!" : "Ctrl+D로 북마크 저장!";
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(window.location.href).catch(function(){});
-            hint = "URL 복사 완료 · " + hint;
-          }
-          var msg = document.getElementById("ibBookmarkMsg");
-          if (msg) { msg.textContent = hint; msg.style.display = "inline"; }
-          if (window.ibTrack) window.ibTrack("retention_bookmark_click", { page: location.pathname });
-        });
       }
     }
 
