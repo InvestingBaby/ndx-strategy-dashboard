@@ -726,3 +726,223 @@ window.ibTrack = function(eventName, params) {
     }
   } catch (_e) {}
 })();
+
+
+// 9) Phase 5 (A & B): GA4 비식별 5종 이벤트 + 결과 하단 다음 추천 계산기 1개 + 일상어 동의어 + 예시 프리셋
+(function() {
+  try {
+    if (window.__ibPhase5Booted) return;
+    window.__ibPhase5Booted = true;
+
+    // A. 안전한 GA4 5종 이벤트 (금융 입력값·금액·개인정보 절대 전송 금지)
+    var ALLOWED_KEYS = { tool_slug: 1, target_slug: 1, preset_id: 1, cta_slot: 1, source_page: 1 };
+    window.ibTrackEvent = function(eventName, payload) {
+      try {
+        var safe = {};
+        if (payload && typeof payload === "object") {
+          Object.keys(payload).forEach(function(k) {
+            if (ALLOWED_KEYS[k] && typeof payload[k] === "string") {
+              safe[k] = payload[k].slice(0, 64);
+            }
+          });
+        }
+        if (typeof gtag === "function") {
+          gtag("event", eventName, safe);
+        }
+      } catch (_e) {}
+    };
+
+    var rawPath = (window.location.pathname || "/").replace(/index\.html$/i, "");
+    if (!rawPath.endsWith("/")) rawPath += "/";
+    var slug = rawPath.replace(/^\/|\/$/g, "");
+
+    // B-1. 계산 결과 하단 '다음 추천 계산기 1개' 1:1 매핑
+    var NEXT_TOOL_MAP = {
+      "capital-gains-tax": { path: "/isa-pension/", title: "ISA · 연금저축 · 해외직투 절세 비교", desc: "양도세 250만 원 공제 이후 절세 계좌 배분까지 바로 점검하세요." },
+      "dividend-calc": { path: "/dividend-calc/schd/", title: "SCHD 배당성장 월배당 시뮬레이터", desc: "배당성장률을 반영한 10년 뒤 세후 월배당을 이어서 확인하세요." },
+      "dividend-calc/schd": { path: "/financial-income-tax/", title: "금융소득 종합과세 2,000만 원 계산기", desc: "배당이 커질수록 건보료·종합과세 구간을 미리 점검해 두세요." },
+      "drip-compound": { path: "/dividend-calc/schd/", title: "SCHD 배당성장 월배당 시뮬레이터", desc: "대표 배당성장 ETF 기준 세후 현금흐름을 바로 비교해 보세요." },
+      "etf-compare": { path: "/etf-compare/qqq-vs-qqqm/", title: "QQQ vs QQQM 장기 보수 비교", desc: "실제 투자 기간 기준 보수 절감액을 숫자로 확인하세요." },
+      "etf-compare/qqq-vs-qqqm": { path: "/us-stock-fx-return/", title: "미국주식 환율·환차손익 계산기", desc: "환율 변동과 환전 비용이 실질 수익률에 미치는 영향을 점검하세요." },
+      "isa-pension": { path: "/tax-account-order/", title: "절세계좌 납입 순서 추천기", desc: "연금저축·IRP·ISA 최적 납입 우선순위를 바로 계산하세요." },
+      "tax-account-order": { path: "/year-end-tax-2026/", title: "2026 연말정산 절세액 계산기", desc: "연금·카드·월세 공제를 합산한 예상 세금 절감액을 확인하세요." },
+      "year-end-tax-2026": { path: "/card-deduction-ratio/", title: "신용·체크카드 황금비율 계산기", desc: "총급여 25% 문턱 이후 체크카드 최적화 금액을 확인하세요." },
+      "salary-net-2026": { path: "/budget-health-check/", title: "월급 가계부 재무건강 진단기", desc: "실수령액 기준으로 저축률과 10년 복리 자산을 바로 진단하세요." },
+      "budget-health-check": { path: "/emergency-fund-cma/", title: "비상금 CMA·파킹통장 계산기", desc: "월 필수 생활비 기준 적정 비상금과 월 이자를 계산하세요." },
+      "mortgage-compare": { path: "/stress-dsr-calc/", title: "스트레스 DSR 3단계 한도 계산기", desc: "내 연봉 기준 실제 대출 가능 한도를 바로 확인해 보세요." },
+      "stress-dsr-calc": { path: "/housing-cost-calc/", title: "아파트 매입 부대비용 계산기", desc: "취득세·중개보수 등 별도 필요 현금을 미리 계산하세요." },
+      "housing-cost-calc": { path: "/jeonse-vs-wolse/", title: "전세 vs 월세 실질 주거비 비교", desc: "보증금 기회비용까지 반영해 유리한 주거 형태를 비교하세요." },
+      "jeonse-vs-wolse": { path: "/mortgage-compare/", title: "주담대 원리금 vs 원금균등 비교", desc: "내 집 마련 시 대출 상환 방식별 이자 차이를 확인하세요." },
+      "refinance-breakeven": { path: "/mortgage-compare/", title: "주담대 원리금 vs 원금균등 비교", desc: "갈아타기 후 상환 방식별 총 이자 절감 효과를 비교하세요." },
+      "retirement-drawdown": { path: "/national-pension-bep/", title: "국민연금 조기·정상·연기 손익분기", desc: "은퇴 후 국민연금 수령 시기에 따른 누적 수령액을 비교하세요." },
+      "national-pension-bep": { path: "/severance-irp/", title: "퇴직금 일시금 vs IRP 연금 비교", desc: "퇴직소득세 30~40% 감면 효과를 함께 점검하세요." },
+      "severance-irp": { path: "/dc-vs-db-pension/", title: "퇴직연금 DB형 vs DC형 비교", desc: "임금상승률과 운용수익률 기준 유리한 제도를 확인하세요." },
+      "job-switch-offer": { path: "/salary-net-2026/", title: "2026 연봉 실수령액 계산기", desc: "이직 후 세후 월 실수령액 변화를 정확히 계산하세요." },
+      "car-buy-compare": { path: "/budget-health-check/", title: "월급 가계부 재무건강 진단기", desc: "차량 월 유지비가 전체 가계 저축률에 미치는 영향을 확인하세요." },
+      "subscription-leak": { path: "/lump-vs-dca/", title: "목돈 거치식 vs 분할매수 비교", desc: "아낀 구독료를 ETF에 꾸준히 적립할 때의 성과를 확인하세요." },
+      "stock-averaging": { path: "/leverage-decay/", title: "레버리지 ETF 변동성 끌림 계산기", desc: "물타기 전 2배·3배 레버리지의 횡보장 손실 구조를 점검하세요." },
+      "leverage-decay": { path: "/us-stock-fx-return/", title: "미국주식 환율·환차손익 계산기", desc: "미국 ETF 투자 시 환율 변동까지 포함한 실질 수익률을 확인하세요." },
+      "us-stock-fx-return": { path: "/capital-gains-tax/", title: "미국주식 양도소득세 계산기", desc: "수익 실현 시 예상 양도소득세와 250만 원 공제를 점검하세요." },
+      "freelancer-tax": { path: "/side-hustle-tax/", title: "직장인 부업 세금·건보료 계산기", desc: "근로소득과 사업소득이 합산될 때의 추가 세금을 확인하세요." },
+      "side-hustle-tax": { path: "/financial-income-tax/", title: "금융소득 종합과세 계산기", desc: "배당·이자 소득까지 합산한 종합소득 구간을 점검하세요." },
+      "financial-income-tax": { path: "/isa-pension/", title: "ISA · 연금저축 · 해외직투 절세 비교", desc: "2,000만 원 한도 관리를 위한 비과세 계좌 전략을 확인하세요." },
+      "parental-leave": { path: "/child-gift-compound/", title: "자녀 증여 비과세 복리 계산기", desc: "출산·육아 이후 자녀 비과세 증여 플랜을 함께 세워보세요." },
+      "child-gift-compound": { path: "/gift-tax-planner/", title: "10년 주기 증여세 분할 계산기", desc: "가족 증여 한도와 분할 증여 절세 효과를 바로 확인하세요." },
+      "gift-tax-planner": { path: "/child-gift-compound/", title: "자녀 증여 비과세 복리 계산기", desc: "비과세 한도를 장기 투자했을 때의 예상 자산을 계산하세요." },
+      "unemployment-benefit": { path: "/emergency-fund-cma/", title: "비상금 CMA·파킹통장 계산기", desc: "구직 기간 동안 필요한 비상금 규모를 점검하세요." },
+      "lump-vs-dca": { path: "/drip-compound/", title: "배당 재투자(DRIP) 복리 계산기", desc: "적립식 투자에 배당 재투자를 결합한 장기 효과를 확인하세요." },
+      "card-deduction-ratio": { path: "/year-end-tax-2026/", title: "2026 연말정산 절세액 계산기", desc: "카드 외 연금·월세·자녀 공제까지 통합 절세액을 계산하세요." },
+      "emergency-fund-cma": { path: "/tax-account-order/", title: "절세계좌 납입 순서 추천기", desc: "비상금 확보 후 남는 여유자금의 최적 절세 배분을 확인하세요." },
+      "dc-vs-db-pension": { path: "/retirement-drawdown/", title: "은퇴자금 인출·소진 계산기", desc: "은퇴 후 매월 필요한 생활비와 자산 유지 기간을 점검하세요." },
+      "fear-greed": { path: "/nasdaq-200ma/", title: "나스닥100 200일선 이격도 진단", desc: "심리 지표와 함께 장기 추세 이탈 여부를 바로 확인하세요." },
+      "nasdaq-200ma": { path: "/fear-greed/", title: "오늘의 CNN 공포탐욕지수", desc: "추세 지표와 함께 시장 심리 과열·공포 구간을 점검하세요." }
+    };
+
+    // B-2. 주요 계산기 예시 프리셋 버튼 (클릭 시 example_preset_click 전송, 금액 미전송)
+    var PRESETS_MAP = {
+      "mortgage-compare": [
+        { id: "mc_350m", label: "예시: 3.5억 · 4.2% · 30년", vals: { inp_loan: 35000, inp_rate: 4.2, inp_yrs: 30, inp_prepay: 0 } },
+        { id: "mc_500m", label: "예시: 5억 · 3.8% · 30년", vals: { inp_loan: 50000, inp_rate: 3.8, inp_yrs: 30, inp_prepay: 0 } }
+      ],
+      "salary-net-2026": [
+        { id: "sal_5000", label: "예시: 연봉 5,000만", vals: { inp_sal: 5000 } },
+        { id: "sal_8000", label: "예시: 연봉 8,000만", vals: { inp_sal: 8000 } }
+      ],
+      "dividend-calc/schd": [
+        { id: "schd_30m", label: "예시: 3,000만 · 10년", vals: { sInit: 3000, sYield: 3.6, sGrowth: 10, sYears: 10 } },
+        { id: "schd_100m", label: "예시: 1억 · 15년", vals: { sInit: 10000, sYield: 3.6, sGrowth: 10, sYears: 15 } }
+      ],
+      "retirement-drawdown": [
+        { id: "ret_500m", label: "예시: 5억 · 월 300만", vals: { inp_asset: 50000, inp_retAge: 60, inp_spendM: 300, inp_npM: 120, inp_retR: 5.0 } },
+        { id: "ret_1000m", label: "예시: 10억 · 월 400만", vals: { inp_asset: 100000, inp_retAge: 60, inp_spendM: 400, inp_npM: 150, inp_retR: 5.5 } }
+      ],
+      "stress-dsr-calc": [
+        { id: "dsr_6000", label: "예시: 연봉 6,000만", vals: { inp_inc: 6000, inp_rate: 4.0, inp_yrs: 30, inp_exist: 0 } },
+        { id: "dsr_10000", label: "예시: 맞벌이 1억", vals: { inp_inc: 10000, inp_rate: 4.0, inp_yrs: 30, inp_exist: 0 } }
+      ]
+    };
+
+    // B-3. 일상어 동의어 매핑 (검색창 확장용)
+    window.IB_SYNONYMS = {
+      "월급": ["연봉", "실수령액", "세후", "가계부"],
+      "집살때": ["주담대", "취득세", "DSR", "아파트", "부대비용"],
+      "집": ["주담대", "전세", "월세", "DSR", "취득세"],
+      "차살때": ["자동차", "할부", "장기렌트", "리스"],
+      "차": ["자동차", "할부", "렌트"],
+      "배당": ["SCHD", "월배당", "DRIP", "금융소득"],
+      "세금": ["양도세", "연말정산", "종소세", "프리랜서", "증여세", "부업"],
+      "노후": ["은퇴", "국민연금", "퇴직금", "IRP", "연금저축"],
+      "퇴사": ["실업급여", "퇴직금", "이직", "IRP"],
+      "아기": ["육아휴직", "자녀", "증여"],
+      "물타기": ["평단가", "추가매수", "레버리지"]
+    };
+
+    function mountPhase5UI() {
+      // 1) 계산 완료 이벤트(calc_complete) 바인딩 — 버튼 클릭/변경 시 slug만 전송
+      if (slug && NEXT_TOOL_MAP[slug]) {
+        var calcBtns = document.querySelectorAll("button");
+        var calcSent = false;
+        calcBtns.forEach(function(b) {
+          var t = (b.textContent || "").trim();
+          if (/계산|비교|진단|시뮬레이션|확인/.test(t)) {
+            b.addEventListener("click", function() {
+              window.ibTrackEvent("calc_complete", { tool_slug: slug });
+            });
+          }
+        });
+        document.querySelectorAll("input, select").forEach(function(inp) {
+          inp.addEventListener("change", function() {
+            if (!calcSent) {
+              calcSent = true;
+              window.ibTrackEvent("calc_complete", { tool_slug: slug });
+              setTimeout(function() { calcSent = false; }, 4000);
+            }
+          });
+        });
+      }
+
+      // 2) 계산 결과 하단 다음 추천 계산기 1개 주입
+      var nextInfo = NEXT_TOOL_MAP[slug];
+      if (nextInfo && !document.getElementById("ibNextToolCard")) {
+        var anchor = document.getElementById("verdictOut") || document.getElementById("kpiOut") || document.querySelector("main") || document.body;
+        var card = document.createElement("div");
+        card.id = "ibNextToolCard";
+        card.style.cssText = "margin:18px 0 6px;padding:14px 16px;border-radius:14px;background:rgba(15,23,42,0.72);border:1px solid rgba(56,189,248,0.28);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;";
+        card.innerHTML =
+          '<div style="min-width:200px;flex:1;">' +
+            '<div style="font-size:11px;font-weight:800;color:#38bdf8;letter-spacing:.4px;margin-bottom:3px;">다음으로 많이 보는 계산기</div>' +
+            '<div style="font-size:14.5px;font-weight:800;color:#f1f5f9;">' + nextInfo.title + '</div>' +
+            '<div style="font-size:12px;color:#94a3b8;margin-top:2px;">' + nextInfo.desc + '</div>' +
+          '</div>' +
+          '<a href="' + nextInfo.path + '" id="ibNextToolLink" style="display:inline-flex;align-items:center;justify-content:center;padding:9px 14px;border-radius:10px;background:#0284c7;color:#fff;font-size:12.5px;font-weight:800;text-decoration:none;white-space:nowrap;min-height:36px;">바로 계산하기 →</a>';
+        if (anchor && anchor.parentNode && anchor !== document.body) {
+          anchor.parentNode.insertBefore(card, anchor.nextSibling);
+        } else {
+          document.body.appendChild(card);
+        }
+        var lnk = document.getElementById("ibNextToolLink");
+        if (lnk) lnk.addEventListener("click", function() {
+          window.ibTrackEvent("next_tool_click", { tool_slug: slug, target_slug: nextInfo.path.replace(/^\/|\/$/g, "") });
+        });
+      }
+
+      // 3) 주요 계산기 예시 프리셋 버튼 주입
+      var presets = PRESETS_MAP[slug];
+      if (presets && !document.getElementById("ibPresetBar")) {
+        var firstInput = document.querySelector("input[type='number'], input[id^='inp_'], input[id^='s']");
+        var host = firstInput ? (firstInput.closest(".card, section, form") || firstInput.parentNode) : null;
+        if (host) {
+          var pbar = document.createElement("div");
+          pbar.id = "ibPresetBar";
+          pbar.style.cssText = "display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 12px;";
+          var lbl = document.createElement("span");
+          lbl.textContent = "빠른 예시:";
+          lbl.style.cssText = "font-size:11.5px;color:#94a3b8;font-weight:700;margin-right:2px;";
+          pbar.appendChild(lbl);
+          presets.forEach(function(pr) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.textContent = pr.label;
+            btn.style.cssText = "padding:5px 10px;border-radius:999px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.32);color:#e0f2fe;font-size:11.5px;font-weight:700;cursor:pointer;min-height:30px;";
+            btn.addEventListener("click", function() {
+              Object.keys(pr.vals).forEach(function(id) {
+                var el = document.getElementById(id);
+                if (el) { el.value = String(pr.vals[id]); el.dispatchEvent(new Event("input", { bubbles: true })); }
+              });
+              if (typeof window.runCalc === "function") window.runCalc();
+              else if (typeof window.runSchd === "function") window.runSchd();
+              window.ibTrackEvent("example_preset_click", { tool_slug: slug, preset_id: pr.id });
+            });
+            pbar.appendChild(btn);
+          });
+          host.insertBefore(pbar, host.firstChild);
+        }
+      }
+
+      // 4) 일상어 동의어 검색 확장 (메인·계산기 허브 검색창)
+      var searchInputs = document.querySelectorAll("input[type='search'], input[id*='search' i], input[id*='Search'], input[placeholder*='검색']");
+      searchInputs.forEach(function(si) {
+        if (si.dataset.ibSynBound) return;
+        si.dataset.ibSynBound = "1";
+        si.addEventListener("input", function() {
+          var q = (si.value || "").trim();
+          var syns = window.IB_SYNONYMS[q];
+          if (!syns) return;
+          var cards = document.querySelectorAll("[data-tool-card], .tool-card, .calc-card, a[href*='/']");
+          cards.forEach(function(c) {
+            var txt = (c.textContent || "");
+            if (syns.some(function(w) { return txt.indexOf(w) !== -1; })) {
+              c.style.display = "";
+            }
+          });
+        });
+      });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", mountPhase5UI);
+    } else {
+      mountPhase5UI();
+    }
+  } catch (_e) {}
+})();
