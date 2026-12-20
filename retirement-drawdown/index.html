@@ -81,6 +81,16 @@ th { background:#0a0f16; color:var(--muted); font-size:12px; font-weight:700; }
   .v9-dd-sub{font-size:11px;color:#64748b;white-space:nowrap}
 
 </style>
+<style id="v10-5-sub-mobile">
+html, body { max-width: 100%; overflow-x: clip; }
+@media (max-width: 768px) {
+  .v9-nav-bar { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 8px !important; padding: 8px 10px !important; }
+  .v9-nav-bar::-webkit-scrollbar { display: none; }
+  .v9-nav-item { flex: 0 0 auto !important; }
+  .v9-nav-pill { white-space: nowrap !important; padding: 7px 12px !important; font-size: 12.5px !important; }
+}
+</style>
+  <meta property="og:image" content="https://investingbaby.com/assets/brand-mark.png" />
 </head>
 <body>
   <header class="v9-hdr">
@@ -189,23 +199,31 @@ th { background:#0a0f16; color:var(--muted); font-size:12px; font-weight:700; }
     }
     function computeModel() {
       
-          let bal = Math.max(1000, val('asset'));
-          const age0 = Math.max(40, val('retAge')), sp0 = Math.max(50, val('spendM')), np0 = Math.max(0, val('npM')), r = val('retR') / 100, inf = 0.025;
-          let depleteAge = null, bal85 = 0;
+          const rawAsset = Math.max(0, val('asset'));
+          let bal = rawAsset;
+          const age0 = Math.max(40, val('retAge')), sp0 = Math.max(0, val('spendM')), np0 = Math.max(0, val('npM')), r = val('retR') / 100, inf = 0.025;
+          let depleteAge = rawAsset <= 0 ? age0 : null, bal85 = 0, unmetTotal = 0;
           for (let a = age0; a <= 100; a++) {
             const needY = sp0 * 12 * Math.pow(1 + inf, a - age0);
             const npY = a >= 65 ? np0 * 12 * Math.pow(1 + inf, a - age0) : 0;
             const draw = Math.max(0, needY - npY);
-            bal = bal * (1 + r) - draw;
-            if (bal <= 0 && depleteAge === null) { depleteAge = a; bal = 0; }
+            const nextBal = bal * (1 + r) - draw;
+            if (nextBal <= 0) {
+              if (depleteAge === null) depleteAge = a;
+              unmetTotal += Math.abs(nextBal);
+              bal = 0;
+            } else {
+              bal = nextBal;
+            }
             if (a === 85) bal85 = Math.round(bal);
           }
-          const initDrawRate = (Math.max(0, sp0 * 12 - (age0 >= 65 ? np0 * 12 : 0)) / Math.max(1, val('asset')) * 100).toFixed(2);
+          const initDrawAmt = Math.max(0, sp0 * 12 - (age0 >= 65 ? np0 * 12 : 0));
+          const initDrawRate = rawAsset > 0 ? ((initDrawAmt / rawAsset) * 100).toFixed(2) : null;
           return {
             kpis: [
-              { lbl: '자산 고갈 예상 나이', val: depleteAge ? `${depleteAge}세` : '100세 이상 지속', sub: '물가 연 2.5% 상승 반영', col: (!depleteAge || depleteAge >= 90) ? '#5eead4' : '#e05263' },
+              { lbl: '자산 고갈 예상 나이', val: depleteAge ? `${depleteAge}세` : '100세 이상 지속', sub: unmetTotal > 0 ? `고갈 후 미충족 생활비 누계 ${man(Math.round(unmetTotal))}` : '물가 연 2.5% 상승 반영', col: (!depleteAge || depleteAge >= 90) ? '#5eead4' : '#e05263' },
               { lbl: '85세 시점 예상 잔액', val: man(bal85), sub: `은퇴 후 연 ${val('retR')}% 운용 가정`, col: '#7aa2d8' },
-              { lbl: '초기 연간 인출률', val: `${initDrawRate}%`, sub: Number(initDrawRate) <= 4.0 ? '4% 룰 안전 구간' : '4% 초과 · 생활비/수익률 점검', col: Number(initDrawRate) <= 4.0 ? '#5eead4' : '#f59e0b' },
+              { lbl: '초기 연간 인출률', val: initDrawRate !== null ? `${initDrawRate}%` : '산출 불가(초기자산 0)', sub: Number(initDrawRate) <= 4.0 ? '4% 룰 안전 구간' : '4% 초과 · 생활비/수익률 점검', col: Number(initDrawRate) <= 4.0 ? '#5eead4' : '#f59e0b' },
               { lbl: '65세 이후 월 부족분', val: man(Math.max(0, sp0 - np0)), sub: `생활비 ${sp0}만 - 국민연금 ${np0}만` },
             ],
             verdict: depleteAge
