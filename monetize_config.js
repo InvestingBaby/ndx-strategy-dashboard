@@ -766,6 +766,12 @@ window.ibTrack = function(eventName, params) {
 
     // B-1. 계산 결과 하단 '다음 추천 계산기 1개' 1:1 매핑
     var NEXT_TOOL_MAP = {
+      "portfolio-builder": { slug: "tax-account-order", title: "계좌별 절세 배치 계산기", reason: "만든 자산배분 조합을 연금·ISA·직투 중 어디에 담을지 바로 확인해 보세요." },
+      "guru-portfolio": { slug: "portfolio-backtest", title: "포트폴리오 A vs B 백테스트", reason: "거장 모델과 내 조합의 수익률·MDD를 직접 대결시켜 보세요." },
+      "crash-test": { slug: "nasdaq-backtest", title: "나스닥 과거 백테스트", reason: "실제 나스닥 하락장 분할매수 성과를 데이터로 검증해 보세요." },
+      "dividend-calendar": { slug: "dividend-calc/schd", title: "SCHD 10년 월배당 계산기", reason: "대표 배당성장 ETF의 10년 뒤 복리 월배당 흐름도 확인해 보세요." },
+      "net-worth-rank": { slug: "retirement-drawdown", title: "은퇴 후 자산 인출 시뮬레이터", reason: "FIRE 달성 이후 100세까지 자산이 고갈되지 않는지 점검해 보세요." },
+      "if-bought-stock": { slug: "subscription-leak", title: "구독료·고정비 누수 진단기", reason: "매달 새는 고정비를 투자로 돌렸을 때 10년 뒤 자산 격차를 확인해 보세요." },
       "capital-gains-tax": { path: "/isa-pension/", title: "ISA · 연금저축 · 해외직투 절세 비교", desc: "양도세 250만 원 공제 이후 절세 계좌 배분까지 바로 점검하세요." },
       "dividend-calc": { path: "/dividend-calc/schd/", title: "SCHD 배당성장 월배당 시뮬레이터", desc: "배당성장률을 반영한 10년 뒤 세후 월배당을 이어서 확인하세요." },
       "dividend-calc/schd": { path: "/financial-income-tax/", title: "금융소득 종합과세 2,000만 원 계산기", desc: "배당이 커질수록 건보료·종합과세 구간을 미리 점검해 두세요." },
