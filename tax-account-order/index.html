@@ -213,9 +213,9 @@ html, body { max-width: 100%; overflow-x: clip; }
               { lbl: '1순위 연금저축 (월/연)', val: `${man(Math.round(pen / 12))} / 연 ${man(pen)}`, sub: '위험자산 100% 가능 · 연 600만 한도', col: '#5eead4' },
               { lbl: '2순위 IRP (월/연)', val: `${man(Math.round(irp / 12))} / 연 ${man(irp)}`, sub: '합산 900만 한도 · 안전자산 30% 규정', col: '#7aa2d8' },
               { lbl: '3순위 중개형 ISA (월/연)', val: `${man(Math.round(isaTot / 12))} / 연 ${man(isaTot)}`, sub: '3년 만기 유동성 + 200만 비과세' },
-              { lbl: '연말정산 확정 환급액', val: man(refund), sub: `공제율 ${(rate * 100).toFixed(1)}% · 해외직투 잔여 ${man(direct)}`, col: '#f59e0b' },
+              { lbl: '예상 세액공제 한도', val: man(refund), sub: `공제율 ${(rate * 100).toFixed(1)}% (결정세액 범위 내) · 직투 잔여 ${man(direct)}`, col: '#f59e0b' },
             ],
-            verdict: `연 투자여력 ${man(yInv)} 중 연금저축 ${man(pen)} → IRP ${man(irp)} → 중개형 ISA ${man(isaTot)} 순으로 배분하면 연말정산에서 매년 ${man(refund)}을 확정 환급받으면서 3년 유동성도 지킬 수 있습니다.`
+            verdict: `연 투자여력 ${man(yInv)} 중 연금저축 ${man(pen)} → IRP ${man(irp)} → 중개형 ISA ${man(isaTot)} 순으로 배분하면 결정세액 범위 내에서 최대 약 ${man(refund)}의 세액공제(환급·납부감소)가 예상됩니다. 연금계좌는 만 55세 이전 중도해지 시 기타소득세(16.5%)가 부과되므로 3년 내 필요 자금은 ISA로 분리하세요.`
           };
         
     }
