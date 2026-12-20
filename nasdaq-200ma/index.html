@@ -426,16 +426,24 @@ window.ibSubmitNl = window.ibSubmitNl || function(e, form) {
       const s = document.getElementById('subAdSlot'); if (s) s.style.display = 'flex';
     }
     
-        fetch('../data/market_data.json').then(r => r.json()).then(d => {
-          const L = d.latest || {};
-          const disp = Number(L.disp200 ?? -6.95);
-          document.getElementById('maDate').textContent = '기준일: ' + (d.meta?.latest_date || '최신') + ' · 종가 ' + Number(L.close || 26252).toLocaleString();
+        fetch('../data/market_data.json?t=' + Date.now(), { cache: 'no-store' }).then(r => {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        }).then(d => {
+          const L = (d && d.latest) ? d.latest : null;
+          const disp = (L && L.disp200 !== null && L.disp200 !== undefined && L.disp200 !== '') ? Number(L.disp200) : NaN;
+          const cls = (L && L.close !== null && L.close !== undefined && L.close !== '') ? Number(L.close) : NaN;
+          if (!Number.isFinite(disp)) throw new Error('missing disp200');
+          const dt = (d.meta && d.meta.latest_date) ? String(d.meta.latest_date) : '';
+          const diffDays = dt ? Math.floor((Date.now() - Date.parse(dt)) / 86400000) : 0;
+          const staleTag = diffDays >= 5 ? ' (지연 데이터 주의)' : '';
+          document.getElementById('maDate').textContent = '기준일: ' + (dt || '미확인') + staleTag + (Number.isFinite(cls) && cls > 0 ? ' · 종가 ' + cls.toLocaleString() : '');
           document.getElementById('maDispVal').textContent = (disp > 0 ? '+' : '') + disp.toFixed(2) + '%';
           document.getElementById('maDispMsg').textContent = disp < -5 ? '200일선 하향 이탈 (방어·분할 구간)' : disp < 0 ? '200일선 부근 시험대' : disp < 12 ? '건강한 상승 추세 유지' : '장기 평균 대비 과열 구간';
         }).catch(() => {
-          document.getElementById('maDate').textContent = '오프라인 샘플 기준';
-          document.getElementById('maDispVal').textContent = '-6.95%';
-          document.getElementById('maDispMsg').textContent = '200일선 아래 조정 구간 — 차트 탭에서 상세 확인';
+          document.getElementById('maDate').textContent = '데이터 일시 불러오기 실패';
+          document.getElementById('maDispVal').textContent = '미확인';
+          document.getElementById('maDispMsg').textContent = '실시간 200일선 데이터를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.';
         });
   })();
   </script>
