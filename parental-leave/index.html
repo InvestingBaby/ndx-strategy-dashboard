@@ -81,6 +81,16 @@ th { background:#0a0f16; color:var(--muted); font-size:12px; font-weight:700; }
   .v9-dd-sub{font-size:11px;color:#64748b;white-space:nowrap}
 
 </style>
+<style id="v10-5-sub-mobile">
+html, body { max-width: 100%; overflow-x: clip; }
+@media (max-width: 768px) {
+  .v9-nav-bar { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 8px !important; padding: 8px 10px !important; }
+  .v9-nav-bar::-webkit-scrollbar { display: none; }
+  .v9-nav-item { flex: 0 0 auto !important; }
+  .v9-nav-pill { white-space: nowrap !important; padding: 7px 12px !important; font-size: 12.5px !important; }
+}
+</style>
+  <meta property="og:image" content="https://investingbaby.com/assets/brand-mark.png" />
 </head>
 <body>
   <header class="v9-hdr">
@@ -188,7 +198,7 @@ th { background:#0a0f16; color:var(--muted); font-size:12px; font-weight:700; }
     function computeModel() {
       
           const w = Math.max(150, val('wage1')), m = Math.max(1, Math.min(18, val('months'))), is66 = val('is66') >= 1;
-          const caps66 = [250, 250, 300, 350, 400, 450];
+          const caps66 = [250, 250, 300, 350, 400, 450]; // 6+6 부모함께 특례는 부모 각자 통상임금 기준으로 별도 산정(본 계산은 1인 임금 기준 추정)
           let total = 0, first6 = 0;
           for (let i = 1; i <= m; i++) {
             let cap = i <= 3 ? 250 : (i <= 6 ? 200 : 160);
