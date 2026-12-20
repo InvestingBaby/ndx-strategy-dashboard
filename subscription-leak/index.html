@@ -81,6 +81,15 @@ th { background:#0a0f16; color:var(--muted); font-size:12px; font-weight:700; }
   .v9-dd-sub{font-size:11px;color:#64748b;white-space:nowrap}
 
 </style>
+<style id="v10-5-sub-mobile">
+html, body { max-width: 100%; overflow-x: clip; }
+@media (max-width: 768px) {
+  .v9-nav-bar { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 8px !important; padding: 8px 10px !important; }
+  .v9-nav-bar::-webkit-scrollbar { display: none; }
+  .v9-nav-item { flex: 0 0 auto !important; }
+  .v9-nav-pill { white-space: nowrap !important; padding: 7px 12px !important; font-size: 12.5px !important; }
+}
+</style>
 </head>
 <body>
   <header class="v9-hdr">
@@ -187,15 +196,16 @@ th { background:#0a0f16; color:var(--muted); font-size:12px; font-weight:700; }
     }
     function computeModel() {
       
-          const m = Math.max(1, val('ott') + val('cafe')), r = val('ret') / 100 / 12;
-          const fv10 = Math.round(m * ((Math.pow(1 + r, 120) - 1) / r));
-          const fv20 = Math.round(m * ((Math.pow(1 + r, 240) - 1) / r));
+          const m = Math.max(0, val('ott') + val('cafe')), r = val('ret') / 100 / 12;
+          const fv10 = Math.round(Math.abs(r) < 1e-12 ? (m * 120) : (m * ((Math.pow(1 + r, 120) - 1) / r)));
+          const fv20 = Math.round(Math.abs(r) < 1e-12 ? (m * 240) : (m * ((Math.pow(1 + r, 240) - 1) / r)));
           const yCost = m * 12;
+          const mult20 = m > 0 ? (fv20 / (m * 240)).toFixed(1) : '0.0';
           return {
             kpis: [
               { lbl: '월 누수 지출 합계', val: man(m), sub: `연간 ${man(yCost)} 현금 유출`, col: '#e05263' },
               { lbl: '10년 투자 시 예상자산', val: man(fv10), sub: `원금 ${man(m * 120)} · 연 ${val('ret')}% 복리`, col: '#7aa2d8' },
-              { lbl: '20년 투자 시 예상자산', val: man(fv20), sub: `원금 ${man(m * 240)}의 ${(fv20 / Math.max(1, m * 240)).toFixed(1)}배`, col: '#5eead4' },
+              { lbl: '20년 투자 시 예상자산', val: man(fv20), sub: `원금 ${man(m * 240)}의 ${mult20}배`, col: '#5eead4' },
               { lbl: '절반만 줄여도 20년 뒤', val: man(Math.round(fv20 / 2)), sub: '삶의 질 유지하며 절반 절감 시' },
             ],
             verdict: `매달 무심코 나가는 ${man(m)}을 연 ${val('ret')}%로 투자하면 10년 뒤 ${man(fv10)}, 20년 뒤 무려 ${man(fv20)}의 자산 격차로 돌아옵니다.`
