@@ -36,6 +36,7 @@
     footer { max-width:820px; margin:12px auto 24px; padding:0 16px; text-align:center; font-size:12px; color:var(--muted); }
   </style>
   <script src="/monetize_config.js" defer></script>
+  <meta property="og:image" content="https://investingbaby.com/assets/brand-mark.png" />
 </head>
 <body>
   <main class="wrap">
@@ -69,14 +70,27 @@
   </footer>
   <script>
         function runSchd() {
-          var init = Math.max(0, Number(document.getElementById('sInit').value) || 0) * 10000;
-          var yld = (Number(document.getElementById('sYield').value) || 3.6) / 100;
-          var grw = (Number(document.getElementById('sGrowth').value) || 8.0) / 100;
-          var yrs = Math.min(30, Math.max(1, Number(document.getElementById('sYears').value) || 10));
+          var rawInit = document.getElementById('sInit').value.trim();
+          var rawYld = document.getElementById('sYield').value.trim();
+          var rawGrw = document.getElementById('sGrowth').value.trim();
+          var rawYrs = document.getElementById('sYears').value.trim();
+          var out = document.getElementById('verdictOut');
+          if (rawInit === '' || rawYld === '' || rawGrw === '' || rawYrs === '') {
+            out.innerHTML = '<div style="padding:12px;border-radius:10px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.35);color:#fbbf24;font-size:13px;">모든 입력 칸에 숫자를 입력해 주세요. (0% 입력 가능)</div>';
+            return;
+          }
+          var init = Math.max(0, Number(rawInit)) * 10000;
+          var yld = Math.max(0, Number(rawYld)) / 100;
+          var grw = Number(rawGrw) / 100;
+          var yrs = Math.floor(Number(rawYrs));
+          if (!isFinite(init) || !isFinite(yld) || !isFinite(grw) || !isFinite(yrs) || yrs < 1 || yrs > 30) {
+            out.innerHTML = '<div style="padding:12px;border-radius:10px;background:rgba(244,63,94,0.12);border:1px solid rgba(244,63,94,0.35);color:#fb7185;font-size:13px;">투자 기간은 1~30년 사이의 숫자로 입력해 주세요.</div>';
+            return;
+          }
           var yr1NetMo = (init * yld * 0.85) / 12;
-          var yrNNetMo = (init * yld * Math.pow(1 + grw, yrs) * 0.85) / 12;
-          var yoc = yld * Math.pow(1 + grw, yrs) * 100;
-          document.getElementById('verdictOut').innerHTML =
+          var yrNNetMo = (init * yld * Math.pow(1 + grw, Math.max(0, yrs - 1)) * 0.85) / 12;
+          var yoc = yld * Math.pow(1 + grw, Math.max(0, yrs - 1)) * 100;
+          out.innerHTML =
             '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;">' +
               '<div class="kpi"><div class="k-lbl">1년 차 세후 월배당</div><div class="k-val">' + Math.round(yr1NetMo/10000).toLocaleString() + '만 원</div></div>' +
               '<div class="kpi"><div class="k-lbl">' + yrs + '년 차 세후 월배당</div><div class="k-val" style="color:#34d399;">' + Math.round(yrNNetMo/10000).toLocaleString() + '만 원</div></div>' +
