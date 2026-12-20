@@ -1581,6 +1581,94 @@ html.light .ib-tv-chart-foot { background: #f8fafc; border-color: #bae6fd; }
 .ib-tv-chart-foot a:hover { text-decoration: underline; }
 html.light .ib-tv-chart-foot a { color: #0284c7; }
 
+
+/* v10.8 Hero Signal Overlay Card (S&P500/NDX + Fear&Greed + 52W DD + Composite Temp) */
+.v10-sig-card {
+  margin-top: 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 20px 14px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+.v10-sig-card::before {
+  content: "";
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, #10b981, #38bdf8, #818cf8, #f43f5e);
+  opacity: 0.85;
+}
+.v10-sig-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap; margin-bottom: 12px;
+}
+.v10-sig-verdict {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap;
+  padding: 11px 14px; border-radius: 12px;
+  background: var(--panel2); border: 1px solid var(--line2);
+  margin-bottom: 12px;
+}
+.v10-sig-verdict-left {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+.v10-sig-light {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 11px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 800; letter-spacing: -0.2px;
+  white-space: nowrap;
+}
+.v10-sig-light i {
+  width: 8px; height: 8px; border-radius: 50%; display: inline-block;
+  box-shadow: 0 0 8px currentColor;
+}
+.v10-sig-light.buy-strong { background: rgba(16,185,129,0.16); color: #34d399; border: 1px solid rgba(16,185,129,0.45); }
+.v10-sig-light.buy-zone   { background: rgba(56,189,248,0.16); color: #38bdf8; border: 1px solid rgba(56,189,248,0.45); }
+.v10-sig-light.neutral    { background: rgba(148,163,184,0.15); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.35); }
+.v10-sig-light.caution    { background: rgba(245,158,11,0.16); color: #fbbf24; border: 1px solid rgba(245,158,11,0.45); }
+.v10-sig-light.overheat   { background: rgba(244,63,94,0.16);  color: #fb7185; border: 1px solid rgba(244,63,94,0.45); }
+html.light .v10-sig-light.neutral { color: #334155; }
+.v10-sig-headline {
+  font-size: 13.5px; font-weight: 700; color: var(--text);
+}
+.v10-sig-pills {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  font-size: 12px; color: var(--muted);
+}
+.v10-sig-pill {
+  background: var(--panel); border: 1px solid var(--line);
+  padding: 3px 9px; border-radius: 8px; font-weight: 600;
+}
+.v10-sig-pill b { color: var(--text); }
+.v10-sig-toggles {
+  display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.v10-sig-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 10px; border-radius: 999px;
+  border: 1px solid var(--line2); background: var(--panel2);
+  color: var(--muted); font-size: 12px; font-weight: 600;
+  cursor: pointer; user-select: none; transition: all .15s ease;
+  font-family: inherit;
+}
+.v10-sig-chip.on {
+  border-color: var(--accent); color: var(--text);
+  background: color-mix(in srgb, var(--accent) 14%, var(--panel2));
+}
+.v10-sig-dot {
+  width: 7px; height: 7px; border-radius: 50%; display: inline-block;
+}
+.v10-sig-foot {
+  margin-top: 8px; display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted);
+}
+@media (max-width: 640px) {
+  .v10-sig-card { padding: 14px 12px 12px; }
+  .v10-sig-verdict { padding: 10px 11px; }
+}
+
 </style>
   <meta name="description" content="오늘의 미국증시온도(공포탐욕·200일선 이격도)와 미국주식 양도세·월배당·ISA 절세 계산기를 무료로 제공하는 재테크베이비 투자 허브입니다." />
   <meta property="og:type" content="website" />
@@ -1941,6 +2029,57 @@ html, body { max-width: 100%; overflow-x: clip; }
             <div class="chips g5 num" id="gTempChips"></div>
             <div class="v9-card-foot">공신력 5대 지표 종합 · 항목에 마우스를 올리면 설명 표시</div>
           </div>
+        </div>
+      </div>
+
+
+      <!-- 2.5 HERO SIGNAL OVERLAY: S&P 500 / NDX × 공포탐욕 · 52주 낙폭 · 종합온도 통합 판독 차트 -->
+      <div class="v10-sig-card" id="v10SignalCard">
+        <div class="v10-sig-head">
+          <div>
+            <h2 class="v9-sec-title">
+              <span class="v9-ico-box sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
+              <span>지금 사도 될까? · 지수 × 공탐·낙폭·온도 오버레이</span>
+            </h2>
+            <p class="sec-sub" style="margin-top:3px;"><span id="sigSpxBadge" style="display:none"></span>위 3대 게이지(공포탐욕 · 52주 낙폭 · 종합온도)를 주가 차트에 겹쳐 과거 저점·과열 구간과 지금 위치를 바로 비교합니다.</p>
+          </div>
+          <div class="v10-chart-controls">
+            <div class="v10-seg" id="sigIdx">
+              <button type="button" class="on" data-sidx="spx">S&amp;P 500</button>
+              <button type="button" data-sidx="ndx">나스닥100</button>
+            </div>
+            <div class="v10-seg" id="sigRange">
+              <button type="button" data-srg="126">6M</button>
+              <button type="button" class="on" data-srg="252">1Y</button>
+              <button type="button" data-srg="756">3Y</button>
+              <button type="button" data-srg="1260">5Y</button>
+            </div>
+            <a class="ib-tv-hdr-btn" href="https://www.tradingview.com/?aff_id=1178037&source=investingbaby" target="_blank" rel="noopener sponsored nofollow" onclick="try{if(typeof gtag==='function')gtag('event','affiliate_click',{partner:'tradingview',slot:'home_signal_overlay_header'});}catch(e){}" title="TradingView 공식 파트너 링크 (첫 결제 $15 할인 · 제휴 링크)"><svg width="15" height="10" viewBox="0 0 36 28" fill="currentColor" aria-hidden="true" style="flex-shrink:0"><path d="M14 22H7V11H0V4h14v18zM28 22h-8l7.5-18h8L28 22z"/><circle cx="20" cy="8" r="4"/></svg><span>TradingView</span><span class="tv-disc">$15 할인 ↗</span><span class="tv-ad">제휴</span></a>
+          </div>
+        </div>
+
+        <div class="v10-sig-verdict" id="v10SigVerdict">
+          <div class="v10-sig-verdict-left">
+            <span class="v10-sig-light neutral" id="sigLightBadge"><i></i>판독 계산 중</span>
+            <span class="v10-sig-headline" id="sigHeadline">3대 지표를 주가 흐름과 결합해 현재 구간을 분석하고 있습니다.</span>
+          </div>
+          <div class="v10-sig-pills num" id="sigMetricPills"></div>
+        </div>
+
+        <div class="v10-sig-toggles" id="sigToggles">
+          <button type="button" class="v10-sig-chip on" data-ov="zone"><span class="v10-sig-dot" style="background:#10b981"></span>공탐 매수·과열 배경음영</button>
+          <button type="button" class="v10-sig-chip on" data-ov="markers"><span class="v10-sig-dot" style="background:#38bdf8"></span>과거 저점·과열 시그널 점</button>
+          <button type="button" class="v10-sig-chip on" data-ov="ma200"><span class="v10-sig-dot" style="background:#f59e0b"></span>200일선</button>
+          <button type="button" class="v10-sig-chip on" data-ov="fg"><span class="v10-sig-dot" style="background:#38bdf8"></span>공포탐욕 곡선</button>
+          <button type="button" class="v10-sig-chip on" data-ov="temp"><span class="v10-sig-dot" style="background:#a78bfa"></span>종합온도 곡선</button>
+          <button type="button" class="v10-sig-chip on" data-ov="dd"><span class="v10-sig-dot" style="background:#f43f5e"></span>52주 낙폭(%)</button>
+        </div>
+
+        <div id="v10SignalOverlayChart" class="chart-box" style="height:375px;"></div>
+
+        <div class="v10-sig-foot">
+          <span>🟢 초록 음영: 공포탐욕 ≤ 25(극공포·저점 검토) · 🔴 붉은 음영: 공포탐욕 ≥ 75(극탐욕·과열 주의) · 마우스를 올리면 해당일 3대 지표 동시 표시</span>
+          <span>과거 실제 데이터 기반 구간 판독이며, 최종 투자 판단과 책임은 본인에게 있습니다.</span>
         </div>
       </div>
 
@@ -6728,6 +6867,353 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
     }
   };
 
+
+  // 4.5) v10.8 Hero Signal Overlay Chart (S&P500/NDX Price + 200MA + Fear&Greed Zone + 52W DD + Composite Temp)
+  const SIG = {
+    idx: 'spx',
+    range: 252,
+    ov: { zone: true, markers: true, ma200: true, fg: true, temp: true, dd: true },
+  };
+
+  function calcPercentileSeries(arr, invert) {
+    const valid = arr.filter(v => v != null && isFinite(v)).slice().sort((a, b) => a - b);
+    if (!valid.length) return arr.map(() => null);
+    return arr.map(v => {
+      if (v == null || !isFinite(v)) return null;
+      let lo = 0, hi = valid.length;
+      while (lo < hi) {
+        const mid = (lo + hi) >> 1;
+        if (valid[mid] <= v) lo = mid + 1; else hi = mid;
+      }
+      const p = (lo / valid.length) * 100;
+      return Number((invert ? (100 - p) : p).toFixed(1));
+    });
+  }
+
+  function renderV10SignalOverlay() {
+    const el = document.getElementById('v10SignalOverlayChart');
+    if (!el || typeof echarts === 'undefined') return;
+    const D = getMarketData();
+    if (!D) return;
+
+    const hasRealSpx = Array.isArray(D.spx_series) && D.spx_series.length >= 20;
+    const sigBadge = document.getElementById('sigSpxBadge');
+    if (sigBadge) {
+      if (SIG.idx === 'spx' && !hasRealSpx) {
+        sigBadge.style.display = 'inline-block';
+        sigBadge.style.marginRight = '8px';
+        sigBadge.style.padding = '1px 7px';
+        sigBadge.style.borderRadius = '999px';
+        sigBadge.style.fontSize = '10.5px';
+        sigBadge.style.fontWeight = '700';
+        sigBadge.style.background = 'rgba(245,158,11,0.16)';
+        sigBadge.style.color = '#fbbf24';
+        sigBadge.style.border = '1px solid rgba(245,158,11,0.35)';
+        sigBadge.textContent = 'S&P 500 실데이터 첫 갱신 대기(임시 환산)';
+      } else {
+        sigBadge.style.display = 'none';
+        sigBadge.textContent = '';
+      }
+    }
+
+    const base = getIndexSeries(D, SIG.idx);
+    if (!base.length) return;
+
+    // Build date-indexed macro/sentiment lookup from D.series (real 5Y daily fg/rsi/vix/pcr/d200)
+    const ndxAll = Array.isArray(D.series) ? D.series : [];
+    const rsiP = calcPercentileSeries(ndxAll.map(r => r.rsi), false);
+    const d200P = calcPercentileSeries(ndxAll.map(r => r.d200), false);
+    const fgP = calcPercentileSeries(ndxAll.map(r => r.fg), false);
+    const vixP = calcPercentileSeries(ndxAll.map(r => r.vix), true);
+    const pcrP = calcPercentileSeries(ndxAll.map(r => r.pcr), true);
+
+    const macroByDate = new Map();
+    for (let i = 0; i < ndxAll.length; i++) {
+      const r = ndxAll[i];
+      const parts = [rsiP[i], d200P[i], fgP[i], vixP[i], pcrP[i]].filter(v => v != null);
+      const tempVal = parts.length ? Number((parts.reduce((a, b) => a + b, 0) / parts.length).toFixed(1)) : null;
+      macroByDate.set(r.d, {
+        fg: r.fg != null ? Number(r.fg) : null,
+        temp: tempVal,
+        vix: r.vix != null ? Number(r.vix) : null,
+      });
+    }
+
+    // Compute rolling 252-day (52W) drawdown & 200MA directly on the selected index
+    const closesAll = base.map(r => Number(r.c));
+    const highsAll = base.map(r => Number(r.h || r.c));
+    const ma200All = calcSMA(closesAll, 200);
+    const dd52All = base.map((r, i) => {
+      if (r.dd52 != null && isFinite(Number(r.dd52))) return Number(Number(r.dd52).toFixed(2));
+      const start = Math.max(0, i - 251);
+      let pk = 0;
+      for (let j = start; j <= i; j++) if (highsAll[j] > pk) pk = highsAll[j];
+      return pk > 0 ? Number((((closesAll[i] / pk) - 1) * 100).toFixed(2)) : 0;
+    });
+
+    const total = base.length;
+    const startIdx = Math.max(0, total - SIG.range);
+    const slice = base.slice(startIdx);
+    const dates = slice.map(r => r.d);
+    const prices = slice.map(r => Number(r.c));
+    const ma200 = ma200All.slice(startIdx);
+    const dd52 = dd52All.slice(startIdx);
+    const fgs = slice.map(r => { const m = macroByDate.get(r.d); return m ? m.fg : null; });
+    const temps = slice.map(r => { const m = macroByDate.get(r.d); return m ? m.temp : null; });
+
+    // Latest snapshot for the 1-line "지금 사도 될까?" signal bar
+    const lastIdx = slice.length - 1;
+    const curPrice = prices[lastIdx];
+    const curMa200 = ma200[lastIdx];
+    const curFg = (D.latest && D.latest.fg != null) ? Number(D.latest.fg) : fgs[lastIdx];
+    const curDd = dd52[lastIdx];
+    const curTemp = (D.v10_temperature && D.v10_temperature.score != null)
+      ? Number(D.v10_temperature.score)
+      : ((D.temperature && D.temperature.score != null) ? Number(D.temperature.score) : temps[lastIdx]);
+    const disp200 = (curMa200 && curPrice) ? Number((((curPrice / curMa200) - 1) * 100).toFixed(2)) : null;
+
+    // Composite signal classification (objective historical zone reading)
+    const fgNum = curFg != null ? curFg : 50;
+    const tempNum = curTemp != null ? curTemp : 50;
+    const ddNum = curDd != null ? curDd : 0;
+    let lightCls = 'neutral', lightTxt = '중립 · 분할 적립 유지', headTxt = '공포·과열 모두 치우치지 않은 중립 구간입니다. 정해진 적립 비중을 유지하며 방향성을 확인하세요.';
+    if (fgNum <= 25 || (fgNum <= 35 && ddNum <= -12) || tempNum <= 25) {
+      lightCls = 'buy-strong';
+      lightTxt = '적극 분할매수 검토 구간';
+      headTxt = '공포탐욕·낙폭·종합온도가 모두 역사적 저평가(냉각) 영역에 들어왔습니다. 분할 매수 비중 확대를 검토할 자리입니다.';
+    } else if (fgNum <= 42 || ddNum <= -8 || tempNum <= 40) {
+      lightCls = 'buy-zone';
+      lightTxt = '분할매수 관심 구간';
+      headTxt = '투자심리가 공포권이거나 고점 대비 조정이 진행된 구간입니다. 한 번에 진입하기보다 단계적 분할 매수가 유리합니다.';
+    } else if (fgNum >= 75 || tempNum >= 78) {
+      lightCls = 'overheat';
+      lightTxt = '과열 · 리스크 점검 구간';
+      headTxt = '탐욕 심리와 종합온도가 과열권에 도달했습니다. 추격 매수보다 현금 비중 점검과 분할 리밸런싱을 우선하세요.';
+    } else if (fgNum >= 62 || tempNum >= 65) {
+      lightCls = 'caution';
+      lightTxt = '추격매수 주의 구간';
+      headTxt = '단기 상승 탄력이 높아진 구간입니다. 신규 진입은 눌림목 확인 후 분할 접근이 안정적입니다.';
+    }
+
+    const lb = document.getElementById('sigLightBadge');
+    const hl = document.getElementById('sigHeadline');
+    const mp = document.getElementById('sigMetricPills');
+    if (lb) { lb.className = 'v10-sig-light ' + lightCls; lb.innerHTML = '<i></i>' + lightTxt; }
+    if (hl) hl.textContent = headTxt;
+    if (mp) {
+      const idxLabel = SIG.idx === 'spx' ? 'S&P 500' : '나스닥100';
+      mp.innerHTML =
+        `<span class="v10-sig-pill">${idxLabel} <b>${curPrice != null ? curPrice.toLocaleString('en-US', {maximumFractionDigits:2}) : '-'}</b></span>` +
+        `<span class="v10-sig-pill">공탐 <b style="color:${fgNum<=40?'#38bdf8':fgNum>=65?'#fb7185':'var(--text)'}">${curFg != null ? curFg.toFixed(1) : '-'}</b></span>` +
+        `<span class="v10-sig-pill">52주 낙폭 <b style="color:${ddNum<=-10?'#34d399':'#fb7185'}">${ddNum != null ? ddNum.toFixed(1)+'%' : '-'}</b></span>` +
+        `<span class="v10-sig-pill">종합온도 <b style="color:#a78bfa">${curTemp != null ? curTemp.toFixed(1)+'점' : '-'}</b></span>` +
+        (disp200 != null ? `<span class="v10-sig-pill">200일선 <b>${disp200>=0?'+':''}${disp200}%</b></span>` : '');
+    }
+
+    // Build Fear/Greed background heat zones (contiguous markArea ranges)
+    const zoneAreas = [];
+    if (SIG.ov.zone) {
+      let curType = null, segStart = null;
+      const pushSeg = (type, sIdx, eIdx) => {
+        const color = type === 'fear' ? 'rgba(16,185,129,0.16)' : 'rgba(244,63,94,0.13)';
+        zoneAreas.push([
+          { xAxis: dates[sIdx], itemStyle: { color } },
+          { xAxis: dates[eIdx] }
+        ]);
+      };
+      for (let i = 0; i < slice.length; i++) {
+        const fv = fgs[i];
+        const t = (fv != null && fv <= 25) ? 'fear' : ((fv != null && fv >= 75) ? 'greed' : null);
+        if (t !== curType) {
+          if (curType) pushSeg(curType, segStart, i - 1);
+          curType = t; segStart = i;
+        }
+      }
+      if (curType) pushSeg(curType, segStart, slice.length - 1);
+    }
+
+    // Build clean Buy-Zone & Overheat signal dots (spaced >= 18 trading days to avoid clutter)
+    const buyPts = [], hotPts = [];
+    if (SIG.ov.markers) {
+      let lastBuy = -99, lastHot = -99;
+      for (let i = 0; i < slice.length; i++) {
+        const fv = fgs[i], tv = temps[i], dv = dd52[i];
+        if (fv != null && (fv <= 25 || (fv <= 33 && dv <= -10)) && (i - lastBuy) >= 18) {
+          buyPts.push({ value: [dates[i], prices[i]], fg: fv, dd: dv, temp: tv });
+          lastBuy = i;
+        } else if (fv != null && fv >= 75 && (tv == null || tv >= 68) && (i - lastHot) >= 18) {
+          hotPts.push({ value: [dates[i], prices[i]], fg: fv, dd: dv, temp: tv });
+          lastHot = i;
+        }
+      }
+    }
+
+    const isLight = document.documentElement.classList.contains('light');
+    const txtColor = isLight ? '#475569' : '#94a3b8';
+    const gridColor = isLight ? 'rgba(15,23,42,0.08)' : 'rgba(148,163,184,0.12)';
+    const idxTitle = SIG.idx === 'spx' ? 'S&P 500' : '나스닥100';
+
+    let ins = echarts.getInstanceByDom(el);
+    if (!ins) ins = echarts.init(el);
+
+    const seriesList = [
+      {
+        name: idxTitle,
+        type: 'line',
+        xAxisIndex: 0, yAxisIndex: 0,
+        data: prices,
+        showSymbol: false,
+        smooth: 0.15,
+        lineStyle: { width: 2.2, color: isLight ? '#0284c7' : '#38bdf8' },
+        areaStyle: {
+          color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+            { offset: 0, color: isLight ? 'rgba(2,132,199,0.18)' : 'rgba(56,189,248,0.18)' },
+            { offset: 1, color: 'rgba(56,189,248,0.01)' }
+          ])
+        },
+        markArea: zoneAreas.length ? { silent: true, data: zoneAreas } : undefined,
+        z: 4
+      }
+    ];
+
+    if (SIG.ov.ma200) {
+      seriesList.push({
+        name: '200일선',
+        type: 'line',
+        xAxisIndex: 0, yAxisIndex: 0,
+        data: ma200,
+        showSymbol: false,
+        lineStyle: { width: 1.5, type: 'dashed', color: '#f59e0b' },
+        z: 3
+      });
+    }
+
+    if (SIG.ov.markers && buyPts.length) {
+      seriesList.push({
+        name: '저점 매수 시그널',
+        type: 'scatter',
+        xAxisIndex: 0, yAxisIndex: 0,
+        data: buyPts,
+        symbol: 'circle',
+        symbolSize: 8,
+        itemStyle: { color: '#10b981', borderColor: '#ecfdf5', borderWidth: 1.5 },
+        z: 6
+      });
+    }
+    if (SIG.ov.markers && hotPts.length) {
+      seriesList.push({
+        name: '과열 주의 시그널',
+        type: 'scatter',
+        xAxisIndex: 0, yAxisIndex: 0,
+        data: hotPts,
+        symbol: 'triangle',
+        symbolSize: 8,
+        itemStyle: { color: '#f43f5e', borderColor: '#fff1f2', borderWidth: 1.2 },
+        z: 6
+      });
+    }
+
+    if (SIG.ov.fg) {
+      seriesList.push({
+        name: '공포탐욕(0~100)',
+        type: 'line',
+        xAxisIndex: 1, yAxisIndex: 1,
+        data: fgs,
+        showSymbol: false,
+        smooth: 0.2,
+        lineStyle: { width: 1.7, color: '#38bdf8' },
+        z: 4
+      });
+    }
+    if (SIG.ov.temp) {
+      seriesList.push({
+        name: '종합온도(0~100)',
+        type: 'line',
+        xAxisIndex: 1, yAxisIndex: 1,
+        data: temps,
+        showSymbol: false,
+        smooth: 0.2,
+        lineStyle: { width: 1.7, color: '#a78bfa' },
+        z: 5
+      });
+    }
+    if (SIG.ov.dd) {
+      seriesList.push({
+        name: '52주 낙폭(%)',
+        type: 'line',
+        xAxisIndex: 1, yAxisIndex: 2,
+        data: dd52,
+        showSymbol: false,
+        lineStyle: { width: 1.3, color: '#f43f5e' },
+        areaStyle: { color: 'rgba(244,63,94,0.16)' },
+        z: 2
+      });
+    }
+
+    ins.setOption({
+      animationDuration: 320,
+      axisPointer: { link: [{ xAxisIndex: 'all' }] },
+      tooltip: {
+        trigger: 'axis',
+        backgroundColor: isLight ? 'rgba(255,255,255,0.96)' : 'rgba(15,23,42,0.96)',
+        borderColor: isLight ? '#cbd5e1' : '#334155',
+        textStyle: { color: isLight ? '#0f172a' : '#f1f5f9', fontSize: 12 },
+        formatter: function(params) {
+          if (!params || !params.length) return '';
+          const i = params[0].dataIndex;
+          const d = dates[i] || '';
+          const p = prices[i];
+          const m2 = ma200[i];
+          const fv = fgs[i];
+          const tv = temps[i];
+          const dv = dd52[i];
+          const zoneTxt = fv == null ? '' : (fv <= 25 ? ' <b style="color:#34d399">[극공포·매수권]</b>' : fv >= 75 ? ' <b style="color:#fb7185">[극탐욕·과열권]</b>' : fv <= 45 ? ' [공포]' : fv >= 55 ? ' [탐욕]' : ' [중립]');
+          return `<div style="min-width:175px;line-height:1.65;">
+            <div style="font-weight:800;margin-bottom:4px;border-bottom:1px solid rgba(148,163,184,0.2);padding-bottom:3px;">${d}${zoneTxt}</div>
+            <div>${idxTitle}: <b>${p != null ? p.toLocaleString('en-US', {maximumFractionDigits:2}) : '-'}</b>${m2 != null ? ` <span style="opacity:.75">(200일선 ${m2.toLocaleString('en-US',{maximumFractionDigits:0})})</span>` : ''}</div>
+            <div>공포탐욕: <b style="color:#38bdf8">${fv != null ? fv.toFixed(1) : '-'}</b> · 종합온도: <b style="color:#a78bfa">${tv != null ? tv.toFixed(1)+'점' : '-'}</b></div>
+            <div>52주 고점 대비 낙폭: <b style="color:#fb7185">${dv != null ? dv.toFixed(2)+'%' : '-'}</b></div>
+          </div>`;
+        }
+      },
+      grid: [
+        { left: 54, right: 48, top: 14, height: '56%' },
+        { left: 54, right: 48, top: '72%', height: '21%' }
+      ],
+      xAxis: [
+        {
+          type: 'category', data: dates, gridIndex: 0, boundaryGap: false,
+          axisLine: { lineStyle: { color: gridColor } },
+          axisLabel: { show: false }, axisTick: { show: false }
+        },
+        {
+          type: 'category', data: dates, gridIndex: 1, boundaryGap: false,
+          axisLine: { lineStyle: { color: gridColor } },
+          axisLabel: { color: txtColor, fontSize: 10.5 }
+        }
+      ],
+      yAxis: [
+        {
+          type: 'value', gridIndex: 0, scale: true,
+          splitLine: { lineStyle: { color: gridColor } },
+          axisLabel: { color: txtColor, fontSize: 10.5 }
+        },
+        {
+          type: 'value', gridIndex: 1, min: 0, max: 100, interval: 50,
+          splitLine: { lineStyle: { color: gridColor } },
+          axisLabel: { color: txtColor, fontSize: 10 }
+        },
+        {
+          type: 'value', gridIndex: 1, max: 0, min: function(v) { return Math.min(-15, Math.floor(v.min / 5) * 5); },
+          splitLine: { show: false },
+          axisLabel: { color: '#fb7185', fontSize: 10, formatter: '{value}%' }
+        }
+      ],
+      series: seriesList
+    }, true);
+  }
+  window.renderV10SignalOverlay = renderV10SignalOverlay;
+
   // Wire controls & boot
   function bindV10Controls() {
     document.querySelectorAll('#segIdx button').forEach(b => b.addEventListener('click', () => {
@@ -6754,6 +7240,21 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
       document.querySelectorAll('#v10ModalRange button').forEach(x => x.classList.remove('on'));
       b.classList.add('on'); V10.modalRange = Number(b.dataset.mr); renderV10ModalChart();
     }));
+    // Wire v10.8 Hero Signal Overlay controls
+    document.querySelectorAll('#sigIdx button').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#sigIdx button').forEach(x => x.classList.remove('on'));
+      b.classList.add('on'); SIG.idx = b.dataset.sidx; renderV10SignalOverlay();
+    }));
+    document.querySelectorAll('#sigRange button').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#sigRange button').forEach(x => x.classList.remove('on'));
+      b.classList.add('on'); SIG.range = Number(b.dataset.srg); renderV10SignalOverlay();
+    }));
+    document.querySelectorAll('#sigToggles button').forEach(b => b.addEventListener('click', () => {
+      const k = b.dataset.ov;
+      SIG.ov[k] = !SIG.ov[k];
+      b.classList.toggle('on', SIG.ov[k]);
+      renderV10SignalOverlay();
+    }));
     // Ensure tab-etf renders chart when clicked
     document.querySelectorAll('[data-v9tab="tab-etf"]').forEach(b => b.addEventListener('click', () => {
       setTimeout(window.renderV10EtfCompare, 80);
@@ -6769,8 +7270,15 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
         x.classList.toggle('on', x.dataset.idx === 'ndx');
       });
     }
+    if (!hasRealSpx && SIG.idx === 'spx') {
+      SIG.idx = 'ndx';
+      document.querySelectorAll('#sigIdx button').forEach(x => {
+        x.classList.toggle('on', x.dataset.sidx === 'ndx');
+      });
+    }
     renderV10M7(D);
     renderV10GaugesOverride(D);
+    renderV10SignalOverlay();
     renderV10Snapshots(D);
     renderV10TechChart();
     renderV10MacroPanels(D);
