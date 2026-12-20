@@ -205,9 +205,10 @@ html, body { max-width: 100%; overflow-x: clip; }
           const netGain = finalKrw - krw;
           const fxImpact = Math.round(krw * (1 + sr) * fxR);
           const fee95 = Math.round(krw * 10000 * 0.0005 * 2); // 95% 우대 왕복
+          const netReturnAfterFxFee = ((finalKrw * 10000 - fee95) / (krw * 10000) - 1) * 100;
           return {
             kpis: [
-              { lbl: '원화 최종 수익률', val: `${totalR >= 0 ? '+' : ''}${(totalR * 100).toFixed(2)}%`, sub: `최종 평가액 ${man(finalKrw)}`, col: totalR >= 0 ? '#5eead4' : '#e05263' },
+              { lbl: '원화 최종 수익률', val: `${totalR >= 0 ? '+' : ''}${(totalR * 100).toFixed(2)}%`, sub: `환전비 차감 후 ${netReturnAfterFxFee >= 0 ? '+' : ''}${netReturnAfterFxFee.toFixed(2)}% · 평가액 ${man(finalKrw)}`, col: totalR >= 0 ? '#5eead4' : '#e05263' },
               { lbl: '환율 변동 영향 (환차손익)', val: `${fxImpact >= 0 ? '+' : ''}${man(fxImpact)}`, sub: `환율 ${fb}원 → ${fs}원 (${(fxR * 100).toFixed(2)}%)`, col: fxImpact >= 0 ? '#5eead4' : '#e05263' },
               { lbl: '원화 순손익', val: `${netGain >= 0 ? '+' : ''}${man(netGain)}`, sub: `주가 수익만 기준 ${man(Math.round(krw * sr))}` },
               { lbl: '왕복 환전비용 (95% 우대)', val: won(fee95), sub: '우대 미적용(1%) 시 ' + won(fee95 * 20) },
