@@ -235,7 +235,7 @@ window.ibTrack = function(eventName, params) {
         var wrap = document.createElement("section");
         wrap.id = "ibResultPromoWrap";
         wrap.setAttribute("aria-label", "추천 도구 안내");
-        wrap.style.cssText = "margin:40px auto 24px;padding:18px 20px;min-height:112px;background:linear-gradient(135deg,#0f172a 0%,#131e33 100%);border:1px solid rgba(56,189,248,0.22);border-radius:16px;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;";
+        wrap.style.cssText = "margin:32px auto 24px;padding:18px 20px;min-height:120px;background:linear-gradient(135deg,#0f172a 0%,#131e33 100%);border:1px solid rgba(56,189,248,0.22);border-radius:16px;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;";
 
         if (useAdsense) {
           wrap.innerHTML =
@@ -280,7 +280,7 @@ window.ibTrack = function(eventName, params) {
             var wrap2 = document.createElement("section");
             wrap2.id = "ibSecondaryPromoWrap";
             wrap2.setAttribute("aria-label", "추가 참고 도구");
-            wrap2.style.cssText = "margin:24px auto 20px;padding:16px 20px;min-height:104px;background:linear-gradient(135deg,#0e1627 0%,#141f35 100%);border:1px solid rgba(148,163,184,0.2);border-radius:16px;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;";
+            wrap2.style.cssText = "margin:28px auto 24px;padding:16px 20px;min-height:120px;background:linear-gradient(135deg,#0e1627 0%,#141f35 100%);border:1px solid rgba(148,163,184,0.2);border-radius:16px;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;";
 
             if (useAdsense && ads.slots.footer) {
               wrap2.innerHTML =
@@ -638,6 +638,7 @@ window.ibTrack = function(eventName, params) {
 (function() {
   try {
     if (window.__ibTopBtnBooted) return;
+    if (typeof navigator !== "undefined" && /SamsungBrowser/i.test(navigator.userAgent || "")) return;
     window.__ibTopBtnBooted = true;
     function mountTopBtn() {
       if (document.getElementById("ibScrollTopBtn")) return;
@@ -769,6 +770,8 @@ window.ibTrack = function(eventName, params) {
       "dividend-calc": { path: "/dividend-calc/schd/", title: "SCHD 배당성장 월배당 시뮬레이터", desc: "배당성장률을 반영한 10년 뒤 세후 월배당을 이어서 확인하세요." },
       "dividend-calc/schd": { path: "/financial-income-tax/", title: "금융소득 종합과세 2,000만 원 계산기", desc: "배당이 커질수록 건보료·종합과세 구간을 미리 점검해 두세요." },
       "drip-compound": { path: "/dividend-calc/schd/", title: "SCHD 배당성장 월배당 시뮬레이터", desc: "대표 배당성장 ETF 기준 세후 현금흐름을 바로 비교해 보세요." },
+      "portfolio-backtest": { path: "/etf-compare/", title: "QQQ · QQQM · 국내 ETF 총보수 비교", desc: "포트폴리오 구성 후 실제 ETF 보수와 계좌별 세후 차이를 확인하세요." },
+      "nasdaq-backtest": { path: "/nasdaq-200ma/", title: "나스닥100 200일선 이격도 가이드", desc: "백테스트 구간과 함께 현재 200일선 추세 위치를 교차 점검하세요." },
       "etf-compare": { path: "/etf-compare/qqq-vs-qqqm/", title: "QQQ vs QQQM 장기 보수 비교", desc: "실제 투자 기간 기준 보수 절감액을 숫자로 확인하세요." },
       "etf-compare/qqq-vs-qqqm": { path: "/us-stock-fx-return/", title: "미국주식 환율·환차손익 계산기", desc: "환율 변동과 환전 비용이 실질 수익률에 미치는 영향을 점검하세요." },
       "isa-pension": { path: "/tax-account-order/", title: "절세계좌 납입 순서 추천기", desc: "연금저축·IRP·ISA 최적 납입 우선순위를 바로 계산하세요." },
@@ -841,7 +844,9 @@ window.ibTrack = function(eventName, params) {
       "노후": ["은퇴", "국민연금", "퇴직금", "IRP", "연금저축"],
       "퇴사": ["실업급여", "퇴직금", "이직", "IRP"],
       "아기": ["육아휴직", "자녀", "증여"],
-      "물타기": ["평단가", "추가매수", "레버리지"]
+      "물타기": ["평단가", "추가매수", "레버리지"],
+      "백테스트": ["나스닥", "포트폴리오", "과거", "MDD", "CAGR"],
+      "포트폴리오": ["백테스트", "QQQ", "SCHD", "자산배분", "MDD"]
     };
 
     function mountPhase5UI() {
@@ -977,6 +982,273 @@ window.ibTrack = function(eventName, params) {
       document.addEventListener("DOMContentLoaded", mountPhase5UI);
     } else {
       mountPhase5UI();
+    }
+  } catch (_e) {}
+})();
+
+// ==============================================================================
+// 10) Top 10 UX & Growth Module (inputmode=decimal + KRW hint + URL share + PNG card + 390px compact + 2026 trust badge)
+// ==============================================================================
+(function() {
+  try {
+    if (window.__ibTop10UxBooted) return;
+    window.__ibTop10UxBooted = true;
+
+    var rawPath = (window.location.pathname || "/").replace(/index\.html$/i, "");
+    if (!rawPath.endsWith("/")) rawPath += "/";
+    var slug = rawPath.replace(/^\/|\/$/g, "");
+    if (!slug || slug === "links" || slug === "about" || slug === "privacy.html" || slug === "calculators") return;
+
+    var PNG_ENABLED_SLUGS = {
+      "us-stock-fx-return": 1,
+      "capital-gains-tax": 1,
+      "isa-pension": 1,
+      "dividend-calc/schd": 1,
+      "stress-dsr-calc": 1,
+      "portfolio-backtest": 1
+    };
+
+    function formatKoreanAmount(num, isManUnit) {
+      if (!Number.isFinite(num) || num === 0) return "";
+      var sign = num < 0 ? "-" : "";
+      var abs = Math.abs(num);
+      var won = isManUnit ? Math.round(abs * 10000) : Math.round(abs);
+      if (won >= 100000000) {
+        var eok = Math.floor(won / 100000000);
+        var man = Math.round((won % 100000000) / 10000);
+        return sign + eok.toLocaleString("ko-KR") + "억" + (man ? " " + man.toLocaleString("ko-KR") + "만 원" : " 원");
+      }
+      if (won >= 10000) {
+        return sign + Math.round(won / 10000).toLocaleString("ko-KR") + "만 원";
+      }
+      return sign + won.toLocaleString("ko-KR") + "원";
+    }
+
+    function showMiniToast(msg) {
+      var prev = document.getElementById("ibMiniToast");
+      if (prev) prev.remove();
+      var t = document.createElement("div");
+      t.id = "ibMiniToast";
+      t.textContent = msg;
+      t.style.cssText = "position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:9999;background:#0f172a;color:#f8fafc;border:1px solid rgba(56,189,248,0.55);padding:9px 16px;border-radius:999px;font-size:12.5px;font-weight:700;box-shadow:0 10px 28px rgba(0,0,0,0.5);white-space:nowrap;";
+      document.body.appendChild(t);
+      setTimeout(function() { if (t.parentNode) t.remove(); }, 2200);
+    }
+
+    function downloadSummaryPng() {
+      try {
+        var canvas = document.createElement("canvas");
+        canvas.width = 1080;
+        canvas.height = 620;
+        var ctx = canvas.getContext("2d");
+        if (!ctx) { showMiniToast("이 브라우저에서는 PNG 저장을 지원하지 않습니다."); return; }
+
+        // Background
+        var grad = ctx.createLinearGradient(0, 0, 1080, 620);
+        grad.addColorStop(0, "#070b14");
+        grad.addColorStop(1, "#0f1c33");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 1080, 620);
+
+        // Border frame
+        ctx.strokeStyle = "rgba(56,189,248,0.4)";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(24, 24, 1032, 572);
+
+        // Header brand
+        ctx.fillStyle = "#38bdf8";
+        ctx.font = "700 22px Pretendard, -apple-system, sans-serif";
+        ctx.fillText("INVESTINGBABY · 재테크베이비 계산 요약", 56, 78);
+
+        var h1 = (document.querySelector("h1") && document.querySelector("h1").textContent || document.title).trim();
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "800 34px Pretendard, -apple-system, sans-serif";
+        ctx.fillText(h1.slice(0, 34), 56, 128);
+
+        // Extract up to 4 KPIs
+        var kpis = Array.prototype.slice.call(document.querySelectorAll("#kpiOut .kpi, #verdictOut .kpi")).slice(0, 4);
+        var yTop = 165;
+        kpis.forEach(function(el, i) {
+          var col = i % 2, row = Math.floor(i / 2);
+          var x = 56 + col * 494, y = yTop + row * 126;
+          ctx.fillStyle = "rgba(15,23,42,0.88)";
+          ctx.fillRect(x, y, 474, 108);
+          ctx.strokeStyle = "rgba(148,163,184,0.28)";
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(x, y, 474, 108);
+
+          var kl = (el.querySelector(".kl, .k-lbl") && el.querySelector(".kl, .k-lbl").textContent || "").trim();
+          var kv = (el.querySelector(".kv, .k-val") && el.querySelector(".kv, .k-val").textContent || "").trim();
+          ctx.fillStyle = "#94a3b8";
+          ctx.font = "600 18px Pretendard, -apple-system, sans-serif";
+          ctx.fillText(kl.slice(0, 26), x + 20, y + 36);
+          ctx.fillStyle = "#5eead4";
+          ctx.font = "800 32px Pretendard, -apple-system, sans-serif";
+          ctx.fillText(kv.slice(0, 22), x + 20, y + 82);
+        });
+
+        // Verdict line
+        var vEl = document.getElementById("verdictOut");
+        var vTxt = (vEl && vEl.textContent || "").replace(/\s+/g, " ").trim();
+        if (vTxt) {
+          ctx.fillStyle = "#e2e8f0";
+          ctx.font = "600 20px Pretendard, -apple-system, sans-serif";
+          ctx.fillText(vTxt.slice(0, 52), 56, 468);
+          if (vTxt.length > 52) ctx.fillText(vTxt.slice(52, 104) + (vTxt.length > 104 ? "..." : ""), 56, 500);
+        }
+
+        // Footer
+        ctx.fillStyle = "#64748b";
+        ctx.font = "600 17px Pretendard, -apple-system, sans-serif";
+        ctx.fillText("investingbaby.com/" + slug + "/  |  정보 제공용 시뮬레이션 (투자·세무 자문 아님)", 56, 566);
+
+        var a = document.createElement("a");
+        a.download = "investingbaby_" + slug.replace(/\//g, "_") + ".png";
+        a.href = canvas.toDataURL("image/png");
+        a.click();
+        if (window.ibTrackEvent) window.ibTrackEvent("result_share_click", { tool_slug: slug, cta_slot: "save_png" });
+        showMiniToast("결과 요약 카드 PNG를 저장했습니다.");
+      } catch (_e) {
+        showMiniToast("PNG 저장 중 오류가 발생했습니다.");
+      }
+    }
+
+    function mountTop10Ux() {
+      // 1) Top 6: 390px Above-the-Fold compact CSS & 44px touch targets
+      if (!document.getElementById("ib-top10-ux-style")) {
+        var st = document.createElement("style");
+        st.id = "ib-top10-ux-style";
+        st.textContent =
+          ".ib-krw-hint{font-size:11px;color:#38bdf8;margin-top:3px;min-height:14px;font-weight:600;}" +
+          ".ib-trust-2026{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;color:#94a3b8;background:rgba(15,23,42,0.7);border:1px solid rgba(56,189,248,0.22);border-radius:10px;padding:6px 11px;margin:0 0 12px;}" +
+          "@media(max-width:640px){" +
+            ".wrap,main{padding-top:14px !important;}" +
+            "h1{font-size:20px !important;margin-bottom:6px !important;}" +
+            ".lead{font-size:13px !important;margin-bottom:10px !important;line-height:1.5 !important;}" +
+            ".card{padding:14px !important;margin-bottom:12px !important;}" +
+            "input[type='number'],select{min-height:44px !important;font-size:15px !important;}" +
+          "}";
+        (document.head || document.documentElement).appendChild(st);
+      }
+
+      // 2) Top 9: Standardized 2026 trust/source badge under lead
+      if (!document.getElementById("ibTrustBadge2026")) {
+        var lead = document.querySelector(".lead") || document.querySelector("h1");
+        if (lead && lead.parentNode) {
+          var tb = document.createElement("div");
+          tb.id = "ibTrustBadge2026";
+          tb.className = "ib-trust-2026";
+          tb.innerHTML = '<span style="color:#34d399;font-weight:800;">✓ 2026 기준 반영</span><span>· 100% 브라우저 로컬 계산(입력값 미저장) · 참고용 시뮬레이션</span>';
+          lead.parentNode.insertBefore(tb, lead.nextSibling);
+        }
+      }
+
+      // 3) Top 1: inputmode="decimal" + live Korean monetary hint on all number inputs
+      var numInputs = document.querySelectorAll("input[type='number']");
+      numInputs.forEach(function(inp) {
+        if (!inp.getAttribute("inputmode")) inp.setAttribute("inputmode", "decimal");
+        var lblEl = inp.id ? document.querySelector("label[for='" + inp.id + "']") : null;
+        if (!lblEl && inp.closest) lblEl = inp.closest("label");
+        var lblTxt = lblEl ? (lblEl.textContent || "") : "";
+        var isMoney = /만\s*원|원금|연봉|급여|보증금|월세|대출|매매가|소득|지출|생활비|적립|투자금|금액/.test(lblTxt) && !/%|개월|년|세|회|주/.test(lblTxt.replace(/10년|20년|30년|6\+6/g, ""));
+        if (isMoney && inp.parentNode && !inp.parentNode.querySelector(".ib-krw-hint")) {
+          var isMan = /만\s*원/.test(lblTxt);
+          var hint = document.createElement("div");
+          hint.className = "ib-krw-hint";
+          var updateHint = function() {
+            var v = Number(inp.value);
+            hint.textContent = (inp.value !== "" && Number.isFinite(v) && v !== 0) ? ("= " + formatKoreanAmount(v, isMan)) : "";
+          };
+          inp.addEventListener("input", updateHint);
+          updateHint();
+          inp.parentNode.appendChild(hint);
+        }
+      });
+
+      // 4) Top 2: Restore calculator inputs from URL query parameters (?inp_krw=2000...)
+      try {
+        var qs = new URLSearchParams(window.location.search || "");
+        var restored = false;
+        qs.forEach(function(val, key) {
+          if (/^utm_/i.test(key)) return;
+          var el = document.getElementById(key) || document.getElementById("inp_" + key);
+          if (el && (el.tagName === "INPUT" || el.tagName === "SELECT")) {
+            if (el.type === "checkbox") {
+              el.checked = (val === "1" || val === "true");
+            } else if (/^-?\d*\.?\d+$/.test(val) || el.tagName === "SELECT") {
+              el.value = val;
+            }
+            restored = true;
+          }
+        });
+        if (restored) {
+          if (typeof window.runCalc === "function") window.runCalc();
+          else if (typeof window.runSchd === "function") window.runSchd();
+          else if (typeof window.calc === "function") window.calc();
+        }
+      } catch (_e) {}
+
+      // 5) Top 2 & Top 7: Share URL + Copy Summary + PNG Card bar right below result
+      var anchor = document.getElementById("verdictOut") || document.getElementById("kpiOut");
+      if (anchor && anchor.parentNode && !document.getElementById("ibShareActionBar")) {
+        var sbar = document.createElement("div");
+        sbar.id = "ibShareActionBar";
+        sbar.style.cssText = "display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 4px;";
+
+        var btnUrl = document.createElement("button");
+        btnUrl.type = "button";
+        btnUrl.textContent = "🔗 결과 링크 복사";
+        btnUrl.style.cssText = "padding:8px 13px;border-radius:10px;border:1px solid rgba(56,189,248,0.35);background:rgba(56,189,248,0.12);color:#e0f2fe;font-size:12.5px;font-weight:700;cursor:pointer;min-height:40px;";
+        btnUrl.addEventListener("click", function() {
+          var p = new URLSearchParams();
+          document.querySelectorAll("input[id], select[id]").forEach(function(el) {
+            if (el.type === "hidden" || el.type === "file") return;
+            var k = el.id.replace(/^inp_/, "");
+            if (el.type === "checkbox") p.set(k, el.checked ? "1" : "0");
+            else if (el.value !== "") p.set(k, el.value);
+          });
+          var shareUrl = window.location.origin + window.location.pathname + (p.toString() ? "?" + p.toString() : "");
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(shareUrl).then(function() { showMiniToast("계산 조건 링크가 복사되었습니다!"); }).catch(function() { window.prompt("링크를 복사하세요", shareUrl); });
+          } else {
+            window.prompt("링크를 복사하세요", shareUrl);
+          }
+          if (window.ibTrackEvent) window.ibTrackEvent("result_share_click", { tool_slug: slug, cta_slot: "copy_url" });
+        });
+        sbar.appendChild(btnUrl);
+
+        var btnTxt = document.createElement("button");
+        btnTxt.type = "button";
+        btnTxt.textContent = "📋 결과 요약 복사";
+        btnTxt.style.cssText = "padding:8px 13px;border-radius:10px;border:1px solid rgba(148,163,184,0.32);background:rgba(15,23,42,0.85);color:#cbd5e1;font-size:12.5px;font-weight:700;cursor:pointer;min-height:40px;";
+        btnTxt.addEventListener("click", function() {
+          var ttl = (document.querySelector("h1") && document.querySelector("h1").textContent || document.title).trim();
+          var vTxt = (document.getElementById("verdictOut") && document.getElementById("verdictOut").textContent || "").replace(/\s+/g, " ").trim();
+          var summary = "[" + ttl + "]\n" + vTxt + "\n👉 " + window.location.origin + window.location.pathname;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(summary).then(function() { showMiniToast("결과 요약 텍스트를 복사했습니다!"); }).catch(function() {});
+          }
+          if (window.ibTrackEvent) window.ibTrackEvent("result_share_click", { tool_slug: slug, cta_slot: "copy_text" });
+        });
+        sbar.appendChild(btnTxt);
+
+        if (PNG_ENABLED_SLUGS[slug]) {
+          var btnPng = document.createElement("button");
+          btnPng.type = "button";
+          btnPng.textContent = "🖼️ 결과 카드 PNG 저장";
+          btnPng.style.cssText = "padding:8px 13px;border-radius:10px;border:1px solid rgba(52,211,153,0.38);background:rgba(52,211,153,0.12);color:#a7f3d0;font-size:12.5px;font-weight:700;cursor:pointer;min-height:40px;";
+          btnPng.addEventListener("click", downloadSummaryPng);
+          sbar.appendChild(btnPng);
+        }
+
+        anchor.parentNode.insertBefore(sbar, anchor.nextSibling);
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", mountTop10Ux);
+    } else {
+      mountTop10Ux();
     }
   } catch (_e) {}
 })();
