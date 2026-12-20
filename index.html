@@ -1542,6 +1542,45 @@
     }
   }
 
+
+/* v10.7 TradingView Header CTA Button & Chart Footer Bar (2026-10-30 non-widget compliant) */
+.ib-tv-hdr-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 11px; border-radius: 9px;
+  background: linear-gradient(135deg, rgba(41,98,255,0.18), rgba(56,189,248,0.14));
+  border: 1px solid rgba(56,189,248,0.45);
+  color: #e0f2fe; text-decoration: none;
+  font-size: 12px; font-weight: 700; line-height: 1.2;
+  white-space: nowrap; transition: all .15s ease;
+}
+.ib-tv-hdr-btn:hover {
+  background: linear-gradient(135deg, rgba(41,98,255,0.32), rgba(56,189,248,0.24));
+  border-color: #38bdf8; color: #ffffff; transform: translateY(-1px);
+}
+html.light .ib-tv-hdr-btn {
+  background: linear-gradient(135deg, #eff6ff, #e0f2fe);
+  border-color: #38bdf8; color: #0369a1;
+}
+.ib-tv-hdr-btn .tv-disc {
+  background: #0284c7; color: #ffffff;
+  font-size: 10.5px; font-weight: 800; padding: 2px 6px; border-radius: 999px;
+}
+.ib-tv-hdr-btn .tv-ad {
+  font-size: 10px; font-weight: 600; color: var(--muted); opacity: 0.85;
+}
+.ib-tv-chart-foot {
+  margin-top: 10px; padding: 8px 12px; border-radius: 10px;
+  background: rgba(15,23,42,0.55); border: 1px solid rgba(56,189,248,0.22);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  font-size: 12px; color: var(--muted);
+}
+html.light .ib-tv-chart-foot { background: #f8fafc; border-color: #bae6fd; }
+.ib-tv-chart-foot a {
+  color: #38bdf8; font-weight: 700; text-decoration: none; white-space: nowrap;
+}
+.ib-tv-chart-foot a:hover { text-decoration: underline; }
+html.light .ib-tv-chart-foot a { color: #0284c7; }
+
 </style>
   <meta name="description" content="오늘의 미국증시온도(공포탐욕·200일선 이격도)와 미국주식 양도세·월배당·ISA 절세 계산기를 무료로 제공하는 재테크베이비 투자 허브입니다." />
   <meta property="og:type" content="website" />
@@ -1605,6 +1644,119 @@
     ]
   }
   </script>
+<style id="v10-5-responsive-fix">
+html, body { max-width: 100%; overflow-x: clip; }
+.fn-ref {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b !important;
+  text-decoration: none;
+  margin-left: 5px;
+  vertical-align: middle;
+  opacity: 0.78;
+  transition: opacity 0.15s, color 0.15s;
+}
+.fn-ref:hover { opacity: 1; color: #38bdf8 !important; }
+.v10-tech-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 14px;
+  align-items: stretch;
+}
+.v10-tech-layout > div { min-width: 0; }
+.v10-tech-layout .chart-box { width: 100% !important; min-width: 0; }
+.v10-split-320 {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.v10-split-320 > * { min-width: 0; }
+@media (max-width: 960px) {
+  .v10-tech-layout, .v10-split-320 {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  #techChart { height: 280px !important; }
+  #subOscChart { height: 115px !important; }
+  #vpChart { height: 220px !important; }
+}
+@media (max-width: 768px) {
+  html, body, .hdr, .hdr-top, main, .wrap, .tab-pane, .v9-sec-band, .card {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .hdr-top {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    padding: 10px 12px !important;
+  }
+  .brand {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+  }
+  .brand-txt {
+    font-size: 13.5px !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .hdr-meta { display: none !important; }
+  .hdr-right {
+    width: 100% !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+  }
+  .v9-search-wrap {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    order: 2 !important;
+  }
+  .v9-search-inp {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .hdr-right .btn {
+    padding: 6px 10px !important;
+    font-size: 12px !important;
+  }
+  .v9-nav-bar {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 8px !important;
+    padding: 8px 12px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .v9-nav-bar::-webkit-scrollbar { display: none; }
+  .v9-nav-item { flex: 0 0 auto !important; }
+  .v9-nav-pill {
+    white-space: nowrap !important;
+    padding: 7px 12px !important;
+    font-size: 12.5px !important;
+  }
+  .v9-sec-band {
+    padding: 20px 14px !important;
+    margin-top: 22px !important;
+    border-radius: 14px !important;
+  }
+  .v9-sec-title { font-size: 18.5px !important; }
+  .tbl-wrap { width: 100% !important; overflow-x: auto !important; }
+}
+</style>
 </head>
 <body>
   <header class="hdr">
@@ -1742,7 +1894,7 @@
       <div class="v9-gauges-3">
         <div class="v9-card">
           <div>
-            <div class="v9-card-title">공포탐욕지수 <a class="fn-ref" href="#fn-fg">[1]</a><span id="fgStale" style="display:none"></span></div>
+            <div class="v9-card-title">공포탐욕지수 <a class="fn-ref" href="#fn-fg" title="지표 산출 기준 보기" aria-label="지표 산출 기준 보기">ⓘ</a><span id="fgStale" style="display:none"></span></div>
             <div class="gauge-wrap">
               <div class="gauge" id="gFg" role="img" aria-label="공포탐욕지수 게이지"></div>
               <div class="gauge-scale"><span>0 극공포</span><span>50 중립</span><span>100 극탐욕</span></div>
@@ -1759,7 +1911,7 @@
 
         <div class="v9-card">
           <div>
-            <div class="v9-card-title" style="display:flex;align-items:center;gap:6px;width:100%"><span>52주 전고점 대비 낙폭 <a class="fn-ref" href="#fn-dd">[2]</a></span><span class="v10-breakout-badge" id="gDdBreakoutBadge">돌파 구간</span></div>
+            <div class="v9-card-title" style="display:flex;align-items:center;gap:6px;width:100%"><span>52주 전고점 대비 낙폭 <a class="fn-ref" href="#fn-dd" title="지표 산출 기준 보기" aria-label="지표 산출 기준 보기">ⓘ</a></span><span class="v10-breakout-badge" id="gDdBreakoutBadge">돌파 구간</span></div>
             <div class="gauge-wrap">
               <div class="gauge" id="gDd" role="img" aria-label="104주 고점 대비 하락률 게이지"></div>
               <div class="gauge-scale"><span>-35% 침체</span><span>-17.5% 조정</span><span>0% 전고점</span></div>
@@ -1776,7 +1928,7 @@
 
         <div class="v9-card">
           <div>
-            <div class="v9-card-title">미국 증시 종합 온도 <a class="fn-ref" href="#fn-temp">[3]</a></div>
+            <div class="v9-card-title">미국 증시 종합 온도 <a class="fn-ref" href="#fn-temp" title="지표 산출 기준 보기" aria-label="지표 산출 기준 보기">ⓘ</a></div>
             <div class="gauge-wrap">
               <div class="gauge" id="gTemp" role="img" aria-label="시장 온도 점수 게이지"></div>
               <div class="gauge-scale"><span>0 냉각</span><span>50 적정</span><span>100 과열</span></div>
@@ -1836,7 +1988,7 @@
       <div class="v9-chart-card">
         <div class="v9-chart-head" style="align-items:flex-start;">
           <div>
-            <h2 class="v9-sec-title"><span class="v9-ico-box sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><span>미국 증시 추세 · 기술적 분석 &amp; 매물대 <a class="fn-ref" href="#fn-poc">[8]</a></span></h2>
+            <h2 class="v9-sec-title"><span class="v9-ico-box sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><span>미국 증시 추세 · 기술적 분석 &amp; 매물대 <a class="fn-ref" href="#fn-poc" title="지표 산출 기준 보기" aria-label="지표 산출 기준 보기">ⓘ</a></span></h2>
             <p class="sec-sub" style="margin-top:3px;"><span id="vpModeBadge" style="display:none"></span>S&amp;P 500 / 나스닥100 전환 · 일/주/월봉 · 최대 5년 · 피보나치·엘리엇·볼린저·RSI/MACD</p>
           </div>
           <div class="v10-chart-controls">
@@ -1856,6 +2008,8 @@
               <button type="button" data-rg="756">3Y</button>
               <button type="button" data-rg="1260">5Y</button>
             </div>
+      
+            <a class="ib-tv-hdr-btn" id="v10TvHdrBtn" href="https://www.tradingview.com/?aff_id=1178037&source=investingbaby" target="_blank" rel="noopener sponsored nofollow" onclick="try{if(typeof gtag==='function')gtag('event','affiliate_click',{partner:'tradingview',slot:'home_tech_chart_header'});}catch(e){}" title="TradingView 공식 파트너 링크 (첫 결제 $15 할인 · 제휴 링크)"><svg width="16" height="11" viewBox="0 0 36 28" fill="currentColor" aria-hidden="true" style="flex-shrink:0"><path d="M14 22H7V11H0V4h14v18zM28 22h-8l7.5-18h8L28 22z"/><circle cx="20" cy="8" r="4"/></svg><span>TradingView</span><span class="tv-disc">$15 할인 ↗</span><span class="tv-ad">제휴</span></a>
           </div>
         </div>
         <div class="toggle-row" style="margin-bottom:10px;">
@@ -1871,7 +2025,7 @@
             <button type="button" data-osc="off">숨김</button>
           </div>
         </div>
-        <div class="g2" style="grid-template-columns: minmax(0, 1fr) 210px; gap: 14px;">
+        <div class="g2 v10-tech-layout">
           <div>
             <div id="techChart" class="chart-box" style="height:330px;"></div>
             <div id="subOscChart" class="chart-box" style="height:125px;margin-top:8px;"></div>
@@ -1885,6 +2039,14 @@
               최대 매물대(POC): <b class="num" style="color:var(--watch)">-</b>
             </div>
           </div>
+        </div>
+        <div class="ib-tv-chart-foot" id="v10TechTvFooter">
+          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+            <span style="display:inline-flex;align-items:center;color:#38bdf8;"><svg width="16" height="11" viewBox="0 0 36 28" fill="currentColor" aria-hidden="true" style="flex-shrink:0"><path d="M14 22H7V11H0V4h14v18zM28 22h-8l7.5-18h8L28 22z"/><circle cx="20" cy="8" r="4"/></svg></span>
+            <span>실시간 분봉·200일선 알림·매물대 세부 작도는 <b style="color:var(--text);">TradingView</b>에서 확인하세요</span>
+            <span style="font-size:10.5px;opacity:.75;">(공식 파트너 제휴 링크 · 첫 결제 $15 할인)</span>
+          </div>
+          <a href="https://www.tradingview.com/?aff_id=1178037&source=investingbaby" target="_blank" rel="noopener sponsored nofollow" onclick="try{if(typeof gtag==='function')gtag('event','affiliate_click',{partner:'tradingview',slot:'home_tech_chart_footer'});}catch(e){}">TradingView $15 할인 열기 ↗</a>
         </div>
       </div>
 
@@ -2310,7 +2472,7 @@
           </div>
         </div>
 
-        <div class="g2" style="grid-template-columns: 320px minmax(0, 1fr); margin-bottom:16px;">
+        <div class="g2 v10-split-320">
           <div class="card">
             <div style="font-weight:800;font-size:15px;margin-bottom:12px;">🧮 세후 월배당 계산기</div>
             <div class="inp-group">
@@ -4041,7 +4203,26 @@
       setTimeout(() => {
         try { redrawActiveTab(); } catch (_e) {}
         try { if (window.LegacyNDX && window.LegacyNDX.drawTab) window.LegacyNDX.drawTab(tabId); } catch (_e) {}
+        try { if (tabId === 'tab-chart' && window.renderV10TechChart) window.renderV10TechChart(); } catch (_e) {}
+        try {
+          if (typeof echarts !== 'undefined') {
+            document.querySelectorAll('.chart-box, [id$="Chart"]').forEach(el => {
+              const ins = echarts.getInstanceByDom(el);
+              if (ins) ins.resize();
+            });
+          }
+        } catch (_e) {}
       }, 60);
+      setTimeout(() => {
+        try {
+          if (typeof echarts !== 'undefined') {
+            document.querySelectorAll('.chart-box, [id$="Chart"]').forEach(el => {
+              const ins = echarts.getInstanceByDom(el);
+              if (ins) ins.resize();
+            });
+          }
+        } catch (_e) {}
+      }, 220);
     }
     window.switchTab = switchTab;
 
@@ -6079,15 +6260,62 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
   function renderV10TechChart() {
     const D = getMarketData();
     if (!D) return;
+    const hasRealSpx = Array.isArray(D.spx_series) && D.spx_series.length >= 20;
+    const modeBadge = document.getElementById('vpModeBadge');
+    if (modeBadge) {
+      if (V10.idx === 'spx' && !hasRealSpx) {
+        modeBadge.style.display = 'inline-block';
+        modeBadge.style.marginRight = '8px';
+        modeBadge.style.padding = '1px 7px';
+        modeBadge.style.borderRadius = '999px';
+        modeBadge.style.fontSize = '10.5px';
+        modeBadge.style.fontWeight = '700';
+        modeBadge.style.background = 'rgba(245,158,11,0.16)';
+        modeBadge.style.color = '#fbbf24';
+        modeBadge.style.border = '1px solid rgba(245,158,11,0.35)';
+        modeBadge.textContent = 'S&P 500 실데이터 갱신 대기(임시 NDX 비례 환산)';
+      } else {
+        modeBadge.style.display = 'none';
+        modeBadge.textContent = '';
+      }
+    }
     const base = getIndexSeries(D, V10.idx);
     if (!base.length) return;
-    const ranged = base.slice(-V10.range);
-    const series = resampleOHLC(ranged, V10.tf);
+
+    // 1) 전체 구간 리샘플링 후 이동평균/볼린저/RSI/MACD를 먼저 계산해야 좌측 공백이 생기지 않음
+    const fullSeries = resampleOHLC(base, V10.tf);
+    const fullCloses = fullSeries.map(r => Number(r.c));
+    const fullMa50 = calcSMA(fullCloses, 50);
+    const fullMa120 = calcSMA(fullCloses, 120);
+    const fullMa200 = calcSMA(fullCloses, 200);
+    const fullBb = calcBB(fullCloses, 20, 2);
+    const fullRsi = calcRSI(fullCloses, 14);
+    const fullMacd = calcMACD(fullCloses);
+
+    // 2) 선택 기간(V10.range 거래일 기준)에 맞춰 리샘플링된 막대 수 계산 후 슬라이싱
+    const rangeBars = V10.tf === 'M'
+      ? Math.max(6, Math.round(V10.range / 21))
+      : V10.tf === 'W'
+        ? Math.max(12, Math.round(V10.range / 5))
+        : V10.range;
+    const sliceStart = Math.max(0, fullSeries.length - rangeBars);
+
+    const series = fullSeries.slice(sliceStart);
     const dates = series.map(r => V10.tf === 'M' ? (r.d || '').slice(0, 7) : (r.d || '').slice(2));
-    const closes = series.map(r => Number(r.c));
+    const closes = fullCloses.slice(sliceStart);
     const highs = series.map(r => Number(r.h != null ? r.h : r.c));
     const lows = series.map(r => Number(r.l != null ? r.l : r.c));
     const ohlc = series.map(r => [Number(r.o != null ? r.o : r.c), Number(r.c), Number(r.l != null ? r.l : r.c), Number(r.h != null ? r.h : r.c)]);
+
+    const ma50 = series.map((r, i) => (V10.tf === 'D' && r.m50 != null) ? Number(r.m50) : fullMa50[sliceStart + i]);
+    const ma120 = series.map((r, i) => (V10.tf === 'D' && r.m120 != null) ? Number(r.m120) : fullMa120[sliceStart + i]);
+    const ma200 = series.map((r, i) => (V10.tf === 'D' && r.m200 != null) ? Number(r.m200) : fullMa200[sliceStart + i]);
+    const bbUp = fullBb.up.slice(sliceStart);
+    const bbLo = fullBb.lo.slice(sliceStart);
+    const rsiArr = fullRsi.slice(sliceStart);
+    const macdArr = fullMacd.macd.slice(sliceStart);
+    const sigArr = fullMacd.sig.slice(sliceStart);
+    const histArr = fullMacd.hist.slice(sliceStart);
 
     const showCandle = document.getElementById('chkCandle')?.checked !== false;
     const showMaAll = document.getElementById('chkMaAll')?.checked !== false;
@@ -6117,22 +6345,21 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
       const sList = [];
       if (showCandle) {
         sList.push({
-          name: idxName, type: 'candlestick', data: ohlc, barMaxWidth: 9, z: 5,
+          name: idxName, type: 'candlestick', data: ohlc, barMaxWidth: 10, z: 5,
           itemStyle: { color: '#e05263', color0: '#4c8bf5', borderColor: '#e05263', borderColor0: '#4c8bf5', borderWidth: 1 }
         });
       } else {
-        sList.push({ name: idxName, type: 'line', data: closes, showSymbol: false, z: 5, lineStyle: { width: 2, color: '#5b8def' } });
+        sList.push({ name: idxName, type: 'line', data: closes, showSymbol: false, z: 5, itemStyle: { color: '#5b8def' }, lineStyle: { width: 2, color: '#5b8def' } });
       }
 
       if (showMaAll) {
-        sList.push({ name: '50MA', type: 'line', data: calcSMA(closes, 20), showSymbol: false, smooth: true, lineStyle: { width: 1.2, color: '#5eead4' }, z: 6 });
-        sList.push({ name: '120MA', type: 'line', data: series.map(r => r.m120 || null), showSymbol: false, smooth: true, lineStyle: { width: 1.4, color: '#d49a4a' }, z: 6 });
-        sList.push({ name: '200MA', type: 'line', data: series.map(r => r.m200 || null), showSymbol: false, smooth: true, lineStyle: { width: 1.6, type: 'dashed', color: '#c96a84' }, z: 6 });
+        sList.push({ name: '50MA', type: 'line', data: ma50, showSymbol: false, smooth: true, itemStyle: { color: '#5eead4' }, lineStyle: { width: 1.4, color: '#5eead4' }, z: 6 });
+        sList.push({ name: '120MA', type: 'line', data: ma120, showSymbol: false, smooth: true, itemStyle: { color: '#d49a4a' }, lineStyle: { width: 1.5, color: '#d49a4a' }, z: 6 });
+        sList.push({ name: '200MA', type: 'line', data: ma200, showSymbol: false, smooth: true, itemStyle: { color: '#c96a84' }, lineStyle: { width: 1.6, type: 'dashed', color: '#c96a84' }, z: 6 });
       }
       if (showBb) {
-        const bb = calcBB(closes, 20, 2);
-        sList.push({ name: 'BB 상단', type: 'line', data: bb.up, showSymbol: false, lineStyle: { width: 1.1, type: 'dotted', color: '#94a3b8' }, z: 4 });
-        sList.push({ name: 'BB 하단', type: 'line', data: bb.lo, showSymbol: false, lineStyle: { width: 1.1, type: 'dotted', color: '#94a3b8' }, z: 4 });
+        sList.push({ name: 'BB 상단', type: 'line', data: bbUp, showSymbol: false, itemStyle: { color: '#94a3b8' }, lineStyle: { width: 1.1, type: 'dotted', color: '#94a3b8' }, z: 4 });
+        sList.push({ name: 'BB 하단', type: 'line', data: bbLo, showSymbol: false, itemStyle: { color: '#94a3b8' }, lineStyle: { width: 1.1, type: 'dotted', color: '#94a3b8' }, z: 4 });
       }
       if (showCloud) {
         const rollHL = (w, i) => {
@@ -6168,7 +6395,6 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
           const val = Number((maxP - spanP * lv).toFixed(1));
           markLines.push({ yAxis: val, lineStyle: { color: 'rgba(148,163,184,0.38)', type: 'dotted', width: 1 }, label: { formatter: `Fib ${(lv * 100).toFixed(1)}% (${val.toLocaleString('ko-KR')})`, color: '#94a3b8', fontSize: 10, position: 'insideEndTop' } });
         });
-        // Elliott Wave swing guide markers (5-wave / A-B-C structural reference)
         const hiIdx = highs.indexOf(maxP), loIdx = lows.indexOf(minP);
         const pts = [
           { name: '①', coord: [Math.round(series.length * 0.14), highs[Math.round(series.length * 0.14)]], value: '1파' },
@@ -6184,11 +6410,12 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
         animation: false,
         tooltip: { trigger: 'axis', axisPointer: { type: 'cross' }, backgroundColor: 'rgba(11,16,25,0.95)', borderColor: 'rgba(255,255,255,0.12)', textStyle: { color: '#e2e8f0', fontSize: 11.5 } },
         legend: { top: 0, left: 0, textStyle: { color: '#94a3b8', fontSize: 11 } },
-        grid: { left: 10, right: 58, top: 30, bottom: 24 },
+        grid: { left: 34, right: 58, top: 32, bottom: 26 },
         xAxis: { type: 'category', data: dates, axisLabel: { color: '#64748b', fontSize: 10.5 } },
         yAxis: { type: 'value', position: 'right', scale: true, axisLabel: { color: '#64748b', fontSize: 10.5 }, splitLine: { lineStyle: { color: 'rgba(255,255,255,0.05)' } } },
         series: sList
       }, true);
+      inst.resize();
     }
 
     // Sub-oscillator panel: RSI(14) or MACD(12,26,9)
@@ -6200,25 +6427,32 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
         oscEl.style.display = 'block';
         const oInst = echarts.getInstanceByDom(oscEl) || echarts.init(oscEl);
         if (V10.osc === 'rsi') {
-          const rsiArr = calcRSI(closes, 14);
           oInst.setOption({
             animation: false, tooltip: { trigger: 'axis' },
-            grid: { left: 10, right: 58, top: 18, bottom: 20 },
+            grid: { left: 34, right: 58, top: 16, bottom: 20 },
             xAxis: { type: 'category', data: dates, axisLabel: { show: false } },
-            yAxis: { type: 'value', position: 'right', min: 10, max: 90, axisLabel: { color: '#64748b', fontSize: 10 }, splitLine: { lineStyle: { color: 'rgba(255,255,255,0.05)' } } },
-            series: [{ name: 'RSI(14)', type: 'line', data: rsiArr, showSymbol: false, lineStyle: { width: 1.6, color: '#a78bfa' }, markLine: { silent: true, symbol: 'none', lineStyle: { type: 'dashed', color: 'rgba(148,163,184,0.35)' }, data: [{ yAxis: 70 }, { yAxis: 30 }] } }]
+            yAxis: { type: 'value', position: 'right', min: 10, max: 90, interval: 20, axisLabel: { color: '#64748b', fontSize: 10 }, splitLine: { lineStyle: { color: 'rgba(255,255,255,0.05)' } } },
+            series: [{
+              name: 'RSI(14)', type: 'line', data: rsiArr, showSymbol: false,
+              itemStyle: { color: '#a78bfa' }, lineStyle: { width: 1.6, color: '#a78bfa' },
+              markLine: {
+                silent: true, symbol: 'none',
+                lineStyle: { type: 'dashed', color: 'rgba(148,163,184,0.35)' },
+                label: { position: 'insideEndTop', color: '#94a3b8', fontSize: 10, formatter: p => p.value === 70 ? '과매수 70' : '과매도 30' },
+                data: [{ yAxis: 70 }, { yAxis: 30 }]
+              }
+            }]
           }, true);
         } else {
-          const m = calcMACD(closes);
           oInst.setOption({
             animation: false, tooltip: { trigger: 'axis' },
-            grid: { left: 10, right: 58, top: 18, bottom: 20 },
+            grid: { left: 34, right: 58, top: 16, bottom: 20 },
             xAxis: { type: 'category', data: dates, axisLabel: { show: false } },
             yAxis: { type: 'value', position: 'right', scale: true, axisLabel: { color: '#64748b', fontSize: 10 }, splitLine: { lineStyle: { color: 'rgba(255,255,255,0.05)' } } },
             series: [
-              { name: 'Hist', type: 'bar', data: m.hist.map(v => ({ value: v, itemStyle: { color: v >= 0 ? 'rgba(224,82,99,0.55)' : 'rgba(76,139,245,0.55)' } })) },
-              { name: 'MACD', type: 'line', data: m.macd, showSymbol: false, lineStyle: { width: 1.4, color: '#5eead4' } },
-              { name: 'Signal', type: 'line', data: m.sig, showSymbol: false, lineStyle: { width: 1.3, color: '#f59e0b' } },
+              { name: 'Hist', type: 'bar', data: histArr.map(v => ({ value: v, itemStyle: { color: v >= 0 ? 'rgba(224,82,99,0.55)' : 'rgba(76,139,245,0.55)' } })) },
+              { name: 'MACD', type: 'line', data: macdArr, showSymbol: false, itemStyle: { color: '#5eead4' }, lineStyle: { width: 1.4, color: '#5eead4' } },
+              { name: 'Signal', type: 'line', data: sigArr, showSymbol: false, itemStyle: { color: '#f59e0b' }, lineStyle: { width: 1.3, color: '#f59e0b' } },
             ]
           }, true);
         }
@@ -6230,15 +6464,21 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
     const vpEl = document.getElementById('vpChart');
     if (vpEl && typeof echarts !== 'undefined') {
       const vInst = echarts.getInstanceByDom(vpEl) || echarts.init(vpEl);
+      const vpLabels = vpCounts.map((_, i) => Math.round(minP + step * (i + 0.5)).toLocaleString('ko-KR'));
       vInst.setOption({
         animation: false,
         grid: { left: 50, right: 8, top: 6, bottom: 6 },
         xAxis: { type: 'value', show: false },
-        yAxis: { type: 'category', data: vpCounts.map((_, i) => Math.round(minP + step * (i + 0.5)).toLocaleString('ko-KR')), axisLabel: { color: '#94a3b8', fontSize: 10 }, axisLine: { show: false }, axisTick: { show: false } },
-        series: [{ type: 'bar', barWidth: '66%', data: vpCounts.map((v, i) => ({ value: v, itemStyle: { color: i === pocIdx ? '#d4a052' : 'rgba(91,141,239,0.42)', borderRadius: [0, 3, 3, 0] } })) }]
+        yAxis: { type: 'category', data: vpLabels, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: '#94a3b8', fontSize: 10 } },
+        series: [{
+          type: 'bar', barWidth: '66%',
+          data: vpCounts.map((v, i) => ({ value: v, itemStyle: { color: i === pocIdx ? '#d4a052' : 'rgba(91,141,239,0.42)', borderRadius: [0, 3, 3, 0] } }))
+        }]
       }, true);
+      vInst.resize();
     }
   }
+  window.renderV10TechChart = renderV10TechChart;
 
   // 5) Yield Spread (10Y-2Y) + 11 S&P 500 Sectors Heatmap
   function renderV10MacroPanels(D) {
@@ -6522,6 +6762,13 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
 
   function bootV10() {
     const D = getMarketData();
+    const hasRealSpx = Boolean(D && Array.isArray(D.spx_series) && D.spx_series.length >= 20);
+    if (!hasRealSpx && V10.idx === 'spx') {
+      V10.idx = 'ndx';
+      document.querySelectorAll('#segIdx button').forEach(x => {
+        x.classList.toggle('on', x.dataset.idx === 'ndx');
+      });
+    }
     renderV10M7(D);
     renderV10GaugesOverride(D);
     renderV10Snapshots(D);
@@ -6562,5 +6809,20 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
   </div>
 </div>
 
+<script>
+(function(){
+  var _rzTimer;
+  window.addEventListener('resize', function(){
+    clearTimeout(_rzTimer);
+    _rzTimer = setTimeout(function(){
+      if (typeof echarts === 'undefined') return;
+      document.querySelectorAll('.chart-box, [id$="Chart"]').forEach(function(el){
+        var ins = echarts.getInstanceByDom(el);
+        if (ins) ins.resize();
+      });
+    }, 120);
+  });
+})();
+</script>
 </body>
 </html>
