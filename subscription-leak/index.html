@@ -198,8 +198,8 @@ html, body { max-width: 100%; overflow-x: clip; }
     function computeModel() {
       
           const m = Math.max(1, val('ott') + val('cafe')), r = val('ret') / 100 / 12;
-          const fv10 = Math.round(m * ((Math.pow(1 + r, 120) - 1) / r));
-          const fv20 = Math.round(m * ((Math.pow(1 + r, 240) - 1) / r));
+          const fv10 = r === 0 ? Math.round(m * 120) : Math.round(m * ((Math.pow(1 + r, 120) - 1) / r));
+          const fv20 = r === 0 ? Math.round(m * 240) : Math.round(m * ((Math.pow(1 + r, 240) - 1) / r));
           const yCost = m * 12;
           return {
             kpis: [
