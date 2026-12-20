@@ -2155,6 +2155,259 @@ section.tab-pane .toggle-row .btn {
     </nav>
   </header>
 
+<!-- === IB MOBILE RETENTION & PLAYGROUND HUB (V1) === -->
+<style id="ibMobileRetentionStyle">
+.ib-ret-hub { max-width:1260px; margin:14px auto 18px; padding:0 18px; }
+.ib-ret-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.ib-ret-card { background:var(--panel,#0d121a); border:1px solid var(--line,rgba(148,163,184,0.18)); border-radius:16px; padding:16px 18px; }
+.ib-ret-card h3 { margin:0 0 8px; font-size:16px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.ib-ret-sub { margin:0 0 10px; font-size:12.5px; color:var(--muted,#94a3b8); }
+.ib-pill-sm { display:inline-block; padding:3px 9px; border-radius:999px; font-size:11.5px; font-weight:700; background:rgba(56,189,248,0.14); color:#7dd3fc; border:1px solid rgba(56,189,248,0.3); white-space:nowrap; }
+.ib-carousel { display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; padding:4px 2px 8px; scrollbar-width:none; }
+.ib-carousel::-webkit-scrollbar { display:none; }
+.ib-play-card { flex:0 0 210px; scroll-snap-align:start; display:flex; flex-direction:column; gap:5px; padding:13px 14px; border-radius:14px; border:1px solid rgba(148,163,184,0.2); background:linear-gradient(145deg,rgba(15,23,42,0.92),rgba(17,26,43,0.75)); text-decoration:none; color:inherit; }
+.ib-play-card:hover { border-color:#38bdf8; }
+.ib-play-card .pt { font-size:14px; font-weight:800; color:#f1f5f9; }
+.ib-play-card .pd { font-size:12px; color:#94a3b8; line-height:1.45; }
+.ib-chk-list { display:flex; flex-direction:column; gap:7px; }
+.ib-chk-item { display:flex; align-items:center; gap:8px; min-height:40px; padding:6px 10px; border-radius:10px; background:rgba(148,163,184,0.07); cursor:pointer; font-size:13px; }
+.ib-chk-item input { width:18px; height:18px; accent-color:#34d399; }
+.ib-ox-row { display:flex; gap:8px; margin-top:8px; }
+.ib-ox-btn { flex:1; min-height:44px; border-radius:10px; border:1px solid rgba(148,163,184,0.28); background:rgba(30,41,59,0.72); color:#f1f5f9; font-size:14px; font-weight:800; cursor:pointer; }
+.ib-ox-btn.o-btn:hover { border-color:#34d399; background:rgba(52,211,153,0.16); }
+.ib-ox-btn.x-btn:hover { border-color:#fb7185; background:rgba(251,113,133,0.16); }
+.ib-mini-inps { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-bottom:8px; }
+.ib-mini-inps input { width:100%; min-height:44px; padding:7px 10px; border-radius:10px; border:1px solid rgba(148,163,184,0.24); background:#080e18; color:#f1f5f9; font-size:14px; font-weight:700; }
+.ib-bar-track { width:100%; height:10px; border-radius:999px; background:rgba(148,163,184,0.16); overflow:hidden; margin:6px 0; }
+.ib-bar-fill { height:100%; border-radius:999px; background:linear-gradient(90deg,#38bdf8,#34d399); transition:width .25s ease; }
+.ib-vote-row { display:flex; gap:8px; flex-wrap:wrap; }
+.ib-vote-btn { flex:1; min-width:95px; min-height:44px; padding:8px 10px; border-radius:10px; border:1px solid rgba(148,163,184,0.26); background:rgba(30,41,59,0.7); color:#e2e8f0; font-size:12.5px; font-weight:700; cursor:pointer; white-space:nowrap; }
+.ib-vote-btn.active { border-color:#38bdf8; background:rgba(56,189,248,0.18); color:#e0f2fe; }
+html[data-theme='light'] .ib-play-card { background:#f8fafc; border-color:rgba(15,23,42,0.12); }
+html[data-theme='light'] .ib-play-card .pt { color:#0f172a; }
+html[data-theme='light'] .ib-mini-inps input { background:#f8fafc; color:#0f172a; border-color:rgba(15,23,42,0.18); }
+html[data-theme='light'] .ib-ox-btn, html[data-theme='light'] .ib-vote-btn { background:#f1f5f9; color:#0f172a; border-color:rgba(15,23,42,0.16); }
+@media (max-width:760px) {
+  .ib-ret-hub { padding:0 12px; margin:10px auto 14px; }
+  .ib-ret-grid { grid-template-columns:1fr; gap:10px; }
+  .ib-ret-card { padding:14px; }
+  .ib-play-card { flex:0 0 190px; }
+}
+</style>
+
+<section class="ib-ret-hub" id="ibMobileRetentionHub" aria-label="모바일 투자 놀이터 및 데일리 루틴">
+  <!-- #8 Mobile Swipeable Playground Carousel -->
+  <div class="ib-ret-card" style="margin-bottom:12px;">
+    <h3><span>🎮 손가락으로 갖고 노는 투자 놀이터 6종</span><span class="ib-pill-sm">좌우 스와이프</span></h3>
+    <div class="ib-carousel">
+      <a class="ib-play-card" href="crash-test/"><span class="ib-pill-sm" style="width:fit-content;">1분 미니게임</span><span class="pt">폭락장 멘탈 생존 게임</span><span class="pd">2008·2020·2022 블라인드 차트 생존 테스트</span></a>
+      <a class="ib-play-card" href="guru-portfolio/"><span class="ib-pill-sm" style="width:fit-content;">거장 모델</span><span class="pt">투자거장 포폴 따라하기</span><span class="pd">올웨더·버핏 90/10 내 돈 몇 주 계산</span></a>
+      <a class="ib-play-card" href="portfolio-builder/"><span class="ib-pill-sm" style="width:fit-content;">슬라이더</span><span class="pt">성향별 포트폴리오 빌더</span><span class="pd">나이·하락 허용치로 도넛 차트 즉시 생성</span></a>
+      <a class="ib-play-card" href="dividend-calendar/"><span class="ib-pill-sm" style="width:fit-content;">월배당</span><span class="pt">나만의 월배당 캘린더</span><span class="pd">1~12월 배당 막대그래프 + 월세 달성률</span></a>
+      <a class="ib-play-card" href="net-worth-rank/"><span class="ib-pill-sm" style="width:fit-content;">FIRE 시계</span><span class="pt">내 자산 연령대 상위 %</span><span class="pd">연령대 순자산 위치 + 경제적 자유 카운트다운</span></a>
+      <a class="ib-play-card" href="if-bought-stock/"><span class="ib-pill-sm" style="width:fit-content;">기회비용</span><span class="pt">그때 이거 대신 주식 샀다면?</span><span class="pd">아이폰·신차 대신 엔비디아·QQQ 평가액</span></a>
+    </div>
+  </div>
+
+  <div class="ib-ret-grid">
+    <!-- #2 Daily Streak & 1-Min Routine -->
+    <div class="ib-ret-card">
+      <h3><span>🔥 오늘의 미국증시 1분 루틴</span><span class="ib-pill-sm" id="ibStreakBadge">1일 연속 방문</span></h3>
+      <p class="ib-ret-sub">매일 3가지만 체크하면 투자 습관이 완성됩니다. (브라우저 로컬 저장)</p>
+      <div class="ib-chk-list" id="ibRoutineList">
+        <label class="ib-chk-item"><input type="checkbox" data-rk="temp" /> ① 오늘의 미국증시 종합 온도 확인</label>
+        <label class="ib-chk-item"><input type="checkbox" data-rk="calc" /> ② 계산기·백테스트 1회 시뮬레이션</label>
+        <label class="ib-chk-item"><input type="checkbox" data-rk="quiz" /> ③ 오늘의 투자 OX 퀴즈 1문제 풀기</label>
+      </div>
+    </div>
+
+    <!-- #3 Daily Investing OX Quiz -->
+    <div class="ib-ret-card">
+      <h3><span>🧠 오늘의 투자 OX 퀴즈</span><span class="ib-pill-sm" id="ibQuizStat">정답 0/0</span></h3>
+      <div id="ibQuizQ" style="font-size:14px;font-weight:700;min-height:42px;"></div>
+      <div class="ib-ox-row">
+        <button type="button" class="ib-ox-btn o-btn" onclick="window.ibAnswerQuiz(true)">⭕ 맞다 (O)</button>
+        <button type="button" class="ib-ox-btn x-btn" onclick="window.ibAnswerQuiz(false)">❌ 틀리다 (X)</button>
+        <button type="button" class="ib-ox-btn" style="flex:0.65;font-size:12.5px;" onclick="window.ibNextQuiz()">다음 ↻</button>
+      </div>
+      <div id="ibQuizAns" style="margin-top:8px;font-size:12.5px;color:#94a3b8;min-height:20px;"></div>
+    </div>
+
+    <!-- #5 Personal Goal Asset Progress Tracker -->
+    <div class="ib-ret-card">
+      <h3><span>🎯 내 목표자산 진행률 트래커</span><span class="ib-pill-sm" id="ibGoalPct">0%</span></h3>
+      <p class="ib-ret-sub">목표 자산과 현재 자산을 저장해 두면 방문할 때마다 진행률을 보여드립니다.</p>
+      <div class="ib-mini-inps">
+        <input type="number" id="ibGoalCur" inputmode="decimal" placeholder="현재 자산(만 원)" />
+        <input type="number" id="ibGoalTgt" inputmode="decimal" placeholder="목표 자산(만 원)" />
+      </div>
+      <div class="ib-bar-track"><div class="ib-bar-fill" id="ibGoalBar" style="width:0%;"></div></div>
+      <div id="ibGoalMsg" style="font-size:12.5px;color:#cbd5e1;"></div>
+    </div>
+
+    <!-- #6 Inline 1-Second Return / Breakeven + #7 Daily Sentiment Vote -->
+    <div class="ib-ret-card">
+      <h3><span>⚡ 1초 수익률·본전 계산 &amp; 오늘의 심리 투표</span></h3>
+      <div class="ib-mini-inps">
+        <input type="number" id="ibQBuy" inputmode="decimal" value="100" placeholder="매수가" />
+        <input type="number" id="ibQNow" inputmode="decimal" value="85" placeholder="현재가" />
+      </div>
+      <div id="ibQOut" style="font-size:13px;font-weight:700;margin-bottom:10px;color:#38bdf8;"></div>
+      <div style="border-top:1px solid rgba(148,163,184,0.16);padding-top:10px;">
+        <div style="font-size:12.5px;color:#94a3b8;margin-bottom:6px;">오늘 내 투자 스탠스 기록하기 (최근 7일 로컬 기록)</div>
+        <div class="ib-vote-row" id="ibVoteRow">
+          <button type="button" class="ib-vote-btn" data-vote="buy">🔥 오늘 줍줍</button>
+          <button type="button" class="ib-vote-btn" data-vote="wait">🛡️ 관망 대기</button>
+          <button type="button" class="ib-vote-btn" data-vote="cash">💰 현금 확보</button>
+        </div>
+        <div id="ibVoteOut" style="font-size:12px;color:#94a3b8;margin-top:6px;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script id="ibMobileRetentionScript">
+(function(){
+  try {
+    var today = new Date().toISOString().slice(0,10);
+
+    // #2 Attendance Streak & Daily Checklist
+    var stKey = "ib_streak_v1";
+    var st = JSON.parse(localStorage.getItem(stKey) || '{"last":"","cnt":0,"checks":{}}');
+    if (st.last !== today) {
+      var prev = st.last ? new Date(st.last) : null;
+      var diffDays = prev ? Math.round((new Date(today) - prev) / 86400000) : 99;
+      st.cnt = (diffDays === 1) ? (st.cnt + 1) : 1;
+      st.last = today;
+      st.checks = {};
+      localStorage.setItem(stKey, JSON.stringify(st));
+    }
+    var badge = document.getElementById("ibStreakBadge");
+    if (badge) badge.textContent = "🔥 " + st.cnt + "일 연속 방문";
+    document.querySelectorAll("#ibRoutineList input[data-rk]").forEach(function(cb){
+      var k = cb.getAttribute("data-rk");
+      cb.checked = !!st.checks[k];
+      cb.addEventListener("change", function(){
+        st.checks[k] = cb.checked;
+        localStorage.setItem(stKey, JSON.stringify(st));
+      });
+    });
+
+    // #3 Daily Investing OX Quiz (15 practical high-frequency questions)
+    var QUIZZES = [
+      { q:"미국주식 양도소득세는 연간 순수익 250만 원까지 기본공제되어 세금이 0원이다.", a:true, exp:"맞습니다! 연간 손익통산 후 250만 원 초과분에 22%(지방세 포함)가 과세됩니다.", link:"capital-gains-tax/" },
+      { q:"Invesco QQQ의 운용보수는 0.20%이며 QQQM과 0.05%p 차이가 난다.", a:false, exp:"틀립니다! QQQ 현대화 이후 보수는 0.18%이며 QQQM(0.15%)과 0.03%p 차이입니다.", link:"etf-compare/qqq-vs-qqqm/" },
+      { q:"SCHD ETF는 매월 배당금을 지급하는 월배당 ETF이다.", a:false, exp:"틀립니다! SCHD는 3·6·9·12월 연 4회 분기배당 ETF입니다.", link:"dividend-calc/schd/" },
+      { q:"3배 레버리지 ETF(TQQQ 등)는 기초지수가 횡보해도 일간 리밸런싱으로 원금이 녹을 수 있다.", a:true, exp:"맞습니다! 변동성이 클수록 음의 복리(변동성 끌림) 손실이 커집니다.", link:"leverage-decay/" },
+      { q:"스트레스 DSR 3단계에서는 실제 대출금리에 가산 스트레스 금리를 더해 한도를 계산한다.", a:true, exp:"맞습니다! 금리 상승 위험을 반영해 대출 한도가 보수적으로 산정됩니다.", link:"stress-dsr-calc/" },
+      { q:"연간 이자·배당 금융소득이 2,000만 원을 넘으면 종합소득세 합산 대상이 된다.", a:true, exp:"맞습니다! 2,000만 원 초과분은 다른 소득과 합산 과세됩니다.", link:"financial-income-tax/" },
+      { q:"ISA 계좌는 수익 전액이 한도 없이 평생 비과세된다.", a:false, exp:"틀립니다! 일반형 200만 원(서민형 400만 원) 비과세 후 초과분은 9.9% 분리과세입니다.", link:"isa-pension/" },
+      { q:"주가가 -50% 하락했을 때 원금을 회복하려면 +50%만 오르면 된다.", a:false, exp:"틀립니다! -50% 하락 후 원금 회복에는 +100% 상승이 필요합니다.", link:"stock-averaging/" },
+      { q:"미국주식 투자 시 원/달러 환율이 하락하면 원화 환산 수익률도 낮아진다.", a:true, exp:"맞습니다! 주가가 올라도 환율이 크게 내리면 환차손이 발생합니다.", link:"us-stock-fx-return/" },
+      { q:"4% 룰(FIRE)에서 연간 생활비의 25배가 경제적 자유 목표 자산의 기준이다.", a:true, exp:"맞습니다! 연 4% 인출 시 25배 자산이 기준선으로 활용됩니다.", link:"net-worth-rank/" }
+    ];
+    var qStatKey = "ib_quiz_stat_v1";
+    var qStat = JSON.parse(localStorage.getItem(qStatKey) || '{"ok":0,"tot":0}');
+    var dayIdx = Math.floor(Date.now() / 86400000) % QUIZZES.length;
+    var qIdx = dayIdx;
+    function renderQuiz() {
+      var item = QUIZZES[qIdx];
+      var qEl = document.getElementById("ibQuizQ");
+      var aEl = document.getElementById("ibQuizAns");
+      var sEl = document.getElementById("ibQuizStat");
+      if (qEl) qEl.textContent = "Q" + (qIdx + 1) + ". " + item.q;
+      if (aEl) aEl.innerHTML = "";
+      if (sEl) sEl.textContent = "정답 " + qStat.ok + "/" + qStat.tot;
+    }
+    window.ibAnswerQuiz = function(ans) {
+      var item = QUIZZES[qIdx];
+      var right = (ans === item.a);
+      qStat.tot++;
+      if (right) qStat.ok++;
+      localStorage.setItem(qStatKey, JSON.stringify(qStat));
+      var aEl = document.getElementById("ibQuizAns");
+      if (aEl) {
+        aEl.innerHTML = '<strong style="color:' + (right ? '#34d399' : '#fb7185') + ';">' + (right ? '정답입니다! ' : '아쉽네요! ') + '</strong>' + item.exp + ' <a href="' + item.link + '" style="color:#38bdf8;font-weight:700;">관련 도구 →</a>';
+      }
+      var sEl = document.getElementById("ibQuizStat");
+      if (sEl) sEl.textContent = "정답 " + qStat.ok + "/" + qStat.tot;
+      var qCb = document.querySelector('#ibRoutineList input[data-rk="quiz"]');
+      if (qCb && !qCb.checked) { qCb.checked = true; st.checks.quiz = true; localStorage.setItem(stKey, JSON.stringify(st)); }
+    };
+    window.ibNextQuiz = function() { qIdx = (qIdx + 1) % QUIZZES.length; renderQuiz(); };
+    renderQuiz();
+
+    // #5 Goal Asset Progress Tracker
+    var gKey = "ib_goal_v1";
+    var gData = JSON.parse(localStorage.getItem(gKey) || '{"cur":3000,"tgt":10000}');
+    var curEl = document.getElementById("ibGoalCur"), tgtEl = document.getElementById("ibGoalTgt");
+    if (curEl && tgtEl) {
+      curEl.value = gData.cur; tgtEl.value = gData.tgt;
+      function updateGoal() {
+        var c = Math.max(0, parseFloat(curEl.value) || 0);
+        var t = Math.max(1, parseFloat(tgtEl.value) || 10000);
+        var pct = Math.min(100, (c / t) * 100);
+        localStorage.setItem(gKey, JSON.stringify({ cur: c, tgt: t }));
+        document.getElementById("ibGoalPct").textContent = pct.toFixed(1) + "%";
+        document.getElementById("ibGoalBar").style.width = pct.toFixed(1) + "%";
+        var rem = Math.max(0, Math.round(t - c));
+        document.getElementById("ibGoalMsg").textContent = rem === 0 ? "🎉 목표 자산 달성 완료!" : "목표까지 남은 금액: " + rem.toLocaleString() + "만 원 (로컬 자동 저장)";
+      }
+      curEl.addEventListener("input", updateGoal);
+      tgtEl.addEventListener("input", updateGoal);
+      updateGoal();
+    }
+
+    // #6 Inline 1-Second Return / Breakeven
+    var qb = document.getElementById("ibQBuy"), qn = document.getElementById("ibQNow"), qo = document.getElementById("ibQOut");
+    if (qb && qn && qo) {
+      function updateQ() {
+        var b = parseFloat(qb.value) || 0, n = parseFloat(qn.value) || 0;
+        if (b <= 0 || n <= 0) { qo.textContent = "매수가와 현재가를 입력해 주세요."; return; }
+        var ret = ((n - b) / b) * 100;
+        var need = n < b ? ((b - n) / n) * 100 : 0;
+        qo.innerHTML = '수익률 <span style="color:' + (ret>=0?'#34d399':'#fb7185') + ';">' + (ret>=0?'+':'') + ret.toFixed(1) + '%</span>' +
+          (need > 0 ? ' · 본전 회복 필요 +' + need.toFixed(1) + '%' : ' · 수익 구간!') +
+          ' <a href="stock-averaging/" style="color:#7dd3fc;margin-left:6px;font-size:12px;">물타기 계산 →</a>';
+      }
+      qb.addEventListener("input", updateQ);
+      qn.addEventListener("input", updateQ);
+      updateQ();
+    }
+
+    // #7 Daily Market Sentiment Vote (7-day local mood history)
+    var vKey = "ib_mood_v1";
+    var moods = JSON.parse(localStorage.getItem(vKey) || '{}');
+    var vLabels = { buy:"🔥 줍줍", wait:"🛡️ 관망", cash:"💰 현금" };
+    function renderMood() {
+      var my = moods[today] || "";
+      document.querySelectorAll("#ibVoteRow button").forEach(function(b){
+        b.classList.toggle("active", b.getAttribute("data-vote") === my);
+      });
+      var keys = Object.keys(moods).sort().slice(-7);
+      var out = document.getElementById("ibVoteOut");
+      if (out) {
+        out.textContent = my
+          ? "오늘 선택: " + vLabels[my] + " · 최근 기록(" + keys.length + "일): " + keys.map(function(k){ return k.slice(5) + " " + vLabels[moods[k]]; }).join(" / ")
+          : "오늘 내 시장 스탠스를 눌러 7일 심리 기록을 남겨보세요.";
+      }
+    }
+    var vr = document.getElementById("ibVoteRow");
+    if (vr) {
+      vr.addEventListener("click", function(e){
+        var b = e.target.closest("button[data-vote]");
+        if (!b) return;
+        moods[today] = b.getAttribute("data-vote");
+        localStorage.setItem(vKey, JSON.stringify(moods));
+        renderMood();
+      });
+      renderMood();
+    }
+  } catch (_e) {}
+})();
+</script>
+
+
   <div class="sub-tab-wrap" id="subTabWrap" style="display:none">
     <div class="sub-tab-bar" id="subTabBar"></div>
   </div>
