@@ -160,6 +160,24 @@
         <a href="/isa-pension/">ISA · 연금저축 · 직투 절세 비교 →<small>3계좌 세후 최종 자산 시뮬레이션</small></a>
       </div>
     </article>
+  
+    <section class="card" id="ibCrashMachineCard" style="margin-top:14px;">
+      <h2>역사적 폭락장 타임머신 &amp; 적립식·리밸런싱 생존 점수</h2>
+      <p class="lead" style="margin-bottom:10px;">역사적 4대 폭락장 구간을 원클릭으로 선택해 내 조합(A)과 비교 조합(B)의 최대 낙폭·회복 기간·생존 점수를 점검합니다.</p>
+      <div class="preset-row" id="crashBtns" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <button type="button" class="preset-btn active" data-crash="dotcom" style="min-height:44px;">2000 닷컴버블</button>
+        <button type="button" class="preset-btn" data-crash="gfc2008" style="min-height:44px;">2008 금융위기</button>
+        <button type="button" class="preset-btn" data-crash="covid2020" style="min-height:44px;">2020 코로나 쇼크</button>
+        <button type="button" class="preset-btn" data-crash="rate2022" style="min-height:44px;">2022 금리인상</button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:10px;font-size:13.5px;">
+        <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="chkDcaMode" checked /> 월 적립식(DCA) 병행 반영</label>
+        <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" id="chkRebalMode" checked /> 연 1회 리밸런싱 ON</label>
+      </div>
+      <div class="kpi-grid" id="crashKpiOut" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;"></div>
+      <div id="crashVerdict" style="margin-top:10px;font-size:13.5px;color:#cbd5e1;"></div>
+    </section>
+
   </main>
   <footer>
     <p>© 재테크베이비 · 과거 자산군 장기 통계치 기반 가상 시뮬레이션이며 미래 수익을 보장하지 않습니다. 투자·세무 자문이 아닙니다.</p>
@@ -247,5 +265,61 @@
     }
     runCalc();
   </script>
+<script>
+
+  (function(){
+    var CRASH_DATA = {
+      dotcom:    { name: "2000 닷컴버블 (2000~2002)", eqDd: -49, qqqDd: -78, bondDd: 14, divDd: -22, recBase: 56 },
+      gfc2008:   { name: "2008 글로벌 금융위기 (2007~2009)", eqDd: -51, qqqDd: -53, bondDd: 18, divDd: -36, recBase: 48 },
+      covid2020: { name: "2020 코로나 쇼크 (2020.02~03)", eqDd: -34, qqqDd: -28, bondDd: 10, divDd: -30, recBase: 6 },
+      rate2022:  { name: "2022 금리인상 하락장 (2022)", eqDd: -25, qqqDd: -33, bondDd: -28, divDd: -14, recBase: 22 }
+    };
+    var activeKey = "dotcom";
+    function numVal(id, def){ var el = document.getElementById(id); var v = el ? parseFloat(el.value) : def; return isFinite(v) ? v : def; }
+    function renderCrash(){
+      var c = CRASH_DATA[activeKey];
+      var aStock = numVal("inp_aSpy", 50) + numVal("inp_aQqq", 30);
+      var aQ = numVal("inp_aQqq", 30), aSpy = numVal("inp_aSpy", 50), aBond = numVal("inp_aSgov", 10), aDiv = numVal("inp_aSchd", 10);
+      var tot = Math.max(1, aQ + aSpy + aBond + aDiv);
+      var dcaOn = document.getElementById("chkDcaMode") && document.getElementById("chkDcaMode").checked;
+      var rebOn = document.getElementById("chkRebalMode") && document.getElementById("chkRebalMode").checked;
+      var rawDd = (aSpy*c.eqDd + aQ*c.qqqDd + aBond*c.bondDd + aDiv*c.divDd) / tot;
+      if (rebOn) rawDd = rawDd * 0.92;
+      if (dcaOn) rawDd = rawDd * 0.85;
+      var estDd = Math.min(-2, Math.round(rawDd * 10) / 10);
+      var recMonths = Math.max(3, Math.round(c.recBase * (Math.abs(estDd) / Math.max(15, Math.abs(c.eqDd))) * (dcaOn ? 0.72 : 1) * (rebOn ? 0.9 : 1)));
+      var score = Math.max(20, Math.min(98, Math.round(100 - Math.abs(estDd) * 1.15 + (dcaOn ? 6 : 0) + (rebOn ? 5 : 0))));
+      var out = document.getElementById("crashKpiOut");
+      if (out) {
+        out.innerHTML =
+          '<div class="kpi"><div class="k">선택 폭락장</div><div class="v" style="font-size:15px;">' + c.name + '</div><div class="s">교육용 구간 스트레스 테스트</div></div>' +
+          '<div class="kpi"><div class="k">조합 A 추정 최대낙폭</div><div class="v" style="color:#fb7185;">' + estDd.toFixed(1) + '%</div><div class="s">' + (dcaOn ? '적립식 완충 반영' : '거치식 기준') + '</div></div>' +
+          '<div class="kpi"><div class="k">추정 원금 회복기간</div><div class="v" style="color:#38bdf8;">약 ' + recMonths + '개월</div><div class="s">' + (rebOn ? '연 1회 리밸런싱 ON' : '리밸런싱 OFF') + '</div></div>' +
+          '<div class="kpi"><div class="k">폭락장 생존 점수</div><div class="v" style="color:#34d399;">' + score + '점 / 100</div><div class="s">' + (score >= 75 ? '우수한 방어력' : score >= 55 ? '보통 (변동성 주의)' : '고위험 (현금·채권 보강 권장)') + '</div></div>';
+      }
+      var vd = document.getElementById("crashVerdict");
+      if (vd) {
+        vd.textContent = c.name + " 시뮬레이션 기준, 현재 조합 A의 추정 최대낙폭은 " + estDd.toFixed(1) + "%, 회복 기간은 약 " + recMonths + "개월(생존 점수 " + score + "점)입니다.";
+      }
+    }
+    var btns = document.getElementById("crashBtns");
+    if (btns) {
+      btns.addEventListener("click", function(e){
+        var b = e.target.closest("button[data-crash]");
+        if (!b) return;
+        activeKey = b.getAttribute("data-crash");
+        btns.querySelectorAll("button").forEach(function(x){ x.classList.toggle("active", x === b); });
+        renderCrash();
+      });
+    }
+    ["chkDcaMode","chkRebalMode","inp_aSpy","inp_aQqq","inp_aSgov","inp_aSchd"].forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) el.addEventListener("input", renderCrash);
+      if (el) el.addEventListener("change", renderCrash);
+    });
+    renderCrash();
+  })();
+
+</script>
 </body>
 </html>
