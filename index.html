@@ -1979,12 +1979,6 @@ html, body { max-width: 100%; overflow-x: clip; }
       <div style="font-weight:800;margin-bottom:6px">상승·하락 색상</div>
       <label><input type="radio" name="conv" value="kr" /> 한국식 (상승 빨강 · 하락 파랑)</label>
       <label><input type="radio" name="conv" value="us" /> 미국식 (상승 초록 · 하락 빨강)</label>
-      <div style="font-weight:800;margin:10px 0 6px">데이터 파일</div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap">
-        <input id="jsonFileInput" type="file" accept=".json" hidden />
-        <button class="btn" id="btnImport" type="button">JSON 불러오기</button>
-        <button class="btn" id="btnCsv" type="button">CSV 저장</button>
-      </div>
     </div>
     <nav class="chipnav" id="chipnav" aria-label="섹션 바로가기" style="display:none"></nav>
 
@@ -4186,10 +4180,10 @@ html, body { max-width: 100%; overflow-x: clip; }
       const url = location.origin + location.pathname + '#' + (state.curSec || 's0');
       try { await navigator.clipboard.writeText(url); toast('섹션 링크를 복사했습니다'); } catch (_) { prompt('아래 링크를 복사하세요', url); }
     });
-    $('btnCsv').addEventListener('click', exportCsv);
+    if ($('btnCsv')) $('btnCsv').addEventListener('click', exportCsv);
     const fi = $('jsonFileInput');
-    $('btnImport').addEventListener('click', () => fi.click());
-    fi.addEventListener('change', (e) => {
+    if ($('btnImport') && fi) $('btnImport').addEventListener('click', () => fi.click());
+    if (fi) fi.addEventListener('change', (e) => {
       const f = e.target.files && e.target.files[0]; if (!f) return;
       const rd = new FileReader();
       rd.onload = () => { try { const j = JSON.parse(String(rd.result)); if (!j || !j.series || !j.series.length) throw new Error('series 없음'); state.data = j; state.sample = false; renderAll(); toast(`${f.name} 불러오기 완료`); } catch (err) { toast('오류: ' + err.message); } finally { fi.value = ''; } };
