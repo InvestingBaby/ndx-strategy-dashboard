@@ -1364,3 +1364,164 @@ window.ibTrack = function(eventName, params) {
     }
   } catch (_e) {}
 })();
+
+
+/* === IB MOBILE RETENTION ENGINE V1 (#1 Bottom Dock, #4 Favorites, #9 Snapshot Compare, #10 Quick Chips) === */
+(function(){
+  try {
+    function mountMobileRetentionEngine() {
+      var path = window.location.pathname || "/";
+      var slug = path.replace(/^\/|\/$/g, "") || "home";
+      if (slug === "links") return;
+
+      // Inject shared CSS for Bottom Dock, Pin Button, Snapshot Compare, Quick Chips
+      if (!document.getElementById("ibRetEngineStyle")) {
+        var st = document.createElement("style");
+        st.id = "ibRetEngineStyle";
+        st.textContent = [
+          ".ib-fav-pin{display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:6px 12px;border-radius:10px;border:1px solid rgba(250,204,21,0.35);background:rgba(250,204,21,0.1);color:#fde047;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;margin:8px 0 4px;}",
+          ".ib-fav-pin.pinned{background:rgba(250,204,21,0.24);border-color:#facc15;}",
+          ".ib-qchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px;}",
+          ".ib-qchip{min-height:34px;padding:4px 9px;border-radius:8px;border:1px solid rgba(148,163,184,0.26);background:rgba(30,41,59,0.68);color:#cbd5e1;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;}",
+          ".ib-qchip:active{background:rgba(56,189,248,0.22);border-color:#38bdf8;}",
+          ".ib-snap-box{margin-top:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;}",
+          ".ib-snap-item{background:rgba(15,23,42,0.82);border:1px solid rgba(56,189,248,0.25);border-radius:12px;padding:10px 12px;font-size:12px;color:#cbd5e1;}",
+          ".ib-mob-dock{display:none;}",
+          ".ib-fav-drawer{display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:9998;background:#0f172a;border:1px solid rgba(56,189,248,0.35);border-radius:16px;padding:14px;box-shadow:0 12px 32px rgba(0,0,0,0.55);max-height:55vh;overflow-y:auto;}",
+          ".ib-fav-drawer.open{display:block;}",
+          "@media(max-width:640px){",
+          "body{padding-bottom:78px!important;}",
+          ".ib-mob-dock{display:flex!important;position:fixed;left:0;right:0;bottom:0;z-index:9997;background:rgba(11,17,28,0.96);backdrop-filter:blur(12px);border-top:1px solid rgba(148,163,184,0.2);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));justify-content:space-around;align-items:center;gap:4px;}",
+          "html[data-theme='light'] .ib-mob-dock{background:rgba(255,255,255,0.97);border-top-color:rgba(15,23,42,0.12);}",
+          ".ib-dock-btn{flex:1;min-height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:#94a3b8;font-size:11px;font-weight:700;background:transparent;border:none;cursor:pointer;border-radius:10px;white-space:nowrap;}",
+          ".ib-dock-btn.active,.ib-dock-btn:active{color:#38bdf8;background:rgba(56,189,248,0.12);}",
+          "}"
+        ].join("\n");
+        document.head.appendChild(st);
+      }
+
+      // #4 Favorites Storage Helper
+      var FAV_KEY = "ib_fav_tools_v1";
+      function getFavs() { try { return JSON.parse(localStorage.getItem(FAV_KEY) || "[]"); } catch (_e) { return []; } }
+      function saveFavs(list) { try { localStorage.setItem(FAV_KEY, JSON.stringify(list.slice(0,12))); } catch (_e) {} }
+
+      // Mount Pin button on tool subpages (not home / calculators)
+      if (slug !== "home" && slug !== "calculators" && slug !== "about") {
+        var h1 = document.querySelector("h1");
+        if (h1 && h1.parentNode && !document.getElementById("ibFavPinBtn")) {
+          var toolTitle = h1.textContent.trim();
+          var pinBtn = document.createElement("button");
+          pinBtn.id = "ibFavPinBtn";
+          pinBtn.type = "button";
+          pinBtn.className = "ib-fav-pin";
+          function syncPin() {
+            var favs = getFavs();
+            var isPinned = favs.some(function(x){ return x.slug === slug; });
+            pinBtn.classList.toggle("pinned", isPinned);
+            pinBtn.textContent = isPinned ? "★ 즐겨찾기 저장됨" : "☆ 이 도구 즐겨찾기";
+          }
+          pinBtn.addEventListener("click", function(){
+            var favs = getFavs();
+            var exists = favs.some(function(x){ return x.slug === slug; });
+            if (exists) favs = favs.filter(function(x){ return x.slug !== slug; });
+            else favs.unshift({ slug: slug, title: toolTitle, url: "/" + slug + "/" });
+            saveFavs(favs);
+            syncPin();
+          });
+          syncPin();
+          h1.parentNode.insertBefore(pinBtn, h1.nextSibling);
+        }
+      }
+
+      // #10 Quick Amount Chips (+100만 / +500만 / +1000만) on KRW 만원 inputs
+      if (slug !== "home" && slug !== "calculators") {
+        document.querySelectorAll('input[type="number"]').forEach(function(inp){
+          if (inp.dataset.ibChipsMounted) return;
+          var lbl = inp.parentNode && inp.parentNode.querySelector("label");
+          var txt = (lbl ? lbl.textContent : "") + " " + (inp.placeholder || "");
+          if (txt.indexOf("만 원") === -1 && txt.indexOf("만원") === -1) return;
+          inp.dataset.ibChipsMounted = "1";
+          var row = document.createElement("div");
+          row.className = "ib-qchips";
+          [100, 500, 1000].forEach(function(delta){
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "ib-qchip";
+            b.textContent = "+" + delta.toLocaleString() + "만";
+            b.addEventListener("click", function(){
+              var cur = parseFloat(inp.value) || 0;
+              inp.value = Math.round(cur + delta);
+              inp.dispatchEvent(new Event("input", { bubbles: true }));
+              inp.dispatchEvent(new Event("change", { bubbles: true }));
+            });
+            row.appendChild(b);
+          });
+          inp.parentNode.appendChild(row);
+        });
+      }
+
+      // #9 Calculator Scenario Snapshot Compare (save up to 3 results)
+      var shareBar = document.getElementById("ibShareActionBar");
+      if (shareBar && !document.getElementById("ibSnapSaveBtn")) {
+        var snaps = [];
+        var snapBox = document.createElement("div");
+        snapBox.id = "ibSnapCompareBox";
+        snapBox.className = "ib-snap-box";
+        shareBar.parentNode.insertBefore(snapBox, shareBar.nextSibling);
+
+        var snapBtn = document.createElement("button");
+        snapBtn.id = "ibSnapSaveBtn";
+        snapBtn.type = "button";
+        snapBtn.textContent = "📌 결과 비교 저장";
+        snapBtn.style.cssText = "padding:8px 13px;border-radius:10px;border:1px solid rgba(167,139,250,0.4);background:rgba(167,139,250,0.14);color:#ddd6fe;font-size:12.5px;font-weight:700;cursor:pointer;min-height:44px;white-space:nowrap;";
+        snapBtn.addEventListener("click", function(){
+          var vEl = document.getElementById("verdictOut") || document.getElementById("txOut") || document.getElementById("isOut") || document.getElementById("dvOut") || document.getElementById("kpiOut");
+          var txt = vEl ? vEl.textContent.replace(/\s+/g, " ").trim().slice(0, 110) : "결과 저장됨";
+          snaps.unshift({ idx: snaps.length + 1, txt: txt });
+          if (snaps.length > 3) snaps = snaps.slice(0, 3);
+          snapBox.innerHTML = snaps.map(function(s, i){
+            return '<div class="ib-snap-item"><strong style="color:#a78bfa;">비교안 #' + (snaps.length - i) + '</strong><div style="margin-top:4px;line-height:1.45;">' + s.txt + '</div></div>';
+          }).join("");
+        });
+        shareBar.appendChild(snapBtn);
+      }
+
+      // #1 Mobile Bottom Sticky 5-Tab App Dock + Favorites Drawer
+      if (!document.getElementById("ibMobileDock")) {
+        var drawer = document.createElement("div");
+        drawer.id = "ibFavDrawer";
+        drawer.className = "ib-fav-drawer";
+        document.body.appendChild(drawer);
+
+        var dock = document.createElement("nav");
+        dock.id = "ibMobileDock";
+        dock.className = "ib-mob-dock";
+        dock.setAttribute("aria-label", "모바일 하단 빠른 메뉴");
+        dock.innerHTML =
+          '<a class="ib-dock-btn' + (slug === "home" ? " active" : "") + '" href="/"><span>🌡️</span><span>온도</span></a>' +
+          '<a class="ib-dock-btn' + (slug === "calculators" ? " active" : "") + '" href="/calculators/"><span>🧮</span><span>계산기</span></a>' +
+          '<a class="ib-dock-btn' + (slug === "guru-portfolio" ? " active" : "") + '" href="/guru-portfolio/"><span>🏆</span><span>거장</span></a>' +
+          '<a class="ib-dock-btn' + (slug === "crash-test" ? " active" : "") + '" href="/crash-test/"><span>🎮</span><span>생존게임</span></a>' +
+          '<button type="button" class="ib-dock-btn" id="ibDockFavBtn"><span>⭐</span><span>즐겨찾기</span></button>';
+        document.body.appendChild(dock);
+
+        var favBtn = document.getElementById("ibDockFavBtn");
+        favBtn.addEventListener("click", function(){
+          var isOpen = drawer.classList.toggle("open");
+          if (!isOpen) return;
+          var favs = getFavs();
+          drawer.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><strong style="font-size:14px;color:#f1f5f9;">⭐ 내 즐겨찾기 도구 (' + favs.length + ')</strong><button type="button" onclick="document.getElementById(\'ibFavDrawer\').classList.remove(\'open\')" style="background:none;border:none;color:#94a3b8;font-size:16px;cursor:pointer;min-height:36px;min-width:36px;">✕</button></div>' +
+            (favs.length
+              ? favs.map(function(f){ return '<a href="' + f.url + '" style="display:block;padding:10px 12px;margin-bottom:6px;border-radius:10px;background:rgba(30,41,59,0.75);color:#e2e8f0;text-decoration:none;font-size:13px;font-weight:700;">★ ' + f.title + '</a>'; }).join("")
+              : '<div style="font-size:13px;color:#94a3b8;line-height:1.5;">아직 저장한 도구가 없습니다.<br/>각 계산기 상단의 <strong>☆ 이 도구 즐겨찾기</strong>를 눌러 추가해 보세요!</div>');
+        });
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", mountMobileRetentionEngine);
+    } else {
+      mountMobileRetentionEngine();
+    }
+  } catch (_e) {}
+})();
