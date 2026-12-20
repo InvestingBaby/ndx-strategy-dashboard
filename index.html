@@ -6113,20 +6113,8 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
     }
     const ndx = Array.isArray(D.series) ? D.series : [];
     if (which === 'ndx') return ndx;
-    // Derive realistic S&P 500 OHLC proxy from real NDX OHLC (ratio ~ 0.228) until first update_data.py v10 run
-    const ratio = 0.228;
-    return ndx.map(r => ({
-      d: r.d,
-      o: Number(((r.o || r.c) * ratio).toFixed(2)),
-      h: Number(((r.h || r.c) * ratio).toFixed(2)),
-      l: Number(((r.l || r.c) * ratio).toFixed(2)),
-      c: Number((r.c * ratio).toFixed(2)),
-      m50: r.m120 ? Number((r.m120 * ratio * 1.006).toFixed(2)) : null,
-      m120: r.m120 ? Number((r.m120 * ratio).toFixed(2)) : null,
-      m200: r.m200 ? Number((r.m200 * ratio).toFixed(2)) : null,
-      d200: r.d200,
-      dd52: r.dd,
-    }));
+    // Do NOT fabricate S&P 500 from NDX * 0.228; return empty array when real spx_series is unavailable
+    return [];
   }
 
   function resampleOHLC(series, tf) {
@@ -6220,15 +6208,11 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
   function renderV10M7(D) {
     const el = document.getElementById('v10M7Bar');
     if (!el) return;
-    const items = (D && Array.isArray(D.m7) && D.m7.length) ? D.m7 : [
-      { symbol: 'NVDA', close: 138.40, chg: 1.82 },
-      { symbol: 'AAPL', close: 248.10, chg: 0.64 },
-      { symbol: 'MSFT', close: 441.25, chg: -0.35 },
-      { symbol: 'AMZN', close: 224.80, chg: 1.15 },
-      { symbol: 'GOOGL', close: 192.60, chg: 0.91 },
-      { symbol: 'META', close: 618.40, chg: -0.48 },
-      { symbol: 'TSLA', close: 412.90, chg: 2.34 },
-    ];
+    const items = (D && Array.isArray(D.m7) && D.m7.length) ? D.m7 : [];
+    if (!items.length) {
+      el.innerHTML = '<span class="v10-m7-lbl">M7 빅테크</span><span class="v10-m7-chip" style="opacity:.78;">실데이터 수집 대기 중</span>';
+      return;
+    }
     el.innerHTML = '<span class="v10-m7-lbl">M7 빅테크</span>' + items.map(x => {
       const cls = Number(x.chg) >= 0 ? 'up' : 'dn';
       const sg = Number(x.chg) >= 0 ? '+' : '';
@@ -6274,24 +6258,25 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
     const spxD200S = Math.round(Math.max(0, Math.min(100, 50 + Number(L.spx_disp200 != null ? L.spx_disp200 : L.disp200 || 0) * 3.2)));
     const vixStab = Math.round(Math.max(0, Math.min(100, 100 - (Number(L.vix || 20) - 10) * 3.2)));
     const hyStab = Math.round(Math.max(0, Math.min(100, 100 - (Number(L.hy || 3.5) - 2.5) * 28)));
-    const fpeVal = (D.valuation && D.valuation.spx_fpe_forward) || 21.5;
-    const fpeS = Math.round(Math.max(0, Math.min(100, (fpeVal - 14) / 12 * 100)));
+    const fpeVal = (D.valuation && D.valuation.spx_fpe_forward != null) ? Number(D.valuation.spx_fpe_forward) : null;
+    const fpeS = fpeVal != null ? Math.round(Math.max(0, Math.min(100, (fpeVal - 14) / 12 * 100))) : null;
     const comps = (v10t && Array.isArray(v10t.components) && v10t.components.length === 5) ? v10t.components : [
       { label: '공포탐욕', score: fgS, desc: 'CNN Fear & Greed (0 극공포 ~ 100 극탐욕)' },
-      { label: 'S&P 200MA', score: spxD200S, desc: 'S&P 500 200일선 이격도 5년 백분위' },
+      { label: 'S&P 200MA', score: L.spx_disp200 != null ? spxD200S : null, desc: 'S&P 500 200일선 이격도 5년 백분위' },
       { label: 'VIX 안정도', score: vixStab, desc: 'VIX 변동성이 낮을수록 높은 점수(안정)' },
       { label: '신용위험(HY)', score: hyStab, desc: '미국 하이일드 스프레드 안정도(PCR 노이즈 대체)' },
-      { label: 'S&P 선행PER', score: fpeS, desc: `S&P 500 선행 PER(${fpeVal}x) 밸류에이션 온도` },
+      { label: 'S&P 선행PER', score: fpeS, desc: fpeVal != null ? `S&P 500 선행 PER(${fpeVal}x) 밸류에이션 온도` : 'S&P 500 선행 PER (미수신 — 평균 제외)' },
     ];
-    const score = (v10t && v10t.score != null) ? Math.round(v10t.score) : Math.round(comps.reduce((a, b) => a + Number(b.score || 50), 0) / comps.length);
+    const validScores = comps.map(c => c.score).filter(v => v != null && Number.isFinite(Number(v))).map(Number);
+    const score = (v10t && v10t.score != null) ? Math.round(v10t.score) : (validScores.length ? Math.round(validScores.reduce((a, b) => a + b, 0) / validScores.length) : null);
     const gTempVal = document.getElementById('gTempVal');
-    if (gTempVal) gTempVal.textContent = `${score}점`;
+    if (gTempVal) gTempVal.textContent = score != null ? `${score}점` : '-';
     const gTempLbl = document.getElementById('gTempLbl');
-    if (gTempLbl) gTempLbl.textContent = score < 25 ? '매우 차가움' : score < 45 ? '차가움 (분할 관찰)' : score <= 60 ? '적정 중립' : score < 78 ? '따뜻함 (주의)' : '과열 구간';
+    if (gTempLbl) gTempLbl.textContent = score == null ? '수집 대기' : (score < 25 ? '매우 차가움' : score < 45 ? '차가움 (분할 관찰)' : score <= 60 ? '적정 중립' : score < 78 ? '따뜻함 (주의)' : '과열 구간');
     const gTempChips = document.getElementById('gTempChips');
     if (gTempChips) {
       gTempChips.innerHTML = comps.map(c =>
-        `<div class="chip" data-tip="${c.desc}"><span>${c.label}</span><b>${Math.round(Number(c.score || 0))}</b></div>`
+        `<div class="chip" data-tip="${c.desc}"><span>${c.label}</span><b>${(c.score != null && Number.isFinite(Number(c.score))) ? Math.round(Number(c.score)) : '-'}</b></div>`
       ).join('');
     }
   }
@@ -6303,14 +6288,12 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
     const L = D.latest, P = D.peak_info || {};
     const ndxS = (D.series || []).slice(-60);
     const spxS = getIndexSeries(D, 'spx').slice(-60);
-    const fxS = (Array.isArray(D.fx_series) && D.fx_series.length >= 20)
-      ? D.fx_series.slice(-60)
-      : ndxS.map((r, i) => ({ d: r.d, c: Number((1415 + Math.sin(i / 8) * 14 + (i * 0.25)).toFixed(1)) }));
+    const fxS = (Array.isArray(D.fx_series) && D.fx_series.length >= 20) ? D.fx_series.slice(-60) : [];
 
-    const spxLast = spxS.length ? spxS[spxS.length - 1].c : 6012.40;
-    const spxChg = L.spx_chg != null ? Number(L.spx_chg) : (spxS.length >= 2 ? ((spxLast / spxS[spxS.length - 2].c - 1) * 100) : 0.45);
-    const fxLast = L.usdkrw != null ? Number(L.usdkrw) : (fxS.length ? fxS[fxS.length - 1].c : 1432.5);
-    const fxChg = L.usdkrw_chg != null ? Number(L.usdkrw_chg) : 0.18;
+    const spxLast = spxS.length ? spxS[spxS.length - 1].c : (L.spx_close != null ? Number(L.spx_close) : null);
+    const spxChg = L.spx_chg != null ? Number(L.spx_chg) : (spxS.length >= 2 ? ((spxLast / spxS[spxS.length - 2].c - 1) * 100) : null);
+    const fxLast = L.usdkrw != null ? Number(L.usdkrw) : (fxS.length ? fxS[fxS.length - 1].c : null);
+    const fxChg = L.usdkrw_chg != null ? Number(L.usdkrw_chg) : (fxS.length >= 2 ? ((fxLast / fxS[fxS.length - 2].c - 1) * 100) : null);
     const dd52 = P.drawdown_52w_pct != null ? Number(P.drawdown_52w_pct) : Number(P.drawdown_104w_pct || -12.6);
 
     const fmtN = (v, d = 2) => (v != null && !isNaN(Number(v))) ? Number(v).toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d }) : '-';
@@ -6368,7 +6351,7 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
     if (V10.modalKey === 'spx') {
       pairs = getIndexSeries(D, 'spx').map(r => [r.d, r.c]);
     } else if (V10.modalKey === 'usdkrw') {
-      const fx = (Array.isArray(D.fx_series) && D.fx_series.length) ? D.fx_series : (D.series || []).map((r, i) => ({ d: r.d, c: Number((1415 + Math.sin(i / 8) * 14 + i * 0.25).toFixed(1)) }));
+      const fx = (Array.isArray(D.fx_series) && D.fx_series.length) ? D.fx_series : [];
       pairs = fx.map(r => [r.d, r.c]);
     } else {
       const fieldMap = { ndx: 'c', dd52: 'dd', ma200: 'd200', vix: 'vix', t10: 't10', hy: 'hy', rsi: 'rsi', fg: 'fg' };
@@ -6412,7 +6395,7 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
         modeBadge.style.background = 'rgba(245,158,11,0.16)';
         modeBadge.style.color = '#fbbf24';
         modeBadge.style.border = '1px solid rgba(245,158,11,0.35)';
-        modeBadge.textContent = 'S&P 500 실데이터 갱신 대기(임시 NDX 비례 환산)';
+        modeBadge.textContent = 'S&P 500 실데이터 수집 대기 중 (임시 합성 비활성화)';
       } else {
         modeBadge.style.display = 'none';
         modeBadge.textContent = '';
@@ -6622,29 +6605,25 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
   // 5) Yield Spread (10Y-2Y) + 11 S&P 500 Sectors Heatmap
   function renderV10MacroPanels(D) {
     const L = (D && D.latest) || {};
-    const t10 = Number(L.t10 != null ? L.t10 : 4.52);
-    const t2 = Number(L.t2 != null ? L.t2 : 4.21);
-    const sp = Number(L.spread_10_2 != null ? L.spread_10_2 : (t10 - t2));
+    const t10 = L.t10 != null ? Number(L.t10) : null;
+    const t2 = L.t2 != null ? Number(L.t2) : null;
+    const sp = L.spread_10_2 != null ? Number(L.spread_10_2) : ((t10 != null && t2 != null) ? (t10 - t2) : null);
     const setT = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
-    setT('v10T10', t10.toFixed(2) + '%');
-    setT('v10T2', t2.toFixed(2) + '%');
+    setT('v10T10', t10 != null ? t10.toFixed(2) + '%' : '-');
+    setT('v10T2', t2 != null ? t2.toFixed(2) + '%' : '-');
     const spEl = document.getElementById('v10Spread');
     if (spEl) {
-      spEl.textContent = `${sp >= 0 ? '+' : ''}${(sp * 100).toFixed(0)}bp`;
-      spEl.style.color = sp < 0 ? '#e05263' : '#5eead4';
+      spEl.textContent = sp != null ? `${sp >= 0 ? '+' : ''}${(sp * 100).toFixed(0)}bp` : '-';
+      spEl.style.color = sp == null ? '#94a3b8' : (sp < 0 ? '#e05263' : '#5eead4');
     }
-    setT('v10YcBadge', sp < 0 ? '장단기 역전 (침체 경계)' : '정상 우상향 (+구간)');
+    setT('v10YcBadge', sp == null ? '2년물 수집 대기' : (sp < 0 ? '장단기 역전 (침체 경계)' : '정상 우상향 (+구간)'));
 
     const secGrid = document.getElementById('v10SectorGrid');
     if (secGrid) {
-      const secs = (D && Array.isArray(D.sectors) && D.sectors.length) ? D.sectors : [
-        { symbol: 'XLK', name: '기술', chg: 1.42 }, { symbol: 'XLF', name: '금융', chg: 0.65 },
-        { symbol: 'XLV', name: '헬스케어', chg: -0.32 }, { symbol: 'XLY', name: '임의소비', chg: 1.08 },
-        { symbol: 'XLC', name: '통신', chg: 0.88 }, { symbol: 'XLI', name: '산업재', chg: 0.41 },
-        { symbol: 'XLP', name: '필수소비', chg: -0.54 }, { symbol: 'XLE', name: '에너지', chg: -0.92 },
-        { symbol: 'XLU', name: '유틸리티', chg: -0.45 }, { symbol: 'XLRE', name: '부동산', chg: -0.18 },
-        { symbol: 'XLB', name: '소재', chg: 0.24 },
-      ];
+      const secs = (D && Array.isArray(D.sectors) && D.sectors.length) ? D.sectors : [];
+      if (!secs.length) {
+        secGrid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:16px;color:#94a3b8;font-size:13px;">섹터 ETF 실데이터 수집 대기 중입니다.</div>';
+      } else {
       secGrid.innerHTML = secs.map(s => {
         const up = Number(s.chg) >= 0;
         const alpha = Math.min(0.28, 0.08 + Math.abs(Number(s.chg)) * 0.08).toFixed(2);
@@ -6652,6 +6631,7 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
         const col = up ? '#fca5a5' : '#93c5fd';
         return `<div class="v10-sec-tile" style="background:${bg}"><span class="sn">${s.name}</span><span class="st">${s.symbol}</span><span class="sc" style="color:${col}">${up ? '+' : ''}${Number(s.chg).toFixed(2)}%</span></div>`;
       }).join('');
+      }
     }
   }
 
