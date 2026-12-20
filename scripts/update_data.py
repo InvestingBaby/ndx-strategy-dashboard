@@ -1153,19 +1153,21 @@ def collect_v10_extras(market: dict, existing: dict) -> None:
         spx_d200_hist = [r["d200"] for r in spx_series if r.get("d200") is not None]
         spx_d200_p = pct_rank(spx_d200_hist, L.get("spx_disp200")) if spx_d200_hist else None
         pcts = market.get("percentiles") or {}
-        vix_stab = r2(100.0 - pcts["vix"]) if pcts.get("vix") is not None else None
+        vix_pct = pcts.get("vix") if pcts.get("vix") is not None else pcts.get("vix_since1990")
+        vix_stab = r2(100.0 - float(vix_pct)) if vix_pct is not None else None
         hy_hist = [r["hy"] for r in (market.get("series") or []) if r.get("hy") is not None]
         hy_p = pct_rank(hy_hist, L.get("hy")) if hy_hist and L.get("hy") is not None else None
         hy_stab = r2(100.0 - hy_p) if hy_p is not None else None
-        # S&P 500 선행 PER (manual_inputs or default 21.5x -> 14x=0점 ~ 26x=100점 정규화)
-        spx_fpe = (market.get("valuation") or {}).get("spx_fpe_forward") or 21.5
-        fpe_score = r2(max(0.0, min(100.0, (float(spx_fpe) - 14.0) / 12.0 * 100.0)))
+        # S&P 500 선행 PER (실측값만 사용 — 미수신 시 21.5 하드코딩 금지 및 점수 제외)
+        spx_fpe = (market.get("valuation") or {}).get("spx_fpe_forward")
+        fpe_score = r2(max(0.0, min(100.0, (float(spx_fpe) - 14.0) / 12.0 * 100.0))) if spx_fpe is not None else None
+        fpe_desc = f"S&P 500 선행 PER ({spx_fpe}x) 밸류에이션 온도" if spx_fpe is not None else "S&P 500 선행 PER (미수신 — 평균 제외)"
         parts = [
             {"key": "fg", "label": "공포탐욕", "score": r2(fg_s), "desc": "CNN Fear & Greed (0 극공포 ~ 100 극탐욕)"},
             {"key": "spx_ma200", "label": "S&P 200MA", "score": r2(spx_d200_p), "desc": "S&P 500 200일선 이격도 5년 백분위"},
             {"key": "vix_stab", "label": "VIX 안정도", "score": vix_stab, "desc": "VIX 낮을수록(안정) 높은 점수 (역산 백분위)"},
             {"key": "hy_credit", "label": "신용위험(HY)", "score": hy_stab, "desc": "미국 하이일드 스프레드 안정도 (낮을수록 안전)"},
-            {"key": "spx_fpe", "label": "S&P 선행PER", "score": fpe_score, "desc": f"S&P 500 선행 PER ({spx_fpe}x) 밸류에이션 온도"},
+            {"key": "spx_fpe", "label": "S&P 선행PER", "score": fpe_score, "desc": fpe_desc},
         ]
         valid = [p["score"] for p in parts if p["score"] is not None]
         score_v10 = round(sum(valid) / len(valid)) if valid else market["temperature"]["score"]
