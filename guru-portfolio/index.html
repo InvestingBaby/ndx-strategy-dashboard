@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>투자거장 포트폴리오 따라하기 계산기 (올웨더·버핏 90/10·13F) | 재테크베이비</title>
+  <meta name="description" content="레이 달리오 올웨더, 워런 버핏 90/10, 영구포트폴리오, 예일대 모델에 내 투자금을 대입해 ETF별 매수 주수·월배당·폭락장 방어력을 계산합니다." />
+  <link rel="canonical" href="https://investingbaby.com/guru-portfolio/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="투자거장 포트폴리오 따라하기 계산기 (올웨더·버핏 90/10·13F) | 재테크베이비" />
+  <meta property="og:description" content="레이 달리오 올웨더, 워런 버핏 90/10, 영구포트폴리오, 예일대 모델에 내 투자금을 대입해 ETF별 매수 주수·월배당·폭락장 방어력을 계산합니다." />
+  <meta property="og:url" content="https://investingbaby.com/guru-portfolio/" />
+  <meta property="og:image" content="https://investingbaby.com/assets/brand-mark.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "투자거장 포트폴리오 따라하기", "url": "https://investingbaby.com/guru-portfolio/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "표시되는 ETF 주수는 실시간 체결가 기준인가요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 교육용 참고 기준가와 입력 환율을 바탕으로 산출한 추정 주수이며, 실제 매매 시점의 시장가·환율에 따라 달라집니다."}}, {"@type": "Question", "name": "SEC 13F 공시 데이터는 왜 45일 지연되나요?", "acceptedAnswer": {"@type": "Answer", "text": "미국 대형 기관투자자의 분기 보유 내역(Form 13F)은 분기 종료 후 최대 45일 이내 공시되므로, 공시 시점에는 이미 비중이 변경되었을 수 있습니다."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "재테크베이비 홈", "item": "https://investingbaby.com/"}, {"@type": "ListItem", "position": 2, "name": "전체 계산기", "item": "https://investingbaby.com/calculators/"}, {"@type": "ListItem", "position": 3, "name": "투자거장 포트폴리오 따라하기", "item": "https://investingbaby.com/guru-portfolio/"}]}</script>
+  <style>
+  :root {
+    --bg:#0b111c; --panel:#111a2b; --line:rgba(148,163,184,0.18);
+    --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --good:#34d399; --warn:#f59e0b; --bad:#fb7185;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR",sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  .wrap { max-width:980px; margin:0 auto; padding:16px 16px 64px; }
+  .hero { margin-bottom:16px; }
+  .badge { display:inline-block; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:700; background:rgba(56,189,248,0.14); color:#7dd3fc; border:1px solid rgba(56,189,248,0.3); }
+  h1 { margin:8px 0 6px; font-size:clamp(22px,4.5vw,30px); line-height:1.28; letter-spacing:-0.02em; }
+  .lead { margin:0; color:var(--muted); font-size:14px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:18px; margin-bottom:14px; }
+  .card h2 { margin:0 0 12px; font-size:17px; }
+  .grid2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  .grid3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+  .field { display:flex; flex-direction:column; gap:5px; }
+  .field label { font-size:12.5px; color:var(--muted); font-weight:600; display:flex; justify-content:space-between; }
+  .field input, .field select { width:100%; min-height:44px; padding:9px 12px; border-radius:10px; border:1px solid var(--line); background:#090f19; color:var(--text); font-size:15px; font-weight:700; }
+  .field input[type="range"] { min-height:36px; padding:0; accent-color:var(--accent); background:transparent; border:none; }
+  .preset-row { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+  .preset-btn { min-height:44px; padding:8px 13px; border-radius:10px; border:1px solid rgba(148,163,184,0.28); background:rgba(30,41,59,0.68); color:#e2e8f0; font-size:13px; font-weight:700; cursor:pointer; white-space:nowrap; }
+  .preset-btn.active, .preset-btn:hover { border-color:var(--accent); background:rgba(56,189,248,0.18); color:#e0f2fe; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin:12px 0; }
+  .kpi { background:rgba(15,23,42,0.72); border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
+  .kpi .k { font-size:12px; color:var(--muted); }
+  .kpi .v { font-size:20px; font-weight:800; margin-top:4px; }
+  .kpi .s { font-size:11.5px; color:var(--muted); margin-top:2px; }
+  .verdict { background:linear-gradient(135deg,rgba(56,189,248,0.12),rgba(16,185,129,0.08)); border:1px solid rgba(56,189,248,0.3); border-radius:14px; padding:14px 16px; font-size:14px; font-weight:600; margin-top:10px; }
+  .notice { font-size:12px; color:var(--muted); background:rgba(148,163,184,0.08); border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-top:12px; }
+  .cta-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .cta-link { display:inline-flex; align-items:center; min-height:44px; padding:8px 14px; border-radius:10px; background:rgba(56,189,248,0.15); border:1px solid rgba(56,189,248,0.35); color:#bae6fd; font-size:13px; font-weight:700; text-decoration:none; }
+  .tbl { width:100%; border-collapse:collapse; font-size:13px; margin-top:8px; }
+  .tbl th, .tbl td { padding:9px 8px; border-bottom:1px solid var(--line); text-align:left; }
+  .tbl th { color:var(--muted); font-weight:700; }
+  .bar-bg { width:100%; height:10px; border-radius:999px; background:rgba(148,163,184,0.16); overflow:hidden; margin-top:5px; }
+  .bar-fill { height:100%; border-radius:999px; background:linear-gradient(90deg,#38bdf8,#34d399); transition:width .25s ease; }
+  .faq details { border-top:1px solid var(--line); padding:10px 0; }
+  .faq summary { cursor:pointer; font-weight:700; font-size:14px; }
+  .faq p { margin:6px 0 0; font-size:13.5px; color:var(--muted); }
+  @media (max-width:640px) {
+    .grid2, .grid3 { grid-template-columns:1fr; }
+    .wrap { padding:12px 12px 56px; }
+    .card { padding:14px; }
+  }
+</style>
+</head>
+<body>
+  <header class="v9-hdr">
+    <div class="v9-hdr-top">
+      <a class="v9-brand" href="/">
+        <div class="v9-brand-logo" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
+        <div class="v9-brand-txt"><span class="v9-brand-main">미국증시 투자 허브</span><span class="v9-brand-sep">|</span><span class="v9-brand-sub">재테크베이비</span></div>
+      </a>
+      <div class="hdr-links">
+        <a class="v9-home-link" href="/">시장 온도계</a>
+        <a class="v9-home-link" href="/calculators/">전체 계산기</a>
+        <a class="v9-home-link" href="/portfolio-builder/">성향별 포폴 빌더</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge">거장 자산배분 · 교육용 시뮬레이터</span>
+      <h1>투자거장 포트폴리오 따라하기</h1>
+      <p class="lead">레이 달리오·워런 버핏·해리 브라운·예일대 모델에 내 투자금을 넣으면 ETF별 배분 금액과 추정 주수·2022년 방어력을 바로 계산합니다.</p>
+    </section>
+
+    
+    <section class="card">
+      <h2>1단계 · 클래식 투자거장 모델 선택 &amp; 내 투자금 계산</h2>
+      <div class="preset-row" id="guruBtns">
+        <button type="button" class="preset-btn active" data-guru="allweather">레이 달리오 올웨더</button>
+        <button type="button" class="preset-btn" data-guru="buffett90">워런 버핏 90/10</button>
+        <button type="button" class="preset-btn" data-guru="permanent">해리 브라운 영구포폴</button>
+        <button type="button" class="preset-btn" data-guru="yale">예일대 기금 모델</button>
+        <button type="button" class="preset-btn" data-guru="classic6040">전통 60/40</button>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>내 시뮬레이션 투자금 (만 원)</label><input type="number" id="inpAmt" inputmode="decimal" value="3000" min="10" /></div>
+        <div class="field"><label>적용 환율 (원 / $1)</label><input type="number" id="inpFx" inputmode="decimal" value="1400" min="900" max="2000" /></div>
+      </div>
+      <div class="kpi-grid" id="kpiOut"></div>
+      <table class="tbl" id="guruTbl"></table>
+      <div class="verdict" id="verdictOut"></div>
+    </section>
+
+    <section class="card">
+      <h2>2단계 · SEC 13F 거장 포트폴리오 참고 스냅샷</h2>
+      <p class="lead" style="margin-bottom:10px;"><span class="badge" style="background:rgba(245,158,11,0.16);color:#fcd34d;border-color:rgba(245,158,11,0.35);">SEC 13F 공시 45일 지연 반영 · 교육용 참고</span></p>
+      <table class="tbl">
+        <thead><tr><th>운용사 / 거장</th><th>대표 핵심 보유 성격 (참고)</th><th>투자 철학 핵심</th></tr></thead>
+        <tbody>
+          <tr><td><strong>버크셔 해서웨이 (워런 버핏)</strong></td><td>애플(AAPL)·아멕스(AXP)·뱅크오브아메리카(BAC)·코카콜라(KO)·단기국채</td><td>경제적 해자 + 현금흐름 + 고금리 구간 단기국채 대기</td></tr>
+          <tr><td><strong>브리지워터 (레이 달리오)</strong></td><td>S&amp;P500(IVV/SPY)·신흥국(IEMG)·필수소비·헬스케어 분산</td><td>성장/물가 4계절 리스크 패리티 분산</td></tr>
+          <tr><td><strong>ARK 인베스트 (캐시 우드)</strong></td><td>테슬라(TSLA)·코인베이스(COIN)·로쿠(ROKU)·AI/바이오 혁신주</td><td>고변동성 파괴적 혁신 집중(낙폭 관리 필수)</td></tr>
+        </tbody>
+      </table>
+      <div class="cta-row">
+        <a class="cta-link" href="/portfolio-backtest/">거장 조합 vs 내 조합 백테스트 →</a>
+        <a class="cta-link" href="/crash-test/">폭락장 멘탈 생존 게임 해보기 →</a>
+      </div>
+    </section>
+
+
+    <section class="card faq">
+      <h2>자주 묻는 질문 (FAQ)</h2>
+      <details><summary>표시되는 ETF 주수는 실시간 체결가 기준인가요?</summary><p>아니요. 교육용 참고 기준가와 입력 환율을 바탕으로 산출한 추정 주수이며, 실제 매매 시점의 시장가·환율에 따라 달라집니다.</p></details>
+<details><summary>SEC 13F 공시 데이터는 왜 45일 지연되나요?</summary><p>미국 대형 기관투자자의 분기 보유 내역(Form 13F)은 분기 종료 후 최대 45일 이내 공시되므로, 공시 시점에는 이미 비중이 변경되었을 수 있습니다.</p></details>
+      <div class="notice">
+        ※ 본 도구는 <strong>교육용 참고 시뮬레이션</strong>이며, 특정 종목이나 상품에 대한 투자자문·매수 권유가 아닙니다. 모든 계산은 100% 브라우저 로컬에서 처리되며 입력값은 서버에 저장되지 않습니다.
+      </div>
+    </section>
+  </main>
+
+  <script>
+
+  var GURUS = {
+    allweather: {
+      name: "레이 달리오 올웨더 (All Weather)",
+      desc: "경기 상승·하강·인플레이션·디플레이션 4계절을 모두 방어하는 리스크 분산 모델",
+      cagr: 7.4, dd2022: -19.8, divYield: 2.6,
+      assets: [
+        { ticker: "VTI / SPY", label: "미국 전체 주식", pct: 30, px: 590 },
+        { ticker: "TLT", label: "미국 장기국채 (20년+)", pct: 40, px: 92 },
+        { ticker: "IEF", label: "미국 중기국채 (7~10년)", pct: 15, px: 95 },
+        { ticker: "GLD", label: "금 ETF", pct: 7.5, px: 245 },
+        { ticker: "DBC / GSG", label: "원자재 ETF", pct: 7.5, px: 22 }
+      ]
+    },
+    buffett90: {
+      name: "워런 버핏 90/10 (유언장 모델)",
+      desc: "저비용 S&P500 인덱스 90%에 초단기 국채 10%만 섞는 단순·장기 복리 모델",
+      cagr: 10.1, dd2022: -16.5, divYield: 1.6,
+      assets: [
+        { ticker: "VOO / SPY", label: "S&P 500 지수 ETF", pct: 90, px: 545 },
+        { ticker: "SGOV / SHV", label: "미국 초단기 국채", pct: 10, px: 100 }
+      ]
+    },
+    permanent: {
+      name: "해리 브라운 영구포트폴리오",
+      desc: "주식·장기채·금·현금을 정확히 25%씩 4등분해 극단적 폭락을 억제하는 모델",
+      cagr: 6.8, dd2022: -12.4, divYield: 2.4,
+      assets: [
+        { ticker: "VTI", label: "미국 주식", pct: 25, px: 290 },
+        { ticker: "TLT", label: "미국 장기국채", pct: 25, px: 92 },
+        { ticker: "GLD", label: "금 현물 ETF", pct: 25, px: 245 },
+        { ticker: "SGOV", label: "단기국채·현금", pct: 25, px: 100 }
+      ]
+    },
+    yale: {
+      name: "데이비드 스웬슨 예일대 모델",
+      desc: "미국·선진국·신흥국 주식과 리츠(부동산)·국채·물가연동채를 고르게 배분한 기관형 모델",
+      cagr: 8.2, dd2022: -17.9, divYield: 3.1,
+      assets: [
+        { ticker: "VTI", label: "미국 주식", pct: 30, px: 290 },
+        { ticker: "VEA", label: "선진국 주식", pct: 15, px: 50 },
+        { ticker: "VWO", label: "신흥국 주식", pct: 5, px: 45 },
+        { ticker: "VNQ", label: "미국 리츠(부동산)", pct: 20, px: 90 },
+        { ticker: "IEF", label: "미국 국채", pct: 15, px: 95 },
+        { ticker: "TIP", label: "물가연동채(TIPS)", pct: 15, px: 108 }
+      ]
+    },
+    classic6040: {
+      name: "전통 60/40 포트폴리오",
+      desc: "글로벌 기관투자자의 표준 벤치마크인 주식 60% · 채권 40% 균형 모델",
+      cagr: 8.5, dd2022: -16.1, divYield: 2.5,
+      assets: [
+        { ticker: "VOO", label: "S&P 500 주식", pct: 60, px: 545 },
+        { ticker: "BND / AGG", label: "미국 종합채권", pct: 40, px: 73 }
+      ]
+    }
+  };
+  var currentGuru = "allweather";
+  function runCalc() {
+    var g = GURUS[currentGuru];
+    var amt = Math.max(0, parseFloat(document.getElementById("inpAmt").value) || 0);
+    var fx = Math.max(900, parseFloat(document.getElementById("inpFx").value) || 1400);
+    var usdTotal = (amt * 10000) / fx;
+    var netMonthDiv = (amt * (g.divYield / 100) * 0.846) / 12;
+
+    document.getElementById("kpiOut").innerHTML =
+      '<div class="kpi"><div class="k">선택 거장 모델</div><div class="v" style="font-size:15px;">' + g.name + '</div><div class="s">교육용 참고 비중</div></div>' +
+      '<div class="kpi"><div class="k">역사적 연평균(참고)</div><div class="v" style="color:#38bdf8;">연 ' + g.cagr.toFixed(1) + '%</div><div class="s">장기 세전 참고치</div></div>' +
+      '<div class="kpi"><div class="k">2022 폭락장 방어력</div><div class="v" style="color:#fb7185;">' + g.dd2022.toFixed(1) + '%</div><div class="s">나스닥(-33%) 대비</div></div>' +
+      '<div class="kpi"><div class="k">예상 세후 월배당</div><div class="v" style="color:#34d399;">월 ' + netMonthDiv.toFixed(1) + '만 원</div><div class="s">연 배당률 약 ' + g.divYield.toFixed(1) + '%</div></div>';
+
+    var rows = '<thead><tr><th>대표 ETF</th><th>자산군</th><th>비중</th><th>배분 금액</th><th>참고 주수(추정)</th></tr></thead><tbody>' +
+      g.assets.map(function(a){
+        var krw = Math.round(amt * a.pct / 100);
+        var shares = (usdTotal * (a.pct / 100)) / a.px;
+        return '<tr><td><strong>' + a.ticker + '</strong></td><td>' + a.label + '</td><td>' + a.pct + '%</td><td>' + krw.toLocaleString() + '만 원</td><td>약 ' + shares.toFixed(1) + '주</td></tr>';
+      }).join("") + '</tbody>';
+    document.getElementById("guruTbl").innerHTML = rows;
+    document.getElementById("verdictOut").textContent =
+      g.name + " 기준 " + amt.toLocaleString() + "만 원 배분 시 예상 세후 월배당은 약 " + netMonthDiv.toFixed(1) + "만 원이며, 2022년 하락장 참고 낙폭은 " + g.dd2022.toFixed(1) + "%입니다. (" + g.desc + ")";
+  }
+  document.getElementById("guruBtns").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-guru]");
+    if (!b) return;
+    currentGuru = b.getAttribute("data-guru");
+    document.querySelectorAll("#guruBtns button").forEach(function(x){ x.classList.toggle("active", x === b); });
+    runCalc();
+  });
+  ["inpAmt","inpFx"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", runCalc);
+  });
+  runCalc();
+
+  </script>
+  <script src="../monetize_config.js" defer></script>
+</body>
+</html>
