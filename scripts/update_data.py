@@ -1064,6 +1064,184 @@ def _fetch_latest_snapshot(symbol: str) -> Optional[dict]:
         log(f"[WARN v10] snapshot {symbol} failed: {exc}")
         return None
 
+def _fetch_treasury_2y_csv() -> Tuple[Optional[str], Optional[float]]:
+    """U.S. Treasury 공식 Daily Par Yield Curve CSV에서 최신 2년물 금리(2 Yr) 조회 (FRED 실패 시 2차 폴백)"""
+    cur_year = datetime.now(timezone.utc).year
+    for yr in (cur_year, cur_year - 1):
+        url = (
+            f"https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"
+            f"daily-treasury-rates.csv/{yr}/all?type=daily_treasury_yield_curve"
+            f"&field_tdr_date_value={yr}&page&_format=csv"
+        )
+        try:
+            resp = http_get(url, {"Accept": "text/csv,*/*"}, timeout=20)
+            reader = csv.DictReader(io.StringIO(resp.text))
+            best_d: Optional[str] = None
+            best_v: Optional[float] = None
+            for row in reader:
+                raw_d = (row.get("Date") or "").strip()
+                raw_v = (row.get("2 Yr") or "").strip()
+                if not raw_d or not raw_v:
+                    continue
+                try:
+                    dt = datetime.strptime(raw_d, "%m/%d/%Y").strftime("%Y-%m-%d")
+                    val = float(raw_v)
+                except ValueError:
+                    continue
+                if 0.0 <= val <= 20.0 and (best_d is None or dt > best_d):
+                    best_d, best_v = dt, val
+            if best_d and best_v is not None:
+                return best_d, r2(best_v)
+        except Exception as exc:  # noqa: BLE001
+            log(f"[WARN v10] Treasury 2Y CSV ({yr}) failed: {exc}")
+    return None, None
+
+
+def _fetch_spx_forward_pe(manual: dict) -> Tuple[Optional[float], Optional[str]]:
+    """S&P 500 선행 PER 무료 실측 수집 (1차 Yahoo SPY/VOO forwardPE -> 1.5차 SSGA SPY FY1 -> 2차 manual_inputs.json, 하드코딩 금지)"""
+    import re
+
+    # 1차: Yahoo Finance cookie+crumb v7 quote (SPY / VOO forwardPE)
+    try:
+        sess = requests.Session()
+        sess.headers.update({"User-Agent": USER_AGENT})
+        sess.get("https://fc.yahoo.com", timeout=10)
+        crumb_r = sess.get("https://query1.finance.yahoo.com/v1/test/getcrumb", timeout=10)
+        crumb = crumb_r.text.strip() if crumb_r.status_code == 200 else ""
+        if crumb:
+            q_url = f"https://query2.finance.yahoo.com/v7/finance/quote?symbols=SPY,VOO&crumb={requests.utils.quote(crumb)}"
+            qr = sess.get(q_url, timeout=12)
+            if qr.status_code == 200:
+                for item in qr.json().get("quoteResponse", {}).get("result", []):
+                    fpe = item.get("forwardPE")
+                    if fpe is not None:
+                        val = float(fpe)
+                        if 5.0 <= val <= 80.0:
+                            sym = item.get("symbol", "SPY")
+                            return r2(val), f"Yahoo Finance {sym} forwardPE"
+    except Exception as exc:  # noqa: BLE001
+        log(f"[WARN v10] Yahoo SPY/VOO forwardPE failed: {exc}")
+
+    # 1.5차: State Street Global Advisors (SPY 공식 발행사) Price/Earnings Ratio FY1
+    try:
+        ssga_url = "https://www.ssga.com/us/en/individual/etfs/spdr-sp-500-etf-trust-spy"
+        html = http_get(ssga_url, {"Accept": "text/html,*/*"}, timeout=20).text
+        m = re.search(r"Price/Earnings Ratio FY1.*?<td[^>]*class=['\"]data['\"][^>]*>\s*([0-9]+\.[0-9]+)\s*</td>", html, re.I | re.S)
+        if m:
+            val = float(m.group(1))
+            if 5.0 <= val <= 80.0:
+                return r2(val), "SSGA SPY Official FY1 Forward P/E"
+    except Exception as exc:  # noqa: BLE001
+        log(f"[WARN v10] SSGA SPY FY1 Forward P/E failed: {exc}")
+
+    # 2차: data/manual_inputs.json spx_forward_pe 폴백 (하드코딩 금지)
+    try:
+        cfg = (manual or {}).get("spx_forward_pe") or {}
+        if cfg.get("value") is not None:
+            val = float(cfg["value"])
+            if 5.0 <= val <= 80.0:
+                src_name = cfg.get("source", "manual_inputs")
+                as_of = cfg.get("as_of", "-")
+                return r2(val), f"{src_name} ({as_of})"
+    except Exception as exc:  # noqa: BLE001
+        log(f"[WARN v10] manual spx_forward_pe parse failed: {exc}")
+
+    return None, None
+
+
+def validate_market_contract(market: dict, existing: dict) -> dict:
+    """v10.0 Schema Contract (5대 핵심 키) 및 Range Sanity Check 검증"""
+    issues: List[str] = []
+    L = market.get("latest") or {}
+    V = market.get("valuation") or {}
+    ex_L = (existing or {}).get("latest") or {}
+    ex_V = (existing or {}).get("valuation") or {}
+
+    # 1) M7 빅테크 (7종목 + 일간 등락률 ±50% 이내)
+    m7 = market.get("m7") or []
+    valid_m7 = [
+        x for x in m7
+        if isinstance(x, dict) and x.get("symbol")
+        and isinstance(x.get("close"), (int, float)) and x["close"] > 0
+        and isinstance(x.get("chg"), (int, float)) and -50.0 <= x["chg"] <= 50.0
+    ]
+    if len(valid_m7) != len(m7):
+        log(f"[SANITY] M7 outlier filtered: {len(m7)} -> {len(valid_m7)}")
+        market["m7"] = valid_m7
+    if len(market["m7"]) < 7:
+        issues.append(f"m7_count={len(market['m7'])}/7")
+
+    # 2) S&P 500 11개 섹터 ETF (11종목 + 일간 등락률 ±50% 이내)
+    secs = market.get("sectors") or []
+    valid_secs = [
+        x for x in secs
+        if isinstance(x, dict) and x.get("symbol") and x.get("name")
+        and isinstance(x.get("close"), (int, float)) and x["close"] > 0
+        and isinstance(x.get("chg"), (int, float)) and -50.0 <= x["chg"] <= 50.0
+    ]
+    if len(valid_secs) != len(secs):
+        log(f"[SANITY] sectors outlier filtered: {len(secs)} -> {len(valid_secs)}")
+        market["sectors"] = valid_secs
+    if len(market["sectors"]) < 11:
+        issues.append(f"sectors_count={len(market['sectors'])}/11")
+
+    # 3) S&P 200MA 이격도 & 5년 시계열
+    spx_d200 = L.get("spx_disp200")
+    if spx_d200 is not None and not (-60.0 <= float(spx_d200) <= 60.0):
+        log(f"[SANITY REJECT] spx_disp200 out of range: {spx_d200}")
+        L["spx_disp200"] = ex_L.get("spx_disp200")
+        issues.append("spx_disp200_outlier")
+    elif spx_d200 is None:
+        issues.append("spx_disp200_missing")
+    if len(market.get("spx_series") or []) < 200:
+        issues.append(f"spx_series_short={len(market.get('spx_series') or [])}")
+
+    # 4) S&P 선행PER (5~80배)
+    spx_fpe = V.get("spx_fpe_forward")
+    if spx_fpe is not None and not (5.0 <= float(spx_fpe) <= 80.0):
+        log(f"[SANITY REJECT] spx_fpe_forward out of range: {spx_fpe}")
+        V["spx_fpe_forward"] = ex_V.get("spx_fpe_forward")
+        issues.append("spx_fpe_outlier")
+    elif spx_fpe is None:
+        issues.append("spx_fpe_missing")
+
+    # 5) 미국 2년물(0~20%) & 10Y-2Y 스프레드(-10~+10%)
+    t2 = L.get("t2")
+    sp102 = L.get("spread_10_2")
+    if t2 is not None and not (0.0 <= float(t2) <= 20.0):
+        log(f"[SANITY REJECT] t2 out of range: {t2}")
+        L["t2"] = ex_L.get("t2")
+        L["spread_10_2"] = ex_L.get("spread_10_2")
+        issues.append("t2_outlier")
+    elif t2 is None:
+        issues.append("t2_missing")
+    if sp102 is not None and not (-10.0 <= float(sp102) <= 10.0):
+        log(f"[SANITY REJECT] spread_10_2 out of range: {sp102}")
+        L["spread_10_2"] = None
+        issues.append("spread_10_2_outlier")
+
+    # 6) temperature_v10 유효 컴포넌트 수 검증
+    tv10 = market.get("temperature_v10") or {}
+    comps = tv10.get("components") or []
+    valid_cnt = sum(1 for c in comps if c.get("score") is not None)
+    if valid_cnt < 5:
+        issues.append(f"temp_v10_valid={valid_cnt}/5")
+
+    report = {
+        "ok": len(issues) == 0,
+        "v10_valid_components": valid_cnt,
+        "m7_count": len(market.get("m7") or []),
+        "sectors_count": len(market.get("sectors") or []),
+        "issues": issues,
+    }
+    market.setdefault("meta", {})["contract_v10"] = report
+    if issues:
+        log(f"[CONTRACT WARN] v10 issues: {', '.join(issues)}")
+    else:
+        log(f"[CONTRACT OK] v10 5/5 valid | M7={report['m7_count']} | sectors={report['sectors_count']} | spx_fpe={V.get('spx_fpe_forward')} | t2={L.get('t2')} | 10Y-2Y={L.get('spread_10_2')}")
+    return report
+
+
 def collect_v10_extras(market: dict, existing: dict) -> None:
     """market_data.json에 v10.0 확장 필드(S&P500, USD/KRW, 52W낙폭, 10Y-2Y, M7, 11섹터, v10 종합온도) 안전 병합"""
     # 1) NDX 52주 전고점 대비 낙폭 추가
@@ -1118,17 +1296,29 @@ def collect_v10_extras(market: dict, existing: dict) -> None:
         log(f"[WARN v10] KRW=X fetch failed: {exc}")
     market["fx_series"] = fx_series
 
-    # 4) 미국 2년물 국채금리 (DGS2) -> 10Y-2Y 장단기 금리차
+    # 4) 미국 2년물 국채금리 (DGS2: 1차 FRED -> 2차 U.S. Treasury 공식 CSV) -> 10Y-2Y 장단기 금리차
+    t2_val: Optional[float] = None
+    t2_src: Optional[str] = None
     try:
-        t2_map, _ = fetch_fred("DGS2", "2020-01-01")
+        t2_map, how_t2 = fetch_fred("DGS2", "2020-01-01")
         if t2_map:
             last_t2_d = sorted(t2_map.keys())[-1]
-            t2_val = r2(t2_map[last_t2_d])
-            t10_val = market["latest"].get("t10")
-            market["latest"]["t2"] = t2_val
-            market["latest"]["spread_10_2"] = r2(t10_val - t2_val) if (t10_val is not None and t2_val is not None) else None
+            cand = r2(t2_map[last_t2_d])
+            if cand is not None and 0.0 <= cand <= 20.0:
+                t2_val = cand
+                t2_src = f"FRED DGS2 ({how_t2})"
     except Exception as exc:  # noqa: BLE001
-        log(f"[WARN v10] FRED DGS2 fetch failed: {exc}")
+        log(f"[WARN v10] FRED DGS2 fetch failed (try Treasury CSV): {exc}")
+    if t2_val is None:
+        _, tr_t2 = _fetch_treasury_2y_csv()
+        if tr_t2 is not None:
+            t2_val = tr_t2
+            t2_src = "U.S. Treasury Daily Par Yield Curve CSV (2 Yr)"
+    if t2_val is not None:
+        t10_val = market["latest"].get("t10")
+        market["latest"]["t2"] = t2_val
+        market["latest"]["t2_source"] = t2_src
+        market["latest"]["spread_10_2"] = r2(t10_val - t2_val) if (t10_val is not None and t2_val is not None) else None
 
     # 5) M7 등락 티커 & 11개 섹터 미니 히트맵
     m7_out = []
@@ -1158,8 +1348,22 @@ def collect_v10_extras(market: dict, existing: dict) -> None:
         hy_hist = [r["hy"] for r in (market.get("series") or []) if r.get("hy") is not None]
         hy_p = pct_rank(hy_hist, L.get("hy")) if hy_hist and L.get("hy") is not None else None
         hy_stab = r2(100.0 - hy_p) if hy_p is not None else None
-        # S&P 500 선행 PER (실측값만 사용 — 미수신 시 21.5 하드코딩 금지 및 점수 제외)
-        spx_fpe = (market.get("valuation") or {}).get("spx_fpe_forward")
+        # S&P 500 선행 PER (1차 Yahoo SPY/VOO -> 1.5차 SSGA SPY FY1 -> 2차 manual_inputs.json, 하드코딩 금지)
+        val_dict = market.setdefault("valuation", {})
+        spx_fpe = val_dict.get("spx_fpe_forward")
+        if spx_fpe is None:
+            manual_cfg = load_manual()
+            fpe_val, fpe_src = _fetch_spx_forward_pe(manual_cfg)
+            if fpe_val is not None:
+                val_dict["spx_fpe_forward"] = fpe_val
+                val_dict["spx_fpe_source"] = fpe_src
+                spx_fpe = fpe_val
+            else:
+                prev_fpe = ((existing or {}).get("valuation") or {}).get("spx_fpe_forward")
+                if prev_fpe is not None and 5.0 <= float(prev_fpe) <= 80.0:
+                    val_dict["spx_fpe_forward"] = r2(float(prev_fpe))
+                    val_dict["spx_fpe_source"] = "cached_prev (stale)"
+                    spx_fpe = val_dict["spx_fpe_forward"]
         fpe_score = r2(max(0.0, min(100.0, (float(spx_fpe) - 14.0) / 12.0 * 100.0))) if spx_fpe is not None else None
         fpe_desc = f"S&P 500 선행 PER ({spx_fpe}x) 밸류에이션 온도" if spx_fpe is not None else "S&P 500 선행 PER (미수신 — 평균 제외)"
         parts = [
@@ -1228,7 +1432,9 @@ def main() -> int:
     except Exception as exc:  # noqa: BLE001
         log(f"[ERROR] 업데이트 실패 - 기존 파일 보존: {exc}")
         return 1
-    collect_v10_extras(market, load_existing())
+    existing_data = load_existing()
+    collect_v10_extras(market, existing_data)
+    validate_market_contract(market, existing_data)
     atomic_write(BACKTEST_PATH, bt)
     atomic_write(OUTPUT_PATH, market)
     try:
