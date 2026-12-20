@@ -1184,12 +1184,16 @@ window.ibTrack = function(eventName, params) {
         if (restored) {
           if (typeof window.runCalc === "function") window.runCalc();
           else if (typeof window.runSchd === "function") window.runSchd();
+          else if (typeof window.calcTax === "function") window.calcTax();
+          else if (typeof window.calcIsa === "function") window.calcIsa();
+          else if (typeof window.calcDiv === "function") window.calcDiv();
+          else if (typeof window.calcEtf === "function") window.calcEtf();
           else if (typeof window.calc === "function") window.calc();
         }
       } catch (_e) {}
 
       // 5) Top 2 & Top 7: Share URL + Copy Summary + PNG Card bar right below result
-      var anchor = document.getElementById("verdictOut") || document.getElementById("kpiOut");
+      var anchor = document.getElementById("verdictOut") || document.getElementById("kpiOut") || document.getElementById("txOut") || document.getElementById("isOut") || document.getElementById("dvOut") || document.querySelector(".result, .res-box");
       if (anchor && anchor.parentNode && !document.getElementById("ibShareActionBar")) {
         var sbar = document.createElement("div");
         sbar.id = "ibShareActionBar";
@@ -1198,7 +1202,7 @@ window.ibTrack = function(eventName, params) {
         var btnUrl = document.createElement("button");
         btnUrl.type = "button";
         btnUrl.textContent = "🔗 결과 링크 복사";
-        btnUrl.style.cssText = "padding:8px 13px;border-radius:10px;border:1px solid rgba(56,189,248,0.35);background:rgba(56,189,248,0.12);color:#e0f2fe;font-size:12.5px;font-weight:700;cursor:pointer;min-height:40px;";
+        btnUrl.style.cssText = "padding:8px 13px;border-radius:10px;border:1px solid rgba(56,189,248,0.35);background:rgba(56,189,248,0.12);color:#e0f2fe;font-size:12.5px;font-weight:700;cursor:pointer;min-height:44px;white-space:nowrap;";
         btnUrl.addEventListener("click", function() {
           var p = new URLSearchParams();
           document.querySelectorAll("input[id], select[id]").forEach(function(el) {
@@ -1217,18 +1221,32 @@ window.ibTrack = function(eventName, params) {
         });
         sbar.appendChild(btnUrl);
 
+        function sanitizePersonalAmounts(raw) {
+          var s = String(raw || "").replace(/\s+/g, " ").trim();
+          s = s.replace(/[+-]?\d[\d,]*(?:\.\d+)?\s*(?:조|억)\s*(?:\d[\d,]*(?:\.\d+)?\s*만)?\s*원/g, "[금액 비공개]");
+          s = s.replace(/[+-]?\d[\d,]*(?:\.\d+)?\s*만\s*원/g, "[금액 비공개]");
+          s = s.replace(/[+-]?\d[\d,]*(?:\.\d+)?\s*원/g, "[금액 비공개]");
+          s = s.replace(/[+-]?\$\s*\d[\d,]*(?:\.\d+)?/g, "[달러 비공개]");
+          s = s.replace(/[+-]?\d[\d,]*(?:\.\d+)?\s*(?:달러|USD)/gi, "[달러 비공개]");
+          return s.slice(0, 220);
+        }
         var btnTxt = document.createElement("button");
         btnTxt.type = "button";
-        btnTxt.textContent = "📋 결과 요약 복사";
-        btnTxt.style.cssText = "padding:8px 13px;border-radius:10px;border:1px solid rgba(148,163,184,0.32);background:rgba(15,23,42,0.85);color:#cbd5e1;font-size:12.5px;font-weight:700;cursor:pointer;min-height:40px;";
+        btnTxt.textContent = "📋 내 금액 제외 요약 복사";
+        btnTxt.style.cssText = "padding:8px 13px;border-radius:10px;border:1px solid rgba(148,163,184,0.32);background:rgba(15,23,42,0.85);color:#cbd5e1;font-size:12.5px;font-weight:700;cursor:pointer;min-height:44px;white-space:nowrap;";
         btnTxt.addEventListener("click", function() {
           var ttl = (document.querySelector("h1") && document.querySelector("h1").textContent || document.title).trim();
-          var vTxt = (document.getElementById("verdictOut") && document.getElementById("verdictOut").textContent || "").replace(/\s+/g, " ").trim();
-          var summary = "[" + ttl + "]\n" + vTxt + "\n👉 " + window.location.origin + window.location.pathname;
+          var rawTxt = (document.getElementById("verdictOut") && document.getElementById("verdictOut").textContent)
+            || (anchor && anchor.textContent)
+            || "";
+          var cleanTxt = sanitizePersonalAmounts(rawTxt);
+          var summary = "[" + ttl + "]\n" + (cleanTxt || "재테크베이비 2026 기준 시뮬레이션 완료") + "\n👉 " + window.location.origin + window.location.pathname;
           if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(summary).then(function() { showMiniToast("결과 요약 텍스트를 복사했습니다!"); }).catch(function() {});
+            navigator.clipboard.writeText(summary).then(function() { showMiniToast("내 금액을 제외한 결과 요약을 복사했습니다!"); }).catch(function() { window.prompt("요약을 복사하세요", summary); });
+          } else {
+            window.prompt("요약을 복사하세요", summary);
           }
-          if (window.ibTrackEvent) window.ibTrackEvent("result_share_click", { tool_slug: slug, cta_slot: "copy_text" });
+          if (window.ibTrackEvent) window.ibTrackEvent("result_share_click", { tool_slug: slug, cta_slot: "copy_text_safe" });
         });
         sbar.appendChild(btnTxt);
 
@@ -1236,7 +1254,7 @@ window.ibTrack = function(eventName, params) {
           var btnPng = document.createElement("button");
           btnPng.type = "button";
           btnPng.textContent = "🖼️ 결과 카드 PNG 저장";
-          btnPng.style.cssText = "padding:8px 13px;border-radius:10px;border:1px solid rgba(52,211,153,0.38);background:rgba(52,211,153,0.12);color:#a7f3d0;font-size:12.5px;font-weight:700;cursor:pointer;min-height:40px;";
+          btnPng.style.cssText = "padding:8px 13px;border-radius:10px;border:1px solid rgba(52,211,153,0.38);background:rgba(52,211,153,0.12);color:#a7f3d0;font-size:12.5px;font-weight:700;cursor:pointer;min-height:44px;white-space:nowrap;";
           btnPng.addEventListener("click", downloadSummaryPng);
           sbar.appendChild(btnPng);
         }
@@ -1249,6 +1267,94 @@ window.ibTrack = function(eventName, params) {
       document.addEventListener("DOMContentLoaded", mountTop10Ux);
     } else {
       mountTop10Ux();
+    }
+  } catch (_e) {}
+})();
+
+
+/* === IB UNIFIED SUBPAGE HEADER HARMONIZER (V1) === */
+(function() {
+  try {
+    function mountUnifiedSubHeader() {
+      var hdr = document.querySelector("header.v9-hdr");
+      if (!hdr) return;
+
+      if (!document.getElementById("ibUnifiedSubHdrStyle")) {
+        var st = document.createElement("style");
+        st.id = "ibUnifiedSubHdrStyle";
+        st.textContent = [
+          "header.v9-hdr{position:sticky!important;top:0!important;z-index:60!important;background:rgba(11,17,28,0.92)!important;backdrop-filter:blur(12px)!important;border-bottom:1px solid rgba(148,163,184,0.16)!important;width:100%!important;box-sizing:border-box!important;}",
+          "html[data-theme='light'] header.v9-hdr{background:rgba(255,255,255,0.94)!important;border-bottom-color:rgba(15,23,42,0.12)!important;}",
+          "header.v9-hdr .v9-hdr-top{max-width:1260px!important;margin:0 auto!important;padding:10px 18px!important;min-height:58px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;box-sizing:border-box!important;}",
+          "header.v9-hdr .v9-brand{display:inline-flex!important;align-items:center!important;gap:9px!important;text-decoration:none!important;color:#f8fafc!important;font-weight:800!important;white-space:nowrap!important;flex-shrink:0!important;}",
+          "html[data-theme='light'] header.v9-hdr .v9-brand{color:#0f172a!important;}",
+          "header.v9-hdr .v9-brand-logo{width:30px!important;height:30px!important;border-radius:9px!important;background:linear-gradient(135deg,#0ea5e9,#10b981)!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;flex-shrink:0!important;}",
+          "header.v9-hdr .v9-brand-txt{display:inline-flex!important;align-items:center!important;gap:6px!important;font-size:14.5px!important;line-height:1.2!important;}",
+          "header.v9-hdr .v9-brand-sep{opacity:0.45!important;}",
+          "header.v9-hdr .v9-brand-sub{font-size:13px!important;font-weight:700!important;opacity:0.82!important;}",
+          "header.v9-hdr .hdr-links{display:flex!important;align-items:center!important;gap:8px!important;flex-wrap:nowrap!important;}",
+          "header.v9-hdr .v9-home-link,header.v9-hdr .ib-theme-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:36px!important;padding:6px 12px!important;border-radius:10px!important;border:1px solid rgba(148,163,184,0.24)!important;background:rgba(30,41,59,0.72)!important;color:#e2e8f0!important;font-size:12.5px!important;font-weight:700!important;text-decoration:none!important;white-space:nowrap!important;cursor:pointer!important;}",
+          "html[data-theme='light'] header.v9-hdr .v9-home-link,html[data-theme='light'] header.v9-hdr .ib-theme-btn{background:#f1f5f9!important;color:#0f172a!important;border-color:rgba(15,23,42,0.16)!important;}",
+          "header.v9-hdr .v9-nav-bar{max-width:1260px!important;margin:0 auto!important;padding:4px 18px 10px!important;gap:8px!important;}",
+          "header.v9-hdr .v9-nav-pill{white-space:nowrap!important;min-height:38px!important;}",
+          "html[data-theme='light'] body{background:#f8fafc!important;color:#0f172a!important;}",
+          "html[data-theme='light'] .card,html[data-theme='light'] .sec-card,html[data-theme='light'] .box,html[data-theme='light'] .kpi,html[data-theme='light'] .verdict{background:#ffffff!important;color:#0f172a!important;border-color:rgba(15,23,42,0.12)!important;}",
+          "html[data-theme='light'] .lead,html[data-theme='light'] .sub,html[data-theme='light'] label,html[data-theme='light'] .muted{color:#475569!important;}",
+          "@media(max-width:640px){",
+          "header.v9-hdr .v9-hdr-top{padding:8px 12px!important;min-height:52px!important;flex-wrap:wrap!important;gap:8px!important;}",
+          "header.v9-hdr .hdr-links{width:100%!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch!important;scrollbar-width:none!important;}",
+          "header.v9-hdr .hdr-links::-webkit-scrollbar{display:none!important;}",
+          "header.v9-hdr .v9-home-link,header.v9-hdr .ib-theme-btn,header.v9-hdr .v9-nav-pill{min-height:44px!important;padding:8px 12px!important;font-size:13px!important;}",
+          "header.v9-hdr .v9-nav-bar{padding:4px 12px 8px!important;flex-wrap:nowrap!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch!important;scrollbar-width:none!important;}",
+          "header.v9-hdr .v9-nav-bar::-webkit-scrollbar{display:none!important;}",
+          "}"
+        ].join("\n");
+        document.head.appendChild(st);
+      }
+
+      // Sync theme state from localStorage
+      var savedTheme = "";
+      try { savedTheme = localStorage.getItem("ib_theme") || localStorage.getItem("theme") || ""; } catch (_e) {}
+      if (savedTheme === "light") document.documentElement.setAttribute("data-theme", "light");
+
+      var linksBox = hdr.querySelector(".hdr-links");
+      if (linksBox) {
+        var hasCalcLink = Array.prototype.some.call(linksBox.querySelectorAll("a"), function(a) {
+          return (a.getAttribute("href") || "").indexOf("calculators") !== -1;
+        });
+        var isCalcHub = window.location.pathname.indexOf("/calculators") !== -1;
+        if (!hasCalcLink && !isCalcHub) {
+          var aHub = document.createElement("a");
+          aHub.className = "v9-home-link";
+          aHub.href = "/calculators/";
+          aHub.textContent = "전체 계산기";
+          linksBox.appendChild(aHub);
+        }
+        if (!linksBox.querySelector(".ib-theme-btn")) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "ib-theme-btn";
+          btn.textContent = document.documentElement.getAttribute("data-theme") === "light" ? "다크" : "라이트";
+          btn.addEventListener("click", function() {
+            var isLight = document.documentElement.getAttribute("data-theme") === "light";
+            if (isLight) {
+              document.documentElement.removeAttribute("data-theme");
+              btn.textContent = "라이트";
+              try { localStorage.setItem("ib_theme", "dark"); } catch (_e) {}
+            } else {
+              document.documentElement.setAttribute("data-theme", "light");
+              btn.textContent = "다크";
+              try { localStorage.setItem("ib_theme", "light"); } catch (_e) {}
+            }
+          });
+          linksBox.appendChild(btn);
+        }
+      }
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", mountUnifiedSubHeader);
+    } else {
+      mountUnifiedSubHeader();
     }
   } catch (_e) {}
 })();
