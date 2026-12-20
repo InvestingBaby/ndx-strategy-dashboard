@@ -81,6 +81,16 @@ th { background:#0a0f16; color:var(--muted); font-size:12px; font-weight:700; }
   .v9-dd-sub{font-size:11px;color:#64748b;white-space:nowrap}
 
 </style>
+<style id="v10-5-sub-mobile">
+html, body { max-width: 100%; overflow-x: clip; }
+@media (max-width: 768px) {
+  .v9-nav-bar { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 8px !important; padding: 8px 10px !important; }
+  .v9-nav-bar::-webkit-scrollbar { display: none; }
+  .v9-nav-item { flex: 0 0 auto !important; }
+  .v9-nav-pill { white-space: nowrap !important; padding: 7px 12px !important; font-size: 12.5px !important; }
+}
+</style>
+  <meta property="og:image" content="https://investingbaby.com/assets/brand-mark.png" />
 </head>
 <body>
   <header class="v9-hdr">
@@ -192,9 +202,10 @@ th { background:#0a0f16; color:var(--muted); font-size:12px; font-weight:700; }
           const init = Math.max(0, val('init')), mon = Math.max(0, val('mon')), y0 = val('yld') / 100, dgr = val('dgr') / 100, yrs = Math.max(1, Math.min(35, val('yrs')));
           let bal = init, priceG = 0.06;
           for (let y = 1; y <= yrs; y++) {
-            const curYld = y0 * Math.pow(1 + dgr, y - 1) / Math.pow(1 + priceG, y - 1);
-            const effYld = Math.min(0.12, curYld);
-            bal = (bal + mon * 12) * (1 + priceG + effYld * 0.85);
+            const curYld = y0 * Math.pow(1 + dgr, y - 1);
+            for (let m = 1; m <= 12; m++) {
+              bal = bal * (1 + priceG / 12) + bal * (curYld * 0.85 / 12) + mon;
+            }
           }
           const finalYld = Math.min(0.12, y0 * Math.pow(1 + dgr, yrs) / Math.pow(1 + priceG, yrs));
           const netDivY = Math.round(bal * finalYld * 0.85);
