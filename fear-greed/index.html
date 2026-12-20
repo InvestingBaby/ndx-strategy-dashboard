@@ -431,17 +431,24 @@ window.ibSubmitNl = window.ibSubmitNl || function(e, form) {
       const s = document.getElementById('subAdSlot'); if (s) s.style.display = 'flex';
     }
     
-        fetch('../data/market_data.json').then(r => r.json()).then(d => {
-          const L = d.latest || {};
-          const fg = Number(L.fg ?? 22.6);
-          document.getElementById('fgDate').textContent = '기준일: ' + (d.meta?.latest_date || '최신');
+        fetch('../data/market_data.json?t=' + Date.now(), { cache: 'no-store' }).then(r => {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        }).then(d => {
+          const L = (d && d.latest) ? d.latest : null;
+          const fg = (L && L.fg !== null && L.fg !== undefined && L.fg !== '') ? Number(L.fg) : NaN;
+          if (!Number.isFinite(fg)) throw new Error('missing fg');
+          const dt = (d.meta && d.meta.latest_date) ? String(d.meta.latest_date) : '';
+          const diffDays = dt ? Math.floor((Date.now() - Date.parse(dt)) / 86400000) : 0;
+          const staleTag = diffDays >= 5 ? ' (지연 데이터 주의)' : '';
+          document.getElementById('fgDate').textContent = '기준일: ' + (dt || '미확인') + staleTag;
           document.getElementById('fgLiveVal').textContent = fg.toFixed(1) + '점';
           const lbl = fg < 25 ? '극단적 공포 (0~24) — 역사적 분할 관심 구간' : fg < 45 ? '공포 (25~44) — 투자심리 위축 구간' : fg < 56 ? '중립 (45~55) — 방향성 탐색 구간' : fg < 75 ? '탐욕 (56~74) — 추격 매수 주의 구간' : '극단적 탐욕 (75~100) — 과열 경계 구간';
           document.getElementById('fgLiveMsg').textContent = lbl;
         }).catch(() => {
-          document.getElementById('fgDate').textContent = '오프라인 샘플 기준';
-          document.getElementById('fgLiveVal').textContent = '22.6점';
-          document.getElementById('fgLiveMsg').textContent = '극단적 공포 (0~24) — 메인 허브에서 상세 백테스트 확인 가능';
+          document.getElementById('fgDate').textContent = '데이터 일시 불러오기 실패';
+          document.getElementById('fgLiveVal').textContent = '미확인';
+          document.getElementById('fgLiveMsg').textContent = '실시간 공포탐욕 데이터를 불러오지 못했습니다. 잠시 후 새로고침하거나 메인 허브에서 확인해 주세요.';
         });
   })();
   </script>
