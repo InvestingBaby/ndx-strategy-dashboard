@@ -143,6 +143,15 @@
   ]
 }
   </script>
+<style id="v10-5-sub-mobile">
+html, body { max-width: 100%; overflow-x: clip; }
+@media (max-width: 768px) {
+  .v9-nav-bar { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 8px !important; padding: 8px 10px !important; }
+  .v9-nav-bar::-webkit-scrollbar { display: none; }
+  .v9-nav-item { flex: 0 0 auto !important; }
+  .v9-nav-pill { white-space: nowrap !important; padding: 7px 12px !important; font-size: 12.5px !important; }
+}
+</style>
 </head>
 <body>
     <header class="v9-hdr">
@@ -243,6 +252,62 @@
           </tbody>
         </table>
         
+    
+      <div class="ib-seo-deep" style="margin-top:26px;padding-top:22px;border-top:1px solid rgba(148,163,184,0.16);line-height:1.78;color:#cbd5e1;font-size:14.5px;">
+        <h2 style="font-size:18px;color:#f8fafc;margin:0 0 12px;">2026년 해외주식 양도소득세 핵심 기준표 및 신고 일정</h2>
+        <p>미국주식을 포함한 해외 상장주식 양도소득세는 국내 상장주식(대주주 외 비과세)과 달리 소액주주라도 연간 실현 차익이 250만 원을 초과하면 반드시 확정신고 대상이 됩니다. 세법상 기준일은 매매 체결일이 아니라 <b>결제일(미국 주식 T+1 결제)</b>이므로, 12월 마지막 영업일 직전에 매도한 거래는 다음 연도 귀속분으로 넘어갈 수 있어 연말 절세 매도 시 최소 2~3영업일 여유를 두어야 합니다.</p>
+        <div style="overflow-x:auto;margin:14px 0;">
+          <table style="width:100%;border-collapse:collapse;font-size:13.5px;background:#0b1120;border:1px solid rgba(148,163,184,0.2);">
+            <thead>
+              <tr style="background:#131f35;color:#f8fafc;">
+                <th style="padding:10px;border-bottom:1px solid rgba(148,163,184,0.2);text-align:left;">항목</th>
+                <th style="padding:10px;border-bottom:1px solid rgba(148,163,184,0.2);text-align:left;">2026년 적용 기준</th>
+                <th style="padding:10px;border-bottom:1px solid rgba(148,163,184,0.2);text-align:left;">실전 체크포인트</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td style="padding:9px 10px;border-bottom:1px solid rgba(148,163,184,0.12);">기본공제</td><td style="padding:9px 10px;border-bottom:1px solid rgba(148,163,184,0.12);">연간 250만 원 (국내·해외 합산)</td><td style="padding:9px 10px;border-bottom:1px solid rgba(148,163,184,0.12);">보유 증권사가 여러 곳이어도 인별 합산 1회만 적용</td></tr>
+              <tr><td style="padding:9px 10px;border-bottom:1px solid rgba(148,163,184,0.12);">적용 세율</td><td style="padding:9px 10px;border-bottom:1px solid rgba(148,163,184,0.12);">22% (양도소득세 20% + 지방소득세 2%)</td><td style="padding:9px 10px;border-bottom:1px solid rgba(148,163,184,0.12);">분류과세로 근로소득·종합소득세에 합산되지 않음</td></tr>
+              <tr><td style="padding:9px 10px;border-bottom:1px solid rgba(148,163,184,0.12);">손익통산</td><td style="padding:9px 10px;border-bottom:1px solid rgba(148,163,184,0.12);">동일 연도 실현 이익과 실현 손실 합산</td><td style="padding:9px 10px;border-bottom:1px solid rgba(148,163,184,0.12);">미실현 평가손실은 공제 불가, 연내 매도 후 재매수 시 반영</td></tr>
+              <tr><td style="padding:9px 10px;border-bottom:1px solid rgba(148,163,184,0.12);">신고·납부 기간</td><td style="padding:9px 10px;border-bottom:1px solid rgba(148,163,184,0.12);">익년 5월 1일 ~ 5월 31일</td><td style="padding:9px 10px;border-bottom:1px solid rgba(148,163,184,0.12);">증권사 무료 대행(보통 4월 중순) 또는 국세청 홈택스 직접 신고</td></tr>
+              <tr><td style="padding:9px 10px;">환율 산정</td><td style="padding:9px 10px;">매수·매도 각 결제일의 기준환율 적용</td><td style="padding:9px 10px;">주가 수익뿐 아니라 보유 기간 환차익도 양도차익에 포함</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="font-size:16px;color:#f8fafc;margin:20px 0 8px;">실전 시뮬레이션 예시 3가지</h3>
+        <ul style="padding-left:18px;margin:0 0 14px;display:grid;gap:8px;">
+          <li><b>사례 ① 순수익 1,000만 원 · 손실 0원</b>: 과세표준 750만 원(1,000만 - 250만) × 22% = <b>납부세액 165만 원</b>. 만약 연말에 평가손실 -300만 원 종목을 매도해 손익통산하면 과세표준이 450만 원으로 줄어 세금이 99만 원으로 <b>66만 원 절감</b>됩니다.</li>
+          <li><b>사례 ② 배우자 증여 활용(평가이익 3,000만 원)</b>: 배우자 증여재산공제는 10년간 6억 원까지 비과세입니다. 다만 2025년 개정 세법에 따라 해외주식 증여 후 <b>1년 이내 양도 시 이월과세</b>가 적용되므로, 취득가액 상향 절세 효과를 보려면 증여일로부터 1년 이상 보유 후 매도하는 일정을 반드시 지켜야 합니다.</li>
+          <li><b>사례 ③ 국내 상장 미국지수 ETF(ISA/연금저축) 병행</b>: 미국 직투로 연 250만 원 비과세 한도만큼 매년 수익을 실현(재매수)해 취득가액을 높여두고, 추가 적립금은 ISA·연금저축에서 국내 상장 나스닥100·S&amp;P500 ETF로 굴리면 장기 과세이연과 저율과세 혜택을 동시에 챙길 수 있습니다.</li>
+        </ul>
+
+        <h3 style="font-size:16px;color:#f8fafc;margin:20px 0 8px;">자주 묻는 질문 (FAQ)</h3>
+        <div style="display:grid;gap:10px;">
+          <div style="padding:12px 14px;background:#0b1120;border-radius:10px;border:1px solid rgba(148,163,184,0.14);">
+            <b style="color:#f8fafc;">Q1. 수익이 250만 원 이하인데도 5월에 신고해야 하나요?</b>
+            <p style="margin:4px 0 0;">연간 순실현차익이 250만 원 이하이거나 손실이 난 경우 납부할 세액이 없으므로 무신고 가산세는 발생하지 않습니다. 다만 증권사 무료 대행이나 홈택스 간편신고로 기록을 남겨두면 향후 자금출처 소명 시 유리합니다.</p>
+          </div>
+          <div style="padding:12px 14px;background:#0b1120;border-radius:10px;border:1px solid rgba(148,163,184,0.14);">
+            <b style="color:#f8fafc;">Q2. 해외주식 양도소득이 생기면 건강보험료나 연말정산 인적공제에 영향을 주나요?</b>
+            <p style="margin:4px 0 0;">양도소득은 건강보험료 부과 대상 소득에는 포함되지 않지만, <b>연말정산 부양가족(배우자·자녀) 소득요건(연간 소득금액 100만 원 이하)</b>에는 포함됩니다. 따라서 부양가족 계좌에서 양도차익이 100만 원을 초과하면 해당 연도 인적공제 대상에서 제외되므로 주의해야 합니다.</p>
+          </div>
+          <div style="padding:12px 14px;background:#0b1120;border-radius:10px;border:1px solid rgba(148,163,184,0.14);">
+            <b style="color:#f8fafc;">Q3. 선입선출법과 이동평균법 중 어느 쪽이 유리한가요?</b>
+            <p style="margin:4px 0 0;">국내 증권사마다 기본 적용 방식(선입선출법 또는 이동평균법)이 다릅니다. 주가가 우상향한 종목을 일부 매도할 때는 평균 단가가 높은 이동평균법이 단기 양도차익을 줄여주는 경향이 있으며, 전량 매도 시에는 총 세액이 동일합니다.</p>
+          </div>
+          <div style="padding:12px 14px;background:#0b1120;border-radius:10px;border:1px solid rgba(148,163,184,0.14);">
+            <b style="color:#f8fafc;">Q4. 매매 수수료와 미국 SEC Fee도 필요경비로 공제되나요?</b>
+            <p style="margin:4px 0 0;">네, 매수·매도 시 실제 지출한 증권사 위탁수수료와 제세금(SEC Fee 등)은 필요경비로 인정되어 양도차익에서 자동 차감됩니다.</p>
+          </div>
+          <div style="padding:12px 14px;background:#0b1120;border-radius:10px;border:1px solid rgba(148,163,184,0.14);">
+            <b style="color:#f8fafc;">Q5. 세금을 5월 31일까지 신고·납부하지 않으면 어떻게 되나요?</b>
+            <p style="margin:4px 0 0;">기한 내 무신고 시 산출세액의 20% 무신고 가산세와 함께 미납 일수당 연 약 8.03%(1일 0.022%)의 납부지연 가산세가 부과됩니다. 세액이 1,000만 원을 초과하면 2개월 이내 분납 제도를 활용할 수 있습니다.</p>
+          </div>
+        </div>
+        <p style="margin:14px 0 0;font-size:12px;color:#94a3b8;">기준일: 2026년 12월 · 근거 출처: 소득세법 제94조·제103조·제118조의2~8(국세청 해외주식 양도소득세 안내), 2025년 개정 세법 이월과세 조항. 실제 신고 전 거래 증권사 양도소득 계산명세서와 세무 전문가 확인을 권장합니다.</p>
+      </div>
+
     </article>
   
   <section class="card" aria-label="핵심 시나리오 예시표">
@@ -260,7 +325,7 @@
   <section class="card" aria-label="관련 해설 및 도구">
     <h2 style="margin-top:0">🔗 함께 확인하면 좋은 해설 · 도구</h2>
     <p style="margin:0 0 12px">
-      <a href="https://blog.naver.com/investingbaby?utm_source=investingbaby_site&utm_medium=tool_result&utm_campaign=capital-gains-tax" target="_blank" rel="noopener"
+      <a href="https://blog.naver.com/PostSearchList.naver?blogId=investingbaby&SearchText=양도세&utm_source=investingbaby_site&utm_medium=tool_result&utm_campaign=capital-gains-tax" target="_blank" rel="noopener"
          onclick="if(window.ibTrack)ibTrack('blog_click',{tool:'capital-gains-tax'});"
          style="display:inline-block;padding:10px 14px;border-radius:10px;background:#0284c7;color:#fff;text-decoration:none;font-weight:700;font-size:13.5px">미국주식 양도세 250만 원 공제·손익통산 실전 글 보기 →</a>
     </p>
