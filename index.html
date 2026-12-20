@@ -4439,8 +4439,12 @@ html, body { max-width: 100%; overflow-x: clip; }
         try {
           const res = await fetch(u);
           if (res.ok) {
-            liveMarket = await res.json();
-            $('dataStatus').textContent = `실시간 연동 (${liveMarket.meta?.latest_date || '최신'})`;
+            const parsed = await res.json();
+            if (!parsed || !parsed.latest || !Array.isArray(parsed.series) || !parsed.series.length) continue;
+            liveMarket = parsed;
+            const dt = liveMarket.meta?.latest_date || '';
+            const stale = dt && Math.floor((Date.now() - Date.parse(dt)) / 86400000) >= 5 ? ' · 지연 주의' : '';
+            $('dataStatus').textContent = `실시간 연동 (${dt || '최신'}${stale})`;
             applyLiveMarket();
             return;
           }
