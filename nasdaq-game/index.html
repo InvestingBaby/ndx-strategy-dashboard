@@ -467,8 +467,14 @@
     .pill-btn.daily.active { background: rgba(16, 185, 129, 0.22); border-color: #10b981; color: #6ee7b7; }
     .calc-funnel-btn { display:block; width:100%; margin-top:8px; padding:9px 12px; border-radius:10px; background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.38); color:#7dd3fc; font-size:12.5px; font-weight:800; text-decoration:none; text-align:center; }
     .calc-funnel-btn:hover { background:rgba(56,189,248,0.22); }
+
+    .ind-bar { display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin:0 0 8px; }
+    .ind-btn { padding:5px 10px; border-radius:999px; border:1px solid #334155; background:#0d121a; color:#94a3b8; font-size:11.5px; font-weight:700; cursor:pointer; touch-action:manipulation; }
+    .ind-btn.on { background:rgba(56,189,248,0.16); border-color:#38bdf8; color:#7dd3fc; }
+    .ind-btn.draw-on { background:rgba(245,158,11,0.2); border-color:#f59e0b; color:#fcd34d; }
+    .rsi-pill { display:inline-flex; align-items:center; gap:5px; padding:4px 9px; border-radius:999px; background:rgba(15,23,42,0.85); border:1px solid #334155; font-size:11.5px; font-weight:700; color:#cbd5e1; }
   </style>
-  <meta name="description" content="공포·탐욕·FOMC 속보를 60초 안에 판단해 존버를 이기는 재테크베이비 나스닥 60초 생존 챌린지(데일리 시드·TQQQ·SQQQ·이모지 공유)." />
+  <meta name="description" content="자동 추세선·볼린저 밴드·20MA·RSI·직접 선 긋기까지 지원하는 재테크베이비 나스닥 60초 생존 챌린지(데일리 시드·TQQQ·SQQQ)." />
   <link rel="canonical" href="https://investingbaby.com/nasdaq-game/" />
   <script src="../monetize_config.js"></script>
   <link rel="stylesheet" href="../assets/ib_subcalc_theme.css" />
@@ -524,6 +530,13 @@
       <span class="combo-badge" id="comboBadge">COMBO x2</span>
     </div>
 
+    <div class="ind-bar" aria-label="차트 보조지표 및 추세선">
+      <button type="button" class="ind-btn on" id="togTrend">📈 자동 추세선</button>
+      <button type="button" class="ind-btn on" id="togMa20">⚡ 20MA 단기선</button>
+      <button type="button" class="ind-btn" id="togBB">📊 볼린저 밴드</button>
+      <button type="button" class="ind-btn" id="togDraw">✏️ 직접 선 긋기</button>
+      <button type="button" class="ind-btn" id="btnClearLines">🗑️ 선 지우기</button>
+    </div>
     <div class="stage-wrap" id="stageWrap">
       <canvas id="chartCanvas"></canvas>
       <div class="chart-overlay-top">
@@ -535,6 +548,10 @@
         <div class="fg-pill">
           <span>공포탐욕</span>
           <strong id="fgScore" class="em">50 (중립)</strong>
+        </div>
+        <div class="rsi-pill">
+          <span>RSI</span>
+          <strong id="rsiVal">50</strong>
         </div>
       </div>
       <div class="timer-track"><div class="timer-fill" id="timerFill"></div></div>
@@ -600,6 +617,36 @@
 
   <script>
     (function () {
+      const indState = { trend: true, ma20: true, bb: false, drawMode: false };
+      let userLines = [];
+      let dragLine = null;
+      function calcRsi(candles, period) {
+        if (candles.length < period + 1) return 50;
+        let gains = 0, losses = 0;
+        const start = candles.length - period;
+        for (let i = start; i < candles.length; i++) {
+          const diff = candles[i].c - candles[i - 1].c;
+          if (diff > 0) gains += diff;
+          else losses -= diff;
+        }
+        if (losses === 0) return 100;
+        const rs = (gains / period) / (losses / period);
+        return 100 - (100 / (1 + rs));
+      }
+      function linReg(vals) {
+        const n = vals.length;
+        if (n < 2) return null;
+        let sx = 0, sy = 0, sxy = 0, sxx = 0;
+        for (let i = 0; i < n; i++) { sx += i; sy += vals[i]; sxy += i * vals[i]; sxx += i * i; }
+        const denom = n * sxx - sx * sx;
+        if (Math.abs(denom) < 1e-9) return null;
+        const slope = (n * sxy - sx * sy) / denom;
+        const intercept = (sy - slope * sx) / n;
+        let varSum = 0;
+        for (let i = 0; i < n; i++) { const e = vals[i] - (intercept + slope * i); varSum += e * e; }
+        const std = Math.sqrt(varSum / n);
+        return { slope, intercept, std };
+      }
       const INIT_CASH = 10000000;
       const SALARY_DROP = 1000000;
       const TAUNTS_BULL = [
@@ -1081,6 +1128,103 @@
         ctx.stroke();
         ctx.setLineDash([]);
 
+        // 1) Bollinger Bands (20, 2σ)
+        if (indState.bb && all.length >= 8) {
+          const period = Math.min(20, all.length);
+          const upper = [], lower = [];
+          for (let i = 0; i < all.length; i++) {
+            const s = Math.max(0, i - period + 1);
+            const slice = all.slice(s, i + 1);
+            const mean = slice.reduce((a, c) => a + c.c, 0) / slice.length;
+            const sd = Math.sqrt(slice.reduce((a, c) => a + Math.pow(c.c - mean, 2), 0) / slice.length);
+            const x = padL + i * stepX + stepX * 0.4;
+            upper.push({ x, y: yOf(mean + 2 * sd) });
+            lower.push({ x, y: yOf(mean - 2 * sd) });
+          }
+          ctx.beginPath();
+          upper.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+          for (let i = lower.length - 1; i >= 0; i--) ctx.lineTo(lower[i].x, lower[i].y);
+          ctx.closePath();
+          ctx.fillStyle = 'rgba(129, 140, 248, 0.10)';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(129, 140, 248, 0.55)';
+          ctx.lineWidth = 1.1;
+          ctx.beginPath(); upper.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)); ctx.stroke();
+          ctx.beginPath(); lower.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)); ctx.stroke();
+        }
+
+        // 2) Short-term 20MA line
+        if (indState.ma20 && all.length >= 4) {
+          const period = 20;
+          ctx.beginPath();
+          ctx.strokeStyle = '#38bdf8';
+          ctx.lineWidth = 1.6;
+          for (let i = 0; i < all.length; i++) {
+            const s = Math.max(0, i - period + 1);
+            const slice = all.slice(s, i + 1);
+            const mean = slice.reduce((a, c) => a + c.c, 0) / slice.length;
+            const x = padL + i * stepX + stepX * 0.4;
+            const y = yOf(mean);
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+
+        // 3) Auto Trend Channel (Linear Regression Support & Resistance)
+        if (indState.trend && all.length >= 10) {
+          const win = Math.min(28, all.length);
+          const startIdx = all.length - win;
+          const closes = all.slice(startIdx).map(c => c.c);
+          const reg = linReg(closes);
+          if (reg) {
+            const x1 = padL + startIdx * stepX + stepX * 0.4;
+            const x2 = padL + (all.length + 1) * stepX + stepX * 0.4;
+            const y1Mid = reg.intercept;
+            const y2Mid = reg.intercept + reg.slope * (win + 1);
+            const band = Math.max(reg.std * 1.65, state.price * 0.012);
+            const isBullTrend = reg.slope >= 0;
+
+            // Shaded channel
+            ctx.beginPath();
+            ctx.moveTo(x1, yOf(y1Mid + band));
+            ctx.lineTo(x2, yOf(y2Mid + band));
+            ctx.lineTo(x2, yOf(y2Mid - band));
+            ctx.lineTo(x1, yOf(y1Mid - band));
+            ctx.closePath();
+            ctx.fillStyle = isBullTrend ? 'rgba(244, 63, 94, 0.06)' : 'rgba(56, 189, 248, 0.06)';
+            ctx.fill();
+
+            // Resistance (top) & Support (bottom) lines
+            ctx.lineWidth = 1.4;
+            ctx.setLineDash([5, 4]);
+            ctx.strokeStyle = 'rgba(244, 63, 94, 0.72)';
+            ctx.beginPath(); ctx.moveTo(x1, yOf(y1Mid + band)); ctx.lineTo(x2, yOf(y2Mid + band)); ctx.stroke();
+            ctx.strokeStyle = 'rgba(16, 185, 129, 0.78)';
+            ctx.beginPath(); ctx.moveTo(x1, yOf(y1Mid - band)); ctx.lineTo(x2, yOf(y2Mid - band)); ctx.stroke();
+            ctx.setLineDash([]);
+          }
+        }
+
+        // 4) User-drawn custom trendlines (normalized 0..1 coordinates)
+        const drawCustom = (ln, active) => {
+          ctx.strokeStyle = active ? '#fbbf24' : '#f59e0b';
+          ctx.lineWidth = active ? 2.2 : 1.8;
+          ctx.beginPath();
+          ctx.moveTo(ln.x1 * w, ln.y1 * h);
+          ctx.lineTo(ln.x2 * w, ln.y2 * h);
+          ctx.stroke();
+        };
+        userLines.forEach(ln => drawCustom(ln, false));
+        if (dragLine) drawCustom(dragLine, true);
+
+        // Update live RSI(14) badge
+        const rsiEl = document.getElementById('rsiVal');
+        if (rsiEl) {
+          const rv = calcRsi(all, 14);
+          rsiEl.textContent = rv.toFixed(0) + (rv >= 70 ? ' 과열' : rv <= 30 ? ' 과매도' : '');
+          rsiEl.style.color = rv >= 70 ? '#f43f5e' : rv <= 30 ? '#34d399' : '#e2e8f0';
+        }
+
         // Avg cost line when holding
         if (state.shares > 0.0001 && state.avgCost > 0) {
           const ay = yOf(state.avgCost);
@@ -1365,6 +1509,69 @@
         else if (k === 's') doSell(1);
         else if (e.code === 'Space') { e.preventDefault(); togglePause(); }
       });
+
+
+      // Indicator & manual trendline controls
+      document.getElementById('togTrend').addEventListener('click', function(){
+        indState.trend = !indState.trend;
+        this.classList.toggle('on', indState.trend);
+        drawChart();
+      });
+      document.getElementById('togMa20').addEventListener('click', function(){
+        indState.ma20 = !indState.ma20;
+        this.classList.toggle('on', indState.ma20);
+        drawChart();
+      });
+      document.getElementById('togBB').addEventListener('click', function(){
+        indState.bb = !indState.bb;
+        this.classList.toggle('on', indState.bb);
+        drawChart();
+      });
+      document.getElementById('togDraw').addEventListener('click', function(){
+        indState.drawMode = !indState.drawMode;
+        this.classList.toggle('draw-on', indState.drawMode);
+        canvas.style.cursor = indState.drawMode ? 'crosshair' : 'default';
+        showToast(indState.drawMode ? '차트 위를 드래그해 직접 추세선을 그으세요!' : '직접 추세선 긋기 종료');
+      });
+      document.getElementById('btnClearLines').addEventListener('click', function(){
+        userLines = [];
+        dragLine = null;
+        drawChart();
+        showToast('직접 그린 추세선을 모두 지웠습니다.');
+      });
+
+      function normPt(ev) {
+        const rect = canvas.getBoundingClientRect();
+        const cx = (ev.touches ? ev.touches[0].clientX : ev.clientX) - rect.left;
+        const cy = (ev.touches ? ev.touches[0].clientY : ev.clientY) - rect.top;
+        return { x: Math.max(0, Math.min(1, cx / Math.max(1, rect.width))), y: Math.max(0, Math.min(1, cy / Math.max(1, rect.height))) };
+      }
+      function startDraw(ev) {
+        if (!indState.drawMode) return;
+        const p = normPt(ev);
+        dragLine = { x1: p.x, y1: p.y, x2: p.x, y2: p.y };
+        drawChart();
+      }
+      function moveDraw(ev) {
+        if (!dragLine) return;
+        if (ev.cancelable) ev.preventDefault();
+        const p = normPt(ev);
+        dragLine.x2 = p.x; dragLine.y2 = p.y;
+        drawChart();
+      }
+      function endDraw() {
+        if (!dragLine) return;
+        const dist = Math.hypot(dragLine.x2 - dragLine.x1, dragLine.y2 - dragLine.y1);
+        if (dist > 0.02) userLines.push(dragLine);
+        dragLine = null;
+        drawChart();
+      }
+      canvas.addEventListener('mousedown', startDraw);
+      window.addEventListener('mousemove', moveDraw);
+      window.addEventListener('mouseup', endDraw);
+      canvas.addEventListener('touchstart', startDraw, { passive: true });
+      canvas.addEventListener('touchmove', moveDraw, { passive: false });
+      canvas.addEventListener('touchend', endDraw);
 
       window.addEventListener('resize', resizeCanvas);
       window.addEventListener('load', function () {
