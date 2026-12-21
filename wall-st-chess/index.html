@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>WALL ST. CHESS v5.1.3 — S&P 500 전략 오토배틀러 | 재테크베이비</title>
+<title>WALL ST. CHESS v5.2 (FE×TFT Edition) — S&P 500 전략 오토배틀러 | 재테크베이비</title>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-LLL58NH3H5"></script>
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 gtag('js',new Date());gtag('config','G-LLL58NH3H5');
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=JetBrains+Mono:wght@600;800&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Black+Han+Sans&family=JetBrains+Mono:wght@600;800&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --felt-center:#135442;
@@ -995,6 +995,216 @@ button:disabled{opacity:.56}
   .qg-steps{gap:6px}.qg-steps section{padding:8px}.qg-steps p{font-size:12px}
   .recipe-row53{grid-template-columns:1fr}
 }
+
+/* === v5.2 FIRE EMBLEM x TFT TACTICAL PRESTIGE LAYER (over v5.1.3 Night Session) === */
+:root{
+  --fe-gold-hi:#FFF3C4;
+  --fe-gold:#E8C56C;
+  --fe-gold-lo:#9C7628;
+  --fe-glass:rgba(9,22,35,0.86);
+  --fe-line:rgba(232,197,108,0.34);
+  --fe-line-hi:rgba(255,243,196,0.55);
+}
+
+/* Regal Serif Display Title & Modal Header */
+.brand-title{
+  font-family:'Cinzel','Black Han Sans','Noto Sans KR',serif !important;
+  font-weight:900 !important;letter-spacing:1.1px !important;
+  background:linear-gradient(180deg,#FFF8DC 0%,#E8C56C 54%,#9C7628 100%) !important;
+  -webkit-background-clip:text !important;-webkit-text-fill-color:transparent !important;
+  filter:drop-shadow(0 1px 6px rgba(232,197,108,0.28));
+}
+#welcomeModal .modal-title{
+  font-family:'Cinzel',Georgia,serif !important;
+  font-weight:900 !important;letter-spacing:1.8px !important;
+  background:linear-gradient(180deg,#FFF9E6 0%,#F3D17A 52%,#B6882B 100%) !important;
+  -webkit-background-clip:text !important;-webkit-text-fill-color:transparent !important;
+  filter:drop-shadow(0 4px 16px rgba(0,0,0,0.75)) drop-shadow(0 0 18px rgba(232,197,108,0.28));
+}
+#welcomeModal .brass-modal{
+  border:1.5px solid var(--fe-gold) !important;
+  box-shadow:0 28px 80px rgba(0,0,0,0.92), 0 0 44px rgba(232,197,108,0.18), inset 0 1px 0 rgba(255,243,196,0.28) !important;
+}
+#welcomeModal .sky::after{
+  content:'';position:absolute;width:108px;height:108px;border-radius:50%;
+  border:1.5px dashed rgba(232,197,108,0.65);
+  animation:feHaloSpin 22s linear infinite;pointer-events:none;
+  box-shadow:0 0 22px rgba(232,197,108,0.22);
+}
+@keyframes feHaloSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+/* Frosted Obsidian Glass Panels (preserving Night Session Skyline) */
+.top-plaque{
+  background:linear-gradient(180deg, rgba(16,32,48,0.95) 0%, rgba(8,19,30,0.94) 100%) !important;
+  border-bottom:1.5px solid var(--fe-line) !important;
+  box-shadow:0 4px 18px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,243,196,0.14) !important;
+  backdrop-filter:blur(8px);
+}
+.bottom-tray{
+  background:linear-gradient(180deg, rgba(13,27,40,0.96) 0%, rgba(6,15,24,0.98) 100%) !important;
+  border-top:1.5px solid var(--fe-line) !important;
+  box-shadow:0 -8px 26px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,243,196,0.14) !important;
+}
+.synergy-rail,.side-panel,.econ-plaque{
+  background:var(--fe-glass) !important;
+  border:1px solid var(--fe-line) !important;
+  box-shadow:0 8px 22px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,243,196,0.12) !important;
+  backdrop-filter:blur(8px);
+}
+.brass-icon-btn{
+  background:linear-gradient(180deg,#1c354c,#0e2030) !important;
+  border:1px solid var(--fe-line) !important;
+  color:var(--fe-gold-hi) !important;
+  transition:all .16s ease;
+}
+.brass-icon-btn:hover{
+  border-color:var(--fe-gold) !important;
+  box-shadow:0 0 10px rgba(232,197,108,0.28);
+}
+
+/* Equipment Tray v5.1.3 Prestige Polish */
+.item-bag{
+  background:linear-gradient(180deg,rgba(15,35,50,0.92),rgba(8,21,33,0.94)) !important;
+  border:1px solid var(--fe-line) !important;
+  box-shadow:inset 0 1px 0 rgba(255,243,196,0.12);
+}
+.eq-card53{
+  background:linear-gradient(180deg,#10263a,#071624) !important;
+  border:1.25px solid color-mix(in srgb, var(--ic) 78%, #000) !important;
+  box-shadow:0 2px 6px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.1);
+  transition:transform .12s ease, box-shadow .16s ease, border-color .16s ease;
+}
+.eq-card53:hover{
+  transform:translateY(-2px);
+  box-shadow:0 4px 12px rgba(0,0,0,0.55), 0 0 10px color-mix(in srgb, var(--ic) 42%, transparent);
+}
+.eq-controls53 button.ready53{
+  background:linear-gradient(180deg,#FFF0B8,#E2B455) !important;
+  color:#1c1304 !important;border-color:#FFF3C4 !important;
+  box-shadow:0 0 14px rgba(232,197,108,0.55) !important;
+}
+
+/* TFT Bronze / Silver / Gold Hexagonal Trait Medallions */
+.syn-crest.active.tier-1{
+  border-color:#CD7F32 !important;
+  box-shadow:0 0 12px rgba(205,127,50,0.45), inset 0 1px 0 rgba(255,220,180,0.2) !important;
+}
+.syn-crest.active.tier-1 .syn-hex{
+  box-shadow:inset 0 0 0 1.5px #CD7F32;
+}
+.syn-crest.active.tier-2{
+  border-color:#DDE5F0 !important;
+  box-shadow:0 0 15px rgba(221,229,240,0.45), inset 0 1px 0 rgba(255,255,255,0.32) !important;
+}
+.syn-crest.active.tier-2 .syn-hex{
+  box-shadow:inset 0 0 0 1.5px #E2E8F0;
+}
+.syn-crest.active.tier-3{
+  border-color:#FFD76A !important;
+  box-shadow:0 0 19px rgba(255,215,106,0.62), inset 0 1px 0 rgba(255,248,210,0.45) !important;
+}
+.syn-crest.active.tier-3 .syn-hex{
+  box-shadow:inset 0 0 0 1.5px #FFD76A;
+}
+
+/* TFT Metallic Rarity Shop Cards with Diagonal Glass Sheen Sweep */
+.stock-card::after{
+  content:'';position:absolute;top:-50%;left:-75%;width:45%;height:200%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.42),transparent);
+  transform:rotate(25deg);transition:left .48s ease;pointer-events:none;
+}
+.stock-card:hover::after{left:130%;}
+.stock-card.cost-1{
+  border-color:#70839a !important;
+  background:linear-gradient(165deg,#f8fafc 0%,#dfe7ef 62%,#c1cedb 100%) !important;
+}
+.stock-card.cost-2{
+  border-color:#10b981 !important;
+  background:linear-gradient(165deg,#f0fdf6 0%,#c7f0dc 62%,#97dcbf 100%) !important;
+}
+.stock-card.cost-3{
+  border-color:#3b82f6 !important;
+  background:linear-gradient(165deg,#f0f7ff 0%,#cde2ff 62%,#9ec4fb 100%) !important;
+}
+.stock-card.cost-4{
+  border-color:#a855f7 !important;
+  background:linear-gradient(165deg,#faf5ff 0%,#e5ccff 62%,#cea2fa 100%) !important;
+}
+.stock-card.cost-5{
+  border-color:#f59e0b !important;
+  background:linear-gradient(155deg,#fffdf2 0%,#fde68a 46%,#f3a722 100%) !important;
+  box-shadow:0 0 14px rgba(245,158,11,0.34), inset 0 1px 0 #fff !important;
+}
+.stock-card:hover{
+  transform:translateY(-5px) scale(1.015) !important;
+  box-shadow:0 10px 20px rgba(0,0,0,0.5), 0 0 14px rgba(232,197,108,0.42) !important;
+}
+
+/* Tactile Fire Emblem Command Buttons */
+.btn-xp{
+  background:linear-gradient(180deg,#255a85,#143652) !important;
+  border:1px solid #74C7FF !important;
+  box-shadow:0 2px 0 #0a1f31, inset 0 1px 0 rgba(255,255,255,0.2) !important;
+}
+.btn-reroll{
+  background:linear-gradient(180deg,#3d2b63,#23173b) !important;
+  border:1px solid #c084fc !important;
+  box-shadow:0 2px 0 #120b22, inset 0 1px 0 rgba(255,255,255,0.18) !important;
+}
+.btn-fight:not(.speed-mode){
+  background:linear-gradient(180deg,#FFF0B8 0%,#E8BE5A 55%,#B88628 100%) !important;
+  color:#1f1404 !important;border:1.5px solid #FFF7D6 !important;
+  box-shadow:0 3px 0 #6e4a0c, 0 0 14px rgba(232,197,108,0.35) !important;
+}
+
+/* Subtle Return-to-Site Link (investingbaby.com) */
+.site-return-pill{
+  display:inline-flex;align-items:center;gap:5px;
+  height:32px;padding:0 11px;border-radius:999px;
+  font-size:11.5px;font-weight:800;letter-spacing:-0.01em;
+  color:#f3e1b4;text-decoration:none;white-space:nowrap;
+  background:rgba(12,26,40,0.75);
+  border:1px solid rgba(232,197,108,0.42);
+  transition:all .18s ease;
+  margin-right:3px;
+}
+.site-return-pill:hover{
+  color:#fff8e0;border-color:#ffd76a;
+  background:rgba(232,197,108,0.18);
+  box-shadow:0 0 12px rgba(232,197,108,0.3);
+  transform:translateY(-1px);
+}
+.site-return-pill .srp-short{display:none;}
+.welcome-site-link{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  margin-top:11px;padding:7px 14px;border-radius:999px;
+  font-size:12px;font-weight:600;color:#cbd5e1;text-decoration:none;
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(232,197,108,0.28);
+  transition:all .18s ease;
+}
+.welcome-site-link:hover{
+  color:#fef3c7;border-color:rgba(232,197,108,0.72);
+  background:rgba(232,197,108,0.12);
+}
+.welcome-site-link .wsl-accent{color:#e8c56c;font-weight:800;}
+.result-site-link{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  margin-top:9px;padding:9px 14px;border-radius:10px;
+  font-size:12.5px;font-weight:800;color:#f3e1b4;text-decoration:none;
+  background:rgba(12,26,40,0.65);
+  border:1px solid rgba(232,197,108,0.34);
+  transition:all .18s ease;
+}
+.result-site-link:hover{
+  color:#fff8e0;border-color:#ffd76a;
+  background:rgba(232,197,108,0.16);
+}
+@media (max-width:720px){
+  .site-return-pill{height:30px;padding:0 8px;font-size:11px;margin-right:1px;}
+  .site-return-pill .srp-full{display:none;}
+  .site-return-pill .srp-short{display:inline;}
+}
 </style>
 </head>
 <body>
@@ -1021,6 +1231,7 @@ button:disabled{opacity:.56}
       </div>
     </div>
     <div class="hud-right">
+      <a class="site-return-pill" href="https://investingbaby.com/" title="실시간 미국증시 온도계 보기"><span class="srp-full">← 미국증시 온도</span><span class="srp-short">온도</span></a>
       <button class="brass-icon-btn" id="btnDex" title="전설 빌드 도감">🏆</button>
       <button class="brass-icon-btn" id="btnMotion" title="화면 흔들림/모션 감소">✨</button>
       <button class="brass-icon-btn" id="btnSound" title="효과음">🔊</button>
@@ -1173,6 +1384,7 @@ button:disabled{opacity:.56}
     </div>
     <p id="diffInfo" aria-live="polite">시작 7G · 적 체력 100% · 적 마나 20</p>
     <button class="start-cta" id="btnStartGame">게임 시작</button>
+    <a class="welcome-site-link" href="https://investingbaby.com/">실시간 <span class="wsl-accent">미국증시 온도 보기</span> · investingbaby.com ↗</a>
     <p class="disclaimer-txt" style="margin-top:14px">※ 본 게임은 금융 교육·오락 목적의 가상 시뮬레이션이며, 특정 종목에 대한 투자 권유나 자문이 아닙니다.</p>
   </div>
 </div>
@@ -1258,6 +1470,7 @@ button:disabled{opacity:.56}
       <button class="sub-cta" id="btnCopyGhost">고스트 챌린지 링크 복사</button>
     </div>
     <button class="start-cta" id="btnRestart" style="margin-top:9px">난이도 선택 · 다시 시작</button>
+    <a class="result-site-link" href="https://investingbaby.com/">실시간 미국증시 온도 확인하기 →</a>
     <div class="result-ad-slot" id="resultAdSlot"></div>
     <p class="disclaimer-txt">※ 오락·교육용 시뮬레이션이며 실제 투자 자문이 아닙니다.</p>
   </div>
@@ -2994,11 +3207,16 @@ button:disabled{opacity:.56}
     if(u.team==='ally'&&state.phase==='prep'&&state.selectedItemIdx!==null){
       ctx.strokeStyle='#ffe3a4';ctx.lineWidth=2;ctx.setLineDash([4,2]);ctx.beginPath();ctx.ellipse(x,y+rad*.38,rad*1.46,rad*.61,0,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
     }
-    // 3★ or Focused Synergy Floor Aura
+    // 3★ or Focused Synergy Floor Aura + Rotating Dashed Arcane Rune Ring
     if(isHi || (u.team==='ally' && u.star===3)){
-      ctx.strokeStyle = isHi ? SYNERGIES[focusedSynergy].color : '#FFD76A';
-      ctx.lineWidth = 3; ctx.shadowColor = ctx.strokeStyle; ctx.shadowBlur = 14;
-      ctx.beginPath(); ctx.ellipse(x, u.y + rad*0.36, rad*1.42, rad*0.62, 0, 0, Math.PI*2); ctx.stroke();
+      const aCol = isHi ? SYNERGIES[focusedSynergy].color : '#FFD76A';
+      ctx.strokeStyle = aCol;
+      ctx.lineWidth = 2.6; ctx.shadowColor = aCol; ctx.shadowBlur = 14;
+      ctx.beginPath(); ctx.ellipse(x, u.y + rad*0.36, rad*1.40, rad*0.60, 0, 0, Math.PI*2); ctx.stroke();
+      ctx.save(); ctx.translate(x, u.y + rad*0.36); ctx.scale(1, 0.43); ctx.rotate(tSec * 1.4);
+      ctx.setLineDash([6, 6]); ctx.lineWidth = 2.2; ctx.globalAlpha = 0.88;
+      ctx.beginPath(); ctx.arc(0, 0, rad*1.58, 0, Math.PI*2); ctx.stroke();
+      ctx.restore();
       ctx.shadowBlur = 0;
     }
 
@@ -3174,6 +3392,22 @@ button:disabled{opacity:.56}
         else if(state?.selected?.src==='board' && !isEnemySide && state.selected.r===t.r-3 && state.selected.c===t.c) ctx.fillStyle='rgba(250,204,21,0.35)';
         ctx.beginPath(); ctx.moveTo(t.pTL.x,t.pTL.y); ctx.lineTo(t.pTR.x,t.pTR.y); ctx.lineTo(t.pBR.x,t.pBR.y); ctx.lineTo(t.pBL.x,t.pBL.y); ctx.closePath();
         ctx.fill();
+        if((snapTile && snapTile.r===t.r && snapTile.c===t.c) || (state?.selected?.src==='board' && !isEnemySide && state.selected.r===t.r-3 && state.selected.c===t.c)){
+          const pulse = 0.72 + Math.sin(tSec * 8) * 0.28;
+          ctx.save(); ctx.strokeStyle = `rgba(255,232,148,${pulse})`; ctx.lineWidth = 2.6;
+          ctx.shadowColor = '#FFD76A'; ctx.shadowBlur = 12;
+          const drawC = (p, a, b) => {
+            const l = 0.23;
+            ctx.beginPath();
+            ctx.moveTo(p.x + (a.x-p.x)*l, p.y + (a.y-p.y)*l);
+            ctx.lineTo(p.x, p.y);
+            ctx.lineTo(p.x + (b.x-p.x)*l, p.y + (b.y-p.y)*l);
+            ctx.stroke();
+          };
+          drawC(t.pTL, t.pTR, t.pBL); drawC(t.pTR, t.pTL, t.pBR);
+          drawC(t.pBR, t.pBL, t.pTR); drawC(t.pBL, t.pBR, t.pTL);
+          ctx.restore();
+        }
         ctx.strokeStyle = isEnemySide ? 'rgba(248,113,113,0.22)' : 'rgba(246,221,148,0.26)';
         ctx.lineWidth = 1; ctx.stroke();
         ctx.fillStyle=isEnemySide?'#ffba9a44':'#8affd955';
@@ -3193,6 +3427,17 @@ button:disabled{opacity:.56}
       ctx.save();ctx.translate(cx,midY);ctx.strokeStyle='#ffe3a1';ctx.fillStyle='#123042';
       for(const d of [-1,1]){ctx.beginPath();ctx.moveTo(0,-5);ctx.lineTo(d*65,0);ctx.lineTo(0,5);ctx.fill();ctx.stroke();}
       ctx.rotate(Math.PI/4);ctx.fillRect(-7,-7,14,14);ctx.strokeRect(-7,-7,14,14);ctx.fillStyle='#ffdb85';ctx.fillRect(-3,-3,6,6);ctx.restore();
+      if(!reducedMotion){
+        ctx.save();
+        for(let i=0;i<14;i++){
+          const mx = cx + Math.sin(tSec*0.32 + i*2.17) * (botW * 0.48);
+          const my = topY + ((botY-topY) * (((i*0.19) + tSec*0.025) % 1));
+          const ma = 0.16 + 0.18 * Math.sin(tSec*2.0 + i*1.7);
+          ctx.fillStyle = `rgba(255,226,142,${ma})`;
+          ctx.beginPath(); ctx.arc(mx, my, 1.3 + (i%2)*0.7, 0, Math.PI*2); ctx.fill();
+        }
+        ctx.restore();
+      }
 
       if(state?.phase==='prep'&&state.peek51)preview51();
       if(state?.phase==='combat'){
