@@ -2488,6 +2488,34 @@ html[data-theme='light'] .v103-tool-card {
   border-top: 2px solid color-mix(in srgb, var(--tab-accent, #0284c7) 58%, transparent) !important;
 }
 </style>
+
+<style id="ibPlayQuoteStyle">
+.ib-play-dd-wrap{position:relative;display:inline-flex;}
+.ib-play-btn{border-color:rgba(56,189,248,0.45)!important;color:#7dd3fc!important;}
+.ib-play-btn:hover{background:rgba(56,189,248,0.14)!important;border-color:rgba(56,189,248,0.75)!important;}
+.ib-play-menu{display:none;position:absolute;top:calc(100% + 6px);right:0;min-width:236px;background:var(--card,#0f172a);border:1px solid var(--border,rgba(148,163,184,0.24));border-radius:12px;padding:6px;box-shadow:0 14px 36px rgba(0,0,0,0.42);z-index:120;}
+.ib-play-dd-wrap.open .ib-play-menu{display:flex;flex-direction:column;gap:2px;}
+.ib-play-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border-radius:8px;text-decoration:none;color:var(--text,#e2e8f0);font-size:13px;font-weight:600;transition:background .15s;}
+.ib-play-item:hover{background:rgba(56,189,248,0.14);color:#38bdf8;}
+.ib-play-item small{font-size:11px;font-weight:500;color:var(--muted,#94a3b8);}
+.ib-quote-game-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0 16px;padding:11px 16px;border-radius:14px;background:var(--card,rgba(15,23,42,0.85));border:1px solid var(--border,rgba(148,163,184,0.18));}
+.ib-qg-left{display:flex;align-items:center;gap:10px;flex:1 1 320px;min-width:0;font-size:13px;line-height:1.45;color:var(--text,#e2e8f0);}
+.ib-qg-tag{flex:0 0 auto;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(56,189,248,0.14);color:#38bdf8;border:1px solid rgba(56,189,248,0.3);}
+.ib-qg-text{min-width:0;overflow-wrap:anywhere;}
+.ib-qg-author{color:var(--muted,#94a3b8);font-size:12px;margin-left:6px;white-space:nowrap;}
+.ib-qg-right{display:flex;align-items:center;gap:8px;flex:0 0 auto;}
+.ib-qg-next{background:transparent;border:1px solid var(--border,rgba(148,163,184,0.25));color:var(--muted,#94a3b8);border-radius:8px;padding:6px 9px;font-size:12px;cursor:pointer;font-weight:600;}
+.ib-qg-next:hover{color:var(--text,#f8fafc);border-color:rgba(148,163,184,0.5);}
+.ib-qg-cta{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:9px;background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff!important;text-decoration:none;font-size:12.5px;font-weight:700;white-space:nowrap;box-shadow:0 4px 14px rgba(37,99,235,0.28);transition:transform .15s,filter .15s;}
+.ib-qg-cta:hover{transform:translateY(-1px);filter:brightness(1.08);}
+[data-theme="light"] .ib-play-btn{color:#0369a1!important;border-color:rgba(2,132,199,0.4)!important;}
+[data-theme="light"] .ib-play-menu{background:#ffffff;border-color:rgba(15,23,42,0.12);box-shadow:0 12px 28px rgba(15,23,42,0.12);}
+[data-theme="light"] .ib-play-item{color:#0f172a;}
+[data-theme="light"] .ib-quote-game-bar{background:#ffffff;border-color:rgba(15,23,42,0.12);}
+[data-theme="light"] .ib-qg-left{color:#0f172a;}
+@media (max-width:640px){.ib-play-menu{right:auto;left:0;}.ib-quote-game-bar{padding:11px 12px;}}
+</style>
+
 </head>
 <body>
   <header class="hdr">
@@ -2607,6 +2635,15 @@ html[data-theme='light'] .v103-tool-card {
           <div class="v9-head-actions">
             <button type="button" class="v9-ghost-btn" id="btnExportPng"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg><span>요약 PNG</span></button>
             <button type="button" class="v9-ghost-btn" id="btnOpenTest"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span>버티기 테스트</span></button>
+            <div class="ib-play-dd-wrap" id="ibPlayMenuWrap">
+              <button type="button" class="v9-ghost-btn ib-play-btn" id="btnPlayMenu" aria-expanded="false" aria-haspopup="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4"/><path d="M8 10v4"/><circle cx="15" cy="11" r="1"/><circle cx="17" cy="13" r="1"/></svg><span>체험·게임 ▾</span></button>
+              <div class="ib-play-menu" id="ibPlayMenu" role="menu">
+                <a class="ib-play-item" href="/nasdaq-game/" role="menuitem"><span>🎮 나스닥 60초 생존 게임</span><small>실전 매매</small></a>
+                <a class="ib-play-item" href="/mental-test/" role="menuitem"><span>🧠 투자 멘탈 60초 진단</span><small>성향 테스트</small></a>
+                <a class="ib-play-item" href="/daily-predict/" role="menuitem"><span>📈 오늘의 나스닥 예측</span><small>적중률 뱃지</small></a>
+                <a class="ib-play-item" href="/what-if-timemachine/" role="menuitem"><span>⏳ 그때 샀다면? 타임머신</span><small>수익률 비교</small></a>
+              </div>
+            </div>
             <button type="button" class="v9-ghost-btn" id="btnCopyStateUrl"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>링크 복사</span></button>
           </div>
         </div>
@@ -2696,6 +2733,18 @@ html[data-theme='light'] .v103-tool-card {
         </div>
       </div>
 
+
+      <!-- Random Investing Quote + Quick Game Entry Strip -->
+      <div class="ib-quote-game-bar" id="ibQuoteGameBar" aria-label="오늘의 투자 명언 및 미니게임 바로가기">
+        <div class="ib-qg-left">
+          <span class="ib-qg-tag">투자 명언</span>
+          <span class="ib-qg-text"><span id="ibQuoteBody">남들이 탐욕스러울 때 두려워하고, 남들이 두려워할 때 탐욕스러워라.</span><span class="ib-qg-author" id="ibQuoteAuthor">— 워런 버핏</span></span>
+        </div>
+        <div class="ib-qg-right">
+          <button type="button" class="ib-qg-next" id="btnNextQuote" title="다른 명언 보기">↻ 다른 명언</button>
+          <a class="ib-qg-cta" href="/nasdaq-game/">🎮 나스닥 60초 게임 →</a>
+        </div>
+      </div>
 
       <!-- 2.5 HERO SIGNAL OVERLAY: S&P 500 / NDX × 공포탐욕 · 104주 낙폭 · 종합온도 통합 판독 차트 -->
       <div class="v10-sig-card" id="v10SignalCard">
@@ -9239,6 +9288,64 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
     setTimeout(applyV5SsotAndWave2, 600);
     setTimeout(applyV5SsotAndWave2, 1600);
   });
+})();
+</script>
+
+
+<script id="ibPlayQuoteScript">
+(function(){
+  var wrap = document.getElementById('ibPlayMenuWrap');
+  var btn = document.getElementById('btnPlayMenu');
+  if (wrap && btn) {
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      var open = wrap.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('click', function(e){
+      if (!wrap.contains(e.target)) {
+        wrap.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape') {
+        wrap.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+  var quotes = [
+    ['남들이 탐욕스러울 때 두려워하고, 남들이 두려워할 때 탐욕스러워라.', '워런 버핏'],
+    ['주식시장은 인내심 없는 사람의 돈을 인내심 있는 사람에게 옮기는 장치다.', '워런 버핏'],
+    ['큰돈은 사고팔 때가 아니라 기다리는 동안 만들어진다.', '찰리 멍거'],
+    ['폭락장을 대비하지 않은 투자자는 폭락장에서 가장 나쁜 가격에 팔게 된다.', '피터 린치'],
+    ['강세장은 비관 속에서 태어나 회의 속에서 자라고, 낙관 속에서 성숙해 행복 속에서 죽는다.', '존 템플턴'],
+    ['시장을 예측하려 하지 말고, 시장에 머무르는 시간을 늘려라.', '존 보글'],
+    ['투자에서 가장 위험한 네 단어는 "이번에는 다르다"이다.', '존 템플턴'],
+    ['단기적으로 시장은 투표기지만, 장기적으로는 체중계다.', '벤저민 그레이엄'],
+    ['위험을 피하는 가장 좋은 방법은 무엇을 하고 있는지 정확히 아는 것이다.', '하워드 막스'],
+    ['소신 있는 투자자에게 하락장은 공포가 아니라 할인 기간이다.', '앙드레 코스톨라니'],
+    ['복리는 세계 8번째 불가사의다. 이해하는 사람은 벌고, 모르는 사람은 낸다.', '알베르트 아인슈타인'],
+    ['분산투자는 무지에 대한 방어이자, 장기 생존의 기본 안전벨트다.', '존 보글']
+  ];
+  var bodyEl = document.getElementById('ibQuoteBody');
+  var authEl = document.getElementById('ibQuoteAuthor');
+  var nextBtn = document.getElementById('btnNextQuote');
+  if (bodyEl && authEl) {
+    var idx = Math.floor(Math.random() * quotes.length);
+    function renderQuote(i){
+      bodyEl.textContent = '"' + quotes[i][0] + '"';
+      authEl.textContent = '— ' + quotes[i][1];
+    }
+    renderQuote(idx);
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function(){
+        idx = (idx + 1) % quotes.length;
+        renderQuote(idx);
+      });
+    }
+  }
 })();
 </script>
 
