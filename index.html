@@ -2750,6 +2750,7 @@ html[data-theme='light'] .v103-tool-card {
             <div class="ib-play-dd-wrap" id="ibPlayMenuWrap">
               <button type="button" class="v9-ghost-btn ib-play-btn" id="btnPlayMenu" aria-expanded="false" aria-haspopup="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4"/><path d="M8 10v4"/><circle cx="15" cy="11" r="1"/><circle cx="17" cy="13" r="1"/></svg><span>체험·게임 ▾</span></button>
               <div class="ib-play-menu" id="ibPlayMenu" role="menu">
+                <a class="ib-play-item" href="/wall-st-chess/" role="menuitem"><span>♟️ WALL ST. CHESS</span><small>FLAGSHIP v5.1</small></a>
                 <a class="ib-play-item" href="/ant-survival/" role="menuitem"><span>🚽 화장실 개미 생존기</span><small>병맛 NEW</small></a>
                 <a class="ib-play-item" href="/nasdaq-game/" role="menuitem"><span>🎮 나스닥 60초 생존 게임</span><small>실전 매매</small></a>
                 <a class="ib-play-item" href="/mental-test/" role="menuitem"><span>🧠 투자 멘탈 60초 진단</span><small>성향 테스트</small></a>
@@ -2859,6 +2860,78 @@ html[data-theme='light'] .v103-tool-card {
           <a class="ib-qg-cta" href="/nasdaq-game/">🎮 나스닥 60초 게임 →</a>
         </div>
       </div>
+
+      <!-- FLAGSHIP GAME BANNER: WALL ST. CHESS v5.1 (Below Temperature Gauges) -->
+      <section class="ib-wsc-hero" aria-label="WALL ST. CHESS v5.1 플래그십 웹게임">
+        <style>
+          .ib-wsc-hero{
+            margin:14px 0 18px;
+            padding:22px 26px;
+            border-radius:18px;
+            background:
+              radial-gradient(circle at 82% 28%, rgba(233,196,119,0.20) 0%, rgba(22,60,51,0.0) 48%),
+              linear-gradient(135deg, #0B1211 0%, #122923 52%, #193B33 100%);
+            border:1.5px solid rgba(233,196,119,0.55);
+            box-shadow:0 14px 36px rgba(0,0,0,0.42), inset 0 1px 0 rgba(248,226,158,0.28);
+            display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;
+            position:relative;overflow:hidden;
+          }
+          .ib-wsc-hero::before{
+            content:'♟';position:absolute;right:24px;bottom:-26px;
+            font-size:150px;line-height:1;color:rgba(233,196,119,0.08);
+            pointer-events:none;user-select:none;
+          }
+          .ib-wsc-left{flex:1;min-width:250px;position:relative;z-index:1}
+          .ib-wsc-badge-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+          .ib-wsc-badge{
+            display:inline-flex;align-items:center;gap:5px;
+            padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:900;letter-spacing:0.04em;
+            background:linear-gradient(90deg, rgba(233,196,119,0.26), rgba(255,215,106,0.16));
+            border:1px solid rgba(233,196,119,0.7);color:#FFE29A;
+          }
+          .ib-wsc-pill{
+            padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;
+            background:rgba(255,255,255,0.08);color:#D1E3DD;border:1px solid rgba(255,255,255,0.14);
+          }
+          .ib-wsc-title{
+            margin:0 0 6px;font-size:clamp(24px, 3.2vw, 34px);font-weight:900;line-height:1.15;letter-spacing:-0.02em;
+            background:linear-gradient(180deg, #FFF8E1 0%, #E9C477 65%, #C5963E 100%);
+            -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+          }
+          .ib-wsc-desc{
+            margin:0;font-size:14.5px;line-height:1.55;color:#DCEAE5;font-weight:500;max-width:620px;
+          }
+          .ib-wsc-cta-wrap{display:flex;flex-direction:column;align-items:stretch;gap:7px;position:relative;z-index:1;min-width:210px}
+          .ib-wsc-cta{
+            display:inline-flex;align-items:center;justify-content:center;gap:8px;
+            padding:15px 28px;border-radius:12px;text-decoration:none;
+            font-size:17px;font-weight:900;color:#140E06;
+            background:linear-gradient(180deg, #F6DD94 0%, #E9C477 52%, #C5963E 100%);
+            box-shadow:0 6px 20px rgba(233,196,119,0.35), inset 0 1px 0 rgba(255,255,255,0.65);
+            transition:transform .14s ease, box-shadow .14s ease;
+          }
+          .ib-wsc-cta:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(233,196,119,0.48)}
+          .ib-wsc-subnote{text-align:center;font-size:11.5px;color:#9FC0B6;font-weight:600}
+          @media (max-width:680px){
+            .ib-wsc-hero{padding:18px 18px;gap:14px}
+            .ib-wsc-cta-wrap{width:100%;min-width:0}
+            .ib-wsc-cta{width:100%;padding:14px 18px;font-size:16px}
+          }
+        </style>
+        <div class="ib-wsc-left">
+          <div class="ib-wsc-badge-row">
+            <span class="ib-wsc-badge">♟ FLAGSHIP GAME · v5.1 Night Session</span>
+            <span class="ib-wsc-pill">무료 웹게임 · 로그인 없음</span>
+            <span class="ib-wsc-pill">6 빅테크 히든 보스</span>
+          </div>
+          <h2 class="ib-wsc-title">WALL ST. CHESS — 나만의 미국주식 오토배틀러</h2>
+          <p class="ib-wsc-desc">엔비디아·애플·버크셔를 모아 ★★/★★★ 진화시키고 금융위기 보스를 격파하세요! 기본적으로 롤체와 같은 규칙으로 PC·모바일에서 바로 플레이할 수 있습니다.</p>
+        </div>
+        <div class="ib-wsc-cta-wrap">
+          <a class="ib-wsc-cta" href="/wall-st-chess/">▶ 지금 바로 플레이하기 →</a>
+          <span class="ib-wsc-subnote">클릭 즉시 실행 · 설치/결제 없음</span>
+        </div>
+      </section>
 
       <!-- 2.5 HERO SIGNAL OVERLAY: S&P 500 / NDX × 공포탐욕 · 104주 낙폭 · 종합온도 통합 판독 차트 -->
       <div class="v10-sig-card" id="v10SignalCard">
