@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>WALL ST. CHESS v5.1 — S&P 500 전략 오토배틀러 | 재테크베이비</title>
+<title>WALL ST. CHESS v5.1.3 — S&P 500 전략 오토배틀러 | 재테크베이비</title>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-LLL58NH3H5"></script>
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
@@ -883,7 +883,7 @@ html,body{background:var(--bg-main) !important;color:var(--txt-pri) !important}
 #bossIntentTxt{word-break:keep-all}
 .battle-toast{top:auto;bottom:5px;max-width:96%;font-size:12px;white-space:normal;text-align:center;transition:opacity .3s}
 .in-combat .battle-toast,.in-combat .mobile-syn-strip,.in-combat #mobileEco,.in-combat .tray-top-row>:not(.action-cluster),.in-combat .action-cluster>:not(#speed51):not(#btnFight),#speed51,#live51,#mobileEco{display:none!important}
-.in-combat #live51{display:block!important;flex:none;text-align:center;font-size:14px;font-weight:800;padding:8px 0;background:linear-gradient(90deg,#ee7867 var(--hp),#423440 0) bottom/100% 4px no-repeat}
+.fighting #live51{display:block!important;flex:none;text-align:center;font-size:14px;font-weight:800;padding:8px 0;background:linear-gradient(90deg,#ee7867 var(--hp),#423440 0) bottom/100% 4px no-repeat}
 .in-combat .action-cluster{margin:auto;gap:12px}
 .in-combat #speed51{display:flex!important;gap:4px}
 #speed51 button,#mobileEco button{background:#192e3d;border:1px solid #435e74;color:#f0f7fa;border-radius:8px;min-height:42px;padding:0 12px;font-weight:800;cursor:pointer}
@@ -935,6 +935,66 @@ button:disabled{opacity:.56}
 }
 @media(max-width:560px){.wave-boss,.hp-bar-wrap{display:none}.hp-val:before{content:'♥ '}.stock-card .card-logo-box{display:none}.card-head{gap:1px}.card-cost-seal{width:22px}.stock-card .card-name{font-size:12px!important}.stock-card .card-ticker{font-size:10.5px!important}.brass-icon-btn{min-width:32px;padding:0 5px}.btn-main-txt{font-size:12px}}
 @media(max-height:705px){html,body{height:auto;overflow:auto}#gameStage{min-height:712px}.sky{height:85px}#welcomeModal .welcome-logo{height:66px;width:66px}}
+#pace52{background:#143343;border:1px solid #54918d;color:#90ffe0;border-radius:8px;height:46px;width:46px;font-weight:bold;cursor:pointer}
+#btnFight{width:108px}.fighting .shop-cards,.fighting #btnLock{pointer-events:none;opacity:.6}
+#live51,.boss-intent-bar{height:46px;margin:0;overflow:auto;box-sizing:border-box}
+.fighting .battle-toast,.fighting .cutin-banner{display:none!important}
+@media(max-width:960px){.action-cluster{grid-template-columns:42px 36px 1.2fr .8fr 1.3fr;gap:3px}#pace52{width:42px}#btnFight{width:100%}.btn-main-txt{font-size:11px}}
+
+/* Equipment tray, collection cards and tutorial */
+.item-bag{display:flex;flex-direction:column;align-items:stretch;flex:0 1 340px;min-width:228px;max-width:440px;padding:5px 7px;gap:4px;overflow:visible;background:#152c3a;border:1px solid #7293a0;border-radius:9px}
+.eq-head53{display:flex;justify-content:space-between;align-items:center;gap:8px;white-space:nowrap}
+.eq-head53 b{color:#ffe4a4;font-size:14px;line-height:1}
+.eq-head53 b span{font-size:12px;background:#304b5a;border-radius:5px;padding:2px 6px;color:#fff}
+.eq-controls53{display:flex;gap:4px}
+.eq-controls53 button,#closeRecipe53{border:1px solid #5c7889;border-radius:6px;color:#f9f7ec;background:#243e50;padding:5px 8px;cursor:pointer;font-size:12px;font-weight:800;white-space:nowrap}
+.eq-controls53 button:disabled{opacity:.55;cursor:default}
+.eq-controls53 button.ready53{background:#ffe29a;color:#17232c;border-color:#ffe29a;box-shadow:0 0 7px #e9ad4b77}
+.eq-list53{display:flex;align-items:center;min-width:0;overflow-x:auto;gap:5px;scrollbar-width:thin;scrollbar-color:#7894a3 transparent;height:41px;padding:1px}
+.eq-card53{display:flex;align-items:center;gap:6px;position:relative;flex:0 0 auto;height:38px;min-width:92px;max-width:144px;padding:3px 6px;border:1px solid var(--ic);background:#071a29;border-radius:7px;color:#fff;cursor:pointer;font:700 12px system-ui}
+.eq-icon53{display:grid;place-items:center;width:28px;height:28px;flex:none;background:#203746;color:#fff7df;font:900 19px system-ui;border:1px solid var(--ic);border-radius:5px}
+.eq-name53{line-height:1.17;text-align:left;word-break:keep-all;white-space:normal}
+.eq-card53.chosen53{background:#354b55;outline:2px solid #ffe79d;outline-offset:-2px}
+.eq-new53{position:absolute;right:3px;top:2px;background:#ffdc82;color:#1c2630;border-radius:3px;font-size:9px;padding:1px 3px}
+.eq-card53.new53 .eq-name53{padding-top:10px}
+.eq-status53{height:27px;line-height:13px;font-size:11px;font-weight:600;color:#cbdae3;overflow:auto;scrollbar-width:thin;overflow-wrap:anywhere}
+.eq-status53.chosen53{color:#ffdf94}
+.eq-empty53{font-size:12px;color:#c8d5dc;padding-left:4px}
+#quickGuideModal .brass-modal{max-width:560px;max-height:92dvh;padding:18px 20px;overflow:auto;text-align:left}
+.qg-title{font-size:23px}.qg-intro,.qg-secret{font-size:13px;line-height:1.5;color:#c4d9e4;margin:5px 0 12px}
+.qg-secret{color:#ffdb86}
+.qg-steps{display:grid;gap:10px;margin-bottom:12px}
+.qg-steps section{display:grid;grid-template-columns:24px 1fr;gap:9px;background:#102936;padding:10px;border-radius:8px;border:1px solid #36505a}
+.qg-steps section>span{display:grid;place-items:center;background:#ead09a;color:#142636;height:24px;width:24px;border-radius:6px;font-size:14px;font-weight:900}
+.qg-steps b{font-size:15px;color:#fff1ce}
+.qg-steps p{font-size:13px;color:#deebf2;line-height:1.48;margin:4px 0 0;word-break:keep-all}
+.guide-recipe{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:8px 0;color:#ffe1a0;font-size:12px;font-weight:800}
+.guide-recipe span{background:#263d4a;border:1px solid #63838e;padding:5px 6px;border-radius:5px}
+.guide-recipe em,.recipe-form53 em{font-style:normal;color:#a2b9c8}
+.recipe53-modal{max-width:710px;max-height:90dvh;overflow:auto;text-align:left;padding:18px}
+.recipe53-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.recipe53-modal h2{font-size:21px;color:#ffe4a0}
+.recipe53-modal h3{color:#ffe4a0;font-size:15px;margin:16px 0 6px}
+.recipe53-modal p,.recipe53-modal small{font-size:12px;color:#dcecf5;line-height:1.45}
+.recipe-mats53{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.recipe-mats53>div,.recipe-row53{display:flex;align-items:center;flex-wrap:wrap;gap:7px;background:#102834;padding:8px;border-radius:6px;border:1px solid #3c5662}
+.recipe-mats53 small{flex-basis:100%}
+.recipe-row53{display:grid;grid-template-columns:1fr 1.25fr;margin:4px 0;font-size:12px}
+.recipe-form53,.recipe-result53{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+.recipe-result53 small{width:100%}
+.recipe-arrow53{color:#ffe2a1}
+@media(max-width:960px){
+  .item-bag{grid-row:1;grid-column:1/-1;max-width:none;min-width:0;padding:4px 6px;gap:2px}
+  .bench-rack{grid-row:2;grid-column:1/3}
+  .sell-btn{grid-row:2;grid-column:3}
+  .action-cluster{grid-row:3}
+  .eq-head53 b{font-size:13px}
+  .eq-card53{height:37px}
+  .eq-status53{height:25px;font-size:11px;line-height:12px}
+  #quickGuideModal .brass-modal{padding:14px;max-height:94dvh}
+  .qg-steps{gap:6px}.qg-steps section{padding:8px}.qg-steps p{font-size:12px}
+  .recipe-row53{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -1024,7 +1084,7 @@ button:disabled{opacity:.56}
       <div class="bench-rack" id="benchRack"></div>
       <button class="sell-btn" id="btnSell">매도 +<span id="sellPrice">0</span>G</button>
       <div class="action-cluster">
-        <div id="speed51"><button>0.4×</button><button class="on">0.6×</button><button>1×</button><button>1.5×</button></div>
+        <button id="pace52" title="전투 속도 변경">1×</button>
         <button class="arcade-btn btn-lock" id="btnLock" title="상점 잠금">🔓</button>
         <button class="arcade-btn btn-xp" id="btnXp">
           <span class="btn-main-txt" id="lvlLabel">Lv.3 (0/3)</span>
@@ -1120,14 +1180,28 @@ button:disabled{opacity:.56}
 <!-- QUICK GUIDE MODAL (v5.0 Post-Start) -->
 <div class="modal-backdrop hidden" id="quickGuideModal">
   <div class="brass-modal">
-    <div class="qg-badge">전투 가이드</div>
-    <h2 class="qg-title">탱커는 앞에, 궁수와 법사는 뒤에</h2>
-    <p class="qg-desc">구매하면 빈 자리에 자동 배치돼요.<br>같은 기업 1성 3개 → <b>★★ 진화</b> · 드래그로 배치 · 적을 터치하면 예상 공격 범위가 표시됩니다. 실제 공격은 전투 중 바닥 표시를 확인하세요. 전투 속도와 일시정지는 하단에서 바꿀 수 있어요.<br><span style="font-size:12px;color:#fde047">✨ 6 빅테크 시너지 활성 시 히든 Wave 8 보스 출현!</span></p>
+    <h2 class="qg-title">월스트리트 체스 시작하기</h2>
+    <p class="qg-intro">기업을 모아 포트폴리오 팀을 만들고, 총 7개의 시장 위기를 돌파하세요.</p>
+    <div class="qg-steps">
+      <section><span>1</span><div><b>종목 구매와 배치</b><p>하단 상점에서 종목을 구매하면 빈자리에 자동 배치됩니다. 탱커는 앞에, 궁수·법사는 뒤에 두세요. 기물을 드래그해 자리를 바꿀 수 있습니다.</p></div></section>
+      <section><span>2</span><div><b>성장과 시너지</b><p>같은 1성 기업 3개가 모이면 자동으로 2성, 같은 2성 3개가 모이면 3성이 됩니다. 서로 다른 기업의 공통 시너지를 모으면 추가 효과를 얻습니다. 레벨업으로 배치 한도를 늘리세요.</p></div></section>
+      <section><span>3</span><div><b>전리품과 장비</b><p>시작할 때 장비 2개가 지급됩니다. 보스 격파 후 바닥의 이름이 적힌 전리품을 누르거나 <strong>모두 줍기</strong>를 누르면 장비함에 들어옵니다. 장비함에서 원하는 장비를 선택하고 아군 기물을 누르면 장착됩니다.</p>
+      <div class="guide-recipe"><span>🛡 국채 방패</span><em>+</em><span>◆ 금괴</span><em>→</em><span>🌊 올웨더 갑옷</span></div><p>한 기물에 재료 장비 2개를 장착하면 완성 장비로 자동 조합됩니다. 조합표에서 효과를 확인하세요. 기물당 장비 최대 3개.</p></div></section>
+      <section><span>4</span><div><b>전투와 다음 라운드</b><p>적을 눌러 예상 공격 범위를 확인한 후 전투를 시작하세요. 전투는 자동 진행되며 기본 1배속입니다. 전투 버튼으로 일시정지할 수 있습니다. 골드는 다음 라운드 구매·리롤·레벨업에 사용합니다.</p></div></section>
+    </div>
+    <p class="qg-secret">빅테크 6 시너지를 활성화하면 히든 Wave 8에 도전할 수 있습니다.</p>
     <button class="start-cta" id="btnQuickGuideOk" style="height:44px;font-size:17px">확인 · 바로 시작</button>
     <label class="qg-skip"><input type="checkbox" id="chkSkipGuide"> 다시 보지 않기</label>
   </div>
 </div>
 
+<div class="modal-backdrop hidden" id="recipe53">
+  <div class="brass-modal recipe53-modal">
+    <div class="recipe53-head"><h2>장비 조합표</h2><button id="closeRecipe53" type="button" aria-label="조합표 닫기">닫기 ✕</button></div>
+    <p>재료 2개를 같은 아군에 장착하면 자동으로 조합됩니다. 각 장비의 효과를 확인하세요.</p>
+    <div id="recipe53List"></div>
+  </div>
+</div>
 <!-- HIDDEN BOSS ALERT OVERLAY -->
 <div id="hiddenBossAlert">
   <div class="hba-box">
@@ -1261,6 +1335,12 @@ button:disabled{opacity:.56}
     dup: { id:'dup', name:'종목 복제기', icon:'✦', color:'#fde047', desc:'아군 유닛에 사용 시 1성 복사본 즉시 생성 (3성 각성 찬스!)', special:'dup' }
   };
   function getItemDef(id){ return BASE_ITEMS[id] || COMPLETE_BY_ID[id] || SPECIAL_ITEMS[id]; }
+  const itemMark53=id=>{
+    const d=getItemDef(id);
+    return {name:d.name, icon:d.icon, color:d.color||'#d9b774',kind:BASE_ITEMS[id]?'재료':id==='dup'?'특수':'완성'};
+  };
+  function itemHTML53(id){const m=itemMark53(id);return `<span class="eq-icon53" style="--ic:${m.color}">${m.icon}</span><span class="eq-name53">${m.name}</span>`;}
+
   function combineKey(a, b){ return [a, b].sort().join('+'); }
   function getCraftResult(a, b){
     if(!BASE_ITEMS[a] || !BASE_ITEMS[b]) return null;
@@ -1677,6 +1757,8 @@ button:disabled{opacity:.56}
   }
 
   function resetState(mode){
+    pace=2;document.getElementById('pace52').textContent='1×';
+    lastLoot53=null;
     selectedMode = 'random';
     const seed = makeRandomSeed();
     rng = mulberry32(seed);
@@ -1700,14 +1782,14 @@ button:disabled{opacity:.56}
     };
     particles=[]; projectiles=[]; floatTexts=[]; vfxList=[]; lootOrbs=[];
     trauma=0; kickX=0; kickY=0; hitStop=0; impactFrame=0; killCam=0;
-    document.getElementById('gameStage').classList.remove('overtime','in-combat');
+    document.getElementById('gameStage').classList.remove('overtime','fighting');
     setTimeout(resizeCanvas, 60);
     if(state.regime?.effect?.maxInterest) state.maxInterest = state.regime.effect.maxInterest;
     if(state.regime?.effect?.rerollCost) state.rerollCost = state.regime.effect.rerollCost;
-    document.getElementById('gameStage').classList.remove('in-combat');
+    document.getElementById('gameStage').classList.remove('fighting');
     rollShop(true);
     updateHUD(); renderItemBag(); renderBench(); renderShop(); renderSynergies(); renderSidePanel(); updateBossIntentBar();
-    setToast('상점에서 탱커와 원거리 딜러를 구매하세요');
+    setToast('종목을 구매하고 왼쪽 아래 장비함의 시작 장비 2개를 장착하세요.');
     trackGA('game_start', { mode:state.mode, diff:state.diff });
   }
 
@@ -1834,6 +1916,7 @@ button:disabled{opacity:.56}
 
   /* === 8. ZERO-MEMORIZATION ITEM EQUIP & AUTO-CRAFTING === */
   function equipItemOnUnit(itemIdx, inst){
+    lastLoot53=null;
     const itId = state.items[itemIdx];
     if(!itId || !inst) return false;
     const def = getItemDef(itId);
@@ -1953,18 +2036,20 @@ button:disabled{opacity:.56}
       const d = getItemDef(o.itemId);
       floatTexts.push({ x:o.x, y:o.y-12, txt:`★ ${d.name} 획득!`, color:'#fde047', life:1.25, size:14, isSkillBanner:true });
     }
-    updateHUD(); renderItemBag();
+    if(o.itemId)lastLoot53={index:state.items.length-1,id:o.itemId};
+    updateHUD(); renderItemBag(); updateLoot53();
+    if(o.itemId)setToast(`${getItemDef(o.itemId).icon} ${getItemDef(o.itemId).name} 획득! 왼쪽 하단 장비함에서 선택하세요.`);
   }
 
   function startCombat(){
     if(state.phase !== 'prep') return;
     if(countBoardUnits() === 0){ setToast('보드에 최소 1개 종목을 배치하세요!'); return; }
     collectAllLootOrbs();
-    state.selected = null; state.selectedItemIdx = null; focusedSynergy = null; renderSynPopover(null);
+    state.selected = null; state.selectedItemIdx = null; lastLoot53=null; renderItemBag(); focusedSynergy = null; renderSynPopover(null);
     state.peek51=null;state.phase = 'combat'; paused=false; pulses=[]; elapsed51=0; state.speed=1; state.combatUnits = []; vfxList = []; state.metrics = {};
     state.aiNext=0; state.combatTime = 0; state.overtime = false; hitPitch = 0;
     state.firstDeadAlly = null; state.compoundStacks = 0; state.usaReviveUsed = false;
-    document.getElementById('gameStage').classList.add('in-combat');
+    document.getElementById('gameStage').classList.add('fighting');
     updateBossIntentBar(); resizeCanvas();
     document.getElementById('gameStage').classList.remove('overtime');
 
@@ -2459,7 +2544,6 @@ button:disabled{opacity:.56}
     target.hp -= rem;
     target.hitFlash = 1;
     target.wobble = isSkill ? 1.0 : 0.45;
-    if(isSkill){target.y=Math.max(35,Math.min(geom.h-32,target.y+(target.team==='enemy'?-5:5)));}
     if(isSkill && !reducedMotion) addTrauma(0.24, target.x - caster.x, target.y - caster.y);
     hitPitch = (hitPitch + 1) % 10;
     playSfx('hit', hitPitch);
@@ -2516,10 +2600,11 @@ button:disabled{opacity:.56}
       color = '#fbbf24';
     }
     lootOrbs.push({ x, y, tier, itemId, val, color, r:14 });
+    updateLoot53();
   }
 
   function endCombat(won){
-    document.getElementById('gameStage').classList.remove('in-combat');
+    document.getElementById('gameStage').classList.remove('fighting');
     projectiles=[]; vfxList=[];floatTexts=[];paused=false;
     requestAnimationFrame(resizeCanvas);
     document.getElementById('timerBadge').classList.remove('show','ot');
@@ -2706,6 +2791,26 @@ button:disabled{opacity:.56}
     for(let side of [-1,1])for(let i=0;i<=6;i++){
       g.save();g.translate(cx+side*((a+(b-a)*i/6)/2+4),y+(z-y)*i/6);g.rotate(Math.PI/4);g.fillStyle=i===3?'#fff6c9':'#dba962';g.fillRect(-2,-2,4,4);g.restore();
     }
+    // Terrace lanterns and carved balustrades
+    const row=(z-y)/6;
+    for(const d of [-1,1]){
+      for(const i of [0,1.5,3,6]){
+        const X=cx+d*((a+(b-a)*i/6)/2+18),Y=y+row*i;
+        g.save();g.translate(X,Y);g.scale(w<500?.52:1,1);
+        g.fillStyle='#162b3a';g.strokeStyle='#c79d59';g.lineWidth=1;
+        for(const [l,t,r,h] of [[-6,-19,12,26],[-10,5,20,5],[-9,-21,18,5]]){
+          g.fillRect(l,t,r,h);g.strokeRect(l,t,r,h);
+        }
+        g.fillStyle=i<3?'#ff9861':'#68ffe2';g.shadowColor=g.fillStyle;g.shadowBlur=17;
+        g.beginPath();g.moveTo(0,-42);g.lineTo(6,-29);g.lineTo(0,-21);g.lineTo(-6,-29);g.closePath();g.fill();
+        g.fillStyle='#fffbdc';g.fillRect(-1,-34,2,10);g.restore();
+      }
+    }
+    for(let i=0;i<3;i++){
+      const Y=y+(3.5+i)*row,X=(cx-(a+(b-a)*(3.5+i)/6)/2-9)/2;
+      g.fillStyle='#081e29';g.strokeStyle='#b79860';g.beginPath();g.roundRect(1,Y-14,X*2-2,28,6);g.fill();g.stroke();
+      g.fillStyle='#ffdf9e';g.font='bold 13px sans-serif';g.textAlign='center';g.fillText(['전열','중열','후열'][i],X,Y+5,X*2-4);
+    }
     return s;
   }
   function resizeCanvas(){
@@ -2724,8 +2829,8 @@ button:disabled{opacity:.56}
     const topY=geom.h*.125;
     const botY=geom.h*.935;
     const topW = Math.min(geom.w * (isMob ? 0.84 : 0.73), 580);
-    const botW = Math.min(geom.w * (isMob ? 0.94 : 0.88), 720);
-    const cx = geom.w * 0.50;
+    const botW = Math.min(geom.w * (isMob ? 0.87 : 0.84), 720);
+    const cx = geom.w * (isMob?.533:.516);
     geom.boardMeta = { topY, botY, topW, botW, cx }; scenery=null;
     geom.tiles = [];
     for(let r=0;r<6;r++){
@@ -2761,7 +2866,7 @@ button:disabled{opacity:.56}
     ctx.translate(x, y);
     ctx.scale(1 + squash*0.22, 1 - squash*0.18); // 3-stage Squash & Stretch!
     const bodyCol = isEnemy ? (isBoss ? '#450a0a' : '#7f1d1d') : '#1e293b';
-    const outline = '#090d16';
+    const outline = CLASS_INFO[cls].color;
 
     if(isBoss){
       ctx.fillStyle = 'rgba(185,28,28,0.82)'; ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2;
@@ -2772,8 +2877,8 @@ button:disabled{opacity:.56}
     }
 
     const torsoGrad = ctx.createLinearGradient(-r*0.6,-r*0.8,r*0.6,r*0.4);
-    torsoGrad.addColorStop(0, isEnemy ? '#dc2626' : '#475569'); torsoGrad.addColorStop(1, bodyCol);
-    ctx.fillStyle = torsoGrad; ctx.strokeStyle = outline; ctx.lineWidth = 2.4;
+    torsoGrad.addColorStop(0, '#d5f5fb'); torsoGrad.addColorStop(1, bodyCol);
+    ctx.fillStyle = torsoGrad; ctx.strokeStyle = outline; ctx.lineWidth = 1.35;
 
     if(cls === 'tank'){
       ctx.beginPath(); ctx.roundRect(-r*0.76,-r*0.42,r*1.52,r*0.86,7); ctx.fill(); ctx.stroke();
@@ -2879,16 +2984,16 @@ button:disabled{opacity:.56}
 
   function drawChessToken(u, tSec){
     const starScale = u.team === 'ally' ? (u.star === 3 ? 1.16 : (u.star === 2 ? 1.07 : 1.0)) : 1.0;
-    const bob = reducedMotion?0:Math.sin(tSec * 3.2 + u.x * 0.03) * 1.8;
-    const lungeOffset = (u.lunge || 0) * (u.team === 'ally' ? -11 : 11);
-    const wobX = (u.wobble > 0) ? Math.sin(tSec * 70) * u.wobble * 5 : 0;
-    const x = u.x + wobX, y = u.y + bob + lungeOffset - (u.hop || 0);
-    const baseRad = Math.min(u.boss?28:24,geom.w*.054,geom.h*.044)*(u.boss?1.07:1);
-    const rad = baseRad * starScale;
+    const cell=geom.h*.135,small=cell<73||geom.w<520;
+    const x=u.x,y=u.y-(u.team==='ally'?cell*.095:0);
+    const rad=Math.min(geom.w*.048,cell*(u.boss?.32:.263),29)*starScale;
     const cls = u.cls || 'warrior';
     const isHi = focusedSynergy && u.traits && u.traits.includes(focusedSynergy);
 
     ctx.save();
+    if(u.team==='ally'&&state.phase==='prep'&&state.selectedItemIdx!==null){
+      ctx.strokeStyle='#ffe3a4';ctx.lineWidth=2;ctx.setLineDash([4,2]);ctx.beginPath();ctx.ellipse(x,y+rad*.38,rad*1.46,rad*.61,0,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
+    }
     // 3★ or Focused Synergy Floor Aura
     if(isHi || (u.team==='ally' && u.star===3)){
       ctx.strokeStyle = isHi ? SYNERGIES[focusedSynergy].color : '#FFD76A';
@@ -2919,9 +3024,30 @@ button:disabled{opacity:.56}
 
     // Class Miniature + Bespoke Company Props
     if(u.team==='enemy')enemyArt(u,x,y,rad);
-    else drawClassSilhouette(ctx, cls, x, y - rad*0.20, rad*0.98, u.team==='enemy', !!u.boss, tSec, u.lunge||0, u.hitFlash||0);
-    if(u.team === 'ally'){
-      drawCompanyMiniatureExtras(ctx, u.id, x, y - rad*0.18, rad*0.96, u.star||1, tSec);
+    if(u.team==='ally'){
+      const c=CLASS_INFO[cls].color;
+      ctx.save();ctx.translate(x,y);ctx.scale(rad/22,rad/22);ctx.lineJoin='round';
+      function poly(col,...p){ctx.beginPath();for(let j=0;j<p.length;j+=2)ctx.lineTo(p[j],p[j+1]);ctx.closePath();ctx.fillStyle=col;ctx.fill();ctx.strokeStyle='#091323';ctx.lineWidth=1.2;ctx.stroke()}
+      const steel=ctx.createLinearGradient(-16,-20,15,4);
+      ['#e3f9ff','#607994','#b5d1ed','#3e526e'].forEach((v,i)=>steel.addColorStop(i/3,v));
+      poly(c,-12,-17,11,-17,20,6,1,2,-18,6);
+      poly(steel,-19,-9,-9,-16,9,-16,19,-9,15,1,0,6,-16,1);
+      poly('#152237',-11,-19,0,-27,11,-19,8,-10,0,-6,-8,-10);
+      if(cls==='mage')poly(c,-16,-18,-6,-26,8,-35,6,-26,16,-18);
+      else if(cls==='archer'||cls==='assassin')poly(c,-13,-9,-13,-21,0,-31,13,-21,13,-9,7,-17,0,-21,-7,-17);
+      else{
+        poly(c,-5,-22,-4,-32,7,-34,12,-30,5,-30,3,-23);
+        poly(steel,-12,-17,-9,-25,0,-28,9,-25,12,-17,0,-20);
+      }
+      for(const d of [-1,1]){
+        ctx.save();ctx.scale(d,1);poly('#bffffe',1,-14,8,-17,6,-13,2,-12);
+        if(cls==='assassin'||cls==='warrior'&&d===1)poly('#fff5ce',12,2,18,-19,25,-27,23,-14,15,3);
+        ctx.restore();
+      }
+      if(cls==='tank'){poly('#e7c27b',-26,-13,-16,-18,-6,-13,-8,0,-16,7,-24,0);poly('#12618b',-23,-11,-16,-14,-9,-11,-11,-1,-16,4,-21,-1)}
+      if(cls==='archer'){ctx.strokeStyle='#ffe18d';ctx.lineWidth=3;ctx.beginPath();ctx.arc(9,-9,16,-1.13,1.13);ctx.stroke();ctx.lineWidth=1;ctx.closePath();ctx.stroke()}
+      if(cls==='mage'){ctx.fillStyle='#ffd88b';ctx.fillRect(17,-20,3,24);poly('#ecb2ff',18,-29,24,-21,18,-15,12,-21)}
+      ctx.restore();
       // High-Contrast Circular Brand Crest on Chest
       ctx.save();
       const crestGrad = ctx.createRadialGradient(x-3, y-rad*0.18-3, 1, x, y-rad*0.18, rad*0.46);
@@ -2934,29 +3060,42 @@ button:disabled{opacity:.56}
 
     // Equipped Item Mini Badges (up to 3)
     if(u.items && u.items.length){
-      const sx = x - ((u.items.length-1)*13)/2;
+      const sx=x-rad*1.32;
       u.items.forEach((itId, idx) => {
         const d = getItemDef(itId);
-        const ix = sx + idx*13, iy = y - rad*1.48 - (state.phase==='combat'?12:0);
-        ctx.fillStyle = BASE_ITEMS[itId] ? '#1e293b' : '#581c87';
-        ctx.strokeStyle = '#fde047'; ctx.lineWidth = 1.2;
-        ctx.beginPath(); ctx.roundRect(ix-6, iy-6, 12, 12, 3); ctx.fill(); ctx.stroke();
-        ctx.fillStyle='#fff'; ctx.font='800 8px sans-serif'; ctx.textAlign='center';
-        ctx.fillText((d?.icon||'*').slice(0,1), ix, iy+3);
+        const ix=sx,iy=y-rad+idx*11;
+        ctx.fillStyle = '#102435';
+        ctx.strokeStyle = itemMark53(itId).color; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.roundRect(ix-7, iy-7, 14, 14, 3); ctx.fill(); ctx.stroke();
+        ctx.fillStyle='#fff'; ctx.font='800 11px sans-serif'; ctx.textAlign='center';
+        ctx.fillText(itemMark53(itId).icon, ix, iy+4,12);
       });
     }
 
     const ally=u.team==='ally', battle=state.phase==='combat';
-    const label=ally?(u.id+(battle?'':' '+ '★'.repeat(u.star))):signs[roster[u.id].skillType][0]+' '+(u.label||u.id).replace(/[👑💀🌌]/gu,'');
-    const cap=Math.min(geom.boardMeta.topW/5-4,92), ny=y+rad*.49;
-    ctx.font='800 '+(geom.w<480?11:12)+'px system-ui';ctx.textAlign='center';
-    const tw=Math.min(cap,ctx.measureText(label).width+12);
-    ctx.fillStyle=ally?'#051b23':'#35182a';ctx.strokeStyle=ally?(cls==='tank'?'#7fd8ff':'#59e3c0'):'#ff947d';ctx.lineWidth=1;
-    ctx.beginPath();ctx.roundRect(x-tw/2,ny,tw,16,5);ctx.fill();ctx.stroke();
-    ctx.fillStyle=!ally?signs[roster[u.id].skillType][2]:u.star>1?'#ffdc88':'#f6ffff';ctx.fillText(label,x,ny+12,tw-6);
+    const label=ally?(u.id+' '+CLASS_INFO[cls].label):signs[roster[u.id].skillType][0]+' '+(u.label||u.id).replace(/[👑💀🌌]/gu,'');
+    const cap=Math.min(geom.boardMeta.topW/5-4,119),ny=y+rad*.48;
+    const size=small?11:13,h=ally?(small?28:36):(small?18:23);
+    ctx.textAlign='center';ctx.font='bold '+size+'px system-ui';
+    const tw=ally?cap:Math.min(cap,ctx.measureText(label).width+22);
+    ctx.fillStyle=ally?'#071825f7':'#271527f7';ctx.strokeStyle=ally?CLASS_INFO[cls].color:signs[roster[u.id].skillType][2];ctx.lineWidth=1;
+    ctx.beginPath();ctx.roundRect(x-tw/2,ny,tw,h,6);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#fffaf0';ctx.fillText(label,x,ny+(small?13:16),tw-(small?6:14));
+    if(ally){
+      const ts=u.traits||[],wid=(tw-6)/Math.max(ts.length,1);
+      ctx.font='bold '+(small?10:11)+'px system-ui';
+      ts.forEach((t,i)=>{
+        const left=x-tw/2+3+i*wid;
+        ctx.fillStyle=SYNERGIES[t].color;ctx.beginPath();ctx.roundRect(left,ny+h-(small?13:17),wid-1,small?11:14,3);ctx.fill();
+        ctx.fillStyle='#fff';ctx.fillText(({AI반도체:'AI',배당귀족:'배당',방어주:'방어',소비재:'소비',올웨더:'올웨',빅테크:'빅텍'})[t]||t,left+wid/2,ny+h-5,wid-3);
+      });
+      const sx=x+rad*.95,sy=y-rad*1.04;
+      ctx.fillStyle=u.star>1?'#ffda68':'#24384a';ctx.beginPath();ctx.roundRect(sx-11,sy-7,22,14,5);ctx.fill();
+      ctx.font='900 11px system-ui';ctx.fillStyle=u.star>1?'#281a00':'#fff';ctx.fillText(u.star+'★',sx,sy+4);
+    }
     if(state.phase === 'combat'){
       const bw = Math.max(32,rad*2.32), bh = 6;
-      const bx = x - bw/2, by = y - rad*1.22 - 6;
+      const bx = x - bw/2, by = y - rad*1.52 - 8;
       ctx.fillStyle = 'rgba(0,0,0,0.85)'; ctx.fillRect(bx-1,by-1,bw+2,bh+5);
       ctx.fillStyle = u.team==='ally' ? '#22c55e' : (u.boss ? '#f59e0b' : '#ef4444');
       ctx.fillRect(bx, by, bw*Math.max(0,u.hp/u.maxHp), bh);
@@ -2974,7 +3113,7 @@ button:disabled{opacity:.56}
   }
 
   let lastTs = 0, dpsTick = 0;
-  let paused=false,elapsed51=0,pace=1;
+  let paused=false,elapsed51=0,pace=2;
   const speeds=[.4,.6,1,1.5];
   function renderLoop(ts){
     if(paused&&state.phase==='combat'){lastTs=ts;requestAnimationFrame(renderLoop);return;}
@@ -2997,19 +3136,6 @@ button:disabled{opacity:.56}
     ctx.save();
     ctx.scale(geom.dpr, geom.dpr);
     ctx.clearRect(0, 0, geom.w, geom.h);
-
-    // Trauma^2 Directional Screen Shake + ±1.2° Micro Roll!
-    if(!reducedMotion && (trauma > 0 || Math.hypot(kickX, kickY) > 0.3)){
-      const sh = trauma * trauma * .24;
-      const ox = (Math.random()*2-1)*sh*16 + kickX*.3;
-      const oy = (Math.random()*2-1)*sh*16 + kickY*.3;
-      const rot = (Math.random()*2-1)*sh*0.021; // ±1.2°
-      ctx.translate(geom.w/2 + ox, geom.h/2 + oy);
-      ctx.rotate(rot);
-      ctx.translate(-geom.w/2, -geom.h/2);
-      trauma = Math.max(0, trauma - dt*2.4);
-      kickX *= Math.pow(0.05, dt); kickY *= Math.pow(0.05, dt);
-    }
 
     // 1. Perspective 6x5 Board
     if(geom.boardMeta){
@@ -3052,6 +3178,9 @@ button:disabled{opacity:.56}
         ctx.lineWidth = 1; ctx.stroke();
         ctx.fillStyle=isEnemySide?'#ffba9a44':'#8affd955';
         ctx.fillRect(t.cx-2,t.cy-.5,4,1);ctx.fillRect(t.cx-.5,t.cy-2,1,4);
+        ctx.save();ctx.translate(t.cx,t.cy);ctx.scale(.91,.87);ctx.translate(-t.cx,-t.cy);
+        ctx.strokeStyle='#efd89725';ctx.beginPath();for(const p of [t.pTL,t.pTR,t.pBR,t.pBL])ctx.lineTo(p.x,p.y);ctx.closePath();ctx.stroke();
+        ctx.restore();
         // Adjacent ★ Positioning Buff Indicator!
         if(auraStars.has(`${t.r}_${t.c}`)){
           ctx.fillStyle = '#fde047'; ctx.font = '900 13px sans-serif'; ctx.textAlign = 'center';
@@ -3061,14 +3190,10 @@ button:disabled{opacity:.56}
       const midY=(topY+botY)/2, midW=(topW+botW)/2;
       ctx.strokeStyle='rgba(246,221,148,0.68)'; ctx.lineWidth=2;
       ctx.beginPath(); ctx.moveTo(cx-midW/2,midY); ctx.lineTo(cx+midW/2,midY); ctx.stroke();
+      ctx.save();ctx.translate(cx,midY);ctx.strokeStyle='#ffe3a1';ctx.fillStyle='#123042';
+      for(const d of [-1,1]){ctx.beginPath();ctx.moveTo(0,-5);ctx.lineTo(d*65,0);ctx.lineTo(0,5);ctx.fill();ctx.stroke();}
+      ctx.rotate(Math.PI/4);ctx.fillRect(-7,-7,14,14);ctx.strokeRect(-7,-7,14,14);ctx.fillStyle='#ffdb85';ctx.fillRect(-3,-3,6,6);ctx.restore();
 
-      if(state && state.phase === 'prep'){
-        const rowH = (botY - midY) / 3;
-        ctx.font='700 12px sans-serif';ctx.textAlign='center';ctx.fillStyle='#b0e5da';
-        ['전열  ·  탱커','중열  ·  전사','후열  ·  궁수와 법사'].forEach((v,i)=>{
-          if(!state.board[i].some(Boolean))ctx.fillText(v,cx,midY+rowH*(i+.5)+4);
-        });
-      }
       if(state?.phase==='prep'&&state.peek51)preview51();
       if(state?.phase==='combat'){
         for(const u of state.combatUnits)if(u.alive&&u.plan)trace(u.plan);
@@ -3139,15 +3264,16 @@ button:disabled{opacity:.56}
       }
     }
 
-    // 3. Loot Orbs (clickable!)
-    for(const o of lootOrbs){
-      const bob = reducedMotion?0:Math.sin(tSec*5 + o.x)*3;
-      ctx.save();
-      ctx.fillStyle = o.color; ctx.shadowColor = o.color; ctx.shadowBlur = 16;
-      ctx.beginPath(); ctx.arc(o.x, o.y + bob, o.r, 0, Math.PI*2); ctx.fill();
-      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(o.x-4, o.y+bob-4, 4, 0, Math.PI*2); ctx.fill();
-      ctx.shadowBlur = 0; ctx.font = '900 9px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(o.tier==='gold'?'전리품★':(o.tier==='blue'?'장비':'골드'), o.x, o.y + bob + 23);
+    // Loot cards share the same item name, icon and color as the inventory.
+    for(const {o,x,y,w,h} of lootCards53()){
+      const gold=o.tier==='gray', m=gold?{name:'골드 +'+o.val+'G',icon:'G',color:'#f5ce76'}:itemMark53(o.itemId);
+      ctx.save();ctx.shadowColor='#000';ctx.shadowBlur=8;ctx.fillStyle='#091b2a';ctx.strokeStyle=m.color;ctx.lineWidth=2;
+      ctx.beginPath();ctx.roundRect(x,y,w,h,9);ctx.fill();ctx.shadowBlur=0;ctx.stroke();
+      ctx.fillStyle=m.color;ctx.globalAlpha=.18;ctx.beginPath();ctx.roundRect(x+5,y+5,32,h-10,6);ctx.fill();ctx.globalAlpha=1;
+      ctx.strokeStyle=m.color;ctx.lineWidth=1;ctx.stroke();
+      ctx.fillStyle='#fff7dc';ctx.textAlign='center';ctx.font='bold 21px system-ui';ctx.fillText(m.icon,x+21,y+h*.59,28);
+      ctx.textAlign='left';ctx.font='bold '+(w<117?11:12)+'px sans-serif';ctx.fillStyle='#fff';ctx.fillText(m.name,x+43,y+19,w-49);
+      ctx.font='bold 10px sans-serif';ctx.fillStyle=m.color;ctx.fillText(gold?'눌러서 획득':'눌러서 장비함에',x+43,y+35,w-49);
       ctx.restore();
     }
 
@@ -3273,7 +3399,7 @@ button:disabled{opacity:.56}
     }
 
     // 1~2 Frame Impact Flash!
-    if(impactFrame > 0&&!reducedMotion){
+    if(false){
       ctx.fillStyle = `rgba(255,250,235,${Math.min(0.42, impactFrame*6)})`;
       ctx.fillRect(0,0,geom.w,geom.h);
       impactFrame = Math.max(0, impactFrame - dt);
@@ -3293,12 +3419,31 @@ button:disabled{opacity:.56}
     return inside;
   }
 
+  function lootCards53(){
+    const b=geom.boardMeta;if(!b)return [];
+    const w=Math.min(142,Math.max(102,(geom.w-24)/3)),h=44;
+    const used=[];
+    for(const o of lootOrbs){
+      const clamp=(v,l,r)=>Math.max(l,Math.min(r,v));
+      const bx=clamp(o.x-w/2,4,geom.w-w-4),by=clamp(o.y-h/2,4,geom.h-h-4);
+      const candidates=[];
+      for(let j=-3;j<=3;j++)for(let i=-3;i<=3;i++){
+        const x=clamp(bx+i*(w+6),4,geom.w-w-4),y=clamp(by+j*(h+6),4,geom.h-h-4);
+        candidates.push({x,y,w,h,d:Math.hypot(x-bx,y-by)});
+      }
+      candidates.sort((a,b)=>a.d-b.d);
+      const hit=candidates.find(a=>used.every(v=>a.x>=v.x+w+3||v.x>=a.x+w+3||a.y>=v.y+h+3||v.y>=a.y+h+3))||candidates[0];
+      used.push({...hit,o});
+    }
+    return used;
+  }
   canvas.addEventListener('pointerdown', e => {
     const rect = canvas.getBoundingClientRect();
     const x = e.clientX - rect.left, y = e.clientY - rect.top;
 
     // 1. Check Loot Orb pickup anytime!
-    const orbIdx = lootOrbs.findIndex(o => Math.hypot(o.x - x, o.y - y) < 28);
+    const card=lootCards53().find(c=>x>=c.x&&x<=c.x+c.w&&y>=c.y&&y<=c.y+c.h);
+    const orbIdx=card?lootOrbs.indexOf(card.o):-1;
     if(orbIdx !== -1){
       const o = lootOrbs.splice(orbIdx, 1)[0];
       popOrb(o, 2);
@@ -3406,9 +3551,7 @@ button:disabled{opacity:.56}
   const by51=id=>document.getElementById(id);
   by51('lev51').onclick=()=>by51('btnLeverage').click();
   by51('fed51').onclick=()=>by51('btnFedCut').click();
-  by51('speed51').querySelectorAll('button').forEach((btn,i)=>btn.onclick=()=>{
-    pace=i;by51('speed51').querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===i));updateHUD();
-  });
+  by51('pace52').onclick=()=>{pace=(pace+1)%speeds.length;by51('pace52').textContent=speeds[pace]+'×';updateHUD()};
   function live51(){
     const foes=state.combatUnits.filter(u=>u.team==='enemy'&&u.alive);
     const boss=foes.find(u=>u.boss)||foes[0];
@@ -3516,30 +3659,63 @@ button:disabled{opacity:.56}
       : (state.fedCutUsed ? '사용 완료' : (state.wave < 2 ? 'W2 해금' : '3R -1G 할인'));
   }
 
+  let lastLoot53=null;
+  function updateLoot53(){
+    const b=document.getElementById('collect53');
+    if(!b)return;
+    b.disabled=!lootOrbs.length;
+    b.textContent=lootOrbs.length?`${lootOrbs.length}개 모두 줍기`:'전리품 없음';
+    b.classList.toggle('ready53',lootOrbs.length>0);
+  }
   function renderItemBag(){
-    const bag = document.getElementById('itemBag');
-    if(!state.items.length){
-      bag.innerHTML = `<span class="bag-lbl">장비 가방 (비어있음)</span>`; return;
-    }
-    bag.innerHTML = `<span class="bag-lbl">장비</span>` + state.items.map((id, i) => {
-      const d = getItemDef(id);
-      const isComp = !BASE_ITEMS[id];
-      return `<div class="inv-item ${isComp?'complete':''} ${state.selectedItemIdx===i?'selected':''}" data-ii="${i}" title="${d.name}: ${d.desc}">${d.icon}</div>`;
-    }).join('');
-    bag.querySelectorAll('.inv-item').forEach(el => {
-      el.onclick = () => {
-        if(state.phase !== 'prep') return;
-        const i = Number(el.dataset.ii);
-        state.selectedItemIdx = (state.selectedItemIdx === i) ? null : i;
-        document.getElementById('craftPreview').style.display = 'none';
-        if(state.selectedItemIdx !== null){
-          const d = getItemDef(state.items[i]);
-          setToast(`[${d.name}] 선택됨 — 아군 체스말 위에 올리면 완성 조합 미리보기가 뜹니다! 클릭해 장착하세요.`);
-        }
+    const bag=document.getElementById('itemBag');
+    const selected=state.selectedItemIdx, def=selected===null?null:getItemDef(state.items[selected]);
+    const status=def?`${def.name} · ${def.desc} · 아군 터치하여 장착`:
+      lastLoot53?`${getItemDef(lastLoot53.id).name} 획득 완료 · 장비 선택 후 아군 터치`:'장비 선택 → 아군 터치';
+    bag.innerHTML=`<div class="eq-head53"><b>장비함 <span>${state.items.length}</span></b><div class="eq-controls53"><button id="collect53" type="button">전리품 없음</button><button id="book53" type="button">조합표</button></div></div>
+      <div class="eq-list53">${state.items.length?state.items.map((id,i)=>{
+        const m=itemMark53(id),d=getItemDef(id);
+        const fresh=lastLoot53?.index===i&&lastLoot53.id===id;
+        return `<button type="button" aria-label="${d.name}, ${d.desc}" aria-pressed="${selected===i}" class="eq-card53 ${selected===i?'chosen53':''} ${fresh?'new53':''}" style="--ic:${m.color}" data-ii="${i}" title="${d.name} · ${d.desc}">${itemHTML53(id)}${fresh?'<span class="eq-new53">획득</span>':''}</button>`;
+      }).join(''):'<span class="eq-empty53">보스 격파 후 전리품을 주우세요.</span>'}</div>
+      <div id="eqStatus53" class="eq-status53 ${def?'chosen53':''}" title="${status}">${status}</div>`;
+    updateLoot53();
+    document.getElementById('collect53').onclick=()=>{if(lootOrbs.length){collectAllLootOrbs();renderItemBag();}};
+    document.getElementById('book53').onclick=()=>openRecipe53();
+    bag.querySelectorAll('.eq-card53').forEach(el=>{
+      el.onclick=()=>{
+        if(state.phase!=='prep'){setToast('장비는 전투 준비 중에 장착할 수 있습니다.');return;}
+        const i=Number(el.dataset.ii);
+        state.selectedItemIdx=selected===i?null:i;lastLoot53=null;
+        document.getElementById('craftPreview').style.display='none';
         renderItemBag();
       };
+      el.onfocus=el.onmouseenter=()=>{
+        if(state.selectedItemIdx!==null)return;
+        const d=getItemDef(state.items[Number(el.dataset.ii)]);
+        document.getElementById('eqStatus53').textContent=`${d.name} · ${d.desc}`;
+      };
+      el.onmouseleave=el.onblur=()=>{
+        if(state.selectedItemIdx===null)document.getElementById('eqStatus53').textContent=status;
+      };
     });
+    if(lastLoot53&&state.items[lastLoot53.index]===lastLoot53.id){const row=bag.querySelector('.eq-list53');if(row)row.scrollLeft=row.scrollWidth;}
   }
+  let recipeResume53=false;
+  function openRecipe53(){
+    recipeResume53=state.phase==='combat'&&!paused;
+    if(recipeResume53){paused=true;updateHUD();}
+    const list=document.getElementById('recipe53List');
+    list.innerHTML='<h3>재료 장비</h3><div class="recipe-mats53">'+Object.values(BASE_ITEMS).map(d=>`<div>${itemHTML53(d.id)}<small>${d.desc}</small></div>`).join('')+'</div><h3>완성 장비</h3>'+Object.entries(COMPLETE_RECIPES).map(([key,d])=>{
+      const [a,b]=key.split('+');
+      return `<div class="recipe-row53"><div class="recipe-form53">${itemHTML53(a)}<em>+</em>${itemHTML53(b)}</div><div class="recipe-result53"><span class="recipe-arrow53">→</span>${itemHTML53(d.id)}<small>${d.desc}</small></div></div>`;
+    }).join('')+'<h3>특수 장비</h3><div class="recipe-row53">'+itemHTML53('dup')+'<small>'+SPECIAL_ITEMS.dup.desc+'</small></div>';
+    document.getElementById('recipe53').classList.remove('hidden');
+  }
+  document.getElementById('closeRecipe53').onclick=()=>{
+    document.getElementById('recipe53').classList.add('hidden');
+    if(recipeResume53&&state.phase==='combat'){paused=false;updateHUD();}
+  };
 
   function inspectUnit(inst){
     const def = UNIT_MAP[inst.id];
@@ -3679,7 +3855,7 @@ button:disabled{opacity:.56}
       const i = Number(el.dataset.si);
       el.onclick = () => {
         const isMob = window.innerWidth <= 960;
-        if(isMob && !mobileQuickBuy){ openMobileShopSheet(i); }
+        if(state.phase!=='prep')return;if(isMob && !mobileQuickBuy){ openMobileShopSheet(i); }
         else { buyShopCard(i); }
       };
       el.onmouseenter = () => { const it = state.shop[i]; if(it && !it.sold) inspectUnit({id:it.unitId, star:1, items:[]}); };
@@ -3813,7 +3989,7 @@ button:disabled{opacity:.56}
     }
     const mvp = getMvp();
     g.fillStyle='#f8e29e'; g.font='800 20px monospace'; g.textAlign='center';
-    g.fillText(`WALL ST. CHESS v5.1 · ${DIFF_CONFIG[state.diff].label} · #${state.seed}`, 400, 178);
+    g.fillText(`WALL ST. CHESS v5.1.3 · ${DIFF_CONFIG[state.diff].label} · #${state.seed}`, 400, 178);
     g.fillStyle='#fff'; g.font='900 46px sans-serif';
     g.fillText(state.hp > 0 ? '월가 그랜드마스터!' : `WAVE ${state.wave} 청산`, 400, 236);
 
@@ -3850,7 +4026,7 @@ button:disabled{opacity:.56}
       renderSidePanel();
     };
   });
-  function skip51(){try{return localStorage.getItem('wsc_skip_quick_guide_v5')==='1'}catch{return false}}
+  function skip51(){try{return localStorage.getItem('wsc_skip_quick_guide_v513')==='1'}catch{return false}}
   document.getElementById('btnStartGame').onclick = () => {
     unlockAudio(); playSfx('coin');
     document.getElementById('welcomeModal').classList.add('hidden');
@@ -3861,7 +4037,7 @@ button:disabled{opacity:.56}
   };
   document.getElementById('btnQuickGuideOk').onclick = () => {
     if(document.getElementById('chkSkipGuide').checked){
-      try{localStorage.setItem('wsc_skip_quick_guide_v5', '1')}catch{}
+      try{localStorage.setItem('wsc_skip_quick_guide_v513', '1')}catch{}
     }
     document.getElementById('quickGuideModal').classList.add('hidden');
     playSfx('wood');
