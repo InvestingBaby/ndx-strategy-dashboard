@@ -2281,6 +2281,67 @@ html[data-theme='light'] .v103-tool-desc { color:#475569; }
   .ib-ret-card { padding:14px; }
 }
 </style>
+
+<style id="ibWave1MobileVerdictStyle">
+.ib-verdict-bar {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 14px;
+  padding:12px 16px; margin:0 0 12px;
+  border-radius:14px;
+  border:1px solid rgba(56,189,248,0.28);
+  background:linear-gradient(135deg, rgba(15,23,42,0.92), rgba(14,26,43,0.82));
+}
+.ib-verdict-left { display:flex; flex-direction:column; gap:6px; min-width:0; flex:1 1 280px; }
+.ib-verdict-line { font-size:14.5px; font-weight:800; color:#f8fafc; letter-spacing:-0.015em; line-height:1.35; }
+.ib-verdict-line .accent { color:#38bdf8; }
+.ib-verdict-drivers { display:flex; flex-wrap:wrap; gap:6px; font-size:12px; }
+.ib-drv-pill {
+  display:inline-flex; align-items:center; gap:5px; padding:3px 9px; border-radius:999px;
+  font-weight:700; white-space:nowrap;
+}
+.ib-drv-pill.dn { background:rgba(251,113,133,0.13); color:#fda4af; border:1px solid rgba(251,113,133,0.32); }
+.ib-drv-pill.up { background:rgba(52,211,153,0.13); color:#6ee7b7; border:1px solid rgba(52,211,153,0.32); }
+.ib-verdict-cta { display:flex; flex-wrap:wrap; gap:8px; flex-shrink:0; }
+.ib-cta-btn {
+  display:inline-flex; align-items:center; gap:5px; min-height:40px; padding:0 14px;
+  border-radius:10px; font-size:12.5px; font-weight:800; cursor:pointer; white-space:nowrap;
+  border:1px solid rgba(56,189,248,0.45); background:rgba(56,189,248,0.16); color:#e0f2fe;
+}
+.ib-cta-btn.sub { border-color:rgba(148,163,184,0.28); background:rgba(30,41,59,0.65); color:#cbd5e1; }
+html[data-theme='light'] .ib-verdict-bar { background:linear-gradient(135deg,#f0f9ff,#f8fafc); border-color:rgba(2,132,199,0.28); }
+html[data-theme='light'] .ib-verdict-line { color:#0f172a; }
+html[data-theme='light'] .ib-verdict-line .accent { color:#0284c7; }
+html[data-theme='light'] .ib-cta-btn { background:#0284c7; color:#ffffff; border-color:#0284c7; }
+html[data-theme='light'] .ib-cta-btn.sub { background:#e2e8f0; color:#0f172a; border-color:rgba(15,23,42,0.16); }
+
+/* Mobile 390px first-fold header & nav compression so gauges appear immediately */
+@media (max-width: 760px) {
+  .v9-header, header.v9-header, .topbar { padding:8px 12px !important; gap:6px !important; }
+  .v9-nav-bar {
+    display:flex !important;
+    flex-wrap:nowrap !important;
+    overflow-x:auto !important;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+    gap:6px !important;
+    padding:4px 0 6px !important;
+  }
+  .v9-nav-bar::-webkit-scrollbar { display:none; }
+  .v9-nav-item { flex:0 0 auto !important; }
+  .v9-nav-pill { padding:7px 11px !important; min-height:38px !important; font-size:12.5px !important; white-space:nowrap !important; }
+  .v9-nav-item .v9-dd-menu { display:none !important; }
+  #tab-temp > .v103-hub-hero { padding:12px 14px !important; margin:6px 0 8px !important; border-radius:14px !important; }
+  #tab-temp > .v103-hub-hero .v103-hub-badge { font-size:11px !important; padding:3px 9px !important; margin-bottom:6px !important; }
+  #tab-temp > .v103-hub-hero .v103-hub-h2 { font-size:18px !important; margin-bottom:3px !important; }
+  #tab-temp > .v103-hub-hero .v103-hub-sub { font-size:12px !important; line-height:1.4 !important; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  #tab-temp > .v103-hub-hero .v9-head-actions { margin-top:8px !important; gap:6px !important; width:100%; }
+  #tab-temp > .v103-hub-hero .v9-ghost-btn { flex:1 1 0; justify-content:center; padding:6px 6px !important; font-size:11.5px !important; min-height:36px !important; }
+  .ib-verdict-bar { padding:10px 12px !important; margin:0 0 8px !important; gap:8px !important; }
+  .ib-verdict-line { font-size:13px !important; }
+  .ib-verdict-cta { width:100%; }
+  .ib-cta-btn { flex:1 1 0; justify-content:center; min-height:38px !important; font-size:12px !important; padding:0 10px !important; }
+  .v10-m7-bar { padding:5px 10px !important; margin-bottom:8px !important; }
+}
+</style>
 </head>
 <body>
   <header class="hdr">
@@ -2402,6 +2463,21 @@ html[data-theme='light'] .v103-tool-desc { color:#475569; }
             <button type="button" class="v9-ghost-btn" id="btnOpenTest"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span>버티기 테스트</span></button>
             <button type="button" class="v9-ghost-btn" id="btnCopyStateUrl"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>링크 복사</span></button>
           </div>
+        </div>
+      </div>
+
+      <!-- Wave 1: 1-line Market Verdict + Pull-Down/Hold-Up Drivers + 1-Click Action -->
+      <div class="ib-verdict-bar" id="ibTempVerdictBar" aria-label="오늘의 미국 증시 한 줄 판단">
+        <div class="ib-verdict-left">
+          <div class="ib-verdict-line" id="ibVerdictLine">시장 온도 불러오는 중… <span class="accent">· 핵심 구간 분석</span></div>
+          <div class="ib-verdict-drivers" id="ibVerdictDrivers">
+            <span class="ib-drv-pill dn">끌어내리는 요소: 데이터 로딩</span>
+            <span class="ib-drv-pill up">버티는 요소: 데이터 로딩</span>
+          </div>
+        </div>
+        <div class="ib-verdict-cta">
+          <button type="button" class="ib-cta-btn" onclick="window.v9Jump && v9Jump('tab-strategy')">지금 구간 분할매수 계산 →</button>
+          <button type="button" class="ib-cta-btn sub" onclick="window.v9Jump && v9Jump('tab-chart')">200일선 추세 →</button>
         </div>
       </div>
 
@@ -8321,6 +8397,43 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
     });
     if (curSt) paintStance(curSt);
   } catch (_e) {}
+})();
+</script>
+
+<div id="ibLocalStatusStrip" style="max-width:1260px;margin:10px auto 16px;padding:10px 16px;border-top:1px solid rgba(148,163,184,0.16);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;font-size:12px;color:#94a3b8;"><span id="ibLocalVisitTxt">방문 기록: 브라우저 로컬 저장</span><span id="ibLocalGoalTxt">목표자산: 미설정</span><span id="ibLocalConvTxt">색상 기준: 한국식</span><span id="ibLocalRecentTxt">최근 사용 도구: 기록 없음</span></div>
+<script id="ibLocalStatusScript">(function(){try{var d=localStorage.getItem("ib_last_visit")||"";var s=localStorage.getItem("ib_streak")||"1";var vt=document.getElementById("ibLocalVisitTxt");if(vt)vt.textContent=d?("최근 방문 "+d+" · 연속 "+s+"일"):"방문 기록: 브라우저 로컬 저장";var g=JSON.parse(localStorage.getItem("ib_goal_tracker")||"null");var gt=document.getElementById("ibLocalGoalTxt");if(gt&&g&&g.t>0){var gp=Math.min(100,((g.c||0)/g.t)*100).toFixed(1);gt.textContent="목표자산 "+gp+"% ("+Number(g.c||0).toLocaleString("ko-KR")+"/"+Number(g.t).toLocaleString("ko-KR")+"만)";}var cv=localStorage.getItem("ndx_color_conv")||"kr";var ct=document.getElementById("ibLocalConvTxt");if(ct)ct.textContent="색상 기준: "+(cv==="us"?"미국식(상승 초록)":"한국식(상승 빨강)");var arr=JSON.parse(localStorage.getItem("ib_recent_tools_v1")||"[]");var rt=document.getElementById("ibLocalRecentTxt");if(rt&&Array.isArray(arr)&&arr.length){rt.innerHTML="최근 본 도구: "+arr.slice(0,3).map(function(x){var p=(typeof x==="string")?x:(x.path||x.url||"");var n=(typeof x==="string")?x.replace(/^\/|\/$/g,""):(x.title||x.name||p);return p?("<a href=\""+p+"\" style=\"color:#7dd3fc;text-decoration:none;margin-left:6px;\">"+n+"</a>"):"";}).join("");}}catch(_e){}})();</script>
+
+<script id="ibTempVerdictScript">
+(function(){
+  fetch('./data/market_data.json').then(function(r){ return r.json(); }).then(function(D){
+    var L = D.latest || {};
+    var T = D.temperature || {};
+    var score = (T.score != null) ? Number(T.score).toFixed(1) : '-';
+    var label = T.label || '분석';
+    var d200 = (L.disp200 != null) ? Number(L.disp200).toFixed(2) : null;
+    var stage = (L.stage != null) ? L.stage : '-';
+    var lineEl = document.getElementById('ibVerdictLine');
+    if (lineEl) {
+      lineEl.innerHTML = '종합 <span class="accent">' + score + '점(' + label + ')</span>' +
+        (d200 != null ? ' · 200일선 ' + (Number(d200) >= 0 ? '+' : '') + d200 + '%' : '') +
+        ' · 분할매수 <b>' + stage + '단계</b> 구간';
+    }
+    var drvEl = document.getElementById('ibVerdictDrivers');
+    if (drvEl) {
+      var drags = [], holds = [];
+      if (L.fg != null) { (L.fg < 45 ? drags : holds).push('공포탐욕 ' + Number(L.fg).toFixed(0)); }
+      if (L.dd104 != null) { (L.dd104 <= -10 ? drags : holds).push('고점낙폭 ' + Number(L.dd104).toFixed(1) + '%'); }
+      if (L.disp200 != null) { (L.disp200 < 0 ? drags : holds).push('200MA ' + (L.disp200 >= 0 ? '+' : '') + Number(L.disp200).toFixed(1) + '%'); }
+      if (L.vix != null) { (L.vix >= 20 ? drags : holds).push('VIX ' + Number(L.vix).toFixed(1)); }
+      if (L.hy != null) { (L.hy >= 4.0 ? drags : holds).push('하이일드 ' + Number(L.hy).toFixed(2) + '%'); }
+      if (L.t10 != null) { (L.t10 >= 4.5 ? drags : holds).push('10년물 ' + Number(L.t10).toFixed(2) + '%'); }
+      if (!drags.length) drags.push('뚜렷한 악재 없음');
+      if (!holds.length) holds.push('단기 반등 모멘텀 대기');
+      drvEl.innerHTML =
+        '<span class="ib-drv-pill dn">끌어내리는 요소: ' + drags.slice(0,2).join(' · ') + '</span>' +
+        '<span class="ib-drv-pill up">버티는 요소: ' + holds.slice(0,2).join(' · ') + '</span>';
+    }
+  }).catch(function(){});
 })();
 </script>
 </body>
