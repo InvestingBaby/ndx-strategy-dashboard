@@ -2516,6 +2516,118 @@ html[data-theme='light'] .v103-tool-card {
 @media (max-width:640px){.ib-play-menu{right:auto;left:0;}.ib-quote-game-bar{padding:11px 12px;}}
 </style>
 
+<script id="ibRefreshGuardA15">
+/**
+ * [A15/A17 · P0] 데이터 갱신 시각 지연 감지 & 미래 갱신 시각 자동 보정 패치 (사본)
+ * 적용 대상: index.html (tickCountdown 및 ibTsMain 렌더링 구간)
+ * 규칙: GitHub Actions 크론(UTC 월~금 22:30) = KST 화~토 07:30
+ */
+(function (globalScope) {
+  'use strict';
+
+  function parseKstTimestamp(rawStr) {
+    if (!rawStr || typeof rawStr !== 'string') return NaN;
+    var s = rawStr.trim();
+    if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(s)) {
+      return Date.parse(s);
+    }
+    var m = s.match(/^(\d{4})-(\d{2})-(\d{2})\s+(\d{2}):(\d{2})/);
+    if (!m) return NaN;
+    return Date.parse(m[1] + '-' + m[2] + '-' + m[3] + 'T' + m[4] + ':' + m[5] + ':00+09:00');
+  }
+
+  function computeNextFutureKstSlot(nowMs) {
+    var kstOffsetMs = 9 * 3600 * 1000;
+    var kst = new Date(nowMs + kstOffsetMs);
+    var cand = new Date(Date.UTC(kst.getUTCFullYear(), kst.getUTCMonth(), kst.getUTCDate(), 7, 30, 0));
+    if (cand.getTime() <= kst.getTime()) {
+      cand = new Date(cand.getTime() + 86400000);
+    }
+    // 0=Sun, 1=Mon in UTC-shifted KST date -> skip Sun & Mon (US market closed)
+    while (cand.getUTCDay() === 0 || cand.getUTCDay() === 1) {
+      cand = new Date(cand.getTime() + 86400000);
+    }
+    var mm = String(cand.getUTCMonth() + 1).padStart(2, '0');
+    var dd = String(cand.getUTCDate()).padStart(2, '0');
+    var yyyy = cand.getUTCFullYear();
+    return {
+      epochMs: cand.getTime() - kstOffsetMs,
+      shortLabel: mm + '/' + dd + ' 07:30 KST',
+      fullLabel: yyyy + '-' + mm + '-' + dd + ' 07:30 KST',
+    };
+  }
+
+  function resolveRefreshStatus(meta, nowMs) {
+    var now = typeof nowMs === 'number' ? nowMs : Date.now();
+    var m = meta || {};
+    var raw = m.next_update_iso || m.next_update_kst || '';
+    var targetMs = parseKstTimestamp(raw);
+    var futureSlot = computeNextFutureKstSlot(now);
+
+    if (!isFinite(targetMs)) {
+      return {
+        isDelayed: false,
+        inProgress: false,
+        overdueMin: 0,
+        badgeText: '자동 갱신 정상',
+        badgeClass: 'b-ok',
+        nextLabel: futureSlot.fullLabel,
+        nextShort: futureSlot.shortLabel,
+        countdownTargetMs: futureSlot.epochMs,
+      };
+    }
+
+    var diffSec = Math.floor((targetMs - now) / 1000);
+    if (diffSec >= 0) {
+      return {
+        isDelayed: false,
+        inProgress: false,
+        overdueMin: 0,
+        badgeText: '자동 갱신 정상',
+        badgeClass: 'b-ok',
+        nextLabel: m.next_update_kst || futureSlot.fullLabel,
+        nextShort: (m.next_update_kst || futureSlot.fullLabel).slice(5),
+        countdownTargetMs: targetMs,
+      };
+    }
+
+    var overdueMin = Math.floor((-diffSec) / 60);
+    if (overdueMin <= 30) {
+      return {
+        isDelayed: false,
+        inProgress: true,
+        overdueMin: overdueMin,
+        badgeText: '갱신 진행 중',
+        badgeClass: 'b-watch',
+        nextLabel: futureSlot.fullLabel,
+        nextShort: futureSlot.shortLabel,
+        countdownTargetMs: futureSlot.epochMs,
+      };
+    }
+
+    var ovH = Math.floor(overdueMin / 60);
+    var ovM = overdueMin % 60;
+    var delayTag = ovH > 0 ? ('+' + ovH + '시간 ' + ovM + '분') : ('+' + ovM + '분');
+    return {
+      isDelayed: true,
+      inProgress: false,
+      overdueMin: overdueMin,
+      badgeText: '갱신 지연 중 (' + delayTag + ')',
+      badgeClass: 'b-watch',
+      nextLabel: futureSlot.fullLabel,
+      nextShort: futureSlot.shortLabel,
+      countdownTargetMs: futureSlot.epochMs,
+    };
+  }
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { parseKstTimestamp, computeNextFutureKstSlot, resolveRefreshStatus };
+  }
+  if (globalScope) {
+    globalScope.IBRefreshGuard = { parseKstTimestamp, computeNextFutureKstSlot, resolveRefreshStatus };
+  }
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
 </head>
 <body>
   <header class="hdr">
@@ -2638,6 +2750,7 @@ html[data-theme='light'] .v103-tool-card {
             <div class="ib-play-dd-wrap" id="ibPlayMenuWrap">
               <button type="button" class="v9-ghost-btn ib-play-btn" id="btnPlayMenu" aria-expanded="false" aria-haspopup="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4"/><path d="M8 10v4"/><circle cx="15" cy="11" r="1"/><circle cx="17" cy="13" r="1"/></svg><span>체험·게임 ▾</span></button>
               <div class="ib-play-menu" id="ibPlayMenu" role="menu">
+                <a class="ib-play-item" href="/ant-survival/" role="menuitem"><span>🚽 화장실 개미 생존기</span><small>병맛 NEW</small></a>
                 <a class="ib-play-item" href="/nasdaq-game/" role="menuitem"><span>🎮 나스닥 60초 생존 게임</span><small>실전 매매</small></a>
                 <a class="ib-play-item" href="/mental-test/" role="menuitem"><span>🧠 투자 멘탈 60초 진단</span><small>성향 테스트</small></a>
                 <a class="ib-play-item" href="/daily-predict/" role="menuitem"><span>📈 오늘의 나스닥 예측</span><small>적중률 뱃지</small></a>
@@ -2742,6 +2855,7 @@ html[data-theme='light'] .v103-tool-card {
         </div>
         <div class="ib-qg-right">
           <button type="button" class="ib-qg-next" id="btnNextQuote" title="다른 명언 보기">↻ 다른 명언</button>
+          <a class="ib-qg-cta" href="/ant-survival/" style="background:linear-gradient(135deg,#ec4899,#6366f1);">🚽 화장실 개미 생존기 →</a>
           <a class="ib-qg-cta" href="/nasdaq-game/">🎮 나스닥 60초 게임 →</a>
         </div>
       </div>
@@ -4583,16 +4697,28 @@ html[data-theme='light'] .v103-tool-card {
     $('hBase').textContent = m.latest_date || '-';
     $('hUpdated').textContent = m.updated_at_kst || '-';
     const stale = Object.values(state.data.metrics || {}).filter((x) => x && x.stale).length;
-    $('hBadges').innerHTML = (state.sample ? '<span class="badge b-sample">샘플 데이터</span> ' : '') + (stale ? `<span class="badge b-watch">지연 ${stale}개</span>` : '<span class="badge b-ok">자동 갱신 정상</span>');
+    const rsH = (window.IBRefreshGuard && window.IBRefreshGuard.resolveRefreshStatus)
+      ? window.IBRefreshGuard.resolveRefreshStatus(m)
+      : { badgeText: stale ? `지연 ${stale}개` : '자동 갱신 정상', badgeClass: stale ? 'b-watch' : 'b-ok' };
+    $('hBadges').innerHTML = (state.sample ? '<span class="badge b-sample">샘플 데이터</span> ' : '') +
+      `<span class="badge ${rsH.badgeClass}">${rsH.badgeText}</span>` +
+      (stale && rsH.badgeClass === 'b-ok' ? ` <span class="badge b-watch">지연 ${stale}개</span>` : '');
   }
   function tickCountdown() {
-    const m = state.data && state.data.meta; if (!m || !m.next_update_kst) { $('hCountdown').textContent = '-'; return; }
-    const t = new Date(m.next_update_kst.replace(' KST', '').replace(' ', 'T') + ':00+09:00');
-    let s = Math.floor((t - Date.now()) / 1000);
+    const m = state.data && state.data.meta; if (!m) { $('hCountdown').textContent = '-'; return; }
+    const rs = (window.IBRefreshGuard && window.IBRefreshGuard.resolveRefreshStatus)
+      ? window.IBRefreshGuard.resolveRefreshStatus(m)
+      : null;
+    if (!rs) { $('hCountdown').textContent = '-'; return; }
+    let s = Math.floor((rs.countdownTargetMs - Date.now()) / 1000);
     if (!isFinite(s)) { $('hCountdown').textContent = '-'; return; }
     if (s < 0) { $('hCountdown').textContent = '곧 갱신'; return; }
     const h = Math.floor(s / 3600); s -= h * 3600; const mi = Math.floor(s / 60); s -= mi * 60;
     $('hCountdown').textContent = `${String(h).padStart(2, '0')}:${String(mi).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    const hb = document.getElementById('hBadges');
+    if (hb && !state.sample && rs.badgeText) {
+      hb.innerHTML = `<span class="badge ${rs.badgeClass}">${rs.badgeText}</span>`;
+    }
   }
 
   function renderNav() { if (!document.getElementById('chipnav') || !document.getElementById('toc')) return;
@@ -4673,7 +4799,7 @@ html[data-theme='light'] .v103-tool-card {
     $('gDdDesc').textContent = ddDesc;
     $('gDdChips').innerHTML = `<div class="chip">104주 고점<b>${fmtInt(P.high_104w)}</b></div><div class="chip">고점일<b>${esc(P.high_104w_date || '-')}</b></div><div class="chip">1주 변화<b class="${sgn(L.dd_1w)}">${fmtPct(L.dd_1w, 1)}</b></div><div class="chip">1달 변화<b class="${sgn(L.chg_1m)}">${fmtPct(L.chg_1m, 1)}</b></div>`;
 
-    $('gTempVal').textContent = isNum(T.score) ? `${fmt(T.score, 0)}점` : '-';
+    $('gTempVal').textContent = isNum(T.score) ? `${fmt(T.score, 1)}점` : '-';
     $('gTempVal').style.color = tempColor;
     $('gTempLbl').textContent = T.label || '-';
     stylePill($('gTempLbl'), tempColor);
@@ -5560,7 +5686,7 @@ html[data-theme='light'] .v103-tool-card {
         { w: 25, color: 'var(--fear1)' }, { w: 12.5, color: 'var(--ok)' }
       ]);
 
-      $('tempVal').textContent = `${fmtInt(T.score)}점`;
+      $('tempVal').textContent = `${fmt(T.score, 1)}점`;
       $('tempBadge').textContent = T.label || '-';
       $('heroFlakeSub').textContent = `종합 온도 ${fmtInt(T.score)}점 · ${T.label || '-'}`;
       const comp = T.components || {};
@@ -7449,41 +7575,35 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
       `;
     }
 
-    // 5-Indicator Composite Temperature (v10 — unified key lookup)
-    const v10t = D.temperature_v10 || D.v10_temperature;
-    const fgS = Math.round(Number(L.fg || 30));
-    const spxD200S = Math.round(Math.max(0, Math.min(100, 50 + Number(L.spx_disp200 != null ? L.spx_disp200 : L.disp200 || 0) * 3.2)));
-    const vixStab = Math.round(Math.max(0, Math.min(100, 100 - (Number(L.vix || 20) - 10) * 3.2)));
-    const hyStab = Math.round(Math.max(0, Math.min(100, 100 - (Number(L.hy || 3.5) - 2.5) * 28)));
-    const fpeVal = (D.valuation && D.valuation.spx_fpe_forward != null) ? Number(D.valuation.spx_fpe_forward) : null;
-    const fpeS = fpeVal != null ? Math.round(Math.max(0, Math.min(100, (fpeVal - 14) / 12 * 100))) : null;
-    const comps = (v10t && Array.isArray(v10t.components) && v10t.components.length === 5) ? v10t.components : [
-      { label: '공포탐욕', score: fgS, desc: 'CNN Fear & Greed (0 극공포 ~ 100 극탐욕)' },
-      { label: 'S&P 200MA', score: L.spx_disp200 != null ? spxD200S : null, desc: 'S&P 500 200일선 이격도 5년 백분위' },
-      { label: 'VIX 안정도', score: vixStab, desc: 'VIX 변동성이 낮을수록 높은 점수(안정)' },
-      { label: '신용위험(HY)', score: hyStab, desc: '미국 하이일드 스프레드 안정도(PCR 노이즈 대체)' },
-      { label: 'S&P 선행PER', score: fpeS, desc: fpeVal != null ? `S&P 500 선행 PER(${fpeVal}x) 밸류에이션 온도` : 'S&P 500 선행 PER (미수신 — 평균 제외)' },
-    ];
-    const validScores = comps.map(c => c.score).filter(v => v != null && Number.isFinite(Number(v))).map(Number);
-    const score = (v10t && v10t.score != null) ? Math.round(v10t.score) : (validScores.length ? Math.round(validScores.reduce((a, b) => a + b, 0) / validScores.length) : null);
+    // 5-Indicator Composite Temperature (S02/S25 Single Official Source: D.temperature)
+    const T_off = D.temperature || {};
+    const officialScore = (T_off.score != null && Number.isFinite(Number(T_off.score))) ? Number(T_off.score).toFixed(1) : null;
+    const officialLabel = T_off.label || '보통';
+    const closeDate = (D.meta && D.meta.latest_date) || (L && L.date) || '-';
     const gTempVal = document.getElementById('gTempVal');
-    if (gTempVal) gTempVal.textContent = score != null ? `${score}점` : '-';
+    if (gTempVal) gTempVal.textContent = officialScore != null ? `${officialScore}점` : '-';
     const gTempLbl = document.getElementById('gTempLbl');
     if (gTempLbl) {
-      const missCnt = 5 - validScores.length;
-      const baseLbl = score == null ? '수집 대기' : (score < 25 ? '매우 차가움' : score < 45 ? '차가움 (분할 관찰)' : score <= 60 ? '적정 중립' : score < 78 ? '따뜻함 (주의)' : '과열 구간');
-      const eqW = validScores.length > 0 ? (100 / validScores.length).toFixed(1) : '0.0';
-      gTempLbl.textContent = score == null
-        ? '수집 대기'
-        : (missCnt > 0
-            ? `${baseLbl} · 유효 ${validScores.length}/5 균등 가중(각 ${eqW}%, 결측 ${missCnt}개 제외)`
-            : `${baseLbl} · v10 유효 5/5 균등 가중(각 20.0%)`);
+      gTempLbl.textContent = officialScore != null
+        ? `${officialLabel} · ${closeDate} 전 거래일 종가 기준`
+        : '수집 대기';
+    }
+    const gTempDesc = document.getElementById('gTempDesc');
+    if (gTempDesc) {
+      gTempDesc.style.display = 'block';
+      gTempDesc.textContent = `${closeDate} 종가 기준 공식 5대 지표 종합 온도 (${officialScore || '-'}점)`;
     }
     const gTempChips = document.getElementById('gTempChips');
-    if (gTempChips) {
-      gTempChips.innerHTML = comps.map(c =>
-        `<div class="chip" data-tip="${c.desc}"><span>${c.label}</span><b>${(c.score != null && Number.isFinite(Number(c.score))) ? Math.round(Number(c.score)) : '-'}</b></div>`
-      ).join('');
+    if (gTempChips && T_off.components) {
+      const cmap = [
+        { k:'rsi', lbl:'RSI(14)' }, { k:'disp200', lbl:'200일 이격' },
+        { k:'fg', lbl:'공포탐욕' }, { k:'vix', lbl:'VIX(역)' }, { k:'pcr', lbl:'풋/콜(역)' }
+      ];
+      gTempChips.innerHTML = cmap.map(c => {
+        const item = T_off.components[c.k];
+        const v = (item && item.heat != null && Number.isFinite(Number(item.heat))) ? Math.round(Number(item.heat)) : '-';
+        return `<div class="chip" data-tip="${item ? item.label : c.lbl}"><span>${c.lbl}</span><b>${v}</b></div>`;
+      }).join('');
     }
   }
 
@@ -8745,7 +8865,7 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
     if (lineEl) {
       var stNum = Number(L.stage);
       var stLabel = (isFinite(stNum) && stNum > 0) ? ('분할매수 <b>' + stNum + '단계</b> 구간') : '<b>관망·정기적립 구간</b>';
-      lineEl.innerHTML = '종합 <span class="accent">' + score + '점(' + label + ')</span>' +
+      lineEl.innerHTML = '종합 <span class="accent">' + score + '점(' + label + ')</span> <small style="color:#94a3b8;font-weight:600;">(' + (M.latest_date || L.date || '') + ' 종가 기준)</small>' +
         (d200 != null ? ' · 200일선 ' + (Number(d200) >= 0 ? '+' : '') + d200 + '%' : '') +
         ' · ' + stLabel;
     }
@@ -8861,9 +8981,14 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
     var M = D.meta || {}, L = D.latest || {}, T = D.temperature || {};
     var tsMain = document.getElementById('ibTsMain');
     if (tsMain) {
+      var rs = (window.IBRefreshGuard && window.IBRefreshGuard.resolveRefreshStatus)
+        ? window.IBRefreshGuard.resolveRefreshStatus(M)
+        : null;
+      var nextTxt = rs ? rs.nextLabel : (M.next_update_kst || '');
+      var badgeTag = (rs && rs.badgeText && rs.badgeClass !== 'b-ok') ? (' · [' + rs.badgeText + ']') : '';
       tsMain.textContent = '기준시각: ' + (M.updated_at_kst || '2026-12-19 07:59 KST') +
         ' (시장 종가 ' + (M.latest_date || L.date || '2026-12-18') +
-        (M.next_update_kst ? ' · 다음 갱신 ' + M.next_update_kst : '') + ')';
+        (nextTxt ? ' · 다음 갱신 ' + nextTxt : '') + badgeTag + ')';
     }
     var seoBadge = document.getElementById('ibSeoDateBadge');
     if (seoBadge) seoBadge.textContent = (M.latest_date || L.date || '2026-12-18') + ' 종가 기준';
@@ -8876,7 +9001,7 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
     var stageTxt = (isFinite(stageNum) && stageNum > 0) ? ('분할매수 ' + stageNum + '단계 구간') : '관망·정기적립 구간';
     var lineEl = document.getElementById('ibVerdictLine');
     if (lineEl) {
-      lineEl.innerHTML = '종합 <span class="accent">' + score + '점(' + label + ')</span>' +
+      lineEl.innerHTML = '종합 <span class="accent">' + score + '점(' + label + ')</span> <small style="color:#94a3b8;font-weight:600;">(' + (M.latest_date || L.date || '') + ' 종가 기준)</small>' +
         (d200 != null ? ' · 200일선 ' + (Number(d200) >= 0 ? '+' : '') + d200 + '%' : '') +
         ' · <b>' + stageTxt + '</b>';
     }

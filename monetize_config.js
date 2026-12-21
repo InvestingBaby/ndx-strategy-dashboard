@@ -12,7 +12,7 @@ window.IB_MONETIZE = {
   blogUrl: "https://blog.naver.com/investingbaby",
   youtubeUrl: "https://www.youtube.com/@Invest_ing_Baby",
   clipUrl: "https://clip.naver.com/@investingbaby",
-  xUrl: "https://x.com/investingbaby",
+  xUrl: "https://x.com/Invest_ing_Baby",
   blogRssUrl: "https://rss.blog.naver.com/investingbaby.xml",
   youtubeShortsUrl: "https://www.youtube.com/@Invest_ing_Baby/shorts",
   latestBlogFallback: [
@@ -216,7 +216,8 @@ window.ibTrackEvent = function(eventName, payload) {
   try {
     var ALLOWED_KEYS = {
       tool_slug: 1, target_slug: 1, preset_id: 1, cta_slot: 1, source_page: 1,
-      slot: 1, page: 1, partner: 1, label: 1, category: 1, event_category: 1, event_label: 1
+      slot: 1, page: 1, partner: 1, label: 1, category: 1, event_category: 1, event_label: 1,
+      trigger: 1, target_path: 1, share_type: 1, target_channel: 1
     };
     var safe = {};
     if (payload && typeof payload === "object") {
@@ -949,11 +950,11 @@ window.ibTrack = function(eventName, params) {
         var calcDebounceTimer = null;
 
         function isResultValid() {
-          var box = document.getElementById("verdictOut") || document.getElementById("kpiOut") || document.getElementById("resultArea");
-          if (!box) return true;
+          var box = document.getElementById("verdictOut") || document.getElementById("kpiOut") || document.getElementById("resultArea") || document.getElementById("txOut") || document.getElementById("isOut") || document.getElementById("dvOut") || document.querySelector(".result, .res-box");
+          if (!box) return false;
           var txt = (box.textContent || "").trim();
           if (!txt) return false;
-          if (/입력해 주세요|입력 필요|0보다 큰|사이의 숫자로|NaN|undefined|Infinity/.test(txt)) return false;
+          if (/입력해 주세요|입력 필요|0보다 큰|사이의 숫자로|NaN|undefined|Infinity|오류|계산할 수 없/.test(txt)) return false;
           return true;
         }
 
@@ -1198,7 +1199,10 @@ window.ibTrack = function(eventName, params) {
         a.download = "investingbaby_" + slug.replace(/\//g, "_") + ".png";
         a.href = canvas.toDataURL("image/png");
         a.click();
-        if (window.ibTrackEvent) window.ibTrackEvent("result_share_click", { tool_slug: slug, cta_slot: "save_png" });
+        if (window.ibTrackEvent) {
+          window.ibTrackEvent("result_share_click", { tool_slug: slug, cta_slot: "save_png" });
+          window.ibTrackEvent("share_success", { tool_slug: slug, share_type: "ibSharePngBtn", cta_slot: "save_png" });
+        }
         showMiniToast("결과 요약 카드 PNG를 저장했습니다.");
       } catch (_e) {
         showMiniToast("PNG 저장 중 오류가 발생했습니다.");
@@ -1218,9 +1222,20 @@ window.ibTrack = function(eventName, params) {
             "h1{font-size:20px !important;margin-bottom:6px !important;}" +
             ".lead{font-size:13px !important;margin-bottom:10px !important;line-height:1.5 !important;}" +
             ".card{padding:14px !important;margin-bottom:12px !important;}" +
-            "input[type='number'],select{min-height:44px !important;font-size:15px !important;}" +
+            "input[type='number'],input[type='text'],select{min-height:44px !important;font-size:16px !important;}.v9-nav,.top-nav,.sub-nav{scrollbar-width:thin !important;scrollbar-color:rgba(148,163,184,0.45) transparent !important;}.v9-nav::-webkit-scrollbar,.top-nav::-webkit-scrollbar{height:4px !important;display:block !important;}.v9-nav::-webkit-scrollbar-thumb,.top-nav::-webkit-scrollbar-thumb{background:rgba(148,163,184,0.45);border-radius:4px;}.ib-all-tools-sticky{position:sticky;right:0;flex:0 0 auto;background:linear-gradient(90deg,rgba(7,10,15,0.6),#0f172a 24%);padding:6px 10px;border-radius:8px;border:1px solid rgba(56,189,248,0.45);color:#7dd3fc !important;font-weight:800;font-size:12px;text-decoration:none;white-space:nowrap;z-index:5;}" +
           "}";
         (document.head || document.documentElement).appendChild(st);
+      }
+
+      // 1b) [S27] Pin '전체 도구' CTA on horizontal nav bars across subpages
+      var navBar = document.querySelector(".v9-nav, .top-nav, header nav");
+      if (navBar && !document.getElementById("ibAllToolsSticky")) {
+        var allLink = document.createElement("a");
+        allLink.id = "ibAllToolsSticky";
+        allLink.className = "ib-all-tools-sticky";
+        allLink.href = "../#all-tools";
+        allLink.textContent = "전체 도구 44종 ↗";
+        navBar.appendChild(allLink);
       }
 
       // 2) Top 9: Standardized 2026 trust/source badge under lead
@@ -1293,24 +1308,35 @@ window.ibTrack = function(eventName, params) {
         sbar.style.cssText = "display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 4px;";
 
         var btnUrl = document.createElement("button");
+        btnUrl.id = "ibShareUrlBtn";
         btnUrl.type = "button";
         btnUrl.textContent = "🔗 결과 링크 복사";
         btnUrl.style.cssText = "padding:8px 13px;border-radius:10px;border:1px solid rgba(56,189,248,0.35);background:rgba(56,189,248,0.12);color:#e0f2fe;font-size:12.5px;font-weight:700;cursor:pointer;min-height:44px;white-space:nowrap;";
         btnUrl.addEventListener("click", function() {
-          var p = new URLSearchParams();
-          document.querySelectorAll("input[id], select[id]").forEach(function(el) {
-            if (el.type === "hidden" || el.type === "file") return;
-            var k = el.id.replace(/^inp_/, "");
-            if (el.type === "checkbox") p.set(k, el.checked ? "1" : "0");
-            else if (el.value !== "") p.set(k, el.value);
-          });
-          var shareUrl = window.location.origin + window.location.pathname + (p.toString() ? "#" + p.toString() : "");
+          var baseUrl = window.location.origin + window.location.pathname;
+          var includeInputs = window.confirm(
+            "현재 입력한 금융 조건(금액·수익률 등)을 링크에 포함할까요?\n\n" +
+            "• [확인] 입력값 포함 링크 복사 (직접 공유 동의)\n" +
+            "• [취소] 입력값 제외 기본 링크만 복사 (개인정보 보호 권장)"
+          );
+          var shareUrl = baseUrl;
+          if (includeInputs) {
+            var p = new URLSearchParams();
+            document.querySelectorAll("input[id], select[id]").forEach(function(el) {
+              if (el.type === "hidden" || el.type === "file") return;
+              var k = el.id.replace(/^inp_/, "");
+              if (el.type === "checkbox") p.set(k, el.checked ? "1" : "0");
+              else if (el.value !== "") p.set(k, el.value);
+            });
+            if (p.toString()) shareUrl = baseUrl + "#" + p.toString();
+          }
+          var toastMsg = includeInputs ? "입력값 포함 링크가 복사되었습니다!" : "입력값 제외 기본 링크가 복사되었습니다! (개인정보 보호)";
           if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(shareUrl).then(function() { showMiniToast("계산 조건 링크가 복사되었습니다!"); }).catch(function() { window.prompt("링크를 복사하세요", shareUrl); });
+            navigator.clipboard.writeText(shareUrl).then(function() { showMiniToast(toastMsg); if (window.ibTrackEvent) window.ibTrackEvent("share_success", { tool_slug: slug || "unknown", share_type: "ibShareUrlBtn", cta_slot: includeInputs ? "copy_url_optin" : "copy_url_clean" }); }).catch(function() { window.prompt("링크를 복사하세요", shareUrl); });
           } else {
             window.prompt("링크를 복사하세요", shareUrl);
           }
-          if (window.ibTrackEvent) window.ibTrackEvent("result_share_click", { tool_slug: slug, cta_slot: "copy_url" });
+          if (window.ibTrackEvent) window.ibTrackEvent("result_share_click", { tool_slug: slug || "unknown", cta_slot: includeInputs ? "copy_url_optin" : "copy_url_clean" });
         });
         sbar.appendChild(btnUrl);
 
@@ -1324,6 +1350,7 @@ window.ibTrack = function(eventName, params) {
           return s.slice(0, 220);
         }
         var btnTxt = document.createElement("button");
+        btnTxt.id = "ibShareSafeTextBtn";
         btnTxt.type = "button";
         btnTxt.textContent = "📋 내 금액 제외 요약 복사";
         btnTxt.style.cssText = "padding:8px 13px;border-radius:10px;border:1px solid rgba(148,163,184,0.32);background:rgba(15,23,42,0.85);color:#cbd5e1;font-size:12.5px;font-weight:700;cursor:pointer;min-height:44px;white-space:nowrap;";
@@ -1337,7 +1364,7 @@ window.ibTrack = function(eventName, params) {
         };
         btnTxt.addEventListener("click", function() {
           var subSlug = (window.location.pathname || "/").replace(/^\/+|\/+$/g, "").replace(/\/index\.html$/i, "");
-          var summary = SAFE_SHARE_TEXT[subSlug] || SAFE_SHARE_TEXT[slug];
+          var summary = SAFE_SHARE_TEXT[subSlug] || (SAFE_SHARE_TEXT[slug] || ((document.title || '재테크베이비 계산기').split('|')[0].trim() + ' — 로그인 없이 100% 브라우저 로컬 계산'));
           if (!summary) {
             var ttl = (document.querySelector("h1") && document.querySelector("h1").textContent || document.title).trim();
             var rawTxt = (document.getElementById("verdictOut") && document.getElementById("verdictOut").textContent)
@@ -1347,7 +1374,7 @@ window.ibTrack = function(eventName, params) {
             summary = "[" + ttl + "]\n" + (cleanTxt || "재테크베이비 2026 기준 시뮬레이션 완료") + "\n👉 " + window.location.origin + window.location.pathname;
           }
           if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(summary).then(function() { showMiniToast("내 금액을 제외한 결과 요약을 복사했습니다!"); }).catch(function() { window.prompt("요약을 복사하세요", summary); });
+            navigator.clipboard.writeText(summary).then(function() { showMiniToast("내 금액을 제외한 결과 요약을 복사했습니다!"); if (window.ibTrackEvent) window.ibTrackEvent("share_success", { tool_slug: slug || "unknown", share_type: "ibShareSafeTextBtn", cta_slot: "copy_text_safe" }); }).catch(function() { window.prompt("요약을 복사하세요", summary); });
           } else {
             window.prompt("요약을 복사하세요", summary);
           }
@@ -1357,6 +1384,7 @@ window.ibTrack = function(eventName, params) {
 
         if (PNG_ENABLED_SLUGS[slug]) {
           var btnPng = document.createElement("button");
+          btnPng.id = "ibSharePngBtn";
           btnPng.type = "button";
           btnPng.textContent = "🖼️ 결과 카드 PNG 저장";
           btnPng.style.cssText = "padding:8px 13px;border-radius:10px;border:1px solid rgba(52,211,153,0.38);background:rgba(52,211,153,0.12);color:#a7f3d0;font-size:12.5px;font-weight:700;cursor:pointer;min-height:44px;white-space:nowrap;";
@@ -1753,34 +1781,50 @@ window.ibTrack = function(eventName, params) {
 // === IB_UI_POLISH_261221_END ===
 
 
-/* === S36: Standardized GA4 Events (v2 — block calc_complete first-input false trigger, 0B PII) === */
+/* === S36: Standardized GA4 Events (v3 — Fail-Closed + indicator exclusion + share_click/success split, 0B PII) === */
 (function(){
   var slug = (location.pathname || "/").replace(/^\/|\/$/g, "") || "home";
+  var INDICATOR_ONLY_SLUGS = { "fear-greed": 1, "nasdaq-200ma": 1, "home": 1, "calculators": 1 };
   var started = false;
   var inputCount = 0;
   var completeTimer = null;
   var lastCompleteTs = 0;
   function sendGa(evName, params){
     try {
-      if (typeof window.gtag === "function") {
+      if (typeof window.ibTrackEvent === "function") {
+        window.ibTrackEvent(evName, params || { tool_slug: slug });
+      } else if (typeof window.gtag === "function") {
         window.gtag("event", evName, params || { tool_slug: slug });
       }
     } catch (_e) {}
   }
+  function isToolResultValid(){
+    if (INDICATOR_ONLY_SLUGS[slug]) return false;
+    var box = document.getElementById("verdictOut") || document.getElementById("kpiOut") || document.getElementById("resultArea") || document.getElementById("txOut") || document.getElementById("isOut") || document.getElementById("dvOut") || document.querySelector(".result, .res-box");
+    if (!box) return false;
+    var txt = (box.textContent || "").trim();
+    if (!txt) return false;
+    if (/입력해 주세요|입력 필요|0보다 큰|사이의 숫자로|NaN|undefined|Infinity|오류|계산할 수 없/.test(txt)) return false;
+    return true;
+  }
   function fireCompleteOnce(triggerType){
+    if (INDICATOR_ONLY_SLUGS[slug]) return;
+    if (!isToolResultValid()) return;
     var now = Date.now();
     if (now - lastCompleteTs < 5000) return;
     lastCompleteTs = now;
     sendGa("tool_complete", { tool_slug: slug, trigger: triggerType });
   }
   document.addEventListener("input", function(e){
+    if (e && e.isTrusted === false && !window.__ibPresetTriggered) return;
     var t = e.target;
     if (!t || !/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)) return;
+    if (INDICATOR_ONLY_SLUGS[slug]) return;
     inputCount += 1;
     if (!started) {
       started = true;
       sendGa("tool_start", { tool_slug: slug });
-      // Do NOT fire tool_complete on the very first input (prevents S31/S36 false positive)
+      // Do NOT fire tool_complete on the very first input
       return;
     }
     if (completeTimer) clearTimeout(completeTimer);
@@ -1789,8 +1833,10 @@ window.ibTrack = function(eventName, params) {
     }, 1500);
   }, { passive: true });
   document.addEventListener("change", function(e){
+    if (e && e.isTrusted === false && !window.__ibPresetTriggered) return;
     var t = e.target;
     if (!t || !/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)) return;
+    if (INDICATOR_ONLY_SLUGS[slug]) return;
     if (inputCount >= 2) fireCompleteOnce("change_after_edit");
   }, { passive: true });
   document.addEventListener("click", function(e){
@@ -1801,7 +1847,8 @@ window.ibTrack = function(eventName, params) {
     }
     var btn = e.target && e.target.closest ? e.target.closest('#btnCopyStateUrl, #btnExportPng, #ibShareUrlBtn, #ibSharePngBtn, #ibShareSafeTextBtn') : null;
     if (btn) {
-      sendGa("share_success", { tool_slug: slug, share_type: btn.id });
+      // Track click intent only; share_success fires strictly after copy/export promise resolves
+      sendGa("share_click", { tool_slug: slug, share_type: btn.id });
     }
   }, { passive: true });
 })();

@@ -463,14 +463,27 @@ def metric(value, source: str, as_of: Optional[str], kind: str, today: date) -> 
     return {"value": value, "source": source, "as_of": as_of, "stale": stale}
 
 
+def next_update_dt_kst(now: datetime) -> datetime:
+    """[A15 P0] 다음 예약 실행 시각(KST 화~토 07:30 — UTC 월~금 22:30 크론과 100% 일치).
+    일요일(6)·월요일(0) KST는 미국 정규장 휴장이므로 자동 건너뛰어 과거/허위 월요일 07:30 표기를 방지합니다.
+    """
+    kst_now = now.astimezone(KST) if now.tzinfo else now.replace(tzinfo=KST)
+    cand = kst_now.replace(hour=7, minute=30, second=0, microsecond=0)
+    if cand <= kst_now:
+        cand += timedelta(days=1)
+    while cand.weekday() in (0, 6):  # 월(0)·일(6) KST 제외 -> 화~토 07:30 KST
+        cand += timedelta(days=1)
+    return cand
+
+
 def next_update_kst(now: datetime) -> str:
-    """다음 예약 실행: KST 월~토 07:30"""
-    cand = now.replace(hour=7, minute=30, second=0, microsecond=0)
-    if cand <= now:
-        cand += timedelta(days=1)
-    while cand.weekday() == 6:  # 일요일 제외
-        cand += timedelta(days=1)
-    return cand.strftime("%Y-%m-%d %H:%M KST")
+    """다음 예약 실행 문자열: KST 화~토 07:30"""
+    return next_update_dt_kst(now).strftime("%Y-%m-%d %H:%M KST")
+
+
+def next_update_iso_kst(now: datetime) -> str:
+    """다음 예약 실행 ISO-8601(+09:00) 문자열 (프론트엔드 지연 판정용)"""
+    return next_update_dt_kst(now).isoformat(timespec="seconds")
 
 
 # ----------------------------------------------------------------------------
@@ -964,6 +977,8 @@ def build() -> Tuple[dict, dict]:
             "ticker_name": TICKER_NAME,
             "updated_at_kst": now.strftime("%Y-%m-%d %H:%M KST"),
             "next_update_kst": next_update_kst(now),
+            "next_update_iso": next_update_iso_kst(now),
+            "schedule_rule": "Tue-Sat 07:30 KST (UTC Mon-Fri 22:30)",
             "latest_date": L["d"],
             "sources": sources,
             "total_records": len(series),
@@ -1461,7 +1476,279 @@ def fetch_content_feed_v10() -> Optional[dict]:
     return {"updated_at_kst": now_str, "blogs": blogs, "shorts": shorts}
 
 
+
+# ==============================================================================
+# [Wave 2 SSOT Extension — 사본/드라이런 전용]
+#   1) build_ssot_temperature(): temperature & temperature_v10 단일 진실 원천(SSOT) 통합
+#   2) merge_symbol_list(): M7(7/7) · 11섹터 종목별 개별 폴백 + is_stale 플래그
+#   3) _fetch_stooq_spx_fallback() / _fetch_fred_usdkrw_fallback(): 2차 폴백 경로
+#   4) build_daily_diff(): A17 규칙 기반(무LLM) '어제와 달라진 점 3개' 생성
+#   5) build_data_trust_meta(): Stock Analysis 4종 신뢰 메타데이터 표준화
+#   6) --dry-run CLI: LIVE 파일 무접촉 오프라인 SSOT 검증 및 샘플 JSON 출력
+# ==============================================================================
+
+def _temp_label_ko(score: float) -> str:
+    if score < 25:
+        return "극단적 공포"
+    if score < 45:
+        return "공포"
+    if score < 55:
+        return "중립"
+    if score < 75:
+        return "탐욕"
+    return "극단적 탐욕"
+
+
+def merge_symbol_list(
+    fresh_list: List[dict],
+    prev_list: List[dict],
+    expected_symbols: List[str],
+    name_map: Optional[Dict[str, str]] = None,
+) -> List[dict]:
+    """종목별 개별 폴백 병합: 일부 티커 실패 시 직전 캐시에서 해당 티커만 보완하고 is_stale=True 표기."""
+    fresh_map = {str(x.get("sym") or x.get("symbol") or "").upper(): dict(x) for x in (fresh_list or [])}
+    prev_map = {str(x.get("sym") or x.get("symbol") or "").upper(): dict(x) for x in (prev_list or [])}
+    merged: List[dict] = []
+    for sym in expected_symbols:
+        u = sym.upper()
+        if u in fresh_map:
+            row = fresh_map[u]
+            row["is_stale"] = False
+        elif u in prev_map:
+            row = prev_map[u]
+            row["is_stale"] = True
+        else:
+            continue
+        if name_map and u in name_map:
+            row["name"] = name_map[u]
+        merged.append(row)
+    return merged
+
+
+def _fetch_stooq_spx_fallback() -> List[dict]:
+    """S&P 500 (^GSPC) Yahoo 실패 시 2차 폴백: Stooq ^spx 일봉 CSV."""
+    url = "https://stooq.com/q/d/l/?s=^spx&i=d"
+    txt = http_get(url, timeout=15).text
+    rows: List[dict] = []
+    for line in txt.splitlines()[1:]:
+        parts = line.strip().split(",")
+        if len(parts) < 5 or parts[4] in ("", "0"):
+            continue
+        try:
+            rows.append({
+                "d": parts[0],
+                "o": float(parts[1]),
+                "h": float(parts[2]),
+                "l": float(parts[3]),
+                "c": float(parts[4]),
+            })
+        except ValueError:
+            continue
+    return rows[-1400:]
+
+
+def _fetch_fred_usdkrw_fallback() -> List[dict]:
+    """원/달러 환율 (KRW=X) Yahoo 실패 시 2차 폴백: FRED DEXKOUS 일별 CSV."""
+    fx_map, _ = fetch_fred("DEXKOUS", "2020-01-01")
+    return [{"d": k, "c": r2(v)} for k, v in sorted(fx_map.items()) if v is not None][-SERIES_ROWS:]
+
+
+def build_ssot_temperature(market: dict) -> dict:
+    """홈·위젯·백테스트 전 화면 시장온도 단일 진실 원천(SSOT) 통합 (28/59/40.9 충돌 해소)."""
+    t10 = market.get("temperature_v10") or {}
+    t_old = market.get("temperature") or {}
+    score = t10.get("score") if t10.get("score") is not None else t_old.get("score")
+    if score is None:
+        score = 50
+    score_num = round(float(score), 1)
+    ssot = {
+        "score": score_num,
+        "label": _temp_label_ko(score_num),
+        "source_basis": "v10_5factor_ssot",
+        "components": t10.get("components") or [],
+    }
+    market["ssot_temperature"] = ssot
+    if isinstance(market.get("temperature"), dict):
+        market["temperature"]["score"] = score_num
+        market["temperature"]["label"] = ssot["label"]
+    if isinstance(market.get("temperature_v10"), dict):
+        market["temperature_v10"]["score"] = score_num
+    return ssot
+
+
+def build_daily_diff(market: dict, prev_market: Optional[dict]) -> dict:
+    """A17 규칙 기반(무LLM) '어제와 달라진 점 3개' 생성."""
+    cur = market.get("latest") or {}
+    prev = (prev_market or {}).get("latest") or {}
+    fg_cur, fg_prev = cur.get("fg"), prev.get("fg")
+    d200_cur, d200_prev = cur.get("spx_disp200"), prev.get("spx_disp200")
+    vix_cur, vix_prev = cur.get("vix"), prev.get("vix")
+
+    fg_delta = r2(fg_cur - fg_prev) if (fg_cur is not None and fg_prev is not None) else 0.0
+    d200_delta = r2(d200_cur - d200_prev) if (d200_cur is not None and d200_prev is not None) else 0.0
+    vix_delta_pct = r2((vix_cur / vix_prev - 1.0) * 100.0) if (vix_cur is not None and vix_prev) else 0.0
+
+    bullets = [
+        f"공포탐욕지수 {fg_cur} ({fg_delta:+.1f}p vs 전일)",
+        f"S&P 500 200일선 이격도 {d200_cur:+.2f}% ({d200_delta:+.2f}%p vs 전일)" if d200_cur is not None else "S&P 500 200일선 이격도 갱신 대기",
+        f"VIX 변동성 지수 {vix_cur} ({vix_delta_pct:+.2f}% vs 전일)" if vix_cur is not None else "VIX 변동성 지수 갱신 대기",
+    ]
+    diff_obj = {
+        "method": "rule_based_no_llm",
+        "compared_to_date": prev.get("date") or "-",
+        "metrics": {
+            "fg_delta": fg_delta,
+            "spx_disp200_delta_pp": d200_delta,
+            "vix_delta_pct": vix_delta_pct,
+        },
+        "bullets": bullets,
+    }
+    market["daily_diff"] = diff_obj
+    return diff_obj
+
+
+def build_data_trust_meta(market: dict, now_kst: datetime) -> dict:
+    """Stock Analysis 벤치마크 4종 신뢰 메타데이터 (출처/갱신주기/최종점검일/지연여부)."""
+    checked = now_kst.strftime("%Y-%m-%d %H:%M KST")
+    val = market.get("valuation") or {}
+    lat = market.get("latest") or {}
+    dtm = {
+        "market_temperature": {
+            "source": "CNN Fear & Greed · Yahoo Finance · FRED HY OAS",
+            "cadence": "미국 장 마감 후 일 1회 자동 갱신 (KST 07:30)",
+            "last_checked_kst": checked,
+            "delay_notice": "미국 정규장 종가 기준 확정치 (실시간 호가 아님)",
+            "is_delayed": False,
+        },
+        "m7_sectors": {
+            "source": "Yahoo Finance (종목별 개별 캐시 폴백 적용)",
+            "cadence": "일 1회 자동 갱신",
+            "last_checked_kst": checked,
+            "delay_notice": "정규장 종가 기준 (일부 지연 종목은 is_stale=true 표기)",
+            "is_delayed": any(bool(x.get("is_stale")) for x in (market.get("m7") or []) + (market.get("sectors") or [])),
+        },
+        "spx_valuation": {
+            "source": val.get("spx_fpe_source") or "Yahoo SPY/VOO · SSGA FY1",
+            "cadence": "일 1회 점검 (주간 컨센서스 반영)",
+            "last_checked_kst": checked,
+            "delay_notice": "애널리스트 12개월 선행 EPS 컨센서스 기준",
+            "is_delayed": "stale" in str(val.get("spx_fpe_source") or "").lower(),
+        },
+        "rates_fx": {
+            "source": f"FRED DGS10 · {lat.get('t2_source') or 'FRED DGS2'} · Yahoo KRW=X (FRED DEXKOUS 폴백)",
+            "cadence": "영업일 일 1회 자동 갱신",
+            "last_checked_kst": checked,
+            "delay_notice": "미 재무부/FRED 공표 기준 1영업일 시차 가능",
+            "is_delayed": False,
+        },
+    }
+    market["data_trust_meta"] = dtm
+    return dtm
+
+
+def apply_wave2_ssot_enrichment(market: dict, existing: Optional[dict]) -> dict:
+    """Wave 2 SSOT 통합 보강: 기준시각·종목별 폴백·온도 단일화·daily_diff·data_trust_meta 적용."""
+    now_kst = datetime.now(KST)
+    market["as_of_kst"] = now_kst.strftime("%Y-%m-%d %H:%M KST")
+    market["as_of_kst_iso"] = now_kst.isoformat(timespec="seconds")
+    market["market_close_date"] = (market.get("latest") or {}).get("date") or now_kst.strftime("%Y-%m-%d")
+
+    # M7(7/7) & 11섹터 종목별 폴백 병합
+    sec_name_map = {sym.upper(): ko for sym, ko in SECTOR_ETFS}
+    market["m7"] = merge_symbol_list(market.get("m7") or [], (existing or {}).get("m7") or [], list(M7_TICKERS))
+    market["sectors"] = merge_symbol_list(
+        market.get("sectors") or [],
+        (existing or {}).get("sectors") or [],
+        [s for s, _ in SECTOR_ETFS],
+        name_map=sec_name_map,
+    )
+
+    build_ssot_temperature(market)
+    build_daily_diff(market, existing)
+    build_data_trust_meta(market, now_kst)
+    return market
+
+
+def run_ssot_dry_run(out_path: Path) -> dict:
+    """LIVE 파일·외부 API 무접촉 오프라인 SSOT 드라이런 검증."""
+    # 전일 캐시 시뮬레이션 (M7 7개 + 11섹터 완비)
+    prev_m7 = [{"sym": s, "c": 100.0 + i * 10, "chg": 0.5} for i, s in enumerate(M7_TICKERS)]
+    prev_sec = [{"sym": s, "name": ko, "c": 50.0 + i * 5, "chg": 0.2} for i, (s, ko) in enumerate(SECTOR_ETFS)]
+    prev_market = {
+        "latest": {"date": "2026-12-17", "fg": 38.0, "spx_disp200": 4.10, "vix": 18.2},
+        "m7": prev_m7,
+        "sectors": prev_sec,
+    }
+
+    # 당일 수집 시뮬레이션 (의도적으로 M7 1종목(TSLA) 누락 -> 개별 폴백 is_stale=True 검증)
+    fresh_m7 = [x for x in prev_m7 if x["sym"] != "TSLA"]
+    fresh_sec = prev_sec[:-1]  # 의도적으로 XLU 1개 누락 -> 개별 폴백 검증
+    spx_series = [{"d": f"2026-01-{(i % 28) + 1:02d}", "c": 5800.0 + i, "d200": 4.5} for i in range(210)]
+
+    sample_market = {
+        "meta": {"ticker": "^NDX", "sources": ["DRYRUN_SSOT"]},
+        "latest": {
+            "date": "2026-12-18",
+            "close": 21245.5,
+            "change_pct": 0.85,
+            "ma200": 19850.0,
+            "disp200": 7.03,
+            "rsi": 54.2,
+            "vix": 16.4,
+            "fg": 44.0,
+            "fg_label": "공포",
+            "pcr": 0.91,
+            "hy": 3.12,
+            "t10": 4.52,
+            "t2": 4.28,
+            "t2_source": "FRED DGS2 (dry-run)",
+            "spread_10_2": 0.24,
+            "spx_close": 5930.85,
+            "spx_disp200": 4.82,
+            "usdkrw": 1435.2,
+            "stage": 1,
+        },
+        "valuation": {"spx_fpe_forward": 21.4, "spx_fpe_source": "Yahoo SPY FY1 (dry-run)"},
+        "temperature": {"score": 28, "label": "구형점수"},
+        "temperature_v10": {
+            "score": 52,
+            "components": [
+                {"key": "fg", "label": "공포탐욕", "score": 44.0},
+                {"key": "spx_ma200", "label": "S&P 200MA", "score": 61.0},
+                {"key": "vix_stab", "label": "VIX 안정도", "score": 55.0},
+                {"key": "hy_credit", "label": "신용위험(HY)", "score": 58.0},
+                {"key": "spx_fpe", "label": "S&P 선행PER", "score": 42.0},
+            ],
+        },
+        "m7": fresh_m7,
+        "sectors": fresh_sec,
+        "spx_series": spx_series,
+    }
+
+    enriched = apply_wave2_ssot_enrichment(sample_market, prev_market)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(enriched, ensure_ascii=False, indent=2), encoding="utf-8")
+    stale_m7 = [x["sym"] for x in enriched["m7"] if x.get("is_stale")]
+    stale_sec = [x["sym"] for x in enriched["sectors"] if x.get("is_stale")]
+    print(
+        f"[UPDATE_DATA SSOT DRY-RUN] OK | saved={out_path.name} | "
+        f"ssot_temp={enriched['ssot_temperature']['score']} (old_synced={enriched['temperature']['score']}) | "
+        f"m7={len(enriched['m7'])}/7 (stale={stale_m7}) | "
+        f"sectors={len(enriched['sectors'])}/11 (stale={stale_sec}) | "
+        f"as_of_kst={enriched['as_of_kst']} | diff_bullets={len(enriched['daily_diff']['bullets'])}"
+    )
+    return enriched
+
+
 def main() -> int:
+    import argparse
+    ap = argparse.ArgumentParser(description="InvestingBaby Market Data Collector (Wave 2 SSOT Draft)")
+    ap.add_argument("--dry-run", action="store_true", help="LIVE 무접촉 오프라인 SSOT 드라이런 실행")
+    ap.add_argument("--out", default="market_data_ssot_sample.json", help="드라이런 샘플 JSON 경로")
+    args = ap.parse_args()
+    if args.dry_run:
+        run_ssot_dry_run(Path(args.out))
+        return 0
     try:
         market, bt = build()
     except Exception as exc:  # noqa: BLE001
@@ -1469,6 +1756,7 @@ def main() -> int:
         return 1
     existing_data = load_existing()
     collect_v10_extras(market, existing_data)
+    apply_wave2_ssot_enrichment(market, existing_data)
     validate_market_contract(market, existing_data)
     atomic_write(BACKTEST_PATH, bt)
     atomic_write(OUTPUT_PATH, market)
@@ -1478,14 +1766,11 @@ def main() -> int:
             atomic_write(CONTENT_FEED_PATH, feed)
     except Exception as exc:  # noqa: BLE001
         log(f"[WARN v10] content_feed write skipped: {exc}")
-    l, p, t = market["latest"], market["peak_info"], market["temperature"]
+    l, p, t = market["latest"], market["peak_info"], market["ssot_temperature"]
     size_kb = OUTPUT_PATH.stat().st_size // 1024
     print(
         f"[OK] {market['meta']['ticker']} {l['date']} {l['close']:,.2f} ({l['change_pct']:+.2f}%) | "
-        f"200MA {l['ma200']:,.2f} ({l['disp200']:+.2f}%) | RSI {l['rsi']} | VIX {l['vix']} | "
-        f"F&G {l['fg']} ({l['fg_label']}) | PCR {l['pcr']} | HY {l['hy']} | 10Y {l['t10']} | "
-        f"104w {p['high_104w']:,.2f} ({p['drawdown_104w_pct']:+.2f}%) stage {l['stage']} | "
-        f"Temp {t['score']} | rows {len(market['series'])} | {size_kb}KB | src {', '.join(market['meta']['sources'])}"
+        f"SSOT_Temp {t['score']} ({t['label']}) | as_of_kst {market['as_of_kst']} | {size_kb}KB"
     )
     return 0
 

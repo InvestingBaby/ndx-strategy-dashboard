@@ -25,7 +25,7 @@ body { margin:0; background:var(--bg); color:var(--text); font-family:"Pretendar
 .v9-hdr-top { max-width:1120px; margin:0 auto; padding:12px 16px 8px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
 .v9-brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); }
 .v9-brand-logo { width:28px; height:28px; border-radius:8px; background:linear-gradient(135deg,#2563eb,#0d9488); display:grid; place-items:center; flex-shrink:0; }
-.v9-brand-txt { display:flex; align-items:center; gap:8px; font-size:15px; }
+.v9-brand-txt { display:flex; align-items:center; gap:8px; font-size:16px; }
 .v9-brand-main { font-weight:800; color:#f8fafc; letter-spacing:-.3px; }
 .v9-brand-sep { color:#475569; }
 .v9-brand-sub { color:#94a3b8; font-weight:600; font-size:13.5px; }
@@ -42,7 +42,7 @@ h1 { font-size:24px; margin:0 0 8px; letter-spacing:-0.03em; color:#f8fafc; font
 .inp-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-bottom:14px; }
 @media(max-width:640px){ .inp-grid { grid-template-columns:1fr; } }
 .fld label { display:block; font-size:12px; color:var(--muted); font-weight:700; margin-bottom:5px; }
-.fld input { width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--line2); background:#070a0f; color:#f8fafc; font-size:15px; font-weight:700; font-variant-numeric:tabular-nums; }
+.fld input { width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--line2); background:#070a0f; color:#f8fafc; font-size:16px; font-weight:700; font-variant-numeric:tabular-nums; }
 .fld input:focus { outline:none; border-color:var(--accent); }
 .kpi-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:12px; }
 @media(max-width:640px){ .kpi-grid { grid-template-columns:1fr; } }
@@ -186,31 +186,37 @@ html, body { max-width: 100%; overflow-x: clip; }
   <script>
     function val(id) { return Number(document.getElementById('inp_' + id)?.value || 0); }
     function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
+    function clamp(n, lo, hi) { return Number.isFinite(n) ? Math.max(lo, Math.min(hi, n)) : lo; }
     function man(n) {
+      if (!Number.isFinite(n)) return '계산 범위 초과';
       const v = Math.round(n);
       if (Math.abs(v) >= 10000) {
         const eok = Math.floor(Math.abs(v) / 10000);
         const rem = Math.abs(v) % 10000;
-        return (v < 0 ? '-' : '') + eok + '억' + (rem ? ' ' + rem.toLocaleString('ko-KR') + '만 원' : ' 원');
+        return (v < 0 ? '-' : '') + eok.toLocaleString('ko-KR') + '억' + (rem ? ' ' + rem.toLocaleString('ko-KR') + '만 원' : ' 원');
       }
       return v.toLocaleString('ko-KR') + '만 원';
     }
     function computeModel() {
-      
-          const m = Math.max(1, val('ott') + val('cafe')), r = val('ret') / 100 / 12;
-          const fv10 = r === 0 ? Math.round(m * 120) : Math.round(m * ((Math.pow(1 + r, 120) - 1) / r));
-          const fv20 = r === 0 ? Math.round(m * 240) : Math.round(m * ((Math.pow(1 + r, 240) - 1) / r));
+          const ott = clamp(val('ott'), 0, 100000);
+          const cafe = clamp(val('cafe'), 0, 100000);
+          const retPct = clamp(val('ret'), -30, 50);
+          const m = Math.max(1, ott + cafe), r = retPct / 100 / 12;
+          const raw10 = r === 0 ? (m * 120) : (m * ((Math.pow(1 + r, 120) - 1) / r));
+          const raw20 = r === 0 ? (m * 240) : (m * ((Math.pow(1 + r, 240) - 1) / r));
+          const fv10 = Number.isFinite(raw10) ? Math.round(Math.min(raw10, 1e12)) : 1e12;
+          const fv20 = Number.isFinite(raw20) ? Math.round(Math.min(raw20, 1e12)) : 1e12;
           const yCost = m * 12;
+          const mult20 = Number.isFinite(fv20 / Math.max(1, m * 240)) ? (fv20 / Math.max(1, m * 240)).toFixed(1) : '0.0';
           return {
             kpis: [
               { lbl: '월 누수 지출 합계', val: man(m), sub: `연간 ${man(yCost)} 현금 유출`, col: '#e05263' },
-              { lbl: '10년 투자 시 예상자산', val: man(fv10), sub: `원금 ${man(m * 120)} · 연 ${val('ret')}% 복리`, col: '#7aa2d8' },
-              { lbl: '20년 투자 시 예상자산', val: man(fv20), sub: `원금 ${man(m * 240)}의 ${(fv20 / Math.max(1, m * 240)).toFixed(1)}배`, col: '#5eead4' },
+              { lbl: '10년 투자 시 예상자산', val: man(fv10), sub: `원금 ${man(m * 120)} · 연 ${retPct}% 복리 (상한 ±50%)`, col: '#7aa2d8' },
+              { lbl: '20년 투자 시 예상자산', val: man(fv20), sub: `원금 ${man(m * 240)}의 ${mult20}배`, col: '#5eead4' },
               { lbl: '절반만 줄여도 20년 뒤', val: man(Math.round(fv20 / 2)), sub: '삶의 질 유지하며 절반 절감 시' },
             ],
-            verdict: `매달 무심코 나가는 ${man(m)}을 연 ${val('ret')}%로 투자하면 10년 뒤 ${man(fv10)}, 20년 뒤 무려 ${man(fv20)}의 자산 격차로 돌아옵니다.`
+            verdict: `매달 무심코 나가는 ${man(m)}을 연 ${retPct}%로 투자하면 10년 뒤 ${man(fv10)}, 20년 뒤 무려 ${man(fv20)}의 자산 격차로 돌아옵니다.`
           };
-        
     }
     function runCalc() {
       const res = computeModel();

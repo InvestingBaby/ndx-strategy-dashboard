@@ -40,96 +40,28 @@
   <url><loc>https://investingbaby.com/retirement-drawdown/</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://investingbaby.com/child-gift-compound/</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://investingbaby.com/dc-vs-db-pension/</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq></url>
-  <url>
-    <loc>https://investingbaby.com/etf-compare/qqq-vs-qqqm/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://investingbaby.com/dividend-calc/schd/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
+  <url> <loc>https://investingbaby.com/etf-compare/qqq-vs-qqqm/</loc> <lastmod>2026-12-21</lastmod> <changefreq>weekly</changefreq> <priority>0.8</priority> </url>
+  <url> <loc>https://investingbaby.com/dividend-calc/schd/</loc> <lastmod>2026-12-21</lastmod> <changefreq>weekly</changefreq> <priority>0.8</priority> </url>
   <url><loc>https://investingbaby.com/portfolio-backtest/</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://investingbaby.com/nasdaq-backtest/</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq></url>
-  <url>
-    <loc>https://investingbaby.com/portfolio-builder/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://investingbaby.com/guru-portfolio/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://investingbaby.com/crash-test/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://investingbaby.com/dividend-calendar/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://investingbaby.com/net-worth-rank/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://investingbaby.com/if-bought-stock/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://investingbaby.com/seohak-temp/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://investingbaby.com/etf-overlap/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://investingbaby.com/have-vs-need/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://investingbaby.com/mental-test/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://investingbaby.com/daily-predict/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://investingbaby.com/what-if-timemachine/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://investingbaby.com/nasdaq-game/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
+  <url> <loc>https://investingbaby.com/portfolio-builder/</loc> <lastmod>2026-12-21</lastmod> <changefreq>weekly</changefreq> <priority>0.85</priority> </url>
+  <url> <loc>https://investingbaby.com/guru-portfolio/</loc> <lastmod>2026-12-21</lastmod> <changefreq>weekly</changefreq> <priority>0.85</priority> </url>
+  <url> <loc>https://investingbaby.com/crash-test/</loc> <lastmod>2026-12-21</lastmod> <changefreq>weekly</changefreq> <priority>0.85</priority> </url>
+  <url> <loc>https://investingbaby.com/dividend-calendar/</loc> <lastmod>2026-12-21</lastmod> <changefreq>weekly</changefreq> <priority>0.85</priority> </url>
+  <url> <loc>https://investingbaby.com/net-worth-rank/</loc> <lastmod>2026-12-21</lastmod> <changefreq>weekly</changefreq> <priority>0.85</priority> </url>
+  <url> <loc>https://investingbaby.com/if-bought-stock/</loc> <lastmod>2026-12-21</lastmod> <changefreq>weekly</changefreq> <priority>0.85</priority> </url>
+  <url> <loc>https://investingbaby.com/seohak-temp/</loc> <lastmod>2026-12-21</lastmod> <changefreq>weekly</changefreq> <priority>0.8</priority> </url>
+  <url> <loc>https://investingbaby.com/etf-overlap/</loc> <lastmod>2026-12-21</lastmod> <changefreq>weekly</changefreq> <priority>0.8</priority> </url>
+  <url> <loc>https://investingbaby.com/have-vs-need/</loc> <lastmod>2026-12-21</lastmod> <changefreq>weekly</changefreq> <priority>0.8</priority> </url>
+  <url> <loc>https://investingbaby.com/mental-test/</loc> <lastmod>2026-12-21</lastmod> <changefreq>weekly</changefreq> <priority>0.8</priority> </url>
+  <url> <loc>https://investingbaby.com/daily-predict/</loc> <lastmod>2026-12-21</lastmod> <changefreq>weekly</changefreq> <priority>0.8</priority> </url>
+  <url> <loc>https://investingbaby.com/what-if-timemachine/</loc> <lastmod>2026-12-21</lastmod> <changefreq>weekly</changefreq> <priority>0.8</priority> </url>
+  <url> <loc>https://investingbaby.com/nasdaq-game/</loc> <lastmod>2026-12-21</lastmod> <changefreq>weekly</changefreq> <priority>0.8</priority> </url>
+  <url><loc>https://investingbaby.com/ant-survival/</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://investingbaby.com/econ-calendar/</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://investingbaby.com/ticker/schd/</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://investingbaby.com/ticker/qqq/</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://investingbaby.com/ticker/qqqm/</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://investingbaby.com/ticker/tqqq/</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://investingbaby.com/ticker/nvda/</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>

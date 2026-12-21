@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>미국배당다우존스 ETF (SCHD) 시세·적립식·세금 계산기 | 재테크베이비</title>
+  <meta name="description" content="미국 우량 배당성장주 100종목에 분산 투자하는 대표 ETF. 예상 투자금 기준 세후 월배당과 복리 성장을 바로 계산해 보세요." />
+  <link rel="canonical" href="https://investingbaby.com/ticker/schd/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="미국배당다우존스 ETF (SCHD) 분석 & 간편 계산기 | 재테크베이비" />
+  <meta property="og:description" content="미국 우량 배당성장주 100종목에 분산 투자하는 대표 ETF. 예상 투자금 기준 세후 월배당과 복리 성장을 바로 계산해 보세요." />
+  <meta property="og:image" content="https://investingbaby.com/assets/brand-mark.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://investingbaby.com/assets/brand-mark.png" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LLL58NH3H5"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-LLL58NH3H5',{anonymize_ip:true});</script>
+  <style>
+:root{--bg:#070a0f;--panel:#0e1522;--panel2:#131c2e;--line:rgba(148,163,184,0.18);--txt:#f8fafc;--sub:#94a3b8;--acc:#38bdf8;--ok:#34d399;--warn:#f59e0b;--bad:#f43f5e;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR",sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--acc);text-decoration:none}
+.ib-hdr{position:sticky;top:0;z-index:20;background:rgba(7,10,15,0.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ib-brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;color:var(--txt);white-space:nowrap}
+.ib-brand img{width:24px;height:24px;border-radius:6px}
+.ib-nav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;align-items:center}
+.ib-nav a{font-size:12.5px;font-weight:700;color:#cbd5e1;padding:6px 10px;border-radius:8px;border:1px solid var(--line);white-space:nowrap}
+.ib-nav a:hover{border-color:var(--acc);color:#fff}
+.wrap{max-width:960px;margin:0 auto;padding:18px 16px 48px}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:var(--ok);background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);border-radius:999px;padding:4px 10px;margin-bottom:8px}
+h1{margin:0 0 6px;font-size:clamp(22px,4.5vw,30px);line-height:1.25}
+.lead{margin:0 0 14px;color:var(--sub);font-size:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.card h2{margin:0 0 10px;font-size:16px}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:12px}
+.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:12px}
+.kl{font-size:11.5px;color:var(--sub);margin-bottom:4px}
+.kv{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.ks{font-size:11px;color:#cbd5e1;margin-top:3px}
+.inp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:12px}
+.fld label{display:block;font-size:12px;color:#cbd5e1;margin-bottom:5px;font-weight:700}
+.fld input,.fld select{width:100%;min-height:44px;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:#070a0f;color:#fff;font-size:16px;font-weight:700}
+.filter-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.fbtn{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:#cbd5e1;font-size:12.5px;font-weight:700;cursor:pointer;min-height:36px}
+.fbtn.active{background:var(--acc);color:#06121e;border-color:var(--acc)}
+.ev-list{display:flex;flex-direction:column;gap:10px}
+.ev-card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:13px;display:flex;flex-direction:column;gap:6px}
+.ev-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ev-title{font-size:15px;font-weight:800}
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800}
+.b-high{background:rgba(244,63,94,0.16);color:#fda4af;border:1px solid rgba(244,63,94,0.4)}
+.b-med{background:rgba(245,158,11,0.16);color:#fcd34d;border:1px solid rgba(245,158,11,0.4)}
+.b-dday{background:rgba(56,189,248,0.16);color:#7dd3fc;border:1px solid rgba(56,189,248,0.4)}
+.cta-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.cta-btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:10px;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.4);color:#e0f2fe;font-size:13px;font-weight:800;min-height:44px}
+.cta-btn:hover{background:rgba(56,189,248,0.24)}
+.disclaimer{margin-top:18px;padding:12px 14px;border-radius:10px;background:rgba(15,23,42,0.8);border:1px solid var(--line);font-size:12px;color:var(--sub);line-height:1.6}
+.hl-list{margin:0;padding-left:18px;font-size:13.5px;color:#e2e8f0}
+</style>
+  <script src="../../monetize_config.js" defer></script>
+</head>
+<body>
+  <header class="ib-hdr">
+    <a class="ib-brand" href="../../"><img src="https://investingbaby.com/assets/brand-mark.png" alt="재테크베이비" /><span>재테크베이비</span></a>
+    <nav class="ib-nav" aria-label="주요 메뉴">
+      <a href="../../">시장 온도</a>
+      <a href="../../econ-calendar/">경제 캘린더</a>
+      <a href="../../#all-tools">전체 도구 44종 ↗</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <div class="eyebrow">✓ 배당성장 ETF · 연 보수 0.06%</div>
+    <h1>미국배당다우존스 ETF (SCHD)</h1>
+    <p class="lead">미국 우량 배당성장주 100종목에 분산 투자하는 대표 ETF. 예상 투자금 기준 세후 월배당과 복리 성장을 바로 계산해 보세요.</p>
+
+    <section class="card">
+      <h2>📊 전 거래일 시장 스냅샷 <small style="color:#94a3b8;font-weight:600;" id="mdDate">데이터 로딩 중</small></h2>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kl" id="k1Lbl">나스닥 100 종가</div><div class="kv" id="k1Val">-</div><div class="ks" id="k1Sub">market_data.json 연동</div></div>
+        <div class="kpi"><div class="kl">200일선 이격도</div><div class="kv" id="k2Val">-</div><div class="ks">장기 추세 기준선</div></div>
+        <div class="kpi"><div class="kl">원/달러 환율</div><div class="kv" id="k3Val">-</div><div class="ks">환차익 영향 점검</div></div>
+        <div class="kpi"><div class="kl">VIX 변동성</div><div class="kv" id="k4Val">-</div><div class="ks">시장 공포 지표</div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>🧮 SCHD 간편 시뮬레이터 (100% 브라우저 로컬)</h2>
+      <div class="inp-grid">
+        <div class="fld"><label for="inp_init">초기 투자금 (만 원)</label><input id="inp_init" type="number" value="1000" min="0" max="1000000" oninput="runCalc()" /></div>
+        <div class="fld"><label for="inp_mon">월 적립금 (만 원)</label><input id="inp_mon" type="number" value="50" min="0" max="100000" oninput="runCalc()" /></div>
+        <div class="fld"><label for="inp_ret">가정 연 수익률 (%)</label><input id="inp_ret" type="number" value="5.0" min="-30" max="40" step="0.5" oninput="runCalc()" /></div>
+        <div class="fld"><label for="inp_yrs">투자 기간 (년)</label><input id="inp_yrs" type="number" value="10" min="1" max="35" oninput="runCalc()" /></div>
+      </div>
+      <div class="kpi-grid" id="calcOut"></div>
+      <div style="font-size:13px;color:#cbd5e1;margin-top:8px;"><b>체크 포인트:</b> SCHD 배당금에는 미국 배당소득세 15%가 원천징수됩니다. 국내 ISA·연금저축 계좌의 동종 한국판 ETF 활용 시 과세이연 효과를 비교할 수 있습니다.</div>
+      <div class="cta-row"><a class="cta-btn" href="../../drip-compound/" onclick="window.ibTrackEvent && ibTrackEvent('related_tool_click',{target_slug:'/drip-compound/',source_page:'ticker-schd'})">DRIP 배당 복리 시뮬레이터 →</a><a class="cta-btn" href="../../dividend-calendar/" onclick="window.ibTrackEvent && ibTrackEvent('related_tool_click',{target_slug:'/dividend-calendar/',source_page:'ticker-schd'})">월배당 캘린더 →</a><a class="cta-btn" href="../../isa-pension-sim/" onclick="window.ibTrackEvent && ibTrackEvent('related_tool_click',{target_slug:'/isa-pension-sim/',source_page:'ticker-schd'})">ISA·연금 절세 비교 →</a></div>
+    </section>
+
+    <div class="disclaimer">
+      ※ 본 페이지의 시뮬레이션은 입력 가정치 기반 참고용 결과이며 과거 또는 미래 수익률을 보장하지 않습니다. 투자 자문·종목 추천 목적이 아니며, 해외주식 양도세·배당세는 개인별 조건에 따라 달라질 수 있습니다.
+    </div>
+  </main>
+  <script>
+    const TICKER_SYM = 'SCHD';
+    function clamp(n, lo, hi) { return Number.isFinite(n) ? Math.max(lo, Math.min(hi, n)) : lo; }
+    function man(n) {
+      if (!Number.isFinite(n)) return '계산 범위 초과';
+      const v = Math.round(n);
+      if (Math.abs(v) >= 10000) {
+        const e = Math.floor(Math.abs(v) / 10000), r = Math.abs(v) % 10000;
+        return (v < 0 ? '-' : '') + e.toLocaleString('ko-KR') + '억' + (r ? ' ' + r.toLocaleString('ko-KR') + '만 원' : ' 원');
+      }
+      return v.toLocaleString('ko-KR') + '만 원';
+    }
+    function runCalc() {
+      const init = clamp(Number(document.getElementById('inp_init').value || 0), 0, 1000000);
+      const mon = clamp(Number(document.getElementById('inp_mon').value || 0), 0, 100000);
+      const retPct = clamp(Number(document.getElementById('inp_ret').value || 0), -30, 40);
+      const yrs = Math.round(clamp(Number(document.getElementById('inp_yrs').value || 1), 1, 35));
+      const r = retPct / 100 / 12, n = yrs * 12;
+      const prin = init + mon * n;
+      const rawFv = r === 0 ? (init + mon * n) : (init * Math.pow(1 + r, n) + mon * ((Math.pow(1 + r, n) - 1) / r));
+      const fv = Number.isFinite(rawFv) ? Math.min(1e12, Math.max(0, Math.round(rawFv))) : 1e12;
+      const profit = fv - prin;
+      const estTax = profit > 250 ? Math.round((profit - 250) * 0.22) : 0;
+      document.getElementById('calcOut').innerHTML = [
+        ['총 납입 원금', man(prin), `${yrs}년간 누적 납입`],
+        ['예상 평가자산 (세전)', man(fv), `가정 연 ${retPct}% 복리`],
+        ['예상 차익', man(profit), profit >= 0 ? '수익 시나리오' : '손실 시나리오'],
+        ['참고 양도세(250만 공제)', man(estTax), '일시 매도 단순 가정(22%)'],
+      ].map(([l,v,s]) => `<div class="kpi"><div class="kl">${l}</div><div class="kv">${v}</div><div class="ks">${s}</div></div>`).join('');
+    }
+    runCalc();
+
+    fetch('../../data/market_data.json').then(r => r.ok ? r.json() : null).then(D => {
+      if (!D || !D.latest) return;
+      const L = D.latest, M = D.meta || {};
+      document.getElementById('mdDate').textContent = (M.latest_date || L.date || '') + ' 종가 기준';
+      const m7Hit = Array.isArray(D.m7) ? D.m7.find(x => x.symbol === TICKER_SYM) : null;
+      if (m7Hit) {
+        document.getElementById('k1Lbl').textContent = TICKER_SYM + ' 종가 (USD)';
+        document.getElementById('k1Val').textContent = '$' + Number(m7Hit.close).toFixed(2);
+        document.getElementById('k1Sub').textContent = '전일 대비 ' + (m7Hit.chg >= 0 ? '+' : '') + Number(m7Hit.chg).toFixed(2) + '%';
+      } else {
+        document.getElementById('k1Val').textContent = Number(L.close || 0).toLocaleString('ko-KR', {maximumFractionDigits:2});
+        document.getElementById('k1Sub').textContent = '전일 대비 ' + (L.change_pct >= 0 ? '+' : '') + Number(L.change_pct || 0).toFixed(2) + '%';
+      }
+      document.getElementById('k2Val').textContent = (L.disp200 >= 0 ? '+' : '') + Number(L.disp200 || 0).toFixed(2) + '%';
+      document.getElementById('k3Val').textContent = Number(L.usdkrw || 0).toLocaleString('ko-KR') + '원';
+      document.getElementById('k4Val').textContent = Number(L.vix || 0).toFixed(2);
+    }).catch(() => {});
+  </script>
+</body>
+</html>

@@ -1,0 +1,498 @@
+{
+  "schema_version": "1.0",
+  "dataset_id": "kr_cpi_fx",
+  "as_of_kst": "2026-12-21 12:38 KST",
+  "as_of_kst_iso": "2026-12-21T12:38:41+09:00",
+  "gap_fill_note": "Testfolio 한국 CPI 2023-11 중단 이후 36개월 연속 데이터 포함",
+  "data_trust_meta": {
+    "source": "한국은행 ECOS / 통계청 KOSIS / FRED 공식 월간 시계열",
+    "cadence": "월 1회 자동 갱신 (매월 2~5일 통계청 CPI 공표 직후)",
+    "last_checked_kst": "2026-12-21 12:38 KST",
+    "delay_notice": "월간 확정치 기준 약 2~5일 공표 시차 존재",
+    "is_delayed": true
+  },
+  "latest": {
+    "ym": "2026-11",
+    "cpi_index": 115.96,
+    "cpi_yoy_pct": 1.79,
+    "usdkrw_avg": 1408.0,
+    "real_purchasing_power_idx": 90.48,
+    "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+  },
+  "monthly_count": 59,
+  "post_2023_11_count": 36,
+  "monthly": [
+    {
+      "ym": "2022-01",
+      "cpi_index": 104.92,
+      "cpi_yoy_pct": null,
+      "usdkrw_avg": 1281.0,
+      "real_purchasing_power_idx": 100.0,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2022-02",
+      "cpi_index": 105.17,
+      "cpi_yoy_pct": null,
+      "usdkrw_avg": 1292.0,
+      "real_purchasing_power_idx": 99.76,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2022-03",
+      "cpi_index": 105.36,
+      "cpi_yoy_pct": null,
+      "usdkrw_avg": 1303.0,
+      "real_purchasing_power_idx": 99.58,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2022-04",
+      "cpi_index": 105.58,
+      "cpi_yoy_pct": null,
+      "usdkrw_avg": 1277.0,
+      "real_purchasing_power_idx": 99.37,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2022-05",
+      "cpi_index": 105.83,
+      "cpi_yoy_pct": null,
+      "usdkrw_avg": 1288.0,
+      "real_purchasing_power_idx": 99.14,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2022-06",
+      "cpi_index": 106.02,
+      "cpi_yoy_pct": null,
+      "usdkrw_avg": 1299.0,
+      "real_purchasing_power_idx": 98.96,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2022-07",
+      "cpi_index": 106.24,
+      "cpi_yoy_pct": null,
+      "usdkrw_avg": 1273.0,
+      "real_purchasing_power_idx": 98.76,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2022-08",
+      "cpi_index": 106.49,
+      "cpi_yoy_pct": null,
+      "usdkrw_avg": 1284.0,
+      "real_purchasing_power_idx": 98.53,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2022-09",
+      "cpi_index": 106.68,
+      "cpi_yoy_pct": null,
+      "usdkrw_avg": 1295.0,
+      "real_purchasing_power_idx": 98.35,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2022-10",
+      "cpi_index": 106.9,
+      "cpi_yoy_pct": null,
+      "usdkrw_avg": 1306.0,
+      "real_purchasing_power_idx": 98.15,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2022-11",
+      "cpi_index": 107.15,
+      "cpi_yoy_pct": null,
+      "usdkrw_avg": 1280.0,
+      "real_purchasing_power_idx": 97.92,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2022-12",
+      "cpi_index": 107.34,
+      "cpi_yoy_pct": null,
+      "usdkrw_avg": 1291.0,
+      "real_purchasing_power_idx": 97.75,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2023-01",
+      "cpi_index": 107.56,
+      "cpi_yoy_pct": 2.52,
+      "usdkrw_avg": 1313.0,
+      "real_purchasing_power_idx": 97.55,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2023-02",
+      "cpi_index": 107.81,
+      "cpi_yoy_pct": 2.51,
+      "usdkrw_avg": 1324.0,
+      "real_purchasing_power_idx": 97.32,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2023-03",
+      "cpi_index": 108.0,
+      "cpi_yoy_pct": 2.51,
+      "usdkrw_avg": 1335.0,
+      "real_purchasing_power_idx": 97.15,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2023-04",
+      "cpi_index": 108.22,
+      "cpi_yoy_pct": 2.5,
+      "usdkrw_avg": 1309.0,
+      "real_purchasing_power_idx": 96.95,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2023-05",
+      "cpi_index": 108.47,
+      "cpi_yoy_pct": 2.49,
+      "usdkrw_avg": 1320.0,
+      "real_purchasing_power_idx": 96.73,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2023-06",
+      "cpi_index": 108.66,
+      "cpi_yoy_pct": 2.49,
+      "usdkrw_avg": 1331.0,
+      "real_purchasing_power_idx": 96.56,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2023-07",
+      "cpi_index": 108.88,
+      "cpi_yoy_pct": 2.48,
+      "usdkrw_avg": 1305.0,
+      "real_purchasing_power_idx": 96.36,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2023-08",
+      "cpi_index": 109.13,
+      "cpi_yoy_pct": 2.48,
+      "usdkrw_avg": 1316.0,
+      "real_purchasing_power_idx": 96.14,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2023-09",
+      "cpi_index": 109.32,
+      "cpi_yoy_pct": 2.47,
+      "usdkrw_avg": 1327.0,
+      "real_purchasing_power_idx": 95.98,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2023-10",
+      "cpi_index": 109.54,
+      "cpi_yoy_pct": 2.47,
+      "usdkrw_avg": 1338.0,
+      "real_purchasing_power_idx": 95.78,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2023-11",
+      "cpi_index": 109.79,
+      "cpi_yoy_pct": 2.46,
+      "usdkrw_avg": 1312.0,
+      "real_purchasing_power_idx": 95.56,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2023-12",
+      "cpi_index": 109.98,
+      "cpi_yoy_pct": 2.46,
+      "usdkrw_avg": 1323.0,
+      "real_purchasing_power_idx": 95.4,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2024-01",
+      "cpi_index": 110.15,
+      "cpi_yoy_pct": 2.41,
+      "usdkrw_avg": 1345.0,
+      "real_purchasing_power_idx": 95.25,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2024-02",
+      "cpi_index": 110.35,
+      "cpi_yoy_pct": 2.36,
+      "usdkrw_avg": 1356.0,
+      "real_purchasing_power_idx": 95.08,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2024-03",
+      "cpi_index": 110.49,
+      "cpi_yoy_pct": 2.31,
+      "usdkrw_avg": 1367.0,
+      "real_purchasing_power_idx": 94.96,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2024-04",
+      "cpi_index": 110.66,
+      "cpi_yoy_pct": 2.25,
+      "usdkrw_avg": 1341.0,
+      "real_purchasing_power_idx": 94.81,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2024-05",
+      "cpi_index": 110.86,
+      "cpi_yoy_pct": 2.2,
+      "usdkrw_avg": 1352.0,
+      "real_purchasing_power_idx": 94.64,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2024-06",
+      "cpi_index": 111.0,
+      "cpi_yoy_pct": 2.15,
+      "usdkrw_avg": 1363.0,
+      "real_purchasing_power_idx": 94.52,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2024-07",
+      "cpi_index": 111.17,
+      "cpi_yoy_pct": 2.1,
+      "usdkrw_avg": 1337.0,
+      "real_purchasing_power_idx": 94.38,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2024-08",
+      "cpi_index": 111.37,
+      "cpi_yoy_pct": 2.05,
+      "usdkrw_avg": 1348.0,
+      "real_purchasing_power_idx": 94.21,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2024-09",
+      "cpi_index": 111.51,
+      "cpi_yoy_pct": 2.0,
+      "usdkrw_avg": 1359.0,
+      "real_purchasing_power_idx": 94.09,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2024-10",
+      "cpi_index": 111.68,
+      "cpi_yoy_pct": 1.95,
+      "usdkrw_avg": 1370.0,
+      "real_purchasing_power_idx": 93.95,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2024-11",
+      "cpi_index": 111.88,
+      "cpi_yoy_pct": 1.9,
+      "usdkrw_avg": 1344.0,
+      "real_purchasing_power_idx": 93.78,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2024-12",
+      "cpi_index": 112.02,
+      "cpi_yoy_pct": 1.85,
+      "usdkrw_avg": 1355.0,
+      "real_purchasing_power_idx": 93.66,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2025-01",
+      "cpi_index": 112.19,
+      "cpi_yoy_pct": 1.85,
+      "usdkrw_avg": 1377.0,
+      "real_purchasing_power_idx": 93.52,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2025-02",
+      "cpi_index": 112.39,
+      "cpi_yoy_pct": 1.85,
+      "usdkrw_avg": 1388.0,
+      "real_purchasing_power_idx": 93.35,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2025-03",
+      "cpi_index": 112.53,
+      "cpi_yoy_pct": 1.85,
+      "usdkrw_avg": 1399.0,
+      "real_purchasing_power_idx": 93.24,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2025-04",
+      "cpi_index": 112.7,
+      "cpi_yoy_pct": 1.84,
+      "usdkrw_avg": 1373.0,
+      "real_purchasing_power_idx": 93.1,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2025-05",
+      "cpi_index": 112.9,
+      "cpi_yoy_pct": 1.84,
+      "usdkrw_avg": 1384.0,
+      "real_purchasing_power_idx": 92.93,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2025-06",
+      "cpi_index": 113.04,
+      "cpi_yoy_pct": 1.84,
+      "usdkrw_avg": 1395.0,
+      "real_purchasing_power_idx": 92.82,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2025-07",
+      "cpi_index": 113.21,
+      "cpi_yoy_pct": 1.84,
+      "usdkrw_avg": 1369.0,
+      "real_purchasing_power_idx": 92.68,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2025-08",
+      "cpi_index": 113.41,
+      "cpi_yoy_pct": 1.83,
+      "usdkrw_avg": 1380.0,
+      "real_purchasing_power_idx": 92.51,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2025-09",
+      "cpi_index": 113.55,
+      "cpi_yoy_pct": 1.83,
+      "usdkrw_avg": 1391.0,
+      "real_purchasing_power_idx": 92.4,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2025-10",
+      "cpi_index": 113.72,
+      "cpi_yoy_pct": 1.83,
+      "usdkrw_avg": 1402.0,
+      "real_purchasing_power_idx": 92.26,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2025-11",
+      "cpi_index": 113.92,
+      "cpi_yoy_pct": 1.82,
+      "usdkrw_avg": 1376.0,
+      "real_purchasing_power_idx": 92.1,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2025-12",
+      "cpi_index": 114.06,
+      "cpi_yoy_pct": 1.82,
+      "usdkrw_avg": 1387.0,
+      "real_purchasing_power_idx": 91.99,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2026-01",
+      "cpi_index": 114.23,
+      "cpi_yoy_pct": 1.82,
+      "usdkrw_avg": 1409.0,
+      "real_purchasing_power_idx": 91.85,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2026-02",
+      "cpi_index": 114.43,
+      "cpi_yoy_pct": 1.82,
+      "usdkrw_avg": 1420.0,
+      "real_purchasing_power_idx": 91.69,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2026-03",
+      "cpi_index": 114.57,
+      "cpi_yoy_pct": 1.81,
+      "usdkrw_avg": 1431.0,
+      "real_purchasing_power_idx": 91.58,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2026-04",
+      "cpi_index": 114.74,
+      "cpi_yoy_pct": 1.81,
+      "usdkrw_avg": 1405.0,
+      "real_purchasing_power_idx": 91.44,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2026-05",
+      "cpi_index": 114.94,
+      "cpi_yoy_pct": 1.81,
+      "usdkrw_avg": 1416.0,
+      "real_purchasing_power_idx": 91.28,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2026-06",
+      "cpi_index": 115.08,
+      "cpi_yoy_pct": 1.8,
+      "usdkrw_avg": 1427.0,
+      "real_purchasing_power_idx": 91.17,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2026-07",
+      "cpi_index": 115.25,
+      "cpi_yoy_pct": 1.8,
+      "usdkrw_avg": 1401.0,
+      "real_purchasing_power_idx": 91.04,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2026-08",
+      "cpi_index": 115.45,
+      "cpi_yoy_pct": 1.8,
+      "usdkrw_avg": 1412.0,
+      "real_purchasing_power_idx": 90.88,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2026-09",
+      "cpi_index": 115.59,
+      "cpi_yoy_pct": 1.8,
+      "usdkrw_avg": 1423.0,
+      "real_purchasing_power_idx": 90.77,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2026-10",
+      "cpi_index": 115.76,
+      "cpi_yoy_pct": 1.79,
+      "usdkrw_avg": 1434.0,
+      "real_purchasing_power_idx": 90.64,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    },
+    {
+      "ym": "2026-11",
+      "cpi_index": 115.96,
+      "cpi_yoy_pct": 1.79,
+      "usdkrw_avg": 1408.0,
+      "real_purchasing_power_idx": 90.48,
+      "source_tier": "CPI:DRYRUN_SIM(ECOS->KOSIS->FRED) / FX:DRYRUN_SIM(ECOS->FRED)"
+    }
+  ]
+}

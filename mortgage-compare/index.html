@@ -25,7 +25,7 @@ body { margin:0; background:var(--bg); color:var(--text); font-family:"Pretendar
 .v9-hdr-top { max-width:1120px; margin:0 auto; padding:12px 16px 8px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
 .v9-brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); }
 .v9-brand-logo { width:28px; height:28px; border-radius:8px; background:linear-gradient(135deg,#2563eb,#0d9488); display:grid; place-items:center; flex-shrink:0; }
-.v9-brand-txt { display:flex; align-items:center; gap:8px; font-size:15px; }
+.v9-brand-txt { display:flex; align-items:center; gap:8px; font-size:16px; }
 .v9-brand-main { font-weight:800; color:#f8fafc; letter-spacing:-.3px; }
 .v9-brand-sep { color:#475569; }
 .v9-brand-sub { color:#94a3b8; font-weight:600; font-size:13.5px; }
@@ -42,7 +42,7 @@ h1 { font-size:24px; margin:0 0 8px; letter-spacing:-0.03em; color:#f8fafc; font
 .inp-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-bottom:14px; }
 @media(max-width:640px){ .inp-grid { grid-template-columns:1fr; } }
 .fld label { display:block; font-size:12px; color:var(--muted); font-weight:700; margin-bottom:5px; }
-.fld input { width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--line2); background:#070a0f; color:#f8fafc; font-size:15px; font-weight:700; font-variant-numeric:tabular-nums; }
+.fld input { width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--line2); background:#070a0f; color:#f8fafc; font-size:16px; font-weight:700; font-variant-numeric:tabular-nums; }
 .fld input:focus { outline:none; border-color:var(--accent); }
 .kpi-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:12px; }
 @media(max-width:640px){ .kpi-grid { grid-template-columns:1fr; } }
@@ -187,18 +187,21 @@ html, body { max-width: 100%; overflow-x: clip; }
   <script>
     function val(id) { return Number(document.getElementById('inp_' + id)?.value || 0); }
     function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
+    function clamp(n, lo, hi) { return Number.isFinite(n) ? Math.max(lo, Math.min(hi, n)) : lo; }
     function man(n) {
+      if (!Number.isFinite(n)) return '계산 범위 초과';
       const v = Math.round(n);
       if (Math.abs(v) >= 10000) {
         const eok = Math.floor(Math.abs(v) / 10000);
         const rem = Math.abs(v) % 10000;
-        return (v < 0 ? '-' : '') + eok + '억' + (rem ? ' ' + rem.toLocaleString('ko-KR') + '만 원' : ' 원');
+        return (v < 0 ? '-' : '') + eok.toLocaleString('ko-KR') + '억' + (rem ? ' ' + rem.toLocaleString('ko-KR') + '만 원' : ' 원');
       }
       return v.toLocaleString('ko-KR') + '만 원';
     }
     function computeModel() {
-      
-          const rawP = Math.max(0, val('loan')), rawRate = Math.max(0, val('rate')), rawYrs = Math.max(0, val('yrs'));
+          const rawP = clamp(val('loan'), 0, 1000000);
+          const rawRate = clamp(val('rate'), 0, 30);
+          const rawYrs = clamp(val('yrs'), 0, 50);
           if (rawP <= 0 || rawYrs <= 0) {
             return {
               kpis: [
@@ -211,9 +214,10 @@ html, body { max-width: 100%; overflow-x: clip; }
               verdict: '대출 원금과 기간을 0보다 큰 값으로 입력해 주세요.'
             };
           }
-          const P = rawP, r = rawRate / 100 / 12, n = rawYrs * 12;
-          const pre = Math.min(P, Math.max(0, val('prepay')));
-          const mEq = r === 0 ? (P / n) : (P * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1));
+          const P = rawP, r = rawRate / 100 / 12, n = Math.max(1, Math.round(rawYrs * 12));
+          const pre = clamp(val('prepay'), 0, P);
+          const pow = Math.pow(1 + r, n);
+          const mEq = r === 0 ? (P / n) : ((!Number.isFinite(pow) || pow <= 1) ? (P * r) : (P * r * pow / (pow - 1)));
           const totIntEq = Math.max(0, Math.round(mEq * n - P));
           const pFix = P / n;
           const firstPrin = Math.round(pFix + P * r);
@@ -221,14 +225,13 @@ html, body { max-width: 100%; overflow-x: clip; }
           const savedPre = P > 0 ? Math.round(totIntEq * (pre / P)) : 0;
           return {
             kpis: [
-              { lbl: '원리금균등 월 납입액', val: man(Math.round(mEq)), sub: `총 이자 ${man(totIntEq)}`, col: '#7aa2d8' },
+              { lbl: '원리금균등 월 납입액', val: man(Math.round(mEq)), sub: `총 이자 ${man(totIntEq)} (금리 상한 30%)`, col: '#7aa2d8' },
               { lbl: '원금균등 첫 달 납입액', val: man(firstPrin), sub: `총 이자 ${man(totIntPrin)} (매달 감소)` },
               { lbl: '원금균등 총 이자 절감', val: man(Math.max(0, totIntEq - totIntPrin)), sub: '원리금균등 대비 총 이자 차이', col: '#5eead4' },
               { lbl: `${man(pre)} 중도상환 절감`, val: man(savedPre), sub: '만기 유지 시 누적 이자 절감액', col: '#f59e0b' },
             ],
-            verdict: `${man(P)}을 연 ${val('rate')}% · ${val('yrs')}년 대출 시 원금균등이 원리금균등보다 총 이자를 ${man(Math.max(0, totIntEq - totIntPrin))} 아끼지만, 첫 달 부담은 ${man(Math.round(firstPrin - mEq))} 더 큽니다.`
+            verdict: `${man(P)}을 연 ${rawRate}% · ${rawYrs}년 대출 시 원금균등이 원리금균등보다 총 이자를 ${man(Math.max(0, totIntEq - totIntPrin))} 아끼지만, 첫 달 부담은 ${man(Math.round(firstPrin - mEq))} 더 큽니다.`
           };
-        
     }
     function runCalc() {
       const res = computeModel();

@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>화장실 개미 생존기: 부장님 몰래 떡상 가즈아 | 재테크베이비</title>
-  <meta name="description" content="월급 300만 원 직장인 개미의 60초 병맛 주식 서바이벌! 부장님 오면 엑셀로 숨기고, 파월 기침·머스크 트윗을 뚫어 12종 병맛 엔딩 도감과 800x800 밈 결과 카드를 모아보세요." />
+  <meta name="description" content="월급 300만 원 직장인 개미의 60초 병맛 주식 서바이벌! 부장님 오면 엑셀로 숨기고, 파월 기침·머스크 트윗을 뚫어 18종 병맛 엔딩 도감과 800x800 밈 결과 카드를 모아보세요." />
   <meta property="og:title" content="화장실 개미 생존기: 부장님 몰래 떡상 가즈아 | 재테크베이비" />
-  <meta property="og:description" content="부장님 접근 시 1.5초 안에 엑셀 위장! 60초 병맛 주식 아케이드 & 12종 엔딩 도감" />
+  <meta property="og:description" content="부장님 접근 시 1.5초 안에 엑셀 위장! 60초 병맛 주식 아케이드 & 18종 엔딩 도감" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://investingbaby.com/ant-survival/" />
   <link rel="canonical" href="https://investingbaby.com/ant-survival/" />
@@ -192,11 +192,92 @@
     }
     .mascot-bubble strong { color: var(--gold); }
 
-    .mode-switch {
+.mode-switch {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
       margin-bottom: 14px;
+    }
+    .ind-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .ind-chips {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .ind-chip {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .ind-chip.on {
+      background: rgba(99, 102, 241, 0.22);
+      border-color: var(--brand);
+      color: var(--text);
+    }
+    .rsi-pill {
+      font-size: 11px;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      font-variant-numeric: tabular-nums;
+    }
+    .rsi-pill.hot { background: var(--up-soft); color: var(--up); border-color: rgba(239,68,68,0.5); }
+    .rsi-pill.cold { background: var(--down-soft); color: var(--down); border-color: rgba(59,130,246,0.5); }
+    .chart-stage.lev3-on {
+      border-color: #f43f5e;
+      box-shadow: 0 0 0 2px rgba(244, 63, 94, 0.5), 0 0 22px rgba(244, 63, 94, 0.35);
+    }
+    .skill-row {
+      margin-top: 8px;
+    }
+    .skill-btn {
+      width: 100%;
+      border: 1.5px solid rgba(245, 158, 11, 0.65);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(239, 68, 68, 0.22));
+      color: var(--text);
+      border-radius: 13px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+    .skill-btn:active:not(:disabled) { transform: scale(0.98); }
+    .skill-btn:disabled { opacity: 0.48; cursor: not-allowed; }
+    .skill-btn.active-skill {
+      background: linear-gradient(135deg, #ef4444, #f59e0b);
+      color: #fff;
+      border-color: #fde047;
+      animation: pulse 0.4s infinite alternate;
+    }
+    .era-reveal {
+      margin: 8px 0 0;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(99, 102, 241, 0.14);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-soft);
     }
     .mode-btn {
       border: 1.5px solid var(--border);
@@ -742,7 +823,7 @@
     <header class="topbar">
       <a class="back-link" href="../">← 재테크베이비</a>
       <div class="top-actions">
-        <button class="icon-btn" id="btnDex" type="button">📖 도감 <span id="dexCountTop">0/12</span></button>
+        <button class="icon-btn" id="btnDex" type="button">📖 도감 <span id="dexCountTop">0/18</span></button>
         <button class="icon-btn" id="btnSound" type="button" aria-label="효과음 토글">🔊</button>
         <button class="icon-btn" id="btnTheme" type="button" aria-label="테마 전환">🌙</button>
       </div>
@@ -752,7 +833,7 @@
     <section class="panel" id="viewStart">
       <span class="hero-badge">🚽 60초 병맛 주식 아케이드 · 로그인 없음</span>
       <h1 class="hero-title">화장실 개미 생존기<br />부장님 몰래 떡상 가즈아!</h1>
-      <p class="hero-sub">월급 300만 원으로 60초 버티기! 파월 기침·머스크 트윗을 뚫고, 부장님 발소리가 들리면 1.5초 안에 엑셀로 숨기세요.</p>
+      <p class="hero-sub">월급 300만 원으로 60초 버티기! 어이없는 병맛 속보 50종 & 18종 엔딩 도감, 부장님 발소리 들리면 1.5초 안에 엑셀로 숨기세요.</p>
 
       <div class="hero-mascot">
         <div class="mascot-face" id="startMascot">😌</div>
@@ -763,13 +844,17 @@
       </div>
 
       <div class="mode-switch" role="tablist" aria-label="게임 모드 선택">
-        <button class="mode-btn active" id="modeUnlimited" type="button">
-          <span class="m-title">♾️ 무제한 생존</span>
-          <span class="m-sub">매 판 새로운 병맛 시황</span>
+        <button class="mode-btn active" id="modeReal" type="button">
+          <span class="m-title">📉 실화 차트</span>
+          <span class="m-sub">역사 폭락·랠리 압축</span>
+        </button>
+        <button class="mode-btn" id="modeUnlimited" type="button">
+          <span class="m-title">♾️ 병맛 랜덤</span>
+          <span class="m-sub">무제한 극한 변동성</span>
         </button>
         <button class="mode-btn" id="modeDaily" type="button">
-          <span class="m-title">📅 데일리 챌린지</span>
-          <span class="m-sub" id="dailyDateLabel">오늘 동일 시드 대결</span>
+          <span class="m-title">📅 데일리</span>
+          <span class="m-sub" id="dailyDateLabel">오늘 동일 시드</span>
         </button>
       </div>
 
@@ -786,7 +871,7 @@
         </div>
         <div class="mini-stat">
           <span class="k">수집한 엔딩</span>
-          <span class="v" id="statDex">0 / 12</span>
+          <span class="v" id="statDex">0 / 18</span>
         </div>
       </div>
 
@@ -820,6 +905,14 @@
       <div class="news-ticker" id="newsTicker">
         <span>📰</span>
         <span id="newsText">장 시작! 월급 300만 원 장전 완료</span>
+      </div>
+
+            <div class="ind-bar">
+        <div class="ind-chips">
+          <button class="ind-chip on" id="togMA" type="button">MA5·20</button>
+          <button class="ind-chip on" id="togBB" type="button">볼린저밴드</button>
+        </div>
+        <span class="rsi-pill" id="rsiPill">RSI(14) 50</span>
       </div>
 
       <div class="chart-stage" id="chartStage">
@@ -869,6 +962,13 @@
           <span class="sb">전량 현금화</span>
         </button>
       </div>
+
+      <div class="skill-row">
+        <button class="skill-btn" id="btnSkillLev3" type="button">
+          <span>⚡ 스킬: 3배 레버리지 풀악셀 (5초간 손익 ×3)</span>
+          <span id="skillBadge">사용 가능</span>
+        </button>
+      </div>
     </section>
 
     <!-- RESULT VIEW -->
@@ -878,6 +978,7 @@
         <div class="ending-emoji" id="resEmoji">🚀</div>
         <h2 class="ending-title" id="resTitle">화장실 워런 버핏</h2>
         <p class="ending-roast" id="resRoast">부장님 눈을 피해 60초 만에 월급을 불려버린 전설의 김대리!</p>
+        <div class="era-reveal hidden" id="resEraReveal"></div>
       </div>
 
       <div class="result-grid">
@@ -958,7 +1059,7 @@
   <div class="modal-backdrop hidden" id="dexModal" role="dialog" aria-modal="true" aria-label="엔딩 도감">
     <div class="modal-box">
       <div class="modal-head">
-        <h3>📖 병맛 엔딩 도감 (<span id="dexModalCount">0/12</span>)</h3>
+        <h3>📖 병맛 엔딩 도감 (<span id="dexModalCount">0/18</span>)</h3>
         <button class="icon-btn" id="btnCloseDex" type="button">닫기 ✕</button>
       </div>
       <div class="dex-grid" id="dexGrid"></div>
@@ -976,7 +1077,36 @@
       const INITIAL_CASH = 300; // 단위: 만 원 (300만 원)
       const GAME_DURATION = 60.0;
 
-      // ---------- 30 Hilarious Breaking-News Events ----------
+
+      // ---------- 4 Iconic Historical Real-Chart Scenarios (Normalized 60-step trajectories) ----------
+      const REAL_SCENARIOS = [
+        {
+          id: "covid_2020",
+          name: "2020 코로나 팬데믹 V자 폭락·대반등 (나스닥100 실화 패턴)",
+          note: "초반 -30% 급락 공포를 버티고 저점 매수했다면 역대급 V자 반등!",
+          curve: [100,102,104,106,105,101,96,91,86,82,76,72,68,71,69,73,77,81,84,88,87,91,95,98,101,105,108,106,111,115,119,122,126,124,129,134,138,141,137,142,146,150,154,152,157,161,165,163,168,172,175,179,177,182,186,189,192,195,198,202]
+        },
+        {
+          id: "fed_2022",
+          name: "2022 연준 자이언트스텝 금리 쇼크 (나스닥100 실화 패턴)",
+          note: "가짜 반등(데드캣 바운스)에 속지 않고 현금 비중과 짧은 익절이 생명이었던 해!",
+          curve: [100,98,95,93,96,92,89,86,90,94,92,88,84,81,79,82,85,83,78,75,72,76,80,83,86,84,80,76,73,70,68,71,74,72,69,66,64,67,70,68,65,63,66,69,71,68,65,63,65,68,70,67,64,66,69,71,73,72,74,76]
+        },
+        {
+          id: "ai_2024",
+          name: "2024 AI·반도체 대랠리 & 8월 엔캐리 급락 (실화 패턴)",
+          note: "가파른 상승 중 8월 깜짝 급락을 털리지 않고 버틴 야수들이 승리한 장세!",
+          curve: [100,103,106,109,107,112,116,120,118,123,127,131,135,132,138,143,148,152,149,155,160,164,168,162,155,147,139,133,138,144,150,156,161,165,169,166,172,176,180,178,183,187,191,188,193,197,201,199,204,209,213,210,216,220,224,228,225,230,235,240]
+        },
+        {
+          id: "dotcom_2000",
+          name: "2000 닷컴버블 광기의 꼭대기와 대폭락 (실화 패턴)",
+          note: "초반 불기둥에 취해 익절 타이밍을 놓치면 지하실 끝까지 내려갔던 전설의 차트!",
+          curve: [100,105,111,118,125,132,140,148,156,162,155,146,138,130,136,142,135,126,118,112,117,122,115,107,99,92,86,91,84,77,71,66,70,74,68,62,57,53,56,60,55,50,46,43,47,50,46,42,39,41,44,40,37,35,38,40,37,35,34,36]
+        }
+      ];
+
+      // ---------- 50 Hilarious Breaking-News Events ----------
       const NEWS_EVENTS = [
         { text: "일론 머스크, X에 시바견 사진 업로드!", shock: 0.26, bull: true },
         { text: "파월 의장, 기자회견 중 환하게 미소 지음", shock: 0.18, bull: true },
@@ -1007,7 +1137,27 @@
         { text: "AI 데이터센터 냉각수 부족 루머 확산", shock: -0.14, bull: false },
         { text: "엄마 카톡 '너 혹시 주식하니?' — 멘탈 흔들", shock: -0.12, bull: false },
         { text: "월가 큰손 '지금은 역대급 버블' 인터뷰", shock: -0.19, bull: false },
-        { text: "장 마감 임박 의문의 대량 매도 폭탄!", shock: -0.24, bull: false }
+        { text: "장 마감 임박 의문의 대량 매도 폭탄!", shock: -0.24, bull: false },
+        { text: "화장실 옆 칸에서 '나스닥 풀매수!' 비명 들림", shock: 0.14, bull: true },
+        { text: "점심 제육볶음에 고기 2점 더 나옴 — 경기 호황 확정", shock: 0.16, bull: true },
+        { text: "고양이가 키보드 밟아서 시장가 풀매수 체결됨", shock: 0.27, bull: true },
+        { text: "지하철에서 옆 사람이 코인 얘기 안 함 — 찐바닥!", shock: 0.25, bull: true },
+        { text: "부장님이 오늘 칼퇴하신다고 선언 — 대세 상승장!", shock: 0.23, bull: true },
+        { text: "퇴근길 붕어빵 3개 2천 원 복귀 — 인플레 정복", shock: 0.19, bull: true },
+        { text: "연말정산 13월의 월급 입금 — 저가 매수세 폭발", shock: 0.20, bull: true },
+        { text: "편의점 삼각김밥 100원 할인 — 소비 심리 부활", shock: 0.11, bull: true },
+        { text: "주주총회 간식이 크림빵에서 마카롱으로 격상!", shock: 0.22, bull: true },
+        { text: "대표이사 '내 주식 안 팔고 딸 결혼자금 증여'", shock: 0.18, bull: true },
+        { text: "CEO, 주총장에서 PPT 대신 춤 추고 퇴장함", shock: -0.22, bull: false },
+        { text: "구내식당 돈가스 소스가 묽어짐 — 침체 전조", shock: -0.15, bull: false },
+        { text: "김과장이 화장실 비데 고장냄 — 투심 급랭", shock: -0.13, bull: false },
+        { text: "증권사 MTS 팝업 '오늘도 수고하셨어요' — 폭락!", shock: -0.17, bull: false },
+        { text: "알바생이 서버실 멀티탭 발로 참 — 3초 마비", shock: -0.20, bull: false },
+        { text: "전남친/전여친이 수익률 자랑 카톡 — 대세 하락", shock: -0.24, bull: false },
+        { text: "AI 챗봇이 '솔직히 나도 모름' 답변 — 패닉셀", shock: -0.21, bull: false },
+        { text: "신입사원이 엑셀 안 저장하고 PC 종료함", shock: -0.12, bull: false },
+        { text: "헬스장 관장님이 나스닥 차트 보심 — 고점 신호!", shock: -0.26, bull: false },
+        { text: "내 종목만 빼고 옆 종목 다 상한가 — 멘붕", shock: -0.18, bull: false }
       ];
 
       // ---------- 12 Collectible Meme Endings ----------
@@ -1100,7 +1250,55 @@
           hint: "최종 자산 240만~310만 원 마감",
           bridge: { url: "../isa-pension/", title: "ISA·연금저축 절세 계산기", desc: "적금 대신 절세 계좌로 굴렸을 때 세금 차이를 비교해 보세요." }
         },
+                {
+          id: "excel_god",
+          emoji: "🕵️",
+          title: "국정원 스카우트 대상",
+          roast: "부장님을 4번 이상 완벽히 따돌렸습니다! 발소리 데시벨만으로 동선을 예측하는 인간 레이더.",
+          hint: "부장님 엑셀 위장 4회 이상 성공",
+          bridge: { url: "../severance-irp/", title: "퇴직금·IRP 실수령 계산기", desc: "정년까지 살아남을 눈치력! 퇴직금 절세까지 미리 챙기세요." }
+        },
         {
+          id: "fee_donor",
+          emoji: "💸",
+          title: "증권사 대표이사 효자",
+          roast: "60초 만에 매매를 15번 넘게 눌렀습니다! 증권사 직원 회식비를 혼자서 다 대주셨네요.",
+          hint: "한 판에 매매 15회 이상",
+          bridge: { url: "../us-stock-fx-return/", title: "미국주식 환율 수익률 계산기", desc: "잦은 매매의 환전·수수료 비용이 얼마나 쌓이는지 확인하세요." }
+        },
+        {
+          id: "zero_to_hero",
+          emoji: "🦄",
+          title: "지옥에서 온 사표요정",
+          roast: "-30% 지하실까지 찍고도 500만 원 이상으로 대역전! 이 판 결과는 무조건 카톡 박제각.",
+          hint: "-30% 이하 위기 후 500만 원 이상 마감",
+          bridge: { url: "../capital-gains-tax/", title: "미국주식 양도소득세 계산기", desc: "역전 대박 수익 났을 때 세금 공제 전략도 챙기세요." }
+        },
+        {
+          id: "toilet_resident",
+          emoji: "🚽",
+          title: "화장실 3번 칸 명예주민",
+          roast: "물타기 2회 + 부장님 회피 2회! 이제 화장실에 와이파이 증폭기 하나 놓으셔도 됩니다.",
+          hint: "물타기 2회 이상 & 부장님 회피 2회 이상",
+          bridge: { url: "../stock-averaging/", title: "물타기 평단가 계산기", desc: "실제 계좌 탈출 평단가는 화장실 말고 계산기로 정확하게!" }
+        },
+        {
+          id: "panic_seller",
+          emoji: "🤡",
+          title: "바닥 손절 인간지표",
+          roast: "내가 팔면 오르고, 내가 사면 내리는 신기한 능력! 노벨경제학상 반지표 부문 수상 확정.",
+          hint: "매매 5회 이상 & 최종 자산 120만~239만 원",
+          bridge: { url: "../lump-vs-dca/", title: "거치식 vs 적립식 비교기", desc: "타이밍 재다가 털린다면 기계적 적립식 결과를 비교해 보세요." }
+        },
+        {
+          id: "lucky_potato",
+          emoji: "🥔",
+          title: "아무것도 몰라요 감자",
+          roast: "딸깍 한두 번 눌렀을 뿐인데 수익권 마감! 역시 주식은 감자가 이기는 걸까요?",
+          hint: "매매 1~2회 & 수익권 마감",
+          bridge: { url: "../dividend-calc/", title: "미국주식 배당 계산기", desc: "가만히 있어도 돈 들어오는 배당주 복리를 계산해 보세요." }
+        },
+{
           id: "rollercoaster",
           emoji: "🎢",
           title: "롤러코스터 생존자",
@@ -1204,6 +1402,14 @@
             gain.gain.setValueAtTime(0.16, now);
             gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
             osc.start(now); osc.stop(now + 0.21);
+          } else if (type === "turbo") {
+            osc.type = "sawtooth";
+            osc.frequency.setValueAtTime(220, now);
+            osc.frequency.exponentialRampToValueAtTime(880, now + 0.18);
+            osc.frequency.exponentialRampToValueAtTime(1180, now + 0.28);
+            gain.gain.setValueAtTime(0.16, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+            osc.start(now); osc.stop(now + 0.33);
           }
         } catch (e) {}
       }
@@ -1253,7 +1459,9 @@
       const ctx = canvas.getContext("2d");
 
       // ---------- Game State ----------
-      let selectedMode = "unlimited"; // "unlimited" | "daily"
+      let selectedMode = "real"; // "real" | "unlimited" | "daily"
+      let showMA = true;
+      let showBB = true;
       let rng = Math.random;
       let rafId = null;
       let lastTs = 0;
@@ -1317,8 +1525,25 @@
           p = close;
         }
 
+        const scenario = selectedMode === "real"
+          ? REAL_SCENARIOS[Math.floor(Math.random() * REAL_SCENARIOS.length)]
+          : null;
+        if (scenario) {
+          p = scenario.curve[0];
+          candles.length = 0;
+          let bp = p * 0.94;
+          for (let i = 0; i < 24; i++) {
+            const o = bp;
+            const c = bp + (p - bp) / Math.max(1, 24 - i) + (Math.random() - 0.5) * 1.4;
+            candles.push({ o, h: Math.max(o, c) + 0.8, l: Math.max(5, Math.min(o, c) - 0.8), c });
+            bp = c;
+          }
+          p = candles[candles.length - 1].c;
+        }
+
         g = {
           mode: selectedMode,
+          scenario,
           dateStr: today,
           running: true,
           pausedForExcel: false,
@@ -1338,14 +1563,16 @@
           bossDodges: 0,
           minRoi: 0,
           maxRoi: 0,
-          nextNewsIn: 5.0 + rng() * 3.0,
-          nextBossIn: 11.0 + rng() * 5.0,
+          nextNewsIn: 3.5 + rng() * 2.0,
+          nextBossIn: 9.0 + rng() * 4.0,
           bossActive: false,
           bossTimeLeft: 0,
           bossMaxTime: 1.7,
           popups: [],
           particles: [],
-          caughtByBoss: false
+          caughtByBoss: false,
+          lev3Active: 0,
+          lev3Cd: 0
         };
 
         viewStart.classList.add("hidden");
@@ -1353,9 +1580,14 @@
         viewPlay.classList.remove("hidden");
         el("bossAlert").classList.add("hidden");
         el("newsTicker").className = "news-ticker";
-        el("newsText").textContent = selectedMode === "daily"
-          ? `[데일리 ${today}] 전 서학개미 동일 시드 시작!`
-          : "장 시작! 월급 300만 원 장전 완료!";
+        el("tickerName").textContent = scenario
+          ? "??? 실화 차트 (종료 시 연도 공개!)"
+          : "MEME-100 · 야수의심장 ETF";
+        el("newsText").textContent = scenario
+          ? "📉 실화 차트 모드 시작! 실제 역사적 폭락·랠리에서 살아남으세요!"
+          : selectedMode === "daily"
+            ? `[데일리 ${today}] 전 서학개미 동일 시드 시작!`
+            : "장 시작! 월급 300만 원 장전 완료!";
 
         resizeCanvas();
         updatePlayHud();
@@ -1489,6 +1721,19 @@
         updatePlayHud();
       }
 
+
+      function actionSkillLev3() {
+        if (!g || !g.running || g.bossActive || g.pausedForExcel) return;
+        if (g.lev3Active > 0 || g.lev3Cd > 0) return;
+        g.lev3Active = 5.0;
+        g.lev3Cd = 15.0;
+        playSfx("turbo");
+        spawnPopup("⚡ 3배 레버리지 풀악셀!!", "#fde047");
+        showToast("⚡ 5초간 수익도 3배, 손실도 3배! 야수의 심장 발동!");
+        track("skill_lev3_use", { mode: g.mode });
+        updatePlayHud();
+      }
+
       // ---------- Boss Camouflage ----------
       function triggerBoss() {
         g.bossActive = true;
@@ -1554,25 +1799,43 @@
             g.nextBossIn -= dt;
             if (g.nextBossIn <= 0 && g.timeLeft > 4.5) {
               triggerBoss();
-              g.nextBossIn = 12.5 + rng() * 5.5;
+              g.nextBossIn = 11.0 + rng() * 4.5;
             }
           }
 
-          // Price simulation (60fps smooth jitter + 0.55s candle close)
+          // Skill timers (3x leverage)
+          if (g.lev3Active > 0) g.lev3Active = Math.max(0, g.lev3Active - dt);
+          if (g.lev3Cd > 0) g.lev3Cd = Math.max(0, g.lev3Cd - dt);
+
+          // Price simulation (Real Historical Curve or Random + 3x leverage amplification)
           g.tickAccum += dt;
           if (g.tickAccum >= 0.08) {
             g.tickAccum = 0;
             g.prevPrice = g.price;
-            const vol = 0.022 + (g.timeLeft < 15 ? 0.015 : 0);
-            const step = (rng() - 0.488) * vol;
-            g.price = Math.max(12, g.price * (1 + step));
+            let rawStep = 0;
+            if (g.scenario) {
+              const elapsed = GAME_DURATION - g.timeLeft;
+              const prog = Math.min(0.999, Math.max(0, elapsed / GAME_DURATION));
+              const idxF = prog * (g.scenario.curve.length - 1);
+              const i0 = Math.floor(idxF);
+              const i1 = Math.min(g.scenario.curve.length - 1, i0 + 1);
+              const frac = idxF - i0;
+              const target = g.scenario.curve[i0] * (1 - frac) + g.scenario.curve[i1] * frac;
+              const noise = (rng() - 0.5) * 0.016;
+              rawStep = ((target - g.price) / Math.max(10, g.price)) * 0.42 + noise;
+            } else {
+              const vol = 0.024 + (g.timeLeft < 15 ? 0.016 : 0);
+              rawStep = (rng() - 0.488) * vol;
+            }
+            const mult = g.lev3Active > 0 ? 2.6 : 1.0;
+            g.price = Math.max(8, g.price * (1 + rawStep * mult));
             g.curCandle.c = g.price;
             g.curCandle.h = Math.max(g.curCandle.h, g.price);
             g.curCandle.l = Math.min(g.curCandle.l, g.price);
           }
 
           g.candleAccum += dt;
-          if (g.candleAccum >= 0.55) {
+          if (g.candleAccum >= 0.48) {
             g.candleAccum = 0;
             g.candles.push({ ...g.curCandle });
             if (g.candles.length > 34) g.candles.shift();
@@ -1601,7 +1864,7 @@
               spawnPopup(`💀 ${pctTxt}`, "#60a5fa");
               triggerShake();
             }
-            g.nextNewsIn = 6.2 + rng() * 3.5;
+            g.nextNewsIn = 4.6 + rng() * 2.4;
           }
 
           // Track min/max ROI
@@ -1686,6 +1949,46 @@
         el("btnBuy").disabled = g.cash < 1;
         el("btnAvg").disabled = g.shares <= 0 || (g.cash < 10 && g.emergencyLeft <= 0);
         el("btnSell").disabled = g.shares <= 0;
+
+        // 3x Leverage Skill HUD
+        const skBtn = el("btnSkillLev3");
+        const skBadge = el("skillBadge");
+        el("chartStage").classList.toggle("lev3-on", g.lev3Active > 0);
+        if (g.lev3Active > 0) {
+          skBtn.classList.add("active-skill");
+          skBtn.disabled = true;
+          skBadge.textContent = `🔥 발동 중 ${g.lev3Active.toFixed(1)}s`;
+        } else if (g.lev3Cd > 0) {
+          skBtn.classList.remove("active-skill");
+          skBtn.disabled = true;
+          skBadge.textContent = `쿨타임 ${Math.ceil(g.lev3Cd)}s`;
+        } else {
+          skBtn.classList.remove("active-skill");
+          skBtn.disabled = false;
+          skBadge.textContent = "사용 가능 ⚡";
+        }
+
+        // RSI(14) HUD
+        const allCloses = g.candles.map((c) => c.c).concat([g.curCandle.c]);
+        let gains = 0, losses = 0;
+        const period = Math.min(14, allCloses.length - 1);
+        for (let i = allCloses.length - period; i < allCloses.length; i++) {
+          const diff = allCloses[i] - allCloses[i - 1];
+          if (diff >= 0) gains += diff; else losses -= diff;
+        }
+        const rs = losses === 0 ? 100 : gains / losses;
+        const rsi = losses === 0 ? 95 : 100 - (100 / (1 + rs));
+        const rsiEl = el("rsiPill");
+        if (rsi >= 70) {
+          rsiEl.className = "rsi-pill hot";
+          rsiEl.textContent = `RSI(14) ${Math.round(rsi)} 🔥 과매수`;
+        } else if (rsi <= 30) {
+          rsiEl.className = "rsi-pill cold";
+          rsiEl.textContent = `RSI(14) ${Math.round(rsi)} 🧊 과매도`;
+        } else {
+          rsiEl.className = "rsi-pill";
+          rsiEl.textContent = `RSI(14) ${Math.round(rsi)} 중립`;
+        }
       }
 
       // ---------- Canvas 60fps Renderer ----------
@@ -1737,9 +2040,77 @@
           ctx.restore();
         }
 
-        // Candlesticks
+        // Technical Indicators: Bollinger Bands (20, ±2σ) & MA5 / MA20
         const stepX = (w - 24) / Math.max(25, all.length);
         const barW = Math.max(4, stepX * 0.62);
+        const closes = all.map((c) => c.c);
+
+        function calcSMA(arr, idx, len) {
+          const start = Math.max(0, idx - len + 1);
+          let s = 0;
+          for (let j = start; j <= idx; j++) s += arr[j];
+          return s / (idx - start + 1);
+        }
+
+        if (showBB && all.length >= 5) {
+          const upperPts = [];
+          const lowerPts = [];
+          for (let i = 0; i < all.length; i++) {
+            const len = Math.min(20, i + 1);
+            const mean = calcSMA(closes, i, len);
+            let varSum = 0;
+            for (let j = i - len + 1; j <= i; j++) varSum += Math.pow(closes[j] - mean, 2);
+            const sd = Math.sqrt(varSum / len);
+            const cx = 12 + i * stepX + barW / 2;
+            upperPts.push([cx, toY(mean + 2 * sd)]);
+            lowerPts.push([cx, toY(Math.max(1, mean - 2 * sd))]);
+          }
+          ctx.save();
+          ctx.fillStyle = "rgba(99, 102, 241, 0.12)";
+          ctx.beginPath();
+          upperPts.forEach((pt, idx) => idx === 0 ? ctx.moveTo(pt[0], pt[1]) : ctx.lineTo(pt[0], pt[1]));
+          for (let i = lowerPts.length - 1; i >= 0; i--) ctx.lineTo(lowerPts[i][0], lowerPts[i][1]);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.strokeStyle = "rgba(129, 140, 248, 0.55)";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          upperPts.forEach((pt, idx) => idx === 0 ? ctx.moveTo(pt[0], pt[1]) : ctx.lineTo(pt[0], pt[1]));
+          ctx.stroke();
+          ctx.beginPath();
+          lowerPts.forEach((pt, idx) => idx === 0 ? ctx.moveTo(pt[0], pt[1]) : ctx.lineTo(pt[0], pt[1]));
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        if (showMA && all.length >= 3) {
+          // MA5 (Yellow)
+          ctx.save();
+          ctx.strokeStyle = "#facc15";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          for (let i = 0; i < all.length; i++) {
+            const cx = 12 + i * stepX + barW / 2;
+            const y = toY(calcSMA(closes, i, 5));
+            if (i === 0) ctx.moveTo(cx, y); else ctx.lineTo(cx, y);
+          }
+          ctx.stroke();
+
+          // MA20 (Violet)
+          ctx.strokeStyle = "#c084fc";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          for (let i = 0; i < all.length; i++) {
+            const cx = 12 + i * stepX + barW / 2;
+            const y = toY(calcSMA(closes, i, 20));
+            if (i === 0) ctx.moveTo(cx, y); else ctx.lineTo(cx, y);
+          }
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Candlesticks
         all.forEach((c, idx) => {
           const x = 12 + idx * stepX;
           const isUp = c.c >= c.o;
@@ -1786,14 +2157,20 @@
       // ---------- Determine Ending ----------
       function resolveEnding(finalEq, finalRoi) {
         if (g.caughtByBoss) return ENDINGS.find((e) => e.id === "boss_caught");
+        if (g.minRoi <= -30 && finalEq >= 500) return ENDINGS.find((e) => e.id === "zero_to_hero");
+        if (g.bossDodges >= 4) return ENDINGS.find((e) => e.id === "excel_god");
+        if (g.trades >= 15) return ENDINGS.find((e) => e.id === "fee_donor");
         if (finalEq >= 1500) return ENDINGS.find((e) => e.id === "toilet_buffett");
         if (finalEq >= 700) return ENDINGS.find((e) => e.id === "corp_card_king");
+        if (g.avgCount >= 2 && g.bossDodges >= 2) return ENDINGS.find((e) => e.id === "toilet_resident");
         if (g.bossDodges >= 3) return ENDINGS.find((e) => e.id === "excel_spy");
         if (g.avgCount >= 3) return ENDINGS.find((e) => e.id === "avg_master");
         if (finalEq < 120) return ENDINGS.find((e) => e.id === "han_river");
         if (g.trades === 0) return ENDINGS.find((e) => e.id === "zen_cash");
+        if (g.trades >= 5 && finalEq >= 120 && finalEq < 240) return ENDINGS.find((e) => e.id === "panic_seller");
         if (g.trades >= 10) return ENDINGS.find((e) => e.id === "scalping_maniac");
         if (g.minRoi <= -25 && finalRoi > 5) return ENDINGS.find((e) => e.id === "diamond_hands");
+        if (g.trades >= 1 && g.trades <= 2 && finalRoi > 0) return ENDINGS.find((e) => e.id === "lucky_potato");
         if (finalEq >= 310 && finalEq <= 480) return ENDINGS.find((e) => e.id === "gukbap_sage");
         if (finalEq >= 240 && finalEq < 310) return ENDINGS.find((e) => e.id === "forced_savings");
         return ENDINGS.find((e) => e.id === "rollercoaster");
@@ -1840,6 +2217,13 @@
         el("resEmoji").textContent = ending.emoji;
         el("resTitle").textContent = ending.title;
         el("resRoast").textContent = ending.roast;
+        const eraBox = el("resEraReveal");
+        if (g.scenario) {
+          eraBox.classList.remove("hidden");
+          eraBox.innerHTML = `📉 <strong>방금 버틴 실화 차트 정체:</strong> ${g.scenario.name}<br />💡 ${g.scenario.note}`;
+        } else {
+          eraBox.classList.add("hidden");
+        }
         el("resEquity").textContent = `${fmtMan(finalEq)} 원`;
         el("resRoi").textContent = `${finalRoi >= 0 ? "+" : ""}${finalRoi.toFixed(1)}%`;
         el("resRoi").style.color = finalRoi >= 0 ? "var(--up)" : "var(--down)";
@@ -1995,17 +2379,25 @@
           showToast(soundOn ? "효과음 켜짐" : "효과음 꺼짐");
         });
 
-        el("modeUnlimited").addEventListener("click", () => {
-          selectedMode = "unlimited";
-          el("modeUnlimited").classList.add("active");
-          el("modeDaily").classList.remove("active");
-        });
+        const setMode = (m) => {
+          selectedMode = m;
+          el("modeReal").classList.toggle("active", m === "real");
+          el("modeUnlimited").classList.toggle("active", m === "unlimited");
+          el("modeDaily").classList.toggle("active", m === "daily");
+        };
+        el("modeReal").addEventListener("click", () => setMode("real"));
+        el("modeUnlimited").addEventListener("click", () => setMode("unlimited"));
+        el("modeDaily").addEventListener("click", () => setMode("daily"));
 
-        el("modeDaily").addEventListener("click", () => {
-          selectedMode = "daily";
-          el("modeDaily").classList.add("active");
-          el("modeUnlimited").classList.remove("active");
+        el("togMA").addEventListener("click", () => {
+          showMA = !showMA;
+          el("togMA").classList.toggle("on", showMA);
         });
+        el("togBB").addEventListener("click", () => {
+          showBB = !showBB;
+          el("togBB").classList.toggle("on", showBB);
+        });
+        el("btnSkillLev3").addEventListener("click", actionSkillLev3);
 
         el("btnStart").addEventListener("click", startGame);
         el("btnRetry").addEventListener("click", () => {
