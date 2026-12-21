@@ -461,11 +461,17 @@
       .hud-val { font-size: 15.5px; }
       .footer-bar .kbd-help { display: none; }
     }
+
+    button, .act-btn, .pill-btn { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    .pill-btn.inv3.active { background: rgba(56, 189, 248, 0.22); border-color: #38bdf8; color: #7dd3fc; }
+    .pill-btn.daily.active { background: rgba(16, 185, 129, 0.22); border-color: #10b981; color: #6ee7b7; }
+    .calc-funnel-btn { display:block; width:100%; margin-top:8px; padding:9px 12px; border-radius:10px; background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.38); color:#7dd3fc; font-size:12.5px; font-weight:800; text-decoration:none; text-align:center; }
+    .calc-funnel-btn:hover { background:rgba(56,189,248,0.22); }
   </style>
+  <meta name="description" content="공포·탐욕·FOMC 속보를 60초 안에 판단해 존버를 이기는 재테크베이비 나스닥 60초 생존 챌린지(데일리 시드·TQQQ·SQQQ·이모지 공유)." />
+  <link rel="canonical" href="https://investingbaby.com/nasdaq-game/" />
   <script src="../monetize_config.js"></script>
   <link rel="stylesheet" href="../assets/ib_subcalc_theme.css" />
-  <meta name="description" content="공포·탐욕·금리·실적 이벤트를 60초 안에 판단해 살아남는 재테크베이비 나스닥 60초 생존 매매 챌린지 게임." />
-  <link rel="canonical" href="https://investingbaby.com/nasdaq-game/" />
 </head>
 <body>
   <div class="app">
@@ -480,6 +486,8 @@
       <div class="top-controls">
         <button type="button" class="pill-btn active" id="btnMode1x">1배 QQQM</button>
         <button type="button" class="pill-btn lev3" id="btnMode3x">3배 TQQQ</button>
+        <button type="button" class="pill-btn inv3" id="btnModeInv3x">-3배 SQQQ</button>
+        <button type="button" class="pill-btn daily active" id="btnDailyMode">📅 오늘의 챌린지</button>
         <button type="button" class="pill-btn active" id="btnDur60">60초</button>
         <button type="button" class="pill-btn" id="btnDur30">30초</button>
         <button type="button" class="pill-btn" id="btnMute" aria-label="효과음 전환">🔊 소리</button>
@@ -554,6 +562,7 @@
             <div class="res-item"><span>최대 콤보 / 승률</span><b id="resStats">3연승 · 75%</b></div>
           </div>
           <button type="button" class="primary-cta" id="btnRestart">한 판 더 도전하기</button>
+          <a class="calc-funnel-btn" id="resCalcLink" href="/leverage-decay/">🧮 내 매매 결과 맞춤 계산기 보기 →</a>
           <div class="sub-cta-row">
             <button type="button" class="ghost-cta" id="btnCopyResult">결과 카드 복사</button>
             <button type="button" class="ghost-cta" id="btnSwitchLev">3배 레버리지 도전</button>
@@ -584,9 +593,7 @@
     <footer class="footer-bar">
       <div class="kbd-help">단축키: <span class="kbd">B</span> 풀매수 <span class="kbd">H</span> 50% 매수 <span class="kbd">J</span> 50% 매도 <span class="kbd">S</span> 전량매도 <span class="kbd">Space</span> 일시정지</div>
       <div>※ 교육·체험용 가상 시뮬레이션 (한국 주식 색상 기준: 상승 빨강 / 하락 파랑)</div>
-    
-<p class="ib-legal-disclaimer" style="max-width:960px;margin:20px auto 16px;padding:10px 14px;border-radius:10px;font-size:11.5px;line-height:1.5;color:#64748b;text-align:center;">※ 본 페이지의 계산 결과·시뮬레이션 및 데이터는 투자 참고용이며 투자 권유가 아닙니다. 모든 투자 판단 및 금융·세무 의사결정의 책임은 본인에게 있습니다.</p>
-</footer>
+    </footer>
   </div>
 
   <div class="toast" id="toast">결과가 복사되었습니다!</div>
@@ -594,6 +601,35 @@
   <script>
     (function () {
       const INIT_CASH = 10000000;
+      const SALARY_DROP = 1000000;
+      const TAUNTS_BULL = [
+        '💬 개미댓글: "지금 안 타면 평생 벼락거지 ㅋㅋ"',
+        '💬 개미댓글: "풀매수 가즈아!! 나스닥은 신이야"',
+        '💬 개미댓글: "현금 들고 있는 흑우 없제?"'
+      ];
+      const TAUNTS_BEAR = [
+        '💬 개미댓글: "나스닥 끝났다 지금이라도 빼라 ㄷㄷ"',
+        '💬 개미댓글: "마진콜 온다… 구조대 안 옴"',
+        '💬 개미댓글: "SQQQ 숏으로 갈아탈 타이밍인가?"'
+      ];
+      function mulberry32(a){return function(){var t=a+=0x6D2B79F5;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};}
+      function todayKey(){var d=new Date();return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');}
+      let rng = Math.random;
+      let dailyMode = true;
+      let nextSalaryAt = 45;
+      let totalInjected = INIT_CASH;
+      let emojiLog = [];
+      function rand(){ return rng(); }
+      function resetRng(){
+        if (dailyMode){
+          const k = Number(todayKey()) + (state.leverage === -3 ? 333 : state.leverage * 17) + state.duration;
+          rng = mulberry32(k);
+        } else {
+          rng = Math.random;
+        }
+      }
+      function getStreak(){ try { return Number(localStorage.getItem('ib_game_streak') || 0); } catch(e){ return 0; } }
+      function setStreak(v){ try { localStorage.setItem('ib_game_streak', String(v)); } catch(e){} }
       const STORAGE_KEY = 'ib_ndx_60s_best_v1';
 
       const EVENTS = [
@@ -762,6 +798,10 @@
         state.combo = 0;
         state.maxCombo = 0;
         state.accumMs = 0;
+        nextSalaryAt = state.duration - 15;
+        totalInjected = INIT_CASH;
+        emojiLog = [];
+        resetRng();
         seedHistory();
 
         document.getElementById('startModal').classList.add('hidden');
@@ -845,7 +885,7 @@
           state.combo++;
           if (state.combo > state.maxCombo) state.maxCombo = state.combo;
           sfxWin();
-          spawnParticle(`익절 +${pnlPct.toFixed(1)}%`, '#6ee7b7');
+          spawnParticle(`익절 +${pnlPct.toFixed(1)}%`, '#6ee7b7'); emojiLog.push('🟢');
           const cb = document.getElementById('comboBadge');
           if (state.combo >= 2) {
             cb.textContent = `연속 익절 COMBO x${state.combo}`;
@@ -855,7 +895,7 @@
           state.combo = 0;
           document.getElementById('comboBadge').classList.remove('show');
           sfxLoss();
-          spawnParticle(`손절 ${pnlPct.toFixed(1)}%`, '#7dd3fc');
+          spawnParticle(`손절 ${pnlPct.toFixed(1)}%`, '#7dd3fc'); emojiLog.push('🔴');
         }
         updateHud();
       }
@@ -863,12 +903,15 @@
       function stepMarketTick() {
         state.tickCount++;
         // Trigger random breaking news every ~28-42 ticks
-        if (state.eventLeft <= 0 && state.tickCount > 10 && Math.random() < 0.055) {
-          const ev = EVENTS[Math.floor(Math.random() * EVENTS.length)];
+        if (state.eventLeft <= 0 && state.tickCount > 10 && rand() < 0.055) {
+          const ev = EVENTS[Math.floor(rand() * EVENTS.length)];
           state.activeEvent = ev;
           state.eventLeft = ev.ticks;
           updateNewsBar(ev.tag, ev.text, ev.type);
           sfxNews(ev.type === 'bull');
+          emojiLog.push(ev.type === 'bull' ? '⚡' : '💥');
+          const tPool = ev.type === 'bull' ? TAUNTS_BULL : TAUNTS_BEAR;
+          setTimeout(() => { if (state.running && !state.paused) showToast(tPool[Math.floor(Math.random() * tPool.length)]); }, 900);
           if (ev.type === 'bear' && state.leverage === 3 && state.shares > 0) {
             stageWrap.classList.remove('shake');
             void stageWrap.offsetWidth;
@@ -892,7 +935,7 @@
           }
         }
 
-        const rnd = (Math.random() + Math.random() + Math.random() - 1.5) * 1.15;
+        const rnd = (rand() + rand() + rand() - 1.5) * 1.15;
         const stepRet = (drift + rnd * vol) * state.leverage;
         state.price = Math.max(20, state.price * (1 + stepRet));
 
@@ -979,7 +1022,7 @@
         fgEl.className = fgCls;
         document.getElementById('hudRegime').textContent = maDiff < -1.5 ? '200MA 하회' : maDiff > 2 ? '과열 구간' : '추세 구간';
 
-        document.getElementById('tickerName').textContent = state.leverage === 3 ? 'TQQQ (3x)' : 'QQQM (1x)';
+        document.getElementById('tickerName').textContent = state.leverage === 3 ? 'TQQQ (+3x)' : state.leverage === -3 ? 'SQQQ (-3x)' : 'QQQM (1x)';
         document.getElementById('tickerPrice').textContent = '$' + state.price.toFixed(2);
         const tc = document.getElementById('tickerChg');
         tc.textContent = (benchPct >= 0 ? '+' : '') + benchPct.toFixed(2) + '%';
@@ -1155,6 +1198,23 @@
         rb.className = benchPct >= 0 ? 'up' : 'dn';
         document.getElementById('resStats').textContent = `${state.maxCombo}연속 익절 · 승률 ${winRate}%`;
         document.getElementById('btnSwitchLev').textContent = state.leverage === 1 ? '3배 TQQQ 도전' : '1배 QQQM 복귀';
+        const curSt = retPct >= benchPct ? getStreak() + 1 : 0;
+        setStreak(curSt);
+        const stEl = document.getElementById('resStats');
+        if (stEl) stEl.textContent += curSt > 0 ? ` · 🔥${curSt}연승` : '';
+        const cf = document.getElementById('resCalcLink');
+        if (cf) {
+          if (Math.abs(state.leverage) === 3) {
+            cf.href = '../leverage-decay/';
+            cf.textContent = '🧮 TQQQ·SQQQ 3배 변동성 끌림 계산해보기 →';
+          } else if (retPct < benchPct) {
+            cf.href = '../lump-vs-dca/';
+            cf.textContent = '🧮 존버(거치식) vs 적립식 실제 수익 비교하기 →';
+          } else {
+            cf.href = '../capital-gains-tax/';
+            cf.textContent = '🧮 이 수익률이면 해외주식 양도세 얼마일까? →';
+          }
+        }
         document.getElementById('resultModal').classList.remove('hidden');
       }
 
@@ -1168,6 +1228,14 @@
           while (state.accumMs >= 165) {
             state.accumMs -= 165;
             stepMarketTick();
+          }
+          if (nextSalaryAt > 0 && state.timeLeft <= nextSalaryAt) {
+            state.cash += SALARY_DROP;
+            totalInjected += SALARY_DROP;
+            nextSalaryAt -= 15;
+            showToast('💸 월급날! 추가 시드 +100만 원 지급!');
+            spawnParticle('+100만 월급!', '#38bdf8');
+            emojiLog.push('💸');
           }
           if (state.timeLeft <= 0) {
             state.timeLeft = 0;
@@ -1194,8 +1262,11 @@
         const t = document.getElementById('resTitle').textContent;
         const r = document.getElementById('resReturn').textContent;
         const b = document.getElementById('resBench').textContent;
-        const mode = state.leverage === 3 ? '3배 TQQQ' : '1배 QQQM';
-        const txt = `[재테크베이비 나스닥 ${state.duration}초 생존 챌린지]\n모드: ${mode} | 등급: ${g} (${t})\n내 수익률: ${r} vs 단순 존버: ${b}\n👉 investingbaby.com`;
+        const mode = state.leverage === 3 ? '3배 TQQQ' : state.leverage === -3 ? '-3배 SQQQ' : '1배 QQQM';
+        const tagDay = dailyMode ? `#${todayKey().slice(4)} 오늘의챌린지` : '연습모드';
+        const grid = (emojiLog.length ? emojiLog.slice(0, 10).join('') : '🧊존버');
+        const stNum = getStreak();
+        const txt = `📈 재테크베이비 나스닥 ${state.duration}초 (${tagDay})\n${grid}\n모드: ${mode} | 등급: ${g} (${t})${stNum > 0 ? ' · 🔥' + stNum + '연승' : ''}\n내 수익률: ${r} vs 단순 존버: ${b}\n👉 https://investingbaby.com/nasdaq-game/`;
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(txt).then(() => showToast('결과 카드 텍스트가 복사되었습니다!')).catch(() => fallbackCopy(txt));
         } else {
@@ -1231,15 +1302,33 @@
       document.getElementById('btnMode1x').addEventListener('click', function () {
         state.leverage = 1;
         this.classList.add('active');
-        document.getElementById('btnMode3x').classList.remove('active');
+        document.getElementById('btnMode3x').classList.remove('active'); document.getElementById('btnModeInv3x').classList.remove('active');
         if (state.running) startGame();
         else { seedHistory(); updateHud(); drawChart(); }
+      });
+
+      document.getElementById('btnModeInv3x').addEventListener('click', function () {
+        state.leverage = -3;
+        this.classList.add('active');
+        document.getElementById('btnMode1x').classList.remove('active'); document.getElementById('btnModeInv3x').classList.remove('active');
+        document.getElementById('btnMode3x').classList.remove('active'); document.getElementById('btnModeInv3x').classList.remove('active');
+        if (state.running) startGame();
+        else { resetRng(); seedHistory(); updateHud(); drawChart(); }
+      });
+
+      document.getElementById('btnDailyMode').addEventListener('click', function () {
+        dailyMode = !dailyMode;
+        this.classList.toggle('active', dailyMode);
+        this.textContent = dailyMode ? '📅 오늘의 챌린지' : '🎲 무제한 연습';
+        showToast(dailyMode ? '오늘의 공통 차트 시드 활성화!' : '무제한 랜덤 연습 모드 활성화!');
+        if (state.running) startGame();
+        else { resetRng(); seedHistory(); updateHud(); drawChart(); }
       });
 
       document.getElementById('btnMode3x').addEventListener('click', function () {
         state.leverage = 3;
         this.classList.add('active');
-        document.getElementById('btnMode1x').classList.remove('active');
+        document.getElementById('btnMode1x').classList.remove('active'); document.getElementById('btnModeInv3x').classList.remove('active');
         if (state.running) startGame();
         else { seedHistory(); updateHud(); drawChart(); }
       });
@@ -1286,5 +1375,7 @@
       });
     })();
   </script>
+
+<p class="ib-legal-disclaimer" style="max-width:960px;margin:14px auto 18px;padding:10px 14px;border-radius:10px;font-size:11.5px;line-height:1.5;color:#64748b;text-align:center;">※ 본 게임은 교육·체험용 가상 시뮬레이션이며 투자 권유가 아닙니다. 모든 투자 판단의 책임은 본인에게 있습니다.</p>
 </body>
 </html>
