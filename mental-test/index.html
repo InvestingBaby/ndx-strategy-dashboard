@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>내 미국주식 투자 성향·멘탈 강도 60초 진단 테스트 | 재테크베이비</title>
+  <meta name="description" content="로그인 없이 8문항 60초 만에 확인하는 내 미국주식 투자 성향과 멘탈 강도 점수. 6가지 서학개미 유형 결과 카드(800×800 PNG) 저장과 맞춤 계산기까지 무료로 확인하세요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="내 미국주식 투자 성향·멘탈 강도 60초 진단 테스트" />
+  <meta property="og:description" content="나스닥 -5% 급락에 나는 어떤 타입? 8문항으로 멘탈 강도 점수와 6가지 유형 결과 카드를 바로 받아보세요." />
+  <meta property="og:url" content="https://investingbaby.com/mental-test/" />
+  <meta property="og:site_name" content="재테크베이비" />
+  <link rel="canonical" href="https://investingbaby.com/mental-test/" />
+
+  <!-- GA4 (G-LLL58NH3H5) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LLL58NH3H5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-LLL58NH3H5', {
+      content_group: 'interactive_tool',
+      tool_id: 'mental-test'
+    });
+  </script>
+
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-2: #f0f4fa;
+      --text: #111827;
+      --text-sub: #4b5563;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --danger: #dc2626;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --radius: 18px;
+      --radius-sm: 12px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f8fafc;
+      --text-sub: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #263244;
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --accent-border: rgba(59, 130, 246, 0.35);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.14);
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.14);
+      --danger: #ef4444;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      line-height: 1.55;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: 16px 16px 40px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .theme-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Card Container */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 18px;
+      box-shadow: var(--shadow);
+      animation: fadeUp 0.24s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Intro Screen */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 24px;
+      line-height: 1.3;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      word-break: keep-all;
+    }
+
+    .lead {
+      margin: 0 0 18px;
+      font-size: 14.5px;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .feature-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .feature-num {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    .feature-label {
+      font-size: 11.5px;
+      color: var(--text-sub);
+      font-weight: 600;
+      word-break: keep-all;
+    }
+
+    .privacy-pill {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 11px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--success-soft);
+      color: var(--success);
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 18px;
+      word-break: keep-all;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      width: 100%;
+      min-height: 52px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.95;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.985);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      min-height: 46px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.985);
+    }
+
+    /* Quiz Screen */
+    .progress-wrap {
+      margin-bottom: 16px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2563eb, #6366f1);
+      transition: width 0.25s ease;
+    }
+
+    .q-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .q-title {
+      margin: 0 0 8px;
+      font-size: 19px;
+      line-height: 1.38;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+      word-break: keep-all;
+    }
+
+    .q-context {
+      margin: 0 0 16px;
+      font-size: 13.5px;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      min-height: 56px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.45;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      word-break: keep-all;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .option-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .option-btn:active {
+      transform: scale(0.99);
+    }
+
+    .option-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .opt-key {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .quiz-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .back-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 4px;
+      cursor: pointer;
+    }
+
+    .back-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* Result Screen */
+    .result-hero {
+      text-align: center;
+      padding: 18px 14px;
+      border-radius: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .result-emoji {
+      font-size: 42px;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .result-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .result-title {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      word-break: keep-all;
+    }
+
+    .result-sub {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+
+    .score-pill-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .score-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+    }
+
+    .score-pill-label {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .score-pill-val {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+    }
+
+    /* Metrics Bars */
+    .section-block {
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      margin: 0 0 10px;
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .metric-row {
+      margin-bottom: 10px;
+    }
+
+    .metric-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .metric-bar {
+      width: 100%;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+
+    .metric-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2563eb, #6366f1);
+      transition: width 0.4s ease;
+    }
+
+    .insight-box {
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--text-sub);
+      word-break: keep-all;
+      margin-bottom: 10px;
+    }
+
+    .insight-box strong {
+      color: var(--text);
+    }
+
+    .warn-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--warn-soft);
+      border: 1px solid rgba(217, 119, 6, 0.25);
+      color: var(--text);
+      font-size: 13px;
+      word-break: keep-all;
+    }
+
+    /* Canvas Preview */
+    .canvas-wrap {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      margin-bottom: 10px;
+    }
+
+    #shareCanvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+    }
+
+    .share-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+      margin-bottom: 16px;
+    }
+
+    /* Recommended Calculators */
+    .calc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .calc-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .calc-card:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .calc-card:active {
+      transform: scale(0.99);
+    }
+
+    .calc-meta {
+      min-width: 0;
+    }
+
+    .calc-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+
+    .calc-name {
+      font-size: 14.5px;
+      font-weight: 800;
+      margin-bottom: 2px;
+      word-break: keep-all;
+    }
+
+    .calc-desc {
+      font-size: 12.5px;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+
+    .calc-arrow {
+      flex-shrink: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 18px;
+      padding: 0 4px;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      word-break: keep-all;
+    }
+
+    .footer a {
+      color: var(--text-sub);
+      text-decoration: underline;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      background: #111827;
+      color: #ffffff;
+      padding: 11px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 999;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    html[data-theme="dark"] .toast {
+      background: #f8fafc;
+      color: #0f172a;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 390px) {
+      .app-shell {
+        padding: 12px 12px 32px;
+      }
+      .card {
+        padding: 18px 14px;
+      }
+      h1 {
+        font-size: 21.5px;
+      }
+      .q-title {
+        font-size: 17.5px;
+      }
+      .result-title {
+        font-size: 20px;
+      }
+    }
+  </style>
+  <script src="../monetize_config.js"></script>
+  <link rel="stylesheet" href="../assets/ib_subcalc_theme.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand-link" href="/?utm_source=investingbaby&utm_medium=internal_tool&utm_campaign=mental_test_header">
+        <span class="brand-badge">IB</span>
+        <span>재테크베이비</span>
+      </a>
+      <button type="button" id="themeToggle" class="theme-btn" aria-label="다크 라이트 모드 전환">
+        <span id="themeIcon">🌙</span>
+        <span id="themeText">다크 모드</span>
+      </button>
+    </header>
+
+    <!-- Intro Screen -->
+    <main id="introScreen" class="card">
+      <div class="eyebrow">⚡ 60초 미국주식 멘탈 진단</div>
+      <h1>내 미국주식 투자 성향·<br />멘탈 강도는 몇 점일까?</h1>
+      <p class="lead">
+        나스닥 -5% 급락, 환율 급등, FOMC 변동성까지.<br />
+        실전 8가지 상황으로 내 멘탈 강도 점수와 6가지 서학개미 유형을 진단합니다.
+      </p>
+
+      <div class="feature-grid">
+        <div class="feature-box">
+          <div class="feature-num">8문항</div>
+          <div class="feature-label">실전 상황 선택</div>
+        </div>
+        <div class="feature-box">
+          <div class="feature-num">6유형</div>
+          <div class="feature-label">멘탈·성향 분석</div>
+        </div>
+        <div class="feature-box">
+          <div class="feature-num">800px</div>
+          <div class="feature-label">결과 카드 PNG</div>
+        </div>
+      </div>
+
+      <div class="privacy-pill">
+        <span>🔒</span>
+        <span>로그인 없음 · 개인 자산 입력 없음 · 모든 진단은 브라우저 안에서만 처리됩니다.</span>
+      </div>
+
+      <button type="button" id="startBtn" class="btn-primary">
+        <span>60초 진단 시작하기</span>
+        <span>→</span>
+      </button>
+    </main>
+
+    <!-- Quiz Screen -->
+    <section id="quizScreen" class="card hidden" aria-live="polite">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="progressStep">문항 1 / 8</span>
+          <span id="progressPct">13%</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div id="qTag" class="q-tag">상황 1</div>
+      <h2 id="qTitle" class="q-title"></h2>
+      <p id="qContext" class="q-context"></p>
+
+      <div id="optionsList" class="options-list"></div>
+
+      <div class="quiz-nav">
+        <button type="button" id="prevBtn" class="back-btn">← 이전 문항</button>
+        <span id="timerHint" style="font-size:12px; color:var(--muted); font-weight:600;">예상 소요 60초</span>
+      </div>
+    </section>
+
+    <!-- Result Screen -->
+    <section id="resultScreen" class="card hidden" aria-live="polite">
+      <div class="result-hero">
+        <div id="resEmoji" class="result-emoji">🛡️</div>
+        <div id="resBadge" class="result-badge">멘탈 등급 A · 상위권 규율</div>
+        <h2 id="resTitle" class="result-title"></h2>
+        <p id="resSub" class="result-sub"></p>
+
+        <div class="score-pill-row">
+          <div class="score-pill">
+            <div class="score-pill-label">멘탈 강도 점수</div>
+            <div id="resMentalScore" class="score-pill-val">82점</div>
+          </div>
+          <div class="score-pill">
+            <div class="score-pill-label">변동성 선호도</div>
+            <div id="resRiskScore" class="score-pill-val">68점</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h3 class="section-title">3대 투자 지표 분석</h3>
+        <div class="metric-row">
+          <div class="metric-head"><span>멘탈 강도 (급락 내성)</span><span id="mVal1">0점</span></div>
+          <div class="metric-bar"><div id="mBar1" class="metric-fill"></div></div>
+        </div>
+        <div class="metric-row">
+          <div class="metric-head"><span>공격성 (변동성 선호)</span><span id="mVal2">0점</span></div>
+          <div class="metric-bar"><div id="mBar2" class="metric-fill"></div></div>
+        </div>
+        <div class="metric-row">
+          <div class="metric-head"><span>전략 규율 (규칙·절세)</span><span id="mVal3">0점</span></div>
+          <div class="metric-bar"><div id="mBar3" class="metric-fill"></div></div>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <div id="resSummary" class="insight-box"></div>
+        <div id="resWarning" class="warn-box"></div>
+      </div>
+
+      <div class="section-block">
+        <h3 class="section-title">공유용 800×800 결과 카드</h3>
+        <div class="canvas-wrap">
+          <canvas id="shareCanvas" width="800" height="800" aria-label="미국주식 투자 성향 진단 결과 카드"></canvas>
+        </div>
+        <button type="button" id="downloadPngBtn" class="btn-primary">
+          <span>📥</span>
+          <span>800×800 결과 카드 PNG 저장</span>
+        </button>
+        <div class="share-actions">
+          <button type="button" id="copyTextBtn" class="btn-secondary">📋 요약 텍스트 복사</button>
+          <button type="button" id="copyLinkBtn" class="btn-secondary">🔗 테스트 링크 복사</button>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h3 class="section-title">내 유형 맞춤 필수 계산기 2종</h3>
+        <div id="calcList" class="calc-list"></div>
+      </div>
+
+      <button type="button" id="retryBtn" class="btn-secondary">↻ 다시 진단하기</button>
+    </section>
+
+    <footer class="footer">
+      본 테스트는 투자 성향 참고용이며 특정 종목·ETF 매수/매도 권유가 아닙니다.<br />
+      <a href="/calculators/?utm_source=investingbaby&utm_medium=internal_tool&utm_campaign=mental_test_footer">전체 계산기 보기</a> · © InvestingBaby
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Safe GA4 event dispatcher + local QA log
+      window.__IB_GA4_LOG__ = [];
+      function trackEvent(eventName, params) {
+        var payload = Object.assign({
+          tool_id: 'mental-test',
+          content_group: 'interactive_tool'
+        }, params || {});
+        window.__IB_GA4_LOG__.push({ event: eventName, params: payload, ts: Date.now() });
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', eventName, payload);
+        }
+      }
+
+      // Theme management (Dark / Light)
+      var htmlEl = document.documentElement;
+      var themeToggle = document.getElementById('themeToggle');
+      var themeIcon = document.getElementById('themeIcon');
+      var themeText = document.getElementById('themeText');
+
+      function applyTheme(theme) {
+        htmlEl.setAttribute('data-theme', theme);
+        themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
+        themeText.textContent = theme === 'dark' ? '라이트 모드' : '다크 모드';
+        try { localStorage.setItem('ib_mental_theme', theme); } catch (e) {}
+        if (currentResult) {
+          drawResultCard(currentResult);
+        }
+      }
+
+      (function initTheme() {
+        var saved = null;
+        try { saved = localStorage.getItem('ib_mental_theme'); } catch (e) {}
+        if (saved === 'dark' || saved === 'light') {
+          applyTheme(saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          applyTheme('dark');
+        } else {
+          applyTheme('light');
+        }
+      })();
+
+      themeToggle.addEventListener('click', function () {
+        var next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+      });
+
+      // Toast helper
+      var toastEl = document.getElementById('toast');
+      var toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('show');
+        }, 2400);
+      }
+
+      // 8 Situational Questions
+      // Scores per option: m (mental 0..12.5), r (risk 0..12.5), d (discipline 0..12.5)
+      var QUESTIONS = [
+        {
+          tag: '상황 1 · 급락장 대응',
+          title: '아침에 눈을 떴더니 나스닥100이 하루 만에 -4.8% 급락했습니다.',
+          context: '보유 계좌가 하룻밤 사이 수백만 원 파란불로 바뀐 순간, 가장 먼저 하는 행동은?',
+          options: [
+            { label: '정해진 적립일이 아니면 앱을 닫고 평소처럼 출근한다.', m: 12, r: 7, d: 12 },
+            { label: '현금 비중을 확인하고 미리 정해둔 분할 매수 구간인지 체크한다.', m: 11, r: 9, d: 12 },
+            { label: '유튜브·커뮤니티 속보를 1시간 이상 뒤지며 악재 원인을 찾는다.', m: 6, r: 6, d: 6 },
+            { label: '더 떨어질 것 같아 일단 절반 이상 매도 버튼을 누른다.', m: 2, r: 2, d: 3 }
+          ]
+        },
+        {
+          tag: '상황 2 · 장기 조정 구간',
+          title: '내 미국주식 계좌가 고점 대비 -22% 구간에 4개월째 머물러 있습니다.',
+          context: '주변에서는 "예금 넣을 걸 그랬다"는 말이 나오기 시작합니다.',
+          options: [
+            { label: '지수·우량주라면 세일 구간으로 보고 월 적립을 그대로 유지한다.', m: 12, r: 8, d: 12 },
+            { label: '배당금이 들어오는 종목 비중을 늘려 심리적 버팀목을 만든다.', m: 10, r: 4, d: 10 },
+            { label: '본전만 오면 바로 탈출하겠다고 다짐하며 매일 계좌를 열어본다.', m: 4, r: 5, d: 4 },
+            { label: '스트레스가 너무 커서 손절 후 예·적금으로 전액 옮긴다.', m: 2, r: 1, d: 3 }
+          ]
+        },
+        {
+          tag: '상황 3 · 레버리지 유혹',
+          title: '최근 3개월간 AI 반도체 3배 레버리지 ETF가 +75% 급등했습니다.',
+          context: '동료가 수익 인증을 올리며 "지금이라도 타야 한다"고 말합니다.',
+          options: [
+            { label: '음의 복리와 변동성을 알기에 내 원래 포트폴리오 원칙만 지킨다.', m: 12, r: 5, d: 12 },
+            { label: '전체 자산의 5~10% 이내 소액으로만 규칙을 정해 접근한다.', m: 9, r: 10, d: 9 },
+            { label: '일단 들어가 보고 떨어지면 그때 대응하자며 꽤 큰 비중을 싣는다.', m: 4, r: 12, d: 3 },
+            { label: '부럽지만 변동성이 무서워 아예 쳐다보지 않는다.', m: 8, r: 2, d: 8 }
+          ]
+        },
+        {
+          tag: '상황 4 · 환율 변동성',
+          title: '원/달러 환율이 1,450원을 돌파한 날, 정기 매수일이 돌아왔습니다.',
+          context: '"환율 고점에 사면 손해 아닌가?"라는 고민이 스칩니다.',
+          options: [
+            { label: '환율 예측은 불가능하므로 원화 기준 정액 적립을 기계적으로 실행한다.', m: 12, r: 7, d: 12 },
+            { label: '국내상장 환헤지(H) ETF나 분할 환전으로 환율 리스크를 나눠 대응한다.', m: 10, r: 5, d: 11 },
+            { label: '환율이 1,350원 밑으로 내려올 때까지 매수를 무기한 미룬다.', m: 6, r: 4, d: 5 },
+            { label: '환율이 더 오를까 봐 불안해서 예정보다 한 번에 몰아 환전한다.', m: 4, r: 9, d: 4 }
+          ]
+        },
+        {
+          tag: '상황 5 · 실적 발표 & 급등락',
+          title: '보유 중인 핵심 빅테크 종목이 내일 새벽 실적 발표를 앞두고 있습니다.',
+          context: '장 마감 후 ±10% 이상 급등락이 예상되는 밤, 나의 선택은?',
+          options: [
+            { label: '실적 발표는 장기 여정의 한 분기일 뿐, 알람 없이 푹 잔다.', m: 12, r: 8, d: 11 },
+            { label: '발표 직전 비중이 과도하지 않은지 확인하고 리밸런싱 기준만 점검한다.', m: 11, r: 6, d: 12 },
+            { label: '새벽 5시까지 실시간 호가창과 컨퍼런스콜 요약을 지켜본다.', m: 5, r: 10, d: 5 },
+            { label: '실적 쇼크가 두려워 발표 직전 전량 매도하고 결과를 본 뒤 다시 고민한다.', m: 3, r: 3, d: 4 }
+          ]
+        },
+        {
+          tag: '상황 6 · 배당 vs 성장 선택',
+          title: '여윳돈 1,000만 원을 5년 이상 묶어둘 수 있다면 가장 마음이 편한 조합은?',
+          context: '수익률과 심리적 안정감 사이의 나의 진짜 기준을 고르세요.',
+          options: [
+            { label: 'S&P500·나스닥100 핵심 지수 ETF 중심의 장기 적립', m: 11, r: 8, d: 11 },
+            { label: 'SCHD 등 배당성장 ETF + 채권·현금으로 매달 현금흐름 확보', m: 11, r: 3, d: 11 },
+            { label: 'AI·반도체·빅테크 집중 투자로 시장 평균 초과 수익 노리기', m: 8, r: 12, d: 7 },
+            { label: '원금 손실이 거의 없는 예금·단기채 70% + 지수 ETF 30%', m: 6, r: 2, d: 9 }
+          ]
+        },
+        {
+          tag: '상황 7 · 연말 세금·계좌 관리',
+          title: '12월 중순, 올해 미국주식 확정 수익이 320만 원을 넘었습니다.',
+          context: '연간 양도세 비과세 한도(250만 원)와 절세 계좌가 떠오릅니다.',
+          options: [
+            { label: '손실 종목 손익통산과 ISA·연금저축 한도를 미리 계산해 실행한다.', m: 12, r: 6, d: 13 },
+            { label: '250만 원 공제 기준을 알고 있어 연말 전에 한 번은 꼭 점검한다.', m: 9, r: 7, d: 10 },
+            { label: '세금은 내년 5월 신고 때 알아서 내면 되지 싶어 신경 쓰지 않는다.', m: 7, r: 9, d: 4 },
+            { label: '세금 계산이 복잡해 아예 매도 자체를 미루거나 방치한다.', m: 5, r: 4, d: 3 }
+          ]
+        },
+        {
+          tag: '상황 8 · 수익 실현 유혹',
+          title: '매수한 지 6개월 만에 +35% 수익이 난 종목이 생겼습니다.',
+          context: '"수익 줄 때 챙겨야 하나, 더 가져가야 하나?" 결정의 순간입니다.',
+          options: [
+            { label: '목표 비중을 초과한 만큼만 일부 리밸런싱하고 핵심 물량은 보유한다.', m: 12, r: 7, d: 13 },
+            { label: '기업 펀더멘털이 훼손되지 않았다면 5년 이상 그대로 끌고 간다.', m: 11, r: 10, d: 10 },
+            { label: '불안해서 전량 익절한 뒤, 더 오르면 배가 아파 다시 고점에 들어간다.', m: 3, r: 9, d: 3 },
+            { label: '수익이 난 것만으로도 감사해 전량 매도하고 안전자산으로 옮긴다.', m: 6, r: 2, d: 7 }
+          ]
+        }
+      ];
+
+      // 6 Investor Archetypes
+      var ARCHETYPES = {
+        'iron-ndx': {
+          id: 'iron-ndx',
+          emoji: '🦅',
+          title: '강철 멘탈 나스닥 사령관',
+          subtitle: '폭락장에서도 자동 적립을 멈추지 않는 장기 우상향 전략가',
+          accent: '#2563eb',
+          accent2: '#4f46e5',
+          summary: '강한 변동성 내성과 높은 성장 추구 성향을 동시에 갖췄습니다. 단기 급락을 소음이 아닌 매수 기회로 해석하는 상위권 멘탈입니다.',
+          warning: '주의할 점: 멘탈 자신감이 과해져 3배 레버리지나 단일 종목 비중이 커지면 회복 기간이 예상보다 길어질 수 있습니다. 최대 낙폭(MDD) 한도를 미리 수치로 정해두세요.',
+          rule: '핵심 생존 규칙: 레버리지 상한 15% 고정 · 하락장 분할 적립 유지',
+          calcs: [
+            {
+              badge: '추천 1 · 리스크 점검',
+              name: '폭락장 회복기간 시뮬레이터',
+              desc: '나스닥·레버리지 -30%~-50% 구간 회복 기간을 미리 계산해 보세요.',
+              path: '/crash-test/'
+            },
+            {
+              badge: '추천 2 · 보수 절감',
+              name: 'QQQ vs QQQM vs 국내 나스닥100 비교',
+              desc: '장기 보유 시 총보수·환율·세금 차이를 한눈에 비교합니다.',
+              path: '/etf-compare/'
+            }
+          ]
+        },
+        'dividend-fortress': {
+          id: 'dividend-fortress',
+          emoji: '🏰',
+          title: '흔들리지 않는 배당 요새',
+          subtitle: '현금흐름과 복리 재투자로 시장 소음을 차단하는 안정형',
+          accent: '#059669',
+          accent2: '#0d9488',
+          summary: '급락장에도 흔들리지 않는 단단한 멘탈과 보수적 규율을 지녔습니다. 배당금과 절세 계좌를 결합해 오래 살아남는 데 최적화되어 있습니다.',
+          warning: '주의할 점: 배당에만 집중하면 강세장 성장 기회비용이 생길 수 있고, 연 2,000만 원(세전) 금융소득 종합과세 구간을 미리 점검해야 합니다.',
+          rule: '핵심 생존 규칙: ISA·연금저축 우선 활용 · 배당+지수 7:3 균형',
+          calcs: [
+            {
+              badge: '추천 1 · 현금흐름',
+              name: 'SCHD 배당금·DRIP 복리 시뮬레이터',
+              desc: '배당 재투자와 세후 월 현금흐름 변화를 연도별로 확인하세요.',
+              path: '/dividend-calc/schd/'
+            },
+            {
+              badge: '추천 2 · 절세 순서',
+              name: 'ISA·연금저축·직투 절세 계좌 우선순위',
+              desc: '세금을 가장 적게 내는 계좌 배치 순서를 30초 만에 확인합니다.',
+              path: '/tax-account-order/'
+            }
+          ]
+        },
+        'balanced-architect': {
+          id: 'balanced-architect',
+          emoji: '🧭',
+          title: '냉철한 자산배분 설계자',
+          subtitle: '지수 적립·환율·세금을 숫자로 관리하는 정석 투자자',
+          accent: '#4f46e5',
+          accent2: '#2563eb',
+          summary: '감정보다 규칙과 숫자를 신뢰하는 가장 이상적인 장기 투자형입니다. 리밸런싱과 연말 세금 점검을 통해 복리 누수를 최소화합니다.',
+          warning: '주의할 점: 완벽한 진입 타이밍이나 환율 저점을 기다리다 현금 대기 기간이 길어지면 오히려 기대 수익률이 낮아질 수 있습니다.',
+          rule: '핵심 생존 규칙: 매월 정액 적립 자동화 · 연 2회 리밸런싱',
+          calcs: [
+            {
+              badge: '추천 1 · 실질 수익',
+              name: '미국주식 환율 반영 실질 수익률 계산기',
+              desc: '주가 수익과 환차익·환차손을 합산한 진짜 원화 수익률을 확인하세요.',
+              path: '/us-stock-fx-return/'
+            },
+            {
+              badge: '추천 2 · 절세 체크',
+              name: '미국주식 양도소득세 250만 원 공제 계산기',
+              desc: '손익통산과 확정 세액을 연말 전에 미리 시뮬레이션하세요.',
+              path: '/capital-gains-tax/'
+            }
+          ]
+        },
+        'fomo-surfer': {
+          id: 'fomo-surfer',
+          emoji: '🌊',
+          title: '불타는 FOMO 레버리지 서퍼',
+          subtitle: '급등 테마에 빠르게 올라타지만 급락장 심박수가 치솟는 타입',
+          accent: '#ea580c',
+          accent2: '#dc2626',
+          summary: '기회를 포착하는 감각과 행동력이 뛰어나지만, 상승장 추격 매수와 하락장 공포 매도 사이에서 변동성 피로가 쌓이기 쉬운 유형입니다.',
+          warning: '주의할 점: 레버리지·테마주 비중이 높을수록 횡보장 음의 복리와 고점 매수 리스크가 커집니다. 코어 지수 자산 60% 이상을 분리해 두세요.',
+          rule: '핵심 생존 규칙: 코어 ETF 60% 분리 · 추격 매수 24시간 쿨타임',
+          calcs: [
+            {
+              badge: '추천 1 · 멘탈 방어',
+              name: '폭락장 회복기간·MDD 시뮬레이터',
+              desc: '내 포트폴리오가 -40% 맞았을 때 원금 회복에 걸리는 시간을 확인하세요.',
+              path: '/crash-test/'
+            },
+            {
+              badge: '추천 2 · 장기 검증',
+              name: '그때 샀더라면? 장기 보유 비교 계산기',
+              desc: '잦은 매매 대신 우량 지수·빅테크를 꾸준히 들었을 때 결과를 비교합니다.',
+              path: '/if-bought-stock/'
+            }
+          ]
+        },
+        'news-radar': {
+          id: 'news-radar',
+          emoji: '📡',
+          title: '새벽 3시 뉴스 레이더',
+          subtitle: 'FOMC·CPI·실적 속보를 챙기며 신중히 고민하는 정보 탐색형',
+          accent: '#7c3aed',
+          accent2: '#2563eb',
+          summary: '시장을 공부하려는 열정이 크고 위험 신호에 민감합니다. 다만 뉴스 빈도가 잦아질수록 불필요한 매매 횟수가 늘어날 수 있습니다.',
+          warning: '주의할 점: 단기 속보를 매일 챙길수록 계좌 확인 횟수와 매매 수수료·양도세 부담이 커집니다. 분기별 13F·실적 중심의 저빈도 루틴으로 전환해 보세요.',
+          rule: '핵심 생존 규칙: 평일 장중 시세 확인 1회 제한 · 분기 리밸런싱',
+          calcs: [
+            {
+              badge: '추천 1 · 스마트 머니',
+              name: '월가 거장 13F 포트폴리오 추적',
+              desc: '단기 뉴스 대신 분기별 기관 거장들의 실제 매수·매도 흐름을 확인하세요.',
+              path: '/guru-portfolio/'
+            },
+            {
+              badge: '추천 2 · 세금 관리',
+              name: '미국주식 양도소득세 계산기',
+              desc: '잦은 매매로 쌓인 실현 수익의 예상 세금과 공제 한도를 점검하세요.',
+              path: '/capital-gains-tax/'
+            }
+          ]
+        },
+        'glass-shield': {
+          id: 'glass-shield',
+          emoji: '🛡️',
+          title: '유리 멘탈 원금 수호자',
+          subtitle: '파란불 -5%에도 밤잠이 설쳐 안전장치가 꼭 필요한 신중형',
+          accent: '#0284c7',
+          accent2: '#059669',
+          summary: '손실 회피 성향이 강해 무리한 투자를 피하는 장점이 있습니다. 처음부터 큰 비중을 싣기보다 절세 계좌에서 소액 자동 적립으로 내성을 키우는 전략이 맞습니다.',
+          warning: '주의할 점: 현금·예금에만 머물면 인플레이션으로 실질 구매력이 줄어듭니다. 감당 가능한 월 적립액부터 작게 시작해 계좌 변동에 익숙해지세요.',
+          rule: '핵심 생존 규칙: 비상금 6개월 확보 후 월 실수령액 15% 소액 적립',
+          calcs: [
+            {
+              badge: '추천 1 · 안전 시작',
+              name: 'ISA·연금저축 절세 계좌 우선순위 진단',
+              desc: '세제 혜택을 먼저 챙기며 안전하게 투자를 시작하는 순서를 확인하세요.',
+              path: '/tax-account-order/'
+            },
+            {
+              badge: '추천 2 · 여력 계산',
+              name: '2026 연봉 실수령액 계산기',
+              desc: '내 월 실수령액 기준으로 부담 없는 월 적립 가능 금액을 계산하세요.',
+              path: '/salary-net-2026/'
+            }
+          ]
+        }
+      };
+
+      // State
+      var currentIdx = 0;
+      var answers = new Array(QUESTIONS.length).fill(null);
+      var startTs = 0;
+      var currentResult = null;
+
+      // DOM refs
+      var introScreen = document.getElementById('introScreen');
+      var quizScreen = document.getElementById('quizScreen');
+      var resultScreen = document.getElementById('resultScreen');
+      var startBtn = document.getElementById('startBtn');
+      var prevBtn = document.getElementById('prevBtn');
+      var retryBtn = document.getElementById('retryBtn');
+      var downloadPngBtn = document.getElementById('downloadPngBtn');
+      var copyTextBtn = document.getElementById('copyTextBtn');
+      var copyLinkBtn = document.getElementById('copyLinkBtn');
+
+      var progressStep = document.getElementById('progressStep');
+      var progressPct = document.getElementById('progressPct');
+      var progressFill = document.getElementById('progressFill');
+      var qTag = document.getElementById('qTag');
+      var qTitle = document.getElementById('qTitle');
+      var qContext = document.getElementById('qContext');
+      var optionsList = document.getElementById('optionsList');
+
+      function showScreen(screenEl) {
+        introScreen.classList.add('hidden');
+        quizScreen.classList.add('hidden');
+        resultScreen.classList.add('hidden');
+        screenEl.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function renderQuestion() {
+        var q = QUESTIONS[currentIdx];
+        var stepNum = currentIdx + 1;
+        var pct = Math.round((stepNum / QUESTIONS.length) * 100);
+        progressStep.textContent = '문항 ' + stepNum + ' / ' + QUESTIONS.length;
+        progressPct.textContent = pct + '%';
+        progressFill.style.width = pct + '%';
+        qTag.textContent = q.tag;
+        qTitle.textContent = q.title;
+        qContext.textContent = q.context;
+        prevBtn.disabled = currentIdx === 0;
+
+        optionsList.innerHTML = '';
+        var keys = ['A', 'B', 'C', 'D'];
+        q.options.forEach(function (opt, idx) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-btn' + (answers[currentIdx] === idx ? ' selected' : '');
+          btn.innerHTML = '<span class="opt-key">' + keys[idx] + '</span><span>' + opt.label + '</span>';
+          btn.addEventListener('click', function () {
+            answers[currentIdx] = idx;
+            if (currentIdx < QUESTIONS.length - 1) {
+              currentIdx += 1;
+              renderQuestion();
+            } else {
+              finishQuiz();
+            }
+          });
+          optionsList.appendChild(btn);
+        });
+      }
+
+      function computeResult() {
+        var rawM = 0, rawR = 0, rawD = 0;
+        var maxM = 96, maxR = 84, maxD = 96;
+        answers.forEach(function (optIdx, qIdx) {
+          var opt = QUESTIONS[qIdx].options[optIdx || 0];
+          rawM += opt.m;
+          rawR += opt.r;
+          rawD += opt.d;
+        });
+
+        var mental = Math.min(100, Math.max(12, Math.round((rawM / maxM) * 100)));
+        var risk = Math.min(100, Math.max(10, Math.round((rawR / maxR) * 100)));
+        var discipline = Math.min(100, Math.max(15, Math.round((rawD / maxD) * 100)));
+
+        var typeKey = 'balanced-architect';
+        if (mental >= 72) {
+          if (risk >= 72) {
+            typeKey = 'iron-ndx';
+          } else if (risk <= 58) {
+            typeKey = 'dividend-fortress';
+          } else {
+            typeKey = 'balanced-architect';
+          }
+        } else {
+          if (risk >= 66) {
+            typeKey = 'fomo-surfer';
+          } else if (mental < 54) {
+            typeKey = 'glass-shield';
+          } else {
+            typeKey = 'news-radar';
+          }
+        }
+
+        var grade = mental >= 85 ? 'S등급 · 최상위 강철 멘탈'
+          : mental >= 70 ? 'A등급 · 안정적 멘탈'
+          : mental >= 50 ? 'B등급 · 변동성 주의'
+          : 'C등급 · 안전장치 필수';
+
+        return {
+          archetype: ARCHETYPES[typeKey],
+          mental: mental,
+          risk: risk,
+          discipline: discipline,
+          grade: grade
+        };
+      }
+
+      function finishQuiz() {
+        currentResult = computeResult();
+        var arch = currentResult.archetype;
+        var durationSec = Math.max(1, Math.round((Date.now() - startTs) / 1000));
+
+        document.getElementById('resEmoji').textContent = arch.emoji;
+        document.getElementById('resBadge').textContent = currentResult.grade;
+        document.getElementById('resTitle').textContent = arch.title;
+        document.getElementById('resSub').textContent = arch.subtitle;
+        document.getElementById('resMentalScore').textContent = currentResult.mental + '점';
+        document.getElementById('resRiskScore').textContent = currentResult.risk + '점';
+
+        document.getElementById('mVal1').textContent = currentResult.mental + ' / 100';
+        document.getElementById('mVal2').textContent = currentResult.risk + ' / 100';
+        document.getElementById('mVal3').textContent = currentResult.discipline + ' / 100';
+        document.getElementById('mBar1').style.width = currentResult.mental + '%';
+        document.getElementById('mBar2').style.width = currentResult.risk + '%';
+        document.getElementById('mBar3').style.width = currentResult.discipline + '%';
+
+        document.getElementById('resSummary').innerHTML =
+          '<strong>유형 분석:</strong> ' + arch.summary + '<br /><br /><strong>' + arch.rule + '</strong>';
+        document.getElementById('resWarning').textContent = arch.warning;
+
+        // Render 2 recommended calculators with unified UTM
+        var calcList = document.getElementById('calcList');
+        calcList.innerHTML = '';
+        arch.calcs.forEach(function (calc, idx) {
+          var slot = 'result_calc_' + (idx + 1);
+          var utmUrl = calc.path +
+            '?utm_source=investingbaby&utm_medium=internal_tool&utm_campaign=mental_test_result&utm_content=' +
+            arch.id + '_calc_' + (idx + 1);
+          var a = document.createElement('a');
+          a.className = 'calc-card';
+          a.href = utmUrl;
+          a.innerHTML =
+            '<div class="calc-meta">' +
+              '<div class="calc-badge">' + calc.badge + '</div>' +
+              '<div class="calc-name">' + calc.name + '</div>' +
+              '<div class="calc-desc">' + calc.desc + '</div>' +
+            '</div>' +
+            '<span class="calc-arrow">→</span>';
+          a.addEventListener('click', function () {
+            trackEvent('cta_click', {
+              from_tool: 'mental-test',
+              cta_slot: slot,
+              result_type: arch.id,
+              target_path: calc.path
+            });
+          });
+          calcList.appendChild(a);
+        });
+
+        drawResultCard(currentResult);
+        showScreen(resultScreen);
+
+        trackEvent('mental_test_complete', {
+          result_type: arch.id,
+          mental_score: currentResult.mental,
+          risk_score: currentResult.risk,
+          discipline_score: currentResult.discipline,
+          duration_sec: durationSec
+        });
+      }
+
+      // Canvas 800x800 Share Card Generator
+      function roundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+
+      function drawResultCard(res) {
+        var canvas = document.getElementById('shareCanvas');
+        var ctx = canvas.getContext('2d');
+        var W = 800, H = 800;
+        var isDark = htmlEl.getAttribute('data-theme') === 'dark';
+        var arch = res.archetype;
+
+        ctx.clearRect(0, 0, W, H);
+
+        // Background Gradient
+        var bgGrad = ctx.createLinearGradient(0, 0, W, H);
+        if (isDark) {
+          bgGrad.addColorStop(0, '#0b1120');
+          bgGrad.addColorStop(1, '#1e293b');
+        } else {
+          bgGrad.addColorStop(0, '#eef4ff');
+          bgGrad.addColorStop(1, '#ffffff');
+        }
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Decorative top accent bar
+        var topGrad = ctx.createLinearGradient(0, 0, W, 0);
+        topGrad.addColorStop(0, arch.accent);
+        topGrad.addColorStop(1, arch.accent2);
+        ctx.fillStyle = topGrad;
+        ctx.fillRect(0, 0, W, 16);
+
+        // Inner Card Frame
+        ctx.fillStyle = isDark ? 'rgba(17, 24, 39, 0.92)' : '#ffffff';
+        ctx.strokeStyle = isDark ? '#334155' : '#dbeafe';
+        ctx.lineWidth = 2;
+        roundRect(ctx, 44, 48, W - 88, H - 96, 32);
+        ctx.fill();
+        ctx.stroke();
+
+        // Top Pill
+        ctx.fillStyle = isDark ? 'rgba(59, 130, 246, 0.18)' : '#eff6ff';
+        roundRect(ctx, 84, 88, 360, 44, 22);
+        ctx.fill();
+        ctx.fillStyle = isDark ? '#93c5fd' : '#1d4ed8';
+        ctx.font = '700 20px -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('재테크베이비 · 미국주식 멘탈 진단', 108, 117);
+
+        // Grade Pill on Right
+        ctx.fillStyle = arch.accent;
+        roundRect(ctx, 560, 88, 156, 44, 22);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 20px -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('멘탈 ' + res.mental + '점', 638, 117);
+
+        // Archetype Emoji & Title
+        ctx.textAlign = 'left';
+        ctx.font = '72px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
+        ctx.fillText(arch.emoji, 84, 232);
+
+        ctx.fillStyle = isDark ? '#94a3b8' : '#64748b';
+        ctx.font = '700 21px -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif';
+        ctx.fillText(res.grade, 180, 198);
+
+        ctx.fillStyle = isDark ? '#f8fafc' : '#0f172a';
+        ctx.font = '800 38px -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif';
+        ctx.fillText(arch.title, 180, 246);
+
+        // Subtitle
+        ctx.fillStyle = isDark ? '#cbd5e1' : '#475569';
+        ctx.font = '600 22px -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif';
+        ctx.fillText(arch.subtitle, 84, 302);
+
+        // Divider
+        ctx.strokeStyle = isDark ? '#263244' : '#e2e8f0';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(84, 336);
+        ctx.lineTo(716, 336);
+        ctx.stroke();
+
+        // 3 Metric Bars
+        var metrics = [
+          { name: '멘탈 강도 (급락 내성)', val: res.mental, color: arch.accent },
+          { name: '공격성 (변동성 선호)', val: res.risk, color: '#6366f1' },
+          { name: '전략 규율 (규칙·절세)', val: res.discipline, color: '#10b981' }
+        ];
+
+        metrics.forEach(function (m, idx) {
+          var yBase = 382 + idx * 78;
+          ctx.fillStyle = isDark ? '#e2e8f0' : '#1e293b';
+          ctx.font = '700 22px -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText(m.name, 84, yBase);
+
+          ctx.textAlign = 'right';
+          ctx.fillStyle = m.color;
+          ctx.font = '800 24px -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif';
+          ctx.fillText(m.val + ' / 100', 716, yBase);
+
+          // Track
+          ctx.fillStyle = isDark ? '#1e293b' : '#e2e8f0';
+          roundRect(ctx, 84, yBase + 14, 632, 22, 11);
+          ctx.fill();
+
+          // Fill
+          ctx.fillStyle = m.color;
+          var fillW = Math.max(24, Math.round(632 * (m.val / 100)));
+          roundRect(ctx, 84, yBase + 14, fillW, 22, 11);
+          ctx.fill();
+        });
+
+        // Survival Rule Box
+        ctx.fillStyle = isDark ? '#1e293b' : '#f8fafc';
+        ctx.strokeStyle = isDark ? '#334155' : '#e2e8f0';
+        ctx.lineWidth = 1.5;
+        roundRect(ctx, 84, 608, 632, 72, 16);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = isDark ? '#f8fafc' : '#0f172a';
+        ctx.font = '700 20px -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(arch.rule, 108, 651);
+
+        // Footer Branding
+        ctx.fillStyle = isDark ? '#94a3b8' : '#64748b';
+        ctx.font = '600 19px -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('무료 60초 진단 · 로그인 없음', 84, 722);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = arch.accent;
+        ctx.font = '800 20px -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif';
+        ctx.fillText('investingbaby.com/mental-test', 716, 722);
+      }
+
+      // Event Bindings
+      startBtn.addEventListener('click', function () {
+        currentIdx = 0;
+        answers = new Array(QUESTIONS.length).fill(null);
+        startTs = Date.now();
+        trackEvent('mental_test_start', {
+          theme_mode: htmlEl.getAttribute('data-theme')
+        });
+        renderQuestion();
+        showScreen(quizScreen);
+      });
+
+      prevBtn.addEventListener('click', function () {
+        if (currentIdx > 0) {
+          currentIdx -= 1;
+          renderQuestion();
+        }
+      });
+
+      retryBtn.addEventListener('click', function () {
+        currentResult = null;
+        showScreen(introScreen);
+      });
+
+      downloadPngBtn.addEventListener('click', function () {
+        if (!currentResult) return;
+        var canvas = document.getElementById('shareCanvas');
+        var fileName = 'investingbaby-mental-test-' + currentResult.archetype.id + '.png';
+        try {
+          var link = document.createElement('a');
+          link.download = fileName;
+          link.href = canvas.toDataURL('image/png');
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          trackEvent('mental_test_share_png', {
+            cta_slot: 'result_card_png',
+            result_type: currentResult.archetype.id,
+            mental_score: currentResult.mental
+          });
+          showToast('800×800 결과 카드 PNG가 저장되었습니다!');
+        } catch (err) {
+          showToast('이미지 저장에 실패했습니다. 스크린샷을 이용해 주세요.');
+        }
+      });
+
+      function copyToClipboard(text, okMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(okMsg);
+          }).catch(function () {
+            fallbackCopy(text, okMsg);
+          });
+        } else {
+          fallbackCopy(text, okMsg);
+        }
+      }
+
+      function fallbackCopy(text, okMsg) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(okMsg);
+        } catch (e) {
+          showToast('복사를 지원하지 않는 브라우저입니다.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      copyTextBtn.addEventListener('click', function () {
+        if (!currentResult) return;
+        var arch = currentResult.archetype;
+        var text =
+          '[내 미국주식 멘탈 60초 진단 결과]\n' +
+          arch.emoji + ' 유형: ' + arch.title + ' (' + currentResult.grade + ')\n' +
+          '• 멘탈 강도: ' + currentResult.mental + '점 / 공격성: ' + currentResult.risk + '점 / 전략 규율: ' + currentResult.discipline + '점\n' +
+          '• ' + arch.rule + '\n' +
+          '나도 해보기 → https://investingbaby.com/mental-test/?utm_source=user_share&utm_medium=copy_text&utm_campaign=mental_test';
+        copyToClipboard(text, '비식별 결과 요약이 복사되었습니다!');
+        trackEvent('share_success', {
+          cta_slot: 'copy_text_safe',
+          result_type: arch.id
+        });
+      });
+
+      copyLinkBtn.addEventListener('click', function () {
+        var url = 'https://investingbaby.com/mental-test/?utm_source=user_share&utm_medium=copy_link&utm_campaign=mental_test';
+        copyToClipboard(url, '테스트 링크가 복사되었습니다!');
+        trackEvent('share_success', {
+          cta_slot: 'copy_link',
+          result_type: currentResult ? currentResult.archetype.id : 'intro'
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

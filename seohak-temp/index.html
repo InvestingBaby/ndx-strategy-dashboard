@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>서학개미 온도계 · 미국증시 일일 변화(daily_diff) 3줄 진단 | 재테크베이비</title>
+  <meta name="description" content="미국증시 공포탐욕·RSI·200일선·VIX 종합 온도와 전일 대비 변화(daily_diff) 3줄 브리핑, M7 핵심 종목 체감을 한눈에 확인하는 서학개미 전용 온도계." />
+  <link rel="canonical" href="https://investingbaby.com/seohak-temp/" />
+  <meta property="og:title" content="서학개미 온도계 · daily_diff 3줄 진단 | 재테크베이비" />
+  <meta property="og:description" content="미국증시 종합 온도 연동 서학개미 심리·전일 대비 변화 3줄 요약과 행동 가이드." />
+  <meta property="og:image" content="https://investingbaby.com/assets/brand-mark.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"서학개미 온도계","url":"https://investingbaby.com/seohak-temp/","applicationCategory":"FinanceApplication","operatingSystem":"All"}</script>
+  <script src="../monetize_config.js"></script>
+  <link rel="stylesheet" href="../assets/ib_subcalc_theme.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif; background:#070a0f; color:#f1f5f9; padding:18px 14px 48px; }
+    .wrap { max-width:920px; margin:0 auto; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:16px; }
+    .brand { color:#38bdf8; text-decoration:none; font-weight:800; font-size:13.5px; }
+    .nav-links { display:flex; gap:8px; flex-wrap:wrap; }
+    .nav-links a { font-size:12px; color:#cbd5e1; text-decoration:none; padding:6px 10px; border-radius:999px; border:1px solid #1e293b; background:#0d121a; }
+    .nav-links a:hover { border-color:#38bdf8; color:#38bdf8; }
+    .hero { background:linear-gradient(135deg,#0f172a,#0b1322); border:1px solid rgba(56,189,248,0.35); border-radius:20px; padding:22px 20px; margin-bottom:16px; }
+    .badge { display:inline-block; padding:3px 10px; border-radius:999px; font-size:11px; font-weight:800; background:rgba(56,189,248,0.16); color:#38bdf8; margin-bottom:8px; }
+    h1 { margin:0 0 6px; font-size:24px; letter-spacing:-0.4px; }
+    .lead { margin:0; font-size:13.5px; color:#94a3b8; line-height:1.5; }
+    .gauge-card { background:#0d121a; border:1px solid #1e293b; border-radius:18px; padding:20px; margin-bottom:14px; }
+    .gauge-top { display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .temp-big { font-size:44px; font-weight:900; font-variant-numeric:tabular-nums; color:#38bdf8; line-height:1; }
+    .temp-label { font-size:16px; font-weight:800; padding:4px 12px; border-radius:999px; background:rgba(56,189,248,0.15); color:#7dd3fc; }
+    .bar-track { height:14px; border-radius:999px; background:linear-gradient(90deg,#3b82f6 0%,#10b981 35%,#f59e0b 70%,#ef4444 100%); position:relative; margin:16px 0 6px; }
+    .bar-pin { position:absolute; top:-4px; width:8px; height:22px; border-radius:4px; background:#fff; border:2px solid #0f172a; transform:translateX(-50%); transition:left .35s ease; }
+    .bar-scale { display:flex; justify-content:space-between; font-size:11px; color:#64748b; }
+    .diff-card { background:#0d121a; border:1px solid rgba(16,185,129,0.35); border-radius:18px; padding:18px 20px; margin-bottom:14px; }
+    .diff-card h2 { margin:0 0 12px; font-size:16px; color:#34d399; }
+    .diff-list { display:grid; gap:9px; margin:0; padding:0; list-style:none; }
+    .diff-list li { display:flex; gap:10px; align-items:flex-start; background:rgba(15,23,42,0.7); border:1px solid #1e293b; border-radius:12px; padding:11px 13px; font-size:13.5px; line-height:1.5; }
+    .diff-num { flex:0 0 auto; width:22px; height:22px; border-radius:999px; background:#10b981; color:#06281c; font-weight:900; font-size:12px; display:grid; place-items:center; margin-top:1px; }
+    .kpi-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:14px; }
+    .kpi { background:#0d121a; border:1px solid #1e293b; border-radius:14px; padding:14px; }
+    .kpi .k { font-size:11.5px; color:#94a3b8; margin-bottom:4px; }
+    .kpi .v { font-size:20px; font-weight:900; font-variant-numeric:tabular-nums; }
+    .kpi .s { font-size:11.5px; color:#64748b; margin-top:3px; }
+    .ib-tbl-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+    table { width:100%; border-collapse:collapse; min-width:460px; font-size:13px; }
+    th, td { padding:10px 10px; border-bottom:1px solid #1e293b; text-align:left; font-variant-numeric:tabular-nums; }
+    th { font-size:11.5px; color:#94a3b8; font-weight:700; }
+    .up { color:#34d399; font-weight:800; }
+    .dn { color:#f87171; font-weight:800; }
+    .card { background:#0d121a; border:1px solid #1e293b; border-radius:18px; padding:18px 20px; margin-bottom:14px; }
+    .card h2 { margin:0 0 10px; font-size:16px; }
+    .meta-note { font-size:11.5px; color:#64748b; margin-top:8px; }
+    @media (max-width:640px){ .kpi-grid { grid-template-columns:1fr 1fr; } h1{ font-size:21px; } .temp-big{ font-size:36px; } }
+    html[data-theme="light"] body { background:#f8fafc; color:#0f172a; }
+    html[data-theme="light"] .hero, html[data-theme="light"] .gauge-card, html[data-theme="light"] .diff-card, html[data-theme="light"] .kpi, html[data-theme="light"] .card { background:#ffffff; border-color:#cbd5e1; }
+    html[data-theme="light"] .diff-list li { background:#f8fafc; border-color:#e2e8f0; color:#0f172a; }
+    html[data-theme="light"] .nav-links a { background:#fff; border-color:#cbd5e1; color:#334155; }
+    html[data-theme="light"] .lead, html[data-theme="light"] .kpi .k, html[data-theme="light"] th { color:#475569; }
+    html[data-theme="light"] th, html[data-theme="light"] td { border-bottom-color:#e2e8f0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../">← 재테크베이비 미국증시 허브</a>
+      <nav class="nav-links">
+        <a href="../calculators/">계산기 44종</a>
+        <a href="../etf-overlap/">ETF 중복도</a>
+        <a href="../have-vs-need/">5모드 역산</a>
+        <a href="../guru-portfolio/">거장 13F</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <span class="badge">WAVE 2-A · 시장 온도 + daily_diff 3줄</span>
+        <h1>🌡️ 서학개미 온도계</h1>
+        <p class="lead">나스닥100 종합 시장 온도와 전일 대비 변화(daily_diff)를 3줄로 압축해 오늘 분할 매수·관망·현금 비중 점검 포인트를 제시합니다.</p>
+      </section>
+
+      <section class="gauge-card" aria-label="서학개미 종합 온도">
+        <div class="gauge-top">
+          <div>
+            <div style="font-size:12px;color:#94a3b8;font-weight:700;">오늘의 미국증시 · 서학개미 종합 온도</div>
+            <div class="temp-big" id="tempScore">40.9°</div>
+          </div>
+          <span class="temp-label" id="tempLabel">보통 (중립·분할 구간)</span>
+        </div>
+        <div class="bar-track"><div class="bar-pin" id="tempPin" style="left:40.9%;"></div></div>
+        <div class="bar-scale"><span>0° 극단 공포</span><span>25° 공포</span><span>50° 보통</span><span>75° 탐욕</span><span>100° 과열</span></div>
+        <div class="meta-note" id="metaUpdated">기준일 확인 중… (data/market_data.json 연동)</div>
+      </section>
+
+      <section class="diff-card" aria-label="전일 대비 daily_diff 3줄 요약">
+        <h2>⚡ 전일 대비 변화 (daily_diff) 3줄 브리핑</h2>
+        <ul class="diff-list" id="dailyDiffList">
+          <li><span class="diff-num">1</span><span>데이터를 불러오는 중입니다…</span></li>
+          <li><span class="diff-num">2</span><span>공포탐욕·RSI·200일선 이격도를 계산합니다…</span></li>
+          <li><span class="diff-num">3</span><span>온도 구간별 서학개미 행동 가이드를 표시합니다…</span></li>
+        </ul>
+      </section>
+
+      <section class="kpi-grid" aria-label="핵심 시장 지표">
+        <div class="kpi"><div class="k">나스닥100 (NDX)</div><div class="v" id="kNdx">-</div><div class="s" id="kNdxChg">-</div></div>
+        <div class="kpi"><div class="k">공포탐욕지수</div><div class="v" id="kFg">-</div><div class="s" id="kFgChg">-</div></div>
+        <div class="kpi"><div class="k">200일선 이격도</div><div class="v" id="kDisp200">-</div><div class="s">장기 추세 기준</div></div>
+        <div class="kpi"><div class="k">VIX 변동성</div><div class="v" id="kVix">-</div><div class="s" id="kRsi">RSI(14) -</div></div>
+      </section>
+
+      <section class="card">
+        <h2>📌 서학개미 관심 M7 핵심 체감</h2>
+        <div class="ib-tbl-scroll">
+          <table>
+            <thead><tr><th>티커</th><th>종목명</th><th>현재가(USD)</th><th>등락률</th><th>상태</th></tr></thead>
+            <tbody id="m7Body"><tr><td colspan="5" style="color:#64748b;">시장 데이터를 불러오는 중입니다…</td></tr></tbody>
+          </table>
+        </div>
+        <p class="meta-note">본 자료는 투자 참고용 데이터 요약이며 매수·매도 권유가 아닙니다. 모든 투자 판단의 책임은 본인에게 있습니다.</p>
+      </section>
+    </main>
+  </div>
+  <script>
+  (function(){
+    var FALLBACK = {
+      meta: { latest_date: "2026-12-18", updated_at_kst: "2026-12-19 07:59 KST" },
+      temperature: { score: 40.9, label: "보통" },
+      latest: { close: 27826.76, change_pct: 1.53, fg: 40.43, fg_diff: 3.03, fg_label: "공포", disp200: -1.46, rsi: 56.0, vix: 17.39 },
+      m7: [
+        { sym: "NVDA", name: "Nvidia", c: 138.4, chg: 1.8 },
+        { sym: "AAPL", name: "Apple", c: 248.2, chg: 0.9 },
+        { sym: "MSFT", name: "Microsoft", c: 446.5, chg: 1.1 },
+        { sym: "AMZN", name: "Amazon", c: 224.8, chg: 1.4 },
+        { sym: "GOOGL", name: "Alphabet", c: 192.6, chg: 0.6 },
+        { sym: "META", name: "Meta", c: 615.3, chg: 1.5 },
+        { sym: "TSLA", name: "Tesla", c: 412.7, chg: -0.7 }
+      ]
+    };
+
+    function fmtSign(v, unit){
+      var n = Number(v || 0);
+      return (n >= 0 ? "+" : "") + n.toFixed(2) + (unit || "");
+    }
+
+    function actionLine(score, disp200){
+      if (score < 25) return "극단 공포 구간: 공포 분할 매수(정액·적립) 비중 점검, 레버리지·추격 매도는 자제하는 구간입니다.";
+      if (score < 45) return "중립·공포 경계(" + (disp200 < 0 ? "200일선 하단" : "200일선 부근") + "): 핵심 지수 ETF(QQQM·VOO) 분할 매수와 현금 여력 유지를 병행하세요.";
+      if (score < 70) return "보통~낙관 구간: 기존 적립식 계획을 유지하고 리밸런싱·양도세 250만원 공제 일정을 함께 점검하세요.";
+      return "탐욕·과열 구간: 추격 매수보다 목표 비중 초과분 분할 차익실현 및 방어자산 비중 점검이 유리합니다.";
+    }
+
+    function render(data){
+      var d = data || FALLBACK;
+      var tObj = d.temperature || d.ssot_temperature || FALLBACK.temperature;
+      var score = Number(tObj.score != null ? tObj.score : 40.9);
+      var label = String(tObj.label || "보통");
+      var lt = d.latest || FALLBACK.latest;
+      var meta = d.meta || FALLBACK.meta;
+
+      document.getElementById("tempScore").textContent = score.toFixed(1) + "°";
+      document.getElementById("tempLabel").textContent = label + (score < 35 ? " (공포 구간)" : score < 55 ? " (중립·분할 구간)" : score < 75 ? " (낙관 구간)" : " (과열 주의)");
+      document.getElementById("tempPin").style.left = Math.max(2, Math.min(98, score)) + "%";
+      document.getElementById("metaUpdated").textContent = "기준일: " + (meta.latest_date || "-") + " · 업데이트: " + (meta.updated_at_kst || "-");
+
+      var chg = Number(lt.change_pct || 0);
+      var fg = Number(lt.fg || 0);
+      var fgDiff = Number(lt.fg_diff || 0);
+      var disp200 = Number(lt.disp200 || 0);
+      var rsi = Number(lt.rsi || 0);
+      var vix = Number(lt.vix || 0);
+
+      document.getElementById("kNdx").textContent = Number(lt.close || 0).toLocaleString("en-US", { maximumFractionDigits: 1 });
+      var ndxEl = document.getElementById("kNdxChg");
+      ndxEl.textContent = "전일 대비 " + fmtSign(chg, "%");
+      ndxEl.className = "s " + (chg >= 0 ? "up" : "dn");
+
+      document.getElementById("kFg").textContent = fg.toFixed(1);
+      var fgEl = document.getElementById("kFgChg");
+      fgEl.textContent = (lt.fg_label || "") + " (" + fmtSign(fgDiff, "p") + ")";
+      fgEl.className = "s " + (fgDiff >= 0 ? "up" : "dn");
+
+      document.getElementById("kDisp200").textContent = fmtSign(disp200, "%");
+      document.getElementById("kVix").textContent = vix.toFixed(2);
+      document.getElementById("kRsi").textContent = "RSI(14) " + rsi.toFixed(1);
+
+      var ddLines = [];
+      if (Array.isArray(d.daily_diff) && d.daily_diff.length >= 3) {
+        ddLines = d.daily_diff.slice(0, 3).map(String);
+      } else {
+        ddLines = [
+          "지수 변동: 나스닥100이 전일 대비 " + fmtSign(chg, "%") + " 움직이며 200일선 대비 " + fmtSign(disp200, "%") + " 위치에 있습니다.",
+          "심리 변화: 공포탐욕지수가 " + fmtSign(fgDiff, "p") + " 변동한 " + fg.toFixed(1) + "(" + (lt.fg_label || "중립") + "), VIX " + vix.toFixed(2) + " · RSI " + rsi.toFixed(1) + " 수준입니다.",
+          actionLine(score, disp200)
+        ];
+      }
+      document.getElementById("dailyDiffList").innerHTML = ddLines.map(function(txt, idx){
+        return '<li><span class="diff-num">' + (idx + 1) + '</span><span>' + txt + '</span></li>';
+      }).join("");
+
+      var m7 = Array.isArray(d.m7) && d.m7.length ? d.m7 : FALLBACK.m7;
+      document.getElementById("m7Body").innerHTML = m7.map(function(r){
+        var sym = r.sym || r.ticker || r.symbol || "-";
+        var name = r.name || sym;
+        var price = r.c != null ? Number(r.c) : Number(r.close || r.price || 0);
+        var pct = r.chg != null ? Number(r.chg) : Number(r.change_pct || r.pct || 0);
+        var cls = pct >= 0 ? "up" : "dn";
+        var stale = r.is_stale ? " (지연)" : "정상";
+        return '<tr><td><strong>' + sym + '</strong></td><td>' + name + '</td><td>$' + price.toFixed(2) + '</td><td class="' + cls + '">' + fmtSign(pct, "%") + '</td><td>' + stale + '</td></tr>';
+      }).join("");
+    }
+
+    fetch("../data/market_data.json?t=" + Date.now())
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(j){ render(j || FALLBACK); })
+      .catch(function(){ render(FALLBACK); });
+  })();
+  </script>
+</body>
+</html>

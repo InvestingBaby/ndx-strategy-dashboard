@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>만약 그때 샀다면? 타임머신 수익률 비교기 | 재테크베이비</title>
+<meta name="description" content="2020 코로나 저점·2022 금리 쇼크·2024 AI 랠리에 엔비디아·테슬라·애플·QQQ·SCHD·삼성전자를 샀다면? 원화 환산 수익률과 현실 소비 환산, 800x800 결과 카드 저장까지 무료로 비교하세요.">
+<style>
+  :root {
+    --bg: #0B1120;
+    --surface: #131C31;
+    --surface2: #1E293B;
+    --border: #2A3852;
+    --text: #F8FAFC;
+    --muted: #94A3B8;
+    --brand: #03C75A;
+    --brand-soft: rgba(3, 199, 90, 0.14);
+    --a-col: #10B981;
+    --a-soft: rgba(16, 185, 129, 0.15);
+    --b-col: #3B82F6;
+    --b-soft: rgba(59, 130, 246, 0.15);
+    --danger: #F43F5E;
+    --amber: #F59E0B;
+    --radius: 16px;
+    --shadow: 0 10px 28px rgba(0,0,0,0.35);
+  }
+  html[data-theme="light"] {
+    --bg: #F3FBF7;
+    --surface: #FFFFFF;
+    --surface2: #F1F5F9;
+    --border: #CDE7D9;
+    --text: #0F172A;
+    --muted: #475569;
+    --brand: #03C75A;
+    --brand-soft: #ECFDF5;
+    --a-col: #059669;
+    --a-soft: #ECFDF5;
+    --b-col: #2563EB;
+    --b-soft: #EFF6FF;
+    --danger: #E11D48;
+    --amber: #D97706;
+    --shadow: 0 8px 24px rgba(15,23,42,0.08);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+    background: var(--bg); color: var(--text);
+    line-height: 1.55; transition: background 0.2s, color 0.2s;
+  }
+  .container { max-width: 920px; margin: 0 auto; padding: 16px 14px 48px; }
+  header {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 12px 16px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); margin-bottom: 16px; box-shadow: var(--shadow);
+  }
+  .brand-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .badge {
+    background: var(--brand); color: #fff; font-weight: 800; font-size: 13px;
+    padding: 5px 10px; border-radius: 8px; white-space: nowrap;
+  }
+  .site-title { font-weight: 800; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .theme-btn {
+    background: var(--surface2); color: var(--text); border: 1px solid var(--border);
+    padding: 7px 12px; border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer; white-space: nowrap;
+  }
+  .hero {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 20px 18px; margin-bottom: 16px; box-shadow: var(--shadow);
+  }
+  .hero h1 { margin: 0 0 6px; font-size: 23px; font-weight: 900; letter-spacing: -0.4px; line-height: 1.3; }
+  .hero p { margin: 0; font-size: 13.5px; color: var(--muted); }
+  .panel {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 18px 16px; margin-bottom: 16px; box-shadow: var(--shadow);
+  }
+  .sec-label { font-size: 13px; font-weight: 800; color: var(--muted); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+  .preset-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+  @media (min-width: 640px) { .preset-grid { grid-template-columns: repeat(4, 1fr); } }
+  .preset-btn {
+    background: var(--surface2); color: var(--text); border: 1.5px solid var(--border);
+    border-radius: 12px; padding: 10px 8px; text-align: left; cursor: pointer; transition: 0.15s;
+  }
+  .preset-btn strong { display: block; font-size: 13.5px; margin-bottom: 2px; }
+  .preset-btn span { font-size: 11.5px; color: var(--muted); }
+  .preset-btn.active { border-color: var(--brand); background: var(--brand-soft); }
+  .custom-date-row { display: none; margin-top: 8px; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .custom-date-row.show { display: flex; }
+  select {
+    background: var(--surface2); color: var(--text); border: 1.5px solid var(--border);
+    border-radius: 10px; padding: 9px 12px; font-size: 14px; font-weight: 700; width: 100%;
+  }
+  .amount-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+  .amount-val { font-size: 24px; font-weight: 900; color: var(--brand); }
+  input[type="range"] { width: 100%; accent-color: var(--brand); height: 8px; cursor: pointer; }
+  .quick-amts { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .q-btn {
+    background: var(--surface2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .q-btn:hover, .q-btn.active { border-color: var(--brand); color: var(--brand); }
+  .duel-pickers { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: end; }
+  .vs-badge {
+    background: var(--surface2); border: 1.5px solid var(--border); color: var(--amber);
+    font-weight: 900; font-size: 13px; width: 38px; height: 38px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; margin-bottom: 2px;
+  }
+  .picker-tag { font-size: 12px; font-weight: 800; margin-bottom: 6px; display: inline-block; padding: 2px 8px; border-radius: 6px; }
+  .tag-a { background: var(--a-soft); color: var(--a-col); }
+  .tag-b { background: var(--b-soft); color: var(--b-col); }
+
+  /* Result Cards */
+  .winner-banner {
+    background: linear-gradient(135deg, rgba(3,199,90,0.16), rgba(59,130,246,0.14));
+    border: 1.5px solid var(--brand); border-radius: var(--radius);
+    padding: 16px; margin-bottom: 14px; text-align: center;
+  }
+  .winner-banner .w-sub { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+  .winner-banner .w-main { font-size: 20px; font-weight: 900; margin: 4px 0; line-height: 1.35; }
+  .winner-banner .w-diff { font-size: 14px; font-weight: 800; color: var(--brand); }
+
+  .cards-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 16px; }
+  @media (min-width: 600px) { .cards-grid { grid-template-columns: 1fr 1fr; } }
+  .res-card {
+    background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius);
+    padding: 16px; position: relative; box-shadow: var(--shadow);
+  }
+  .res-card.a { border-top: 5px solid var(--a-col); }
+  .res-card.b { border-top: 5px solid var(--b-col); }
+  .rc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .rc-name { font-size: 17px; font-weight: 900; }
+  .rc-pill { font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 99px; }
+  .rc-krw { font-size: 27px; font-weight: 900; letter-spacing: -0.5px; margin-bottom: 4px; }
+  .rc-profit { font-size: 14px; font-weight: 800; margin-bottom: 12px; }
+  .pos { color: var(--a-col); }
+  .neg { color: var(--danger); }
+  .rc-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-top: 10px; border-top: 1px dashed var(--border); font-size: 12.5px; }
+  .rc-meta div span { display: block; color: var(--muted); font-size: 11.5px; }
+  .rc-meta div strong { font-size: 13.5px; }
+
+  /* Real-world consumption */
+  .life-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @media (min-width: 640px) { .life-grid { grid-template-columns: repeat(4, 1fr); } }
+  .life-item {
+    background: var(--surface2); border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px 10px; text-align: center;
+  }
+  .life-item .li-ico { font-size: 22px; margin-bottom: 4px; }
+  .life-item .li-name { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .life-item .li-val { font-size: 15px; font-weight: 900; margin-top: 3px; }
+
+  /* Chart */
+  .chart-wrap { width: 100%; overflow: hidden; }
+  canvas#growthChart { width: 100%; height: 260px; display: block; }
+
+  /* Action buttons */
+  .actions { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 14px; }
+  @media (min-width: 560px) { .actions { grid-template-columns: 1.3fr 1fr; } }
+  .btn-primary {
+    background: var(--brand); color: #fff; border: none; border-radius: 12px;
+    padding: 14px 16px; font-size: 15px; font-weight: 900; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn-secondary {
+    background: var(--surface2); color: var(--text); border: 1.5px solid var(--border);
+    border-radius: 12px; padding: 14px 16px; font-size: 14.5px; font-weight: 800; cursor: pointer;
+    text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0F172A; color: #fff; padding: 11px 18px; border-radius: 99px;
+    font-size: 13.5px; font-weight: 700; box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    opacity: 0; pointer-events: none; transition: opacity 0.25s; z-index: 99;
+  }
+  .toast.show { opacity: 1; }
+  .disclaimer {
+    margin-top: 18px; padding: 14px; background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 12px; font-size: 12px; color: var(--muted); line-height: 1.65;
+  }
+  .footer-links {
+    margin-top: 16px; display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 8px; font-size: 12.5px; color: var(--muted);
+  }
+  .footer-links a { color: var(--brand); font-weight: 800; text-decoration: none; }
+</style>
+  <script src="../monetize_config.js"></script>
+  <link rel="stylesheet" href="../assets/ib_subcalc_theme.css" />
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="brand-left">
+      <span class="badge">재테크베이비</span>
+      <span class="site-title">타임머신 수익률 비교기</span>
+    </div>
+    <button class="theme-btn" id="themeToggle" type="button">☀️ 라이트</button>
+  </header>
+
+  <section class="hero">
+    <h1>만약 그때 샀다면? 타임머신 수익률 비교기</h1>
+    <p>과거 핵심 변곡점에 2개 종목을 동시에 매수했다면 지금 원화 자산은 얼마일까요? 환율 효과와 현실 소비 환산까지 한눈에 비교하고 800×800 카드로 저장하세요.</p>
+  </section>
+
+  <section class="panel">
+    <div class="sec-label"><span>1. 투자 시점 선택</span><span id="periodBadge">2020.03 → 2026.12</span></div>
+    <div class="preset-grid" id="presetGrid">
+      <button type="button" class="preset-btn active" data-ym="2020-03"><strong>🦠 코로나 저점</strong><span>2020년 3월</span></button>
+      <button type="button" class="preset-btn" data-ym="2022-10"><strong>📉 금리 쇼크 저점</strong><span>2022년 10월</span></button>
+      <button type="button" class="preset-btn" data-ym="2024-01"><strong>🤖 AI 랠리 초입</strong><span>2024년 1월</span></button>
+      <button type="button" class="preset-btn" data-ym="custom"><strong>🗓️ 직접 선택</strong><span>2018.01~2026.06</span></button>
+    </div>
+    <div class="custom-date-row" id="customDateRow">
+      <select id="customMonthSelect" aria-label="투자 시작 월 직접 선택"></select>
+    </div>
+
+    <div style="height:16px;"></div>
+    <div class="amount-head">
+      <span class="sec-label" style="margin:0;">2. 초기 투자금 (원화)</span>
+      <span class="amount-val" id="amountLabel">1,000만 원</span>
+    </div>
+    <input type="range" id="amountSlider" min="100" max="10000" step="100" value="1000" aria-label="초기 투자금 슬라이더">
+    <div class="quick-amts" id="quickAmts">
+      <button type="button" class="q-btn" data-v="100">100만</button>
+      <button type="button" class="q-btn" data-v="500">500만</button>
+      <button type="button" class="q-btn active" data-v="1000">1,000만</button>
+      <button type="button" class="q-btn" data-v="3000">3,000만</button>
+      <button type="button" class="q-btn" data-v="5000">5,000만</button>
+      <button type="button" class="q-btn" data-v="10000">1억</button>
+    </div>
+
+    <div style="height:18px;"></div>
+    <div class="sec-label"><span>3. 핵심 종목 2개 동시 대결</span><span>원화 환산 기준</span></div>
+    <div class="duel-pickers">
+      <div>
+        <span class="picker-tag tag-a">종목 A</span>
+        <select id="assetA" aria-label="종목 A 선택"></select>
+      </div>
+      <div class="vs-badge">VS</div>
+      <div>
+        <span class="picker-tag tag-b">종목 B</span>
+        <select id="assetB" aria-label="종목 B 선택"></select>
+      </div>
+    </div>
+  </section>
+
+  <section class="winner-banner" id="winnerBanner">
+    <div class="w-sub" id="winSub">원화 환산 수익 대결 결과</div>
+    <div class="w-main" id="winMain">계산 중...</div>
+    <div class="w-diff" id="winDiff"></div>
+  </section>
+
+  <section class="cards-grid">
+    <div class="res-card a" id="cardA"></div>
+    <div class="res-card b" id="cardB"></div>
+  </section>
+
+  <section class="panel">
+    <div class="sec-label"><span>원화 자산 성장 추이 비교</span><span id="chartLegend"></span></div>
+    <div class="chart-wrap">
+      <canvas id="growthChart" width="840" height="260"></canvas>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="sec-label"><span>💸 두 종목의 수익 차액으로 살 수 있는 현실 소비</span><span id="diffKrwBadge"></span></div>
+    <div class="life-grid" id="lifeGrid"></div>
+    <div class="actions">
+      <button type="button" class="btn-primary" id="downloadCardBtn">📸 800×800 결과 카드 PNG 저장</button>
+      <a class="btn-secondary" href="https://investingbaby.com/nasdaq-200ma/?utm_source=site_tool&utm_medium=internal&utm_campaign=what_if_timemachine" target="_blank" rel="noopener">🌡️ 미국증시온도 확인하기</a>
+    </div>
+  </section>
+
+  <div class="disclaimer">
+    <strong>※ 데이터 기준 및 면책 고지 (2026-12-18 종가·환율 1,342.22원 기준)</strong><br>
+    본 비교기는 2018년 1월~2026년 12월 주요 월별 수정종가(배당 재투자·액면분할 반영 추정치) 및 원/달러 환율 데이터를 바탕으로 계산한 시뮬레이션입니다. 매매 수수료·양도소득세(연 250만 원 공제 초과분 22%)·배당소득세는 별도이며, 과거 수익률이 미래 수익을 보장하지 않습니다. 특정 종목의 매수·매도를 권유하지 않습니다.
+  </div>
+
+  <div class="footer-links">
+    <span>© 재테크베이비 · <a href="https://investingbaby.com/links/" target="_blank" rel="noopener">investingbaby.com/links/</a></span>
+    <span><a href="https://blog.naver.com/investingbaby" target="_blank" rel="noopener">네이버 블로그</a> · <a href="https://www.youtube.com/@Invest_ing_Baby" target="_blank" rel="noopener">@Invest_ing_Baby</a></span>
+  </div>
+</div>
+
+<canvas id="exportCanvas" width="800" height="800" style="display:none;"></canvas>
+<div class="toast" id="toast">800×800 결과 카드가 저장되었습니다!</div>
+
+<script>
+(function() {
+  // Monthly timeline: 2018-01 ~ 2026-12 (108 months)
+  // Verified anchor points (2026-12-18 close & annual total returns from TotalRealReturns / Yahoo Finance / KRX)
+  const MONTHS = [];
+  for (let y = 2018; y <= 2026; y++) {
+    for (let m = 1; m <= 12; m++) {
+      MONTHS.push(`${y}-${String(m).padStart(2, '0')}`);
+    }
+  }
+
+  // Anchor points { ym: value } interpolated smoothly across months
+  const FX_ANCHORS = {
+    '2018-01': 1068, '2018-06': 1115, '2018-12': 1116,
+    '2019-06': 1155, '2019-12': 1156,
+    '2020-03': 1222, '2020-06': 1200, '2020-12': 1086,
+    '2021-06': 1130, '2021-12': 1188,
+    '2022-06': 1298, '2022-10': 1425, '2022-12': 1264,
+    '2023-06': 1317, '2023-12': 1298,
+    '2024-01': 1334, '2024-06': 1380, '2024-12': 1472,
+    '2025-06': 1385, '2025-12': 1390,
+    '2026-06': 1365, '2026-12': 1342.22
+  };
+
+  // Assets: currency 'USD' or 'KRW', anchors calibrated to verified 2026-12-18 closes & TotalRealReturns annual series
+  const ASSETS = {
+    NVDA: {
+      name: '엔비디아', ticker: 'NVDA', currency: 'USD', desc: 'AI GPU 대장주',
+      anchors: {
+        '2018-01': 6.05, '2018-12': 3.32, '2019-12': 5.87,
+        '2020-03': 6.55, '2020-12': 13.05, '2021-12': 29.41,
+        '2022-10': 12.15, '2022-12': 14.61, '2023-12': 49.52,
+        '2024-01': 61.53, '2024-12': 134.29, '2025-12': 185.75,
+        '2026-06': 218.50, '2026-10': 238.80, '2026-12': 141.22
+      }
+    },
+    TSLA: {
+      name: '테슬라', ticker: 'TSLA', currency: 'USD', desc: '전기차·자율주행',
+      anchors: {
+        '2018-01': 23.62, '2018-12': 22.19, '2019-12': 27.89,
+        '2020-03': 34.93, '2020-12': 235.22, '2021-12': 352.26,
+        '2022-10': 227.54, '2022-12': 123.18, '2023-12': 248.48,
+        '2024-01': 187.29, '2024-12': 403.84, '2025-12': 449.70,
+        '2026-06': 412.00, '2026-12': 393.30
+      }
+    },
+    AAPL: {
+      name: '애플', ticker: 'AAPL', currency: 'USD', desc: '글로벌 빅테크',
+      anchors: {
+        '2018-01': 41.20, '2018-12': 38.98, '2019-12': 73.66,
+        '2020-03': 63.57, '2020-12': 134.29, '2021-12': 180.82,
+        '2022-10': 153.34, '2022-12': 133.08, '2023-12': 198.30,
+        '2024-01': 184.40, '2024-12': 259.20, '2025-12': 282.65,
+        '2026-06': 315.40, '2026-12': 352.40
+      }
+    },
+    QQQ: {
+      name: 'QQQ (나스닥100)', ticker: 'QQQ', currency: 'USD', desc: '나스닥100 대표 ETF',
+      anchors: {
+        '2018-01': 168.5, '2018-12': 154.3, '2019-12': 212.6,
+        '2020-03': 190.4, '2020-12': 313.7, '2021-12': 397.9,
+        '2022-10': 277.9, '2022-12': 266.3, '2023-12': 409.5,
+        '2024-01': 416.9, '2024-12': 511.2, '2025-12': 595.4,
+        '2026-06': 665.0, '2026-12': 678.5
+      }
+    },
+    SCHD: {
+      name: 'SCHD (미국배당)', ticker: 'SCHD', currency: 'USD', desc: '배당성장 대표 ETF',
+      anchors: {
+        '2018-01': 15.10, '2018-12': 14.00, '2019-12': 17.42,
+        '2020-03': 14.20, '2020-12': 19.77, '2021-12': 23.99,
+        '2022-10': 22.10, '2022-12': 21.80, '2023-12': 22.05,
+        '2024-01': 22.40, '2024-12': 23.93, '2025-12': 27.59,
+        '2026-06': 31.80, '2026-12': 34.19
+      }
+    },
+    SOXL: {
+      name: 'SOXL (반도체3배)', ticker: 'SOXL', currency: 'USD', desc: '3배 레버리지 실측',
+      anchors: {
+        '2018-01': 11.06, '2019-01': 6.82, '2020-03': 6.12,
+        '2021-01': 32.37, '2021-12': 68.20, '2022-01': 43.23,
+        '2022-10': 8.69, '2023-01': 14.20, '2024-01': 31.61,
+        '2025-01': 26.83, '2026-01': 61.75, '2026-06': 266.54,
+        '2026-12': 45.27
+      }
+    },
+    SAMSUNG: {
+      name: '삼성전자', ticker: '005930', currency: 'KRW', desc: '국내 시총 1위',
+      anchors: {
+        '2018-01': 49900, '2018-12': 38700, '2019-12': 55800,
+        '2020-03': 47750, '2020-12': 81000, '2021-12': 78300,
+        '2022-10': 59400, '2022-12': 55300, '2023-12': 78500,
+        '2024-01': 72700, '2024-12': 53200, '2025-06': 86500,
+        '2025-12': 124000, '2026-06': 248000, '2026-12': 178100
+      }
+    },
+    DEPOSIT: {
+      name: '정기예금 (연 3.0%)', ticker: 'KRW 3%', currency: 'KRW', desc: '원금보장 비교군',
+      anchors: {
+        '2018-01': 100.0, '2020-03': 106.7, '2022-10': 115.2,
+        '2024-01': 119.6, '2026-12': 130.4
+      }
+    }
+  };
+
+  function buildSeries(anchors) {
+    const keys = Object.keys(anchors).sort();
+    const out = {};
+    for (let i = 0; i < MONTHS.length; i++) {
+      const ym = MONTHS[i];
+      if (anchors[ym] !== undefined) { out[ym] = anchors[ym]; continue; }
+      let prev = keys[0], next = keys[keys.length - 1];
+      for (const k of keys) {
+        if (k <= ym) prev = k;
+        if (k >= ym) { next = k; break; }
+      }
+      if (prev === next) { out[ym] = anchors[prev]; continue; }
+      const pIdx = MONTHS.indexOf(prev), nIdx = MONTHS.indexOf(next);
+      const ratio = (i - pIdx) / (nIdx - pIdx);
+      // Geometric interpolation for natural price progression
+      out[ym] = anchors[prev] * Math.pow(anchors[next] / anchors[prev], ratio);
+    }
+    return out;
+  }
+
+  const FX_SERIES = buildSeries(FX_ANCHORS);
+  const SERIES = {};
+  Object.keys(ASSETS).forEach(k => { SERIES[k] = buildSeries(ASSETS[k].anchors); });
+
+  const END_YM = '2026-12';
+  let state = { startYm: '2020-03', amountMan: 1000, a: 'NVDA', b: 'SAMSUNG' };
+
+  const els = {
+    presetGrid: document.getElementById('presetGrid'),
+    customRow: document.getElementById('customDateRow'),
+    customSel: document.getElementById('customMonthSelect'),
+    slider: document.getElementById('amountSlider'),
+    amountLabel: document.getElementById('amountLabel'),
+    quickAmts: document.getElementById('quickAmts'),
+    assetA: document.getElementById('assetA'),
+    assetB: document.getElementById('assetB'),
+    periodBadge: document.getElementById('periodBadge'),
+    winSub: document.getElementById('winSub'),
+    winMain: document.getElementById('winMain'),
+    winDiff: document.getElementById('winDiff'),
+    cardA: document.getElementById('cardA'),
+    cardB: document.getElementById('cardB'),
+    lifeGrid: document.getElementById('lifeGrid'),
+    diffKrwBadge: document.getElementById('diffKrwBadge'),
+    chartLegend: document.getElementById('chartLegend'),
+    growthChart: document.getElementById('growthChart'),
+    exportCanvas: document.getElementById('exportCanvas'),
+    downloadBtn: document.getElementById('downloadCardBtn'),
+    themeBtn: document.getElementById('themeToggle'),
+    toast: document.getElementById('toast')
+  };
+
+  // Populate selects
+  MONTHS.slice(0, MONTHS.indexOf('2026-07')).forEach(ym => {
+    const opt = document.createElement('option');
+    opt.value = ym;
+    const [y, m] = ym.split('-');
+    opt.textContent = `${y}년 ${Number(m)}월`;
+    els.customSel.appendChild(opt);
+  });
+  els.customSel.value = '2020-03';
+
+  Object.keys(ASSETS).forEach(k => {
+    const a = ASSETS[k];
+    const lbl = `${a.name} (${a.ticker})`;
+    els.assetA.add(new Option(lbl, k));
+    els.assetB.add(new Option(lbl, k));
+  });
+  els.assetA.value = state.a;
+  els.assetB.value = state.b;
+
+  function fmtKrw(won) {
+    const abs = Math.abs(won);
+    const sign = won < 0 ? '-' : '';
+    if (abs >= 1e8) {
+      const eok = Math.floor(abs / 1e8);
+      const man = Math.round((abs % 1e8) / 1e4);
+      return sign + eok.toLocaleString('ko-KR') + '억 ' + (man > 0 ? man.toLocaleString('ko-KR') + '만 원' : '원');
+    }
+    if (abs >= 1e4) {
+      return sign + Math.round(abs / 1e4).toLocaleString('ko-KR') + '만 원';
+    }
+    return sign + Math.round(abs).toLocaleString('ko-KR') + '원';
+  }
+
+  function calcAsset(key, startYm, principalWon) {
+    const meta = ASSETS[key];
+    const p0 = SERIES[key][startYm];
+    const p1 = SERIES[key][END_YM];
+    const localMult = p1 / p0;
+    const fx0 = FX_SERIES[startYm];
+    const fx1 = FX_SERIES[END_YM];
+    const fxMult = meta.currency === 'USD' ? (fx1 / fx0) : 1.0;
+    const totalMult = localMult * fxMult;
+    const finalWon = principalWon * totalMult;
+    const profitWon = finalWon - principalWon;
+    const krwRet = (totalMult - 1) * 100;
+    const localRet = (localMult - 1) * 100;
+    const fxRet = (fxMult - 1) * 100;
+    return { meta, p0, p1, fx0, fx1, finalWon, profitWon, krwRet, localRet, fxRet, totalMult };
+  }
+
+  function renderCard(el, res, side) {
+    const isPos = res.profitWon >= 0;
+    const colVar = side === 'a' ? 'var(--a-col)' : 'var(--b-col)';
+    const softVar = side === 'a' ? 'var(--a-soft)' : 'var(--b-soft)';
+    el.innerHTML = `
+      <div class="rc-top">
+        <span class="rc-name">${res.meta.name} <small style="color:var(--muted);font-weight:700;">${res.meta.ticker}</small></span>
+        <span class="rc-pill" style="background:${softVar};color:${colVar};">${res.krwRet >= 0 ? '+' : ''}${res.krwRet.toFixed(1)}%</span>
+      </div>
+      <div class="rc-krw">${fmtKrw(res.finalWon)}</div>
+      <div class="rc-profit ${isPos ? 'pos' : 'neg'}">원화 손익 ${isPos ? '+' : ''}${fmtKrw(res.profitWon)}</div>
+      <div class="rc-meta">
+        <div><span>현지 주가 수익률</span><strong>${res.localRet >= 0 ? '+' : ''}${res.localRet.toFixed(1)}%</strong></div>
+        <div><span>환율 효과 (${res.meta.currency})</span><strong>${res.meta.currency === 'USD' ? (res.fxRet >= 0 ? '+' : '') + res.fxRet.toFixed(1) + '%' : '원화 자산 (0%)'}</strong></div>
+      </div>
+    `;
+  }
+
+  function drawChart(startYm, principalWon, keyA, keyB) {
+    const canvas = els.growthChart;
+    const ctx = canvas.getContext('2d');
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    const cw = Math.max(320, Math.floor(rect.width));
+    const ch = 260;
+    canvas.width = cw * dpr;
+    canvas.height = ch * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    const bgCol = isLight ? '#FFFFFF' : '#131C31';
+    const axisCol = isLight ? '#CBD5E1' : '#334155';
+    const txtCol = isLight ? '#475569' : '#94A3B8';
+    const colA = isLight ? '#059669' : '#10B981';
+    const colB = isLight ? '#2563EB' : '#3B82F6';
+
+    ctx.fillStyle = bgCol;
+    ctx.fillRect(0, 0, cw, ch);
+
+    const sIdx = MONTHS.indexOf(startYm);
+    const slice = MONTHS.slice(sIdx);
+    const fx0 = FX_SERIES[startYm];
+    const pA0 = SERIES[keyA][startYm], pB0 = SERIES[keyB][startYm];
+    const isUsdA = ASSETS[keyA].currency === 'USD', isUsdB = ASSETS[keyB].currency === 'USD';
+
+    const valsA = slice.map(ym => principalWon * (SERIES[keyA][ym] / pA0) * (isUsdA ? FX_SERIES[ym] / fx0 : 1));
+    const valsB = slice.map(ym => principalWon * (SERIES[keyB][ym] / pB0) * (isUsdB ? FX_SERIES[ym] / fx0 : 1));
+    const maxV = Math.max(...valsA, ...valsB, principalWon * 1.1);
+    const minV = Math.min(...valsA, ...valsB, principalWon * 0.8);
+
+    const padL = 62, padR = 16, padT = 18, padB = 30;
+    const pw = cw - padL - padR, ph = ch - padT - padB;
+    const toX = i => padL + (i / Math.max(1, slice.length - 1)) * pw;
+    const toY = v => padT + ph - ((v - minV) / Math.max(1, maxV - minV)) * ph;
+
+    // Principal dashed reference line
+    ctx.save();
+    ctx.setLineDash([5, 5]);
+    ctx.strokeStyle = axisCol;
+    ctx.lineWidth = 1.2;
+    const y0 = toY(principalWon);
+    ctx.beginPath(); ctx.moveTo(padL, y0); ctx.lineTo(cw - padR, y0); ctx.stroke();
+    ctx.restore();
+
+    // Axes (zero grid)
+    ctx.strokeStyle = axisCol;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(padL, padT); ctx.lineTo(padL, ch - padB); ctx.lineTo(cw - padR, ch - padB);
+    ctx.stroke();
+
+    // Y labels
+    ctx.fillStyle = txtCol;
+    ctx.font = 'bold 11px sans-serif';
+    ctx.textAlign = 'right';
+    [minV, (minV + maxV) / 2, maxV].forEach(v => {
+      ctx.fillText(fmtKrw(v).replace(' 원', '').replace('원', ''), padL - 6, toY(v) + 4);
+    });
+
+    // X labels
+    ctx.textAlign = 'center';
+    const steps = [0, Math.floor(slice.length / 2), slice.length - 1];
+    steps.forEach(idx => {
+      ctx.fillText(slice[idx].slice(2), toX(idx), ch - 10);
+    });
+
+    function plotLine(vals, color) {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2.8;
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      vals.forEach((v, i) => {
+        const x = toX(i), y = toY(v);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+      const lx = toX(vals.length - 1), ly = toY(vals[vals.length - 1]);
+      ctx.fillStyle = color;
+      ctx.beginPath(); ctx.arc(lx, ly, 4.5, 0, Math.PI * 2); ctx.fill();
+    }
+    plotLine(valsB, colB);
+    plotLine(valsA, colA);
+
+    els.chartLegend.innerHTML = `<span style="color:${colA}">● ${ASSETS[keyA].name}</span> &nbsp; <span style="color:${colB}">● ${ASSETS[keyB].name}</span>`;
+  }
+
+  let lastResult = null;
+
+  function update() {
+    const principalWon = state.amountMan * 10000;
+    els.amountLabel.textContent = state.amountMan >= 10000 ? '1억 원' : `${state.amountMan.toLocaleString('ko-KR')}만 원`;
+    els.periodBadge.textContent = `${state.startYm.replace('-', '.')} → 2026.12`;
+
+    const resA = calcAsset(state.a, state.startYm, principalWon);
+    const resB = calcAsset(state.b, state.startYm, principalWon);
+    const diff = resA.finalWon - resB.finalWon;
+    const absDiff = Math.abs(diff);
+    const winner = diff >= 0 ? resA : resB;
+    const loser = diff >= 0 ? resB : resA;
+
+    els.winSub.textContent = `${state.startYm.replace('-', '.')}에 ${els.amountLabel.textContent} 투자했다면 (2026-12-18 원화 환산)`;
+    if (absDiff < 10000) {
+      els.winMain.textContent = `${resA.meta.name} vs ${resB.meta.name} 거의 동률!`;
+      els.winDiff.textContent = '두 종목의 원화 평가액이 비슷합니다';
+    } else {
+      els.winMain.textContent = `🏆 ${winner.meta.name} 승리!`;
+      els.winDiff.textContent = `${loser.meta.name}보다 +${fmtKrw(absDiff)} 더 벌었습니다`;
+    }
+
+    renderCard(els.cardA, resA, 'a');
+    renderCard(els.cardB, resB, 'b');
+
+    // Real-world consumption equivalents for the KRW difference
+    els.diffKrwBadge.textContent = `차액 ${fmtKrw(absDiff)}`;
+    const items = [
+      { ico: '☕', name: '아메리카노 (4,500원)', cnt: Math.floor(absDiff / 4500), unit: '잔' },
+      { ico: '🍗', name: '치킨 (23,000원)', cnt: Math.floor(absDiff / 23000), unit: '마리' },
+      { ico: '📱', name: '아이폰 Pro (155만)', cnt: (absDiff / 1550000).toFixed(1), unit: '대' },
+      { ico: '🚗', name: '아반떼 (2,300만)', cnt: (absDiff / 23000000).toFixed(2), unit: '대' }
+    ];
+    els.lifeGrid.innerHTML = items.map(it => `
+      <div class="life-item">
+        <div class="li-ico">${it.ico}</div>
+        <div class="li-name">${it.name}</div>
+        <div class="li-val">${Number(it.cnt).toLocaleString('ko-KR')}${it.unit}</div>
+      </div>
+    `).join('');
+
+    drawChart(state.startYm, principalWon, state.a, state.b);
+    lastResult = { resA, resB, diff, absDiff, winner, loser, principalWon, items };
+  }
+
+  function renderExportCard() {
+    if (!lastResult) return;
+    const { resA, resB, absDiff, winner, loser } = lastResult;
+    const c = els.exportCanvas;
+    const ctx = c.getContext('2d');
+    const W = 800, H = 800;
+
+    // Clean dark-navy card with emerald brand accent
+    ctx.fillStyle = '#0B1120';
+    ctx.fillRect(0, 0, W, H);
+
+    // Rounded inner panel
+    function rrect(x, y, w, h, r, fill, stroke, lw) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw || 2; ctx.stroke(); }
+    }
+
+    rrect(28, 28, W - 56, H - 56, 28, '#131C31', '#2A3852', 2);
+
+    // Brand badge
+    rrect(58, 58, 152, 42, 12, '#03C75A');
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 20px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('재테크베이비', 134, 86);
+
+    ctx.fillStyle = '#94A3B8';
+    ctx.font = 'bold 18px sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText(`${state.startYm.replace('-', '.')} → 2026.12 · 초기 ${els.amountLabel.textContent}`, W - 58, 86);
+
+    // Title
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '900 34px sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText('만약 그때 샀다면? 수익률 대결', 58, 156);
+
+    // Winner banner
+    rrect(58, 184, W - 116, 110, 20, '#0F2922', '#03C75A', 2);
+    ctx.fillStyle = '#10B981';
+    ctx.font = '900 28px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(`🏆 ${winner.meta.name} 승리!`, W / 2, 232);
+    ctx.fillStyle = '#F8FAFC';
+    ctx.font = 'bold 21px sans-serif';
+    ctx.fillText(`${loser.meta.name} 대비 +${fmtKrw(absDiff)} 차이`, W / 2, 270);
+
+    // Side-by-side Asset A vs B cards
+    function drawMiniCard(x, res, color) {
+      rrect(x, 320, 326, 230, 20, '#1E293B', color, 3);
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = 'bold 18px sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(`${res.meta.name} (${res.meta.ticker})`, x + 22, 362);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '900 30px sans-serif';
+      ctx.fillText(fmtKrw(res.finalWon), x + 22, 418);
+
+      ctx.fillStyle = res.krwRet >= 0 ? '#10B981' : '#F43F5E';
+      ctx.font = '900 24px sans-serif';
+      ctx.fillText(`원화 ${res.krwRet >= 0 ? '+' : ''}${res.krwRet.toFixed(1)}%`, x + 22, 464);
+
+      ctx.fillStyle = '#CBD5E1';
+      ctx.font = 'bold 16px sans-serif';
+      ctx.fillText(`현지 ${res.localRet >= 0 ? '+' : ''}${res.localRet.toFixed(1)}% · 환율 ${res.fxRet >= 0 ? '+' : ''}${res.fxRet.toFixed(1)}%`, x + 22, 515);
+    }
+    drawMiniCard(58, resA, '#10B981');
+    drawMiniCard(416, resB, '#3B82F6');
+
+    // Consumption box
+    rrect(58, 576, W - 116, 122, 20, '#1E293B', '#334155', 2);
+    ctx.fillStyle = '#FACC15';
+    ctx.font = 'bold 18px sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText('💸 수익 차액 현실 소비 환산', 82, 612);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 21px sans-serif';
+    const coffee = Math.floor(absDiff / 4500).toLocaleString('ko-KR');
+    const avante = (absDiff / 23000000).toFixed(2);
+    ctx.fillText(`☕ 아메리카노 ${coffee}잔   ·   🚗 아반떼 ${avante}대`, 82, 662);
+
+    // Footer watermark
+    ctx.fillStyle = '#10B981';
+    ctx.font = 'bold 18px sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText('investingbaby.com/what-if-timemachine/', 58, 742);
+    ctx.fillStyle = '#64748B';
+    ctx.font = '15px sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText('2026-12-18 기준 · 투자 권유 아님', W - 58, 742);
+
+    const link = document.createElement('a');
+    link.download = `재테크베이비_타임머신_${resA.meta.ticker}_vs_${resB.meta.ticker}.png`;
+    link.href = c.toDataURL('image/png');
+    link.click();
+
+    els.toast.classList.add('show');
+    setTimeout(() => els.toast.classList.remove('show'), 2400);
+  }
+
+  // Event listeners
+  els.presetGrid.addEventListener('click', e => {
+    const btn = e.target.closest('.preset-btn');
+    if (!btn) return;
+    els.presetGrid.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const ym = btn.dataset.ym;
+    if (ym === 'custom') {
+      els.customRow.classList.add('show');
+      state.startYm = els.customSel.value;
+    } else {
+      els.customRow.classList.remove('show');
+      state.startYm = ym;
+      els.customSel.value = ym;
+    }
+    update();
+  });
+
+  els.customSel.addEventListener('change', () => {
+    state.startYm = els.customSel.value;
+    update();
+  });
+
+  els.slider.addEventListener('input', () => {
+    state.amountMan = Number(els.slider.value);
+    els.quickAmts.querySelectorAll('.q-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.v) === state.amountMan));
+    update();
+  });
+
+  els.quickAmts.addEventListener('click', e => {
+    const btn = e.target.closest('.q-btn');
+    if (!btn) return;
+    state.amountMan = Number(btn.dataset.v);
+    els.slider.value = state.amountMan;
+    els.quickAmts.querySelectorAll('.q-btn').forEach(b => b.classList.toggle('active', b === btn));
+    update();
+  });
+
+  els.assetA.addEventListener('change', () => { state.a = els.assetA.value; update(); });
+  els.assetB.addEventListener('change', () => { state.b = els.assetB.value; update(); });
+  els.downloadBtn.addEventListener('click', renderExportCard);
+
+  els.themeBtn.addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme');
+    const next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    els.themeBtn.textContent = next === 'dark' ? '☀️ 라이트' : '🌙 다크';
+    update();
+  });
+
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
+</body>
+</html>

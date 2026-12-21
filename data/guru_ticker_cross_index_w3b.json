@@ -1,0 +1,340 @@
+{
+  "schema_version": "w3b-1.0",
+  "dataset_id": "guru_ticker_cross_index_w3b",
+  "source_dataset": "guru_13f.json",
+  "as_of_kst": "2026-12-21 18:25 KST",
+  "lag_notice_ko": "SEC Form 13F 공시는 분기 종료 후 최대 45일 시차가 존재합니다.",
+  "data_trust_meta": {
+    "source": "미국 SEC EDGAR 공식 Form 13F-HR 공시",
+    "cadence": "분기 1회 자동 갱신 (매년 2/5/8/11월 중순 공시 마감 직후)",
+    "last_checked_kst": "2026-12-21 18:25 KST",
+    "delay_notice": "분기 종료일 기준 최대 45일 지연 공시(SEC 규정)",
+    "is_delayed": true
+  },
+  "ticker_count": 14,
+  "overlap_tickers": [
+    "AAPL"
+  ],
+  "tickers": {
+    "AAPL": {
+      "ticker": "AAPL",
+      "guru_count": 2,
+      "total_reported_usd_k": 81320000.0,
+      "total_reported_krw_100m": 1166942.0,
+      "action_counts": {
+        "TRIM": 1,
+        "HOLD": 1
+      },
+      "holders": [
+        {
+          "cik": "0001067983",
+          "name_ko": "버크셔 해서웨이",
+          "rank": 1,
+          "weight_pct": 26.2,
+          "value_usd_k": 69900000.0,
+          "value_krw_100m": 1003065.0,
+          "qoq_action": "TRIM",
+          "period_of_report": "2026-09-30",
+          "filed_at": "2026-11-14"
+        },
+        {
+          "cik": "0001608046",
+          "name_ko": "국민연금공단 (NPS)",
+          "rank": 2,
+          "weight_pct": 8.37,
+          "value_usd_k": 11420000.0,
+          "value_krw_100m": 163877.0,
+          "qoq_action": "HOLD",
+          "period_of_report": "2026-09-30",
+          "filed_at": "2026-11-14"
+        }
+      ]
+    },
+    "AMZN": {
+      "ticker": "AMZN",
+      "guru_count": 1,
+      "total_reported_usd_k": 6910000.0,
+      "total_reported_krw_100m": 99158.5,
+      "action_counts": {
+        "ADD": 1
+      },
+      "holders": [
+        {
+          "cik": "0001608046",
+          "name_ko": "국민연금공단 (NPS)",
+          "rank": 4,
+          "weight_pct": 5.06,
+          "value_usd_k": 6910000.0,
+          "value_krw_100m": 99158.5,
+          "qoq_action": "ADD",
+          "period_of_report": "2026-09-30",
+          "filed_at": "2026-11-14"
+        }
+      ]
+    },
+    "AXP": {
+      "ticker": "AXP",
+      "guru_count": 1,
+      "total_reported_usd_k": 41100000.0,
+      "total_reported_krw_100m": 589785.0,
+      "action_counts": {
+        "HOLD": 1
+      },
+      "holders": [
+        {
+          "cik": "0001067983",
+          "name_ko": "버크셔 해서웨이",
+          "rank": 2,
+          "weight_pct": 15.4,
+          "value_usd_k": 41100000.0,
+          "value_krw_100m": 589785.0,
+          "qoq_action": "HOLD",
+          "period_of_report": "2026-09-30",
+          "filed_at": "2026-11-14"
+        }
+      ]
+    },
+    "BAC": {
+      "ticker": "BAC",
+      "guru_count": 1,
+      "total_reported_usd_k": 31700000.0,
+      "total_reported_krw_100m": 454895.0,
+      "action_counts": {
+        "TRIM": 1
+      },
+      "holders": [
+        {
+          "cik": "0001067983",
+          "name_ko": "버크셔 해서웨이",
+          "rank": 3,
+          "weight_pct": 11.88,
+          "value_usd_k": 31700000.0,
+          "value_krw_100m": 454895.0,
+          "qoq_action": "TRIM",
+          "period_of_report": "2026-09-30",
+          "filed_at": "2026-11-14"
+        }
+      ]
+    },
+    "CPNG": {
+      "ticker": "CPNG",
+      "guru_count": 1,
+      "total_reported_usd_k": 342000.0,
+      "total_reported_krw_100m": 4907.7,
+      "action_counts": {
+        "ADD": 1
+      },
+      "holders": [
+        {
+          "cik": "0001536411",
+          "name_ko": "듀케인 (드러켄밀러)",
+          "rank": 2,
+          "weight_pct": 8.65,
+          "value_usd_k": 342000.0,
+          "value_krw_100m": 4907.7,
+          "qoq_action": "ADD",
+          "period_of_report": "2026-09-30",
+          "filed_at": "2026-11-14"
+        }
+      ]
+    },
+    "CVX": {
+      "ticker": "CVX",
+      "guru_count": 1,
+      "total_reported_usd_k": 17500000.0,
+      "total_reported_krw_100m": 251125.0,
+      "action_counts": {
+        "HOLD": 1
+      },
+      "holders": [
+        {
+          "cik": "0001067983",
+          "name_ko": "버크셔 해서웨이",
+          "rank": 5,
+          "weight_pct": 6.56,
+          "value_usd_k": 17500000.0,
+          "value_krw_100m": 251125.0,
+          "qoq_action": "HOLD",
+          "period_of_report": "2026-09-30",
+          "filed_at": "2026-11-14"
+        }
+      ]
+    },
+    "KO": {
+      "ticker": "KO",
+      "guru_count": 1,
+      "total_reported_usd_k": 28600000.0,
+      "total_reported_krw_100m": 410410.0,
+      "action_counts": {
+        "HOLD": 1
+      },
+      "holders": [
+        {
+          "cik": "0001067983",
+          "name_ko": "버크셔 해서웨이",
+          "rank": 4,
+          "weight_pct": 10.72,
+          "value_usd_k": 28600000.0,
+          "value_krw_100m": 410410.0,
+          "qoq_action": "HOLD",
+          "period_of_report": "2026-09-30",
+          "filed_at": "2026-11-14"
+        }
+      ]
+    },
+    "META": {
+      "ticker": "META",
+      "guru_count": 1,
+      "total_reported_usd_k": 5120000.0,
+      "total_reported_krw_100m": 73472.0,
+      "action_counts": {
+        "TRIM": 1
+      },
+      "holders": [
+        {
+          "cik": "0001608046",
+          "name_ko": "국민연금공단 (NPS)",
+          "rank": 5,
+          "weight_pct": 3.75,
+          "value_usd_k": 5120000.0,
+          "value_krw_100m": 73472.0,
+          "qoq_action": "TRIM",
+          "period_of_report": "2026-09-30",
+          "filed_at": "2026-11-14"
+        }
+      ]
+    },
+    "MSFT": {
+      "ticker": "MSFT",
+      "guru_count": 1,
+      "total_reported_usd_k": 10680000.0,
+      "total_reported_krw_100m": 153258.0,
+      "action_counts": {
+        "HOLD": 1
+      },
+      "holders": [
+        {
+          "cik": "0001608046",
+          "name_ko": "국민연금공단 (NPS)",
+          "rank": 3,
+          "weight_pct": 7.83,
+          "value_usd_k": 10680000.0,
+          "value_krw_100m": 153258.0,
+          "qoq_action": "HOLD",
+          "period_of_report": "2026-09-30",
+          "filed_at": "2026-11-14"
+        }
+      ]
+    },
+    "NTRA": {
+      "ticker": "NTRA",
+      "guru_count": 1,
+      "total_reported_usd_k": 585000.0,
+      "total_reported_krw_100m": 8394.8,
+      "action_counts": {
+        "ADD": 1
+      },
+      "holders": [
+        {
+          "cik": "0001536411",
+          "name_ko": "듀케인 (드러켄밀러)",
+          "rank": 1,
+          "weight_pct": 14.8,
+          "value_usd_k": 585000.0,
+          "value_krw_100m": 8394.8,
+          "qoq_action": "ADD",
+          "period_of_report": "2026-09-30",
+          "filed_at": "2026-11-14"
+        }
+      ]
+    },
+    "NVDA": {
+      "ticker": "NVDA",
+      "guru_count": 1,
+      "total_reported_usd_k": 12850000.0,
+      "total_reported_krw_100m": 184397.5,
+      "action_counts": {
+        "ADD": 1
+      },
+      "holders": [
+        {
+          "cik": "0001608046",
+          "name_ko": "국민연금공단 (NPS)",
+          "rank": 1,
+          "weight_pct": 9.42,
+          "value_usd_k": 12850000.0,
+          "value_krw_100m": 184397.5,
+          "qoq_action": "ADD",
+          "period_of_report": "2026-09-30",
+          "filed_at": "2026-11-14"
+        }
+      ]
+    },
+    "TEVA": {
+      "ticker": "TEVA",
+      "guru_count": 1,
+      "total_reported_usd_k": 248000.0,
+      "total_reported_krw_100m": 3558.8,
+      "action_counts": {
+        "NEW": 1
+      },
+      "holders": [
+        {
+          "cik": "0001536411",
+          "name_ko": "듀케인 (드러켄밀러)",
+          "rank": 4,
+          "weight_pct": 6.27,
+          "value_usd_k": 248000.0,
+          "value_krw_100m": 3558.8,
+          "qoq_action": "NEW",
+          "period_of_report": "2026-09-30",
+          "filed_at": "2026-11-14"
+        }
+      ]
+    },
+    "TSM": {
+      "ticker": "TSM",
+      "guru_count": 1,
+      "total_reported_usd_k": 215000.0,
+      "total_reported_krw_100m": 3085.2,
+      "action_counts": {
+        "ADD": 1
+      },
+      "holders": [
+        {
+          "cik": "0001536411",
+          "name_ko": "듀케인 (드러켄밀러)",
+          "rank": 5,
+          "weight_pct": 5.44,
+          "value_usd_k": 215000.0,
+          "value_krw_100m": 3085.2,
+          "qoq_action": "ADD",
+          "period_of_report": "2026-09-30",
+          "filed_at": "2026-11-14"
+        }
+      ]
+    },
+    "WWD": {
+      "ticker": "WWD",
+      "guru_count": 1,
+      "total_reported_usd_k": 295000.0,
+      "total_reported_krw_100m": 4233.2,
+      "action_counts": {
+        "HOLD": 1
+      },
+      "holders": [
+        {
+          "cik": "0001536411",
+          "name_ko": "듀케인 (드러켄밀러)",
+          "rank": 3,
+          "weight_pct": 7.46,
+          "value_usd_k": 295000.0,
+          "value_krw_100m": 4233.2,
+          "qoq_action": "HOLD",
+          "period_of_report": "2026-09-30",
+          "filed_at": "2026-11-14"
+        }
+      ]
+    }
+  }
+}

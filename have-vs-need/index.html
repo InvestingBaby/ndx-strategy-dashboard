@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5모드 역산 · Have vs Need 은퇴·월배당 시뮬레이터 | 재테크베이비</title>
+  <meta name="description" content="목표 자산 역산, 목표 월배당 원금, 은퇴 시점, Have vs Need 자산 갭, 4% 룰 인출 가능액까지 5개 모드를 한 화면에서 즉시 역산하는 무료 시뮬레이터." />
+  <link rel="canonical" href="https://investingbaby.com/have-vs-need/" />
+  <meta property="og:title" content="5모드 역산 · Have vs Need 시뮬레이터 | 재테크베이비" />
+  <meta property="og:description" content="내가 모을 수 있는 돈(Have)과 목표에 필요한 돈(Need)의 격차를 5가지 역산 모드로 점검하세요." />
+  <meta property="og:image" content="https://investingbaby.com/assets/brand-mark.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"5모드 역산 · Have vs Need 시뮬레이터","url":"https://investingbaby.com/have-vs-need/","applicationCategory":"FinanceApplication","operatingSystem":"All"}</script>
+  <script src="../monetize_config.js"></script>
+  <link rel="stylesheet" href="../assets/ib_subcalc_theme.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif; background:#070a0f; color:#f1f5f9; padding:18px 14px 48px; }
+    .wrap { max-width:920px; margin:0 auto; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:16px; }
+    .brand { color:#38bdf8; text-decoration:none; font-weight:800; font-size:13.5px; }
+    .nav-links { display:flex; gap:8px; flex-wrap:wrap; }
+    .nav-links a { font-size:12px; color:#cbd5e1; text-decoration:none; padding:6px 10px; border-radius:999px; border:1px solid #1e293b; background:#0d121a; }
+    .hero { background:linear-gradient(135deg,#0f172a,#0b1322); border:1px solid rgba(245,158,11,0.38); border-radius:20px; padding:22px 20px; margin-bottom:16px; }
+    .badge { display:inline-block; padding:3px 10px; border-radius:999px; font-size:11px; font-weight:800; background:rgba(245,158,11,0.18); color:#fbbf24; margin-bottom:8px; }
+    h1 { margin:0 0 6px; font-size:24px; }
+    .lead { margin:0; font-size:13.5px; color:#94a3b8; line-height:1.5; }
+    .tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+    .tab { padding:9px 13px; border-radius:12px; border:1px solid #1e293b; background:#0d121a; color:#cbd5e1; font-size:12.5px; font-weight:800; cursor:pointer; }
+    .tab.active { background:#0284c7; border-color:#38bdf8; color:#fff; }
+    .card { background:#0d121a; border:1px solid #1e293b; border-radius:18px; padding:18px 20px; margin-bottom:14px; }
+    .form-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+    label { display:block; font-size:12px; color:#94a3b8; font-weight:700; margin-bottom:5px; }
+    input[type="number"] { width:100%; padding:10px 12px; border-radius:10px; border:1px solid #334155; background:#070a0f; color:#f1f5f9; font-size:15px; font-weight:800; font-variant-numeric:tabular-nums; }
+    .out-hero { margin-top:16px; padding:16px; border-radius:14px; background:#070a0f; border:1px solid rgba(56,189,248,0.35); }
+    .out-k { font-size:12px; color:#38bdf8; font-weight:800; }
+    .out-v { font-size:32px; font-weight:900; font-variant-numeric:tabular-nums; margin:4px 0; }
+    .out-s { font-size:13px; color:#cbd5e1; line-height:1.5; }
+    .cmp-row { margin-top:14px; display:grid; gap:9px; }
+    .cmp-label { display:flex; justify-content:space-between; font-size:12px; font-weight:700; margin-bottom:4px; }
+    .cmp-bg { height:12px; border-radius:999px; background:#1e293b; overflow:hidden; }
+    .cmp-fill-have { height:100%; background:#10b981; border-radius:999px; transition:width .3s; }
+    .cmp-fill-need { height:100%; background:#f59e0b; border-radius:999px; transition:width .3s; }
+    .ib-tbl-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+    table { width:100%; border-collapse:collapse; min-width:440px; font-size:13px; }
+    th, td { padding:9px 10px; border-bottom:1px solid #1e293b; text-align:left; font-variant-numeric:tabular-nums; }
+    th { font-size:11.5px; color:#94a3b8; }
+    @media (max-width:640px){ .form-grid { grid-template-columns:1fr; } h1{ font-size:21px; } .out-v{ font-size:26px; } }
+    html[data-theme="light"] body { background:#f8fafc; color:#0f172a; }
+    html[data-theme="light"] .hero, html[data-theme="light"] .card { background:#fff; border-color:#cbd5e1; }
+    html[data-theme="light"] .tab { background:#fff; border-color:#cbd5e1; color:#334155; }
+    html[data-theme="light"] input[type="number"], html[data-theme="light"] .out-hero { background:#f8fafc; color:#0f172a; border-color:#cbd5e1; }
+    html[data-theme="light"] .out-s { color:#334155; }
+    html[data-theme="light"] .nav-links a { background:#fff; border-color:#cbd5e1; color:#334155; }
+    html[data-theme="light"] th, html[data-theme="light"] td { border-bottom-color:#e2e8f0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../">← 재테크베이비 미국증시 허브</a>
+      <nav class="nav-links">
+        <a href="../retirement-drawdown/">은퇴 인출</a>
+        <a href="../dividend-calc/schd/">SCHD 월배당</a>
+        <a href="../etf-overlap/">ETF 중복도</a>
+        <a href="../calculators/">계산기 44종</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <span class="badge">WAVE 3-A · 5모드 역산 엔진</span>
+        <h1>🎯 5모드 역산 · Have vs Need 시뮬레이터</h1>
+        <p class="lead">목표 자산·월배당·은퇴 시점·자산 갭(Have vs Need)·4% 룰 인출액 5가지 모드를 한 화면에서 즉시 역산합니다. (단위: 만원, 세전 복리 기준 기본 가정)</p>
+      </section>
+
+      <div class="tabs" id="modeTabs" role="tablist">
+        <button class="tab active" data-mode="monthly">1. 필요 월 적립액</button>
+        <button class="tab" data-mode="dividend">2. 월배당 필요 원금</button>
+        <button class="tab" data-mode="years">3. 은퇴 시점 역산</button>
+        <button class="tab" data-mode="gap">4. Have vs Need 갭</button>
+        <button class="tab" data-mode="withdraw">5. 4% 인출 생활비</button>
+      </div>
+
+      <section class="card">
+        <div class="form-grid">
+          <div><label for="curAmt">현재 자산 (만원)</label><input id="curAmt" type="number" inputmode="decimal" value="5000" min="0" step="100" /></div>
+          <div><label for="goalAmt">목표 자산 / 필요 원금 (만원)</label><input id="goalAmt" type="number" inputmode="decimal" value="100000" min="100" step="500" /></div>
+          <div><label for="monthSave">월 적립액 (만원)</label><input id="monthSave" type="number" inputmode="decimal" value="150" min="0" step="10" /></div>
+          <div><label for="targetDiv">목표 세후 월배당 (만원)</label><input id="targetDiv" type="number" inputmode="decimal" value="200" min="10" step="10" /></div>
+          <div><label for="years">투자 기간 (년)</label><input id="years" type="number" inputmode="decimal" value="15" min="1" max="50" step="1" /></div>
+          <div><label for="rate">기대 연 수익률 / 배당률 (%)</label><input id="rate" type="number" inputmode="decimal" value="7" min="1" max="25" step="0.5" /></div>
+        </div>
+
+        <div class="out-hero" id="verdictOut">
+          <div class="out-k" id="outK">역산 결과</div>
+          <div class="out-v" id="outV">-</div>
+          <div class="out-s" id="outS">-</div>
+          <div class="cmp-row" id="cmpWrap">
+            <div><div class="cmp-label"><span>예상 자산 (Have)</span><span id="lblHave">-</span></div><div class="cmp-bg"><div class="cmp-fill-have" id="barHave" style="width:50%;"></div></div></div>
+            <div><div class="cmp-label"><span>목표 자산 (Need)</span><span id="lblNeed">-</span></div><div class="cmp-bg"><div class="cmp-fill-need" id="barNeed" style="width:100%;"></div></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 style="margin:0 0 10px;font-size:16px;">수익률 민감도 비교 (보수 5% / 기준 7% / 적극 9%)</h2>
+        <div class="ib-tbl-scroll">
+          <table>
+            <thead><tr><th>시나리오</th><th>연 수익률</th><th>핵심 결과값</th><th>Have vs Need 판정</th></tr></thead>
+            <tbody id="sensBody"></tbody>
+          </table>
+        </div>
+        <p style="font-size:11.5px;color:#64748b;margin-top:10px;">※ 인플레이션·환율·세금 변동은 반영하지 않은 단순 복리 시뮬레이션이며(월배당 원금 모드는 배당소득세 15.4% 반영), 실제 투자 결과와 다를 수 있습니다.</p>
+      </section>
+    </main>
+  </div>
+  <script>
+  (function(){
+    var mode = "monthly";
+    function fmt(n){ return Math.round(n).toLocaleString("ko-KR") + "만원"; }
+    function fv(pv, pmt, yrs, rPct){
+      var r = rPct / 100 / 12, n = yrs * 12;
+      if (r <= 0) return pv + pmt * n;
+      return pv * Math.pow(1 + r, n) + pmt * ((Math.pow(1 + r, n) - 1) / r);
+    }
+    function reqPmt(pv, target, yrs, rPct){
+      var r = rPct / 100 / 12, n = yrs * 12;
+      var rem = target - pv * Math.pow(1 + r, n);
+      if (rem <= 0) return 0;
+      if (r <= 0) return rem / n;
+      return rem / ((Math.pow(1 + r, n) - 1) / r);
+    }
+    function reqYears(pv, pmt, target, rPct){
+      var r = rPct / 100 / 12, bal = pv;
+      for (var m = 1; m <= 600; m++){
+        bal = bal * (1 + r) + pmt;
+        if (bal >= target) return m / 12;
+      }
+      return 50.1;
+    }
+    function calc(){
+      var pv = Math.max(0, Number(document.getElementById("curAmt").value) || 0);
+      var goal = Math.max(100, Number(document.getElementById("goalAmt").value) || 100000);
+      var pmt = Math.max(0, Number(document.getElementById("monthSave").value) || 0);
+      var tDiv = Math.max(10, Number(document.getElementById("targetDiv").value) || 200);
+      var yrs = Math.max(1, Number(document.getElementById("years").value) || 15);
+      var rate = Math.max(1, Number(document.getElementById("rate").value) || 7);
+
+      var haveAmt = fv(pv, pmt, yrs, rate);
+      var needAmt = goal;
+      var outK = "", outV = "", outS = "";
+
+      if (mode === "monthly"){
+        var p = reqPmt(pv, goal, yrs, rate);
+        outK = "목표 " + fmt(goal) + " 달성에 필요한 월 적립액";
+        outV = fmt(p) + " / 월";
+        outS = "현재 자산 " + fmt(pv) + " · 연 " + rate + "% · " + yrs + "년 기준입니다. 현재 월 적립액(" + fmt(pmt) + ") 대비 " + (p > pmt ? fmt(p - pmt) + " 추가 필요" : "충분히 달성 가능") + "합니다.";
+      } else if (mode === "dividend"){
+        var netYield = (rate / 100) * (1 - 0.154);
+        needAmt = (tDiv * 12) / Math.max(0.005, netYield);
+        haveAmt = pv;
+        outK = "세후 월배당 " + fmt(tDiv) + " 달성에 필요한 투자 원금";
+        outV = fmt(needAmt);
+        outS = "연 배당률 " + rate + "% · 배당소득세 15.4% 차감 기준(실효 " + (netYield * 100).toFixed(2) + "%)입니다. 현재 자산 대비 부족분은 " + fmt(Math.max(0, needAmt - pv)) + "입니다.";
+      } else if (mode === "years"){
+        var y = reqYears(pv, pmt, goal, rate);
+        outK = "목표 자산 " + fmt(goal) + " 예상 도달 시점";
+        outV = y > 50 ? "50년 이상" : y.toFixed(1) + "년";
+        outS = "월 " + fmt(pmt) + " 적립 · 연 " + rate + "% 복리 유지 시 " + (y > 50 ? "추가 적립 또는 수익률 점검이 필요합니다." : "약 " + Math.ceil(y) + "년 후 목표 달성 궤적입니다.");
+      } else if (mode === "gap"){
+        var gap = haveAmt - goal;
+        outK = "Have vs Need 자산 격차 진단 (" + yrs + "년 후)";
+        outV = (gap >= 0 ? "+" : "-") + fmt(Math.abs(gap));
+        outS = "예상 자산(Have) " + fmt(haveAmt) + " vs 목표 자산(Need) " + fmt(goal) + " → " + (gap >= 0 ? "목표 초과 달성 예상!" : "부족분 해소를 위해 월 " + fmt(reqPmt(pv, goal, yrs, rate) - pmt) + " 증액 권장.");
+      } else {
+        var monthly4 = (haveAmt * 0.04) / 12;
+        outK = "4% 룰 기반 은퇴 후 예상 월 인출액 (" + yrs + "년 후)";
+        outV = fmt(monthly4) + " / 월";
+        outS = yrs + "년 후 예상 자산 " + fmt(haveAmt) + "에서 연 4% 정률 인출 시 월 세전 생활비입니다.";
+      }
+
+      document.getElementById("outK").textContent = outK;
+      document.getElementById("outV").textContent = outV;
+      document.getElementById("outS").textContent = outS;
+
+      var maxB = Math.max(haveAmt, needAmt, 1);
+      document.getElementById("lblHave").textContent = fmt(haveAmt);
+      document.getElementById("lblNeed").textContent = fmt(needAmt);
+      document.getElementById("barHave").style.width = Math.min(100, (haveAmt / maxB) * 100) + "%";
+      document.getElementById("barNeed").style.width = Math.min(100, (needAmt / maxB) * 100) + "%";
+
+      var sc = [{ n:"보수적", r:5 }, { n:"기준", r:7 }, { n:"적극적", r:9 }];
+      document.getElementById("sensBody").innerHTML = sc.map(function(s){
+        var vTxt = "", ok = false;
+        if (mode === "monthly"){ var rp = reqPmt(pv, goal, yrs, s.r); vTxt = "월 " + fmt(rp); ok = rp <= pmt; }
+        else if (mode === "dividend"){ var nw = (tDiv * 12) / ((s.r / 100) * 0.846); vTxt = fmt(nw); ok = pv >= nw; }
+        else if (mode === "years"){ var ry = reqYears(pv, pmt, goal, s.r); vTxt = ry > 50 ? "50년+" : ry.toFixed(1) + "년"; ok = ry <= yrs; }
+        else if (mode === "gap"){ var hv = fv(pv, pmt, yrs, s.r); vTxt = fmt(hv); ok = hv >= goal; }
+        else { var hv2 = fv(pv, pmt, yrs, s.r); vTxt = "월 " + fmt((hv2 * 0.04) / 12); ok = hv2 >= goal; }
+        return '<tr><td><strong>' + s.n + '</strong></td><td>' + s.r + '%</td><td><strong>' + vTxt + '</strong></td><td style="color:' + (ok ? '#34d399' : '#fbbf24') + ';font-weight:800;">' + (ok ? '목표 충족' : '보완 필요') + '</td></tr>';
+      }).join("");
+    }
+
+    document.querySelectorAll("#modeTabs .tab").forEach(function(b){
+      b.addEventListener("click", function(){
+        document.querySelectorAll("#modeTabs .tab").forEach(function(x){ x.classList.remove("active"); });
+        b.classList.add("active");
+        mode = b.getAttribute("data-mode");
+        calc();
+      });
+    });
+    document.querySelectorAll("input").forEach(function(inp){ inp.addEventListener("input", calc); });
+    calc();
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+/* 재테크베이비 v5 서브 계산기 공용 라이트/다크 테마 & 390px 모바일 가드 */
+.ib-tbl-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 12px 0;
+  border-radius: 10px;
+}
+.ib-tbl-scroll > table {
+  width: 100%;
+  margin: 0 !important;
+}
+.ib-xlinks-box {
+  margin: 24px 0 12px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+.ib-xlinks-ttl {
+  font-size: 14px;
+  font-weight: 800;
+  color: #e2e8f0;
+  margin: 0 0 12px;
+}
+.ib-xlinks-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.ib-xlink-card {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: rgba(30, 41, 59, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  text-decoration: none !important;
+  color: #f1f5f9 !important;
+  transition: border-color .15s, transform .15s;
+}
+.ib-xlink-card:hover {
+  border-color: rgba(56, 189, 248, 0.55);
+  transform: translateY(-1px);
+}
+.ib-xlink-card b { font-size: 13px; font-weight: 800; color: #f8fafc; }
+.ib-xlink-card span { font-size: 11.5px; color: #94a3b8; }
+
+.ib-13f-lag-banner {
+  margin: 12px 0 18px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.38);
+  color: #fde68a;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+.ib-13f-lag-banner strong { color: #fbbf24; }
+.ib-13f-sample-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(56, 189, 248, 0.18);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.ib-theme-fab {
+  position: fixed;
+  right: 16px;
+  bottom: 18px;
+  z-index: 990;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  background: rgba(15, 23, 42, 0.9);
+  color: #e2e8f0;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(8px);
+}
+.ib-theme-fab:hover { border-color: #38bdf8; }
+
+/* ===== Unified Light Theme (synced with homepage ndx_theme_v2) ===== */
+html[data-theme='light'] {
+  --bg: #f4f7fb !important;
+  --bg2: #eef2f7 !important;
+  --panel: #ffffff !important;
+  --panel2: #f8fafc !important;
+  --card: #ffffff !important;
+  --surface: #ffffff !important;
+  --text: #0f172a !important;
+  --fg: #0f172a !important;
+  --muted: #475569 !important;
+  --faint: #64748b !important;
+  --line: rgba(15, 23, 42, 0.12) !important;
+  --line2: rgba(15, 23, 42, 0.22) !important;
+  --border: rgba(15, 23, 42, 0.12) !important;
+  --accent: #0284c7 !important;
+  color-scheme: light;
+}
+html[data-theme='light'] body {
+  background: #f4f7fb !important;
+  color: #0f172a !important;
+}
+html[data-theme='light'] header,
+html[data-theme='light'] nav,
+html[data-theme='light'] .topbar,
+html[data-theme='light'] .nav-bar,
+html[data-theme='light'] .ib-header {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+  color: #0f172a !important;
+}
+html[data-theme='light'] .card,
+html[data-theme='light'] .sec-card,
+html[data-theme='light'] .panel,
+html[data-theme='light'] .box,
+html[data-theme='light'] .result-card,
+html[data-theme='light'] .kpi-card,
+html[data-theme='light'] .faq-item,
+html[data-theme='light'] details,
+html[data-theme='light'] article,
+html[data-theme='light'] .ib-xlinks-box {
+  background: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+  color: #0f172a !important;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05) !important;
+}
+html[data-theme='light'] h1,
+html[data-theme='light'] h2,
+html[data-theme='light'] h3,
+html[data-theme='light'] h4,
+html[data-theme='light'] summary,
+html[data-theme='light'] .ib-xlinks-ttl,
+html[data-theme='light'] .ib-xlink-card b {
+  color: #0f172a !important;
+}
+html[data-theme='light'] p,
+html[data-theme='light'] li,
+html[data-theme='light'] td,
+html[data-theme='light'] label,
+html[data-theme='light'] .sub,
+html[data-theme='light'] .desc,
+html[data-theme='light'] .muted,
+html[data-theme='light'] .ib-xlink-card span {
+  color: #334155 !important;
+}
+html[data-theme='light'] th {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+html[data-theme='light'] tr,
+html[data-theme='light'] td {
+  border-color: rgba(15, 23, 42, 0.10) !important;
+}
+html[data-theme='light'] input,
+html[data-theme='light'] select,
+html[data-theme='light'] textarea {
+  background: #f8fafc !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.22) !important;
+}
+html[data-theme='light'] .ib-xlink-card {
+  background: #f8fafc !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+  color: #0f172a !important;
+}
+html[data-theme='light'] .ib-13f-lag-banner {
+  background: #fffbeb !important;
+  border-color: #f59e0b !important;
+  color: #78350f !important;
+}
+html[data-theme='light'] .ib-13f-lag-banner strong { color: #b45309 !important; }
+html[data-theme='light'] .ib-theme-fab {
+  background: rgba(255, 255, 255, 0.95) !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.2) !important;
+}
+
+/* ===== 390px Mobile Horizontal Overflow Guard ===== */
+@media (max-width: 640px) {
+  html, body {
+    overflow-x: hidden !important;
+    max-width: 100vw !important;
+  }
+  .ib-xlinks-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .ib-theme-fab {
+    bottom: 12px;
+    right: 12px;
+    padding: 7px 11px;
+    font-size: 11.5px;
+  }
+}

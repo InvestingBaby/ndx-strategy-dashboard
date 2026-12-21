@@ -6,7 +6,8 @@
 // - 계산기 해설/FAQ 아래 [슬롯 2]: 애드센스 승인 전 다크모드 추천 도서 카드 / 승인 후 수동 애드센스 2슬롯
 window.IB_MONETIZE = {
   brand: "재테크베이비",
-  brandSlogan: "성장하는 투자습관 · 미국증시 데이터 & 36종 금융 계산기",
+  kakaoJsKey: "", // Wave 2: 카카오 JavaScript 앱키 입력 시 1순위 Kakao.Share 자동 활성
+  brandSlogan: "성장하는 투자습관 · 미국증시 데이터 & 44종 금융 계산기",
   brandMarkPath: "/assets/brand-mark.png",
   blogUrl: "https://blog.naver.com/investingbaby",
   youtubeUrl: "https://www.youtube.com/@Invest_ing_Baby",
@@ -15,11 +16,103 @@ window.IB_MONETIZE = {
   blogRssUrl: "https://rss.blog.naver.com/investingbaby.xml",
   youtubeShortsUrl: "https://www.youtube.com/@Invest_ing_Baby/shorts",
   latestBlogFallback: [
-    { date: "2026.12.19", tag: "NVDA", cat: "미국 개별주", title: "엔비디아(NVDA) 주가 전망 · 밸류에이션 & 200일선 핵심 체크", url: "https://blog.naver.com/PostSearchList.naver?blogId=investingbaby&SearchText=NVDA", accent: "#22c55e", metric: "200MA" },
-    { date: "2026.12.19", tag: "AMD", cat: "AI 반도체", title: "AMD 실적·AI 가속기 점유율 분석 및 분할 접근 구간 정리", url: "https://blog.naver.com/PostSearchList.naver?blogId=investingbaby&SearchText=AMD", accent: "#60a5fa", metric: "PER" },
-    { date: "2026.12.19", tag: "AAPL", cat: "빅테크", title: "애플(AAPL) 현금흐름·자사주 매입과 현 주가 위치 점검", url: "https://blog.naver.com/PostSearchList.naver?blogId=investingbaby&SearchText=AAPL", accent: "#a78bfa", metric: "FCF" },
-    { date: "2026.12.18", tag: "MU", cat: "메모리", title: "마이크론(MU) HBM 사이클 체크 · 지금 사도 될까?", url: "https://blog.naver.com/PostSearchList.naver?blogId=investingbaby&SearchText=MU", accent: "#f59e0b", metric: "HBM" }
+    { date: "2026.12.21", tag: "양도세", cat: "절세 실전", title: "미국주식 양도소득세 250만원 공제·손익통산 연말 체크리스트", url: "https://blog.naver.com/PostSearchList.naver?blogId=investingbaby&SearchText=%EB%AF%B8%EA%B5%AD%EC%A3%BC%EC%8B%9D%20%EC%96%91%EB%8F%84%EC%84%B8&utm_source=site&utm_medium=blog_fallback&utm_campaign=capital_gains_tax", accent: "#38bdf8", metric: "250만원" },
+    { date: "2026.12.21", tag: "연말정산", cat: "직장인 절세", title: "2026 연말정산 카드 황금비율·ISA/연금 세액공제 최대화 가이드", url: "https://blog.naver.com/PostSearchList.naver?blogId=investingbaby&SearchText=%EC%97%B0%EB%A7%90%EC%A0%95%EC%82%B0&utm_source=site&utm_medium=blog_fallback&utm_campaign=year_end_tax_2026", accent: "#10b981", metric: "환급" },
+    { date: "2026.12.21", tag: "환율", cat: "미국주식", title: "미국주식 환율 손익분기점 계산법 · 원달러 변동 대응 전략", url: "https://blog.naver.com/PostSearchList.naver?blogId=investingbaby&SearchText=%ED%99%98%EC%9C%A8%20%EC%86%90%EC%9D%B5%EB%B6%84%EA%B8%B0%EC%A0%90&utm_source=site&utm_medium=blog_fallback&utm_campaign=us_stock_fx_return", accent: "#818cf8", metric: "USD/KRW" },
+    { date: "2026.12.21", tag: "SCHD", cat: "배당성장", title: "SCHD 월배당 복리 시뮬레이션 · 세후 배당성장 장기 전략", url: "https://blog.naver.com/PostSearchList.naver?blogId=investingbaby&SearchText=%EB%B0%B0%EB%8B%B9&utm_source=site&utm_medium=blog_fallback&utm_campaign=dividend_calc", accent: "#f59e0b", metric: "월배당" }
   ],
+  contentBridge10: {
+    "capital-gains-tax": {
+      badge: "양도세 1:1 심화 해설",
+      title: "해외주식 양도소득세 250만원 공제 · 손익통산 실전 체크리스트",
+      blogLabel: "블로그 양도세 해설 보기",
+      blogUrl: "https://blog.naver.com/PostSearchList.naver?blogId=investingbaby&SearchText=%EB%AF%B8%EA%B5%AD%EC%A3%BC%EC%8B%9D%20%EC%96%91%EB%8F%84%EC%84%B8",
+      ytLabel: "유튜브 30초 양도세 쇼츠",
+      ytUrl: "https://www.youtube.com/@Invest_ing_Baby/shorts",
+      campaign: "capital_gains_tax"
+    },
+    "salary-net-2026": {
+      badge: "연봉·실수령 1:1 심화 해설",
+      title: "2026 연봉 실수령액 · 4대보험·비과세 식대 절세 포인트 정리",
+      blogLabel: "블로그 연봉 실수령 글 보기",
+      blogUrl: "https://blog.naver.com/PostSearchList.naver?blogId=investingbaby&SearchText=2026%20%EC%97%B0%EB%B4%89%20%EC%8B%A4%EC%88%98%EB%A0%B9%EC%95%A1",
+      ytLabel: "유튜브 30초 월급 쇼츠",
+      ytUrl: "https://www.youtube.com/@Invest_ing_Baby/shorts",
+      campaign: "salary_net_2026"
+    },
+    "year-end-tax-2026": {
+      badge: "연말정산 1:1 심화 해설",
+      title: "2026 연말정산 신용·체크카드 황금비율 & 세액공제 한도 총정리",
+      blogLabel: "블로그 연말정산 가이드",
+      blogUrl: "https://blog.naver.com/PostSearchList.naver?blogId=investingbaby&SearchText=%EC%97%B0%EB%A7%90%EC%A0%95%EC%82%B0",
+      ytLabel: "유튜브 30초 연말정산 쇼츠",
+      ytUrl: "https://www.youtube.com/@Invest_ing_Baby/shorts",
+      campaign: "year_end_tax_2026"
+    },
+    "us-stock-fx-return": {
+      badge: "환율·수익률 1:1 심화 해설",
+      title: "미국주식 환율 손익분기점 · 고환율 구간 분할 매수 전략",
+      blogLabel: "블로그 환율 수익률 해설",
+      blogUrl: "https://blog.naver.com/PostSearchList.naver?blogId=investingbaby&SearchText=%ED%99%98%EC%9C%A8%20%EC%86%90%EC%9D%B5%EB%B6%84%EA%B8%B0%EC%A0%90",
+      ytLabel: "유튜브 30초 환율 쇼츠",
+      ytUrl: "https://www.youtube.com/@Invest_ing_Baby/shorts",
+      campaign: "us_stock_fx_return"
+    },
+    "dividend-calc": {
+      badge: "월배당·SCHD 1:1 심화 해설",
+      title: "SCHD·미국 배당성장 ETF 세후 월배당 & 배당재투자 실전 리포트",
+      blogLabel: "블로그 배당 투자 글 보기",
+      blogUrl: "https://blog.naver.com/PostSearchList.naver?blogId=investingbaby&SearchText=%EB%B0%B0%EB%8B%B9",
+      ytLabel: "유튜브 30초 배당 쇼츠",
+      ytUrl: "https://www.youtube.com/@Invest_ing_Baby/shorts",
+      campaign: "dividend_calc"
+    },
+    "etf-compare": {
+      badge: "ETF 비교 1:1 심화 해설",
+      title: "QQQ vs QQQM · 미국 대표 지수 ETF 보수·장기 복리 격차 분석",
+      blogLabel: "블로그 QQQ·ETF 비교 글",
+      blogUrl: "https://blog.naver.com/PostSearchList.naver?blogId=investingbaby&SearchText=QQQ",
+      ytLabel: "유튜브 30초 ETF 쇼츠",
+      ytUrl: "https://www.youtube.com/@Invest_ing_Baby/shorts",
+      campaign: "etf_compare"
+    },
+    "tax-account-order": {
+      badge: "절세계좌 1:1 심화 해설",
+      title: "ISA · 연금저축 · IRP 납입 우선순위와 3계좌 세금 절감 시뮬레이션",
+      blogLabel: "블로그 ISA·연금 가이드",
+      blogUrl: "https://blog.naver.com/PostSearchList.naver?blogId=investingbaby&SearchText=ISA%20%EC%97%B0%EA%B8%88",
+      ytLabel: "유튜브 30초 절세계좌 쇼츠",
+      ytUrl: "https://www.youtube.com/@Invest_ing_Baby/shorts",
+      campaign: "tax_account_order"
+    },
+    "stress-dsr-calc": {
+      badge: "주담대·DSR 1:1 심화 해설",
+      title: "스트레스 DSR 3단계 주담대 한도 축소 폭 & 금리 유형별 비교",
+      blogLabel: "블로그 스트레스 DSR 글",
+      blogUrl: "https://blog.naver.com/PostSearchList.naver?blogId=investingbaby&SearchText=%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%8A%A4%20DSR",
+      ytLabel: "유튜브 30초 대출·DSR 쇼츠",
+      ytUrl: "https://www.youtube.com/@Invest_ing_Baby/shorts",
+      campaign: "stress_dsr_calc"
+    },
+    "guru-portfolio": {
+      badge: "월가 13F 1:1 심화 해설",
+      title: "월가 거장 13F 포트폴리오 최신 매수·매도 종목과 비중 변화 해석",
+      blogLabel: "블로그 포트폴리오 분석",
+      blogUrl: "https://blog.naver.com/PostSearchList.naver?blogId=investingbaby&SearchText=%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4",
+      ytLabel: "유튜브 30초 거장 13F 쇼츠",
+      ytUrl: "https://www.youtube.com/@Invest_ing_Baby/shorts",
+      campaign: "guru_portfolio"
+    },
+    "car-buy-compare": {
+      badge: "자동차 금융 1:1 심화 해설",
+      title: "자동차 현금·할부·리스·장기렌트 5년 총비용 & 유지비 절약법",
+      blogLabel: "블로그 자동차 비교 글",
+      blogUrl: "https://blog.naver.com/PostSearchList.naver?blogId=investingbaby&SearchText=%EC%9E%90%EB%8F%99%EC%B0%A8",
+      ytLabel: "유튜브 30초 재테크 쇼츠",
+      ytUrl: "https://www.youtube.com/@Invest_ing_Baby/shorts",
+      campaign: "car_buy_compare"
+    }
+  },
   latestShorts: [
     // S12: videoId 미확정 더미 카드 제거 완료 — 실영상 ID 확정 시 !영상/!자동화 협업 후 추가
   ],
@@ -1658,3 +1751,196 @@ window.ibTrack = function(eventName, params) {
   (document.head || document.documentElement).appendChild(st);
 })();
 // === IB_UI_POLISH_261221_END ===
+
+
+/* === S36: Standardized GA4 Events (v2 — block calc_complete first-input false trigger, 0B PII) === */
+(function(){
+  var slug = (location.pathname || "/").replace(/^\/|\/$/g, "") || "home";
+  var started = false;
+  var inputCount = 0;
+  var completeTimer = null;
+  var lastCompleteTs = 0;
+  function sendGa(evName, params){
+    try {
+      if (typeof window.gtag === "function") {
+        window.gtag("event", evName, params || { tool_slug: slug });
+      }
+    } catch (_e) {}
+  }
+  function fireCompleteOnce(triggerType){
+    var now = Date.now();
+    if (now - lastCompleteTs < 5000) return;
+    lastCompleteTs = now;
+    sendGa("tool_complete", { tool_slug: slug, trigger: triggerType });
+  }
+  document.addEventListener("input", function(e){
+    var t = e.target;
+    if (!t || !/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)) return;
+    inputCount += 1;
+    if (!started) {
+      started = true;
+      sendGa("tool_start", { tool_slug: slug });
+      // Do NOT fire tool_complete on the very first input (prevents S31/S36 false positive)
+      return;
+    }
+    if (completeTimer) clearTimeout(completeTimer);
+    completeTimer = setTimeout(function(){
+      if (inputCount >= 2) fireCompleteOnce("multi_input_debounced");
+    }, 1500);
+  }, { passive: true });
+  document.addEventListener("change", function(e){
+    var t = e.target;
+    if (!t || !/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)) return;
+    if (inputCount >= 2) fireCompleteOnce("change_after_edit");
+  }, { passive: true });
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest ? e.target.closest('nav[aria-label="함께 보는 금융 도구"] a, .ib-rel-nav a, .v103-tool-card') : null;
+    if (a && a.getAttribute("href")) {
+      sendGa("related_tool_click", { tool_slug: slug, target_path: a.getAttribute("href").slice(0, 80) });
+      return;
+    }
+    var btn = e.target && e.target.closest ? e.target.closest('#btnCopyStateUrl, #btnExportPng, #ibShareUrlBtn, #ibSharePngBtn, #ibShareSafeTextBtn') : null;
+    if (btn) {
+      sendGa("share_success", { tool_slug: slug, share_type: btn.id });
+    }
+  }, { passive: true });
+})();
+
+// === IB_3CH_BRIDGE_10_START ===
+/* 11) 3-Channel 1:1 Reverse-Link Bridge (Site -> Naver Blog + YouTube Shorts + /links/, S34 0B PII) */
+(function(){
+  try {
+    var path = (location.pathname || "/").replace(/index\.html$/i, "");
+    var cleanSlug = path.replace(/^\/|\/$/g, "");
+    // Exclude home ("") and /links/ itself
+    if (!cleanSlug || cleanSlug === "links" || cleanSlug === "about" || cleanSlug === "privacy.html" || cleanSlug === "terms.html") return;
+
+    var cfg = window.IB_MONETIZE || {};
+    var map10 = cfg.contentBridge10 || {};
+    var ALIAS = {
+      "dividend-calc/schd": "dividend-calc",
+      "etf-compare/qqq-vs-qqqm": "etf-compare",
+      "isa-pension": "tax-account-order"
+    };
+    var lookupKey = map10[cleanSlug] ? cleanSlug : (ALIAS[cleanSlug] || cleanSlug.split("/")[0]);
+    var item = map10[lookupKey];
+
+    if (!item && cleanSlug === "calculators") {
+      item = {
+        badge: "3채널 연동 · 블로그 & 유튜브",
+        title: "계산기 숫자가 궁금할 땐? 주제별 블로그 해설 & 30초 쇼츠 바로 보기",
+        blogLabel: "네이버 블로그 해설 모음",
+        blogUrl: cfg.blogUrl || "https://blog.naver.com/investingbaby",
+        ytLabel: "유튜브 30초 쇼츠 보기",
+        ytUrl: cfg.youtubeShortsUrl || "https://www.youtube.com/@Invest_ing_Baby/shorts",
+        campaign: "calculators_hub"
+      };
+    } else if (!item) {
+      item = {
+        badge: "3채널 심화 해설",
+        title: "이 계산기와 함께 보는 재테크베이비 블로그 리포트 · 유튜브 30초 쇼츠",
+        blogLabel: "네이버 블로그 해설 보기",
+        blogUrl: cfg.blogUrl || "https://blog.naver.com/investingbaby",
+        ytLabel: "유튜브 30초 쇼츠 보기",
+        ytUrl: cfg.youtubeShortsUrl || "https://www.youtube.com/@Invest_ing_Baby/shorts",
+        campaign: cleanSlug.replace(/[^a-z0-9_-]/gi, "_").slice(0, 40) || "calc_bridge"
+      };
+    }
+
+    // Build S34-safe UTM links (strictly slug + channel only, never financial inputs)
+    function withUtm(baseUrl, contentTag) {
+      var sep = baseUrl.indexOf("?") === -1 ? "?" : "&";
+      return baseUrl + sep + "utm_source=site&utm_medium=calc_bridge&utm_campaign=" + encodeURIComponent(item.campaign) + "&utm_content=" + encodeURIComponent(contentTag);
+    }
+
+    var depth = cleanSlug.split("/").length;
+    var prefix = "";
+    for (var i = 0; i < depth; i++) prefix += "../";
+    var linksHref = prefix + "links/?utm_source=site&utm_medium=calc_bridge&utm_campaign=" + encodeURIComponent(item.campaign) + "&utm_content=links_hub";
+
+    function mountBridgeCard() {
+      if (document.getElementById("ib3ChBridgeCard")) return;
+
+      if (!document.getElementById("ib3ChBridgeStyle")) {
+        var st = document.createElement("style");
+        st.id = "ib3ChBridgeStyle";
+        st.textContent = [
+          "#ib3ChBridgeCard{margin:20px auto 12px;max-width:960px;padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,rgba(15,23,42,.92),rgba(17,24,39,.88));border:1px solid rgba(56,189,248,.32);box-shadow:0 8px 24px rgba(2,6,23,.28);color:#f1f5f9;font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif;box-sizing:border-box;width:100%;}",
+          "#ib3ChBridgeCard .ib3-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;}",
+          "#ib3ChBridgeCard .ib3-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.3px;background:rgba(56,189,248,.16);color:#38bdf8;border:1px solid rgba(56,189,248,.35);}",
+          "#ib3ChBridgeCard .ib3-hub{font-size:11.5px;font-weight:700;color:#94a3b8;text-decoration:none;}",
+          "#ib3ChBridgeCard .ib3-hub:hover{color:#38bdf8;text-decoration:underline;}",
+          "#ib3ChBridgeCard .ib3-title{font-size:14.5px;font-weight:800;line-height:1.45;color:#f8fafc;margin:0 0 12px;}",
+          "#ib3ChBridgeCard .ib3-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;}",
+          "#ib3ChBridgeCard .ib3-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 14px;border-radius:12px;font-size:13px;font-weight:800;text-decoration:none;min-height:44px;transition:transform .12s,border-color .12s,background .12s;text-align:center;box-sizing:border-box;}",
+          "#ib3ChBridgeCard .ib3-btn:hover{transform:translateY(-1px);}",
+          "#ib3ChBridgeCard .ib3-blog{background:rgba(16,185,129,.16);border:1px solid rgba(16,185,129,.45);color:#6ee7b7;}",
+          "#ib3ChBridgeCard .ib3-blog:hover{background:rgba(16,185,129,.24);border-color:#10b981;}",
+          "#ib3ChBridgeCard .ib3-yt{background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.45);color:#fcd34d;}",
+          "#ib3ChBridgeCard .ib3-yt:hover{background:rgba(245,158,11,.24);border-color:#f59e0b;}",
+          "html[data-theme='light'] #ib3ChBridgeCard,body[data-theme='light'] #ib3ChBridgeCard{background:linear-gradient(135deg,#f8fafc,#eff6ff);border:1px solid rgba(2,132,199,.28);box-shadow:0 6px 18px rgba(15,23,42,.06);color:#0f172a;}",
+          "html[data-theme='light'] #ib3ChBridgeCard .ib3-title,body[data-theme='light'] #ib3ChBridgeCard .ib3-title{color:#0f172a;}",
+          "html[data-theme='light'] #ib3ChBridgeCard .ib3-badge,body[data-theme='light'] #ib3ChBridgeCard .ib3-badge{background:rgba(2,132,199,.10);color:#0369a1;border-color:rgba(2,132,199,.30);}",
+          "html[data-theme='light'] #ib3ChBridgeCard .ib3-hub,body[data-theme='light'] #ib3ChBridgeCard .ib3-hub{color:#475569;}",
+          "html[data-theme='light'] #ib3ChBridgeCard .ib3-blog,body[data-theme='light'] #ib3ChBridgeCard .ib3-blog{background:#ecfdf5;border-color:#10b981;color:#065f46;}",
+          "html[data-theme='light'] #ib3ChBridgeCard .ib3-yt,body[data-theme='light'] #ib3ChBridgeCard .ib3-yt{background:#fffbeb;border-color:#f59e0b;color:#92400e;}",
+          "@media (max-width:520px){#ib3ChBridgeCard{padding:14px;}#ib3ChBridgeCard .ib3-actions{grid-template-columns:1fr;}}"
+        ].join("\n");
+        (document.head || document.documentElement).appendChild(st);
+      }
+
+      var card = document.createElement("aside");
+      card.id = "ib3ChBridgeCard";
+      card.setAttribute("aria-label", "블로그·유튜브 1:1 심화 해설 바로가기");
+      card.setAttribute("data-bridge-slug", lookupKey);
+      card.innerHTML =
+        '<div class="ib3-top">' +
+          '<span class="ib3-badge">🔗 ' + item.badge + '</span>' +
+          '<a class="ib3-hub" data-ch="links_hub" href="' + linksHref + '">전체 5대 채널 · 링크 허브 →</a>' +
+        '</div>' +
+        '<div class="ib3-title">' + item.title + '</div>' +
+        '<div class="ib3-actions">' +
+          '<a class="ib3-btn ib3-blog" data-ch="naver_blog" href="' + withUtm(item.blogUrl, "naver_blog") + '" target="_blank" rel="noopener">📝 ' + item.blogLabel + ' →</a>' +
+          '<a class="ib3-btn ib3-yt" data-ch="youtube_shorts" href="' + withUtm(item.ytUrl, "youtube_shorts") + '" target="_blank" rel="noopener">🎬 ' + item.ytLabel + ' →</a>' +
+        '</div>';
+
+      card.addEventListener("click", function(e) {
+        var a = e.target && e.target.closest ? e.target.closest("a[data-ch]") : null;
+        if (!a) return;
+        var ch = a.getAttribute("data-ch") || "unknown";
+        if (typeof window.ibTrackEvent === "function") {
+          window.ibTrackEvent("bridge_3ch_click", { tool_slug: cleanSlug, target_channel: ch });
+        } else if (typeof window.gtag === "function") {
+          try { window.gtag("event", "bridge_3ch_click", { tool_slug: cleanSlug, target_channel: ch }); } catch (_e) {}
+        }
+      });
+
+      var shareBar = document.getElementById("ibShareActionBar");
+      var nextCard = document.getElementById("ibNextToolCard");
+      var verdict = document.getElementById("verdictOut") || document.getElementById("kpiOut");
+      var mainEl = document.querySelector("main");
+      var footerEl = document.querySelector("footer");
+
+      if (shareBar && shareBar.parentNode) {
+        shareBar.parentNode.insertBefore(card, shareBar.nextSibling);
+      } else if (nextCard && nextCard.parentNode) {
+        nextCard.parentNode.insertBefore(card, nextCard.nextSibling);
+      } else if (verdict && verdict.parentNode) {
+        verdict.parentNode.insertBefore(card, verdict.nextSibling);
+      } else if (mainEl) {
+        mainEl.appendChild(card);
+      } else if (footerEl && footerEl.parentNode) {
+        footerEl.parentNode.insertBefore(card, footerEl);
+      } else {
+        document.body.appendChild(card);
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", function() { setTimeout(mountBridgeCard, 60); });
+    } else {
+      setTimeout(mountBridgeCard, 60);
+    }
+  } catch (_e) {}
+})();
+// === IB_3CH_BRIDGE_10_END ===
