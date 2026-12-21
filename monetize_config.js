@@ -1944,3 +1944,32 @@ window.ibTrack = function(eventName, params) {
   } catch (_e) {}
 })();
 // === IB_3CH_BRIDGE_10_END ===
+
+// === IB_GLOBAL_DISCLAIMER_START ===
+/* 12) Global Legal Disclaimer Auto-Guard (ensures 100% of pages show non-solicitation notice without duplication) */
+(function(){
+  try {
+    function mountGlobalDisclaimer(){
+      if (document.querySelector(".ib-legal-disclaimer, #ibGlobalDisclaimer")) return;
+      var bodyTxt = (document.body && document.body.textContent) || "";
+      if (/투자\s*권유가?\s*아니|모든\s*투자\s*판단의?\s*책임은\s*본인/.test(bodyTxt)) return;
+      var p = document.createElement("p");
+      p.id = "ibGlobalDisclaimer";
+      p.className = "ib-legal-disclaimer";
+      p.style.cssText = "max-width:960px;margin:20px auto 16px;padding:10px 14px;border-radius:10px;font-size:11.5px;line-height:1.5;color:#64748b;text-align:center;";
+      p.textContent = "※ 본 페이지의 계산 결과·시뮬레이션 및 데이터는 투자 참고용이며 투자 권유가 아닙니다. 모든 투자 판단 및 금융·세무 의사결정의 책임은 본인에게 있습니다.";
+      var footer = document.querySelector("footer");
+      if (footer) {
+        footer.appendChild(p);
+      } else if (document.body) {
+        document.body.appendChild(p);
+      }
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", mountGlobalDisclaimer);
+    } else {
+      mountGlobalDisclaimer();
+    }
+  } catch (_e) {}
+})();
+// === IB_GLOBAL_DISCLAIMER_END ===
