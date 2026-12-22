@@ -1000,6 +1000,7 @@ def build() -> Tuple[dict, dict]:
             "ticker": TICKER,
             "ticker_name": TICKER_NAME,
             "updated_at_kst": now.strftime("%Y-%m-%d %H:%M KST"),
+            "updated_at_iso": now.isoformat(timespec="seconds"),
             "next_update_kst": next_update_kst(now),
             "next_update_iso": next_update_iso_kst(now),
             "schedule_rule": "Tue-Sat 07:30 KST (UTC Mon-Fri 22:30)",
@@ -1440,6 +1441,42 @@ def collect_v10_extras(market: dict, existing: dict) -> None:
                     val_dict["spx_fpe_forward"] = r2(float(prev_fpe))
                     val_dict["spx_fpe_source"] = "cached_prev (stale)"
                     spx_fpe = val_dict["spx_fpe_forward"]
+        # [WO-AUTO-06] 월가 기관급 밸류에이션 파생지표 산출 + 기존/수동 원천 보존
+        try:
+            _ex_v = ((existing or {}).get("valuation") or {}) if isinstance(existing, dict) else {}
+            _man_inst = ((load_manual() or {}).get("valuation_institutional") or {})
+            _t10_v = L.get("t10")
+            _ndx_fpe = val_dict.get("fpe_forward")
+            if _ndx_fpe is not None and float(_ndx_fpe) > 0:
+                val_dict["ndx_earnings_yield_pct"] = r2(100.0 / float(_ndx_fpe))
+            if spx_fpe is not None and float(spx_fpe) > 0:
+                val_dict["spx_earnings_yield_pct"] = r2(100.0 / float(spx_fpe))
+            if _t10_v is not None:
+                _t10_f = float(_t10_v)
+                val_dict["erp_t10_basis_pct"] = r2(_t10_f)
+                val_dict["erp_as_of"] = L.get("date") or ""
+                if val_dict.get("ndx_earnings_yield_pct") is not None:
+                    val_dict["ndx_erp_pct"] = r2(float(val_dict["ndx_earnings_yield_pct"]) - _t10_f)
+                if val_dict.get("spx_earnings_yield_pct") is not None:
+                    val_dict["spx_erp_pct"] = r2(float(val_dict["spx_earnings_yield_pct"]) - _t10_f)
+            if _ndx_fpe is not None and spx_fpe is not None and float(spx_fpe) > 0:
+                val_dict["ndx_to_spx_premium_ratio"] = r2(float(_ndx_fpe) / float(spx_fpe))
+            _carry_keys = [
+                "pe_trailing", "pe_trailing_source", "pe_trailing_as_of",
+                "spx_fpe_as_of",
+                "spx_fpe_5y_avg", "spx_fpe_10y_avg", "spx_fpe_avg_source", "spx_fpe_avg_as_of",
+                "ndx_fpe_5y_avg", "ndx_fpe_10y_avg", "ndx_fpe_avg_source", "ndx_fpe_avg_as_of",
+                "shiller_cape", "shiller_cape_hist_avg", "shiller_cape_source", "shiller_cape_as_of",
+                "buffett_indicator_pct", "buffett_indicator_source", "buffett_indicator_as_of",
+                "forward_eps_growth_pct", "forward_eps_growth_scope", "forward_eps_growth_source", "forward_eps_growth_as_of",
+            ]
+            for _ck in _carry_keys:
+                if _ck in _man_inst and _man_inst[_ck] is not None:
+                    val_dict[_ck] = _man_inst[_ck]
+                elif val_dict.get(_ck) is None and _ex_v.get(_ck) is not None:
+                    val_dict[_ck] = _ex_v[_ck]
+        except Exception as _ve:
+            log(f"[WARN WO-AUTO-06] institutional valuation enrich skipped: {_ve}")
         fpe_score = r2(max(0.0, min(100.0, (float(spx_fpe) - 14.0) / 12.0 * 100.0))) if spx_fpe is not None else None
         fpe_desc = f"S&P 500 선행 PER ({spx_fpe}x) 밸류에이션 온도" if spx_fpe is not None else "S&P 500 선행 PER (미수신 — 평균 제외)"
         parts = [

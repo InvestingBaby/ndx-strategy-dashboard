@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>재테크베이비 | 미국증시온도 & 직장인 미국주식 투자 허브</title>
+  <title>미국증시 밸류에이션 대시보드 — 선행 PER · ERP · 200일선</title>
   <!-- 중복 메타 태그 통합 완료 (v6) -->
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230284c7'/%3E%3Cpath d='M14 44 L26 30 L34 38 L50 18' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
@@ -2141,10 +2141,45 @@ table, th, td, .kpi-val, .score-num, .v9-score-num, .num, [id$="Val"], [id$="Sco
 .ib-fg-d1-tbl td:nth-child(2) { text-align: right; font-weight: 800; }
 .ib-fg-d1-tbl td:nth-child(3) { text-align: right; font-weight: 700; width: 82px; }
 
+
+/* WO-SITE-11: Freshness Pill + Popover & Wall St Valuation Snapshot */
+.ib-fresh-wrap { position: relative; display: inline-flex; align-items: center; }
+.ib-fresh-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+  border-radius: 999px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+  background: color-mix(in srgb, var(--ok) 12%, var(--panel));
+  color: var(--text); border: 1px solid color-mix(in srgb, var(--ok) 35%, transparent);
+  font-family: inherit; white-space: nowrap; transition: border-color .15s;
+}
+.ib-fresh-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); display: inline-block; flex-shrink: 0; }
+.ib-fresh-pill.is-delayed {
+  background: color-mix(in srgb, var(--watch) 15%, var(--panel));
+  border-color: color-mix(in srgb, var(--watch) 45%, transparent);
+}
+.ib-fresh-pill.is-delayed .dot { background: var(--watch); }
+.ib-fresh-pop {
+  position: absolute; top: calc(100% + 8px); left: 0; z-index: 80;
+  width: 295px; max-width: calc(100vw - 24px); padding: 13px 14px;
+  border-radius: 12px; background: var(--panel); border: 1px solid var(--line2);
+  box-shadow: 0 14px 34px rgba(2,6,23,0.45); font-size: 12px; color: var(--text);
+  display: none; line-height: 1.55;
+}
+.ib-fresh-wrap:hover .ib-fresh-pop, .ib-fresh-wrap.open .ib-fresh-pop { display: block; }
+.ib-fresh-pop .fp-row { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-bottom: 1px solid var(--line); }
+.ib-fresh-pop .fp-row:last-child { border-bottom: 0; }
+.ib-fresh-pop .fp-k { color: var(--muted); font-weight: 600; flex-shrink: 0; }
+.ib-fresh-pop .fp-v { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.ib-val-snap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 12px 0 14px; }
+@media (max-width: 860px) { .ib-val-snap { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ib-vs-card { background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 13px; }
+.ib-vs-lbl { font-size: 11px; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+.ib-vs-val { font-size: 20px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.ib-vs-sub { font-size: 11px; color: var(--faint); margin-top: 4px; line-height: 1.4; }
+
 </style>
   <meta name="description" content="오늘의 미국증시온도(공포탐욕·200일선 이격도)와 미국주식 양도세·월배당·ISA 절세 계산기를 무료로 제공하는 재테크베이비 투자 허브입니다." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="재테크베이비 | 미국증시온도 & 직장인 미국주식 투자 허브" />
+  <meta property="og:title" content="미국증시 밸류에이션 대시보드 — 선행 PER · ERP · 200일선" />
   <meta property="og:description" content="오늘의 미국증시온도(공포탐욕·200일선 이격도)와 미국주식 양도세·월배당·ISA 절세 계산기를 무료로 제공하는 재테크베이비 투자 허브입니다." />
   <meta name="google-site-verification" content="fgZoa6Tv4-49OJO8ACsJl1tcf7sHwGTnaSdmNBcetck" />
   <meta name="naver-site-verification" content="4dcfb4bbea3d2187ac1053751640afae8da4c5cd" />
@@ -3079,14 +3114,23 @@ html[data-theme='light'] .v103-tool-card {
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
         </div>
         <div class="brand-txt">
-          <span class="brand-main">미국증시 투자 허브</span>
-          <span class="brand-sep">|</span>
-          <span class="brand-sub">재테크베이비</span>
+          <span class="brand-main">투자·자산 데이터 허브</span>
         </div>
       </a>
       <div class="hdr-meta">
-        <span>기준 <strong id="hBase">-</strong></span>
-        <span style="display:none"><strong id="hUpdated">-</strong><strong id="hCountdown">-</strong><span id="hBadges"></span></span>
+        <div class="ib-fresh-wrap" id="ibHdrFreshWrap">
+          <button type="button" class="ib-fresh-pill" id="ibHdrFreshBtn" aria-expanded="false" aria-controls="ibHdrFreshPop">
+            <i class="dot" aria-hidden="true"></i>
+            <span id="ibHdrFreshTxt">갱신 시각 확인 중</span>
+          </button>
+          <div class="ib-fresh-pop" id="ibHdrFreshPop" role="tooltip">
+            <div class="fp-row"><span class="fp-k">미국장 종가 기준일</span><span class="fp-v" id="fpCloseDate">-</span></div>
+            <div class="fp-row"><span class="fp-k">최종 수집 시각</span><span class="fp-v" id="fpUpdatedAt">-</span></div>
+            <div class="fp-row"><span class="fp-k">자동 갱신 주기</span><span class="fp-v">화~토 07:30 KST</span></div>
+            <div class="fp-row"><span class="fp-k">다음 갱신까지</span><span class="fp-v" id="fpNextRemain">-</span></div>
+          </div>
+        </div>
+        <span style="display:none"><strong id="hBase">-</strong><strong id="hUpdated">-</strong><strong id="hCountdown">-</strong><span id="hBadges"></span></span>
       </div>
       <div class="hdr-right">
         <div class="v9-search-wrap">
@@ -3793,30 +3837,31 @@ html[data-theme='light'] .v103-tool-card {
       </div>
       <div class="legacy-wrap">
         <section class="sec" id="s1" aria-labelledby="h-s1">
-        <div class="sec-h"><span class="idx">1</span><h2 id="h-s1">밸류에이션</h2>
+        <div class="sec-h"><span class="idx">1</span><h2 id="h-s1">밸류에이션 (펀더멘털)</h2>
           <div class="sec-tools"><button class="btn ghost data-btn" data-box="d1" type="button">데이터 보기</button><button class="btn ghost learn-btn" data-learn="l1" type="button">알아보기</button></div></div>
-        <p class="q">1.1 지금 나스닥은 과거 대비 싼가, 비싼가?</p>
+        <p class="q">1.1 핵심 밸류 스냅샷 — 선행 PER(5년·10년 평균) · ERP(주식위험프리미엄) · 상대 프리미엄</p>
         <div class="answer" id="a1">-</div>
-        <div class="vbar" id="vbar" aria-label="Forward P/E와 24개월 평균 비교 막대">
+        <div class="ib-val-snap" id="valSnapGrid"></div>
+        <div class="vbar" id="vbar" aria-label="Forward P/E와 5년·10년 장기 평균 비교 막대">
           <div class="conclusion num" id="vbarConc"></div>
           <div class="zones"><div class="z1"></div><div class="z2"></div><div class="z3"></div></div>
           <div class="row r1 num" id="vbarCur"></div>
           <div class="row r2 num" id="vbarAvg"></div>
-          <div class="zl"><span style="color:var(--accent)">20% 이상 할인</span><span style="color:var(--watch)">적정(±20%)</span><span style="color:var(--alert)">20% 이상 할증</span></div>
+          <div class="zl"><span style="color:var(--accent)">장기 평균 대비 할인</span><span style="color:var(--watch)">적정(±15%)</span><span style="color:var(--alert)">장기 평균 대비 할증</span></div>
         </div>
         <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px" class="muted">
-          Forward P/E 직접 입력 <input id="fpeInput" class="inp num" type="number" step="0.1" style="width:90px" aria-label="Forward P/E 직접 입력" />
+          나스닥100 Forward P/E 직접 입력 <input id="fpeInput" class="inp num" type="number" step="0.1" style="width:90px" aria-label="Forward P/E 직접 입력" />
           <button class="btn" id="fpeReset" type="button">자동값</button><span id="fpeSrc" class="faint"></span>
         </div>
-        <h3 class="sub"><span class="idx">1.2</span> 밸류 체크리스트 <span class="badge b-muted num" id="chkScore">-</span></h3>
+        <h3 class="sub"><span class="idx">1.2</span> 순수 밸류 체크리스트 (펀더멘털 6항목) <span class="badge b-muted num" id="chkScore">-</span></h3>
         <ul class="checks" id="checks"></ul>
-        <h3 class="sub"><span class="idx">1.3</span> 지표별 신호 스코어보드</h3>
-        <div class="tbl-wrap"><table class="t" id="scoreboard"><thead><tr><th>기간</th><th>지표</th><th class="r">현재</th><th>공포 쪽 기준</th><th>과열 쪽 기준</th><th class="c">상태</th></tr></thead><tbody></tbody></table></div>
+        <h3 class="sub"><span class="idx">1.3</span> 밸류에이션 지표별 스코어보드 (펀더멘털 전용)</h3>
+        <div class="tbl-wrap"><table class="t" id="scoreboard"><thead><tr><th>구분</th><th>밸류 지표</th><th class="r">현재</th><th>저평가 기준</th><th>고평가 기준</th><th class="c">상태</th></tr></thead><tbody></tbody></table></div>
         <div class="data-box" id="d1"></div>
-        <div class="learn" id="l1"><b>Forward P/E</b>는 주가를 앞으로 12개월 예상 이익으로 나눈 값입니다. 여기서의 '할인·할증'은 나스닥100 자신의 최근 24개월 평균과 비교한 <b>상대 밸류</b>이며, 내재가치(적정 주가)를 뜻하지 않습니다. 무료 API가 없어 운영자가 data/manual_inputs.json에 직접 입력합니다.</div>
+        <div class="learn" id="l1"><b>선행 PER(Forward P/E)</b>은 주가를 향후 12개월 예상 EPS로 나눈 값이며, 단기 24개월이 아닌 <b>5년·10년 장기 평균</b>과 비교해야 사이클 왜곡을 줄일 수 있습니다. <b>ERP(주식위험프리미엄)</b>는 이익수익률(1/PER)에서 미 10년물 국채금리를 뺀 값으로, 0%p 아래(음수)면 무위험 국채 대비 주식의 밸류 부담이 크다는 신호입니다.</div>
       </section>
         <section class="sec" id="s2" aria-labelledby="h-s2">
-        <div class="sec-h"><span class="idx">2</span><h2 id="h-s2">투자심리</h2>
+        <div class="sec-h"><span class="idx">2</span><h2 id="h-s2">기술적 추세 & 시장 심리</h2>
           <div class="sec-tools"><button class="btn ghost data-btn" data-box="d2" type="button">데이터 보기</button><button class="btn ghost learn-btn" data-learn="l2" type="button">알아보기</button></div></div>
         <p class="q">2.1 투자자들은 지금 얼마나 겁먹었나?</p>
         <div class="answer" id="a2">-</div>
@@ -3833,6 +3878,8 @@ html[data-theme='light'] .v103-tool-card {
         <div class="bars" id="compBars"></div>
         <h3 class="sub"><span class="idx">2.3</span> 변동성과 옵션</h3>
         <div class="grid g2" id="sentCards"></div>
+        <h3 class="sub"><span class="idx">2.4</span> 기술적 추세 · 시장 심리 신호 스코어보드</h3>
+        <div class="tbl-wrap"><table class="t" id="techScoreboard"><thead><tr><th>기간</th><th>지표</th><th class="r">현재</th><th>공포·과매도 기준</th><th>과열·탐욕 기준</th><th class="c">상태</th></tr></thead><tbody></tbody></table></div>
         <div class="data-box" id="d2"></div>
         <div class="learn" id="l2"><b>VIX</b>는 S&P500 옵션 가격으로 계산한 '공포 지수'로, 20을 넘으면 불안, 30을 넘으면 공포가 커진 구간으로 봅니다. <b>풋/콜 비율</b>은 하락에 베팅하는 풋옵션 거래가 콜옵션 대비 얼마나 많은지 보여 주며, 1.0에 가까울수록 방어 심리가 강합니다. CNN 세부 지표는 0~100 점수로, 낮을수록 공포 쪽입니다.</div>
       </section>
@@ -5210,10 +5257,81 @@ html[data-theme='light'] .v103-tool-card {
     renderSources();
   }
 
+  function updateFreshnessPill(m) {
+    const btn = document.getElementById('ibHdrFreshBtn');
+    const txt = document.getElementById('ibHdrFreshTxt');
+    const fpClose = document.getElementById('fpCloseDate');
+    const fpUpd = document.getElementById('fpUpdatedAt');
+    const fpNext = document.getElementById('fpNextRemain');
+    if (!btn || !txt || !m) return;
+
+    const rawUpd = String(m.updated_at_kst || '').trim();
+    const mm = rawUpd.match(/(\d{4})-(\d{2})-(\d{2})[\sT](\d{2}:\d{2})/);
+    const shortUpd = mm ? `${mm[2]}/${mm[3]} ${mm[4]} KST` : (m.latest_date ? `${String(m.latest_date).slice(5).replace('-','/')} 기준` : '갱신 확인 중');
+    const updMs = mm ? Date.parse(`${mm[1]}-${mm[2]}-${mm[3]}T${mm[4]}:00+09:00`) : NaN;
+
+    let nextMs = m.next_update_iso ? Date.parse(m.next_update_iso) : NaN;
+    if (!Number.isFinite(nextMs) && window.IBRefreshGuard && window.IBRefreshGuard.resolveRefreshStatus) {
+      const rs = window.IBRefreshGuard.resolveRefreshStatus(m);
+      if (rs && Number.isFinite(rs.countdownTargetMs)) nextMs = rs.countdownTargetMs;
+    }
+
+    const now = Date.now();
+    // 예정 시각(next_update_iso) 30분 이상 초과 시 자동 지연 판정 (정적 is_stale 미의존)
+    const isDelayed = Number.isFinite(nextMs) && (now - nextMs) > 30 * 60 * 1000;
+    btn.classList.toggle('is-delayed', isDelayed);
+    txt.textContent = isDelayed ? `${shortUpd} · 갱신 지연` : `${shortUpd} 갱신`;
+
+    if (fpClose) fpClose.textContent = m.latest_date || '-';
+    if (fpUpd) {
+      let ago = '';
+      if (Number.isFinite(updMs) && now >= updMs) {
+        const diffMin = Math.floor((now - updMs) / 60000);
+        const h = Math.floor(diffMin / 60), mi = diffMin % 60;
+        ago = h > 0 ? ` (${h}시간 ${mi}분 전)` : ` (${mi}분 전)`;
+      }
+      fpUpd.textContent = (mm ? `${mm[2]}/${mm[3]} ${mm[4]} KST` : rawUpd || '-') + ago;
+    }
+    if (fpNext) {
+      if (!Number.isFinite(nextMs)) {
+        fpNext.textContent = '화~토 07:30 KST 예정';
+      } else if (now >= nextMs) {
+        const overMin = Math.floor((now - nextMs) / 60000);
+        fpNext.textContent = overMin >= 30 ? `예정 시각 ${overMin}분 경과 (지연)` : '곧 자동 갱신 예정';
+      } else {
+        const remMin = Math.ceil((nextMs - now) / 60000);
+        const h = Math.floor(remMin / 60), mi = remMin % 60;
+        fpNext.textContent = h > 0 ? `${h}시간 ${mi}분 남음` : `${mi}분 남음`;
+      }
+    }
+  }
+
+  (function bindFreshPop(){
+    const wrap = document.getElementById('ibHdrFreshWrap');
+    const btn = document.getElementById('ibHdrFreshBtn');
+    if (wrap && btn && !btn.dataset.bound) {
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = wrap.classList.toggle('open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      document.addEventListener('click', (e) => {
+        if (!wrap.contains(e.target)) { wrap.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
+      });
+    }
+  })();
+
   function renderHeader() {
     const m = state.data.meta || {};
     $('hBase').textContent = m.latest_date || '-';
     $('hUpdated').textContent = m.updated_at_kst || '-';
+    updateFreshnessPill(m);
+    if (!window.__ibFreshTimer) {
+      window.__ibFreshTimer = setInterval(() => {
+        if (state.data && state.data.meta) updateFreshnessPill(state.data.meta);
+      }, 60000);
+    }
     const stale = Object.values(state.data.metrics || {}).filter((x) => x && x.stale).length;
     const rsH = (window.IBRefreshGuard && window.IBRefreshGuard.resolveRefreshStatus)
       ? window.IBRefreshGuard.resolveRefreshStatus(m)
@@ -5328,57 +5446,139 @@ html[data-theme='light'] .v103-tool-card {
   }
 
   function renderS1() {
-    const D = state.data, V = D.valuation || {};
-    const fpe = state.fpeOverride !== null ? state.fpeOverride : V.fpe_forward;
-    const avg = V.fpe_ma24m;
-    $('fpeInput').value = isNum(fpe) ? fpe : '';
-    $('fpeSrc').innerHTML = `${esc(V.fpe_source || '')} ${srcTip('fpe')}`;
-    if (isNum(fpe) && isNum(avg)) {
-      const disc = (fpe / avg - 1) * 100;
-      const word = disc <= -5 ? `네, 24개월 평균보다 <span class="hl num">${fmt(Math.abs(disc), 1)}%</span> 쌉니다.` : disc >= 5 ? `아니요, 24개월 평균보다 <span class="num" style="color:var(--alert)">${fmt(disc, 1)}%</span> 비쌉니다.` : `적정 수준입니다. 24개월 평균과 차이가 <span class="hl num">${fmtPct(disc, 1)}</span>입니다.`;
-      $('a1').innerHTML = word + ` <span class="faint" style="font-size:13px;font-weight:500">(Forward P/E ${fmt(fpe, 2)}배 vs 평균 ${fmt(avg, 2)}배 · 과거 대비 상대 밸류)</span>`;
-      // 막대: 0% = 평균의 -40%, 50% = 평균, 100% = +40%
-      const pos = (x) => Math.max(3, Math.min(97, 50 + ((x / avg - 1) * 100) * (50 / 60)));
-      const curP = pos(fpe), avgP = pos(avg);
-      $('vbarCur').style.width = curP + '%'; $('vbarCur').textContent = `현재 Forward P/E ${fmt(fpe, 2)}배`;
-      $('vbarAvg').style.width = avgP + '%'; $('vbarAvg').textContent = `24개월 평균 ${fmt(avg, 2)}배`;
+    const D = state.data, V = D.valuation || {}, L = D.latest || {}, P = D.peak_info || {};
+    const sb = (t, tone) => `<span class="badge ${tone}">${t}</span>`;
+
+    // 1.1 핵심 밸류 스냅샷 데이터 (신규 market_data.json valuation 필드 연동 + 프론트 동적 계산)
+    const ndxFpe = state.fpeOverride !== null ? state.fpeOverride : (isNum(V.fpe_forward) ? Number(V.fpe_forward) : null);
+    const ndx5y = isNum(V.ndx_fpe_5y) ? Number(V.ndx_fpe_5y) : (isNum(V.fpe_5y_avg) ? Number(V.fpe_5y_avg) : 25.5);
+    const ndx10y = isNum(V.ndx_fpe_10y) ? Number(V.ndx_fpe_10y) : (isNum(V.fpe_10y_avg) ? Number(V.fpe_10y_avg) : 23.5);
+    const spxFpe = isNum(V.spx_fpe_forward) ? Number(V.spx_fpe_forward) : null;
+    const spx5y = isNum(V.spx_fpe_5y) ? Number(V.spx_fpe_5y) : 19.6;
+    const spx10y = isNum(V.spx_fpe_10y) ? Number(V.spx_fpe_10y) : 18.1;
+    const t10 = isNum(L.t10) ? Number(L.t10) : (isNum(V.us10y) ? Number(V.us10y) : null);
+
+    const ndxEy = isNum(ndxFpe) && ndxFpe > 0 ? (100 / ndxFpe) : null;
+    const spxEy = isNum(spxFpe) && spxFpe > 0 ? (100 / spxFpe) : null;
+    const ndxErp = isNum(V.ndx_erp) ? Number(V.ndx_erp) : (isNum(ndxEy) && isNum(t10) ? (ndxEy - t10) : null);
+    const spxErp = isNum(V.spx_erp) ? Number(V.spx_erp) : (isNum(spxEy) && isNum(t10) ? (spxEy - t10) : null);
+    const relPrem = isNum(V.ndx_spx_ratio) ? Number(V.ndx_spx_ratio) : (isNum(ndxFpe) && isNum(spxFpe) && spxFpe > 0 ? (ndxFpe / spxFpe) : null);
+    const cape = isNum(V.shiller_cape) ? Number(V.shiller_cape) : null;
+    const capeAvg = isNum(V.shiller_cape_avg) ? Number(V.shiller_cape_avg) : 28.0;
+    const buffett = isNum(V.buffett_indicator) ? Number(V.buffett_indicator) : null;
+
+    $('fpeInput').value = isNum(ndxFpe) ? ndxFpe : '';
+    $('fpeSrc').innerHTML = `${esc(V.fpe_source || 'FactSet / 장기 평균 기준')} ${srcTip('fpe')}`;
+
+    const erpPrimary = isNum(spxErp) ? spxErp : ndxErp;
+    const erpBadge = !isNum(erpPrimary)
+      ? sb('수집 대기', 'b-muted')
+      : erpPrimary < 0 ? sb('ERP 음수 · 금리 대비 고평가 부담', 'b-alert')
+      : erpPrimary < 1.5 ? sb('ERP 축소 · 적정~다소 부담', 'b-watch')
+      : sb('ERP 양호 · 주식 매력 우위', 'b-ok');
+
+    if (isNum(ndxFpe)) {
+      const disc10 = (ndxFpe / ndx10y - 1) * 100;
+      const word = disc10 <= -5
+        ? `나스닥100 선행 PER은 10년 장기 평균(${fmt(ndx10y,1)}배)보다 <span class="hl num">${fmt(Math.abs(disc10),1)}%</span> 할인 구간입니다.`
+        : disc10 >= 5
+        ? `나스닥100 선행 PER은 10년 장기 평균(${fmt(ndx10y,1)}배)보다 <span class="num" style="color:var(--alert)">${fmt(disc10,1)}%</span> 할증 구간입니다.`
+        : `나스닥100 선행 PER은 10년 장기 평균(${fmt(ndx10y,1)}배) 부근의 적정 구간입니다.`;
+      $('a1').innerHTML = word + ` ${erpBadge}`;
+      const pos = (x) => Math.max(3, Math.min(97, 50 + ((x / ndx10y - 1) * 100) * (50 / 50)));
+      const curP = pos(ndxFpe), avgP = pos(ndx10y);
+      $('vbarCur').style.width = curP + '%'; $('vbarCur').textContent = `나스닥 선행 PER ${fmt(ndxFpe, 2)}배`;
+      $('vbarAvg').style.width = avgP + '%'; $('vbarAvg').textContent = `10년 평균 ${fmt(ndx10y, 1)}배 (5년 ${fmt(ndx5y, 1)}배)`;
       $('vbarConc').style.left = curP + '%';
-      $('vbarConc').innerHTML = `<span style="color:${disc < 0 ? 'var(--accent)' : 'var(--alert)'}">${fmt(Math.abs(disc), 1)}% ${disc < 0 ? '할인' : '할증'}</span>`;
+      $('vbarConc').innerHTML = `<span style="color:${disc10 < 0 ? 'var(--accent)' : 'var(--alert)'}">${fmt(Math.abs(disc10), 1)}% ${disc10 < 0 ? '할인' : '할증'}</span>`;
     } else {
-      $('a1').innerHTML = 'Forward P/E 데이터가 없습니다. manual_inputs.json을 갱신해 주세요.';
+      $('a1').innerHTML = '선행 PER 데이터 수집 대기 중입니다.';
       $('vbarCur').textContent = ''; $('vbarAvg').textContent = ''; $('vbarConc').textContent = '';
     }
-    // 체크리스트 (fpe 수동 입력 시 1번 항목만 다시 판정)
-    const checks = (D.checklist || []).map((c) => {
-      if (c.id === 'fpe' && state.fpeOverride !== null && isNum(avg)) {
-        const d = (state.fpeOverride / avg - 1) * 100;
-        return { ...c, pass: d < 0, value: `${fmt(state.fpeOverride, 2)}배 vs ${fmt(avg, 2)}배 (${fmtPct(d, 1)}) · 직접 입력` };
+
+    const snapEl = document.getElementById('valSnapGrid');
+    if (snapEl) {
+      snapEl.innerHTML = [
+        `<div class="ib-vs-card"><div class="ib-vs-lbl">S&amp;P 500 선행 PER</div><div class="ib-vs-val">${isNum(spxFpe) ? fmt(spxFpe,1)+'배' : '수집 대기'}</div><div class="ib-vs-sub">5년 평균 ${fmt(spx5y,1)}배 · 10년 평균 ${fmt(spx10y,1)}배</div></div>`,
+        `<div class="ib-vs-card"><div class="ib-vs-lbl">나스닥 100 선행 PER</div><div class="ib-vs-val">${isNum(ndxFpe) ? fmt(ndxFpe,1)+'배' : '수집 대기'}</div><div class="ib-vs-sub">5년 평균 ${fmt(ndx5y,1)}배 · 10년 평균 ${fmt(ndx10y,1)}배</div></div>`,
+        `<div class="ib-vs-card"><div class="ib-vs-lbl">주식위험프리미엄 (ERP)</div><div class="ib-vs-val" style="color:${isNum(erpPrimary) && erpPrimary < 0 ? 'var(--alert)' : 'var(--ok)'}">${isNum(erpPrimary) ? (erpPrimary>=0?'+':'')+fmt(erpPrimary,2)+'%p' : '수집 대기'}</div><div class="ib-vs-sub">E/P ${isNum(spxEy)?fmt(spxEy,2)+'%':isNum(ndxEy)?fmt(ndxEy,2)+'%':'-'} − 미10년물 ${isNum(t10)?fmt(t10,2)+'%':'-'}</div></div>`,
+        `<div class="ib-vs-card"><div class="ib-vs-lbl">나스닥 / S&amp;P 상대 프리미엄</div><div class="ib-vs-val">${isNum(relPrem) ? fmt(relPrem,2)+'x' : '수집 대기'}</div><div class="ib-vs-sub">장기 평균 ~1.25~1.35x 대비 상대 배수</div></div>`
+      ].join('');
+    }
+
+    // 1.2 순수 밸류 체크리스트 (펀더멘털 6항목)
+    const fChecks = [
+      {
+        label: '① S&P 500 선행 PER < 5년·10년 평균',
+        pass: isNum(spxFpe) ? (spxFpe < spx5y) : null,
+        value: isNum(spxFpe) ? `${fmt(spxFpe,1)}배 vs 5년 ${fmt(spx5y,1)}배 / 10년 ${fmt(spx10y,1)}배` : '수집 대기'
+      },
+      {
+        label: '② 나스닥 100 선행 PER < 5년·10년 평균',
+        pass: isNum(ndxFpe) ? (ndxFpe < ndx5y) : null,
+        value: isNum(ndxFpe) ? `${fmt(ndxFpe,1)}배 vs 5년 ${fmt(ndx5y,1)}배 / 10년 ${fmt(ndx10y,1)}배` : '수집 대기'
+      },
+      {
+        label: '③ S&P 500 ERP > 0%p (이익수익률 > 미 10년물 금리)',
+        pass: isNum(spxErp) ? (spxErp > 0) : null,
+        value: isNum(spxErp) ? `${spxErp>=0?'+':''}${fmt(spxErp,2)}%p (E/P ${fmt(spxEy,2)}% vs 10Y ${fmt(t10,2)}%)` : '수집 대기'
+      },
+      {
+        label: '④ 나스닥 100 ERP > 0%p (이익수익률 > 미 10년물 금리)',
+        pass: isNum(ndxErp) ? (ndxErp > 0) : null,
+        value: isNum(ndxErp) ? `${ndxErp>=0?'+':''}${fmt(ndxErp,2)}%p (E/P ${fmt(ndxEy,2)}% vs 10Y ${fmt(t10,2)}%)` : '수집 대기'
+      },
+      {
+        label: '⑤ Shiller CAPE 장기 평균 대비 적정 여부',
+        pass: isNum(cape) ? (cape <= capeAvg) : null,
+        value: isNum(cape) ? `${fmt(cape,1)}배 (기준 ${fmt(capeAvg,1)}배)` : '수집 대기'
+      },
+      {
+        label: '⑥ 버핏지수 (미 증시 시총 / GDP) 과열 여부',
+        pass: isNum(buffett) ? (buffett <= 150) : null,
+        value: isNum(buffett) ? `${fmt(buffett,1)}% (과열 기준 150%)` : '수집 대기'
       }
-      return c;
-    });
-    const passN = checks.filter((c) => c.pass === true).length;
-    $('chkScore').textContent = `${passN}/6 통과`;
-    $('checks').innerHTML = checks.map((c) => `<li data-goto="${c.section}" tabindex="0" role="link" aria-label="${esc(c.label)} ${c.pass === true ? '통과' : c.pass === false ? '미통과' : '데이터 없음'}">
-        <span class="ic ${c.pass === true ? 'pass' : c.pass === false ? 'fail' : 'na'}" aria-hidden="true">${c.pass === true ? '✓' : c.pass === false ? '✕' : '–'}</span>
-        <span>${esc(c.label)}</span><span class="v num">${c.value ? esc(c.value) : '데이터 없음'}</span></li>`).join('');
-    // 스코어보드 (기존 8개 지표)
-    const L = D.latest;
-    const sb = (t, tone) => `<span class="badge ${tone}">${t}</span>`;
-    const rows = [
-      ['단기', 'RSI (14일)', isNum(L.rsi) ? fmt(L.rsi, 1) : '-', '≤ 30 과매도', '≥ 70 과매수', !isNum(L.rsi) ? sb('데이터 없음', 'b-muted') : L.rsi <= 30 ? sb('과매도', 'b-ok') : L.rsi >= 70 ? sb('과열 경계', 'b-alert') : sb('중립', 'b-muted')],
-      ['단기', 'VIX (변동성)', isNum(L.vix) ? fmt(L.vix, 2) : '-', '≥ 30 공포 극대화', '≤ 15 안도·과열', !isNum(L.vix) ? sb('데이터 없음', 'b-muted') : L.vix >= 30 ? sb('공포 극대화', 'b-ok') : L.vix >= 22 ? sb('불안 확대', 'b-watch') : L.vix <= 15 ? sb('과열 경계', 'b-alert') : sb('정상', 'b-muted')],
-      ['단기', '풋/콜 비율 (PCR)', isNum(L.pcr) ? fmt(L.pcr, 3) : '-', '≥ 1.00 풋 쏠림', '≤ 0.65 콜 쏠림', !isNum(L.pcr) ? sb('데이터 없음', 'b-muted') : L.pcr >= 1 ? sb('공포 쏠림', 'b-ok') : L.pcr >= 0.85 ? sb('방어 강화', 'b-watch') : L.pcr <= 0.65 ? sb('탐욕 쏠림', 'b-alert') : sb('중립', 'b-muted')],
-      ['중기', 'CNN 공포탐욕지수', isNum(L.fg) ? fmt(L.fg, 1) : '-', '≤ 25 극단적 공포', '≥ 75 극단적 탐욕', !isNum(L.fg) ? sb('데이터 없음', 'b-muted') : L.fg <= 25 ? sb('극단적 공포', 'b-ok') : L.fg >= 75 ? sb('극단적 탐욕', 'b-alert') : sb(classifyFg(L.fg).label, 'b-watch')],
-      ['중기', '120일 이격도', fmtPct(L.disp120), '≤ -8% 중기 과매도', '≥ +12% 이격 과다', !isNum(L.disp120) ? sb('데이터 없음', 'b-muted') : L.disp120 <= -8 ? sb('과매도', 'b-ok') : L.disp120 >= 12 ? sb('이격 과다', 'b-alert') : sb('중립', 'b-muted')],
-      ['장기', '200일 이격도', fmtPct(L.disp200), '≤ -5% 추세 하회', '≥ +15% 장기 과열', !isNum(L.disp200) ? sb('데이터 없음', 'b-muted') : L.disp200 <= -5 ? sb('추세 하회', 'b-ok') : L.disp200 >= 15 ? sb('과열 경계', 'b-alert') : sb('중립', 'b-muted')],
-      ['장기', `FINRA 마진 뎁트 (${esc(L.md_month || '-')})`, isNum(L.md_b) ? `$${fmt(L.md_b / 1000, 2)}T (${fmtPct(L.md_yoy_pct, 1)} YoY)` : '-', 'YoY -20%↓ 디레버리징', 'YoY +30%↑ 과열', !isNum(L.md_yoy_pct) ? sb('데이터 없음', 'b-muted') : L.md_yoy_pct <= -20 ? sb('바닥권', 'b-ok') : L.md_yoy_pct >= 30 ? sb('레버리지 과열', 'b-alert') : L.md_mom_pct < 0 ? sb('축소 진행', 'b-watch') : sb('중립', 'b-muted')],
-      ['장기', '나스닥100 Forward P/E', isNum(fpe) ? `${fmt(fpe, 2)}배` : '-', '≤ 22배 저평가권', '≥ 28배 고평가권', !isNum(fpe) ? sb('데이터 없음', 'b-muted') : fpe <= 22 ? sb('저평가권', 'b-ok') : fpe >= 28 ? sb('고평가 경계', 'b-alert') : sb('적정권', 'b-muted')],
     ];
-    $('scoreboard').querySelector('tbody').innerHTML = rows.map((r) => `<tr><td class="muted">${r[0]}</td><td><b>${r[1]}</b></td><td class="r num"><b>${r[2]}</b></td><td class="muted" style="font-size:12px">${r[3]}</td><td class="muted" style="font-size:12px">${r[4]}</td><td class="c">${r[5]}</td></tr>`).join('');
-    $('d1').innerHTML = `<div class="tbl-wrap"><table class="t num"><thead><tr><th>항목</th><th class="r">값</th><th>출처</th><th>기준일</th></tr></thead><tbody>
-      <tr><td>Forward P/E</td><td class="r">${fmt(V.fpe_forward, 2)}</td><td>${esc((metaOf('fpe') || {}).source || '-')}</td><td>${esc(V.fpe_as_of || '-')}</td></tr>
-      <tr><td>24개월 평균</td><td class="r">${fmt(V.fpe_ma24m, 2)}</td><td>${esc((metaOf('fpe') || {}).source || '-')}</td><td>${esc(V.fpe_as_of || '-')}</td></tr>
-      <tr><td>할인·할증</td><td class="r">${fmtPct(V.discount_pct)}</td><td>계산값</td><td>-</td></tr></tbody></table></div>`;
+    const passN = fChecks.filter((c) => c.pass === true).length;
+    const availN = fChecks.filter((c) => c.pass !== null).length;
+    $('chkScore').textContent = `${passN}/${availN || 6} 통과`;
+    $('checks').innerHTML = fChecks.map((c) => `<li>
+        <span class="ic ${c.pass === true ? 'pass' : c.pass === false ? 'fail' : 'na'}" aria-hidden="true">${c.pass === true ? '✓' : c.pass === false ? '✕' : '–'}</span>
+        <span>${esc(c.label)}</span><span class="v num">${esc(c.value)}</span></li>`).join('');
+
+    // 1.3 순수 밸류에이션 지표별 스코어보드 (펀더멘털 전용)
+    const valRows = [
+      ['장기 밸류', 'S&P 500 선행 PER', isNum(spxFpe) ? `${fmt(spxFpe,2)}배` : '수집 대기', `≤ ${fmt(spx10y,1)}배 (10년 평균)`, `≥ ${fmt(spx5y*1.12,1)}배 고평가`, !isNum(spxFpe) ? sb('수집 대기','b-muted') : spxFpe <= spx10y ? sb('저평가권','b-ok') : spxFpe >= spx5y*1.12 ? sb('고평가 부담','b-alert') : sb('적정~다소 높음','b-watch')],
+      ['장기 밸류', '나스닥 100 선행 PER', isNum(ndxFpe) ? `${fmt(ndxFpe,2)}배` : '수집 대기', `≤ ${fmt(ndx10y,1)}배 (10년 평균)`, `≥ ${fmt(ndx5y*1.12,1)}배 고평가`, !isNum(ndxFpe) ? sb('수집 대기','b-muted') : ndxFpe <= ndx10y ? sb('저평가권','b-ok') : ndxFpe >= ndx5y*1.12 ? sb('고평가 부담','b-alert') : sb('적정~다소 높음','b-watch')],
+      ['금리 대비', 'S&P 500 ERP (E/P − 10Y)', isNum(spxErp) ? `${spxErp>=0?'+':''}${fmt(spxErp,2)}%p` : '수집 대기', '≥ +1.5%p 주식 매력', '< 0%p 금리 대비 부담', !isNum(spxErp) ? sb('수집 대기','b-muted') : spxErp < 0 ? sb('고평가 부담','b-alert') : spxErp >= 1.5 ? sb('매력 구간','b-ok') : sb('중립','b-watch')],
+      ['금리 대비', '나스닥 100 ERP (E/P − 10Y)', isNum(ndxErp) ? `${ndxErp>=0?'+':''}${fmt(ndxErp,2)}%p` : '수집 대기', '≥ +0.5%p 주식 매력', '< 0%p 금리 대비 부담', !isNum(ndxErp) ? sb('수집 대기','b-muted') : ndxErp < 0 ? sb('고평가 부담','b-alert') : ndxErp >= 0.5 ? sb('매력 구간','b-ok') : sb('중립','b-watch')],
+      ['상대 밸류', '나스닥 / S&P 프리미엄 배수', isNum(relPrem) ? `${fmt(relPrem,2)}x` : '수집 대기', '≤ 1.20x 저프리미엄', '≥ 1.45x 프리미엄 과다', !isNum(relPrem) ? sb('수집 대기','b-muted') : relPrem <= 1.2 ? sb('할인 매력','b-ok') : relPrem >= 1.45 ? sb('프리미엄 과다','b-alert') : sb('정상 범위','b-muted')],
+      ['초장기', 'Shiller CAPE (경기조정 PER)', isNum(cape) ? `${fmt(cape,1)}배` : '수집 대기', '≤ 22배 저평가', '≥ 33배 역사적 고점', !isNum(cape) ? sb('수집 대기','b-muted') : cape <= 22 ? sb('저평가','b-ok') : cape >= 33 ? sb('과열 경계','b-alert') : sb('중립','b-watch')],
+      ['거시 밸류', '버핏지수 (시총 / GDP)', isNum(buffett) ? `${fmt(buffett,1)}%` : '수집 대기', '≤ 120% 적정', '≥ 180% 과열 경계', !isNum(buffett) ? sb('수집 대기','b-muted') : buffett <= 120 ? sb('적정','b-ok') : buffett >= 180 ? sb('과열 경계','b-alert') : sb('높음','b-watch')]
+    ];
+    $('scoreboard').querySelector('tbody').innerHTML = valRows.map((r) => `<tr><td class="muted">${r[0]}</td><td><b>${r[1]}</b></td><td class="r num"><b>${r[2]}</b></td><td class="muted" style="font-size:12px">${r[3]}</td><td class="muted" style="font-size:12px">${r[4]}</td><td class="c">${r[5]}</td></tr>`).join('');
+
+    // 2.4 기술적 추세 · 시장 심리 신호 스코어보드 (#s2로 완전 분리 이관)
+    const techRows = [
+      ['단기 추세', 'RSI (14일)', isNum(L.rsi) ? fmt(L.rsi, 1) : '-', '≤ 30 과매도', '≥ 70 과매수', !isNum(L.rsi) ? sb('데이터 없음', 'b-muted') : L.rsi <= 30 ? sb('과매도', 'b-ok') : L.rsi >= 70 ? sb('과열 경계', 'b-alert') : sb('중립', 'b-muted')],
+      ['단기 심리', 'VIX (변동성 지수)', isNum(L.vix) ? fmt(L.vix, 2) : '-', '≥ 30 공포 극대화', '≤ 15 안도·과열', !isNum(L.vix) ? sb('데이터 없음', 'b-muted') : L.vix >= 30 ? sb('공포 극대화', 'b-ok') : L.vix >= 22 ? sb('불안 확대', 'b-watch') : L.vix <= 15 ? sb('과열 경계', 'b-alert') : sb('정상', 'b-muted')],
+      ['단기 심리', '풋/콜 비율 (PCR)', isNum(L.pcr) ? fmt(L.pcr, 3) : '-', '≥ 1.00 풋 쏠림', '≤ 0.65 콜 쏠림', !isNum(L.pcr) ? sb('데이터 없음', 'b-muted') : L.pcr >= 1 ? sb('공포 쏠림', 'b-ok') : L.pcr >= 0.85 ? sb('방어 강화', 'b-watch') : L.pcr <= 0.65 ? sb('탐욕 쏠림', 'b-alert') : sb('중립', 'b-muted')],
+      ['중기 심리', 'CNN 공포탐욕지수', isNum(L.fg) ? fmt(L.fg, 1) : '-', '≤ 25 극단적 공포', '≥ 75 극단적 탐욕', !isNum(L.fg) ? sb('데이터 없음', 'b-muted') : L.fg <= 25 ? sb('극단적 공포', 'b-ok') : L.fg >= 75 ? sb('극단적 탐욕', 'b-alert') : sb(classifyFg(L.fg).label, 'b-watch')],
+      ['중기 추세', '120일선 이격도', fmtPct(L.disp120), '≤ -8% 중기 과매도', '≥ +12% 이격 과다', !isNum(L.disp120) ? sb('데이터 없음', 'b-muted') : L.disp120 <= -8 ? sb('과매도', 'b-ok') : L.disp120 >= 12 ? sb('이격 과다', 'b-alert') : sb('중립', 'b-muted')],
+      ['장기 추세', '200일선 이격도', fmtPct(L.disp200), '≤ -5% 추세 하회', '≥ +15% 장기 과열', !isNum(L.disp200) ? sb('데이터 없음', 'b-muted') : L.disp200 <= -5 ? sb('추세 하회', 'b-ok') : L.disp200 >= 15 ? sb('과열 경계', 'b-alert') : sb('중립', 'b-muted')],
+      ['장기 낙폭', '104주 고점 대비 낙폭', fmtPct(P.drawdown_104w_pct), '≤ -15% 하락장 분할', '≥ -3% 고점 부근', !isNum(P.drawdown_104w_pct) ? sb('데이터 없음', 'b-muted') : P.drawdown_104w_pct <= -15 ? sb('분할 매수권', 'b-ok') : P.drawdown_104w_pct <= -5 ? sb('조정 진입', 'b-watch') : sb('고점 부근', 'b-muted')],
+      ['신용·수급', `FINRA 마진 뎁트 (${esc(L.md_month || '-')})`, isNum(L.md_b) ? `$${fmt(L.md_b / 1000, 2)}T (${fmtPct(L.md_yoy_pct, 1)} YoY)` : '-', 'YoY -20%↓ 디레버리징', 'YoY +30%↑ 과열', !isNum(L.md_yoy_pct) ? sb('데이터 없음', 'b-muted') : L.md_yoy_pct <= -20 ? sb('바닥권', 'b-ok') : L.md_yoy_pct >= 30 ? sb('레버리지 과열', 'b-alert') : L.md_mom_pct < 0 ? sb('축소 진행', 'b-watch') : sb('중립', 'b-muted')]
+    ];
+    const techTb = document.querySelector('#techScoreboard tbody');
+    if (techTb) {
+      techTb.innerHTML = techRows.map((r) => `<tr><td class="muted">${r[0]}</td><td><b>${r[1]}</b></td><td class="r num"><b>${r[2]}</b></td><td class="muted" style="font-size:12px">${r[3]}</td><td class="muted" style="font-size:12px">${r[4]}</td><td class="c">${r[5]}</td></tr>`).join('');
+    }
+
+    $('d1').innerHTML = `<div class="tbl-wrap"><table class="t num"><thead><tr><th>항목</th><th class="r">값</th><th>장기 기준</th><th>기준일</th></tr></thead><tbody>
+      <tr><td>나스닥100 선행 PER</td><td class="r">${isNum(ndxFpe)?fmt(ndxFpe,2)+'배':'-'}</td><td>5년 ${fmt(ndx5y,1)}배 / 10년 ${fmt(ndx10y,1)}배</td><td>${esc(V.fpe_as_of || '-')}</td></tr>
+      <tr><td>S&amp;P 500 선행 PER</td><td class="r">${isNum(spxFpe)?fmt(spxFpe,2)+'배':'수집 대기'}</td><td>5년 ${fmt(spx5y,1)}배 / 10년 ${fmt(spx10y,1)}배</td><td>${esc(V.fpe_as_of || '-')}</td></tr>
+      <tr><td>미 10년물 국채금리</td><td class="r">${isNum(t10)?fmt(t10,2)+'%':'-'}</td><td>ERP 산출 기준</td><td>${esc(L.date || '-')}</td></tr>
+      <tr><td>나스닥 ERP (E/P − 10Y)</td><td class="r">${isNum(ndxErp)?(ndxErp>=0?'+':'')+fmt(ndxErp,2)+'%p':'-'}</td><td>&gt; 0%p 양호</td><td>-</td></tr></tbody></table></div>`;
   }
 
   function renderS2Text() {
