@@ -3170,6 +3170,155 @@ html[data-theme="light"] header.hdr .brand-by { color: #64748b !important; }
   header.hdr .ib-fresh-pill { font-size: 10px !important; padding: 3px 7px !important; }
 }
 
+
+/* === WO-SITE-13: Gauges-First Layout + Pictogram Sim/Calc Grid + No-Wrap Value === */
+.ib-fg-d1-readout .gauge-val {
+  white-space: nowrap !important;
+  font-size: clamp(24px, 2.35vw, 34px) !important;
+  flex-shrink: 0 !important;
+}
+.ib-gauge-meaning {
+  margin-top: 8px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: rgba(56, 189, 248, 0.07);
+  border: 1px solid rgba(56, 189, 248, 0.16);
+  font-size: 12px;
+  line-height: 1.45;
+  color: #cbd5e1;
+  font-weight: 500;
+  word-break: keep-all;
+}
+html[data-theme="light"] .ib-gauge-meaning {
+  background: #f0f9ff;
+  border-color: rgba(2, 132, 199, 0.16);
+  color: #334155;
+}
+.ib-tool-shelf {
+  margin: 14px 0 16px;
+  padding: 16px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.88), rgba(17, 29, 49, 0.78));
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+html[data-theme="light"] .ib-tool-shelf {
+  background: linear-gradient(135deg, #ffffff, #f8fafc);
+  border-color: rgba(15, 23, 42, 0.1);
+}
+.ib-tool-shelf-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.ib-tool-shelf-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: #f1f5f9;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+html[data-theme="light"] .ib-tool-shelf-title { color: #0f172a; }
+.ib-tool-shelf-all {
+  font-size: 12px;
+  font-weight: 700;
+  color: #38bdf8;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.ib-tool-shelf-all:hover { text-decoration: underline; }
+.ib-tool-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 1024px) {
+  .ib-tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .ib-tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .ib-tool-shelf { padding: 12px; }
+}
+.ib-tool-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 12px;
+  border-radius: 13px;
+  background: rgba(30, 41, 59, 0.56);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  text-decoration: none;
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+  min-width: 0;
+}
+.ib-tool-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(56, 189, 248, 0.45);
+  background: rgba(30, 41, 59, 0.85);
+}
+html[data-theme="light"] .ib-tool-card {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.09);
+}
+html[data-theme="light"] .ib-tool-card:hover {
+  background: #f0f9ff;
+  border-color: rgba(2, 132, 199, 0.35);
+}
+.ib-tool-ico {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+}
+.ib-tool-ico svg { width: 20px; height: 20px; }
+.ib-tool-body { min-width: 0; flex: 1; }
+.ib-tool-name {
+  font-size: 13px;
+  font-weight: 800;
+  color: #f8fafc;
+  line-height: 1.3;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+html[data-theme="light"] .ib-tool-name { color: #0f172a; }
+.ib-tool-tag {
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: rgba(16, 185, 129, 0.18);
+  color: #34d399;
+  letter-spacing: 0.03em;
+}
+html[data-theme="light"] .ib-tool-tag {
+  background: rgba(16, 185, 129, 0.14);
+  color: #059669;
+}
+.ib-tool-desc {
+  margin-top: 3px;
+  font-size: 11.5px;
+  color: #94a3b8;
+  line-height: 1.35;
+  word-break: keep-all;
+}
+html[data-theme="light"] .ib-tool-desc { color: #475569; }
+@media (max-width: 520px) {
+  .ib-tool-card { flex-direction: column; gap: 8px; padding: 10px; }
+  .ib-tool-ico { width: 32px; height: 32px; border-radius: 9px; }
+  .ib-tool-ico svg { width: 17px; height: 17px; }
+  .ib-tool-name { font-size: 12.5px; }
+  .ib-tool-desc { font-size: 11px; }
+}
+
 </style>
 
 <script id="ibRefreshGuardA15">
@@ -3402,41 +3551,18 @@ html[data-theme="light"] header.hdr .brand-by { color: #64748b !important; }
         <div id="summaryBox"></div><div id="a7"></div><ul id="stressList"></ul>
       </div>
 
-      <!-- 1. Compact First-Fold Command Bar (WO-SITE-12: 중복 온도·중간 띠 2줄 통합 정리) -->
-      <div class="ib-compact-hero" id="ibTempVerdictBar" aria-label="오늘의 미국 증시 핵심 요약 및 계산기">
-        <div class="ib-compact-hero-top">
-          <div class="ib-verdict-left">
-            <div class="ib-verdict-line" id="ibVerdictLine">시장 지표 불러오는 중… <span class="accent">· 핵심 구간 분석</span></div>
-            <div class="ib-verdict-drivers" id="ibVerdictDrivers">
-              <span class="ib-drv-pill dn">끌어내리는 요소: 데이터 로딩</span>
-              <span class="ib-drv-pill up">버티는 요소: 데이터 로딩</span>
-            </div>
-          </div>
-          <div class="ib-verdict-cta">
-            <button type="button" class="ib-cta-btn" onclick="window.v9Jump && v9Jump('tab-strategy')">지금 구간 분할매수 계산 →</button>
-            <button type="button" class="ib-cta-btn sub" onclick="window.v9Jump && v9Jump('tab-chart')">200일선 추세 →</button>
-          </div>
-        </div>
-        <nav class="ib-cplan-qgrid" id="ibCPlanQuickGrid" aria-label="질문형 핵심 계산기 바로가기">
-          <a class="ib-cplan-qbtn" href="/us-stock-fx-return/"><b>원화로 얼마 벌었나? →</b><span>환율·환차익 포함 실질수익률 계산</span></a>
-          <a class="ib-cplan-qbtn" href="/drip-compound/"><b>목표 월배당에 얼마 필요? →</b><span>배당 재투자(DRIP) 복리 시뮬레이션</span></a>
-          <a class="ib-cplan-qbtn" href="/capital-gains-tax/"><b>올해 양도세 얼마 나오나? →</b><span>250만 원 공제 · 손익통산 22% 계산</span></a>
-        </nav>
+      <!-- Hidden legacy hooks for verdict & timestamp scripts (zero JS errors) -->
+      <div id="ibTempVerdictBar" style="display:none" aria-hidden="true">
+        <div id="ibVerdictLine"></div>
+        <div id="ibVerdictDrivers"></div>
       </div>
-
-      <!-- Hidden timestamp bar hooks (header freshness pill + popover replaces redundant middle strip) -->
       <div class="ib-ts-bar" id="ibSingleTimestampBar" style="display:none" aria-hidden="true">
         <div><span class="ts-dot"></span><strong id="ibTsMain">-</strong></div>
         <div><span class="ts-src" id="ibTsSrc">출처: Yahoo Finance · CNN F&amp;G · FactSet · FRED</span><button type="button" class="ib-ics-btn" id="btnOpenFeedback">오류·의견 제보</button></div>
       </div>
 
-      <!-- 2. M7 Ticker Bar -->
-      <div class="v10-m7-bar" id="v10M7Bar" aria-label="매그니피센트7 등락 티커">
-        <span class="v10-m7-lbl">M7 빅테크</span>
-      </div>
-
-      <!-- 3. TOP ROW: 3 Unified D1 Pro Terminal Radar Dial Gauges -->
-      <div class="v9-gauges-3">
+      <!-- 1. TOP ROW: 3 Unified D1 Pro Terminal Radar Dial Gauges (First Fold Priority) -->
+      <div class="v9-gauges-3" style="margin-top:4px;">
         <!-- Gauge 1: CNN Fear & Greed -->
         <div class="v9-card ib-fg-d1-card">
           <div>
@@ -3465,11 +3591,12 @@ html[data-theme="light"] header.hdr .brand-by { color: #64748b !important; }
           </div>
           <div>
             <div class="chips num" id="gFgChips" style="display:block;"></div>
+            <div class="ib-gauge-meaning">공포(0)에 가까울수록 투매·저평가 기회, 탐욕(100)일수록 단기 과열 경계</div>
             <div class="v9-card-foot" id="v9FgAsOf">CNN Fear &amp; Greed 기준</div>
           </div>
         </div>
 
-        <!-- Gauge 2: 104W Drawdown (Upgraded to D1 Radar Dial HUD) -->
+        <!-- Gauge 2: 104W Drawdown -->
         <div class="v9-card ib-fg-d1-card">
           <div>
             <div class="ib-fg-d1-hud-top">
@@ -3497,11 +3624,12 @@ html[data-theme="light"] header.hdr .brand-by { color: #64748b !important; }
           </div>
           <div>
             <div class="chips num" id="gDdChips" style="display:block;"></div>
-            <div class="v9-card-foot">최근 104주(2년) 최고가 기준 (0% ~ -35% 하락 전용 · 돌파 별도 표기)</div>
+            <div class="ib-gauge-meaning">2년 최고가 대비 할인율 — 낙폭이 깊을수록 장기 분할매수에 유리</div>
+            <div class="v9-card-foot">최근 104주(2년) 최고가 기준 (0% ~ -35% 하락 전용)</div>
           </div>
         </div>
 
-        <!-- Gauge 3: US Market Composite Temperature (Upgraded to D1 Radar Dial HUD) -->
+        <!-- Gauge 3: US Market Composite Temperature -->
         <div class="v9-card ib-fg-d1-card">
           <div>
             <div class="ib-fg-d1-hud-top">
@@ -3529,10 +3657,96 @@ html[data-theme="light"] header.hdr .brand-by { color: #64748b !important; }
           </div>
           <div>
             <div class="chips num" id="gTempChips" style="display:block;"></div>
+            <div class="ib-gauge-meaning">RSI·200일선·공탐·VIX·풋콜 5대 지표 종합 (50↓ 매수·관망, 70↑ 과열)</div>
             <div class="v9-card-foot">공신력 5대 지표 종합 · 항목별 과열/냉각 점수</div>
           </div>
         </div>
       </div>
+
+      <!-- 2. Pictogram Simulators & Core Calculators Shelf (Directly Below 3 Gauges) -->
+      <section class="ib-tool-shelf" id="ibCPlanQuickGrid" aria-label="초정밀 시뮬레이터 및 핵심 계산기 바로가기">
+        <div class="ib-tool-shelf-head">
+          <div class="ib-tool-shelf-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8.01" y2="10"/><line x1="12" y1="10" x2="12.01" y2="10"/><line x1="16" y1="10" x2="16.01" y2="10"/><line x1="8" y1="14" x2="8.01" y2="14"/><line x1="12" y1="14" x2="12.01" y2="14"/><line x1="16" y1="14" x2="16.01" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></svg>
+            <span>초정밀 시뮬레이터 · 핵심 계산기</span>
+          </div>
+          <a class="ib-tool-shelf-all" href="/calculators/">전체 44종 보기 →</a>
+        </div>
+        <div class="ib-tool-grid">
+          <a class="ib-tool-card" href="/year-end-tax-2026/">
+            <div class="ib-tool-ico" style="background:linear-gradient(135deg,#059669,#10b981);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 9h8"/><path d="M8 13h6"/><path d="M8 17h4"/></svg>
+            </div>
+            <div class="ib-tool-body">
+              <div class="ib-tool-name">연말정산 환급 <span class="ib-tool-tag">SIM</span></div>
+              <div class="ib-tool-desc">과세표준 8구간 · 카드·연금 공제</div>
+            </div>
+          </a>
+          <a class="ib-tool-card" href="/sim-fire-retirement/">
+            <div class="ib-tool-ico" style="background:linear-gradient(135deg,#d97706,#f59e0b);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+            </div>
+            <div class="ib-tool-body">
+              <div class="ib-tool-name">파이어족 은퇴 <span class="ib-tool-tag">SIM</span></div>
+              <div class="ib-tool-desc">4% 룰 · 물가 · 국민연금 반영</div>
+            </div>
+          </a>
+          <a class="ib-tool-card" href="/sim-home-buy/">
+            <div class="ib-tool-ico" style="background:linear-gradient(135deg,#2563eb,#38bdf8);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <div class="ib-tool-body">
+              <div class="ib-tool-name">내집마련 · DSR <span class="ib-tool-tag">SIM</span></div>
+              <div class="ib-tool-desc">스트레스 DSR 3단계 · 취득세</div>
+            </div>
+          </a>
+          <a class="ib-tool-card" href="/sim-us-tax-isa/">
+            <div class="ib-tool-ico" style="background:linear-gradient(135deg,#7c3aed,#a855f7);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v8"/><path d="M9.5 10.5c0-1 1.1-1.5 2.5-1.5s2.5.5 2.5 1.5-1.1 1.5-2.5 1.5-2.5.5-2.5 1.5 1.1 1.5 2.5 1.5 2.5-.5 2.5-1.5"/></svg>
+            </div>
+            <div class="ib-tool-body">
+              <div class="ib-tool-name">미국주식 · ISA 절세 <span class="ib-tool-tag">SIM</span></div>
+              <div class="ib-tool-desc">250만 공제 · 환차익 · 절세 비교</div>
+            </div>
+          </a>
+          <a class="ib-tool-card" href="/us-stock-fx-return/">
+            <div class="ib-tool-ico" style="background:linear-gradient(135deg,#0284c7,#06b6d4);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+            </div>
+            <div class="ib-tool-body">
+              <div class="ib-tool-name">원화로 얼마 벌었나?</div>
+              <div class="ib-tool-desc">환율·환차익 포함 실질수익률</div>
+            </div>
+          </a>
+          <a class="ib-tool-card" href="/drip-compound/">
+            <div class="ib-tool-ico" style="background:linear-gradient(135deg,#0d9488,#14b8a6);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <div class="ib-tool-body">
+              <div class="ib-tool-name">목표 월배당 계산</div>
+              <div class="ib-tool-desc">배당 재투자(DRIP) 복리 계산</div>
+            </div>
+          </a>
+          <a class="ib-tool-card" href="/capital-gains-tax/">
+            <div class="ib-tool-ico" style="background:linear-gradient(135deg,#e11d48,#f43f5e);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16 8l-8 8"/><circle cx="9.5" cy="9.5" r="1"/><circle cx="14.5" cy="14.5" r="1"/></svg>
+            </div>
+            <div class="ib-tool-body">
+              <div class="ib-tool-name">올해 양도세 계산</div>
+              <div class="ib-tool-desc">250만 공제 · 손익통산 22%</div>
+            </div>
+          </a>
+          <a class="ib-tool-card" href="/calculators/">
+            <div class="ib-tool-ico" style="background:linear-gradient(135deg,#334155,#64748b);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+            </div>
+            <div class="ib-tool-body">
+              <div class="ib-tool-name">전체 44종 계산기</div>
+              <div class="ib-tool-desc">통합 검색 · 카테고리별 탐색</div>
+            </div>
+          </a>
+        </div>
+      </section>
 
       <!-- C안: 공유·저장·게임 유틸리티 바 (상단 판단 슬롯 뒤 · 탐색/체험 섹션) -->
       <div class="ib-cplan-util-bar" id="ibCPlanUtilBar" aria-label="저장·공유 및 체험·게임 도구">
@@ -3751,6 +3965,11 @@ html[data-theme="light"] header.hdr .brand-by { color: #64748b !important; }
             <div class="v9-sum-d" style="margin-top:6px;" id="v9SumStressNote">▲ 주의 관찰 · ■ 경고</div>
           </div>
         </div>
+      </div>
+
+      <!-- v10.0 M7 Ticker Bar (Relocated above 8-10 Snapshot Dashboard) -->
+      <div class="v10-m7-bar" id="v10M7Bar" style="margin:12px 0 10px;" aria-label="매그니피센트7 등락 티커">
+        <span class="v10-m7-lbl">M7 빅테크</span>
       </div>
 
       <!-- 4. live3x-style 4-Col Sparkline Snapshot Grid -->
