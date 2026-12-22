@@ -3836,6 +3836,144 @@ html.light .hub-footer {
 }
 </style>
 
+
+<style id="IB_MOBILE_CLEAN_CHROME_261222">
+/* ============================================================================
+   IB_MOBILE_CLEAN_CHROME_261222
+   - Completely removes mobile bottom fixed tab bar (.ib-mob-tabbar)
+   - Slims mobile header to ONE crisp 50px row & stops sticky bloat
+   - Eliminates giant stretched "시장 온도" bar & 2nd fat button row on mobile
+   ============================================================================ */
+
+/* 1) Permanently remove mobile bottom tab bar */
+.ib-mob-tabbar,
+#ibMobTabBar {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+
+@media (max-width: 768px) {
+  /* Remove bottom spacing reserved for removed tab bar */
+  body {
+    padding-bottom: max(18px, env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  /* 2) Stop giant sticky header from eating 30% of the phone screen */
+  header.hdr,
+  .hdr {
+    position: relative !important;
+    top: auto !important;
+    padding: 0 !important;
+  }
+
+  /* 3) Strict single-row 50px header */
+  .hdr .hdr-top {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    height: 50px !important;
+    min-height: 50px !important;
+    max-height: 50px !important;
+    padding: 0 12px !important;
+    gap: 8px !important;
+    overflow: visible !important;
+  }
+  .hdr .brand {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+  .hdr .brand-logo {
+    width: 26px !important;
+    height: 26px !important;
+    flex-shrink: 0 !important;
+  }
+  .hdr .brand-txt {
+    display: inline-flex !important;
+    align-items: baseline !important;
+    gap: 5px !important;
+    min-width: 0 !important;
+    white-space: nowrap !important;
+  }
+  .hdr .brand-main {
+    font-size: 14.5px !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+  }
+  .hdr .brand-by,
+  .hdr .hdr-meta {
+    display: none !important;
+  }
+
+  /* Keep right actions compact & strictly 1 line: [Search] [Theme] [Menu] */
+  .hdr .hdr-right {
+    display: inline-flex !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    gap: 5px !important;
+    margin-left: auto !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+  }
+  .hdr .v9-search-wrap,
+  .hdr #btnSettings,
+  .hdr #btnRefresh,
+  .hdr #btnShare {
+    display: none !important;
+  }
+  .hdr .ib-mob-hdr-actions {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+  }
+  .hdr .ib-mob-ico-btn,
+  .hdr #btnTheme {
+    height: 32px !important;
+    min-height: 32px !important;
+    padding: 0 9px !important;
+    font-size: 12px !important;
+    border-radius: 8px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+  .hdr .ib-mob-ico-btn {
+    width: 32px !important;
+    padding: 0 !important;
+  }
+
+  /* 4) Hide giant stretched category bar unless user taps ☰ drawer */
+  .hdr:not(.ib-mob-menu-open) .v9-nav-bar,
+  .hdr:not(.ib-mob-menu-open) .v9-nav-bar * {
+    display: none !important;
+  }
+  .hdr.ib-mob-menu-open .v9-nav-bar {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+    padding: 10px 12px 14px !important;
+    background: #161D26 !important;
+    border-top: 1px solid #2F3C4E !important;
+    max-height: 70vh !important;
+    overflow-y: auto !important;
+  }
+  html.light .hdr.ib-mob-menu-open .v9-nav-bar {
+    background: #FFFFFF !important;
+    border-top-color: #CBD5E1 !important;
+  }
+}
+</style>
+
 </head>
 <body>
   <header class="hdr">
