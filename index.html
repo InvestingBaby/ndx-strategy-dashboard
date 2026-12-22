@@ -1002,9 +1002,12 @@
   }
   .v9-blog-card:hover { transform: translateY(-2px); border-color: var(--line2); }
   .v9-blog-thumb {
-    width: 100%; aspect-ratio: 16 / 9; background: #0d1320; position: relative; overflow: hidden;
+    width: 100%; aspect-ratio: 16 / 9; background: #0b1120; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
   }
-  .v9-blog-thumb img, .v9-blog-thumb svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .v9-blog-thumb img, .v9-blog-thumb svg {
+    width: 100%; height: 100%; object-fit: contain; object-position: center; display: block;
+  }
   .v9-blog-body { padding: 9px 11px 11px; }
   .v9-blog-meta { display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; color: var(--faint); margin-bottom: 4px; }
   .v9-blog-cat { font-weight: 700; color: #93b4dc; }
@@ -7730,9 +7733,15 @@ html[data-theme='light'] .v103-tool-card {
       const fallback = cfg.latestBlogFallback || [];
 
       window.__ibNormThumbUrl = window.__ibNormThumbUrl || function(u) {
-        const s = String(u || '').trim();
+        let s = String(u || '').trim();
         if (!s) return '';
-        return s.replace(/^http:\/\//i, 'https://');
+        s = s.replace(/^http:\/\//i, 'https://');
+        // 네이버 블로그 CDN 서버측 정사각/강제 크롭(?type=f..., ?type=s...) 해제 -> 원본 비율 유지(type=w800)
+        if (/pstatic\.net/i.test(s)) {
+          s = s.replace(/([?&])type=[fs][0-9_a-z]+/i, '$1type=w800');
+          s = s.replace(/blogthumb\.pstatic\.net/i, 'postfiles.pstatic.net');
+        }
+        return s;
       };
       window.__ibThumbFallback = window.__ibThumbFallback || function(img, cat, title, accent) {
         if (!img) return;
