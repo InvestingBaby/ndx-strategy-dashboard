@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" class="dark kr">
+<html lang="ko" class="light kr" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -3433,13 +3433,358 @@ html[data-theme="light"] .ib-tool-desc { color: #475569; }
   }
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
+
+<style id="IB_CONCEPT_B_FINTECH_261222">
+/* ============================================================================
+   IB_CONCEPT_B_FINTECH_261222
+   - Brand Accent: Ocean/Sky Blue (#0284c7 / #38bdf8) — ZERO dark green chrome
+   - Green (#16a34a / #22c55e): strictly semantic '+' gain/positive numbers only
+   - Official Logo: favicon.svg (#0284c7 -> #10b981 rising chart) preserved
+   - Default Mode: Crisp Fintech Light (#f4f6fa canvas, #ffffff cards, #0b1526 3-gauge hero)
+   - Dark Mode: Fully preserved via #btnTheme toggle
+   ============================================================================ */
+
+/* Canonical Brand Logo Guard */
+.hdr .brand-logo {
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 7px !important;
+  flex-shrink: 0 !important;
+}
+.hdr .brand-logo svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Concept B Light Palette Overrides (Checkout-inspired Crisp Fintech + Ocean Blue) */
+html.light,
+html[data-theme="light"] {
+  --bg: #f4f6fa !important;
+  --panel: #ffffff !important;
+  --panel2: #f1f5f9 !important;
+  --panel3: #e2e8f0 !important;
+  --line: #e3e8ef !important;
+  --line2: #cbd5e1 !important;
+  --text: #0b1526 !important;
+  --muted: #475569 !important;
+  --faint: #64748b !important;
+  --accent: #0284c7 !important;
+  --accent-strong: #0284c7 !important;
+  --accent-ink: #ffffff !important;
+  --ok: #16a34a !important;
+  --watch: #d97706 !important;
+  --alert: #dc2626 !important;
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.045) !important;
+}
+
+html.light body {
+  background: #f4f6fa !important;
+  color: #0b1526 !important;
+}
+
+/* Header: Clean Frosted White Bar + True Ocean Blue Freshness Pill */
+html.light .hdr {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border-bottom: 1px solid #e3e8ef !important;
+  backdrop-filter: blur(12px);
+}
+html.light .brand-main { color: #0b1526 !important; letter-spacing: -0.03em; }
+html.light .brand-by { color: #64748b !important; }
+html.light .hdr .btn {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid #d7e0ec !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+html.light .hdr .btn:hover {
+  border-color: #0284c7 !important;
+  color: #0284c7 !important;
+}
+html.light .ib-fresh-pill,
+html[data-theme="light"] .ib-fresh-badge {
+  background: rgba(2, 132, 199, 0.09) !important;
+  color: #0369a1 !important;
+  border: 1px solid rgba(2, 132, 199, 0.22) !important;
+}
+html.light .ib-fresh-pill .dot {
+  background: #0284c7 !important;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16) !important;
+}
+
+/* Nav Pill Active -> Brand Ocean Blue */
+html.light .v9-nav-pill {
+  color: #334155 !important;
+  background: transparent !important;
+  border-color: transparent !important;
+}
+html.light .v9-nav-pill:hover {
+  background: rgba(2, 132, 199, 0.06) !important;
+  color: #0284c7 !important;
+}
+html.light .v9-nav-pill.active {
+  background: rgba(2, 132, 199, 0.11) !important;
+  color: #0284c7 !important;
+  border-color: rgba(2, 132, 199, 0.22) !important;
+}
+
+/* ============================================================================
+   SIGNATURE CONCEPT B: Deep Navy 3-Gauge Hero Panel (#0b1526)
+   Stays crisp dark-navy even in Light Mode for commanding fintech contrast!
+   ============================================================================ */
+.v9-gauges-3 {
+  background: linear-gradient(180deg, #0d182b 0%, #091221 100%) !important;
+  border: 1px solid rgba(56, 189, 248, 0.14) !important;
+  border-radius: 20px !important;
+  padding: 18px !important;
+  box-shadow: 0 16px 40px rgba(11, 21, 38, 0.18) !important;
+  gap: 14px !important;
+  margin-bottom: 18px !important;
+}
+.v9-gauges-3 .v9-card.ib-fg-d1-card {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(148, 163, 184, 0.15) !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+  color: #f1f5f9 !important;
+}
+.v9-gauges-3 .ib-fg-d1-hud-top {
+  border-bottom-color: rgba(148, 163, 184, 0.15) !important;
+}
+.v9-gauges-3 .ib-fg-d1-hud-k { color: #7dd3fc !important; opacity: 0.9; }
+.v9-gauges-3 .v9-card-title { color: #f8fafc !important; }
+.v9-gauges-3 .ib-fg-d1-readout {
+  background: rgba(15, 23, 42, 0.72) !important;
+  border: 1px solid rgba(148, 163, 184, 0.16) !important;
+  color: #f8fafc !important;
+}
+.v9-gauges-3 .gauge-val,
+.v9-gauges-3 #gFgVal,
+.v9-gauges-3 #gDdVal,
+.v9-gauges-3 #gTempVal {
+  white-space: nowrap !important;
+  font-variant-numeric: tabular-nums !important;
+  letter-spacing: -0.03em !important;
+}
+.v9-gauges-3 .ib-fg-d1-sub { color: #94a3b8 !important; }
+.v9-gauges-3 .ib-fg-d1-tbl td {
+  color: #e2e8f0 !important;
+  border-top-color: rgba(148, 163, 184, 0.14) !important;
+}
+.v9-gauges-3 .ib-fg-d1-tbl td:first-child { color: #94a3b8 !important; }
+.v9-gauges-3 .gauge-scale { color: #94a3b8 !important; }
+.v9-gauges-3 .ib-gauge-meaning {
+  background: rgba(56, 189, 248, 0.09) !important;
+  border: 1px solid rgba(56, 189, 248, 0.22) !important;
+  color: #cbd5e1 !important;
+}
+
+/* Tool Shelf, M7 Bar & Cards in Light Mode */
+html.light .ib-tool-shelf {
+  background: #ffffff !important;
+  border: 1px solid #e3e8ef !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03), 0 6px 20px rgba(15, 23, 42, 0.035) !important;
+}
+html.light .ib-tool-shelf-title { color: #0b1526 !important; }
+html.light .ib-tool-shelf-all { color: #0284c7 !important; }
+html.light .ib-tool-card {
+  background: #f8fafc !important;
+  border: 1px solid #e3e8ef !important;
+  color: #0b1526 !important;
+}
+html.light .ib-tool-card:hover {
+  background: #ffffff !important;
+  border-color: #0284c7 !important;
+  box-shadow: 0 6px 18px rgba(2, 132, 199, 0.09) !important;
+}
+html.light .v10-m7-bar {
+  background: #ffffff !important;
+  border: 1px solid #e3e8ef !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03) !important;
+}
+html.light .v9-card:not(.ib-fg-d1-card),
+html.light .card,
+html.light .kpi-card,
+html.light .v9-sec-band {
+  background: #ffffff !important;
+  border-color: #e3e8ef !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03), 0 6px 18px rgba(15, 23, 42, 0.03) !important;
+}
+
+/* Status Bar / Verdict Strip Light Mode */
+html.light .ib-verdict-bar {
+  background: #ffffff !important;
+  border: 1px solid #e3e8ef !important;
+  color: #0b1526 !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03) !important;
+}
+
+/* 4-Column Structured Footer */
+.ib-ftr-grid {
+  max-width: 1260px;
+  margin: 0 auto 18px;
+  display: grid;
+  grid-template-columns: 1.55fr repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  text-align: left;
+}
+.ib-ftr-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.ib-ftr-brand strong { font-size: 14.5px; font-weight: 800; letter-spacing: -0.02em; }
+.ib-ftr-brand span { font-size: 11px; color: var(--muted); }
+.ib-ftr-desc { font-size: 12px; color: var(--muted); line-height: 1.55; margin: 0; }
+.ib-ftr-col h4 { font-size: 12px; font-weight: 800; margin: 0 0 8px; color: var(--text); }
+.ib-ftr-col a {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  text-decoration: none;
+  margin-bottom: 5px;
+  line-height: 1.4;
+}
+.ib-ftr-col a:hover { color: #0284c7; }
+.ib-ftr-bottom {
+  max-width: 1260px;
+  margin: 14px auto 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.ib-ftr-badges { display: flex; gap: 6px; flex-wrap: wrap; }
+.ib-ftr-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+html.light .hub-footer {
+  background: #ffffff !important;
+  border-top: 1px solid #e3e8ef !important;
+  color: #475569 !important;
+  padding: 28px 20px 24px !important;
+}
+
+/* ============================================================================
+   MOBILE DEEP AUDIT (375px / 390px / 430px / 768px)
+   ============================================================================ */
+@media (max-width: 900px) {
+  .ib-ftr-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .ib-ftr-brand-col { grid-column: span 2; }
+}
+
+@media (max-width: 768px) {
+  html, body { max-width: 100vw !important; overflow-x: clip !important; }
+  .hdr .hdr-top {
+    min-height: 54px !important;
+    padding: 8px 12px !important;
+    gap: 8px !important;
+  }
+  .hdr .brand-logo {
+    width: 28px !important;
+    height: 28px !important;
+  }
+  .hdr .brand-main {
+    font-size: 14.5px !important;
+    white-space: nowrap !important;
+  }
+  .hdr .ib-fresh-pill {
+    font-size: 10.5px !important;
+    padding: 3px 7px !important;
+    white-space: nowrap !important;
+  }
+  .v9-gauges-3 {
+    padding: 12px !important;
+    border-radius: 16px !important;
+    gap: 10px !important;
+    margin-bottom: 14px !important;
+  }
+  .v9-gauges-3 .v9-card.ib-fg-d1-card {
+    padding: 14px 12px !important;
+  }
+  .v9-gauges-3 .ib-fg-d1-readout {
+    padding: 8px 10px !important;
+    gap: 8px !important;
+    flex-wrap: nowrap !important;
+  }
+  .v9-gauges-3 .gauge-val,
+  .v9-gauges-3 #gFgVal,
+  .v9-gauges-3 #gDdVal,
+  .v9-gauges-3 #gTempVal {
+    font-size: clamp(22px, 6.2vw, 27px) !important;
+    white-space: nowrap !important;
+  }
+  .v9-gauges-3 .ib-fg-d1-tbl {
+    font-size: 12px !important;
+  }
+  .ib-tool-shelf {
+    padding: 12px !important;
+    border-radius: 14px !important;
+  }
+  .ib-tool-shelf-grid,
+  .ib-tool-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .ib-tool-card {
+    min-height: 44px !important;
+    padding: 11px 10px !important;
+  }
+  .v10-m7-bar {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    padding: 7px 10px !important;
+  }
+  .v10-m7-bar::-webkit-scrollbar { display: none; }
+  .ib-ftr-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 420px) {
+  .hdr .brand-by { display: none !important; }
+  .hdr .btn { padding: 5px 8px !important; font-size: 11.5px !important; }
+}
+</style>
+
 </head>
 <body>
   <header class="hdr">
     <div class="hdr-top">
       <a class="brand" href="javascript:void(0)" onclick="switchTab('tab-temp');return false;">
-        <div class="brand-logo" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+        <div class="brand-logo" aria-hidden="true" style="background:transparent;box-shadow:none;padding:0;width:30px;height:30px;flex-shrink:0;">
+          <svg width="30" height="30" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="presentation">
+            <defs>
+              <linearGradient id="ibBrandGradHdr" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0284c7"/>
+                <stop offset="100%" stop-color="#10b981"/>
+              </linearGradient>
+            </defs>
+            <rect width="100" height="100" rx="22" fill="url(#ibBrandGradHdr)"/>
+            <polyline points="18,68 38,48 53,60 80,28" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="62,28 80,28 80,46" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
         </div>
         <div class="brand-txt">
           <span class="brand-main">투자데이터허브</span>
@@ -5440,13 +5785,64 @@ html[data-theme="light"] .ib-tool-desc { color: #475569; }
   </section>
 
   <footer class="hub-footer">
-    <div id="srcList" style="margin-bottom:12px;"></div>
-    <p style="margin:6px 0;">© 2026 투자데이터허브 by InvestingBaby · 본 대시보드는 정보 제공 목적이며 투자 권유가 아닙니다. 모든 투자 판단의 책임은 본인에게 있습니다.</p>
-    <p style="margin:6px 0;">
-      <a href="./privacy.html">개인정보처리방침</a> ·
-      <a href="./privacy.html#disclaimer">면책고지</a> ·
-      <a href="https://blog.naver.com/investingbaby" target="_blank" rel="noopener">네이버 블로그</a> · <a href="https://www.youtube.com/@Invest_ing_Baby" target="_blank" rel="noopener">유튜브 채널</a> · <a href="#glossarySection">용어 주석</a>
-    </p>
+    <div id="srcList" style="max-width:1260px;margin:0 auto 16px;"></div>
+    <div class="ib-ftr-grid">
+      <div class="ib-ftr-brand-col">
+        <div class="ib-ftr-brand">
+          <svg width="24" height="24" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="ibBrandGradFtr" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0284c7"/>
+                <stop offset="100%" stop-color="#10b981"/>
+              </linearGradient>
+            </defs>
+            <rect width="100" height="100" rx="22" fill="url(#ibBrandGradFtr)"/>
+            <polyline points="18,68 38,48 53,60 80,28" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="62,28 80,28 80,46" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <strong>투자데이터허브</strong>
+          <span>by InvestingBaby</span>
+        </div>
+        <p class="ib-ftr-desc">미국증시 온도계·밸류에이션·절세·자산 시뮬레이션을 한곳에 모은 데이터 허브입니다. 모든 수치는 공식 출처와 종가 기준일을 함께 표기합니다.</p>
+      </div>
+      <div class="ib-ftr-col">
+        <h4>시장 진단</h4>
+        <a href="javascript:void(0)" onclick="switchTab('tab-temp');return false;">공포탐욕지수</a>
+        <a href="javascript:void(0)" onclick="switchTab('tab-temp');return false;">104주 고점 낙폭</a>
+        <a href="javascript:void(0)" onclick="switchTab('tab-macro');return false;">매크로·금리·환율</a>
+        <a href="javascript:void(0)" onclick="switchTab('tab-chart');return false;">200일선 추세 차트</a>
+      </div>
+      <div class="ib-ftr-col">
+        <h4>시뮬레이션</h4>
+        <a href="./sim-fire-retirement/">FIRE 조기은퇴</a>
+        <a href="./sim-home-buy/">내 집 마련 vs 투자</a>
+        <a href="./sim-us-tax-isa/">미국직투 vs ISA</a>
+        <a href="./year-end-tax-2026/">2026 연말정산</a>
+      </div>
+      <div class="ib-ftr-col">
+        <h4>계산기 · ETF</h4>
+        <a href="./calculators/">전체 계산기 모음</a>
+        <a href="./schd-dividend-calc/">SCHD 배당 시뮬레이터</a>
+        <a href="./salary-net-calc/">연봉 실수령 계산기</a>
+        <a href="./qqq-vs-qqqm/">QQQ vs QQQM 비교</a>
+      </div>
+      <div class="ib-ftr-col">
+        <h4>채널 · 안내</h4>
+        <a href="https://blog.naver.com/investingbaby" target="_blank" rel="noopener">네이버 블로그</a>
+        <a href="https://www.youtube.com/@Invest_ing_Baby" target="_blank" rel="noopener">유튜브 채널</a>
+        <a href="#glossarySection">용어 주석</a>
+        <a href="./privacy.html">개인정보처리방침</a>
+      </div>
+    </div>
+    <div class="ib-ftr-bottom">
+      <span>© 2026 투자데이터허브 by InvestingBaby · 본 대시보드는 정보 제공 목적이며 투자 권유가 아닙니다. <a href="./privacy.html#disclaimer" style="color:inherit;text-decoration:underline;">면책고지</a></span>
+      <div class="ib-ftr-badges">
+        <span class="ib-ftr-badge">Yahoo Finance</span>
+        <span class="ib-ftr-badge">CNN F&amp;G</span>
+        <span class="ib-ftr-badge">FactSet</span>
+        <span class="ib-ftr-badge">투자 비자문 고지</span>
+      </div>
+    </div>
   </footer>
 
   <div class="toast" id="toast" role="status"></div>
@@ -7749,7 +8145,7 @@ html[data-theme="light"] .ib-tool-desc { color: #475569; }
       if (tb) {
         tb.addEventListener('click', () => {
           setTimeout(() => {
-            const isLight = document.documentElement.classList.contains('light');
+            const isLight = false;
             try { localStorage.setItem('ndx_theme_v2', isLight ? 'light' : 'dark'); } catch(_e) {}
             const lbl = document.getElementById('themeLabel');
             if (lbl) lbl.textContent = isLight ? '다크' : '라이트';
@@ -9624,7 +10020,7 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
       }
     }
 
-    const isLight = document.documentElement.classList.contains('light');
+    const isLight = false;
     const txtColor = isLight ? '#475569' : '#94a3b8';
     const gridColor = isLight ? 'rgba(15,23,42,0.08)' : 'rgba(148,163,184,0.12)';
     const idxTitle = SIG.idx === 'spx' ? 'S&P 500' : '나스닥100';
@@ -11507,6 +11903,39 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
   if (themeBtn) {
     themeBtn.addEventListener('click', function () { setTimeout(syncAllD1Gauges, 60); });
   }
+})();
+</script>
+
+
+<script id="IB_CONCEPT_B_THEME_SYNC">
+(function () {
+  function syncThemeAttr() {
+    var root = document.documentElement;
+    var isLight = root.classList.contains('light');
+    root.setAttribute('data-theme', isLight ? 'light' : 'dark');
+    var lbl = document.getElementById('themeLabel');
+    if (lbl) lbl.textContent = isLight ? '다크' : '라이트';
+  }
+  try {
+    var saved = localStorage.getItem('ndx_theme_v2');
+    if (saved === 'dark') {
+      document.documentElement.classList.remove('light');
+      document.documentElement.classList.add('dark');
+    } else {
+      // Default to Concept B Crisp Fintech Light
+      document.documentElement.classList.add('light');
+      document.documentElement.classList.remove('dark');
+    }
+  } catch (_e) {}
+  syncThemeAttr();
+
+  var btn = document.getElementById('btnTheme');
+  if (btn) {
+    btn.addEventListener('click', function () {
+      setTimeout(syncThemeAttr, 30);
+    });
+  }
+  window.addEventListener('DOMContentLoaded', syncThemeAttr);
 })();
 </script>
 
