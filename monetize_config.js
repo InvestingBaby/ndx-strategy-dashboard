@@ -1630,7 +1630,7 @@ window.ibTrack = function(eventName, params) {
       }
 
       // #1 Mobile Bottom Sticky 5-Tab App Dock + Favorites Drawer
-      if (!document.getElementById("ibMobileDock")) {
+      if (false && !document.getElementById("ibMobileDock")) { /* Disabled per mobile clean chrome policy 261222 */
         var drawer = document.createElement("div");
         drawer.id = "ibFavDrawer";
         drawer.className = "ib-fav-drawer";
@@ -3166,6 +3166,16 @@ window.ibTrack = function(eventName, params) {
     window.addEventListener('load', function () { setTimeout(runAll, 250); });
     document.addEventListener('input', function () { setTimeout(sanitizeOutputs, 40); }, true);
     document.addEventListener('change', function () { setTimeout(sanitizeOutputs, 40); }, true);
+  } catch (_e) {}
+})();
+
+/* === IB_MOBILE_NO_BOTTOM_DOCK_261222 === */
+(function killLegacyMobileDock() {
+  try {
+    var st = document.createElement('style');
+    st.id = 'IB_KILL_MOB_DOCK_261222';
+    st.textContent = '#ibMobileDock,.ib-mob-dock,#ibMobTabBar,.ib-mob-tabbar{display:none!important;height:0!important;visibility:hidden!important;}@media(max-width:768px){body{padding-bottom:max(18px,env(safe-area-inset-bottom,0px))!important;}}';
+    (document.head || document.documentElement).appendChild(st);
   } catch (_e) {}
 })();
 
