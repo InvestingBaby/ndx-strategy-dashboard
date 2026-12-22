@@ -3,7 +3,7 @@
     "schema_version": 2,
     "ticker": "^NDX",
     "ticker_name": "NASDAQ 100",
-    "updated_at_kst": "2026-12-22 11:20 KST",
+    "updated_at_kst": "2026-12-22 15:35 KST",
     "next_update_kst": "2026-12-23 07:30 KST",
     "latest_date": "2026-12-21",
     "sources": [
@@ -29,7 +29,7 @@
     "schedule_rule": "Tue-Sat 07:30 KST (UTC Mon-Fri 22:30)",
     "is_stale": false,
     "stale_notice": "",
-    "updated_at_iso": "2026-12-22T11:20:00+09:00"
+    "updated_at_iso": "2026-12-22T15:35:00+09:00"
   },
   "latest": {
     "date": "2026-12-21",
@@ -27915,5 +27915,46 @@
       "m200": 7382.46,
       "d200": -0.45
     }
-  ]
+  ],
+  "ssot_temperature": {
+    "score": 40.9,
+    "label": "보통",
+    "as_of": "2026-12-21",
+    "source": "market_data.temperature (SSOT alias)"
+  },
+  "daily_diff": {
+    "method": "rule_based_no_llm",
+    "base_date": "2026-12-18",
+    "current_date": "2026-12-21",
+    "generated_at_kst": "2026-12-22 15:35 KST",
+    "thermometer_score": 40.9,
+    "bullets": [
+      "RSI(14) 56.00 → 53.16 (-2.84p)",
+      "나스닥100 200일선 이격도 -1.46% → -1.27% (+0.19%p · 200일선 하회 유지)",
+      "VIX 17.39 → 17.00 (-2.2%)"
+    ],
+    "items": [
+      {
+        "priority": 3,
+        "severity": "high",
+        "key": "rsi",
+        "label": "RSI(14)",
+        "text": "RSI(14) 56.00 → 53.16 (-2.84p)"
+      },
+      {
+        "priority": 2,
+        "severity": "medium",
+        "key": "disp200",
+        "label": "200일선 이격도",
+        "text": "나스닥100 200일선 이격도 -1.46% → -1.27% (+0.19%p · 200일선 하회 유지)"
+      },
+      {
+        "priority": 2,
+        "severity": "medium",
+        "key": "vix",
+        "label": "VIX",
+        "text": "VIX 17.39 → 17.00 (-2.2%)"
+      }
+    ]
+  }
 }
