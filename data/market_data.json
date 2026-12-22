@@ -3,7 +3,7 @@
     "schema_version": 2,
     "ticker": "^NDX",
     "ticker_name": "NASDAQ 100",
-    "updated_at_kst": "2026-12-22 15:35 KST",
+    "updated_at_kst": "2026-12-22 15:59 KST",
     "next_update_kst": "2026-12-23 07:30 KST",
     "latest_date": "2026-12-21",
     "sources": [
@@ -29,7 +29,7 @@
     "schedule_rule": "Tue-Sat 07:30 KST (UTC Mon-Fri 22:30)",
     "is_stale": false,
     "stale_notice": "",
-    "updated_at_iso": "2026-12-22T15:35:00+09:00"
+    "updated_at_iso": "2026-12-22T15:59:00+09:00"
   },
   "latest": {
     "date": "2026-12-21",
@@ -334,35 +334,35 @@
     "ndx_start": "1985-10-01"
   },
   "temperature": {
-    "score": 40.9,
+    "score": 40.0,
     "label": "보통",
     "components": {
       "rsi": {
         "label": "RSI(14)",
-        "value": 56.0,
-        "pct": 55.1,
-        "heat": 55.1,
+        "value": 53.16,
+        "pct": 46.5,
+        "heat": 46.5,
         "inverted": false
       },
       "disp200": {
         "label": "200일 이격도",
-        "value": -1.46,
-        "pct": 25.2,
-        "heat": 25.2,
+        "value": -1.27,
+        "pct": 25.3,
+        "heat": 25.3,
         "inverted": false
       },
       "fg": {
         "label": "공포탐욕지수",
-        "value": 40.43,
-        "pct": 37.4,
-        "heat": 37.4,
+        "value": 40.0,
+        "pct": 36.9,
+        "heat": 36.9,
         "inverted": false
       },
       "vix": {
         "label": "VIX(역방향)",
-        "value": 17.39,
-        "pct": 46.8,
-        "heat": 53.2,
+        "value": 17.0,
+        "pct": 42.6,
+        "heat": 57.4,
         "inverted": true
       },
       "pcr": {
@@ -388,21 +388,21 @@
       "label": "종가가 200일선 아래",
       "section": "s3",
       "pass": true,
-      "value": "이격도 -1.46%"
+      "value": "이격도 -1.27%"
     },
     {
       "id": "fg",
       "label": "공포탐욕지수 25 이하",
       "section": "s2",
       "pass": false,
-      "value": "40.4 (공포)"
+      "value": "40.0 (공포)"
     },
     {
       "id": "rsi",
       "label": "RSI(14) 30 이하",
       "section": "s3",
       "pass": false,
-      "value": "56.0"
+      "value": "53.2"
     },
     {
       "id": "dd",
@@ -416,7 +416,7 @@
       "label": "VIX 25 이상",
       "section": "s2",
       "pass": false,
-      "value": "17.39"
+      "value": "17.00"
     }
   ],
   "stress": [
@@ -424,13 +424,13 @@
       "id": "ma200",
       "label": "나스닥 200일선 이탈",
       "status": "alert",
-      "value": "27,827 vs 200일선 28,240"
+      "value": "27,898 vs 200일선 28,256"
     },
     {
       "id": "fg",
       "label": "공포탐욕지수 25 이하",
       "status": "ok",
-      "value": "40.4"
+      "value": "40.0"
     },
     {
       "id": "vix",
@@ -447,7 +447,7 @@
     {
       "id": "t10",
       "label": "미 10년물 국채금리 5% 이상",
-      "status": "warn",
+      "status": "watch",
       "value": "5.02%"
     }
   ],
@@ -27917,17 +27917,17 @@
     }
   ],
   "ssot_temperature": {
-    "score": 40.9,
+    "score": 40.0,
     "label": "보통",
     "as_of": "2026-12-21",
-    "source": "market_data.temperature (SSOT alias)"
+    "source": "market_data.temperature (5Y percentile SSOT, 2026-12-21)"
   },
   "daily_diff": {
     "method": "rule_based_no_llm",
     "base_date": "2026-12-18",
     "current_date": "2026-12-21",
-    "generated_at_kst": "2026-12-22 15:35 KST",
-    "thermometer_score": 40.9,
+    "generated_at_kst": "2026-12-22 15:59 KST",
+    "thermometer_score": 40.0,
     "bullets": [
       "RSI(14) 56.00 → 53.16 (-2.84p)",
       "나스닥100 200일선 이격도 -1.46% → -1.27% (+0.19%p · 200일선 하회 유지)",
