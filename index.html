@@ -3,13 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>미국증시 밸류에이션 대시보드 — 선행 PER · ERP · 200일선</title>
+  <title>투자데이터허브 — 미국증시·자산 시뮬레이터</title>
+  <meta property="og:site_name" content="투자데이터허브" />
   <!-- 중복 메타 태그 통합 완료 (v6) -->
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="apple-mobile-web-app-title" content="투자데이터허브" />
+  <meta name="application-name" content="투자데이터허브" />
+  <link rel="manifest" href="/site.webmanifest" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"></script>
@@ -2188,7 +2192,7 @@ table, th, td, .kpi-val, .score-num, .v9-score-num, .num, [id$="Val"], [id$="Sco
 </style>
   <meta name="description" content="오늘의 미국증시온도(공포탐욕·200일선 이격도)와 미국주식 양도세·월배당·ISA 절세 계산기를 무료로 제공하는 재테크베이비 투자 허브입니다." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="미국증시 밸류에이션 대시보드 — 선행 PER · ERP · 200일선" />
+  <meta property="og:title" content="투자데이터허브 — 미국증시 밸류에이션·자산 시뮬레이터" />
   <meta property="og:description" content="오늘의 미국증시온도(공포탐욕·200일선 이격도)와 미국주식 양도세·월배당·ISA 절세 계산기를 무료로 제공하는 재테크베이비 투자 허브입니다." />
   <meta name="google-site-verification" content="fgZoa6Tv4-49OJO8ACsJl1tcf7sHwGTnaSdmNBcetck" />
   <meta name="naver-site-verification" content="4dcfb4bbea3d2187ac1053751640afae8da4c5cd" />
@@ -3127,6 +3131,45 @@ html[data-theme="light"] .ib-compact-hero {
   font-size: 10.5px;
 }
 
+
+/* === WO-SITE-12-BRAND-UNIFY: Brand Typography & <=375px Responsive Polish === */
+header.hdr .brand-txt {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: baseline !important;
+  gap: 6px !important;
+  white-space: nowrap !important;
+  min-width: 0 !important;
+}
+header.hdr .brand-main {
+  font-size: 16px !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.15 !important;
+}
+header.hdr .brand-by {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: #94a3b8 !important;
+  opacity: 0.78 !important;
+  letter-spacing: 0.01em !important;
+  white-space: nowrap !important;
+}
+html[data-theme="light"] header.hdr .brand-by { color: #64748b !important; }
+@media (max-width: 480px) {
+  header.hdr .brand { gap: 7px !important; }
+  header.hdr .brand-logo { width: 28px !important; height: 28px !important; flex-shrink: 0 !important; }
+  header.hdr .brand-txt { gap: 4px !important; }
+  header.hdr .brand-main { font-size: 14.5px !important; }
+  header.hdr .brand-by { font-size: 9.5px !important; opacity: 0.72 !important; }
+  header.hdr .ib-fresh-pill { font-size: 10.5px !important; padding: 3px 8px !important; }
+}
+@media (max-width: 375px) {
+  header.hdr .brand-main { font-size: 13.5px !important; }
+  header.hdr .brand-by { font-size: 9px !important; }
+  header.hdr .ib-fresh-pill { font-size: 10px !important; padding: 3px 7px !important; }
+}
+
 </style>
 
 <script id="ibRefreshGuardA15">
@@ -3250,7 +3293,8 @@ html[data-theme="light"] .ib-compact-hero {
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
         </div>
         <div class="brand-txt">
-          <span class="brand-main">투자·자산 데이터 허브</span>
+          <span class="brand-main">투자데이터허브</span>
+          <span class="brand-by">by InvestingBaby</span>
         </div>
       </a>
       <div class="hdr-meta">
@@ -5176,7 +5220,7 @@ html[data-theme="light"] .ib-compact-hero {
 
   <footer class="hub-footer">
     <div id="srcList" style="margin-bottom:12px;"></div>
-    <p style="margin:6px 0;">© 2026 재테크베이비 · 본 대시보드는 정보 제공 목적이며 투자 권유가 아닙니다. 모든 투자 판단의 책임은 본인에게 있습니다.</p>
+    <p style="margin:6px 0;">© 2026 투자데이터허브 by InvestingBaby · 본 대시보드는 정보 제공 목적이며 투자 권유가 아닙니다. 모든 투자 판단의 책임은 본인에게 있습니다.</p>
     <p style="margin:6px 0;">
       <a href="./privacy.html">개인정보처리방침</a> ·
       <a href="./privacy.html#disclaimer">면책고지</a> ·
@@ -5597,23 +5641,26 @@ html[data-theme="light"] .ib-compact-hero {
     const D = state.data, V = D.valuation || {}, L = D.latest || {}, P = D.peak_info || {};
     const sb = (t, tone) => `<span class="badge ${tone}">${t}</span>`;
 
-    // 1.1 핵심 밸류 스냅샷 데이터 (신규 market_data.json valuation 필드 연동 + 프론트 동적 계산)
-    const ndxFpe = state.fpeOverride !== null ? state.fpeOverride : (isNum(V.fpe_forward) ? Number(V.fpe_forward) : null);
-    const ndx5y = isNum(V.ndx_fpe_5y) ? Number(V.ndx_fpe_5y) : (isNum(V.fpe_5y_avg) ? Number(V.fpe_5y_avg) : 25.5);
-    const ndx10y = isNum(V.ndx_fpe_10y) ? Number(V.ndx_fpe_10y) : (isNum(V.fpe_10y_avg) ? Number(V.fpe_10y_avg) : 23.5);
+    // 1.1 핵심 밸류 스냅샷 데이터 (자동화 팀 market_data.json valuation 16종 신규 필드 100% 직결 + 동적 폴백)
+    const isOv = state.fpeOverride !== null;
+    const ndxFpe = isOv ? state.fpeOverride : (isNum(V.fpe_forward) ? Number(V.fpe_forward) : null);
+    const peTrail = isNum(V.pe_trailing) ? Number(V.pe_trailing) : null;
+    const ndx5y = isNum(V.ndx_fpe_5y_avg) ? Number(V.ndx_fpe_5y_avg) : (isNum(V.ndx_fpe_5y) ? Number(V.ndx_fpe_5y) : 24.2);
+    const ndx10y = isNum(V.ndx_fpe_10y_avg) ? Number(V.ndx_fpe_10y_avg) : (isNum(V.ndx_fpe_10y) ? Number(V.ndx_fpe_10y) : 24.0);
     const spxFpe = isNum(V.spx_fpe_forward) ? Number(V.spx_fpe_forward) : null;
-    const spx5y = isNum(V.spx_fpe_5y) ? Number(V.spx_fpe_5y) : 19.6;
-    const spx10y = isNum(V.spx_fpe_10y) ? Number(V.spx_fpe_10y) : 18.1;
-    const t10 = isNum(L.t10) ? Number(L.t10) : (isNum(V.us10y) ? Number(V.us10y) : null);
+    const spx5y = isNum(V.spx_fpe_5y_avg) ? Number(V.spx_fpe_5y_avg) : (isNum(V.spx_fpe_5y) ? Number(V.spx_fpe_5y) : 19.7);
+    const spx10y = isNum(V.spx_fpe_10y_avg) ? Number(V.spx_fpe_10y_avg) : (isNum(V.spx_fpe_10y) ? Number(V.spx_fpe_10y) : 19.1);
+    const t10 = isNum(L.t10) ? Number(L.t10) : (isNum(V.erp_t10_basis_pct) ? Number(V.erp_t10_basis_pct) : (isNum(V.us10y) ? Number(V.us10y) : null));
 
-    const ndxEy = isNum(ndxFpe) && ndxFpe > 0 ? (100 / ndxFpe) : null;
-    const spxEy = isNum(spxFpe) && spxFpe > 0 ? (100 / spxFpe) : null;
-    const ndxErp = isNum(V.ndx_erp) ? Number(V.ndx_erp) : (isNum(ndxEy) && isNum(t10) ? (ndxEy - t10) : null);
-    const spxErp = isNum(V.spx_erp) ? Number(V.spx_erp) : (isNum(spxEy) && isNum(t10) ? (spxEy - t10) : null);
-    const relPrem = isNum(V.ndx_spx_ratio) ? Number(V.ndx_spx_ratio) : (isNum(ndxFpe) && isNum(spxFpe) && spxFpe > 0 ? (ndxFpe / spxFpe) : null);
+    const ndxEy = (!isOv && isNum(V.ndx_earnings_yield_pct)) ? Number(V.ndx_earnings_yield_pct) : (isNum(ndxFpe) && ndxFpe > 0 ? (100 / ndxFpe) : null);
+    const spxEy = isNum(V.spx_earnings_yield_pct) ? Number(V.spx_earnings_yield_pct) : (isNum(spxFpe) && spxFpe > 0 ? (100 / spxFpe) : null);
+    const ndxErp = (!isOv && isNum(V.ndx_erp_pct)) ? Number(V.ndx_erp_pct) : (isNum(V.ndx_erp) ? Number(V.ndx_erp) : (isNum(ndxEy) && isNum(t10) ? (ndxEy - t10) : null));
+    const spxErp = isNum(V.spx_erp_pct) ? Number(V.spx_erp_pct) : (isNum(V.spx_erp) ? Number(V.spx_erp) : (isNum(spxEy) && isNum(t10) ? (spxEy - t10) : null));
+    const relPrem = (!isOv && isNum(V.ndx_to_spx_premium_ratio)) ? Number(V.ndx_to_spx_premium_ratio) : (isNum(V.ndx_spx_ratio) ? Number(V.ndx_spx_ratio) : (isNum(ndxFpe) && isNum(spxFpe) && spxFpe > 0 ? (ndxFpe / spxFpe) : null));
     const cape = isNum(V.shiller_cape) ? Number(V.shiller_cape) : null;
-    const capeAvg = isNum(V.shiller_cape_avg) ? Number(V.shiller_cape_avg) : 28.0;
-    const buffett = isNum(V.buffett_indicator) ? Number(V.buffett_indicator) : null;
+    const capeAvg = isNum(V.shiller_cape_hist_avg) ? Number(V.shiller_cape_hist_avg) : (isNum(V.shiller_cape_avg) ? Number(V.shiller_cape_avg) : 17.83);
+    const buffett = isNum(V.buffett_indicator_pct) ? Number(V.buffett_indicator_pct) : (isNum(V.buffett_indicator) ? Number(V.buffett_indicator) : null);
+    const epsGrowth = isNum(V.forward_eps_growth_pct) ? Number(V.forward_eps_growth_pct) : null;
 
     $('fpeInput').value = isNum(ndxFpe) ? ndxFpe : '';
     $('fpeSrc').innerHTML = `${esc(V.fpe_source || 'FactSet / 장기 평균 기준')} ${srcTip('fpe')}`;
@@ -5647,8 +5694,8 @@ html[data-theme="light"] .ib-compact-hero {
     const snapEl = document.getElementById('valSnapGrid');
     if (snapEl) {
       snapEl.innerHTML = [
-        `<div class="ib-vs-card"><div class="ib-vs-lbl">S&amp;P 500 선행 PER</div><div class="ib-vs-val">${isNum(spxFpe) ? fmt(spxFpe,1)+'배' : '수집 대기'}</div><div class="ib-vs-sub">5년 평균 ${fmt(spx5y,1)}배 · 10년 평균 ${fmt(spx10y,1)}배</div></div>`,
-        `<div class="ib-vs-card"><div class="ib-vs-lbl">나스닥 100 선행 PER</div><div class="ib-vs-val">${isNum(ndxFpe) ? fmt(ndxFpe,1)+'배' : '수집 대기'}</div><div class="ib-vs-sub">5년 평균 ${fmt(ndx5y,1)}배 · 10년 평균 ${fmt(ndx10y,1)}배</div></div>`,
+        `<div class="ib-vs-card"><div class="ib-vs-lbl">S&amp;P 500 선행 PER</div><div class="ib-vs-val">${isNum(spxFpe) ? fmt(spxFpe,1)+'배' : '수집 대기'}</div><div class="ib-vs-sub">5년 ${fmt(spx5y,1)}배 · 10년 ${fmt(spx10y,1)}배${isNum(epsGrowth) ? ' · EPS +'+fmt(epsGrowth,1)+'%' : ''}</div></div>`,
+        `<div class="ib-vs-card"><div class="ib-vs-lbl">나스닥 100 선행 PER</div><div class="ib-vs-val">${isNum(ndxFpe) ? fmt(ndxFpe,1)+'배' : '수집 대기'}</div><div class="ib-vs-sub">5년 ${fmt(ndx5y,1)}배 · 10년 ${fmt(ndx10y,1)}배${isNum(peTrail) ? ' · 후행 '+fmt(peTrail,1)+'배' : ''}</div></div>`,
         `<div class="ib-vs-card"><div class="ib-vs-lbl">주식위험프리미엄 (ERP)</div><div class="ib-vs-val" style="color:${isNum(erpPrimary) && erpPrimary < 0 ? 'var(--alert)' : 'var(--ok)'}">${isNum(erpPrimary) ? (erpPrimary>=0?'+':'')+fmt(erpPrimary,2)+'%p' : '수집 대기'}</div><div class="ib-vs-sub">E/P ${isNum(spxEy)?fmt(spxEy,2)+'%':isNum(ndxEy)?fmt(ndxEy,2)+'%':'-'} − 미10년물 ${isNum(t10)?fmt(t10,2)+'%':'-'}</div></div>`,
         `<div class="ib-vs-card"><div class="ib-vs-lbl">나스닥 / S&amp;P 상대 프리미엄</div><div class="ib-vs-val">${isNum(relPrem) ? fmt(relPrem,2)+'x' : '수집 대기'}</div><div class="ib-vs-sub">장기 평균 ~1.25~1.35x 대비 상대 배수</div></div>`
       ].join('');

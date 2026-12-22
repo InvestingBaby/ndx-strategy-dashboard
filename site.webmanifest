@@ -1,0 +1,22 @@
+{
+  "name": "투자데이터허브",
+  "short_name": "투자데이터허브",
+  "description": "미국증시 밸류에이션 대시보드 및 44종 세금·자산 시뮬레이터",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
+  "icons": [
+    {
+      "src": "/favicon-96x96.png",
+      "sizes": "96x96",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
