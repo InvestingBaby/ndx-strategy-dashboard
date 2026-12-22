@@ -2092,13 +2092,17 @@ table, th, td, .kpi-val, .score-num, .v9-score-num, .num, [id$="Val"], [id$="Sco
 
 /* === D-1 Pro Terminal Radar Dial (Zero-Overlap Below-Pivot Readout) === */
 .ib-fg-d1-card .gauge-wrap { padding: 2px 0 0; }
-.ib-fg-d1-card #gFg {
+.ib-fg-d1-card #gFg,
+.ib-fg-d1-card #gDd,
+.ib-fg-d1-card #gTemp {
   width: 256px !important;
   height: 134px !important;
   margin: 0 auto !important;
   display: block;
 }
-.ib-fg-d1-card #gFg svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.ib-fg-d1-card #gFg svg,
+.ib-fg-d1-card #gDd svg,
+.ib-fg-d1-card #gTemp svg { width: 100%; height: 100%; display: block; overflow: visible; }
 .ib-fg-d1-card .gauge-scale { display: none !important; }
 .ib-fg-d1-hud-top {
   display: flex; align-items: center; justify-content: space-between;
@@ -2996,6 +3000,133 @@ html[data-theme='light'] .v103-tool-card {
 [data-theme="light"] .ib-cplan-util-bar{background:#f8fafc;border-color:rgba(15,23,42,0.12);}
 @media (max-width:768px){.ib-cplan-qgrid{grid-template-columns:1fr;}}
 
+
+/* === WO-SITE-12: Mobile 8-Tab Top Bar Fix + Zero-Overlap Header + Compact First-Fold === */
+@media (max-width: 768px) {
+  header.hdr {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 80 !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  header.hdr .hdr-top {
+    min-height: 48px !important;
+    max-height: none !important;
+    height: auto !important;
+    padding: 8px 12px 6px !important;
+    flex-wrap: wrap !important;
+    gap: 6px 8px !important;
+    overflow: visible !important;
+  }
+  header.hdr .hdr-right {
+    width: 100% !important;
+    justify-content: flex-start !important;
+    gap: 6px !important;
+    padding-bottom: 2px !important;
+  }
+  /* Restore all 8 category tabs cleanly on mobile top bar */
+  header.hdr .v9-nav-bar {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    position: static !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    z-index: auto !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    max-height: none !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    gap: 6px !important;
+    padding: 6px 12px 8px !important;
+    border-top: 1px solid rgba(148, 163, 184, 0.16) !important;
+  }
+  header.hdr .v9-nav-bar::-webkit-scrollbar { display: none !important; }
+  header.hdr .v9-nav-bar .v9-nav-item {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+  }
+  header.hdr .v9-nav-bar .v9-nav-pill {
+    display: inline-flex !important;
+    align-items: center !important;
+    min-height: 36px !important;
+    padding: 6px 11px !important;
+    font-size: 12.5px !important;
+    white-space: nowrap !important;
+  }
+  /* Keep bottom-sheet menu working when hamburger button is explicitly tapped */
+  header.hdr.ib-mob-menu-open .v9-nav-bar {
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    z-index: 960 !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    border-radius: 18px 18px 0 0 !important;
+    background: rgba(15, 23, 42, 0.97) !important;
+    box-shadow: 0 -10px 32px rgba(0, 0, 0, 0.45) !important;
+    max-height: min(78dvh, var(--ib-vv-height, 78dvh)) !important;
+    padding: 10px 14px max(18px, env(safe-area-inset-bottom, 18px)) !important;
+  }
+  html[data-theme="light"] header.hdr.ib-mob-menu-open .v9-nav-bar {
+    background: rgba(255, 255, 255, 0.98) !important;
+    box-shadow: 0 -10px 28px rgba(15, 23, 42, 0.16) !important;
+  }
+}
+
+/* Compact 3-tier first-fold summary bar (eliminates duplicate 40.9 hero & redundant middle strips) */
+.ib-compact-hero {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(14, 34, 58, 0.84));
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  border-top: 3px solid #38bdf8;
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+html[data-theme="light"] .ib-compact-hero {
+  background: linear-gradient(135deg, #f8fafc, #f0f9ff);
+  border-color: rgba(2, 132, 199, 0.22);
+}
+.ib-compact-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.ib-compact-hero-top .ib-verdict-line {
+  font-size: 14.5px;
+  font-weight: 800;
+  margin: 0;
+}
+.ib-compact-hero-top .ib-verdict-drivers {
+  margin-top: 4px;
+}
+.ib-compact-hero .ib-cplan-qgrid {
+  margin-top: 0 !important;
+  gap: 8px !important;
+}
+.ib-compact-hero .ib-cplan-qbtn {
+  padding: 10px 12px !important;
+}
+.ib-fg-d1-card .v10-breakout-badge {
+  margin-left: 6px;
+  font-size: 10.5px;
+}
+
 </style>
 
 <script id="ibRefreshGuardA15">
@@ -3227,58 +3358,42 @@ html[data-theme='light'] .v103-tool-card {
         <div id="summaryBox"></div><div id="a7"></div><ul id="stressList"></ul>
       </div>
 
-      <!-- 1. Unified Tab Hero Card (C안: 시장 진단 + 개인 자산 계산 통합형) -->
-      <div class="v103-hub-hero" style="--hero-accent:#38bdf8;border-top:3px solid #38bdf8;">
-        <div class="v103-hub-hero-row" style="flex-direction:column;align-items:stretch;gap:6px;">
-          <div style="text-align:center;">
-            <div class="v103-hub-badge" style="color:#38bdf8;background:#38bdf818;border-color:#38bdf840;">재테크베이비 · 미국주식 수익을 원화로 확인하세요</div>
-            <h1 class="v103-hub-h2" style="margin-top:6px;">오늘의 미국 증시 종합 온도</h1>
-            <div class="ib-cplan-score-strip" aria-label="공식 종합 시장 온도">
-              <span class="ib-cplan-score-num">40.9점</span>
-              <span class="ib-cplan-score-meta">보통 · 2026-12-18 전 거래일 종가 기준</span>
+      <!-- 1. Compact First-Fold Command Bar (WO-SITE-12: 중복 온도·중간 띠 2줄 통합 정리) -->
+      <div class="ib-compact-hero" id="ibTempVerdictBar" aria-label="오늘의 미국 증시 핵심 요약 및 계산기">
+        <div class="ib-compact-hero-top">
+          <div class="ib-verdict-left">
+            <div class="ib-verdict-line" id="ibVerdictLine">시장 지표 불러오는 중… <span class="accent">· 핵심 구간 분석</span></div>
+            <div class="ib-verdict-drivers" id="ibVerdictDrivers">
+              <span class="ib-drv-pill dn">끌어내리는 요소: 데이터 로딩</span>
+              <span class="ib-drv-pill up">버티는 요소: 데이터 로딩</span>
             </div>
-            <p class="v103-hub-sub" style="margin-top:2px;">단일 공식 종합 점수(5대 지표)로 시장 위치를 확인하고, 바로 내 자산 수익·배당·세금을 원화로 계산하세요.</p>
           </div>
-          <nav class="ib-cplan-qgrid" id="ibCPlanQuickGrid" aria-label="질문형 핵심 계산기 바로가기">
-            <a class="ib-cplan-qbtn" href="/us-stock-fx-return/"><b>원화로 얼마 벌었나? →</b><span>환율·환차익 포함 실질수익률 계산</span></a>
-            <a class="ib-cplan-qbtn" href="/drip-compound/"><b>목표 월배당에 얼마 필요? →</b><span>배당 재투자(DRIP) 복리 시뮬레이션</span></a>
-            <a class="ib-cplan-qbtn" href="/capital-gains-tax/"><b>올해 양도세 얼마 나오나? →</b><span>250만 원 공제 · 손익통산 22% 계산</span></a>
-          </nav>
-        </div>
-      </div>
-
-      <!-- Wave 1: 1-line Market Verdict + Pull-Down/Hold-Up Drivers + 1-Click Action -->
-      <div class="ib-verdict-bar" id="ibTempVerdictBar" aria-label="오늘의 미국 증시 한 줄 판단">
-        <div class="ib-verdict-left">
-          <div class="ib-verdict-line" id="ibVerdictLine">시장 온도 불러오는 중… <span class="accent">· 핵심 구간 분석</span></div>
-          <div class="ib-verdict-drivers" id="ibVerdictDrivers">
-            <span class="ib-drv-pill dn">끌어내리는 요소: 데이터 로딩</span>
-            <span class="ib-drv-pill up">버티는 요소: 데이터 로딩</span>
+          <div class="ib-verdict-cta">
+            <button type="button" class="ib-cta-btn" onclick="window.v9Jump && v9Jump('tab-strategy')">지금 구간 분할매수 계산 →</button>
+            <button type="button" class="ib-cta-btn sub" onclick="window.v9Jump && v9Jump('tab-chart')">200일선 추세 →</button>
           </div>
         </div>
-        <div class="ib-verdict-cta">
-          <button type="button" class="ib-cta-btn" onclick="window.v9Jump && v9Jump('tab-strategy')">지금 구간 분할매수 계산 →</button>
-          <button type="button" class="ib-cta-btn sub" onclick="window.v9Jump && v9Jump('tab-chart')">200일선 추세 →</button>
-        </div>
+        <nav class="ib-cplan-qgrid" id="ibCPlanQuickGrid" aria-label="질문형 핵심 계산기 바로가기">
+          <a class="ib-cplan-qbtn" href="/us-stock-fx-return/"><b>원화로 얼마 벌었나? →</b><span>환율·환차익 포함 실질수익률 계산</span></a>
+          <a class="ib-cplan-qbtn" href="/drip-compound/"><b>목표 월배당에 얼마 필요? →</b><span>배당 재투자(DRIP) 복리 시뮬레이션</span></a>
+          <a class="ib-cplan-qbtn" href="/capital-gains-tax/"><b>올해 양도세 얼마 나오나? →</b><span>250만 원 공제 · 손익통산 22% 계산</span></a>
+        </nav>
       </div>
 
-      
-      <!-- Wave 1 TOP 5 ①: Single Unified Timestamp Bar -->
-      <div class="ib-ts-bar" id="ibSingleTimestampBar" aria-label="데이터 단일 기준시각">
-        <div><span class="ts-dot"></span><strong id="ibTsMain">기준시각: 2026-12-19 07:59 KST (시장 종가 2026-12-18)</strong></div>
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-          <span class="ts-src" id="ibTsSrc">출처: Yahoo Finance · CNN F&amp;G · FactSet · FRED</span>
-          <button type="button" class="ib-ics-btn" id="btnOpenFeedback" style="background:rgba(148,163,184,0.12);color:#cbd5e1;border-color:rgba(148,163,184,0.3);">오류·의견 제보</button>
-        </div>
+      <!-- Hidden timestamp bar hooks (header freshness pill + popover replaces redundant middle strip) -->
+      <div class="ib-ts-bar" id="ibSingleTimestampBar" style="display:none" aria-hidden="true">
+        <div><span class="ts-dot"></span><strong id="ibTsMain">-</strong></div>
+        <div><span class="ts-src" id="ibTsSrc">출처: Yahoo Finance · CNN F&amp;G · FactSet · FRED</span><button type="button" class="ib-ics-btn" id="btnOpenFeedback">오류·의견 제보</button></div>
       </div>
 
-      <!-- v10.0 M7 Ticker Bar -->
+      <!-- 2. M7 Ticker Bar -->
       <div class="v10-m7-bar" id="v10M7Bar" aria-label="매그니피센트7 등락 티커">
         <span class="v10-m7-lbl">M7 빅테크</span>
       </div>
 
-      <!-- 2. TOP ROW: 3 Balanced Semi-Circular Gauges -->
+      <!-- 3. TOP ROW: 3 Unified D1 Pro Terminal Radar Dial Gauges -->
       <div class="v9-gauges-3">
+        <!-- Gauge 1: CNN Fear & Greed -->
         <div class="v9-card ib-fg-d1-card">
           <div>
             <div class="ib-fg-d1-hud-top">
@@ -3310,43 +3425,71 @@ html[data-theme='light'] .v103-tool-card {
           </div>
         </div>
 
-        <div class="v9-card">
+        <!-- Gauge 2: 104W Drawdown (Upgraded to D1 Radar Dial HUD) -->
+        <div class="v9-card ib-fg-d1-card">
           <div>
-            <div class="v9-card-title" style="display:flex;align-items:center;gap:6px;width:100%"><span>104주(2년) 전고점 대비 낙폭 <a class="fn-ref" href="#fn-dd" title="지표 산출 기준 보기" aria-label="지표 산출 기준 보기">ⓘ</a></span><span class="v10-breakout-badge" id="gDdBreakoutBadge">돌파 구간</span></div>
+            <div class="ib-fg-d1-hud-top">
+              <div>
+                <div class="ib-fg-d1-hud-k">104W DRAWDOWN</div>
+                <div class="v9-card-title" style="margin:2px 0 0;justify-content:flex-start;">104주(2년) 전고점 대비 낙폭 <a class="fn-ref" href="#fn-dd" title="지표 산출 기준 보기" aria-label="지표 산출 기준 보기">ⓘ</a><span class="v10-breakout-badge" id="gDdBreakoutBadge">돌파 구간</span></div>
+              </div>
+              <div style="text-align:right;">
+                <div class="ib-fg-d1-hud-k">1W CHANGE</div>
+                <div class="ib-fg-d1-hud-chg" id="gDdD1Chg">-</div>
+              </div>
+            </div>
             <div class="gauge-wrap">
-              <div class="gauge" id="gDd" role="img" aria-label="104주 고점 대비 하락률 게이지"></div>
+              <div class="gauge" id="gDd" role="img" aria-label="104주 고점 대비 하락률 레이더 다이얼"></div>
               <div class="gauge-scale"><span>-35% 침체</span><span>-17.5% 조정</span><span>0% 전고점</span></div>
             </div>
-            <div class="gauge-val num" id="gDdVal">-</div>
-            <div style="text-align:center"><span class="gauge-lbl" id="gDdLbl">-</span></div>
+            <div class="ib-fg-d1-readout">
+              <div class="gauge-val num" id="gDdVal">-</div>
+              <div class="ib-fg-d1-meta">
+                <span class="gauge-lbl" id="gDdLbl">-</span>
+                <span class="ib-fg-d1-sub" id="gDdD1Sub">104주 최고가 대비 확인 중</span>
+              </div>
+            </div>
             <div class="gauge-desc" id="gDdDesc" style="display:none"></div>
           </div>
           <div>
-            <div class="chips g2x2 num" id="gDdChips"></div>
+            <div class="chips num" id="gDdChips" style="display:block;"></div>
             <div class="v9-card-foot">최근 104주(2년) 최고가 기준 (0% ~ -35% 하락 전용 · 돌파 별도 표기)</div>
           </div>
         </div>
 
-        <div class="v9-card">
+        <!-- Gauge 3: US Market Composite Temperature (Upgraded to D1 Radar Dial HUD) -->
+        <div class="v9-card ib-fg-d1-card">
           <div>
-            <div class="v9-card-title">미국 증시 종합 온도 <a class="fn-ref" href="#fn-temp" title="지표 산출 기준 보기" aria-label="지표 산출 기준 보기">ⓘ</a></div>
+            <div class="ib-fg-d1-hud-top">
+              <div>
+                <div class="ib-fg-d1-hud-k">5-FACTOR COMPOSITE</div>
+                <div class="v9-card-title" style="margin:2px 0 0;justify-content:flex-start;">미국 증시 종합 온도 <a class="fn-ref" href="#fn-temp" title="지표 산출 기준 보기" aria-label="지표 산출 기준 보기">ⓘ</a></div>
+              </div>
+              <div style="text-align:right;">
+                <div class="ib-fg-d1-hud-k">CLOSE DATE</div>
+                <div class="ib-fg-d1-hud-chg" id="gTempD1Date">-</div>
+              </div>
+            </div>
             <div class="gauge-wrap">
-              <div class="gauge" id="gTemp" role="img" aria-label="시장 온도 점수 게이지"></div>
+              <div class="gauge" id="gTemp" role="img" aria-label="미국 증시 종합 온도 레이더 다이얼"></div>
               <div class="gauge-scale"><span>0 냉각</span><span>50 적정</span><span>100 과열</span></div>
             </div>
-            <div class="gauge-val num" id="gTempVal">-</div>
-            <div style="text-align:center"><span class="gauge-lbl" id="gTempLbl">-</span></div>
+            <div class="ib-fg-d1-readout">
+              <div class="gauge-val num" id="gTempVal">-</div>
+              <div class="ib-fg-d1-meta">
+                <span class="gauge-lbl" id="gTempLbl">-</span>
+                <span class="ib-fg-d1-sub" id="gTempD1Sub">5대 지표 공식 종합 점수</span>
+              </div>
+            </div>
             <div class="gauge-desc" id="gTempDesc" style="display:none"></div>
           </div>
           <div>
-            <div class="chips g5 num" id="gTempChips"></div>
-            <div class="v9-card-foot">공신력 5대 지표 종합 · 항목에 마우스를 올리면 설명 표시</div>
+            <div class="chips num" id="gTempChips" style="display:block;"></div>
+            <div class="v9-card-foot">공신력 5대 지표 종합 · 항목별 과열/냉각 점수</div>
           </div>
         </div>
       </div>
 
-
-      
       <!-- C안: 공유·저장·게임 유틸리티 바 (상단 판단 슬롯 뒤 · 탐색/체험 섹션) -->
       <div class="ib-cplan-util-bar" id="ibCPlanUtilBar" aria-label="저장·공유 및 체험·게임 도구">
         <span class="ib-cplan-util-lbl">탐색 · 저장 · 체험 도구</span>
@@ -5779,12 +5922,10 @@ html[data-theme='light'] .v103-tool-card {
   }
   function drawGauges() {
     const D = state.data, L = D.latest;
+    window.__ibLastData = D;
     if (typeof window.renderFgRadarD1 === 'function') window.renderFgRadarD1(L);
-    const dd = Math.max(-40, Math.min(0, Number((D.peak_info || {}).drawdown_104w_pct) || 0));
-    const ddBands = [[15 / 40, '#818cf8'], [25 / 40, cssv('--fear2')], [35 / 40, cssv('--fear1')], [1, cssv('--ok')]];
-    const g2 = ecInit('gDd'); if (g2) g2.setOption(gaugeOpt(dd, -40, 0, ddBands));
-    const tempBands = [[0.2, cssv('--fear2')], [0.4, cssv('--fear1')], [0.6, cssv('--neutral')], [0.8, cssv('--greed1')], [1, cssv('--greed2')]];
-    const g3 = ecInit('gTemp'); if (g3) g3.setOption(gaugeOpt((D.temperature || {}).score, 0, 100, tempBands));
+    if (typeof window.renderDdRadarD1 === 'function') window.renderDdRadarD1(D);
+    if (typeof window.renderTempRadarD1 === 'function') window.renderTempRadarD1(D);
     const comp = (D.temperature || {}).components || {};
     const keys = ['rsi', 'disp200', 'fg', 'vix', 'pcr'];
     const r = ecInit('sideRadar');
@@ -8371,6 +8512,9 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
         return `<div class="chip" data-tip="${item ? item.label : c.lbl}"><span>${c.lbl}</span><b>${v}</b></div>`;
       }).join('');
     }
+    window.__ibLastData = D;
+    if (typeof window.renderDdRadarD1 === 'function') window.renderDdRadarD1(D);
+    if (typeof window.renderTempRadarD1 === 'function') window.renderTempRadarD1(D);
   }
 
   // 3) Extended 10-Card Snapshot Grid (adds S&P 500 + USD/KRW) + Click-to-Zoom Modal
@@ -10926,6 +11070,175 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
       }).join('') + '</tbody></table>';
     }
   };
+
+  function ddD1Zone(v) {
+    if (v <= -25) return { color: '#818cf8', label: '침체 구간' };
+    if (v <= -15) return { color: '#2563eb', label: '조정 구간' };
+    if (v <= -7)  return { color: '#60a5fa', label: '눌림 구간' };
+    if (v < 0)    return { color: '#10b981', label: '고점 부근' };
+    return { color: '#10b981', label: '신고가 돌파' };
+  }
+
+  window.renderDdRadarD1 = function (D) {
+    if (!D) return;
+    var host = document.getElementById('gDd');
+    if (!host) return;
+    var P = D.peak_info || {};
+    var L = D.latest || {};
+    var raw = Number(P.drawdown_104w_pct);
+    var v = Number.isFinite(raw) ? raw : 0;
+    var clamped = Math.max(-35, Math.min(0, v));
+    var ratio = (clamped + 35) / 35; // 0 at -35%, 1 at 0%
+    var deg = (-90 + ratio * 180).toFixed(1);
+    var z = ddD1Zone(v);
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    var hubFill = isLight ? '#ffffff' : '#0e1526';
+
+    host.innerHTML =
+      '<svg viewBox="0 0 260 134" aria-hidden="true">' +
+        '<g>' + buildTicks() + '</g>' +
+        '<path d="M 38 116 A 92 92 0 0 1 65 51" fill="none" stroke="#818cf8" stroke-width="10"/>' +
+        '<path d="M 68 48 A 92 92 0 0 1 116 25" fill="none" stroke="#2563eb" stroke-width="10"/>' +
+        '<path d="M 120 24.5 A 92 92 0 0 1 140 24.5" fill="none" stroke="#60a5fa" stroke-width="10"/>' +
+        '<path d="M 144 25 A 92 92 0 0 1 192 48" fill="none" stroke="#34d399" stroke-width="10"/>' +
+        '<path d="M 195 51 A 92 92 0 0 1 222 116" fill="none" stroke="#10b981" stroke-width="10"/>' +
+        '<text x="20" y="128" fill="#64748b" font-size="10" font-weight="700" text-anchor="middle">-35%</text>' +
+        '<text x="130" y="11" fill="#64748b" font-size="10" font-weight="700" text-anchor="middle">-17.5%</text>' +
+        '<text x="240" y="128" fill="#64748b" font-size="10" font-weight="700" text-anchor="middle">0%</text>' +
+        '<g transform="rotate(' + deg + ' 130 116)">' +
+          '<polygon points="127,116 130,36 133,116" fill="' + z.color + '"/>' +
+          '<circle cx="130" cy="116" r="7" fill="' + hubFill + '" stroke="' + z.color + '" stroke-width="3"/>' +
+        '</g>' +
+      '</svg>';
+
+    var valEl = document.getElementById('gDdVal');
+    if (valEl) {
+      valEl.textContent = Number.isFinite(raw) ? (raw.toFixed(2) + '%') : '-';
+      valEl.style.color = z.color;
+    }
+    var chEl = document.getElementById('gDdD1Chg');
+    var dd1w = Number(L.dd_1w);
+    if (chEl) {
+      if (Number.isFinite(dd1w)) {
+        chEl.textContent = (dd1w >= 0 ? '+' : '') + dd1w.toFixed(2) + '%p';
+        chEl.style.color = dd1w >= 0 ? '#10b981' : '#f87171';
+      } else {
+        chEl.textContent = '-';
+      }
+    }
+    var subEl = document.getElementById('gDdD1Sub');
+    var hiVal = Number(P.high_104w);
+    if (subEl) {
+      subEl.textContent = Number.isFinite(hiVal)
+        ? ('최고가 ' + Math.round(hiVal).toLocaleString() + ' 대비')
+        : z.label;
+    }
+    var chipsEl = document.getElementById('gDdChips');
+    if (chipsEl) {
+      var chg1m = Number(L.chg_1m);
+      var rows = [
+        ['104주 최고가', Number.isFinite(hiVal) ? Math.round(hiVal).toLocaleString() : '-', z.label, z.color],
+        ['고점 기록일', P.high_104w_date || '-', '2년 기준', '#94a3b8'],
+        ['1주 낙폭 변화', Number.isFinite(dd1w) ? ((dd1w >= 0 ? '+' : '') + dd1w.toFixed(2) + '%p') : '-', Number.isFinite(dd1w) ? (dd1w >= 0 ? '▲ 회복' : '▼ 확대') : '-', Number.isFinite(dd1w) ? (dd1w >= 0 ? '#10b981' : '#f87171') : '#64748b'],
+        ['1달 지수 변화', Number.isFinite(chg1m) ? ((chg1m >= 0 ? '+' : '') + chg1m.toFixed(2) + '%') : '-', Number.isFinite(chg1m) ? (chg1m >= 0 ? '▲ 상승' : '▼ 하락') : '-', Number.isFinite(chg1m) ? (chg1m >= 0 ? '#10b981' : '#f87171') : '#64748b']
+      ];
+      chipsEl.innerHTML = '<table class="ib-fg-d1-tbl"><tbody>' + rows.map(function (r) {
+        return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td style="color:' + r[3] + '">' + r[2] + '</td></tr>';
+      }).join('') + '</tbody></table>';
+    }
+  };
+
+  window.renderTempRadarD1 = function (D) {
+    if (!D) return;
+    var host = document.getElementById('gTemp');
+    if (!host) return;
+    var T = D.temperature || {};
+    var L = D.latest || {};
+    var raw = Number(T.score);
+    var v = Number.isFinite(raw) ? Math.max(0, Math.min(100, raw)) : 50;
+    var z = fgD1Zone(v);
+    var deg = (-90 + (v / 100) * 180).toFixed(1);
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    var hubFill = isLight ? '#ffffff' : '#0e1526';
+
+    host.innerHTML =
+      '<svg viewBox="0 0 260 134" aria-hidden="true">' +
+        '<g>' + buildTicks() + '</g>' +
+        '<path d="M 38 116 A 92 92 0 0 1 65 51" fill="none" stroke="#2563eb" stroke-width="10"/>' +
+        '<path d="M 68 48 A 92 92 0 0 1 116 25" fill="none" stroke="#60a5fa" stroke-width="10"/>' +
+        '<path d="M 120 24.5 A 92 92 0 0 1 140 24.5" fill="none" stroke="#64748b" stroke-width="10"/>' +
+        '<path d="M 144 25 A 92 92 0 0 1 192 48" fill="none" stroke="#f59e0b" stroke-width="10"/>' +
+        '<path d="M 195 51 A 92 92 0 0 1 222 116" fill="none" stroke="#ef4444" stroke-width="10"/>' +
+        '<text x="20" y="128" fill="#64748b" font-size="10.5" font-weight="700" text-anchor="middle">0</text>' +
+        '<text x="130" y="11" fill="#64748b" font-size="10.5" font-weight="700" text-anchor="middle">50</text>' +
+        '<text x="240" y="128" fill="#64748b" font-size="10.5" font-weight="700" text-anchor="middle">100</text>' +
+        '<g transform="rotate(' + deg + ' 130 116)">' +
+          '<polygon points="127,116 130,36 133,116" fill="' + z.color + '"/>' +
+          '<circle cx="130" cy="116" r="7" fill="' + hubFill + '" stroke="' + z.color + '" stroke-width="3"/>' +
+        '</g>' +
+      '</svg>';
+
+    var closeDate = (D.meta && D.meta.latest_date) || L.date || '-';
+    var dEl = document.getElementById('gTempD1Date');
+    if (dEl) {
+      dEl.textContent = closeDate;
+      dEl.style.color = '#94a3b8';
+    }
+    var valEl = document.getElementById('gTempVal');
+    if (valEl) {
+      valEl.textContent = Number.isFinite(raw) ? (raw.toFixed(1) + '점') : '-';
+      valEl.style.color = z.color;
+    }
+    var lblEl = document.getElementById('gTempLbl');
+    if (lblEl) {
+      lblEl.textContent = T.label || z.label;
+    }
+    var subEl = document.getElementById('gTempD1Sub');
+    if (subEl) {
+      subEl.textContent = closeDate + ' 종가 기준';
+    }
+    var descEl = document.getElementById('gTempDesc');
+    if (descEl) descEl.style.display = 'none';
+
+    var chipsEl = document.getElementById('gTempChips');
+    var comp = T.components || {};
+    if (chipsEl) {
+      var rows = [
+        ['RSI(14)', comp.rsi],
+        ['200일 이격도', comp.disp200],
+        ['공포탐욕지수', comp.fg],
+        ['VIX (역방향)', comp.vix],
+        ['풋/콜 비율 (역)', comp.pcr]
+      ];
+      chipsEl.innerHTML = '<table class="ib-fg-d1-tbl"><tbody>' + rows.map(function (r) {
+        var c = r[1];
+        if (!c || !Number.isFinite(Number(c.heat))) return '<tr><td>' + r[0] + '</td><td>-</td><td style="color:#64748b">-</td></tr>';
+        var h = Math.round(Number(c.heat));
+        var col = h <= 35 ? '#60a5fa' : (h >= 65 ? '#f59e0b' : '#94a3b8');
+        var st = h <= 35 ? '냉각' : (h >= 65 ? '과열' : '중립');
+        return '<tr><td>' + r[0] + '</td><td>' + h + '점</td><td style="color:' + col + '">' + st + '</td></tr>';
+      }).join('') + '</tbody></table>';
+    }
+  };
+
+  // Re-apply D1 radar HUD after legacy post-render scripts finish
+  function syncAllD1Gauges() {
+    try {
+      var D = window.__ibLastData || (window.state && window.state.data);
+      if (!D) return;
+      if (D.latest) window.renderFgRadarD1(D.latest);
+      window.renderDdRadarD1(D);
+      window.renderTempRadarD1(D);
+    } catch (_e) {}
+  }
+  window.addEventListener('load', function () {
+    setTimeout(syncAllD1Gauges, 250);
+    setTimeout(syncAllD1Gauges, 900);
+  });
+  var themeBtn = document.getElementById('btnTheme');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () { setTimeout(syncAllD1Gauges, 60); });
+  }
 })();
 </script>
 
