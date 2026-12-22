@@ -512,8 +512,8 @@
             const netDraw = Math.max(0, needNom - pension);
             flow = -netDraw;
             bal = bal * (1 + postR) - netDraw;
-            if (bal <= 0 && depleteAge === null) {
-              depleteAge = age;
+            if (bal <= 0) {
+              if (depleteAge === null) depleteAge = age;
               bal = 0;
             }
           }
@@ -634,5 +634,89 @@
       recalc();
     })();
   </script>
+
+  <script>
+    (function(){
+      // UX Enhancer: Touch-friendly -/+ step buttons, Korean 억/만원 live badge, and Expand-All toggle
+      function fmtManBadge(val) {
+        const n = Math.round(Number(val) || 0);
+        if (n >= 10000) {
+          const uk = Math.floor(n / 10000);
+          const rem = n % 10000;
+          return uk.toLocaleString() + '억' + (rem > 0 ? ' ' + rem.toLocaleString() + '만원' : '원');
+        }
+        return n.toLocaleString() + '만원';
+      }
+
+      document.querySelectorAll('input[type="range"]').forEach(rng => {
+        const id = rng.id;
+        const num = document.getElementById(id + 'Num');
+        if (!num) return;
+        const step = parseFloat(rng.step) || 1;
+        const min = parseFloat(rng.min);
+        const max = parseFloat(rng.max);
+
+        // Wrap range with - / + step buttons for effortless mobile adjustment
+        const wrap = document.createElement('div');
+        wrap.className = 'flex items-center gap-2 mt-1';
+        const btnMinus = document.createElement('button');
+        btnMinus.type = 'button';
+        btnMinus.textContent = '−';
+        btnMinus.setAttribute('aria-label', '감소');
+        btnMinus.className = 'w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-900/40 font-extrabold text-sm flex items-center justify-center shrink-0 select-none';
+        const btnPlus = document.createElement('button');
+        btnPlus.type = 'button';
+        btnPlus.textContent = '+';
+        btnPlus.setAttribute('aria-label', '증가');
+        btnPlus.className = 'w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-900/40 font-extrabold text-sm flex items-center justify-center shrink-0 select-none';
+
+        rng.parentNode.insertBefore(wrap, rng);
+        wrap.appendChild(btnMinus);
+        wrap.appendChild(rng);
+        wrap.appendChild(btnPlus);
+
+        function nudge(dir) {
+          const cur = parseFloat(num.value) || 0;
+          const next = Math.min(max, Math.max(min, Math.round((cur + dir * step) * 100) / 100));
+          num.value = next;
+          rng.value = next;
+          rng.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        btnMinus.addEventListener('click', () => nudge(-1));
+        btnPlus.addEventListener('click', () => nudge(1));
+
+        // Add Korean unit readout pill if unit label contains 만원
+        const unitSpan = num.nextElementSibling;
+        if (unitSpan && unitSpan.textContent && unitSpan.textContent.includes('만원')) {
+          const badge = document.createElement('span');
+          badge.className = 'ml-1.5 text-[11px] font-bold text-blue-600 dark:text-blue-400 tabular-nums';
+          const syncBadge = () => { badge.textContent = '(' + fmtManBadge(num.value) + ')'; };
+          syncBadge();
+          rng.addEventListener('input', syncBadge);
+          num.addEventListener('input', syncBadge);
+          unitSpan.parentNode.appendChild(badge);
+        }
+      });
+
+      // Add "전체 펼치기" button next to input tabs so users can see all sliders at once
+      const tabBar = document.querySelector('.in-tab')?.parentElement;
+      if (tabBar && !document.getElementById('ibExpandAllTabs')) {
+        const btnAll = document.createElement('button');
+        btnAll.id = 'ibExpandAllTabs';
+        btnAll.type = 'button';
+        btnAll.textContent = '한눈에 보기';
+        btnAll.className = 'px-3 py-2 text-[11px] font-bold text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-slate-800 border-l border-slate-200 dark:border-slate-800 shrink-0';
+        let expanded = false;
+        btnAll.addEventListener('click', () => {
+          expanded = !expanded;
+          const panels = Array.from(tabBar.parentElement.children).slice(1);
+          panels.forEach((el, idx) => el.classList.toggle('hidden', !expanded && idx !== 0));
+          btnAll.textContent = expanded ? '탭으로 보기' : '한눈에 보기';
+        });
+        tabBar.appendChild(btnAll);
+      }
+    })();
+  </script>
+
 </body>
 </html>

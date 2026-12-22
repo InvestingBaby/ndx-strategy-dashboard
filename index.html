@@ -7516,6 +7516,30 @@ html[data-theme='light'] .v103-tool-card {
 
     // 2. Top-Right Live Search Index (Tabs + Indicators + Glossary Footnotes)
     const SEARCH_ITEMS = [
+      { title: '🧾 2026 연말정산 초정밀 시뮬레이터 (환급금·8구간·카드)', cat: '시뮬레이터', kw: '연말정산 환급 추가납부 카드공제 월세 연금저축 IRP 부양가족 시뮬레이터', href: './year-end-tax-2026/' },
+      { title: '🔥 파이어족·은퇴자산 초정밀 시뮬레이터 (4%룰·국민연금)', cat: '시뮬레이터', kw: '파이어 FIRE 은퇴 은퇴자산 4%룰 노후 국민연금 IRP 물가 시뮬레이터', href: './sim-fire-retirement/' },
+      { title: '🏠 2026 내집마련·주담대·스트레스DSR 3단계 시뮬레이터', cat: '시뮬레이터', kw: '내집마련 주담대 주택담보대출 스트레스DSR DSR 3단계 LTV 취득세 중개보수 시뮬레이터', href: './sim-home-buy/' },
+      { title: '🇺🇸 미국주식 양도세·환율·ISA/연금저축 통합 절세 시뮬레이터', cat: '시뮬레이터', kw: '미국주식 양도세 250만원 손익통산 서학개미 환율 ISA 연금저축 절세 배당 종과세 시뮬레이터', href: './sim-us-tax-isa/' },
+      { title: '📊 전체 금융 시뮬레이터 4종 · 핵심 계산기 40종 허브', cat: '계산기', kw: '계산기 허브 전체 모음 시뮬레이터', href: './calculators/' },
+      { title: '2026 연봉 실수령액 계산기 (4대보험·근로소득세)', cat: '계산기', kw: '연봉 월급 실수령액 4대보험 세후', href: './salary-net-2026/' },
+      { title: '미국주식 양도소득세 계산기 (250만 공제·22%)', cat: '계산기', kw: '양도세 미국주식 250만원 세금 신고', href: './capital-gains-tax/' },
+      { title: '미국주식 환율·실질수익률 계산기', cat: '계산기', kw: '환율 환차익 환차손 미국주식 실질수익률', href: './us-stock-fx-return/' },
+      { title: 'ISA · 연금저축 절세 계산기', cat: '계산기', kw: 'ISA 연금저축 IRP 비과세 세액공제', href: './isa-pension/' },
+      { title: 'SCHD 배당성장·월배당 계산기', cat: '계산기', kw: 'SCHD 배당 월배당 배당성장 DRIP', href: './dividend-calc/schd/' },
+      { title: 'QQQ vs QQQM 장기 수수료 비교', cat: 'ETF비교', kw: 'QQQ QQQM 나스닥 수수료 보수 비교', href: './etf-compare/qqq-vs-qqqm/' },
+      { title: 'VOO vs SPY S&P500 20년 세후 비교', cat: 'ETF비교', kw: 'VOO SPY S&P500 수수료 비교', href: './etf-compare/voo-vs-spy/' },
+      { title: 'SCHD vs JEPI 배당성장 vs 고배당 비교', cat: 'ETF비교', kw: 'SCHD JEPI 배당 커버드콜 비교', href: './etf-compare/schd-vs-jepi/' },
+      { title: 'TQQQ vs QLD 레버리지 변동성 비교', cat: 'ETF비교', kw: 'TQQQ QLD 레버리지 음의복리 비교', href: './etf-compare/tqqq-vs-qld/' },
+      { title: '팔란티어(PLTR) 서학개미 티커 분석', cat: '티커', kw: 'PLTR 팔란티어 AI 미국주식 티커', href: './ticker/pltr/' },
+      { title: 'SPY S&P500 ETF 서학개미 티커 분석', cat: '티커', kw: 'SPY S&P500 ETF 티커', href: './ticker/spy/' },
+      { title: '스트레스 DSR 3단계 빠른 한도 계산기', cat: '계산기', kw: 'DSR 스트레스 주담대 한도 대출', href: './stress-dsr-calc/' },
+      { title: '전세 vs 월세 손익분기 계산기', cat: '계산기', kw: '전세 월세 전세대출 부동산', href: './jeonse-vs-wolse/' },
+      { title: '퇴직금 · IRP 퇴직소득세 계산기', cat: '계산기', kw: '퇴직금 IRP 퇴직소득세 연금수령', href: './severance-irp/' },
+      { title: '금융소득종합과세 2,000만원 계산기', cat: '계산기', kw: '금융소득종합과세 배당 이자 2000만원 건보료', href: './financial-income-tax/' },
+      { title: '거치식 vs 적립식(DCA) 수익 비교 계산기', cat: '계산기', kw: '거치식 적립식 DCA 목돈 분할매수', href: './lump-vs-dca/' },
+      { title: '나스닥 200일 이동평균선 이격도 계산기', cat: '계산기', kw: '나스닥 200일선 이격도 200MA', href: './nasdaq-200ma/' },
+      { title: '증여세 면제한도 계산기 (배우자 6억·자녀 5천만)', cat: '계산기', kw: '증여세 면제한도 배우자 자녀', href: './gift-tax-planner/' },
+      { title: '국민연금 조기·연기 손익분기 계산기', cat: '계산기', kw: '국민연금 조기수령 연기수령 손익분기', href: './national-pension-bep/' },
       { title: '오늘의 미국 증시 온도 (공포탐욕 · 낙폭 · 종합온도)', cat: '메뉴', kw: '온도 공포탐욕 나스닥 요약', tab: 'tab-temp' },
       { title: '밸류에이션 · 투자심리 · 마진뎁트 · 하이일드', cat: '메뉴', kw: '밸류 PER VIX 풋콜 신용 마진', tab: 'tab-macro' },
       { title: '추세 차트 · 200일선 · 피보나치 · 일목균형표', cat: '메뉴', kw: '차트 추세 200일선 이격도 일목', tab: 'tab-chart' },
@@ -7545,7 +7569,7 @@ html[data-theme='light'] .v103-tool-card {
       if (!hits.length) {
         sPop.innerHTML = '<div style="padding:10px;font-size:12px;color:var(--faint);text-align:center;">일치하는 지표나 계산기가 없습니다.</div>';
       } else {
-        sPop.innerHTML = hits.slice(0, 8).map((it, idx) => `
+        sPop.innerHTML = hits.slice(0, 10).map((it, idx) => `
           <button type="button" class="v9-sr-item" data-idx="${idx}">
             <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${it.title}</span>
             <span class="v9-sr-cat">${it.cat}</span>
@@ -7555,6 +7579,7 @@ html[data-theme='light'] .v103-tool-card {
             const target = hits[i];
             sPop.classList.remove('open');
             if (sInp) sInp.value = '';
+            if (target.href) { location.href = target.href; return; }
             if (target.tab) goV9Tab(target.tab);
             if (target.hash) {
               const el = document.querySelector(target.hash);

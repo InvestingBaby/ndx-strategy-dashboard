@@ -91,7 +91,7 @@
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
         <span class="text-slate-500 hidden sm:inline">초정밀 시뮬레이터:</span>
-        <a href="../year-end-tax-2026/" class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">연말정산</a>
+        <a href="../year-end-tax-2026/" data-sim-card="1" data-name="2026 연말정산 초정밀 시뮬레이터 환급 추가납부 카드공제 월세 연금저축 IRP" class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">연말정산</a>
         <a href="../sim-fire-retirement/" class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">파이어·은퇴</a>
         <a href="../sim-home-buy/" class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">내집마련·DSR</a>
         <a href="../sim-us-tax-isa/" class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">미국주식·ISA</a>
@@ -160,10 +160,22 @@
       </div>
     </section>
 
-    <!-- 검색 + 카테고리 필터 -->
+    <!-- 통합 검색 + 빠른 키워드 + 카테고리 필터 -->
     <section class="mb-6 space-y-3">
-      <div class="relative">
-        <input id="hubSearch" type="search" placeholder="계산기 검색 (예: 양도세, 연봉, DSR, SCHD, 배당, 연금...)" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-3 text-sm font-medium focus:outline-none focus:border-blue-500" />
+      <div class="relative flex items-center">
+        <span class="absolute left-3.5 text-slate-400 text-sm pointer-events-none">🔍</span>
+        <input id="hubSearch" type="search" placeholder="시뮬레이터·계산기 통합 검색 (예: 연말정산, 파이어, DSR, 양도세, SCHD, VOO...)" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 pl-10 pr-24 py-3 text-sm font-medium focus:outline-none focus:border-blue-500 shadow-sm" />
+        <span id="hubMatchCount" class="absolute right-10 text-[11px] font-bold text-slate-400 tabular-nums">전체 44종</span>
+        <button id="hubSearchClear" type="button" aria-label="검색어 지우기" class="hidden absolute right-3 w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-200 text-xs font-bold flex items-center justify-center">×</button>
+      </div>
+      <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 custom-scroll text-[11px]">
+        <span class="text-slate-400 font-semibold shrink-0">인기 검색:</span>
+        <button type="button" data-q="연말정산" class="q-chip px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-900/40 font-semibold shrink-0">#연말정산</button>
+        <button type="button" data-q="파이어" class="q-chip px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-900/40 font-semibold shrink-0">#파이어·은퇴</button>
+        <button type="button" data-q="DSR" class="q-chip px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-900/40 font-semibold shrink-0">#스트레스DSR</button>
+        <button type="button" data-q="양도세" class="q-chip px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-900/40 font-semibold shrink-0">#미국주식양도세</button>
+        <button type="button" data-q="ISA" class="q-chip px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-900/40 font-semibold shrink-0">#ISA·연금</button>
+        <button type="button" data-q="SCHD" class="q-chip px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-900/40 font-semibold shrink-0">#SCHD배당</button>
       </div>
       <div class="flex items-center gap-2 overflow-x-auto pb-1 custom-scroll">
         <button type="button" data-cat="all" class="cat-btn px-3.5 py-2 rounded-full text-xs font-bold bg-blue-600 text-white shrink-0">전체 보기</button><button type="button" data-cat="us" class="cat-btn px-3.5 py-2 rounded-full text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-blue-500 shrink-0">🇺🇸 미국주식 · ETF · 절세 (16)</button><button type="button" data-cat="salary" class="cat-btn px-3.5 py-2 rounded-full text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-blue-500 shrink-0">💼 월급 · 세금 · 직장인 (9)</button><button type="button" data-cat="loan" class="cat-btn px-3.5 py-2 rounded-full text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-blue-500 shrink-0">🏠 부동산 · 대출 · 은퇴 (7)</button><button type="button" data-cat="market" class="cat-btn px-3.5 py-2 rounded-full text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-blue-500 shrink-0">📊 시장 지표 · 백테스트 (8)</button>
@@ -362,8 +374,18 @@
     (function(){
       let curCat = 'all';
       const searchEl = document.getElementById('hubSearch');
+      const countEl = document.getElementById('hubMatchCount');
+      const clearBtn = document.getElementById('hubSearchClear');
       function applyFilter() {
         const q = (searchEl.value || '').trim().toLowerCase();
+        if (clearBtn) clearBtn.classList.toggle('hidden', !q);
+        let simHits = 0;
+        document.querySelectorAll('[data-sim-card]').forEach(sc => {
+          const match = !q || (sc.dataset.name || '').toLowerCase().includes(q);
+          sc.classList.toggle('hidden', !match);
+          if (match) simHits++;
+        });
+        let calcHits = 0;
         document.querySelectorAll('.cat-group').forEach(g => {
           const catOk = curCat === 'all' || g.dataset.group === curCat;
           let visibleCount = 0;
@@ -371,11 +393,19 @@
             const match = !q || (c.dataset.name || '').toLowerCase().includes(q);
             const show = catOk && match;
             c.classList.toggle('hidden', !show);
-            if (show) visibleCount++;
+            if (show) { visibleCount++; calcHits++; }
           });
           g.classList.toggle('hidden', visibleCount === 0);
         });
+        const total = simHits + calcHits;
+        if (countEl) countEl.textContent = q ? ('검색 ' + total + '건') : ('전체 ' + total + '종');
       }
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => { searchEl.value = ''; applyFilter(); searchEl.focus(); });
+      }
+      document.querySelectorAll('.q-chip').forEach(ch => {
+        ch.addEventListener('click', () => { searchEl.value = ch.dataset.q || ''; applyFilter(); });
+      });
       document.querySelectorAll('.cat-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           curCat = btn.dataset.cat;
