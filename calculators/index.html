@@ -1,321 +1,401 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2026 금융 · 세금 · 월급 · 미국주식 계산기 44종 허브 | 재테크베이비</title>
-  <meta name="description" content="2026년 4대보험·연말정산·스트레스 DSR 3단계·건보료 피부양자·미국주식 양도세·월배당·ISA·연금저축 등 직장인과 투자자를 위한 실전 금융 계산기 44종 모음입니다." />
+  <title>2026 금융 시뮬레이터 4종 · 핵심 계산기 허브 | 재테크베이비</title>
+  <meta name="description" content="2026 연말정산·파이어 은퇴·내집마련 스트레스DSR 3단계·미국주식 양도세/ISA 초정밀 시뮬레이터 4종과 직장인·투자자 핵심 계산기를 한곳에서 무료로 사용하세요." />
   <meta name="google-site-verification" content="fgZoa6Tv4-49OJO8ACsJl1tcf7sHwGTnaSdmNBcetck" />
   <meta name="naver-site-verification" content="4dcfb4bbea3d2187ac1053751640afae8da4c5cd" />
   <link rel="canonical" href="https://investingbaby.com/calculators/" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <script src="../monetize_config.js"></script>
-  <style>
-    
-:root { --bg:#070a0f; --panel:#0d121a; --panel2:#111824; --line:rgba(255,255,255,0.08); --line2:rgba(255,255,255,0.14); --text:#f1f5f9; --muted:#94a3b8; --faint:#64748b; --accent:#7aa2d8; --ok:#5eead4; --warn:#f59e0b; --bad:#e05263; }
-* { box-sizing:border-box; }
-body { margin:0; background:var(--bg); color:var(--text); font-family:"Pretendard", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif; line-height:1.65; -webkit-font-smoothing:antialiased; }
-.num { font-variant-numeric:tabular-nums; }
-.v9-hdr { position:sticky; top:0; z-index:40; background:rgba(7,10,15,.94); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
-.v9-hdr-top { max-width:1120px; margin:0 auto; padding:12px 16px 8px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
-.v9-brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); }
-.v9-brand-logo { width:28px; height:28px; border-radius:8px; background:linear-gradient(135deg,#2563eb,#0d9488); display:grid; place-items:center; flex-shrink:0; }
-.v9-brand-txt { display:flex; align-items:center; gap:8px; font-size:15px; }
-.v9-brand-main { font-weight:800; color:#f8fafc; letter-spacing:-.3px; }
-.v9-brand-sep { color:#475569; }
-.v9-brand-sub { color:#94a3b8; font-weight:600; font-size:13.5px; }
-.hdr-links { display:flex; gap:8px; align-items:center; }
-.v9-home-link { font-size:12px; font-weight:700; color:#cbd5e1; text-decoration:none; padding:6px 11px; border:1px solid var(--line2); border-radius:9px; background:#0d121a; }
-.v9-home-link:hover { color:#fff; border-color:var(--accent); }
-.v9-home-link.pri { background:rgba(122,162,216,0.16); border-color:rgba(122,162,216,0.5); color:#f8fafc; }
-main { max-width:980px; margin:0 auto; padding:24px 16px 48px; }
-.bc { font-size:12px; color:var(--faint); margin-bottom:10px; }
-.bc a { color:var(--muted); text-decoration:none; }
-h1 { font-size:24px; margin:0 0 8px; letter-spacing:-0.03em; color:#f8fafc; font-weight:800; }
-.lead { color:var(--muted); font-size:14px; margin:0 0 18px; }
-.card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px; margin-bottom:16px; }
-.inp-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-bottom:14px; }
-@media(max-width:640px){ .inp-grid { grid-template-columns:1fr; } }
-.fld label { display:block; font-size:12px; color:var(--muted); font-weight:700; margin-bottom:5px; }
-.fld input { width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--line2); background:#070a0f; color:#f8fafc; font-size:15px; font-weight:700; font-variant-numeric:tabular-nums; }
-.fld input:focus { outline:none; border-color:var(--accent); }
-.kpi-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:12px; }
-@media(max-width:640px){ .kpi-grid { grid-template-columns:1fr; } }
-.kpi { background:var(--panel2); border:1px solid var(--line); border-radius:11px; padding:13px 15px; }
-.kpi .kl { font-size:11.5px; color:var(--muted); font-weight:600; }
-.kpi .kv { font-size:21px; font-weight:800; color:#f8fafc; margin:3px 0; font-variant-numeric:tabular-nums; }
-.kpi .ks { font-size:11.5px; color:var(--faint); }
-.verdict { margin-top:12px; padding:13px 15px; border-radius:11px; background:rgba(122,162,216,0.08); border:1px solid rgba(122,162,216,0.25); font-size:13px; color:#e2e8f0; line-height:1.6; }
-h2 { font-size:16px; font-weight:800; color:#f8fafc; margin:0 0 10px; }
-table { width:100%; border-collapse:collapse; font-size:13px; }
-th, td { padding:9px 10px; border-bottom:1px solid var(--line); text-align:left; }
-th { background:#0a0f16; color:var(--muted); font-size:12px; font-weight:700; }
-.faq-item { border-bottom:1px solid var(--line); padding:10px 0; }
-.faq-item:last-child { border-bottom:0; }
-.faq-q { font-weight:700; color:#f1f5f9; font-size:13.5px; margin-bottom:4px; }
-.faq-a { color:var(--muted); font-size:13px; }
-.rel-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
-@media(max-width:680px){ .rel-grid { grid-template-columns:1fr; } }
-.rel-card { display:block; text-decoration:none; background:var(--panel2); border:1px solid var(--line); border-radius:11px; padding:12px 14px; color:var(--text); }
-.rel-card:hover { border-color:var(--accent); }
-.rel-card b { display:block; font-size:13px; margin-bottom:3px; color:#f8fafc; }
-.rel-card span { font-size:11.5px; color:var(--muted); }
-.foot-note { font-size:11.5px; color:var(--faint); margin-top:14px; line-height:1.6; }
-
-    main { max-width:1160px; }
-    .hub-ctrl { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:16px; }
-    .hub-pill { border:1px solid var(--line2); background:var(--panel); color:var(--muted); border-radius:9px; padding:7px 12px; font-size:12.5px; font-weight:700; cursor:pointer; font-family:inherit; }
-    .hub-pill.on { background:rgba(122,162,216,0.18); border-color:var(--accent); color:#fff; }
-    .hub-search { margin-left:auto; min-width:240px; padding:8px 12px; border-radius:10px; border:1px solid var(--line2); background:#070a0f; color:#f8fafc; font-size:13px; }
-    .hub-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
-    @media(max-width:900px){ .hub-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-    @media(max-width:580px){ .hub-grid { grid-template-columns:1fr; } }
-    .hub-card { display:flex; flex-direction:column; justify-content:space-between; text-decoration:none; background:var(--panel); border:1px solid var(--line); border-radius:13px; padding:16px; transition:border-color .15s, transform .15s; }
-    .hub-card:hover { border-color:var(--accent); transform:translateY(-2px); }
-    .hc-cat { display:inline-block; font-size:10.5px; font-weight:700; color:var(--accent); background:rgba(122,162,216,0.12); padding:2px 8px; border-radius:6px; margin-bottom:8px; }
-    .hc-ttl { font-size:14.5px; font-weight:800; color:#f8fafc; margin-bottom:5px; line-height:1.35; }
-    .hc-desc { font-size:12px; color:var(--muted); line-height:1.5; margin-bottom:10px; }
-    .hc-go { font-size:11.5px; font-weight:700; color:var(--ok); }
-  
-  .v9-nav-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px auto 0;max-width:1120px;padding:0 16px}
-  .v9-nav-item{position:relative}
-  .v9-nav-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:700;color:#cbd5e1;background:#0f172a;border:1px solid #1e293b;text-decoration:none;cursor:pointer;transition:all .15s}
-  .v9-nav-pill:hover,.v9-nav-pill.active{color:#f8fafc;background:#1e293b;border-color:#38bdf8}
-  .v9-nav-pill .ico{width:14px;height:14px;flex-shrink:0}
-  .v9-nav-pill .caret{width:12px;height:12px;opacity:.7}
-  .v9-dd-menu{display:none;position:absolute;top:100%;left:0;min-width:235px;max-height:70vh;overflow-y:auto;background:#0d1422;border:1px solid #1e293b;border-radius:12px;padding:6px;box-shadow:0 16px 36px rgba(0,0,0,.45);z-index:200;margin-top:6px}
-  .v9-dd-menu::before{content:'';position:absolute;top:-10px;left:0;right:0;height:10px}
-  .v9-nav-item.has-dd:hover .v9-dd-menu{display:block}
-  .v9-dd-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:8px 10px;border-radius:8px;color:#e2e8f0;text-decoration:none;font-size:12.5px;font-weight:600;border:0;background:transparent;text-align:left}
-  .v9-dd-btn:hover{background:rgba(56,189,248,.12);color:#fff}
-  .v9-dd-sub{font-size:11px;color:#64748b;white-space:nowrap}
-
-</style>
-<style id="v10-5-sub-mobile">
-html, body { max-width: 100%; overflow-x: clip; }
-@media (max-width: 768px) {
-  .v9-nav-bar { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 8px !important; padding: 8px 10px !important; }
-  .v9-nav-bar::-webkit-scrollbar { display: none; }
-  .v9-nav-item { flex: 0 0 auto !important; }
-  .v9-nav-pill { white-space: nowrap !important; padding: 7px 12px !important; font-size: 12.5px !important; }
-}
-</style>
-  <meta property="og:image" content="https://investingbaby.com/assets/brand-mark.png" />
-  <meta property="og:title" content="재테크베이비 무료 금융·세금 계산기 44종 허브" />
-  <meta property="og:description" content="로그인 없이 바로 계산하는 미국주식 양도세·월배당·ISA·연말정산·주담대·스트레스 DSR 44종 무료 계산기 모음." />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "재테크베이비 무료 금융·세금 계산기 44종 허브", "url": "https://investingbaby.com/calculators/"}</script>
-<script type="application/ld+json">
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="재테크베이비" />
+  <meta property="og:title" content="2026 금융 시뮬레이터 4종 · 핵심 계산기 허브 | 재테크베이비" />
+  <meta property="og:description" content="2026 연말정산·파이어 은퇴·내집마련 스트레스DSR 3단계·미국주식 양도세/ISA 초정밀 시뮬레이터 4종과 직장인·투자자 핵심 계산기를 한곳에서 무료로 사용하세요." />
+  <meta property="og:url" content="https://investingbaby.com/calculators/" />
+  <meta property="og:image" content="https://investingbaby.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="2026 금융 시뮬레이터 4종 · 핵심 계산기 허브 | 재테크베이비" />
+  <meta name="twitter:description" content="2026 연말정산·파이어 은퇴·내집마련 스트레스DSR 3단계·미국주식 양도세/ISA 초정밀 시뮬레이터 4종과 직장인·투자자 핵심 계산기를 한곳에서 무료로 사용하세요." />
+  <meta name="twitter:image" content="https://investingbaby.com/og-image.png" />
+  <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
+  "@graph": [
     {
-      "@type": "Question",
-      "name": "계산기 허브의 모든 도구는 무료로 이용할 수 있나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "네, 재테크베이비 계산기 허브의 모든 도구는 별도 회원가입이나 결제 없이 무료로 바로 사용할 수 있습니다."
-      }
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://investingbaby.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "금융 시뮬레이터·계산기 허브",
+          "item": "https://investingbaby.com/calculators/"
+        }
+      ]
     },
     {
-      "@type": "Question",
-      "name": "세율이나 4대보험 요율은 어느 시점 기준인가요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "2026년 시행 세법 및 4대보험 고시 요율을 기준으로 반영되어 있으며, 제도 변경 시 기준일을 명시해 순차적으로 갱신합니다."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "모바일에서 계산 결과를 저장하거나 다시 볼 수 있나요?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "최근 사용한 도구 3개가 브라우저에 자동 기록되어 빠르게 재방문할 수 있으며, 주요 계산기에서는 결과 요약 카드 PNG 저장과 요약 복사 기능을 지원합니다."
-      }
+      "@type": "CollectionPage",
+      "name": "2026 금융 시뮬레이터 4종 · 핵심 계산기 허브",
+      "url": "https://investingbaby.com/calculators/"
     }
   ]
 }
-</script>
-  <link rel="stylesheet" href="../assets/ib_subcalc_theme.css" />
-</head>
-<body>
-  <header class="v9-hdr">
-    <div class="v9-hdr-top" style="max-width:1160px;">
-      <a class="v9-brand" href="../">
-        <div class="v9-brand-logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
-        <div class="v9-brand-txt"><span class="v9-brand-main">미국증시 투자 허브</span><span class="v9-brand-sep">|</span><span class="v9-brand-sub">재테크베이비</span></div>
-      </a>
-      <div class="hdr-links">
-        <a class="v9-home-link" href="../">시장 온도계 대시보드</a>
-      </div>
-    </div>
-  
-<nav class="v9-nav-bar" aria-label="8대 카테고리 메뉴">
-      <div class="v9-nav-item">
-        <a class="v9-nav-pill c1" href="../"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="M2 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M12 12 16 8"/><path d="M5.6 18.4A9 9 0 1 1 18.4 18.4"/></svg><span>시장 온도</span></a>
-      </div>
-      <div class="v9-nav-item has-dd">
-        <a class="v9-nav-pill c2" href="../?tab=tab-macro"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>추세·밸류</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
-        <div class="v9-dd-menu">
-          <a class="v9-dd-btn" href="../?tab=tab-macro"><span>밸류에이션 · 심리 · 신용</span><span class="v9-dd-sub">PER·VIX·스프레드</span></a>
-          <a class="v9-dd-btn" href="../?tab=tab-chart"><span>나스닥·S&P 5년 추세 차트</span><span class="v9-dd-sub">200일선·피보나치</span></a>
-          <a class="v9-dd-btn" href="../fear-greed/"><span>오늘의 공포탐욕지수 가이드</span><span class="v9-dd-sub">독립 페이지</span></a>
-          <a class="v9-dd-btn" href="../nasdaq-200ma/"><span>나스닥 200일선 이격도</span><span class="v9-dd-sub">독립 페이지</span></a>
-        </div>
-      </div>
-      <div class="v9-nav-item has-dd">
-        <a class="v9-nav-pill c3" href="../?tab=tab-strategy"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/></svg><span>전략·ETF</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
-        <div class="v9-dd-menu">
-          <a class="v9-dd-btn" href="../?tab=tab-strategy"><span>8단계 분할매수 전략</span><span class="v9-dd-sub">구간별 비중</span></a>
-          <a class="v9-dd-btn" href="../?tab=tab-bt"><span>과거 백테스트 (지금 샀다면?)</span><span class="v9-dd-sub">역사적 수익률</span></a>
-          <a class="v9-dd-btn" href="../?tab=tab-etf"><span>한·미 ETF 심층 비교</span><span class="v9-dd-sub">최대 4종 비교</span></a>
-          <a class="v9-dd-btn" href="../?tab=tab-pf"><span>포트폴리오 · 리밸런싱</span><span class="v9-dd-sub">자산배분</span></a>
-          <a class="v9-dd-btn" href="../etf-compare/"><span>QQQ vs QQQM vs 국내 ETF</span><span class="v9-dd-sub">독립 페이지</span></a>
-        </div>
-      </div>
-      <div class="v9-nav-item has-dd">
-        <a class="v9-nav-pill c4" href="../?tab=tab-hub-us"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9a2.5 2.5 0 0 0-2.5-2h-1a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4h-1a2.5 2.5 0 0 1-2.5-2"/><path d="M12 5v2m0 10v2"/></svg><span>미국주식·배당</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
-        <div class="v9-dd-menu"><a class="v9-dd-btn" href="../?tab=tab-hub-us"><span>📊 미국주식·배당 7종 대시보드</span><span class="v9-dd-sub">한눈에 보기</span></a><a class="v9-dd-btn" href="../capital-gains-tax/"><span>미국주식 양도소득세 계산기</span><span class="v9-dd-sub">2026 세법</span></a><a class="v9-dd-btn" href="../dividend-calc/"><span>미국 고배당 · 월배당 계산기</span><span class="v9-dd-sub">인기 1위</span></a><a class="v9-dd-btn" href="../stock-averaging/"><span>미국주식 물타기 · 평단가 계산기</span><span class="v9-dd-sub">실전 필수</span></a><a class="v9-dd-btn" href="../leverage-decay/"><span>레버리지 ETF 음의복리 시뮬레이터</span><span class="v9-dd-sub">리스크</span></a><a class="v9-dd-btn" href="../drip-compound/"><span>배당 재투자(DRIP) 복리 계산기</span><span class="v9-dd-sub">장기 복리</span></a><a class="v9-dd-btn" href="../lump-vs-dca/"><span>거치식 vs 적립식 수익률 비교</span><span class="v9-dd-sub">전략 비교</span></a><a class="v9-dd-btn" href="../us-stock-fx-return/"><span>미국주식 환율·환차익 실질수익률</span><span class="v9-dd-sub">환율 반영</span></a></div>
-      </div>
-      <div class="v9-nav-item has-dd">
-        <a class="v9-nav-pill c5" href="../?tab=tab-hub-salary"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg><span>월급·퇴직</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
-        <div class="v9-dd-menu"><a class="v9-dd-btn" href="../?tab=tab-hub-salary"><span>📊 월급·퇴직 5종 대시보드</span><span class="v9-dd-sub">한눈에 보기</span></a><a class="v9-dd-btn" href="../salary-net-2026/"><span>2026 연봉 실수령액 계산기</span><span class="v9-dd-sub">2026 개정</span></a><a class="v9-dd-btn" href="../severance-irp/"><span>퇴직금 · IRP 퇴직소득세 절세 계산기</span><span class="v9-dd-sub">절세 핵심</span></a><a class="v9-dd-btn" href="../job-switch-offer/"><span>이직 연봉 인상률 · 실질 체감 계산기</span><span class="v9-dd-sub">이직 필수</span></a><a class="v9-dd-btn" href="../unemployment-benefit/"><span>실업급여 수급액 · 기간 계산기</span><span class="v9-dd-sub">2026 기준</span></a><a class="v9-dd-btn" href="../parental-leave/"><span>육아휴직 급여 · 6+6 부모육아 계산기</span><span class="v9-dd-sub">2026 개정</span></a></div>
-      </div>
-      <div class="v9-nav-item has-dd">
-        <a class="v9-nav-pill c6" href="../?tab=tab-hub-tax"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg><span>세금·연금</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
-        <div class="v9-dd-menu"><a class="v9-dd-btn" href="../?tab=tab-hub-tax"><span>📊 세금·연금 11종 대시보드</span><span class="v9-dd-sub">한눈에 보기</span></a><a class="v9-dd-btn" href="../year-end-tax-2026/"><span>2026 연말정산 환급액 시뮬레이터</span><span class="v9-dd-sub">2026 개정</span></a><a class="v9-dd-btn" href="../isa-pension/"><span>ISA · 연금저축 절세 비교 계산기</span><span class="v9-dd-sub">필수 절세</span></a><a class="v9-dd-btn" href="../financial-income-tax/"><span>금융소득종합과세 2,000만 원 계산기</span><span class="v9-dd-sub">고액 투자</span></a><a class="v9-dd-btn" href="../freelancer-tax/"><span>프리랜서 3.3% 종소세 환급 계산기</span><span class="v9-dd-sub">N잡·프리</span></a><a class="v9-dd-btn" href="../side-hustle-tax/"><span>직장인 부업 · 합산 종합소득세 계산기</span><span class="v9-dd-sub">부업 필수</span></a><a class="v9-dd-btn" href="../gift-tax-planner/"><span>증여세 10년 공제 플래너</span><span class="v9-dd-sub">자산 이전</span></a><a class="v9-dd-btn" href="../calculators/"><span>나머지 연금·절세 5종 더보기 →</span><span class="v9-dd-sub">전체 11종</span></a></div>
-      </div>
-      <div class="v9-nav-item has-dd">
-        <a class="v9-nav-pill c7" href="../?tab=tab-hub-loan"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/><path d="M9 22V12h6v10"/></svg><span>대출·부동산</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
-        <div class="v9-dd-menu"><a class="v9-dd-btn" href="../?tab=tab-hub-loan"><span>📊 대출·부동산 5종 대시보드</span><span class="v9-dd-sub">한눈에 보기</span></a><a class="v9-dd-btn" href="../stress-dsr-calc/"><span>스트레스 DSR 3단계 대출 한도 계산기</span><span class="v9-dd-sub">3단계 반영</span></a><a class="v9-dd-btn" href="../mortgage-compare/"><span>주담대 원리금 vs 원금균등 vs 체증식</span><span class="v9-dd-sub">이자 절감</span></a><a class="v9-dd-btn" href="../refinance-breakeven/"><span>대환대출 갈아타기 손익분기 계산기</span><span class="v9-dd-sub">금리 절약</span></a><a class="v9-dd-btn" href="../jeonse-vs-wolse/"><span>전세 vs 월세 기회비용 비교 계산기</span><span class="v9-dd-sub">주거 결정</span></a><a class="v9-dd-btn" href="../housing-cost-calc/"><span>내집마련 취득세 · 중개보수 부대비용</span><span class="v9-dd-sub">매수 필수</span></a></div>
-      </div>
-      <div class="v9-nav-item has-dd">
-        <a class="v9-nav-pill c8 active" href="../?tab=tab-hub-budget"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>가계·전체 44종</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
-        <div class="v9-dd-menu"><a class="v9-dd-btn" href="../?tab=tab-hub-budget"><span>📊 가계·전체 44종 대시보드</span><span class="v9-dd-sub">한눈에 보기</span></a><a class="v9-dd-btn" href="../card-deduction-ratio/"><span>신용·체크카드 소득공제 황금비율</span><span class="v9-dd-sub">연말정산</span></a><a class="v9-dd-btn" href="../budget-health-check/"><span>월급 가계부 건강진단 (50/30/20)</span><span class="v9-dd-sub">가계 관리</span></a><a class="v9-dd-btn" href="../car-buy-compare/"><span>자동차 현금 vs 할부 vs 리스·렌트</span><span class="v9-dd-sub">큰 지출</span></a><a class="v9-dd-btn" href="../emergency-fund-cma/"><span>비상금 목표액 · CMA/파킹통장 이자</span><span class="v9-dd-sub">현금 관리</span></a><a class="v9-dd-btn" href="../subscription-leak/"><span>고정비 · 구독료 누수 진단기</span><span class="v9-dd-sub">지출 절감</span></a><a class="v9-dd-btn" href="../calculators/"><span>🧭 전체 44종 계산기 디렉터리</span><span class="v9-dd-sub">검색·필터</span></a></div>
-      </div>
-    </nav>
-</header>
-
-<section id="ibWave23Hub" style="max-width:1120px;margin:16px auto 18px;padding:16px 18px;border-radius:16px;background:rgba(15,23,42,0.88);border:1px solid rgba(56,189,248,0.34);color:#f1f5f9;">
-  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-    <strong style="font-size:15px;color:#38bdf8;">🚀 Wave 2·3 신규 도구 &amp; 체험형 기능 슬롯</strong>
-    <span style="font-size:11px;color:#94a3b8;font-weight:700;">실시간 오픈 8종 완료</span>
-  </div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:9px;">
-    <a href="../seohak-temp/" style="display:block;padding:11px 12px;border-radius:12px;background:#0d121a;border:1px solid rgba(56,189,248,0.35);color:#f8fafc;text-decoration:none;font-size:13px;font-weight:800;">🌡️ 서학개미 온도계<div style="font-size:11.5px;color:#94a3b8;font-weight:500;margin-top:2px;">daily_diff 3줄 · 시장 온도 연동</div></a>
-    <a href="../etf-overlap/" style="display:block;padding:11px 12px;border-radius:12px;background:#0d121a;border:1px solid rgba(129,140,248,0.35);color:#f8fafc;text-decoration:none;font-size:13px;font-weight:800;">🧩 ETF 중복도 체커<div style="font-size:11.5px;color:#94a3b8;font-weight:500;margin-top:2px;">SPY·QQQ·SCHD 중복 비중 계산</div></a>
-    <a href="../have-vs-need/" style="display:block;padding:11px 12px;border-radius:12px;background:#0d121a;border:1px solid rgba(245,158,11,0.35);color:#f8fafc;text-decoration:none;font-size:13px;font-weight:800;">🎯 5모드 역산 · Have vs Need<div style="font-size:11.5px;color:#94a3b8;font-weight:500;margin-top:2px;">월적립·배당원금·은퇴시점 역산</div></a>
-    <a href="../guru-portfolio/#ibGuruCrossSection" style="display:block;padding:11px 12px;border-radius:12px;background:#0d121a;border:1px solid rgba(16,185,129,0.35);color:#f8fafc;text-decoration:none;font-size:13px;font-weight:800;">🔎 거장(13F) × 종목 교차<div style="font-size:11.5px;color:#94a3b8;font-weight:500;margin-top:2px;">45일 시차 · 공동 보유 필터</div></a>
-    <a href="../mental-test/" style="display:block;padding:11px 12px;border-radius:12px;background:#0d121a;border:1px dashed rgba(148,163,184,0.45);color:#cbd5e1;text-decoration:none;font-size:12.5px;font-weight:700;">🧠 투자 멘탈 60초 진단 <span style="color:#a5b4fc;font-size:11px;">(LIVE)</span></a>
-    <a href="../daily-predict/" style="display:block;padding:11px 12px;border-radius:12px;background:#0d121a;border:1px dashed rgba(148,163,184,0.45);color:#cbd5e1;text-decoration:none;font-size:12.5px;font-weight:700;">📈 나스닥 일일 예측 <span style="color:#6ee7b7;font-size:11px;">(LIVE)</span></a>
-    <a href="../what-if-timemachine/" style="display:block;padding:11px 12px;border-radius:12px;background:#0d121a;border:1px dashed rgba(148,163,184,0.45);color:#cbd5e1;text-decoration:none;font-size:12.5px;font-weight:700;">⏳ 타임머신 수익률 대결 <span style="color:#fcd34d;font-size:11px;">(LIVE)</span></a>
-    <a href="../nasdaq-game/" style="display:block;padding:11px 12px;border-radius:12px;background:#0d121a;border:1px solid rgba(56,189,248,0.35);color:#f8fafc;text-decoration:none;font-size:12.5px;font-weight:800;">🕹️ 나스닥 60초 생존 게임 <span style="color:#38bdf8;font-size:11px;">(LIVE)</span></a>
-  </div>
-</section>
-
-  <main>
-<section id="ibPurpose4Paths" aria-label="목적별 계산기 바로가기 4경로" style="max-width:1180px;margin:16px auto 22px;padding:0 4px;">
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;">
-    <a href="/salary-net-2026/" style="display:block;padding:16px;border-radius:14px;border:1px solid rgba(34,197,94,0.32);background:rgba(34,197,94,0.08);text-decoration:none;color:inherit;"><div style="font-size:11.5px;font-weight:800;color:#4ade80;margin-bottom:4px;">경로 1 · 직장인</div><div style="font-size:15.5px;font-weight:800;margin-bottom:4px;">월급·퇴직·이직</div><div style="font-size:12.5px;color:#94a3b8;">2026 실수령액 · 퇴직금 IRP · 이직 연봉 · 실업급여</div></a>
-    <a href="/us-stock-fx-return/" style="display:block;padding:16px;border-radius:14px;border:1px solid rgba(56,189,248,0.32);background:rgba(56,189,248,0.08);text-decoration:none;color:inherit;"><div style="font-size:11.5px;font-weight:800;color:#38bdf8;margin-bottom:4px;">경로 2 · 미국주식</div><div style="font-size:15.5px;font-weight:800;margin-bottom:4px;">미국주식·배당·ETF</div><div style="font-size:12.5px;color:#94a3b8;">양도세 · 월배당 · 환차익 · ETF 비교 · 백테스트</div></a>
-    <a href="/year-end-tax-2026/" style="display:block;padding:16px;border-radius:14px;border:1px solid rgba(167,139,250,0.32);background:rgba(167,139,250,0.08);text-decoration:none;color:inherit;"><div style="font-size:11.5px;font-weight:800;color:#c084fc;margin-bottom:4px;">경로 3 · 절세·은퇴</div><div style="font-size:15.5px;font-weight:800;margin-bottom:4px;">세금·연말정산·연금</div><div style="font-size:12.5px;color:#94a3b8;">연말정산 · ISA · 연금저축 · 증여세 · 국민연금 BEP</div></a>
-    <a href="/stress-dsr-calc/" style="display:block;padding:16px;border-radius:14px;border:1px solid rgba(245,158,11,0.32);background:rgba(245,158,11,0.08);text-decoration:none;color:inherit;"><div style="font-size:11.5px;font-weight:800;color:#fbbf24;margin-bottom:4px;">경로 4 · 주거·가계</div><div style="font-size:15.5px;font-weight:800;margin-bottom:4px;">대출·부동산·가계관리</div><div style="font-size:12.5px;color:#94a3b8;">스트레스 DSR · 주담대 · 전세vs월세 · 카드비율</div></a>
-  </div>
-</section>
-
-    <h1>2026 금융 · 세금 · 월급 · 미국주식 계산기 44종 허브</h1>
-    <p class="lead">2026년 4대보험(국민연금 9.5% · 건보 7.19%), 2026 귀속 연말정산 개정, 스트레스 DSR 3단계, 미국주식 절세까지 6대 카테고리 36개 실전 도구를 무료로 제공합니다.</p>
-    <div class="hub-ctrl" id="hubCats">
-      <button type="button" class="hub-pill on" data-cat="전체">전체</button><button type="button" class="hub-pill" data-cat="월급·연봉·퇴직">월급·연봉·퇴직</button><button type="button" class="hub-pill" data-cat="세금·연말정산">세금·연말정산</button><button type="button" class="hub-pill" data-cat="대출·부동산·DSR">대출·부동산·DSR</button><button type="button" class="hub-pill" data-cat="가계부·재무진단">가계부·재무진단</button><button type="button" class="hub-pill" data-cat="미국주식·ETF">미국주식·ETF</button><button type="button" class="hub-pill" data-cat="은퇴·연금·절세">은퇴·연금·절세</button>
-      <input id="hubQ" class="hub-search" type="search" placeholder="계산기 검색 (예: DSR, 연말정산, 건보료, 물타기)..." oninput="renderHub()" />
-    </div>
-    <div class="hub-grid" id="hubGrid">
-      <a class="hub-card" href="../fear-greed/" data-cat="미국주식·ETF" data-slug="fear-greed" data-search="오늘의 공포탐욕지수 가이드 cnn 공포탐욕 5단계 구간별 해석 및 200일선 결합 전략 미국주식·etf fear-greed"><div><span class="hc-cat">미국주식·ETF</span><div class="hc-ttl">오늘의 공포탐욕지수 가이드</div><div class="hc-desc">CNN 공포탐욕 5단계 구간별 해석 및 200일선 결합 전략</div></div><div class="hc-go">계산기 열기 →</div></a>
-      <a class="hub-card" href="../nasdaq-200ma/" data-cat="미국주식·ETF" data-slug="nasdaq-200ma" data-search="나스닥100 200일선 이격도 200일 이동평균선 대비 이격도 구간별 역사적 해석 미국주식·etf nasdaq-200ma"><div><span class="hc-cat">미국주식·ETF</span><div class="hc-ttl">나스닥100 200일선 이격도</div><div class="hc-desc">200일 이동평균선 대비 이격도 구간별 역사적 해석</div></div><div class="hc-go">계산기 열기 →</div></a>
-      <a class="hub-card" href="../capital-gains-tax/" data-cat="세금·연말정산" data-slug="capital-gains-tax" data-search="2026 미국주식 양도세 계산기 250만 원 기본공제 · 22% 세율 · 연말 손익통산 절세 계산 세금·연말정산 capital-gains-tax"><div><span class="hc-cat">세금·연말정산</span><div class="hc-ttl">2026 미국주식 양도세 계산기</div><div class="hc-desc">250만 원 기본공제 · 22% 세율 · 연말 손익통산 절세 계산</div></div><div class="hc-go">계산기 열기 →</div></a>
-      <a class="hub-card" href="../dividend-calc/" data-cat="미국주식·ETF" data-slug="dividend-calc" data-search="2026 미국 월배당 계산기 세후 월 배당 실수령액 및 금융소득 2,000만 원 점검 미국주식·etf dividend-calc"><div><span class="hc-cat">미국주식·ETF</span><div class="hc-ttl">2026 미국 월배당 계산기</div><div class="hc-desc">세후 월 배당 실수령액 및 금융소득 2,000만 원 점검</div></div><div class="hc-go">계산기 열기 →</div></a>
-      <a class="hub-card" href="../isa-pension/" data-cat="은퇴·연금·절세" data-slug="isa-pension" data-search="2026 isa·연금저축 절세 비교 중개형 isa · 연금저축 · 해외직투 3계좌 세금 비교 은퇴·연금·절세 isa-pension"><div><span class="hc-cat">은퇴·연금·절세</span><div class="hc-ttl">2026 ISA·연금저축 절세 비교</div><div class="hc-desc">중개형 ISA · 연금저축 · 해외직투 3계좌 세금 비교</div></div><div class="hc-go">계산기 열기 →</div></a>
-      <a class="hub-card" href="../etf-compare/" data-cat="미국주식·ETF" data-slug="etf-compare" data-search="qqq vs qqqm vs 국내 etf 비교 미국·국내 나스닥100 etf 총보수·환율·세금 비교 미국주식·etf etf-compare"><div><span class="hc-cat">미국주식·ETF</span><div class="hc-ttl">QQQ vs QQQM vs 국내 ETF 비교</div><div class="hc-desc">미국·국내 나스닥100 ETF 총보수·환율·세금 비교</div></div><div class="hc-go">계산기 열기 →</div></a>
-      <a class="hub-card" href="../salary-net-2026/" data-cat="월급·연봉·퇴직" data-slug="salary-net-2026" data-search="2026 연봉 실수령액 &amp; 인상 체감 계산기 2026년 국민연금 9.5%(근로자 4.75%) · 건강보험 7.19%(3.595%) · 장기요양 0.9448% 인상 요율을 반영해 월 실수령액과 연봉 인상 시 세후 실체감 증가액을 비교합니다. 월급·연봉·퇴직 salary-net-2026"><div><span class="hc-cat">월급·연봉·퇴직</span><div class="hc-ttl">2026 연봉 실수령액 & 인상 체감 계산기</div><div class="hc-desc">2026년 국민연금 9.5%(근로자 4.75%) · 건강보험 7.19%(3.595%) · 장기요양 0.9448% 인상 요율을 반영해 월 실수령액과 연봉 인상 시 세후 실체감 증가액을 비교합니다.</div></div><div class="hc-go">계산기 열기 →</div></a>
-      <a class="hub-card" href="../severance-irp/" data-cat="월급·연봉·퇴직" data-slug="severance-irp" data-search="퇴직금 · 퇴직소득세 &amp; irp 연금 수령 절세 비교기 근속연수와 평균 월급을 입력하면 예상 퇴직금, 일시금 수령 시 퇴직소득세, irp 계좌 이연 후 연금 수령 시 30~40% 세금 감면 효과를 즉시 비교합니다. 월급·연봉·퇴직 severance-irp"><div><span class="hc-cat">월급·연봉·퇴직</span><div class="hc-ttl">퇴직금 · 퇴직소득세 & IRP 연금 수령 절세 비교기</div><div class="hc-desc">근속연수와 평균 월급을 입력하면 예상 퇴직금, 일시금 수령 시 퇴직소득세, IRP 계좌 이연 후 연금 수령 시 30~40% 세금 감면 효과를 즉시 비교합니다.</div></div><div class="hc-go">계산기 열기 →</div></a>
-      <a class="hub-card" href="../job-switch-offer/" data-cat="월급·연봉·퇴직" data-slug="job-switch-offer" data-search="이직 연봉 협상 실질 가치 &amp; 손익분기점 계산기 기본급·성과급·복지포인트뿐 아니라 출퇴근 시간 변화의 시급 환산 비용까지 반영해 이직 오퍼의 진짜 세후 가치를 현재 직장과 정밀 비교합니다. 월급·연봉·퇴직 job-switch-offer"><div><span class="hc-cat">월급·연봉·퇴직</span><div class="hc-ttl">이직 연봉 협상 실질 가치 & 손익분기점 계산기</div><div class="hc-desc">기본급·성과급·복지포인트뿐 아니라 출퇴근 시간 변화의 시급 환산 비용까지 반영해 이직 오퍼의 진짜 세후 가치를 현재 직장과 정밀 비교합니다.</div></div><div class="hc-go">계산기 열기 →</div></a>
-      <a class="hub-card" href="../unemployment-benefit/" data-cat="월급·연봉·퇴직" data-slug="unemployment-benefit" data-search="2026 실업급여(구직급여) 수령액 · 지급기간 계산기 2026년 최저임금(시급 10,320원) 기준 하한액과 상한액, 연령 및 고용보험 가입기간별 소정급여일수, 조기재취업수당까지 한 번에 계산합니다. 월급·연봉·퇴직 unemployment-benefit"><div><span class="hc-cat">월급·연봉·퇴직</span><div class="hc-ttl">2026 실업급여(구직급여) 수령액 · 지급기간 계산기</div><div class="hc-desc">2026년 최저임금(시급 10,320원) 기준 하한액과 상한액, 연령 및 고용보험 가입기간별 소정급여일수, 조기재취업수당까지 한 번에 계산합니다.</div></div><div class="hc-go">계산기 열기 →</div></a>
-      <a class="hub-card" href="../parental-leave/" data-cat="월급·연봉·퇴직" data-slug="parental-leave" data-search="2026 육아휴직 급여 &amp; 맞벌이 6+6 부모육아휴직 계산기 일반 육아휴직(월 최대 250만 원)과 생후 18개월 이내 맞벌이 6+6 부모육아휴직제(월 최대 450만 원) 사용 시 부부 합산 총 수령액을 월별로 계산합니다. 월급·연봉·퇴직 parental-leave"><div><span class="hc-cat">월급·연봉·퇴직</span><div class="hc-ttl">2026 육아휴직 급여 & 맞벌이 6+6 부모육아휴직 계산기</div><div class="hc-desc">일반 육아휴직(월 최대 250만 원)과 생후 18개월 이내 맞벌이 6+6 부모육아휴직제(월 최대 450만 원) 사용 시 부부 합산 총 수령액을 월별로 계산합니다.</div></div><div class="hc-go">계산기 열기 →</div></a>
-      <a class="hub-card" href="../year-end-tax-2026/" data-cat="세금·연말정산" data-slug="year-end-tax-2026" data-search="2027 연말정산(2026 귀속) 환급 시뮬레이터 2026년 귀속 개정 세법(자녀 수 연동 카드 공제 한도 350~400만 원 · 주말부부 월세 각자 공제 · 초등 저학년 예체능 교육비)을 반영해 예상 환급액을 계산합니다. 세금·연말정산 year-end-tax-2026"><div><span class="hc-cat">세금·연말정산</span><div class="hc-ttl">2027 연말정산(2026 귀속) 환급 시뮬레이터</div><div class="hc-desc">2026년 귀속 개정 세법(자녀 수 연동 카드 공제 한도 350~400만 원 · 주말부부 월세 각자 공제 · 초등 저학년 예체능 교육비)을 반영해 예상 환급액을 계산합니다.</div></div><div class="hc-go">계산기 열기 →</div></a>
-      <a class="hub-card" href="../financial-income-tax/" data-cat="세금·연말정산" data-slug="financial-income-tax" data-search="금융소득종합과세 &amp; 건보료 피부양자 탈락 판정기 연간 배당·이자 소득이 2,000만 원을 넘을 때 발생하는 종합소득세 추가 세액과, 건강보험 피부양자 탈락 시 지역가입자 전환 월 건보료 충격을 함께 판정합니다. 세금·연말정산 financial-income-tax"><div><span class="hc-cat">세금·연말정산</span><div class="hc-ttl">금융소득종합과세 & 건보료 피부양자 탈락 판정기</div><div class="hc-desc">연간 배당·이자 소득이 2,000만 원을 넘을 때 발생하는 종합소득세 추가 세액과, 건강보험 피부양자 탈락 시 지역가입자 전환 월 건보료 충격을 함께 판정합니다.</div></div><div class="hc-go">계산기 열기 →</div></a>
-      <a class="hub-card" href="../freelancer-tax/" data-cat="세금·연말정산" data-slug="freelancer-tax" data-search="종합소득세 · 프리랜서 3.3% 환급 계산기 프리랜서·1인 사업자의 연 수입과 단순경비율·기준경비율·장부기장 경비율을 비교해 5월 종합소득세 환급액 또는 추가납부액을 미리 계산합니다. 세금·연말정산 freelancer-tax"><div><span class="hc-cat">세금·연말정산</span><div class="hc-ttl">종합소득세 · 프리랜서 3.3% 환급 계산기</div><div class="hc-desc">프리랜서·1인 사업자의 연 수입과 단순경비율·기준경비율·장부기장 경비율을 비교해 5월 종합소득세 환급액 또는 추가납부액을 미리 계산합니다.</div></div><div class="hc-go">계산기 열기 →</div></a>
-      <a class="hub-card" href="../side-hustle-tax/" data-cat="세금·연말정산" data-slug="side-hustle-tax" data-search="직장인 부업 · n잡 합산 세금 &amp; 보수외 건보료 계산기 직장 근로소득과 블로그·유튜브·스마트스토어 등 부업 소득을 합산했을 때의 추가 종합소득세와 연 2,000만 원 초과 보수외 건강보험료를 계산합니다. 세금·연말정산 side-hustle-tax"><div><span class="hc-cat">세금·연말정산</span><div class="hc-ttl">직장인 부업 · N잡 합산 세금 & 보수외 건보료 계산기</div><div class="hc-desc">직장 근로소득과 블로그·유튜브·스마트스토어 등 부업 소득을 합산했을 때의 추가 종합소득세와 연 2,000만 원 초과 보수외 건강보험료를 계산합니다.</div></div><div class="hc-go">계산기 열기 →</div></a>
-      <a class="hub-card" href="../gift-tax-planner/" data-cat="세금·연말정산" data-slug="gift-tax-planner" data-search="증여세 &amp; 가족 10년 분할 증여 절세 플래너 배우자(6억)·성인자녀(5천만)·미성년자녀(2천만) 10년 증여재산공제와 누진세율(10~50%), 3% 신고세액공제를 반영해 일시 증여 vs 분할 증여 세금을 비교합니다. 세금·연말정산 gift-tax-planner"><div><span class="hc-cat">세금·연말정산</span><div class="hc-ttl">증여세 & 가족 10년 분할 증여 절세 플래너</div><div class="hc-desc">배우자(6억)·성인자녀(5천만)·미성년자녀(2천만) 10년 증여재산공제와 누진세율(10~50%), 3% 신고세액공제를 반영해 일시 증여 vs 분할 증여 세금을 비교합니다.</div></div><div class="hc-go">계산기 열기 →</div></a>
-      <a class="hub-card" href="../stress-dsr-calc/" data-cat="대출·부동산·DSR" data-slug="stress-dsr-calc" data-search="2026 스트레스 dsr 3단계 대출 한도 계산기 전 금융권 스트레스 dsr 3단계(가산금리 1.5%~3.0% · 변동/혼합/주기형 차등)를 반영해 연봉별 최대 주담대 한도와 2단계 대비 한도 감소액을 계산합니다. 대출·부동산·dsr stress-dsr-calc"><div><span class="hc-cat">대출·부동산·DSR</span><div class="hc-ttl">2026 스트레스 DSR 3단계 대출 한도 계산기</div><div class="hc-desc">전 금융권 스트레스 DSR 3단계(가산금리 1.5%~3.0% · 변동/혼합/주기형 차등)를 반영해 연봉별 최대 주담대 한도와 2단계 대비 한도 감소액을 계산합니다.</div></div><div class="hc-go">계산기 열기 →</div></a>
-      <a class="hub-card" href="../mortgage-compare/" data-cat="대출·부동산·DSR" data-slug="mortgage-compare" data-search="주담대 상환방식 3종 &amp; 중도상환 이자 절감 시뮬레이터 원리금균등·원금균등·체증식(초기부담 완화) 3가지 상환방식의 첫 달 납입액과 총 이자 차이를 비교하고, 목돈 중도상환 시 이자 절감 효과를 계산합니다. 대출·부동산·dsr mortgage-compare"><div><span class="hc-cat">대출·부동산·DSR</span><div class="hc-ttl">주담대 상환방식 3종 & 중도상환 이자 절감 시뮬레이터</div><div class="hc-desc">원리금균등·원금균등·체증식(초기부담 완화) 3가지 상환방식의 첫 달 납입액과 총 이자 차이를 비교하고, 목돈 중도상환 시 이자 절감 효과를 계산합니다.</div></div><div class="hc-go">계산기 열기 →</div></a>
-      <a class="hub-card" href="../refinance-breakeven/" data-cat="대출·부동산·DSR" data-slug="refinance-breakeven" data-search="대환대출 갈아타기 손익분기점 계산기 주담대·신용대출 대환 시 낮아지는 월 이자 절감액과 중도상환수수료·인지세 등 부대비용을 비교해 정확히 몇 개월 만에 본전을 회수하는지 계산합니다. 대출·부동산·dsr refinance-breakeven"><div><span class="hc-cat">대출·부동산·DSR</span><div class="hc-ttl">대환대출 갈아타기 손익분기점 계산기</div><div class="hc-desc">주담대·신용대출 대환 시 낮아지는 월 이자 절감액과 중도상환수수료·인지세 등 부대비용을 비교해 정확히 몇 개월 만에 본전을 회수하는지 계산합니다.</div></div><div class="hc-go">계산기 열기 →</div></a>
-      <a class="hub-card" href="../jeonse-vs-wolse/" data-cat="대출·부동산·DSR" data-slug="jeonse-vs-wolse" data-search="전세 vs 월세 기회비용 &amp; 전월세 전환율 비교기 전세대출 이자뿐 아니라 내 보증금을 미국 etf·예금에 투자했을 때의 기회비용과 월세 세액공제(최대 17%)까지 반영해 전세와 월세 중 진짜 유리한 쪽을 판정합니다. 대출·부동산·dsr jeonse-vs-wolse"><div><span class="hc-cat">대출·부동산·DSR</span><div class="hc-ttl">전세 vs 월세 기회비용 & 전월세 전환율 비교기</div><div class="hc-desc">전세대출 이자뿐 아니라 내 보증금을 미국 ETF·예금에 투자했을 때의 기회비용과 월세 세액공제(최대 17%)까지 반영해 전세와 월세 중 진짜 유리한 쪽을 판정합니다.</div></div><div class="hc-go">계산기 열기 →</div></a>
-      <a class="hub-card" href="../housing-cost-calc/" data-cat="대출·부동산·DSR" data-slug="housing-cost-calc" data-search="주택 취득세 · 중개보수(복비) · 부대비용 통합 계산기 아파트·주택 매수 가격과 주택 수, 전용 85㎡ 여부를 입력하면 취득세·지방교육세·농어촌특별세와 법정 상한 중개보수까지 총 초기 현금 필요액을 산출합니다. 대출·부동산·dsr housing-cost-calc"><div><span class="hc-cat">대출·부동산·DSR</span><div class="hc-ttl">주택 취득세 · 중개보수(복비) · 부대비용 통합 계산기</div><div class="hc-desc">아파트·주택 매수 가격과 주택 수, 전용 85㎡ 여부를 입력하면 취득세·지방교육세·농어촌특별세와 법정 상한 중개보수까지 총 초기 현금 필요액을 산출합니다.</div></div><div class="hc-go">계산기 열기 →</div></a>
-      <a class="hub-card" href="../card-deduction-ratio/" data-cat="가계부·재무진단" data-slug="card-deduction-ratio" data-search="신용카드 vs 체크카드 소득공제 황금비율 계산기 총급여 25% 문턱까지는 혜택 좋은 신용카드로 쓰고, 초과분은 체크카드(30%)·전통시장(40%)으로 배분할 때 최대 환급액을 자동 계산합니다. 가계부·재무진단 card-deduction-ratio"><div><span class="hc-cat">가계부·재무진단</span><div class="hc-ttl">신용카드 vs 체크카드 소득공제 황금비율 계산기</div><div class="hc-desc">총급여 25% 문턱까지는 혜택 좋은 신용카드로 쓰고, 초과분은 체크카드(30%)·전통시장(40%)으로 배분할 때 최대 환급액을 자동 계산합니다.</div></div><div class="hc-go">계산기 열기 →</div></a>
-      <a class="hub-card" href="../budget-health-check/" data-cat="가계부·재무진단" data-slug="budget-health-check" data-search="직장인 월급 배분 &amp; 저축률 재무건강 진단기 월 실수령액 대비 고정비·변동비·투자저축·대출상환 비율을 입력하면 100점 만점 재무건강 점수와 10년 뒤 예상 순자산을 즉시 진단합니다. 가계부·재무진단 budget-health-check"><div><span class="hc-cat">가계부·재무진단</span><div class="hc-ttl">직장인 월급 배분 & 저축률 재무건강 진단기</div><div class="hc-desc">월 실수령액 대비 고정비·변동비·투자저축·대출상환 비율을 입력하면 100점 만점 재무건강 점수와 10년 뒤 예상 순자산을 즉시 진단합니다.</div></div><div class="hc-go">계산기 열기 →</div></a>
-      <a class="hub-card" href="../car-buy-compare/" data-cat="가계부·재무진단" data-slug="car-buy-compare" data-search="자동차 구매 할부 vs 현금 vs 장기렌트 5년 총비용 비교기 차량 가격·할부 금리·현금 투자 기회비용·취등록세(7%)·보험료를 모두 합산해 5년 총소유비용(tco) 기준 가장 유리한 구매 방식을 비교합니다. 가계부·재무진단 car-buy-compare"><div><span class="hc-cat">가계부·재무진단</span><div class="hc-ttl">자동차 구매 할부 vs 현금 vs 장기렌트 5년 총비용 비교기</div><div class="hc-desc">차량 가격·할부 금리·현금 투자 기회비용·취등록세(7%)·보험료를 모두 합산해 5년 총소유비용(TCO) 기준 가장 유리한 구매 방식을 비교합니다.</div></div><div class="hc-go">계산기 열기 →</div></a>
-      <a class="hub-card" href="../emergency-fund-cma/" data-cat="가계부·재무진단" data-slug="emergency-fund-cma" data-search="내 비상금 적정액 &amp; 파킹통장 · cma 세후 이자 비교기 월 필수 생활비와 고용 안정성에 따른 적정 비상금 규모를 진단하고, 파킹통장·발행어음 cma·단기채 etf의 15.4% 세후 월 이자를 비교합니다. 가계부·재무진단 emergency-fund-cma"><div><span class="hc-cat">가계부·재무진단</span><div class="hc-ttl">내 비상금 적정액 & 파킹통장 · CMA 세후 이자 비교기</div><div class="hc-desc">월 필수 생활비와 고용 안정성에 따른 적정 비상금 규모를 진단하고, 파킹통장·발행어음 CMA·단기채 ETF의 15.4% 세후 월 이자를 비교합니다.</div></div><div class="hc-go">계산기 열기 →</div></a>
-      <a class="hub-card" href="../subscription-leak/" data-cat="가계부·재무진단" data-slug="subscription-leak" data-search="숨은 구독료 누수 &amp; 10년 복리 기회비용 계산기 매달 빠져나가는 ott·멤버십·앱 구독료와 소액 습관 지출을 s&amp;p 500에 적립 투자했을 때 10년·20년 뒤 얼마의 자산 차이가 나는지 시각화합니다. 가계부·재무진단 subscription-leak"><div><span class="hc-cat">가계부·재무진단</span><div class="hc-ttl">숨은 구독료 누수 & 10년 복리 기회비용 계산기</div><div class="hc-desc">매달 빠져나가는 OTT·멤버십·앱 구독료와 소액 습관 지출을 S&P 500에 적립 투자했을 때 10년·20년 뒤 얼마의 자산 차이가 나는지 시각화합니다.</div></div><div class="hc-go">계산기 열기 →</div></a>
-      <a class="hub-card" href="../stock-averaging/" data-cat="미국주식·ETF" data-slug="stock-averaging" data-search="주식 물타기 평단가 &amp; 본전 회복률 계산기 현재 보유 수량·평단가와 추가 매수 금액을 입력하면 새로운 평단가, 손실률 변화, 그리고 본전까지 필요한 상승률을 즉시 계산합니다. 미국주식·etf stock-averaging"><div><span class="hc-cat">미국주식·ETF</span><div class="hc-ttl">주식 물타기 평단가 & 본전 회복률 계산기</div><div class="hc-desc">현재 보유 수량·평단가와 추가 매수 금액을 입력하면 새로운 평단가, 손실률 변화, 그리고 본전까지 필요한 상승률을 즉시 계산합니다.</div></div><div class="hc-go">계산기 열기 →</div></a>
-      <a class="hub-card" href="../leverage-decay/" data-cat="미국주식·ETF" data-slug="leverage-decay" data-search="레버리지 etf (tqqq · soxl) 음의 복리 시뮬레이터 일간 등락 변동성이 반복되는 횡보장·하락장에서 1배 지수 대비 2배(qld)·3배(tqqq) 레버리지 etf에 발생하는 음의 복리(volatility drag)를 계산합니다. 미국주식·etf leverage-decay"><div><span class="hc-cat">미국주식·ETF</span><div class="hc-ttl">레버리지 ETF (TQQQ · SOXL) 음의 복리 시뮬레이터</div><div class="hc-desc">일간 등락 변동성이 반복되는 횡보장·하락장에서 1배 지수 대비 2배(QLD)·3배(TQQQ) 레버리지 ETF에 발생하는 음의 복리(Volatility Drag)를 계산합니다.</div></div><div class="hc-go">계산기 열기 →</div></a>
-      <a class="hub-card" href="../drip-compound/" data-cat="미국주식·ETF" data-slug="drip-compound" data-search="미국주식 배당 재투자(drip) 복리 성장 시뮬레이터 초기 투자금·월 적립금·배당률·연간 배당성장률·배당소득세(15%)를 반영해 배당금을 재투자할 때 10~20년 뒤 세후 월배당이 얼마나 커지는지 계산합니다. 미국주식·etf drip-compound"><div><span class="hc-cat">미국주식·ETF</span><div class="hc-ttl">미국주식 배당 재투자(DRIP) 복리 성장 시뮬레이터</div><div class="hc-desc">초기 투자금·월 적립금·배당률·연간 배당성장률·배당소득세(15%)를 반영해 배당금을 재투자할 때 10~20년 뒤 세후 월배당이 얼마나 커지는지 계산합니다.</div></div><div class="hc-go">계산기 열기 →</div></a>
-      <a class="hub-card" href="../lump-vs-dca/" data-cat="미국주식·ETF" data-slug="lump-vs-dca" data-search="거치식(목돈 일시투자) vs 적립식(분할매수) 비교기 목돈이 생겼을 때 한 번에 투자(lump sum)할지, 6~24개월 나눠서 분할매수(dca)할지 상승장·조정장 시나리오별 최종 자산과 심리적 최대 낙폭을 비교합니다. 미국주식·etf lump-vs-dca"><div><span class="hc-cat">미국주식·ETF</span><div class="hc-ttl">거치식(목돈 일시투자) vs 적립식(분할매수) 비교기</div><div class="hc-desc">목돈이 생겼을 때 한 번에 투자(Lump Sum)할지, 6~24개월 나눠서 분할매수(DCA)할지 상승장·조정장 시나리오별 최종 자산과 심리적 최대 낙폭을 비교합니다.</div></div><div class="hc-go">계산기 열기 →</div></a>
-      <a class="hub-card" href="../us-stock-fx-return/" data-cat="미국주식·ETF" data-slug="us-stock-fx-return" data-search="서학개미 원/달러 환율 손익 &amp; 환전 수수료 계산기 미국주식 매수·매도 시점의 주가와 원/달러 환율을 입력하면 주가 수익과 환차익(손)을 분리해 원화 최종 수익률과 증권사 환전 우대율별 수수료를 계산합니다. 미국주식·etf us-stock-fx-return"><div><span class="hc-cat">미국주식·ETF</span><div class="hc-ttl">서학개미 원/달러 환율 손익 & 환전 수수료 계산기</div><div class="hc-desc">미국주식 매수·매도 시점의 주가와 원/달러 환율을 입력하면 주가 수익과 환차익(손)을 분리해 원화 최종 수익률과 증권사 환전 우대율별 수수료를 계산합니다.</div></div><div class="hc-go">계산기 열기 →</div></a>
-      <a class="hub-card" href="../tax-account-order/" data-cat="은퇴·연금·절세" data-slug="tax-account-order" data-search="isa · 연금저축 · irp 최적 납입 순서 계산기 총급여와 월 투자 가능 금액을 입력하면 연말정산 세액공제(최대 148.5만 원)와 비과세 혜택을 극대화하는 3계좌 월별 최적 납입 순서를 자동 설계합니다. 은퇴·연금·절세 tax-account-order"><div><span class="hc-cat">은퇴·연금·절세</span><div class="hc-ttl">ISA · 연금저축 · IRP 최적 납입 순서 계산기</div><div class="hc-desc">총급여와 월 투자 가능 금액을 입력하면 연말정산 세액공제(최대 148.5만 원)와 비과세 혜택을 극대화하는 3계좌 월별 최적 납입 순서를 자동 설계합니다.</div></div><div class="hc-go">계산기 열기 →</div></a>
-      <a class="hub-card" href="../national-pension-bep/" data-cat="은퇴·연금·절세" data-slug="national-pension-bep" data-search="국민연금 조기수령 vs 정상 vs 연기연금 손익분기 나이 계산기 만 65세 정상 수령 대비 5년 조기수령(-30%)과 5년 연기수령(+36%)의 누적 수령액이 정확히 몇 세에 역전되는지 손익분기 나이를 계산합니다. 은퇴·연금·절세 national-pension-bep"><div><span class="hc-cat">은퇴·연금·절세</span><div class="hc-ttl">국민연금 조기수령 vs 정상 vs 연기연금 손익분기 나이 계산기</div><div class="hc-desc">만 65세 정상 수령 대비 5년 조기수령(-30%)과 5년 연기수령(+36%)의 누적 수령액이 정확히 몇 세에 역전되는지 손익분기 나이를 계산합니다.</div></div><div class="hc-go">계산기 열기 →</div></a>
-      <a class="hub-card" href="../retirement-drawdown/" data-cat="은퇴·연금·절세" data-slug="retirement-drawdown" data-search="은퇴자금 4% 룰 &amp; 자산 고갈 나이 시뮬레이터 은퇴 시점 금융자산·월 생활비·물가상승률·은퇴 후 운용수익률·국민연금을 반영해 내 은퇴자금이 몇 세까지 버티는지(영구 지속 vs 고갈 나이) 시뮬레이션합니다. 은퇴·연금·절세 retirement-drawdown"><div><span class="hc-cat">은퇴·연금·절세</span><div class="hc-ttl">은퇴자금 4% 룰 & 자산 고갈 나이 시뮬레이터</div><div class="hc-desc">은퇴 시점 금융자산·월 생활비·물가상승률·은퇴 후 운용수익률·국민연금을 반영해 내 은퇴자금이 몇 세까지 버티는지(영구 지속 vs 고갈 나이) 시뮬레이션합니다.</div></div><div class="hc-go">계산기 열기 →</div></a>
-      <a class="hub-card" href="../child-gift-compound/" data-cat="은퇴·연금·절세" data-slug="child-gift-compound" data-search="미성년 자녀 2,000만 원 증여 20년 복리 플랜 계산기 출생(0세)·10세(2,000만 원씩) 및 20세(5,000만 원) 비과세 증여 한도를 활용해 s&amp;p 500·나스닥100에 장기 투자할 때 자녀 성인 시점 예상 자산을 계산합니다. 은퇴·연금·절세 child-gift-compound"><div><span class="hc-cat">은퇴·연금·절세</span><div class="hc-ttl">미성년 자녀 2,000만 원 증여 20년 복리 플랜 계산기</div><div class="hc-desc">출생(0세)·10세(2,000만 원씩) 및 20세(5,000만 원) 비과세 증여 한도를 활용해 S&P 500·나스닥100에 장기 투자할 때 자녀 성인 시점 예상 자산을 계산합니다.</div></div><div class="hc-go">계산기 열기 →</div></a>
-      <a class="hub-card" href="../dc-vs-db-pension/" data-cat="은퇴·연금·절세" data-slug="dc-vs-db-pension" data-search="퇴직연금 dc형 vs db형 수익률 격차 계산기 회사의 예상 임금상승률(db형)과 본인이 직접 etf로 굴리는 dc형 예상 수익률을 비교해 10~20년 뒤 퇴직금 격차와 전환 유리 시점을 판정합니다. 은퇴·연금·절세 dc-vs-db-pension"><div><span class="hc-cat">은퇴·연금·절세</span><div class="hc-ttl">퇴직연금 DC형 vs DB형 수익률 격차 계산기</div><div class="hc-desc">회사의 예상 임금상승률(DB형)과 본인이 직접 ETF로 굴리는 DC형 예상 수익률을 비교해 10~20년 뒤 퇴직금 격차와 전환 유리 시점을 판정합니다.</div></div><div class="hc-go">계산기 열기 →</div></a>
-      <a class="hub-card" href="../portfolio-backtest/" data-cat="미국주식·ETF" data-slug="portfolio-backtest" data-search="미국 etf 포트폴리오 백테스트 qqq·spy·schd·sgov 조합 cagr · mdd · 샤프지수 비교 미국주식·etf portfolio-backtest"><div><span class="hc-cat">미국주식·ETF</span><div class="hc-ttl">미국 ETF 포트폴리오 백테스트</div><div class="hc-desc">QQQ·SPY·SCHD·SGOV 조합 CAGR · MDD · 샤프지수 비교</div></div><div class="hc-go">계산기 열기 →</div></a>
-      <a class="hub-card" href="../nasdaq-backtest/" data-cat="미국주식·ETF" data-slug="nasdaq-backtest" data-search="나스닥100 과거 백테스트 현재 낙폭 구간과 유사한 과거 3m·6m·1y·2y 수익률·승률 미국주식·etf nasdaq-backtest"><div><span class="hc-cat">미국주식·ETF</span><div class="hc-ttl">나스닥100 과거 백테스트</div><div class="hc-desc">현재 낙폭 구간과 유사한 과거 3M·6M·1Y·2Y 수익률·승률</div></div><div class="hc-go">계산기 열기 →</div></a>
-    </div>
-
-  
-<!-- IB_EDITORIAL_GUIDE_FAQ_START -->
-<section class="ib-editorial-guide" style="margin:24px auto;max-width:1040px;padding:22px 20px;border-radius:16px;background:rgba(15,23,42,0.72);border:1px solid rgba(148,163,184,0.2);"><div style="font-size:11.5px;font-weight:700;color:#38bdf8;letter-spacing:0.04em;margin-bottom:6px;">2026 공식 기준 · 오리지널 해설 가이드</div><h2 style="margin:0 0 14px;font-size:19px;font-weight:800;color:#f8fafc;line-height:1.4;">재테크베이비 금융·세금 계산기 허브 활용 해설</h2><p style="margin:0 0 12px;color:#cbd5e1;font-size:14px;line-height:1.8;">재테크베이비 계산기 허브는 미국주식 투자자부터 직장인, 프리랜서, 은퇴 준비자까지 실생활에서 자주 마주치는 금융·세금·자산배분 계산기를 한곳에 모아둔 디렉터리입니다. 검색창에 공식 명칭뿐만 아니라 '물타기', '월급', '아기', '백테스트', '포트폴리오' 같은 일상어를 입력해도 관련 계산기를 바로 찾을 수 있도록 동의어 탐색을 지원합니다.</p>
-<p style="margin:0 0 12px;color:#cbd5e1;font-size:14px;line-height:1.8;">전체 도구는 목적에 따라 크게 다섯 가지 흐름으로 나누어 활용하면 효율적입니다. 첫째, 미국주식·ETF 실전 도구 영역에서는 환율·수수료 반영 원화 실수령액, QQQ vs QQQM 장기 보수 차이, SCHD 월배당 시뮬레이션, 나스닥100·ETF 포트폴리오 과거 백테스트를 통해 투자 전후의 숫자를 객관적으로 비교할 수 있습니다. 둘째, 절세·세금 도구 영역에서는 해외주식 양도소득세 250만 원 공제, ISA·연금저축 세액공제, 금융소득종합과세 2,000만 원 기준, 프리랜서·부업 세금, 증여세 플래너를 점검할 수 있습니다.</p>
-<p style="margin:0 0 12px;color:#cbd5e1;font-size:14px;line-height:1.8;">셋째, 직장인·커리어 도구는 2026년 4대보험 요율을 반영한 연봉 실수령액, 이직 오퍼 비교, 퇴직금·IRP, 실업급여, 육아휴직 급여를 다룹니다. 넷째, 부동산·주거·생활비 도구는 스트레스 DSR 대출 한도, 주담대 비교, 갈아타기 손익분기, 전세 vs 월세, 신용카드 소득공제 비율, 고정 구독료 누수 점검을 제공합니다. 마지막으로 은퇴·장기복리 도구에서는 국민연금 손익분기, 은퇴 자산 인출 시뮬레이션, 자녀 증여 복리를 점검할 수 있습니다. 모든 도구는 무료이며 계산 직후 관련 다음 도구를 이어서 탐색할 수 있습니다.</p><h3 style="margin:18px 0 10px;font-size:16px;font-weight:800;color:#f8fafc;">자주 묻는 질문 (FAQ)</h3><details style="background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.18);border-radius:10px;padding:12px 14px;margin-bottom:8px;"><summary style="cursor:pointer;font-weight:700;color:#f1f5f9;font-size:14px;line-height:1.5;">Q1. 계산기 허브의 모든 도구는 무료로 이용할 수 있나요?</summary><div style="margin-top:8px;color:#cbd5e1;font-size:13.5px;line-height:1.7;">네, 재테크베이비 계산기 허브의 모든 도구는 별도 회원가입이나 결제 없이 무료로 바로 사용할 수 있습니다.</div></details>
-<details style="background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.18);border-radius:10px;padding:12px 14px;margin-bottom:8px;"><summary style="cursor:pointer;font-weight:700;color:#f1f5f9;font-size:14px;line-height:1.5;">Q2. 세율이나 4대보험 요율은 어느 시점 기준인가요?</summary><div style="margin-top:8px;color:#cbd5e1;font-size:13.5px;line-height:1.7;">2026년 시행 세법 및 4대보험 고시 요율을 기준으로 반영되어 있으며, 제도 변경 시 기준일을 명시해 순차적으로 갱신합니다.</div></details>
-<details style="background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.18);border-radius:10px;padding:12px 14px;margin-bottom:8px;"><summary style="cursor:pointer;font-weight:700;color:#f1f5f9;font-size:14px;line-height:1.5;">Q3. 모바일에서 계산 결과를 저장하거나 다시 볼 수 있나요?</summary><div style="margin-top:8px;color:#cbd5e1;font-size:13.5px;line-height:1.7;">최근 사용한 도구 3개가 브라우저에 자동 기록되어 빠르게 재방문할 수 있으며, 주요 계산기에서는 결과 요약 카드 PNG 저장과 요약 복사 기능을 지원합니다.</div></details></section>
-<!-- IB_EDITORIAL_GUIDE_FAQ_END -->
-</main>
+  </script>
+  <script src="../monetize_config.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>
-    const TOOLS = [
-  { slug: "if-bought-stock", title: "그때 이거 안 사고 주식 샀다면?", desc: "아이폰·맥북·신차·커피값 대신 엔비디아·애플·QQQ를 샀다면 오늘 얼마인지 기회비용을 계산합니다.", cat: "가계·생활", tag: "기회비용", url: "../if-bought-stock/" },
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'] },
+          colors: { brand: { 50:'#eff6ff', 100:'#dbeafe', 500:'#3b82f6', 600:'#2563eb', 700:'#1d4ed8' } }
+        }
+      }
+    }
+  </script>
+  <style>
+    input[type="range"] { -webkit-appearance:none; appearance:none; height:6px; border-radius:9999px; background:#e2e8f0; outline:none; transition:background 0.15s ease; }
+    .dark input[type="range"] { background:#334155; }
+    input[type="range"]::-webkit-slider-thumb { -webkit-appearance:none; appearance:none; width:20px; height:20px; border-radius:50%; background:#2563eb; border:3px solid #ffffff; box-shadow:0 2px 6px rgba(37,99,235,0.4); cursor:pointer; transition:transform 0.12s ease; }
+    .dark input[type="range"]::-webkit-slider-thumb { border-color:#1e293b; background:#3b82f6; }
+    input[type="range"]::-webkit-slider-thumb:hover { transform:scale(1.15); }
+    input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button { -webkit-appearance:none; margin:0; }
+    input[type="number"] { -moz-appearance:textfield; }
+    .tabular-nums { font-variant-numeric:tabular-nums; font-feature-settings:"tnum" 1; }
+    .custom-scroll::-webkit-scrollbar { width:6px; height:6px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background:#cbd5e1; border-radius:9999px; }
+    .dark .custom-scroll::-webkit-scrollbar-thumb { background:#475569; }
+    @media (max-width:1023px) { body { padding-bottom:130px; } }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased">
 
-  { slug: "net-worth-rank", title: "내 자산 연령대 상위 몇 % + FIRE 시계", desc: "연령대별 순자산 추정 상위 % 위치와 4% 룰 기준 경제적 자유(FIRE) 달성 시점을 계산합니다.", cat: "세금·연금", tag: "FIRE", url: "../net-worth-rank/" },
+  <div class="bg-slate-900 text-slate-200 border-b border-slate-800 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-between gap-2 overflow-x-auto whitespace-nowrap">
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="../" class="font-extrabold text-white hover:text-blue-400 transition-colors">재테크베이비 홈</a>
+        <span class="text-slate-600">·</span>
+        <a href="../calculators/" class="text-slate-300 hover:text-white transition-colors">전체 계산기 허브</a>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <span class="text-slate-500 hidden sm:inline">초정밀 시뮬레이터:</span>
+        <a href="../year-end-tax-2026/" class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">연말정산</a>
+        <a href="../sim-fire-retirement/" class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">파이어·은퇴</a>
+        <a href="../sim-home-buy/" class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">내집마련·DSR</a>
+        <a href="../sim-us-tax-isa/" class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">미국주식·ISA</a>
+      </div>
+    </div>
+  </div>
 
-  { slug: "dividend-calendar", title: "나만의 월배당 캘린더 빌더", desc: "SCHD·JEPI·O·JEPQ를 담아 1~12월 세후 배당금 캘린더와 커피·통신비·월세 달성률을 계산합니다.", cat: "미국주식", tag: "월배당", url: "../dividend-calendar/" },
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-600 to-teal-500 text-white font-extrabold flex items-center justify-center text-sm shrink-0">IB</span>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight truncate">2026 금융 시뮬레이터 4종 · 핵심 계산기 40종</h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">중복·저효율 계산기 정리 & 초정밀 시뮬레이터 전면 개편</p>
+        </div>
+      </div>
+      <button id="btnTheme" type="button" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 shrink-0">🌙 다크</button>
+    </div>
+  </header>
 
-  { slug: "crash-test", title: "하락장 대응 시뮬레이터", desc: "2008·2020·2022 실제 하락 국면 데이터를 구간별로 확인하며 분할매수·보유·비중축소 결과를 비교하는 시뮬레이터입니다.", cat: "미국주식", tag: "시뮬레이터", url: "../crash-test/" },
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-16">
+    <!-- 초정밀 시뮬레이터 4종 쇼케이스 -->
+    <section class="mb-8">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300 mb-1">2026 전면 개편 · 초정밀 시뮬레이터</span>
+          <h2 class="text-lg sm:text-xl font-extrabold tracking-tight">슬라이더 실시간 핀테크 시뮬레이터 4종</h2>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <a href="../year-end-tax-2026/" class="group block rounded-2xl p-5 bg-gradient-to-br from-blue-600 to-indigo-700 text-white shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xl">🧾</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-white/20">UPGRADE</span>
+          </div>
+          <div class="font-extrabold text-base mb-1">2026 연말정산 초정밀</div>
+          <p class="text-xs text-blue-100 leading-relaxed">총급여·카드·연금·월세 슬라이더, 과세표준 8구간 시각화, 맞춤형 절세 팁</p>
+        </a>
 
-  { slug: "guru-portfolio", title: "투자거장 13F 포트폴리오 분석기", desc: "버핏·드러켄밀러·달리오·애크먼의 2026 Q3 13F 공시 보유 종목, 비중 증감, 섹터 구성 및 내 투자금 환산 금액을 확인합니다.", cat: "미국주식", tag: "13F 공시", url: "../guru-portfolio/" },
+        <a href="../sim-fire-retirement/" class="group block rounded-2xl p-5 bg-gradient-to-br from-emerald-600 to-teal-700 text-white shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xl">🔥</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-white/20">NEW</span>
+          </div>
+          <div class="font-extrabold text-base mb-1">파이어족·은퇴자산</div>
+          <p class="text-xs text-emerald-100 leading-relaxed">4% 룰 은퇴 시점, 물가·국민연금·IRP 반영, 100세 자산 곡선 시뮬레이션</p>
+        </a>
 
-  { slug: "portfolio-builder", title: "자산·성향 기반 포트폴리오 시뮬레이터", desc: "나이·투자금·하락 허용치 슬라이더로 주식·배당·채권·현금 비중과 10년 뒤 예상 범위를 계산합니다.", cat: "미국주식", tag: "인기 신규", url: "../portfolio-builder/" },
-{"slug": "fear-greed", "cat": "미국주식·ETF", "title": "오늘의 공포탐욕지수 가이드", "desc": "CNN 공포탐욕 5단계 구간별 해석 및 200일선 결합 전략"}, {"slug": "nasdaq-200ma", "cat": "미국주식·ETF", "title": "나스닥100 200일선 이격도", "desc": "200일 이동평균선 대비 이격도 구간별 역사적 해석"}, {"slug": "capital-gains-tax", "cat": "세금·연말정산", "title": "2026 미국주식 양도세 계산기", "desc": "250만 원 기본공제 · 22% 세율 · 연말 손익통산 절세 계산"}, {"slug": "dividend-calc", "cat": "미국주식·ETF", "title": "2026 미국 월배당 계산기", "desc": "세후 월 배당 실수령액 및 금융소득 2,000만 원 점검"}, {"slug": "isa-pension", "cat": "은퇴·연금·절세", "title": "2026 ISA·연금저축 절세 비교", "desc": "중개형 ISA · 연금저축 · 해외직투 3계좌 세금 비교"}, {"slug": "etf-compare", "cat": "미국주식·ETF", "title": "QQQ vs QQQM vs 국내 ETF 비교", "desc": "미국·국내 나스닥100 ETF 총보수·환율·세금 비교"}, {"slug": "salary-net-2026", "cat": "월급·연봉·퇴직", "title": "2026 연봉 실수령액 & 인상 체감 계산기", "desc": "2026년 국민연금 9.5%(근로자 4.75%) · 건강보험 7.19%(3.595%) · 장기요양 0.9448% 인상 요율을 반영해 월 실수령액과 연봉 인상 시 세후 실체감 증가액을 비교합니다."}, {"slug": "severance-irp", "cat": "월급·연봉·퇴직", "title": "퇴직금 · 퇴직소득세 & IRP 연금 수령 절세 비교기", "desc": "근속연수와 평균 월급을 입력하면 예상 퇴직금, 일시금 수령 시 퇴직소득세, IRP 계좌 이연 후 연금 수령 시 30~40% 세금 감면 효과를 즉시 비교합니다."}, {"slug": "job-switch-offer", "cat": "월급·연봉·퇴직", "title": "이직 연봉 협상 실질 가치 & 손익분기점 계산기", "desc": "기본급·성과급·복지포인트뿐 아니라 출퇴근 시간 변화의 시급 환산 비용까지 반영해 이직 오퍼의 진짜 세후 가치를 현재 직장과 정밀 비교합니다."}, {"slug": "unemployment-benefit", "cat": "월급·연봉·퇴직", "title": "2026 실업급여(구직급여) 수령액 · 지급기간 계산기", "desc": "2026년 최저임금(시급 10,320원) 기준 하한액과 상한액, 연령 및 고용보험 가입기간별 소정급여일수, 조기재취업수당까지 한 번에 계산합니다."}, {"slug": "parental-leave", "cat": "월급·연봉·퇴직", "title": "2026 육아휴직 급여 & 맞벌이 6+6 부모육아휴직 계산기", "desc": "일반 육아휴직(월 최대 250만 원)과 생후 18개월 이내 맞벌이 6+6 부모육아휴직제(월 최대 450만 원) 사용 시 부부 합산 총 수령액을 월별로 계산합니다."}, {"slug": "year-end-tax-2026", "cat": "세금·연말정산", "title": "2027 연말정산(2026 귀속) 환급 시뮬레이터", "desc": "2026년 귀속 개정 세법(자녀 수 연동 카드 공제 한도 350~400만 원 · 주말부부 월세 각자 공제 · 초등 저학년 예체능 교육비)을 반영해 예상 환급액을 계산합니다."}, {"slug": "financial-income-tax", "cat": "세금·연말정산", "title": "금융소득종합과세 & 건보료 피부양자 탈락 판정기", "desc": "연간 배당·이자 소득이 2,000만 원을 넘을 때 발생하는 종합소득세 추가 세액과, 건강보험 피부양자 탈락 시 지역가입자 전환 월 건보료 충격을 함께 판정합니다."}, {"slug": "freelancer-tax", "cat": "세금·연말정산", "title": "종합소득세 · 프리랜서 3.3% 환급 계산기", "desc": "프리랜서·1인 사업자의 연 수입과 단순경비율·기준경비율·장부기장 경비율을 비교해 5월 종합소득세 환급액 또는 추가납부액을 미리 계산합니다."}, {"slug": "side-hustle-tax", "cat": "세금·연말정산", "title": "직장인 부업 · N잡 합산 세금 & 보수외 건보료 계산기", "desc": "직장 근로소득과 블로그·유튜브·스마트스토어 등 부업 소득을 합산했을 때의 추가 종합소득세와 연 2,000만 원 초과 보수외 건강보험료를 계산합니다."}, {"slug": "gift-tax-planner", "cat": "세금·연말정산", "title": "증여세 & 가족 10년 분할 증여 절세 플래너", "desc": "배우자(6억)·성인자녀(5천만)·미성년자녀(2천만) 10년 증여재산공제와 누진세율(10~50%), 3% 신고세액공제를 반영해 일시 증여 vs 분할 증여 세금을 비교합니다."}, {"slug": "stress-dsr-calc", "cat": "대출·부동산·DSR", "title": "2026 스트레스 DSR 3단계 대출 한도 계산기", "desc": "전 금융권 스트레스 DSR 3단계(가산금리 1.5%~3.0% · 변동/혼합/주기형 차등)를 반영해 연봉별 최대 주담대 한도와 2단계 대비 한도 감소액을 계산합니다."}, {"slug": "mortgage-compare", "cat": "대출·부동산·DSR", "title": "주담대 상환방식 3종 & 중도상환 이자 절감 시뮬레이터", "desc": "원리금균등·원금균등·체증식(초기부담 완화) 3가지 상환방식의 첫 달 납입액과 총 이자 차이를 비교하고, 목돈 중도상환 시 이자 절감 효과를 계산합니다."}, {"slug": "refinance-breakeven", "cat": "대출·부동산·DSR", "title": "대환대출 갈아타기 손익분기점 계산기", "desc": "주담대·신용대출 대환 시 낮아지는 월 이자 절감액과 중도상환수수료·인지세 등 부대비용을 비교해 정확히 몇 개월 만에 본전을 회수하는지 계산합니다."}, {"slug": "jeonse-vs-wolse", "cat": "대출·부동산·DSR", "title": "전세 vs 월세 기회비용 & 전월세 전환율 비교기", "desc": "전세대출 이자뿐 아니라 내 보증금을 미국 ETF·예금에 투자했을 때의 기회비용과 월세 세액공제(최대 17%)까지 반영해 전세와 월세 중 진짜 유리한 쪽을 판정합니다."}, {"slug": "housing-cost-calc", "cat": "대출·부동산·DSR", "title": "주택 취득세 · 중개보수(복비) · 부대비용 통합 계산기", "desc": "아파트·주택 매수 가격과 주택 수, 전용 85㎡ 여부를 입력하면 취득세·지방교육세·농어촌특별세와 법정 상한 중개보수까지 총 초기 현금 필요액을 산출합니다."}, {"slug": "card-deduction-ratio", "cat": "가계부·재무진단", "title": "신용카드 vs 체크카드 소득공제 황금비율 계산기", "desc": "총급여 25% 문턱까지는 혜택 좋은 신용카드로 쓰고, 초과분은 체크카드(30%)·전통시장(40%)으로 배분할 때 최대 환급액을 자동 계산합니다."}, {"slug": "budget-health-check", "cat": "가계부·재무진단", "title": "직장인 월급 배분 & 저축률 재무건강 진단기", "desc": "월 실수령액 대비 고정비·변동비·투자저축·대출상환 비율을 입력하면 100점 만점 재무건강 점수와 10년 뒤 예상 순자산을 즉시 진단합니다."}, {"slug": "car-buy-compare", "cat": "가계부·재무진단", "title": "자동차 구매 할부 vs 현금 vs 장기렌트 5년 총비용 비교기", "desc": "차량 가격·할부 금리·현금 투자 기회비용·취등록세(7%)·보험료를 모두 합산해 5년 총소유비용(TCO) 기준 가장 유리한 구매 방식을 비교합니다."}, {"slug": "emergency-fund-cma", "cat": "가계부·재무진단", "title": "내 비상금 적정액 & 파킹통장 · CMA 세후 이자 비교기", "desc": "월 필수 생활비와 고용 안정성에 따른 적정 비상금 규모를 진단하고, 파킹통장·발행어음 CMA·단기채 ETF의 15.4% 세후 월 이자를 비교합니다."}, {"slug": "subscription-leak", "cat": "가계부·재무진단", "title": "숨은 구독료 누수 & 10년 복리 기회비용 계산기", "desc": "매달 빠져나가는 OTT·멤버십·앱 구독료와 소액 습관 지출을 S&P 500에 적립 투자했을 때 10년·20년 뒤 얼마의 자산 차이가 나는지 시각화합니다."}, {"slug": "stock-averaging", "cat": "미국주식·ETF", "title": "주식 물타기 평단가 & 본전 회복률 계산기", "desc": "현재 보유 수량·평단가와 추가 매수 금액을 입력하면 새로운 평단가, 손실률 변화, 그리고 본전까지 필요한 상승률을 즉시 계산합니다."}, {"slug": "leverage-decay", "cat": "미국주식·ETF", "title": "레버리지 ETF (TQQQ · SOXL) 음의 복리 시뮬레이터", "desc": "일간 등락 변동성이 반복되는 횡보장·하락장에서 1배 지수 대비 2배(QLD)·3배(TQQQ) 레버리지 ETF에 발생하는 음의 복리(Volatility Drag)를 계산합니다."}, {"slug": "drip-compound", "cat": "미국주식·ETF", "title": "미국주식 배당 재투자(DRIP) 복리 성장 시뮬레이터", "desc": "초기 투자금·월 적립금·배당률·연간 배당성장률·배당소득세(15%)를 반영해 배당금을 재투자할 때 10~20년 뒤 세후 월배당이 얼마나 커지는지 계산합니다."}, {"slug": "lump-vs-dca", "cat": "미국주식·ETF", "title": "거치식(목돈 일시투자) vs 적립식(분할매수) 비교기", "desc": "목돈이 생겼을 때 한 번에 투자(Lump Sum)할지, 6~24개월 나눠서 분할매수(DCA)할지 상승장·조정장 시나리오별 최종 자산과 심리적 최대 낙폭을 비교합니다."}, {"slug": "us-stock-fx-return", "cat": "미국주식·ETF", "title": "서학개미 원/달러 환율 손익 & 환전 수수료 계산기", "desc": "미국주식 매수·매도 시점의 주가와 원/달러 환율을 입력하면 주가 수익과 환차익(손)을 분리해 원화 최종 수익률과 증권사 환전 우대율별 수수료를 계산합니다."}, {"slug": "tax-account-order", "cat": "은퇴·연금·절세", "title": "ISA · 연금저축 · IRP 최적 납입 순서 계산기", "desc": "총급여와 월 투자 가능 금액을 입력하면 연말정산 세액공제(최대 148.5만 원)와 비과세 혜택을 극대화하는 3계좌 월별 최적 납입 순서를 자동 설계합니다."}, {"slug": "national-pension-bep", "cat": "은퇴·연금·절세", "title": "국민연금 조기수령 vs 정상 vs 연기연금 손익분기 나이 계산기", "desc": "만 65세 정상 수령 대비 5년 조기수령(-30%)과 5년 연기수령(+36%)의 누적 수령액이 정확히 몇 세에 역전되는지 손익분기 나이를 계산합니다."}, {"slug": "retirement-drawdown", "cat": "은퇴·연금·절세", "title": "은퇴자금 4% 룰 & 자산 고갈 나이 시뮬레이터", "desc": "은퇴 시점 금융자산·월 생활비·물가상승률·은퇴 후 운용수익률·국민연금을 반영해 내 은퇴자금이 몇 세까지 버티는지(영구 지속 vs 고갈 나이) 시뮬레이션합니다."}, {"slug": "child-gift-compound", "cat": "은퇴·연금·절세", "title": "미성년 자녀 2,000만 원 증여 20년 복리 플랜 계산기", "desc": "출생(0세)·10세(2,000만 원씩) 및 20세(5,000만 원) 비과세 증여 한도를 활용해 S&P 500·나스닥100에 장기 투자할 때 자녀 성인 시점 예상 자산을 계산합니다."}, {"slug": "dc-vs-db-pension", "cat": "은퇴·연금·절세", "title": "퇴직연금 DC형 vs DB형 수익률 격차 계산기", "desc": "회사의 예상 임금상승률(DB형)과 본인이 직접 ETF로 굴리는 DC형 예상 수익률을 비교해 10~20년 뒤 퇴직금 격차와 전환 유리 시점을 판정합니다."}, {"slug": "portfolio-backtest", "cat": "미국주식·ETF", "title": "미국 ETF 포트폴리오 백테스트", "desc": "QQQ·SPY·SCHD·SGOV 조합 CAGR · MDD · 샤프지수 비교"}, {"slug": "nasdaq-backtest", "cat": "미국주식·ETF", "title": "나스닥100 과거 백테스트", "desc": "현재 낙폭 구간과 유사한 과거 3M·6M·1Y·2Y 수익률·승률"}];
-    let activeCat = '전체';
-    document.querySelectorAll('#hubCats .hub-pill').forEach(b => b.addEventListener('click', () => {
-      document.querySelectorAll('#hubCats .hub-pill').forEach(x => x.classList.remove('on'));
-      b.classList.add('on'); activeCat = b.dataset.cat; renderHub();
-    }));
-    function renderHub() {
-      const q = (document.getElementById('hubQ').value || '').trim().toLowerCase();
-      const synMap = window.IB_SYNONYMS || {};
-      const terms = [q];
-      if (q) {
-        Object.keys(synMap).forEach(k => {
-          if (q.includes(k)) synMap[k].forEach(w => terms.push(w.toLowerCase()));
+        <a href="../sim-home-buy/" class="group block rounded-2xl p-5 bg-gradient-to-br from-sky-600 to-cyan-700 text-white shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xl">🏠</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-white/20">NEW</span>
+          </div>
+          <div class="font-extrabold text-base mb-1">내집마련·DSR 3단계</div>
+          <p class="text-xs text-sky-100 leading-relaxed">스트레스 DSR 3단계·LTV 한도, 취득세·중개보수 워터폴, 금리 민감도</p>
+        </a>
+
+        <a href="../sim-us-tax-isa/" class="group block rounded-2xl p-5 bg-gradient-to-br from-violet-600 to-purple-700 text-white shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xl">🇺🇸</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-white/20">NEW</span>
+          </div>
+          <div class="font-extrabold text-base mb-1">미국주식 양도세·ISA</div>
+          <p class="text-xs text-violet-100 leading-relaxed">250만원 공제·손익통산·환율·배당 종과세 + 20년 계좌별 세후 자산 비교</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- 검색 + 카테고리 필터 -->
+    <section class="mb-6 space-y-3">
+      <div class="relative">
+        <input id="hubSearch" type="search" placeholder="계산기 검색 (예: 양도세, 연봉, DSR, SCHD, 배당, 연금...)" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-3 text-sm font-medium focus:outline-none focus:border-blue-500" />
+      </div>
+      <div class="flex items-center gap-2 overflow-x-auto pb-1 custom-scroll">
+        <button type="button" data-cat="all" class="cat-btn px-3.5 py-2 rounded-full text-xs font-bold bg-blue-600 text-white shrink-0">전체 보기</button><button type="button" data-cat="us" class="cat-btn px-3.5 py-2 rounded-full text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-blue-500 shrink-0">🇺🇸 미국주식 · ETF · 절세 (16)</button><button type="button" data-cat="salary" class="cat-btn px-3.5 py-2 rounded-full text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-blue-500 shrink-0">💼 월급 · 세금 · 직장인 (9)</button><button type="button" data-cat="loan" class="cat-btn px-3.5 py-2 rounded-full text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-blue-500 shrink-0">🏠 부동산 · 대출 · 은퇴 (7)</button><button type="button" data-cat="market" class="cat-btn px-3.5 py-2 rounded-full text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-blue-500 shrink-0">📊 시장 지표 · 백테스트 (8)</button>
+      </div>
+    </section>
+
+    <!-- 핵심 계산기 목록 -->
+    <section id="calcList">
+      
+      <div class="cat-group mb-8" data-group="us">
+        <h2 class="text-base font-extrabold text-slate-900 dark:text-white mb-3 flex items-center gap-2">🇺🇸 미국주식 · ETF · 절세 <span class="text-xs font-semibold text-slate-400">16종</span></h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <a href="../capital-gains-tax/" data-name="미국주식 양도소득세 계산기 250만원 공제·22% 신고세액·손익통산" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+            <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">미국주식 양도소득세 계산기</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">250만원 공제·22% 신고세액·손익통산</div>
+          </a>
+          <a href="../us-stock-fx-return/" data-name="미국주식 환율·실질수익률 계산기 주가 수익률 + 환차익/환차손 통합" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+            <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">미국주식 환율·실질수익률 계산기</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">주가 수익률 + 환차익/환차손 통합</div>
+          </a>
+          <a href="../isa-pension/" data-name="ISA · 연금저축 절세 계산기 비과세·세액공제·만기 연금전환 혜택" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+            <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">ISA · 연금저축 절세 계산기</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">비과세·세액공제·만기 연금전환 혜택</div>
+          </a>
+          <a href="../tax-account-order/" data-name="절세 계좌 투자 순서 가이드 ISA·연금저축·IRP·직투 최적 배분" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+            <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">절세 계좌 투자 순서 가이드</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">ISA·연금저축·IRP·직투 최적 배분</div>
+          </a>
+          <a href="../dividend-calc/" data-name="미국주식 월배당 시뮬레이터 목표 월배당금별 필요 투자원금" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+            <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">미국주식 월배당 시뮬레이터</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">목표 월배당금별 필요 투자원금</div>
+          </a>
+          <a href="../dividend-calc/schd/" data-name="SCHD 배당성장 계산기 배당성장률·DRIP 재투자 10~20년 시뮬레이션" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+            <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">SCHD 배당성장 계산기</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">배당성장률·DRIP 재투자 10~20년 시뮬레이션</div>
+          </a>
+          <a href="../etf-compare/" data-name="미국 대표 ETF 비교 계산기 수수료·배당·장기 복리 격차 비교" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+            <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">미국 대표 ETF 비교 계산기</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">수수료·배당·장기 복리 격차 비교</div>
+          </a>
+          <a href="../etf-compare/qqq-vs-qqqm/" data-name="QQQ vs QQQM 수수료 비교 장기 적립 시 보수 차이 복리 계산" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+            <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">QQQ vs QQQM 수수료 비교</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">장기 적립 시 보수 차이 복리 계산</div>
+          </a>
+          <a href="../etf-compare/voo-vs-spy/" data-name="VOO vs SPY S&P500 비교 0.03% vs 0.0945% 20년 세후 차이" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+            <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">VOO vs SPY S&P500 비교</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">0.03% vs 0.0945% 20년 세후 차이</div>
+          </a>
+          <a href="../etf-compare/schd-vs-jepi/" data-name="SCHD vs JEPI 배당 전략 비교 배당성장 vs 고배당 커버드콜 시뮬레이션" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+            <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">SCHD vs JEPI 배당 전략 비교</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">배당성장 vs 고배당 커버드콜 시뮬레이션</div>
+          </a>
+          <a href="../etf-compare/tqqq-vs-qld/" data-name="TQQQ vs QLD 레버리지 비교 변동성 끌림·MDD 회복 기간 비교" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+            <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">TQQQ vs QLD 레버리지 비교</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">변동성 끌림·MDD 회복 기간 비교</div>
+          </a>
+          <a href="../lump-vs-dca/" data-name="거치식 vs 적립식(DCA) 비교 목돈 일시투자 vs 분할매수 수익 비교" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+            <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">거치식 vs 적립식(DCA) 비교</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">목돈 일시투자 vs 분할매수 수익 비교</div>
+          </a>
+          <a href="../drip-compound/" data-name="배당 재투자(DRIP) 복리 계산기 배당 재투자 유무에 따른 장기 격차" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+            <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">배당 재투자(DRIP) 복리 계산기</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">배당 재투자 유무에 따른 장기 격차</div>
+          </a>
+          <a href="../stock-averaging/" data-name="주식 물타기 평단가 계산기 추가 매수 시 목표 평단가·수량 산출" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+            <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">주식 물타기 평단가 계산기</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">추가 매수 시 목표 평단가·수량 산출</div>
+          </a>
+          <a href="../leverage-decay/" data-name="3배 레버리지 음의 복리 계산기 횡보장 변동성 끌림 손실 시뮬레이션" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+            <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">3배 레버리지 음의 복리 계산기</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">횡보장 변동성 끌림 손실 시뮬레이션</div>
+          </a>
+          <a href="../etf-overlap/" data-name="ETF 종목 중복도 비교 QQQ·VOO·SCHD 보유 비중 겹침 진단" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+            <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">ETF 종목 중복도 비교</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">QQQ·VOO·SCHD 보유 비중 겹침 진단</div>
+          </a>
+        </div>
+      </div>
+      <div class="cat-group mb-8" data-group="salary">
+        <h2 class="text-base font-extrabold text-slate-900 dark:text-white mb-3 flex items-center gap-2">💼 월급 · 세금 · 직장인 <span class="text-xs font-semibold text-slate-400">9종</span></h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <a href="../salary-net-2026/" data-name="2026 연봉 실수령액 계산기 4대보험·근로소득세 월 실수령액" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+            <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">2026 연봉 실수령액 계산기</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">4대보험·근로소득세 월 실수령액</div>
+          </a>
+          <a href="../severance-irp/" data-name="퇴직금 · IRP 퇴직소득세 계산기 일시금 vs IRP 연금수령 세금 30% 절감" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+            <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">퇴직금 · IRP 퇴직소득세 계산기</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">일시금 vs IRP 연금수령 세금 30% 절감</div>
+          </a>
+          <a href="../job-switch-offer/" data-name="이직 연봉·처우 비교 계산기 기본급·성과급·스톡옵션 세후 실익" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+            <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">이직 연봉·처우 비교 계산기</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">기본급·성과급·스톡옵션 세후 실익</div>
+          </a>
+          <a href="../unemployment-benefit/" data-name="2026 실업급여 계산기 구직급여 일액·수급기간 자동 산출" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+            <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">2026 실업급여 계산기</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">구직급여 일액·수급기간 자동 산출</div>
+          </a>
+          <a href="../parental-leave/" data-name="2026 육아휴직 급여 계산기 6+6 부모육아휴직·통상임금 상한 반영" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+            <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">2026 육아휴직 급여 계산기</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">6+6 부모육아휴직·통상임금 상한 반영</div>
+          </a>
+          <a href="../financial-income-tax/" data-name="금융소득종합과세 계산기 2,000만원 초과 추가 세금·건보료 진단" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+            <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">금융소득종합과세 계산기</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">2,000만원 초과 추가 세금·건보료 진단</div>
+          </a>
+          <a href="../freelancer-tax/" data-name="프리랜서 3.3% 종소세 계산기 단순경비율·기납부세액 환급 추정" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+            <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">프리랜서 3.3% 종소세 계산기</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">단순경비율·기납부세액 환급 추정</div>
+          </a>
+          <a href="../side-hustle-tax/" data-name="직장인 부업·N잡 종합소득세 근로소득 합산 누진세율·건보료 추가분" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+            <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">직장인 부업·N잡 종합소득세</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">근로소득 합산 누진세율·건보료 추가분</div>
+          </a>
+          <a href="../gift-tax-planner/" data-name="증여세 면제한도 계산기 배우자 6억·자녀 5천만 10년 합산 공제" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+            <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">증여세 면제한도 계산기</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">배우자 6억·자녀 5천만 10년 합산 공제</div>
+          </a>
+        </div>
+      </div>
+      <div class="cat-group mb-8" data-group="loan">
+        <h2 class="text-base font-extrabold text-slate-900 dark:text-white mb-3 flex items-center gap-2">🏠 부동산 · 대출 · 은퇴 <span class="text-xs font-semibold text-slate-400">7종</span></h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <a href="../stress-dsr-calc/" data-name="스트레스 DSR 3단계 한도 계산기 연봉별 주담대 최대 한도 빠른 조회" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+            <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">스트레스 DSR 3단계 한도 계산기</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">연봉별 주담대 최대 한도 빠른 조회</div>
+          </a>
+          <a href="../mortgage-compare/" data-name="주담대 원리금균등 vs 원금균등 상환방식별 월 납입액·총이자 비교" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+            <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">주담대 원리금균등 vs 원금균등</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">상환방식별 월 납입액·총이자 비교</div>
+          </a>
+          <a href="../jeonse-vs-wolse/" data-name="전세 vs 월세 손익분기 계산기 전세대출 금리 vs 월세 기회비용 비교" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+            <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">전세 vs 월세 손익분기 계산기</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">전세대출 금리 vs 월세 기회비용 비교</div>
+          </a>
+          <a href="../national-pension-bep/" data-name="국민연금 조기·연기 손익분기 조기수령 vs 정상 vs 연기 유리한 나이" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+            <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">국민연금 조기·연기 손익분기</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">조기수령 vs 정상 vs 연기 유리한 나이</div>
+          </a>
+          <a href="../retirement-drawdown/" data-name="은퇴자산 인출 시뮬레이터 월 인출액·수익률별 자산 고갈 시점" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+            <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">은퇴자산 인출 시뮬레이터</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">월 인출액·수익률별 자산 고갈 시점</div>
+          </a>
+          <a href="../dc-vs-db-pension/" data-name="퇴직연금 DB형 vs DC형 비교 임금상승률 vs 운용수익률 유불리" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+            <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">퇴직연금 DB형 vs DC형 비교</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">임금상승률 vs 운용수익률 유불리</div>
+          </a>
+          <a href="../child-gift-compound/" data-name="자녀 2,000만원 증여 복리 계산기 미성년자 비과세 증여 + S&P500 장기 복리" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+            <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">자녀 2,000만원 증여 복리 계산기</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">미성년자 비과세 증여 + S&P500 장기 복리</div>
+          </a>
+        </div>
+      </div>
+      <div class="cat-group mb-8" data-group="market">
+        <h2 class="text-base font-extrabold text-slate-900 dark:text-white mb-3 flex items-center gap-2">📊 시장 지표 · 백테스트 <span class="text-xs font-semibold text-slate-400">8종</span></h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <a href="../fear-greed/" data-name="오늘의 공포탐욕지수 가이드 CNN Fear & Greed 구간별 분할매수 전략" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+            <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">오늘의 공포탐욕지수 가이드</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">CNN Fear & Greed 구간별 분할매수 전략</div>
+          </a>
+          <a href="../nasdaq-200ma/" data-name="나스닥 200일선 이격도 계산기 200일선 돌파·이탈 구간별 추세 전략" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+            <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">나스닥 200일선 이격도 계산기</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">200일선 돌파·이탈 구간별 추세 전략</div>
+          </a>
+          <a href="../seohak-temp/" data-name="서학개미 시장 온도계 매수·과열 심리 지표 종합 대시보드" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+            <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">서학개미 시장 온도계</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">매수·과열 심리 지표 종합 대시보드</div>
+          </a>
+          <a href="../portfolio-backtest/" data-name="포트폴리오 백테스트 자산배분 비중별 과거 수익률·MDD 검증" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+            <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">포트폴리오 백테스트</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">자산배분 비중별 과거 수익률·MDD 검증</div>
+          </a>
+          <a href="../nasdaq-backtest/" data-name="나스닥100 전략 백테스트 적립식·이동평균선 전략 성과 비교" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+            <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">나스닥100 전략 백테스트</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">적립식·이동평균선 전략 성과 비교</div>
+          </a>
+          <a href="../crash-test/" data-name="폭락장 스트레스 테스트 닷컴·리먼·2022 하락장 계좌 방어력" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+            <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">폭락장 스트레스 테스트</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">닷컴·리먼·2022 하락장 계좌 방어력</div>
+          </a>
+          <a href="../dividend-calendar/" data-name="월배당 캘린더 조합기 매월 현금흐름 만드는 배당주 조합" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+            <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">월배당 캘린더 조합기</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">매월 현금흐름 만드는 배당주 조합</div>
+          </a>
+          <a href="../net-worth-rank/" data-name="연령별 순자산 상위 % 진단 통계청 가계금융복지조사 기준 내 위치" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+            <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">연령별 순자산 상위 % 진단</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">통계청 가계금융복지조사 기준 내 위치</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <p class="mt-8 text-center text-[11px] text-slate-400">※ 재테크베이비의 모든 시뮬레이터 및 계산기는 투자·세무 자문이 아닌 단순 시뮬레이션 참고용입니다.</p>
+  </main>
+
+  <script>
+    (function(){
+      let curCat = 'all';
+      const searchEl = document.getElementById('hubSearch');
+      function applyFilter() {
+        const q = (searchEl.value || '').trim().toLowerCase();
+        document.querySelectorAll('.cat-group').forEach(g => {
+          const catOk = curCat === 'all' || g.dataset.group === curCat;
+          let visibleCount = 0;
+          g.querySelectorAll('.calc-card').forEach(c => {
+            const match = !q || (c.dataset.name || '').toLowerCase().includes(q);
+            const show = catOk && match;
+            c.classList.toggle('hidden', !show);
+            if (show) visibleCount++;
+          });
+          g.classList.toggle('hidden', visibleCount === 0);
         });
       }
-      const cards = document.querySelectorAll('#hubGrid .hub-card');
-      cards.forEach(card => {
-        const cat = card.getAttribute('data-cat') || '';
-        const hay = card.getAttribute('data-search') || '';
-        const catOk = (activeCat === '전체' || cat === activeCat);
-        const qOk = !q || terms.some(term => term && hay.includes(term));
-        card.style.display = (catOk && qOk) ? '' : 'none';
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          curCat = btn.dataset.cat;
+          document.querySelectorAll('.cat-btn').forEach(b => {
+            b.classList.remove('bg-blue-600','text-white');
+            b.classList.add('bg-white','dark:bg-slate-900','text-slate-700','dark:text-slate-300');
+          });
+          btn.classList.add('bg-blue-600','text-white');
+          btn.classList.remove('bg-white','dark:bg-slate-900','text-slate-700','dark:text-slate-300');
+          applyFilter();
+        });
       });
-    }
+      searchEl.addEventListener('input', applyFilter);
+      document.getElementById('btnTheme').addEventListener('click', () => {
+        const h = document.documentElement;
+        const dark = h.classList.toggle('dark');
+        h.classList.toggle('light', !dark);
+        document.getElementById('btnTheme').textContent = dark ? '☀️ 라이트' : '🌙 다크';
+      });
+    })();
   </script>
 </body>
 </html>

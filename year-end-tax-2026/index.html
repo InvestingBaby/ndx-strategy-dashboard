@@ -1,281 +1,1829 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2026 귀속 연말정산 환급 계산기 · 개정 세법·카드 공제 400만 원 | 재테크베이비</title>
-  <meta name="description" content="2026년 귀속(2027년 신고) 개정 세법을 반영한 연말정산 환급 시뮬레이터입니다. 자녀 수 연동 카드 공제 한도 350~400만 원·주말부부 월세 각자 공제·예체능 교육비를 입력해 예상 환급액을 10초 만에 추정하세요." />
-  <meta name="keywords" content="2027 연말정산 계산기, 2026 귀속 연말정산 개정, 주말부부 월세 세액공제" />
+    <title>2026 연말정산 초정밀 시뮬레이터 · 환급금/추가납부 자동 계산 | 재테크베이비</title>
+  <meta name="description" content="총급여·신용카드·체크카드·연금저축·IRP·월세·부양가족 슬라이더로 2026 연말정산 예상 환급액과 과세표준 8구간, 맞춤형 절세 팁을 실시간 계산합니다." />
   <meta name="google-site-verification" content="fgZoa6Tv4-49OJO8ACsJl1tcf7sHwGTnaSdmNBcetck" />
   <meta name="naver-site-verification" content="4dcfb4bbea3d2187ac1053751640afae8da4c5cd" />
   <link rel="canonical" href="https://investingbaby.com/year-end-tax-2026/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="2026 귀속 연말정산 환급 계산기 · 개정 세법·카드 공제 400만 원 | 재테크베이비" />
-  <meta property="og:description" content="2026년 귀속(2027년 신고) 개정 세법을 반영한 연말정산 환급 시뮬레이터입니다. 자녀 수 연동 카드 공제 한도 350~400만 원·주말부부 월세 각자 공제·예체능 교육비를 입력해 예상 환급액을 10초 만에 추정하세요." />
+  <meta property="og:site_name" content="재테크베이비" />
+  <meta property="og:title" content="2026 연말정산 초정밀 시뮬레이터 · 환급금/추가납부 자동 계산 | 재테크베이비" />
+  <meta property="og:description" content="총급여·신용카드·체크카드·연금저축·IRP·월세·부양가족 슬라이더로 2026 연말정산 예상 환급액과 과세표준 8구간, 맞춤형 절세 팁을 실시간 계산합니다." />
   <meta property="og:url" content="https://investingbaby.com/year-end-tax-2026/" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <script src="../monetize_config.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "2027 연말정산(2026 귀속) 환급 시뮬레이터", "url": "https://investingbaby.com/year-end-tax-2026/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "2026년 귀속 개정 세법(자녀 수 연동 카드 공제 한도 350~400만 원 · 주말부부 월세 각자 공제 · 초등 저학년 예체능 교육비)을 반영해 예상 환급액(기납부 결정세액 한도 내 추정)을 계산합니다."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "총급여 8,000만 원 이하면 월세 세액공제가 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "무주택 세대주(또는 일정 요건 세대원)이며 총급여 8,000만 원 이하(5,500만 이하 17%, 초과~8,000만 이하 15%)이면 연 1,000만 원 한도로 공제됩니다."}}, {"@type": "Question", "name": "환급액이 결정세액보다 크면 다 돌려받나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요, 연말정산 환급은 한 해 동안 월급에서 미리 뗀 기납부세액을 한도로 돌려받습니다."}}, {"@type": "Question", "name": "연금저축 600만 + IRP 300만 원은 언제까지 입금해야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "2026년 귀속 공제를 받으려면 2026년 12월 31일 은행·증권사 영업시간 내 납입 완료되어야 합니다."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "미국증시 투자 허브", "item": "https://investingbaby.com/"}, {"@type": "ListItem", "position": 2, "name": "전체 계산기 44종", "item": "https://investingbaby.com/calculators/"}, {"@type": "ListItem", "position": 3, "name": "2027 연말정산(2026 귀속) 환급 시뮬레이터", "item": "https://investingbaby.com/year-end-tax-2026/"}]}]}</script>
-  <style>
-:root { --bg:#070a0f; --panel:#0d121a; --panel2:#111824; --line:rgba(255,255,255,0.08); --line2:rgba(255,255,255,0.14); --text:#f1f5f9; --muted:#94a3b8; --faint:#64748b; --accent:#7aa2d8; --ok:#5eead4; --warn:#f59e0b; --bad:#e05263; }
-* { box-sizing:border-box; }
-body { margin:0; background:var(--bg); color:var(--text); font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif; line-height:1.65; -webkit-font-smoothing:antialiased; }
-.num { font-variant-numeric:tabular-nums; }
-.v9-hdr { position:sticky; top:0; z-index:40; background:rgba(7,10,15,.94); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
-.v9-hdr-top { max-width:1120px; margin:0 auto; padding:12px 16px 8px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
-.v9-brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); }
-.v9-brand-logo { width:28px; height:28px; border-radius:8px; background:linear-gradient(135deg,#2563eb,#0d9488); display:grid; place-items:center; flex-shrink:0; }
-.v9-brand-txt { display:flex; align-items:center; gap:8px; font-size:15px; }
-.v9-brand-main { font-weight:800; color:#f8fafc; letter-spacing:-.3px; }
-.v9-brand-sep { color:#475569; }
-.v9-brand-sub { color:#94a3b8; font-weight:600; font-size:13.5px; }
-.hdr-links { display:flex; gap:8px; align-items:center; }
-.v9-home-link { font-size:12px; font-weight:700; color:#cbd5e1; text-decoration:none; padding:6px 11px; border:1px solid var(--line2); border-radius:9px; background:#0d121a; }
-.v9-home-link:hover { color:#fff; border-color:var(--accent); }
-.v9-home-link.pri { background:rgba(122,162,216,0.16); border-color:rgba(122,162,216,0.5); color:#f8fafc; }
-main { max-width:980px; margin:0 auto; padding:24px 16px 48px; }
-.bc { font-size:12px; color:var(--faint); margin-bottom:10px; }
-.bc a { color:var(--muted); text-decoration:none; }
-h1 { font-size:24px; margin:0 0 8px; letter-spacing:-0.03em; color:#f8fafc; font-weight:800; }
-.lead { color:var(--muted); font-size:14px; margin:0 0 18px; }
-.card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px; margin-bottom:16px; }
-.inp-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-bottom:14px; }
-@media(max-width:640px){ .inp-grid { grid-template-columns:1fr; } }
-.fld label { display:block; font-size:12px; color:var(--muted); font-weight:700; margin-bottom:5px; }
-.fld input { width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--line2); background:#070a0f; color:#f8fafc; font-size:15px; font-weight:700; font-variant-numeric:tabular-nums; }
-.fld input:focus { outline:none; border-color:var(--accent); }
-.kpi-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:12px; }
-@media(max-width:640px){ .kpi-grid { grid-template-columns:1fr; } }
-.kpi { background:var(--panel2); border:1px solid var(--line); border-radius:11px; padding:13px 15px; }
-.kpi .kl { font-size:11.5px; color:var(--muted); font-weight:600; }
-.kpi .kv { font-size:21px; font-weight:800; color:#f8fafc; margin:3px 0; font-variant-numeric:tabular-nums; }
-.kpi .ks { font-size:11.5px; color:var(--faint); }
-.verdict { margin-top:12px; padding:13px 15px; border-radius:11px; background:rgba(122,162,216,0.08); border:1px solid rgba(122,162,216,0.25); font-size:13px; color:#e2e8f0; line-height:1.6; }
-h2 { font-size:16px; font-weight:800; color:#f8fafc; margin:0 0 10px; }
-table { width:100%; border-collapse:collapse; font-size:13px; }
-th, td { padding:9px 10px; border-bottom:1px solid var(--line); text-align:left; }
-th { background:#0a0f16; color:var(--muted); font-size:12px; font-weight:700; }
-.faq-item { border-bottom:1px solid var(--line); padding:10px 0; }
-.faq-item:last-child { border-bottom:0; }
-.faq-q { font-weight:700; color:#f1f5f9; font-size:13.5px; margin-bottom:4px; }
-.faq-a { color:var(--muted); font-size:13px; }
-.rel-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
-@media(max-width:680px){ .rel-grid { grid-template-columns:1fr; } }
-.rel-card { display:block; text-decoration:none; background:var(--panel2); border:1px solid var(--line); border-radius:11px; padding:12px 14px; color:var(--text); }
-.rel-card:hover { border-color:var(--accent); }
-.rel-card b { display:block; font-size:13px; margin-bottom:3px; color:#f8fafc; }
-.rel-card span { font-size:11.5px; color:var(--muted); }
-.foot-note { font-size:11.5px; color:var(--faint); margin-top:14px; line-height:1.6; }
-
-  .v9-nav-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px auto 0;max-width:1120px;padding:0 16px}
-  .v9-nav-item{position:relative}
-  .v9-nav-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:700;color:#cbd5e1;background:#0f172a;border:1px solid #1e293b;text-decoration:none;cursor:pointer;transition:all .15s}
-  .v9-nav-pill:hover,.v9-nav-pill.active{color:#f8fafc;background:#1e293b;border-color:#38bdf8}
-  .v9-nav-pill .ico{width:14px;height:14px;flex-shrink:0}
-  .v9-nav-pill .caret{width:12px;height:12px;opacity:.7}
-  .v9-dd-menu{display:none;position:absolute;top:100%;left:0;min-width:235px;max-height:70vh;overflow-y:auto;background:#0d1422;border:1px solid #1e293b;border-radius:12px;padding:6px;box-shadow:0 16px 36px rgba(0,0,0,.45);z-index:200;margin-top:6px}
-  .v9-dd-menu::before{content:'';position:absolute;top:-10px;left:0;right:0;height:10px}
-  .v9-nav-item.has-dd:hover .v9-dd-menu{display:block}
-  .v9-dd-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:8px 10px;border-radius:8px;color:#e2e8f0;text-decoration:none;font-size:12.5px;font-weight:600;border:0;background:transparent;text-align:left}
-  .v9-dd-btn:hover{background:rgba(56,189,248,.12);color:#fff}
-  .v9-dd-sub{font-size:11px;color:#64748b;white-space:nowrap}
-
-</style>
-<style id="v10-5-sub-mobile">
-html, body { max-width: 100%; overflow-x: clip; }
-@media (max-width: 768px) {
-  .v9-nav-bar { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 8px !important; padding: 8px 10px !important; }
-  .v9-nav-bar::-webkit-scrollbar { display: none; }
-  .v9-nav-item { flex: 0 0 auto !important; }
-  .v9-nav-pill { white-space: nowrap !important; padding: 7px 12px !important; font-size: 12.5px !important; }
-}
-
-/* === WO-GROW-04 CROSSLINK MATRIX === */
-.ib-crosslink-box{margin:18px 0;padding:16px 18px;border-radius:14px;background:rgba(15,23,42,0.72);border:1px solid rgba(148,163,184,0.18);}
-.ib-crosslink-hdr{font-size:13.5px;font-weight:800;color:#f8fafc;margin:0 0 10px;display:flex;align-items:center;gap:6px;}
-.ib-crosslink-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
-@media(max-width:640px){.ib-crosslink-grid{grid-template-columns:1fr;}}
-.ib-crosslink-card{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:11px;background:rgba(11,17,32,0.88);border:1px solid rgba(56,189,248,0.22);text-decoration:none;color:#f1f5f9;transition:border-color .15s,transform .15s;}
-.ib-crosslink-card:hover{border-color:#38bdf8;transform:translateY(-1px);}
-.ib-crosslink-tag{display:inline-block;width:fit-content;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.14);color:#38bdf8;}
-.ib-crosslink-ttl{font-size:14px;font-weight:800;color:#f8fafc;line-height:1.35;}
-.ib-crosslink-sub{font-size:12px;color:#94a3b8;line-height:1.45;}
-
-</style>
-  <meta property="og:image" content="https://investingbaby.com/assets/brand-mark.png" />
+  <meta property="og:image" content="https://investingbaby.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="2027 연말정산(2026 귀속) 환급 시뮬레이터" />
-  <meta name="twitter:description" content="연금·월세·카드·자녀 공제를 합산해 예상 환급액을 10초 만에 점검합니다." />
-</head>
-<body>
-  <header class="v9-hdr">
-    <div class="v9-hdr-top">
-      <a class="v9-brand" href="../">
-        <div class="v9-brand-logo" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
-        <div class="v9-brand-txt"><span class="v9-brand-main">미국증시 투자 허브</span><span class="v9-brand-sep">|</span><span class="v9-brand-sub">재테크베이비</span></div>
-      </a>
-      <div class="hdr-links">
-        <a class="v9-home-link" href="../">시장 온도계 홈</a>
-        <a class="v9-home-link pri" href="../calculators/">전체 계산기 44종</a>
-      </div>
-    </div>
-  
-<nav class="v9-nav-bar" aria-label="8대 카테고리 메뉴">
-      <div class="v9-nav-item">
-        <a class="v9-nav-pill c1" href="../"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="M2 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M12 12 16 8"/><path d="M5.6 18.4A9 9 0 1 1 18.4 18.4"/></svg><span>시장 온도</span></a>
-      </div>
-      <div class="v9-nav-item has-dd">
-        <a class="v9-nav-pill c2" href="../?tab=tab-macro"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>추세·밸류</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
-        <div class="v9-dd-menu">
-          <a class="v9-dd-btn" href="../?tab=tab-macro"><span>밸류에이션 · 심리 · 신용</span><span class="v9-dd-sub">PER·VIX·스프레드</span></a>
-          <a class="v9-dd-btn" href="../?tab=tab-chart"><span>나스닥·S&P 5년 추세 차트</span><span class="v9-dd-sub">200일선·피보나치</span></a>
-          <a class="v9-dd-btn" href="../fear-greed/"><span>오늘의 공포탐욕지수 가이드</span><span class="v9-dd-sub">독립 페이지</span></a>
-          <a class="v9-dd-btn" href="../nasdaq-200ma/"><span>나스닥 200일선 이격도</span><span class="v9-dd-sub">독립 페이지</span></a>
-        </div>
-      </div>
-      <div class="v9-nav-item has-dd">
-        <a class="v9-nav-pill c3" href="../?tab=tab-strategy"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/></svg><span>전략·ETF</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
-        <div class="v9-dd-menu">
-          <a class="v9-dd-btn" href="../?tab=tab-strategy"><span>8단계 분할매수 전략</span><span class="v9-dd-sub">구간별 비중</span></a>
-          <a class="v9-dd-btn" href="../?tab=tab-bt"><span>과거 백테스트 (지금 샀다면?)</span><span class="v9-dd-sub">역사적 수익률</span></a>
-          <a class="v9-dd-btn" href="../?tab=tab-etf"><span>한·미 ETF 심층 비교</span><span class="v9-dd-sub">최대 4종 비교</span></a>
-          <a class="v9-dd-btn" href="../?tab=tab-pf"><span>포트폴리오 · 리밸런싱</span><span class="v9-dd-sub">자산배분</span></a>
-          <a class="v9-dd-btn" href="../etf-compare/"><span>QQQ vs QQQM vs 국내 ETF</span><span class="v9-dd-sub">독립 페이지</span></a>
-        </div>
-      </div>
-      <div class="v9-nav-item has-dd">
-        <a class="v9-nav-pill c4" href="../?tab=tab-hub-us"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9a2.5 2.5 0 0 0-2.5-2h-1a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4h-1a2.5 2.5 0 0 1-2.5-2"/><path d="M12 5v2m0 10v2"/></svg><span>미국주식·배당</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
-        <div class="v9-dd-menu"><a class="v9-dd-btn" href="../?tab=tab-hub-us"><span>📊 미국주식·배당 7종 대시보드</span><span class="v9-dd-sub">한눈에 보기</span></a><a class="v9-dd-btn" href="../capital-gains-tax/"><span>미국주식 양도소득세 계산기</span><span class="v9-dd-sub">2026 세법</span></a><a class="v9-dd-btn" href="../dividend-calc/"><span>미국 고배당 · 월배당 계산기</span><span class="v9-dd-sub">인기 1위</span></a><a class="v9-dd-btn" href="../stock-averaging/"><span>미국주식 물타기 · 평단가 계산기</span><span class="v9-dd-sub">실전 필수</span></a><a class="v9-dd-btn" href="../leverage-decay/"><span>레버리지 ETF 음의복리 시뮬레이터</span><span class="v9-dd-sub">리스크</span></a><a class="v9-dd-btn" href="../drip-compound/"><span>배당 재투자(DRIP) 복리 계산기</span><span class="v9-dd-sub">장기 복리</span></a><a class="v9-dd-btn" href="../lump-vs-dca/"><span>거치식 vs 적립식 수익률 비교</span><span class="v9-dd-sub">전략 비교</span></a><a class="v9-dd-btn" href="../us-stock-fx-return/"><span>미국주식 환율·환차익 실질수익률</span><span class="v9-dd-sub">환율 반영</span></a></div>
-      </div>
-      <div class="v9-nav-item has-dd">
-        <a class="v9-nav-pill c5" href="../?tab=tab-hub-salary"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg><span>월급·퇴직</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
-        <div class="v9-dd-menu"><a class="v9-dd-btn" href="../?tab=tab-hub-salary"><span>📊 월급·퇴직 5종 대시보드</span><span class="v9-dd-sub">한눈에 보기</span></a><a class="v9-dd-btn" href="../salary-net-2026/"><span>2026 연봉 실수령액 계산기</span><span class="v9-dd-sub">2026 개정</span></a><a class="v9-dd-btn" href="../severance-irp/"><span>퇴직금 · IRP 퇴직소득세 절세 계산기</span><span class="v9-dd-sub">절세 핵심</span></a><a class="v9-dd-btn" href="../job-switch-offer/"><span>이직 연봉 인상률 · 실질 체감 계산기</span><span class="v9-dd-sub">이직 필수</span></a><a class="v9-dd-btn" href="../unemployment-benefit/"><span>실업급여 수급액 · 기간 계산기</span><span class="v9-dd-sub">2026 기준</span></a><a class="v9-dd-btn" href="../parental-leave/"><span>육아휴직 급여 · 6+6 부모육아 계산기</span><span class="v9-dd-sub">2026 개정</span></a></div>
-      </div>
-      <div class="v9-nav-item has-dd">
-        <a class="v9-nav-pill c6 active" href="../?tab=tab-hub-tax"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg><span>세금·연금</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
-        <div class="v9-dd-menu"><a class="v9-dd-btn" href="../?tab=tab-hub-tax"><span>📊 세금·연금 11종 대시보드</span><span class="v9-dd-sub">한눈에 보기</span></a><a class="v9-dd-btn" href="../year-end-tax-2026/"><span>2026 연말정산 환급액 시뮬레이터</span><span class="v9-dd-sub">2026 개정</span></a><a class="v9-dd-btn" href="../isa-pension/"><span>ISA · 연금저축 절세 비교 계산기</span><span class="v9-dd-sub">필수 절세</span></a><a class="v9-dd-btn" href="../financial-income-tax/"><span>금융소득종합과세 2,000만 원 계산기</span><span class="v9-dd-sub">고액 투자</span></a><a class="v9-dd-btn" href="../freelancer-tax/"><span>프리랜서 3.3% 종소세 환급 계산기</span><span class="v9-dd-sub">N잡·프리</span></a><a class="v9-dd-btn" href="../side-hustle-tax/"><span>직장인 부업 · 합산 종합소득세 계산기</span><span class="v9-dd-sub">부업 필수</span></a><a class="v9-dd-btn" href="../gift-tax-planner/"><span>증여세 10년 공제 플래너</span><span class="v9-dd-sub">자산 이전</span></a><a class="v9-dd-btn" href="../calculators/"><span>나머지 연금·절세 5종 더보기 →</span><span class="v9-dd-sub">전체 11종</span></a></div>
-      </div>
-      <div class="v9-nav-item has-dd">
-        <a class="v9-nav-pill c7" href="../?tab=tab-hub-loan"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/><path d="M9 22V12h6v10"/></svg><span>대출·부동산</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
-        <div class="v9-dd-menu"><a class="v9-dd-btn" href="../?tab=tab-hub-loan"><span>📊 대출·부동산 5종 대시보드</span><span class="v9-dd-sub">한눈에 보기</span></a><a class="v9-dd-btn" href="../stress-dsr-calc/"><span>스트레스 DSR 3단계 대출 한도 계산기</span><span class="v9-dd-sub">3단계 반영</span></a><a class="v9-dd-btn" href="../mortgage-compare/"><span>주담대 원리금 vs 원금균등 vs 체증식</span><span class="v9-dd-sub">이자 절감</span></a><a class="v9-dd-btn" href="../refinance-breakeven/"><span>대환대출 갈아타기 손익분기 계산기</span><span class="v9-dd-sub">금리 절약</span></a><a class="v9-dd-btn" href="../jeonse-vs-wolse/"><span>전세 vs 월세 기회비용 비교 계산기</span><span class="v9-dd-sub">주거 결정</span></a><a class="v9-dd-btn" href="../housing-cost-calc/"><span>내집마련 취득세 · 중개보수 부대비용</span><span class="v9-dd-sub">매수 필수</span></a></div>
-      </div>
-      <div class="v9-nav-item has-dd">
-        <a class="v9-nav-pill c8" href="../?tab=tab-hub-budget"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>가계·전체 36종</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
-        <div class="v9-dd-menu"><a class="v9-dd-btn" href="../?tab=tab-hub-budget"><span>📊 가계·전체 36종 대시보드</span><span class="v9-dd-sub">한눈에 보기</span></a><a class="v9-dd-btn" href="../card-deduction-ratio/"><span>신용·체크카드 소득공제 황금비율</span><span class="v9-dd-sub">연말정산</span></a><a class="v9-dd-btn" href="../budget-health-check/"><span>월급 가계부 건강진단 (50/30/20)</span><span class="v9-dd-sub">가계 관리</span></a><a class="v9-dd-btn" href="../car-buy-compare/"><span>자동차 현금 vs 할부 vs 리스·렌트</span><span class="v9-dd-sub">큰 지출</span></a><a class="v9-dd-btn" href="../emergency-fund-cma/"><span>비상금 목표액 · CMA/파킹통장 이자</span><span class="v9-dd-sub">현금 관리</span></a><a class="v9-dd-btn" href="../subscription-leak/"><span>고정비 · 구독료 누수 진단기</span><span class="v9-dd-sub">지출 절감</span></a><a class="v9-dd-btn" href="../calculators/"><span>🧭 전체 36종 계산기 디렉터리</span><span class="v9-dd-sub">검색·필터</span></a></div>
-      </div>
-    </nav>
-</header>
-  <main>
-    <div class="bc"><a href="../">홈</a> › <a href="../calculators/">전체 계산기 44종</a> › 세금·연말정산</div>
-    <h1>2027 연말정산(2026 귀속) 환급 시뮬레이터</h1>
-    <p class="lead">2026년 귀속 개정 세법(자녀 수 연동 카드 공제 한도 350~400만 원 · 주말부부 월세 각자 공제 · 초등 저학년 예체능 교육비)을 반영해 예상 환급액(기납부 결정세액 한도 내 추정)을 계산합니다.</p>
-
-    <section class="card">
-      <div class="inp-grid"><div class="fld"><label for="inp_gross">총급여 (만 원)</label><input id="inp_gross" type="number" value="6200" step="100" oninput="runCalc()" /></div>
-<div class="fld"><label for="inp_kids">만 20세 이하 자녀 수 (명)</label><input id="inp_kids" type="number" value="1" step="1" oninput="runCalc()" /></div>
-<div class="fld"><label for="inp_pension">연금저축+IRP 납입액 (만 원, 최대 900)</label><input id="inp_pension" type="number" value="600" step="50" oninput="runCalc()" /></div>
-<div class="fld"><label for="inp_rent">연간 월세 납입액 (만 원, 무주택)</label><input id="inp_rent" type="number" value="600" step="50" oninput="runCalc()" /></div>
-<div class="fld"><label for="inp_card">연간 카드·현금영수증 총사용액 (만 원)</label><input id="inp_card" type="number" value="2400" step="100" oninput="runCalc()" /></div></div>
-      <div class="kpi-grid" id="kpiOut"></div>
-      <div class="verdict" id="verdictOut"></div>
-    </section>
-
-    <section class="card">
-      <h2>2026~2027 기준 시나리오별 참고표</h2>
-      <div style="overflow-x:auto;"><table><thead><tr><th>개정 항목 (2026 귀속)</th><th>기존</th><th>2026 귀속 변경</th><th>핵심 대상</th></tr></thead><tbody><tr><td>신용카드 공제 한도</td><td>300만 원 일괄</td><td>자녀 1명 350만 / 2명+ 400만</td><td>총급여 7,000만 이하</td></tr><tr><td>주말부부 월세 공제</td><td>1세대 1인</td><td>부부 각자 공제(합산 1,000만)</td><td>무주택 맞벌이</td></tr><tr><td>초등 저학년 예체능</td><td>미취학 아동만</td><td>만 9세 미만 초등 저학년 포함</td><td>초등 학부모</td></tr><tr><td>보육수당 비과세</td><td>근로자 1인 월 20만</td><td>자녀 1인당 월 20만 원</td><td>다자녀 직장인</td></tr></tbody></table></div>
-    </section>
-
-    <section class="card">
-      <h2>자주 묻는 질문 (FAQ)</h2>
-      <div class="faq-item"><div class="faq-q">Q. 총급여 8,000만 원 이하면 월세 세액공제가 되나요?</div><div class="faq-a">무주택 세대주(또는 일정 요건 세대원)이며 총급여 8,000만 원 이하(5,500만 이하 17%, 초과~8,000만 이하 15%)이면 연 1,000만 원 한도로 공제됩니다.</div></div><div class="faq-item"><div class="faq-q">Q. 환급액이 결정세액보다 크면 다 돌려받나요?</div><div class="faq-a">아니요, 연말정산 환급은 한 해 동안 월급에서 미리 뗀 기납부세액을 한도로 돌려받습니다.</div></div><div class="faq-item"><div class="faq-q">Q. 연금저축 600만 + IRP 300만 원은 언제까지 입금해야 하나요?</div><div class="faq-a">2026년 귀속 공제를 받으려면 2026년 12월 31일 은행·증권사 영업시간 내 납입 완료되어야 합니다.</div></div>
-    </section>
-
-    <section class="card">
-      <h2>함께 쓰면 좋은 연관 계산기</h2>
-      <div class="rel-grid"><a class="rel-card" href="../card-deduction-ratio/"><b>신용카드 vs 체크카드 소득공제 황금비율 계산기</b><span>가계부·재무진단 · 바로 계산하기 →</span></a><a class="rel-card" href="../tax-account-order/"><b>ISA · 연금저축 · IRP 최적 납입 순서 계산기</b><span>은퇴·연금·절세 · 바로 계산하기 →</span></a><a class="rel-card" href="../salary-net-2026/"><b>2026 연봉 실수령액 & 인상 체감 계산기</b><span>월급·연봉·퇴직 · 바로 계산하기 →</span></a></div>
-    </section>
-
-    <div class="foot-note">
-      <b>기준 출처:</b> 국세청 2026년 귀속 연말정산 개정 세법(자녀 연동 카드한도 · 월세 15~17% · 연금세액공제 13.2~16.5%)<br />
-      ※ 본 계산기는 100% 브라우저 로컬에서 동작하며 입력 정보는 서버에 저장되지 않습니다. 법령·세율·금융사 조건에 따라 실제 금액과 차이가 있을 수 있으며, 순수 정보 제공·시뮬레이션 목적(투자·세무 자문 아님)으로만 참고해 주세요.
-    </div>
-  
-<!-- WO-GROW-04 INTERNAL CROSSLINKS (NO UTM) -->
-<section class="ib-crosslink-box" aria-label="함께 확인하면 좋은 도구">
-  <h2 class="ib-crosslink-hdr">함께 확인하면 좋은 도구</h2>
-  <div class="ib-crosslink-grid">
-    <a class="ib-crosslink-card" href="/salary-net-2026/"><span class="ib-crosslink-tag">계산기</span><span class="ib-crosslink-ttl">2026 연봉 실수령액 계산기 →</span><span class="ib-crosslink-sub">총급여·4대보험·기납부세액 기준 확인</span></a>
-    <a class="ib-crosslink-card" href="/isa-pension/"><span class="ib-crosslink-tag">계산기</span><span class="ib-crosslink-ttl">ISA · 연금저축 절세 비교 계산기 →</span><span class="ib-crosslink-sub">연 900만 원 세액공제 최대 환급 시뮬레이션</span></a>
-  </div>
-</section>
-</main>
-  <script>
-    function val(id) { var el = document.getElementById('inp_' + id); var v = Number(el ? el.value : 0); if (!Number.isFinite(v)) v = 0; if (el && el.min !== '' && Number.isFinite(Number(el.min))) v = Math.max(Number(el.min), v); if (el && el.max !== '' && Number.isFinite(Number(el.max))) v = Math.min(Number(el.max), v); return v; }
-    function won(n) { return (Number.isFinite(n) ? Math.round(n) : 0).toLocaleString('ko-KR') + '원'; }
-    function man(n) { if (!Number.isFinite(n)) return '0만 원';
-      const v = Math.round(n);
-      if (Math.abs(v) >= 10000) {
-        const eok = Math.floor(Math.abs(v) / 10000);
-        const rem = Math.abs(v) % 10000;
-        return (v < 0 ? '-' : '') + eok + '억' + (rem ? ' ' + rem.toLocaleString('ko-KR') + '만 원' : ' 원');
+  <meta name="twitter:title" content="2026 연말정산 초정밀 시뮬레이터 · 환급금/추가납부 자동 계산 | 재테크베이비" />
+  <meta name="twitter:description" content="총급여·신용카드·체크카드·연금저축·IRP·월세·부양가족 슬라이더로 2026 연말정산 예상 환급액과 과세표준 8구간, 맞춤형 절세 팁을 실시간 계산합니다." />
+  <meta name="twitter:image" content="https://investingbaby.com/og-image.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://investingbaby.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "금융 계산기·시뮬레이터",
+          "item": "https://investingbaby.com/calculators/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "2026 연말정산 초정밀 시뮬레이터",
+          "item": "https://investingbaby.com/year-end-tax-2026/"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "name": "2026 연말정산 초정밀 시뮬레이터",
+      "url": "https://investingbaby.com/year-end-tax-2026/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
       }
-      return v.toLocaleString('ko-KR') + '만 원';
     }
-    function computeModel() {
-      
-          const g = Math.max(1500, val('gross')), kids = Math.max(0, val('kids'));
-          const pen = Math.min(900, Math.max(0, val('pension')));
-          const rent = Math.min(1000, Math.max(0, val('rent')));
-          const card = Math.max(0, val('card'));
-          const penRate = g <= 5500 ? 0.165 : 0.132;
-          const penCredit = Math.round(pen * penRate);
-          const rentRate = g <= 5500 ? 0.17 : (g <= 8000 ? 0.15 : 0);
-          const rentCredit = Math.round(rent * rentRate * 1.1);
-          // 2026 자녀 수 연동 카드 한도 (총급여 7,000만 이하: 300 / 350 / 400만)
-          const cardCap = g <= 7000 ? (kids >= 2 ? 400 : kids === 1 ? 350 : 300) : 250;
-          const cardExcess = Math.max(0, card - g * 0.25);
-          const cardDed = Math.min(cardCap, Math.round(cardExcess * 0.22));
-          function estimateTaxable(grossMan, kidCnt) {
-            const grossY = grossMan * 10000;
-            let eid = 0;
-            if (grossY <= 5000000) eid = grossY * 0.70;
-            else if (grossY <= 15000000) eid = 3500000 + (grossY - 5000000) * 0.40;
-            else if (grossY <= 45000000) eid = 7500000 + (grossY - 15000000) * 0.15;
-            else if (grossY <= 100000000) eid = 12000000 + (grossY - 45000000) * 0.05;
-            else eid = Math.min(20000000, 14750000 + (grossY - 100000000) * 0.02);
-            const m = grossY / 12;
-            const np = Math.round(Math.min(6590000, Math.max(410000, m)) * 0.0475);
-            const hi = Math.min(4591740, Math.round(m * 0.03595));
-            const ltc = Math.round(hi * 0.1314);
-            const ei = Math.round(m * 0.009);
-            const insY = (np + hi + ltc + ei) * 12;
-            const pers = 1500000 * (1 + Math.max(0, kidCnt));
-            return Math.max(0, Math.round((grossY - eid - insY - pers) / 10000));
+  ]
+}
+  </script>
+  <script src="../monetize_config.js"></script>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+            }
           }
-          const estTaxable = estimateTaxable(g, kids);
-          const margRate = estTaxable <= 1400 ? 0.066 : (estTaxable <= 5000 ? 0.165 : (estTaxable <= 8800 ? 0.264 : (estTaxable <= 15000 ? 0.385 : 0.418)));
-          const cardSave = Math.round(cardDed * margRate);
-          const kidCredit = kids === 0 ? 0 : (kids === 1 ? 25 : kids === 2 ? 55 : 55 + (kids - 2) * 40);
-          const totalSave = penCredit + rentCredit + cardSave + kidCredit;
-          return {
-            kpis: [
-              { lbl: '핵심 항목 예상 절세 합계', val: man(totalSave), sub: '기납부세액 범위 내 환급', col: '#5eead4' },
-              { lbl: '연금·IRP 세액공제', val: man(penCredit), sub: `공제율 ${(penRate * 100).toFixed(1)}% 적용`, col: '#7aa2d8' },
-              { lbl: '월세 + 자녀 세액공제', val: man(rentCredit + kidCredit), sub: `월세 ${man(rentCredit)} · 자녀 ${man(kidCredit)}` },
-              { lbl: '신용·체크카드 절세 효과', val: man(cardSave), sub: `추정 과세표준 ${man(estTaxable)} 기준 한계세율 ${(margRate * 100).toFixed(1)}% · 한도 ${cardCap}만 원` },
-            ],
-            verdict: `총급여 ${man(g)} · 자녀 ${kids}명 기준, 2026 귀속 상향된 카드 한도(${cardCap}만 원)와 연금·월세 공제를 합산해 약 ${man(totalSave)}의 세금 절감 효과가 예상됩니다.`
-          };
-        
+        }
+      }
     }
-    function runCalc() {
-      const res = computeModel();
-      document.getElementById('kpiOut').innerHTML = res.kpis.map(k =>
-        `<div class="kpi"><div class="kl">${k.lbl}</div><div class="kv" style="color:${k.col || '#f8fafc'}">${k.val}</div><div class="ks">${k.sub || ''}</div></div>`
-      ).join('');
-      document.getElementById('verdictOut').textContent = res.verdict;
+  </script>
+  <style>
+    /* 커스텀 레인지 슬라이더 스타일 (핀테크 대시보드 감성) */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 9999px;
+      background: #e2e8f0;
+      outline: none;
+      transition: background 0.15s ease;
     }
-    runCalc();
+    .dark input[type="range"] {
+      background: #334155;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #2563eb;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.4);
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .dark input[type="range"]::-webkit-slider-thumb {
+      border-color: #1e293b;
+      background: #3b82f6;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.55);
+    }
+    input[type="range"]:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    /* 숫자 입력창 화살표 제거 */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+    /* 스크롤바 커스텀 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .dark ::-webkit-scrollbar-thumb {
+      background: #475569;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 pb-20">
+
+  <div class="bg-slate-900 text-slate-200 border-b border-slate-800 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-between gap-2 overflow-x-auto whitespace-nowrap">
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="../" class="font-extrabold text-white hover:text-blue-400 transition-colors">재테크베이비 홈</a>
+        <span class="text-slate-600">·</span>
+        <a href="../calculators/" class="text-slate-300 hover:text-white transition-colors">전체 계산기 허브</a>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <span class="text-slate-500 hidden sm:inline">초정밀 시뮬레이터:</span>
+        <a href="../year-end-tax-2026/" class="px-2 py-0.5 rounded-full bg-blue-600 text-white font-bold transition-colors">연말정산</a>
+        <a href="../sim-fire-retirement/" class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">파이어·은퇴</a>
+        <a href="../sim-home-buy/" class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">내집마련·DSR</a>
+        <a href="../sim-us-tax-isa/" class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">미국주식·ISA</a>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- 상단 네비게이션 바 -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center text-white font-extrabold text-lg shadow-sm">
+          ₩
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+            연말정산 초정밀 시뮬레이터
+          </h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">
+            최신 근로소득세법 · 8단계 누진세율 · 25+ 실시간 공제 조절바
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="btnReset" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+          초기화
+        </button>
+        <button id="btnDarkMode" aria-label="다크모드 전환" class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+          <svg id="iconSun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg id="iconMoon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 모바일 전용 상단 고정 요약바 -->
+    <div class="lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-2.5 flex items-center justify-between">
+      <div>
+        <span id="mobileResultLabel" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 block">예상 환급액</span>
+        <span id="mobileResultAmount" class="text-lg font-extrabold tabular-nums text-blue-600 dark:text-blue-400">+0원</span>
+      </div>
+      <div class="text-right text-xs">
+        <div class="text-slate-500 dark:text-slate-400">한계세율 <strong id="mobileMarginalRate" class="text-slate-800 dark:text-slate-100">15%</strong></div>
+        <div class="text-slate-500 dark:text-slate-400">실효세율 <strong id="mobileEffectiveRate" class="text-slate-800 dark:text-slate-100">0.0%</strong></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 컨테이너 -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-5">
+
+    <!-- 빠른 프리셋 바 -->
+    <section class="mb-5">
+      <div class="flex items-center gap-2 overflow-x-auto pb-1.5 no-scrollbar">
+        <span class="text-xs font-bold text-slate-500 dark:text-slate-400 whitespace-nowrap mr-1">빠른 프리셋:</span>
+        <button data-preset="junior" class="preset-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 whitespace-nowrap shadow-sm transition">
+          🌱 사회초년생 3,800만
+        </button>
+        <button data-preset="single" class="preset-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 whitespace-nowrap shadow-sm transition">
+          💼 직장인 싱글 6,000만
+        </button>
+        <button data-preset="dual" class="preset-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 whitespace-nowrap shadow-sm transition">
+          👨‍👩‍👧 맞벌이 자녀1 9,000만
+        </button>
+        <button data-preset="family" class="preset-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 whitespace-nowrap shadow-sm transition">
+          🏡 외벌이 자녀2 1.2억
+        </button>
+        <button data-preset="high" class="preset-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 whitespace-nowrap shadow-sm transition">
+          🏆 고소득 전문직 2억
+        </button>
+      </div>
+    </section>
+
+    <!-- 2단 레이아웃: 좌측 조절바 영역 (7/12) + 우측 Sticky 대시보드 (5/12) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- 좌측: 입력 및 조절바 영역 -->
+      <div class="lg:col-span-7 space-y-5">
+
+        <!-- 1. 급여 및 기납부세액 카드 -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-sm border border-slate-200/80 dark:border-slate-800">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-base font-bold flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-blue-100 dark:bg-blue-900/50 text-blue-600 dark:text-blue-400 flex items-center justify-center text-xs font-extrabold">1</span>
+              급여 및 기납부세액 설정
+            </h2>
+            <span id="badgeTotalSalary" class="text-xs font-bold px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 tabular-nums">
+              총급여 5,760만원
+            </span>
+          </div>
+
+          <div class="space-y-5">
+            <!-- 총 연봉 -->
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="text-sm font-semibold text-slate-700 dark:text-slate-200">총 연봉 (세전)</label>
+                <div class="flex items-center gap-1.5">
+                  <input type="number" id="in_salary" min="0" max="100000" step="100" value="6000" class="w-24 text-right font-bold text-sm px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 tabular-nums focus:ring-2 focus:ring-blue-500 outline-none">
+                  <span class="text-xs font-medium text-slate-500">만원</span>
+                </div>
+              </div>
+              <input type="range" id="sl_salary" min="2000" max="30000" step="100" value="6000" class="w-full">
+              <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                <span>2,000만</span><span>1억</span><span>2억</span><span>3억 (직접입력 10억)</span>
+              </div>
+            </div>
+
+            <!-- 비과세 소득 -->
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <div>
+                  <label class="text-sm font-semibold text-slate-700 dark:text-slate-200">비과세 소득</label>
+                  <span class="text-[11px] text-slate-400 ml-1">식대·자가운전·육아수당</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <input type="number" id="in_nontax" min="0" max="1200" step="10" value="240" class="w-20 text-right font-bold text-sm px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 tabular-nums focus:ring-2 focus:ring-blue-500 outline-none">
+                  <span class="text-xs font-medium text-slate-500">만원</span>
+                </div>
+              </div>
+              <input type="range" id="sl_nontax" min="0" max="1200" step="10" value="240" class="w-full">
+            </div>
+
+            <!-- 기납부세액 -->
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-800">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <div>
+                  <label class="text-sm font-semibold text-slate-700 dark:text-slate-200">기납부세액 (국세+지방세)</label>
+                  <span class="text-[11px] text-slate-400 block">매월 급여에서 미리 뗀 세금 합계</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button data-withhold="0.8" class="wh-btn px-2 py-1 text-[11px] font-bold rounded-md border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">80%</button>
+                  <button data-withhold="1.0" class="wh-btn px-2 py-1 text-[11px] font-bold rounded-md bg-blue-600 text-white border border-blue-600">100%</button>
+                  <button data-withhold="1.2" class="wh-btn px-2 py-1 text-[11px] font-bold rounded-md border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">120%</button>
+                  <label class="ml-2 flex items-center gap-1 text-xs cursor-pointer select-none">
+                    <input type="checkbox" id="chk_autoPrepaid" checked class="rounded text-blue-600 focus:ring-blue-500">
+                    <span class="font-medium text-slate-600 dark:text-slate-300">자동</span>
+                  </label>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <input type="range" id="sl_prepaid" min="0" max="5000" step="5" value="400" class="w-full" disabled>
+                <div class="flex items-center gap-1 shrink-0">
+                  <input type="number" id="in_prepaid" min="0" max="30000" step="1" value="400" disabled class="w-20 text-right font-bold text-sm px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 tabular-nums disabled:opacity-60">
+                  <span class="text-xs text-slate-500">만원</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 카테고리 탭 네비게이션 -->
+        <div class="flex p-1 bg-slate-200/70 dark:bg-slate-800/80 rounded-xl gap-1">
+          <button data-tab="tab-income" class="main-tab flex-1 py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm transition">
+            소득공제 조절바
+          </button>
+          <button data-tab="tab-credit" class="main-tab flex-1 py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
+            세액감면·세액공제 조절바
+          </button>
+        </div>
+
+        <!-- ==================== TAB 1: 소득공제 ==================== -->
+        <div id="tab-income" class="tab-panel space-y-4">
+
+          <!-- 2-1. 인적공제 -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-sm border border-slate-200/80 dark:border-slate-800">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">👨‍👩‍👧 인적공제 (기본 + 추가)</h3>
+              <span id="badgePersonalDed" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 tabular-nums">150만원 공제</span>
+            </div>
+
+            <div class="space-y-4">
+              <!-- 배우자 + 부양가족 -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 dark:border-slate-700/80 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                  <div>
+                    <span class="text-sm font-semibold block">배우자 공제</span>
+                    <span class="text-[11px] text-slate-400">연소득 100만원 이하 (+150만)</span>
+                  </div>
+                  <input type="checkbox" id="chk_spouse" class="w-5 h-5 rounded text-blue-600 focus:ring-blue-500">
+                </label>
+
+                <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-700/80">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-sm font-semibold">부양가족 수</span>
+                    <span class="text-xs font-bold text-blue-600 dark:text-blue-400 tabular-nums"><span id="val_dependents">0</span>명 (+<span id="amt_dependents">0</span>만)</span>
+                  </div>
+                  <input type="range" id="sl_dependents" min="0" max="8" step="1" value="0" class="w-full">
+                </div>
+              </div>
+
+              <!-- 추가공제 -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-100 dark:border-slate-800">
+                <div>
+                  <div class="flex justify-between text-xs mb-1">
+                    <span class="font-semibold text-slate-600 dark:text-slate-300">경로우대 (만70세+, 100만)</span>
+                    <span class="font-bold text-blue-600 dark:text-blue-400"><span id="val_senior">0</span>명</span>
+                  </div>
+                  <input type="range" id="sl_senior" min="0" max="4" step="1" value="0" class="w-full">
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs mb-1">
+                    <span class="font-semibold text-slate-600 dark:text-slate-300">장애인 (200만/인)</span>
+                    <span class="font-bold text-blue-600 dark:text-blue-400"><span id="val_disabled">0</span>명</span>
+                  </div>
+                  <input type="range" id="sl_disabled" min="0" max="4" step="1" value="0" class="w-full">
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-3 pt-1">
+                <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer bg-slate-50 dark:bg-slate-800 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700">
+                  <input type="checkbox" id="chk_singleParent" class="rounded text-blue-600">
+                  한부모 공제 (+100만원)
+                </label>
+                <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer bg-slate-50 dark:bg-slate-800 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700">
+                  <input type="checkbox" id="chk_woman" class="rounded text-blue-600">
+                  부녀자 공제 (+50만원, 한부모 중복제외)
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2-2. 4대보험료 공제 -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-sm border border-slate-200/80 dark:border-slate-800">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900 dark:text-white">🛡️ 4대보험료 공제 (전액 공제)</h3>
+              </div>
+              <div class="flex items-center gap-2">
+                <label class="flex items-center gap-1.5 text-xs font-semibold cursor-pointer">
+                  <input type="checkbox" id="chk_autoIns" checked class="rounded text-blue-600">
+                  연봉 자동계산
+                </label>
+                <span id="badgeInsDed" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 tabular-nums">0만원</span>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">국민연금 (4.5%, 상한 적용)</span>
+                  <div class="flex items-center gap-1">
+                    <input type="number" id="in_pensionIns" min="0" max="600" step="1" value="270" disabled class="w-16 text-right text-xs font-bold px-1.5 py-1 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 tabular-nums disabled:opacity-60">
+                    <span class="text-xs text-slate-400">만원</span>
+                  </div>
+                </div>
+                <input type="range" id="sl_pensionIns" min="0" max="500" step="1" value="270" disabled class="w-full">
+              </div>
+
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">건강보험 + 장기요양보험 (~4.0%)</span>
+                  <div class="flex items-center gap-1">
+                    <input type="number" id="in_healthIns" min="0" max="1500" step="1" value="230" disabled class="w-16 text-right text-xs font-bold px-1.5 py-1 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 tabular-nums disabled:opacity-60">
+                    <span class="text-xs text-slate-400">만원</span>
+                  </div>
+                </div>
+                <input type="range" id="sl_healthIns" min="0" max="1000" step="1" value="230" disabled class="w-full">
+              </div>
+
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">고용보험 (0.9%)</span>
+                  <div class="flex items-center gap-1">
+                    <input type="number" id="in_empIns" min="0" max="500" step="1" value="52" disabled class="w-16 text-right text-xs font-bold px-1.5 py-1 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 tabular-nums disabled:opacity-60">
+                    <span class="text-xs text-slate-400">만원</span>
+                  </div>
+                </div>
+                <input type="range" id="sl_empIns" min="0" max="300" step="1" value="52" disabled class="w-full">
+              </div>
+            </div>
+          </div>
+
+          <!-- 2-3. 신용카드 등 사용금액 -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-sm border border-slate-200/80 dark:border-slate-800">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">💳 신용카드·체크카드·현금영수증</h3>
+              <span id="badgeCardDed" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 tabular-nums">0만원 공제</span>
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mb-3">
+              최저사용기준(총급여 25% = <strong id="lblCardThreshold" class="text-slate-700 dark:text-slate-200">1,440만원</strong>) 초과분부터 공제 (신용카드부터 우선 차감)
+            </p>
+
+            <!-- 한도 진행률 바 -->
+            <div class="grid grid-cols-2 gap-3 mb-4 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+              <div>
+                <div class="flex justify-between text-[11px] font-semibold mb-1">
+                  <span>기본한도</span>
+                  <span id="lblCardBasicLimit" class="tabular-nums text-blue-600 dark:text-blue-400">0 / 300만</span>
+                </div>
+                <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                  <div id="barCardBasic" class="h-full bg-blue-500 rounded-full transition-all duration-150" style="width: 0%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-[11px] font-semibold mb-1">
+                  <span>추가한도 (시장·교통·문화)</span>
+                  <span id="lblCardAddLimit" class="tabular-nums text-indigo-600 dark:text-indigo-400">0 / 300만</span>
+                </div>
+                <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                  <div id="barCardAdd" class="h-full bg-indigo-500 rounded-full transition-all duration-150" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <!-- 신용카드 -->
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <span class="text-xs font-semibold">신용카드 사용액 <span class="text-slate-400">(15%)</span></span>
+                  <div class="flex items-center gap-1">
+                    <input type="number" id="in_creditCard" min="0" max="15000" step="10" value="1500" class="w-20 text-right text-xs font-bold px-2 py-1 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 tabular-nums">
+                    <span class="text-xs text-slate-400">만원</span>
+                  </div>
+                </div>
+                <input type="range" id="sl_creditCard" min="0" max="6000" step="50" value="1500" class="w-full">
+              </div>
+
+              <!-- 체크카드·현금영수증 -->
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <span class="text-xs font-semibold">체크카드·현금영수증 <span class="text-blue-500">(30%)</span></span>
+                  <div class="flex items-center gap-1">
+                    <input type="number" id="in_debitCard" min="0" max="15000" step="10" value="600" class="w-20 text-right text-xs font-bold px-2 py-1 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 tabular-nums">
+                    <span class="text-xs text-slate-400">만원</span>
+                  </div>
+                </div>
+                <input type="range" id="sl_debitCard" min="0" max="5000" step="50" value="600" class="w-full">
+              </div>
+
+              <!-- 도서·공연·헬스장 -->
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <span class="text-xs font-semibold">도서·공연·영화·헬스장/수영장 <span id="lblCultureRate" class="text-blue-500">(30%, 7천만↓)</span></span>
+                  <div class="flex items-center gap-1">
+                    <input type="number" id="in_cultureCard" min="0" max="2000" step="10" value="100" class="w-20 text-right text-xs font-bold px-2 py-1 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 tabular-nums">
+                    <span class="text-xs text-slate-400">만원</span>
+                  </div>
+                </div>
+                <input type="range" id="sl_cultureCard" min="0" max="1000" step="10" value="100" class="w-full">
+              </div>
+
+              <!-- 전통시장 -->
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <span class="text-xs font-semibold">전통시장 사용액 <span class="text-emerald-500">(40%)</span></span>
+                  <div class="flex items-center gap-1">
+                    <input type="number" id="in_marketCard" min="0" max="2000" step="10" value="50" class="w-20 text-right text-xs font-bold px-2 py-1 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 tabular-nums">
+                    <span class="text-xs text-slate-400">만원</span>
+                  </div>
+                </div>
+                <input type="range" id="sl_marketCard" min="0" max="1000" step="10" value="50" class="w-full">
+              </div>
+
+              <!-- 대중교통 -->
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <span class="text-xs font-semibold">대중교통 사용액 <span class="text-emerald-500">(40%)</span></span>
+                  <div class="flex items-center gap-1">
+                    <input type="number" id="in_transitCard" min="0" max="1000" step="10" value="100" class="w-20 text-right text-xs font-bold px-2 py-1 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 tabular-nums">
+                    <span class="text-xs text-slate-400">만원</span>
+                  </div>
+                </div>
+                <input type="range" id="sl_transitCard" min="0" max="500" step="10" value="100" class="w-full">
+              </div>
+            </div>
+          </div>
+
+          <!-- 2-4. 주택자금·청약 & 기타 소득공제 -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-sm border border-slate-200/80 dark:border-slate-800">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">🏠 주택자금·청약 & 기타 소득공제</h3>
+              <span id="badgeHousingDed" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 tabular-nums">0만원 공제</span>
+            </div>
+
+            <div class="space-y-4">
+              <!-- 주택청약 -->
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <span class="text-xs font-semibold">주택청약종합저축 <span id="lblSubRate" class="text-blue-500">(40%, 7천만↓ 최대 120만)</span></span>
+                  <div class="flex items-center gap-1">
+                    <input type="number" id="in_housingSub" min="0" max="300" step="10" value="120" class="w-20 text-right text-xs font-bold px-2 py-1 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 tabular-nums">
+                    <span class="text-xs text-slate-400">만원</span>
+                  </div>
+                </div>
+                <input type="range" id="sl_housingSub" min="0" max="300" step="10" value="120" class="w-full">
+              </div>
+
+              <!-- 전세자금대출 -->
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <span class="text-xs font-semibold">전세자금대출 원리금상환 <span class="text-slate-400">(40%, 청약합산 400만 한도)</span></span>
+                  <div class="flex items-center gap-1">
+                    <input type="number" id="in_jeonseLoan" min="0" max="1500" step="10" value="0" class="w-20 text-right text-xs font-bold px-2 py-1 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 tabular-nums">
+                    <span class="text-xs text-slate-400">만원</span>
+                  </div>
+                </div>
+                <input type="range" id="sl_jeonseLoan" min="0" max="1200" step="20" value="0" class="w-full">
+              </div>
+
+              <!-- 주택담보대출 이자 -->
+              <div class="pt-2 border-t border-slate-100 dark:border-slate-800">
+                <div class="flex flex-wrap justify-between items-center gap-2 mb-1.5">
+                  <span class="text-xs font-semibold">주택담보대출 이자상환액</span>
+                  <select id="sel_mortgageLimit" class="text-xs font-semibold px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                    <option value="600">한도 600만원 (10년+ 고정/비거치)</option>
+                    <option value="800">한도 800만원 (15년+ 기타)</option>
+                    <option value="1800" selected>한도 1,800만원 (15년+ 고정 또는 비거치)</option>
+                    <option value="2000">한도 2,000만원 (15년+ 고정 & 비거치)</option>
+                  </select>
+                </div>
+                <div class="flex items-center gap-3">
+                  <input type="range" id="sl_mortgage" min="0" max="2000" step="20" value="0" class="w-full">
+                  <div class="flex items-center gap-1 shrink-0">
+                    <input type="number" id="in_mortgage" min="0" max="2500" step="10" value="0" class="w-20 text-right text-xs font-bold px-2 py-1 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 tabular-nums">
+                    <span class="text-xs text-slate-400">만원</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 기타 소득공제 -->
+              <div class="pt-2 border-t border-slate-100 dark:border-slate-800">
+                <div class="flex justify-between items-center mb-1">
+                  <span class="text-xs font-semibold">기타 소득공제 <span class="text-slate-400">(벤처투자·노란우산 등)</span></span>
+                  <div class="flex items-center gap-1">
+                    <input type="number" id="in_otherIncomeDed" min="0" max="3000" step="10" value="0" class="w-20 text-right text-xs font-bold px-2 py-1 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 tabular-nums">
+                    <span class="text-xs text-slate-400">만원</span>
+                  </div>
+                </div>
+                <input type="range" id="sl_otherIncomeDed" min="0" max="1000" step="10" value="0" class="w-full">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== TAB 2: 세액감면 & 세액공제 ==================== -->
+        <div id="tab-credit" class="tab-panel hidden space-y-4">
+
+          <!-- 3-1. 중소기업 감면 & 자녀·결혼 -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-sm border border-slate-200/80 dark:border-slate-800">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">✨ 세액감면 및 자녀·결혼 세액공제</h3>
+              <span id="badgeFamilyCredit" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 tabular-nums">0만원 공제</span>
+            </div>
+
+            <div class="space-y-4">
+              <!-- 중소기업 취업자 감면 -->
+              <div>
+                <label class="text-xs font-semibold block mb-1.5">중소기업 취업자 소득세 감면 (연 200만원 한도)</label>
+                <div class="grid grid-cols-3 gap-2">
+                  <button data-sme="0" class="sme-btn py-2 px-2 rounded-lg text-xs font-bold bg-blue-600 text-white border border-blue-600">해당없음</button>
+                  <button data-sme="0.9" class="sme-btn py-2 px-2 rounded-lg text-xs font-bold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">청년 90%</button>
+                  <button data-sme="0.7" class="sme-btn py-2 px-2 rounded-lg text-xs font-bold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">고령·경단녀 70%</button>
+                </div>
+              </div>
+
+              <!-- 만 8세 이상 자녀 -->
+              <div class="pt-3 border-t border-slate-100 dark:border-slate-800">
+                <div class="flex justify-between items-center mb-1">
+                  <span class="text-xs font-semibold">만 8세 이상 자녀 수 <span class="text-slate-400">(1명 25만 / 2명 55만 / 3명+ 40만씩)</span></span>
+                  <span class="text-xs font-bold text-blue-600 dark:text-blue-400"><span id="val_children">0</span>명</span>
+                </div>
+                <input type="range" id="sl_children" min="0" max="5" step="1" value="0" class="w-full">
+              </div>
+
+              <!-- 출산·입양 & 결혼 -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="text-xs font-semibold block mb-1">당해 출산·입양 공제</label>
+                  <select id="sel_birth" class="w-full text-xs font-semibold px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                    <option value="0">해당없음 (0원)</option>
+                    <option value="30">첫째 출산·입양 (+30만원)</option>
+                    <option value="50">둘째 출산·입양 (+50만원)</option>
+                    <option value="70">셋째 이상 출산·입양 (+70만원)</option>
+                  </select>
+                </div>
+                <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 dark:border-slate-700/80 cursor-pointer">
+                  <div>
+                    <span class="text-xs font-bold block">결혼세액공제</span>
+                    <span class="text-[11px] text-slate-400">혼인신고 시 (+50만원)</span>
+                  </div>
+                  <input type="checkbox" id="chk_marriage" class="w-5 h-5 rounded text-blue-600">
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3-2. 연금계좌 (연금저축 + IRP) -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-sm border border-slate-200/80 dark:border-slate-800">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">🏦 연금계좌 (연금저축 + IRP)</h3>
+              <span id="badgePensionCredit" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 tabular-nums">0만원 공제</span>
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mb-4">
+              합산 900만원 한도 · 현재 공제율: <strong id="lblPensionRate" class="text-blue-600 dark:text-blue-400">국세 12% (지방세 포함 13.2%)</strong>
+            </p>
+
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <span class="text-xs font-semibold">연금저축 납입액 <span class="text-slate-400">(최대 600만원)</span></span>
+                  <div class="flex items-center gap-1">
+                    <input type="number" id="in_pensionSave" min="0" max="600" step="10" value="300" class="w-20 text-right text-xs font-bold px-2 py-1 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 tabular-nums">
+                    <span class="text-xs text-slate-400">만원</span>
+                  </div>
+                </div>
+                <input type="range" id="sl_pensionSave" min="0" max="600" step="10" value="300" class="w-full">
+              </div>
+
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <span class="text-xs font-semibold">IRP 추가 납입액 <span class="text-slate-400">(합산 900만원 한도)</span></span>
+                  <div class="flex items-center gap-1">
+                    <input type="number" id="in_irpSave" min="0" max="900" step="10" value="0" class="w-20 text-right text-xs font-bold px-2 py-1 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 tabular-nums">
+                    <span class="text-xs text-slate-400">만원</span>
+                  </div>
+                </div>
+                <input type="range" id="sl_irpSave" min="0" max="900" step="10" value="0" class="w-full">
+              </div>
+            </div>
+          </div>
+
+          <!-- 3-3. 특별세액공제 (보험료·의료비·교육비·기부금) & 월세 -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-sm border border-slate-200/80 dark:border-slate-800">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">🏥 특별세액공제 & 월세 세액공제</h3>
+              <span id="badgeSpecialCredit" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 tabular-nums">0만원 공제</span>
+            </div>
+            <div id="stdCreditNotice" class="mb-4 px-3 py-2 rounded-lg text-[11px] font-medium bg-amber-50 dark:bg-amber-900/30 text-amber-800 dark:text-amber-200 border border-amber-200/70 dark:border-amber-800">
+              표준세액공제(13만원)와 자동 비교하여 유리한 항목이 적용됩니다.
+            </div>
+
+            <div class="space-y-4">
+              <!-- 보험료 -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <div class="flex justify-between items-center mb-1">
+                    <span class="text-xs font-semibold">보장성 보험료 <span class="text-slate-400">(12%, 100만)</span></span>
+                    <div class="flex items-center gap-1">
+                      <input type="number" id="in_genIns" min="0" max="200" step="5" value="100" class="w-16 text-right text-xs font-bold px-1.5 py-1 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 tabular-nums">
+                      <span class="text-xs text-slate-400">만</span>
+                    </div>
+                  </div>
+                  <input type="range" id="sl_genIns" min="0" max="150" step="5" value="100" class="w-full">
+                </div>
+                <div>
+                  <div class="flex justify-between items-center mb-1">
+                    <span class="text-xs font-semibold">장애인 전용 보험 <span class="text-slate-400">(15%, 100만)</span></span>
+                    <div class="flex items-center gap-1">
+                      <input type="number" id="in_disIns" min="0" max="200" step="5" value="0" class="w-16 text-right text-xs font-bold px-1.5 py-1 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 tabular-nums">
+                      <span class="text-xs text-slate-400">만</span>
+                    </div>
+                  </div>
+                  <input type="range" id="sl_disIns" min="0" max="150" step="5" value="0" class="w-full">
+                </div>
+              </div>
+
+              <!-- 의료비 -->
+              <div class="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-3">
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">
+                  의료비 최저기준: 총급여 3% (<strong id="lblMedThreshold" class="text-slate-700 dark:text-slate-200">173만원</strong>) 초과분부터 공제
+                </div>
+                <div>
+                  <div class="flex justify-between items-center mb-1">
+                    <span class="text-xs font-semibold">일반 의료비 <span class="text-slate-400">(15%, 700만 한도)</span></span>
+                    <div class="flex items-center gap-1">
+                      <input type="number" id="in_medGen" min="0" max="2000" step="10" value="0" class="w-20 text-right text-xs font-bold px-2 py-1 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 tabular-nums">
+                      <span class="text-xs text-slate-400">만원</span>
+                    </div>
+                  </div>
+                  <input type="range" id="sl_medGen" min="0" max="1000" step="10" value="0" class="w-full">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <div class="flex justify-between items-center mb-1">
+                      <span class="text-xs font-semibold">본인·65세+·6세↓·장애인 <span class="text-slate-400">(15%, 무제한)</span></span>
+                      <div class="flex items-center gap-1">
+                        <input type="number" id="in_medSpec" min="0" max="3000" step="10" value="0" class="w-16 text-right text-xs font-bold px-1.5 py-1 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 tabular-nums">
+                        <span class="text-xs text-slate-400">만</span>
+                      </div>
+                    </div>
+                    <input type="range" id="sl_medSpec" min="0" max="1500" step="10" value="0" class="w-full">
+                  </div>
+                  <div>
+                    <div class="flex justify-between items-center mb-1">
+                      <span class="text-xs font-semibold">난임시술비 <span class="text-blue-500">(30%, 무제한)</span></span>
+                      <div class="flex items-center gap-1">
+                        <input type="number" id="in_medInfert" min="0" max="2000" step="10" value="0" class="w-16 text-right text-xs font-bold px-1.5 py-1 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 tabular-nums">
+                        <span class="text-xs text-slate-400">만</span>
+                      </div>
+                    </div>
+                    <input type="range" id="sl_medInfert" min="0" max="1000" step="10" value="0" class="w-full">
+                  </div>
+                </div>
+              </div>
+
+              <!-- 교육비 -->
+              <div class="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div>
+                    <div class="flex justify-between items-center mb-1">
+                      <span class="text-xs font-semibold">본인 교육비 (15%)</span>
+                      <span class="text-xs font-bold tabular-nums"><span id="val_eduSelf">0</span>만</span>
+                    </div>
+                    <input type="range" id="sl_eduSelf" min="0" max="1500" step="10" value="0" class="w-full">
+                  </div>
+                  <div>
+                    <div class="flex justify-between items-center mb-1">
+                      <span class="text-xs font-semibold">초중고/유아 (15%)</span>
+                      <span class="text-xs font-bold tabular-nums"><span id="val_eduK12">0</span>만</span>
+                    </div>
+                    <input type="range" id="sl_eduK12" min="0" max="900" step="10" value="0" class="w-full">
+                  </div>
+                  <div>
+                    <div class="flex justify-between items-center mb-1">
+                      <span class="text-xs font-semibold">대학생 자녀 (15%)</span>
+                      <span class="text-xs font-bold tabular-nums"><span id="val_eduUni">0</span>만</span>
+                    </div>
+                    <input type="range" id="sl_eduUni" min="0" max="1800" step="10" value="0" class="w-full">
+                  </div>
+                </div>
+              </div>
+
+              <!-- 기부금 -->
+              <div class="pt-3 border-t border-slate-100 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <div class="flex justify-between items-center mb-1">
+                    <span class="text-xs font-semibold">고향사랑기부금 <span class="text-emerald-500">(10만 전액)</span></span>
+                    <div class="flex items-center gap-1">
+                      <input type="number" id="in_donHometown" min="0" max="500" step="5" value="10" class="w-16 text-right text-xs font-bold px-1.5 py-1 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 tabular-nums">
+                      <span class="text-xs text-slate-400">만</span>
+                    </div>
+                  </div>
+                  <input type="range" id="sl_donHometown" min="0" max="500" step="5" value="10" class="w-full">
+                </div>
+                <div>
+                  <div class="flex justify-between items-center mb-1">
+                    <span class="text-xs font-semibold">지정·법정 기부금 <span class="text-slate-400">(15%/30%)</span></span>
+                    <div class="flex items-center gap-1">
+                      <input type="number" id="in_donGeneral" min="0" max="3000" step="10" value="0" class="w-16 text-right text-xs font-bold px-1.5 py-1 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 tabular-nums">
+                      <span class="text-xs text-slate-400">만</span>
+                    </div>
+                  </div>
+                  <input type="range" id="sl_donGeneral" min="0" max="2000" step="10" value="0" class="w-full">
+                </div>
+              </div>
+
+              <!-- 월세 세액공제 -->
+              <div class="pt-3 border-t border-slate-100 dark:border-slate-800">
+                <div class="flex justify-between items-center mb-1">
+                  <span class="text-xs font-semibold">연간 월세액 <span id="lblRentRate" class="text-blue-500">(15%, 8천만↓ 한도 1,000만)</span></span>
+                  <div class="flex items-center gap-1">
+                    <input type="number" id="in_rent" min="0" max="1200" step="10" value="0" class="w-20 text-right text-xs font-bold px-2 py-1 rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 tabular-nums">
+                    <span class="text-xs text-slate-400">만원</span>
+                  </div>
+                </div>
+                <input type="range" id="sl_rent" min="0" max="1200" step="10" value="0" class="w-full">
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 우측: Sticky 실시간 요약 대시보드 (5/12) -->
+      <aside class="lg:col-span-5 lg:sticky lg:top-20 space-y-4">
+
+        <!-- 최종 결과 대형 카드 -->
+        <div id="resultCard" class="rounded-2xl p-6 shadow-md border transition-colors duration-200 bg-gradient-to-br from-blue-600 to-indigo-700 text-white border-blue-500">
+          <div class="flex items-center justify-between mb-1">
+            <span id="resLabel" class="text-xs font-bold uppercase tracking-wider opacity-90">최종 예상 환급액 (지방세 포함)</span>
+            <span id="resBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-sm">환급 🎉</span>
+          </div>
+          <div id="resMainAmount" class="text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums my-2">
+            +0원
+          </div>
+          <div class="grid grid-cols-2 gap-3 pt-3 mt-3 border-t border-white/20 text-xs">
+            <div>
+              <span class="opacity-80 block">현재 한계세율 구간</span>
+              <strong id="resMarginal" class="text-sm font-bold tabular-nums">15% (지방세 16.5%)</strong>
+            </div>
+            <div class="text-right">
+              <span class="opacity-80 block">총급여 대비 실효세율</span>
+              <strong id="resEffective" class="text-sm font-bold tabular-nums">0.00%</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- 세금 계산 워터폴 요약 카드 -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-sm border border-slate-200/80 dark:border-slate-800">
+          <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">실시간 세액 산출 흐름</h3>
+          <div class="space-y-2.5 text-sm">
+            <div class="flex justify-between items-center">
+              <span class="text-slate-500 dark:text-slate-400">총급여액</span>
+              <span id="wf_totalSalary" class="font-bold tabular-nums">0원</span>
+            </div>
+            <div class="flex justify-between items-center text-xs">
+              <span class="text-slate-400 pl-2">└ 근로소득공제</span>
+              <span id="wf_earnedDed" class="text-emerald-600 dark:text-emerald-400 font-semibold tabular-nums">-0원</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-slate-600 dark:text-slate-300 font-medium">근로소득금액</span>
+              <span id="wf_earnedIncome" class="font-bold tabular-nums">0원</span>
+            </div>
+            <div class="flex justify-between items-center text-xs">
+              <span class="text-slate-400 pl-2">└ 소득공제 합계</span>
+              <span id="wf_incomeDed" class="text-emerald-600 dark:text-emerald-400 font-semibold tabular-nums">-0원</span>
+            </div>
+            <div class="flex justify-between items-center py-2 border-y border-slate-100 dark:border-slate-800">
+              <span class="font-bold text-blue-600 dark:text-blue-400">과세표준</span>
+              <span id="wf_taxBase" class="font-extrabold text-blue-600 dark:text-blue-400 tabular-nums">0원</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-slate-600 dark:text-slate-300">산출세액 (누진세율)</span>
+              <span id="wf_calcTax" class="font-bold tabular-nums">0원</span>
+            </div>
+            <div class="flex justify-between items-center text-xs">
+              <span class="text-slate-400 pl-2">└ 세액감면·세액공제</span>
+              <span id="wf_taxCredit" class="text-indigo-600 dark:text-indigo-400 font-semibold tabular-nums">-0원</span>
+            </div>
+            <div class="flex justify-between items-center pt-1">
+              <span class="font-bold text-slate-800 dark:text-slate-100">총 결정세액 (지방세 10% 포함)</span>
+              <span id="wf_finalTax" class="font-extrabold tabular-nums">0원</span>
+            </div>
+            <div class="flex justify-between items-center text-xs text-slate-500 dark:text-slate-400">
+              <span>기납부세액 (미리 낸 세금)</span>
+              <span id="wf_prepaid" class="font-semibold tabular-nums">0원</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 맞춤형 절세 진단 팁 카드 -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-sm border border-slate-200/80 dark:border-slate-800">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-1.5">
+            <span>💡</span> 맞춤형 절세 진단 팁
+          </h3>
+          <ul id="tipsList" class="space-y-2.5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            <!-- JS로 동적 생성 -->
+          </ul>
+        </div>
+
+      </aside>
+    </div>
+
+    <!-- 하단 상세 분석 대시보드 -->
+    <section class="mt-8 bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-800 overflow-hidden">
+      <div class="border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 flex gap-4 overflow-x-auto">
+        <button data-atab="atab-brackets" class="a-tab py-3.5 text-xs sm:text-sm font-bold border-b-2 border-blue-600 text-blue-600 dark:text-blue-400 whitespace-nowrap">
+          📊 8단계 누진세율 구간별 분석
+        </button>
+        <button data-atab="atab-sim" class="a-tab py-3.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 whitespace-nowrap">
+          📈 연봉별 실효세율·결정세액 추이
+        </button>
+        <button data-atab="atab-receipt" class="a-tab py-3.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 whitespace-nowrap">
+          🧾 원천징수영수증 요약표
+        </button>
+      </div>
+
+      <!-- 분석 탭 1: 8단계 누진세율 구간별 표 & 막대 -->
+      <div id="atab-brackets" class="a-panel p-5 sm:p-6">
+        <div class="flex flex-wrap justify-between items-end mb-4 gap-2">
+          <div>
+            <h3 class="text-base font-bold">8단계 종합소득세 누진세율 구간별 세액 분석</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">내 과세표준이 각 세율 구간에 어떻게 배정되어 산출세액이 계산되는지 투명하게 보여줍니다.</p>
+          </div>
+          <div class="text-xs font-bold text-blue-600 dark:text-blue-400 tabular-nums">
+            총 과세표준: <span id="tblTotalBase">0원</span> → 산출세액: <span id="tblTotalCalc">0원</span>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 text-xs">
+                <th class="py-2.5 pr-3">과세표준 구간</th>
+                <th class="py-2.5 px-2 text-center">세율</th>
+                <th class="py-2.5 px-2 w-1/3">내 과세표준 채움 현황</th>
+                <th class="py-2.5 px-2 text-right">구간 적용 금액</th>
+                <th class="py-2.5 pl-2 text-right">구간 산출세액</th>
+              </tr>
+            </thead>
+            <tbody id="bracketTableBody" class="divide-y divide-slate-100 dark:divide-slate-800 tabular-nums">
+              <!-- JS 동적 렌더링 -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 분석 탭 2: 연봉별 세금 & 실효세율 추이 차트 (SVG) -->
+      <div id="atab-sim" class="a-panel hidden p-5 sm:p-6">
+        <div class="mb-4">
+          <h3 class="text-base font-bold">연봉 변화에 따른 결정세액 & 실효세율 시뮬레이션</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">현재 입력한 공제 조건(비과세·인적·카드·연금 등)을 유지한 채 연봉이 3,000만원 ~ 2억원으로 변할 때의 추이입니다.</p>
+        </div>
+        <div id="simChartContainer" class="w-full overflow-x-auto">
+          <!-- 순수 SVG 차트 동적 렌더링 -->
+        </div>
+      </div>
+
+      <!-- 분석 탭 3: 원천징수영수증 요약표 -->
+      <div id="atab-receipt" class="a-panel hidden p-5 sm:p-6">
+        <div class="flex justify-between items-center mb-4">
+          <div>
+            <h3 class="text-base font-bold">근로소득 원천징수영수증 정산 요약표</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">모든 중간 공제 내역과 세액 산출 결과를 한눈에 확인하세요.</p>
+          </div>
+        </div>
+        <div id="receiptGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm tabular-nums">
+          <!-- JS 동적 렌더링 -->
+        </div>
+      </div>
+    </section>
+  
+    <section class="mt-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+      <h2 class="text-sm font-extrabold text-slate-800 dark:text-slate-100 mb-3">함께 쓰면 좋은 재테크베이비 초정밀 시뮬레이터 & 계산기</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+        <a href="../salary-net-2026/" class="block p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white mb-1">2026 연봉 실수령액 계산기</div>
+          <div class="text-slate-500 dark:text-slate-400">4대보험·근로소득세 월 실수령액</div>
+        </a>
+        <a href="../sim-us-tax-isa/" class="block p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white mb-1">미국주식 양도세·ISA 절세 시뮬레이터</div>
+          <div class="text-slate-500 dark:text-slate-400">250만원 공제·연금저축 세액공제 통합</div>
+        </a>
+        <a href="../sim-home-buy/" class="block p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white mb-1">내집마련·스트레스DSR 3단계 시뮬레이터</div>
+          <div class="text-slate-500 dark:text-slate-400">대출 한도·취득세·월 상환액 정밀 진단</div>
+        </a>
+        <a href="../sim-fire-retirement/" class="block p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 transition-colors">
+          <div class="font-bold text-slate-900 dark:text-white mb-1">파이어족·은퇴자산 초정밀 시뮬레이터</div>
+          <div class="text-slate-500 dark:text-slate-400">4% 룰 은퇴 시점·국민연금·물가 반영</div>
+        </a>
+      </div>
+      <p class="mt-4 text-[11px] text-slate-400">※ 본 시뮬레이터는 2026년 귀속 세법 기준 추정치이며, 투자·세무 자문이 아닌 단순 참고용입니다. 실제 확정 세액은 국세청 홈택스 간소화 서비스를 확인하세요.</p>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. 상태 관리 및 유틸리티
+    // =========================================================================
+    const MAN = 10000;
+
+    // 8단계 종합소득세 누진세율표 (단위: 원)
+    const TAX_BRACKETS = [
+      { min: 0,           max: 14000000,   rate: 0.06, ded: 0,        label: '1,400만원 이하' },
+      { min: 14000000,    max: 50000000,   rate: 0.15, ded: 1260000,  label: '1,400만 ~ 5,000만원' },
+      { min: 50000000,    max: 88000000,   rate: 0.24, ded: 5760000,  label: '5,000만 ~ 8,800만원' },
+      { min: 88000000,    max: 150000000,  rate: 0.35, ded: 15440000, label: '8,800만 ~ 1.5억원' },
+      { min: 150000000,   max: 300000000,  rate: 0.38, ded: 19940000, label: '1.5억 ~ 3억원' },
+      { min: 300000000,   max: 500000000,  rate: 0.40, ded: 25940000, label: '3억 ~ 5억원' },
+      { min: 500000000,   max: 1000000000, rate: 0.42, ded: 35940000, label: '5억 ~ 10억원' },
+      { min: 1000000000,  max: Infinity,   rate: 0.45, ded: 65940000, label: '10억원 초과' }
+    ];
+
+    // 전역 입력 상태 (금액은 모두 '만원' 단위)
+    const state = {
+      salary: 6000,
+      nontax: 240,
+      withholdRatio: 1.0,
+      autoPrepaid: true,
+      prepaid: 400,
+
+      // 인적공제
+      spouse: false,
+      dependents: 0,
+      senior: 0,
+      disabled: 0,
+      singleParent: false,
+      woman: false,
+
+      // 4대보험
+      autoIns: true,
+      pensionIns: 270,
+      healthIns: 230,
+      empIns: 52,
+
+      // 카드
+      creditCard: 1500,
+      debitCard: 600,
+      cultureCard: 100,
+      marketCard: 50,
+      transitCard: 100,
+
+      // 주택 및 기타
+      housingSub: 120,
+      jeonseLoan: 0,
+      mortgageLimit: 1800,
+      mortgage: 0,
+      otherIncomeDed: 0,
+
+      // 세액감면 & 공제
+      smeRate: 0,
+      children: 0,
+      birth: 0,
+      marriage: false,
+      pensionSave: 300,
+      irpSave: 0,
+      genIns: 100,
+      disIns: 0,
+      medGen: 0,
+      medSpec: 0,
+      medInfert: 0,
+      eduSelf: 0,
+      eduK12: 0,
+      eduUni: 0,
+      donHometown: 10,
+      donGeneral: 0,
+      rent: 0
+    };
+
+    // 숫자 포맷팅 (원 단위)
+    const fmtWon = (val) => {
+      const rounded = Math.round(val);
+      return rounded.toLocaleString('ko-KR') + '원';
+    };
+
+    // 만원 단위 포맷팅
+    const fmtMan = (valWon) => {
+      const man = Math.round(valWon / MAN);
+      return man.toLocaleString('ko-KR') + '만원';
+    };
+
+    // =========================================================================
+    // 2. 핵심 세법 계산 엔진 (순수 함수로 분리하여 시뮬레이션 차트에서도 재사용)
+    // =========================================================================
+    function calculateTax(s) {
+      const salaryWon = s.salary * MAN;
+      const nontaxWon = Math.min(salaryWon, s.nontax * MAN);
+      const totalSalary = Math.max(0, salaryWon - nontaxWon);
+
+      // 1) 근로소득공제 (상한 2,000만원)
+      let earnedDed = 0;
+      if (totalSalary <= 5000000) {
+        earnedDed = totalSalary * 0.7;
+      } else if (totalSalary <= 15000000) {
+        earnedDed = 3500000 + (totalSalary - 5000000) * 0.4;
+      } else if (totalSalary <= 45000000) {
+        earnedDed = 7500000 + (totalSalary - 15000000) * 0.15;
+      } else if (totalSalary <= 100000000) {
+        earnedDed = 12000000 + (totalSalary - 45000000) * 0.05;
+      } else {
+        earnedDed = Math.min(20000000, 14750000 + (totalSalary - 100000000) * 0.02);
+      }
+      const earnedIncome = Math.max(0, totalSalary - earnedDed);
+
+      // 2) 인적공제
+      const basicPeople = 1 + (s.spouse ? 1 : 0) + s.dependents;
+      const basicPersonalDed = basicPeople * 1500000;
+      const addSeniorDed = s.senior * 1000000;
+      const addDisabledDed = s.disabled * 2000000;
+      // 한부모(100만)와 부녀자(50만)는 중복 불가 -> 한부모 우선
+      const addParentWomanDed = s.singleParent ? 1000000 : (s.woman ? 500000 : 0);
+      const personalDedTotal = basicPersonalDed + addSeniorDed + addDisabledDed + addParentWomanDed;
+
+      // 3) 4대보험료 공제
+      let pensionInsWon, healthInsWon, empInsWon;
+      if (s.autoIns) {
+        // 국민연금: 기준소득월액 상한 약 617만원 기준 연 4.5% (상한 약 333만원)
+        pensionInsWon = Math.min(3331800, Math.round(totalSalary * 0.045));
+        // 건강보험(3.545%) + 장기요양(건보의 12.95%) ≈ 4.004%
+        healthInsWon = Math.round(totalSalary * 0.04004);
+        // 고용보험 0.9%
+        empInsWon = Math.round(totalSalary * 0.009);
+      } else {
+        pensionInsWon = s.pensionIns * MAN;
+        healthInsWon = s.healthIns * MAN;
+        empInsWon = s.empIns * MAN;
+      }
+      const insuranceDedTotal = pensionInsWon + healthInsWon + empInsWon;
+
+      // 4) 신용카드 등 사용금액 소득공제 (최저사용기준 25% 공제율 낮은 순 차감)
+      const cardThreshold = totalSalary * 0.25;
+      const isUnder70M = totalSalary <= 70000000;
+
+      const cCredit = s.creditCard * MAN;
+      const cDebit = s.debitCard * MAN;
+      const cCulture = isUnder70M ? s.cultureCard * MAN : 0;
+      const cMarket = s.marketCard * MAN;
+      const cTransit = s.transitCard * MAN;
+      const totalCardSpend = cCredit + cDebit + (s.cultureCard * MAN) + cMarket + cTransit;
+
+      let remThresh = cardThreshold;
+      const deductThresh = (amt) => {
+        if (remThresh <= 0) return amt;
+        if (amt <= remThresh) {
+          remThresh -= amt;
+          return 0;
+        } else {
+          const left = amt - remThresh;
+          remThresh = 0;
+          return left;
+        }
+      };
+
+      // 공제율 낮은 순서대로 25% 문턱 차감
+      const exCredit = deductThresh(cCredit);
+      const exDebit = deductThresh(cDebit);
+      const exCulture = deductThresh(cCulture);
+      const exMarket = deductThresh(cMarket);
+      const exTransit = deductThresh(cTransit);
+
+      const rawBasicCard = exCredit * 0.15 + exDebit * 0.30;
+      const rawAddCard = exCulture * 0.30 + exMarket * 0.40 + exTransit * 0.40;
+
+      const basicLimit = isUnder70M ? 3000000 : 2500000;
+      const addLimit = isUnder70M ? 3000000 : 2000000;
+
+      // 기본한도 먼저 채우고, 추가공제 항목은 기본한도 여유분 + 추가한도 활용
+      const basicUsed = Math.min(basicLimit, rawBasicCard + rawAddCard);
+      const overflowForAdd = Math.max(0, (rawBasicCard + rawAddCard) - basicLimit);
+      // 추가한도는 추가공제 항목(전통시장·대중교통·도서공연)의 공제액 범위 내에서만 인정
+      const addUsed = Math.min(addLimit, Math.min(rawAddCard, overflowForAdd));
+      const cardDedTotal = basicUsed + addUsed;
+
+      // 5) 주택자금·청약 & 기타 소득공제
+      const subDed = isUnder70M ? Math.min(1200000, Math.min(3000000, s.housingSub * MAN) * 0.4) : 0;
+      const jeonseDedRaw = (s.jeonseLoan * MAN) * 0.4;
+      const subAndJeonseDed = Math.min(4000000, subDed + jeonseDedRaw);
+      const mortgageDed = Math.min(s.mortgageLimit * MAN, s.mortgage * MAN);
+      const otherIncomeDedWon = s.otherIncomeDed * MAN;
+      const housingAndOtherDed = subAndJeonseDed + mortgageDed + otherIncomeDedWon;
+
+      // 소득공제 합계 & 과세표준
+      const totalIncomeDed = personalDedTotal + insuranceDedTotal + cardDedTotal + housingAndOtherDed;
+      const taxBase = Math.max(0, earnedIncome - totalIncomeDed);
+
+      // 6) 8단계 누진세율 산출세액 및 구간별 분해
+      let calcTax = 0;
+      let marginalRate = 0.06;
+      let currentBracketIdx = 0;
+      const bracketBreakdown = TAX_BRACKETS.map((b, idx) => {
+        const width = b.max === Infinity ? Infinity : (b.max - b.min);
+        let inBracket = 0;
+        if (taxBase > b.min) {
+          inBracket = b.max === Infinity ? (taxBase - b.min) : Math.min(width, taxBase - b.min);
+          marginalRate = b.rate;
+          currentBracketIdx = idx;
+        }
+        const taxInBracket = inBracket * b.rate;
+        calcTax += taxInBracket;
+        return {
+          ...b,
+          inBracket,
+          taxInBracket,
+          fillPct: width === Infinity ? (inBracket > 0 ? 100 : 0) : Math.min(100, (inBracket / width) * 100)
+        };
+      });
+
+      // 7) 세액감면 (중소기업 취업자)
+      const smeReduction = s.smeRate > 0 ? Math.min(2000000, calcTax * s.smeRate) : 0;
+
+      // 8) 근로소득세액공제
+      let earnedTaxCreditRaw = calcTax <= 1300000
+        ? calcTax * 0.55
+        : 715000 + (calcTax - 1300000) * 0.30;
+
+      let earnedTaxCreditCap = 740000;
+      if (totalSalary <= 33000000) {
+        earnedTaxCreditCap = 740000;
+      } else if (totalSalary <= 70000000) {
+        earnedTaxCreditCap = Math.max(660000, 740000 - (totalSalary - 33000000) * 0.008);
+      } else if (totalSalary <= 120000000) {
+        earnedTaxCreditCap = Math.max(500000, 660000 - (totalSalary - 70000000) * 0.5);
+      } else {
+        earnedTaxCreditCap = Math.max(200000, 500000 - (totalSalary - 120000000) * 0.5);
+      }
+      const earnedTaxCredit = Math.min(earnedTaxCreditRaw, earnedTaxCreditCap);
+
+      // 9) 자녀·출산·결혼 세액공제
+      let childCredit = 0;
+      if (s.children === 1) childCredit = 250000;
+      else if (s.children === 2) childCredit = 550000;
+      else if (s.children >= 3) childCredit = 550000 + (s.children - 2) * 400000;
+      const birthCredit = s.birth * MAN;
+      const marriageCredit = s.marriage ? 500000 : 0;
+      const familyCreditTotal = childCredit + birthCredit + marriageCredit;
+
+      // 10) 연금계좌 세액공제
+      const pensionRate = totalSalary <= 55000000 ? 0.15 : 0.12;
+      const pSaveValid = Math.min(6000000, s.pensionSave * MAN);
+      const pTotalValid = Math.min(9000000, pSaveValid + s.irpSave * MAN);
+      const pensionCredit = pTotalValid * pensionRate;
+
+      // 11) 특별세액공제 (보험료 + 의료비 + 교육비 + 기부금) & 월세
+      const insCredit = Math.min(1000000, s.genIns * MAN) * 0.12 + Math.min(1000000, s.disIns * MAN) * 0.15;
+
+      // 의료비: 총급여 3% 초과분 (일반 -> 본인/65+ -> 난임 순으로 3% 차감하여 유리하게 계산)
+      const medThreshold = totalSalary * 0.03;
+      let remMedThresh = medThreshold;
+      const cutMed = (amt) => {
+        if (remMedThresh <= 0) return amt;
+        if (amt <= remMedThresh) { remMedThresh -= amt; return 0; }
+        const left = amt - remMedThresh; remMedThresh = 0; return left;
+      };
+      const exMedGen = Math.min(7000000, cutMed(s.medGen * MAN));
+      const exMedSpec = cutMed(s.medSpec * MAN);
+      const exMedInfert = cutMed(s.medInfert * MAN);
+      const medCredit = (exMedGen + exMedSpec) * 0.15 + exMedInfert * 0.30;
+
+      // 교육비
+      const eduCredit = (s.eduSelf * MAN + s.eduK12 * MAN + s.eduUni * MAN) * 0.15;
+
+      // 기부금
+      const donHomeWon = Math.min(5000000, s.donHometown * MAN);
+      const donHomeCredit = donHomeWon <= 100000
+        ? donHomeWon * (100 / 110)
+        : 100000 * (100 / 110) + (donHomeWon - 100000) * 0.15;
+
+      const donGenWon = s.donGeneral * MAN;
+      const donGenCredit = donGenWon <= 10000000
+        ? donGenWon * 0.15
+        : 10000000 * 0.15 + (donGenWon - 10000000) * 0.30;
+      const donationCredit = donHomeCredit + donGenCredit;
+
+      // 월세 세액공제
+      let rentCredit = 0;
+      let rentRate = 0;
+      if (totalSalary <= 80000000) {
+        rentRate = totalSalary <= 55000000 ? 0.17 : 0.15;
+        rentCredit = Math.min(10000000, s.rent * MAN) * rentRate;
+      }
+
+      // 표준세액공제(13만원) vs 특별세액공제(보험+의료+교육+월세) 비교
+      const specialComparable = insCredit + medCredit + eduCredit + rentCredit;
+      const useStandardCredit = specialComparable < 130000;
+      const appliedSpecialCredit = (useStandardCredit ? 130000 : specialComparable) + donationCredit;
+
+      // 세액감면 + 세액공제 합계
+      const totalTaxCredit = earnedTaxCredit + familyCreditTotal + pensionCredit + appliedSpecialCredit;
+      const nationalTax = Math.max(0, Math.floor(calcTax - smeReduction - totalTaxCredit));
+      const localTax = Math.floor(nationalTax * 0.1);
+      const finalTax = nationalTax + localTax;
+
+      // 기납부세액 자동 추정 (간이세액표 근사: 표준공제 기준 산출세액 * 원천징수비율)
+      let prepaidWon;
+      if (s.autoPrepaid) {
+        // 간이세액 근사: 인적공제 + 4대보험 + 표준공제 기반 예상 결정세액의 105% 수준을 100% 원천징수로 근사
+        const approxBase = Math.max(0, earnedIncome - personalDedTotal - insuranceDedTotal - 1500000);
+        let approxCalc = 0;
+        for (const b of TAX_BRACKETS) {
+          if (approxBase > b.min) {
+            approxCalc = approxBase * b.rate - b.ded;
+          }
+        }
+        const approxNat = Math.max(0, approxCalc - earnedTaxCredit - 130000);
+        prepaidWon = Math.round(approxNat * 1.1 * s.withholdRatio);
+      } else {
+        prepaidWon = s.prepaid * MAN;
+      }
+
+      const balance = finalTax - prepaidWon; // 음수면 환급, 양수면 추가납부
+      const effectiveRate = totalSalary > 0 ? (finalTax / totalSalary) * 100 : 0;
+
+      return {
+        salaryWon, nontaxWon, totalSalary, earnedDed, earnedIncome,
+        personalDedTotal, insuranceDedTotal, pensionInsWon, healthInsWon, empInsWon,
+        cardThreshold, totalCardSpend, basicUsed, basicLimit, addUsed, addLimit, cardDedTotal,
+        housingAndOtherDed, totalIncomeDed, taxBase,
+        calcTax, marginalRate, currentBracketIdx, bracketBreakdown,
+        smeReduction, earnedTaxCredit, familyCreditTotal, pensionCredit, pensionRate, pTotalValid,
+        insCredit, medThreshold, medCredit, eduCredit, donationCredit, rentCredit, rentRate,
+        useStandardCredit, appliedSpecialCredit, totalTaxCredit,
+        nationalTax, localTax, finalTax, prepaidWon, balance, effectiveRate
+      };
+    }
+
+    // =========================================================================
+    // 3. UI 업데이트 및 렌더링
+    // =========================================================================
+    function renderAll() {
+      const r = calculateTax(state);
+
+      // 상단 뱃지 & 자동입력 필드 동기화
+      document.getElementById('badgeTotalSalary').textContent = `총급여 ${fmtMan(r.totalSalary)}`;
+      if (state.autoPrepaid) {
+        const pMan = Math.round(r.prepaidWon / MAN);
+        document.getElementById('sl_prepaid').value = Math.min(5000, pMan);
+        document.getElementById('in_prepaid').value = pMan;
+      }
+      if (state.autoIns) {
+        const penMan = Math.round(r.pensionInsWon / MAN);
+        const hltMan = Math.round(r.healthInsWon / MAN);
+        const empMan = Math.round(r.empInsWon / MAN);
+        document.getElementById('sl_pensionIns').value = Math.min(500, penMan);
+        document.getElementById('in_pensionIns').value = penMan;
+        document.getElementById('sl_healthIns').value = Math.min(1000, hltMan);
+        document.getElementById('in_healthIns').value = hltMan;
+        document.getElementById('sl_empIns').value = Math.min(300, empMan);
+        document.getElementById('in_empIns').value = empMan;
+      }
+
+      // 소득공제 섹션 뱃지
+      document.getElementById('badgePersonalDed').textContent = `${fmtMan(r.personalDedTotal)} 공제`;
+      document.getElementById('val_dependents').textContent = state.dependents;
+      document.getElementById('amt_dependents').textContent = (state.dependents * 150).toLocaleString();
+      document.getElementById('val_senior').textContent = state.senior;
+      document.getElementById('val_disabled').textContent = state.disabled;
+
+      document.getElementById('badgeInsDed').textContent = `${fmtMan(r.insuranceDedTotal)}`;
+
+      // 카드 섹션
+      document.getElementById('badgeCardDed').textContent = `${fmtMan(r.cardDedTotal)} 공제`;
+      document.getElementById('lblCardThreshold').textContent = fmtMan(r.cardThreshold);
+      document.getElementById('lblCardBasicLimit').textContent = `${fmtMan(r.basicUsed)} / ${fmtMan(r.basicLimit)}`;
+      document.getElementById('barCardBasic').style.width = `${Math.min(100, (r.basicUsed / r.basicLimit) * 100)}%`;
+      document.getElementById('lblCardAddLimit').textContent = `${fmtMan(r.addUsed)} / ${fmtMan(r.addLimit)}`;
+      document.getElementById('barCardAdd').style.width = `${Math.min(100, (r.addUsed / r.addLimit) * 100)}%`;
+      document.getElementById('lblCultureRate').textContent = r.totalSalary <= 70000000 ? '(30%, 적용중)' : '(7천만 초과 미적용)';
+      document.getElementById('lblSubRate').textContent = r.totalSalary <= 70000000 ? '(40%, 최대 120만)' : '(7천만 초과 미적용)';
+
+      document.getElementById('badgeHousingDed').textContent = `${fmtMan(r.housingAndOtherDed)} 공제`;
+
+      // 세액공제 섹션 뱃지
+      document.getElementById('badgeFamilyCredit').textContent = `${fmtMan(r.smeReduction + r.familyCreditTotal)} 공제`;
+      document.getElementById('val_children').textContent = state.children;
+      document.getElementById('badgePensionCredit').textContent = `${fmtMan(r.pensionCredit)} 공제`;
+      document.getElementById('lblPensionRate').textContent = r.pensionRate === 0.15
+        ? '국세 15% (지방세 포함 16.5%)'
+        : '국세 12% (지방세 포함 13.2%)';
+
+      document.getElementById('badgeSpecialCredit').textContent = `${fmtMan(r.appliedSpecialCredit)} 공제`;
+      document.getElementById('lblMedThreshold').textContent = fmtMan(r.medThreshold);
+      document.getElementById('val_eduSelf').textContent = state.eduSelf;
+      document.getElementById('val_eduK12').textContent = state.eduK12;
+      document.getElementById('val_eduUni').textContent = state.eduUni;
+      document.getElementById('lblRentRate').textContent = r.totalSalary <= 80000000
+        ? `(${Math.round(r.rentRate * 100)}%, 한도 1,000만)`
+        : '(8천만 초과 미적용)';
+
+      const stdNotice = document.getElementById('stdCreditNotice');
+      if (r.useStandardCredit) {
+        stdNotice.textContent = '✓ 현재 특별세액공제 합계가 13만원 미만이어서 표준세액공제(13만원)가 자동 적용되었습니다.';
+      } else {
+        stdNotice.textContent = '✓ 특별세액공제(보험·의료·교육·월세)가 표준세액공제(13만원)보다 커서 유리하게 적용되었습니다.';
+      }
+
+      // 우측 대형 결과 카드 & 모바일 요약바
+      const isRefund = r.balance <= 0;
+      const absBal = Math.abs(r.balance);
+      const formattedBal = (isRefund ? '+' : '-') + fmtWon(absBal);
+
+      const resCard = document.getElementById('resultCard');
+      if (isRefund) {
+        resCard.className = 'rounded-2xl p-6 shadow-md border transition-colors duration-200 bg-gradient-to-br from-blue-600 to-indigo-700 text-white border-blue-500';
+        document.getElementById('resLabel').textContent = '최종 예상 환급액 (지방세 포함)';
+        document.getElementById('resBadge').textContent = '환급 예상 🎉';
+        document.getElementById('mobileResultLabel').textContent = '예상 환급액';
+        document.getElementById('mobileResultAmount').className = 'text-lg font-extrabold tabular-nums text-blue-600 dark:text-blue-400';
+      } else {
+        resCard.className = 'rounded-2xl p-6 shadow-md border transition-colors duration-200 bg-gradient-to-br from-rose-600 to-orange-600 text-white border-rose-500';
+        document.getElementById('resLabel').textContent = '최종 추가납부 예상액 (지방세 포함)';
+        document.getElementById('resBadge').textContent = '추가납부 ⚠️';
+        document.getElementById('mobileResultLabel').textContent = '추가납부 예상';
+        document.getElementById('mobileResultAmount').className = 'text-lg font-extrabold tabular-nums text-rose-600 dark:text-rose-400';
+      }
+
+      document.getElementById('resMainAmount').textContent = formattedBal;
+      document.getElementById('mobileResultAmount').textContent = formattedBal;
+
+      const margPct = Math.round(r.marginalRate * 100);
+      const margLocalPct = (r.marginalRate * 110).toFixed(1);
+      document.getElementById('resMarginal').textContent = `${margPct}% (지방세 ${margLocalPct}%)`;
+      document.getElementById('mobileMarginalRate').textContent = `${margPct}%`;
+      document.getElementById('resEffective').textContent = `${r.effectiveRate.toFixed(2)}%`;
+      document.getElementById('mobileEffectiveRate').textContent = `${r.effectiveRate.toFixed(1)}%`;
+
+      // 워터폴 요약
+      document.getElementById('wf_totalSalary').textContent = fmtWon(r.totalSalary);
+      document.getElementById('wf_earnedDed').textContent = `-${fmtWon(r.earnedDed)}`;
+      document.getElementById('wf_earnedIncome').textContent = fmtWon(r.earnedIncome);
+      document.getElementById('wf_incomeDed').textContent = `-${fmtWon(r.totalIncomeDed)}`;
+      document.getElementById('wf_taxBase').textContent = fmtWon(r.taxBase);
+      document.getElementById('wf_calcTax').textContent = fmtWon(r.calcTax);
+      document.getElementById('wf_taxCredit').textContent = `-${fmtWon(r.smeReduction + r.totalTaxCredit)}`;
+      document.getElementById('wf_finalTax').textContent = fmtWon(r.finalTax);
+      document.getElementById('wf_prepaid').textContent = fmtWon(r.prepaidWon);
+
+      // 맞춤형 절세 팁 생성
+      renderTips(r);
+
+      // 하단 분석 탭 렌더링
+      renderBracketTable(r);
+      renderSimChart();
+      renderReceipt(r);
+    }
+
+    function renderTips(r) {
+      const tips = [];
+
+      // 1) 카드 25% 문턱 팁
+      if (r.totalCardSpend < r.cardThreshold) {
+        const diff = r.cardThreshold - r.totalCardSpend;
+        tips.push(`💳 카드 총 사용액이 최저기준(25%)에 <strong>${fmtMan(diff)}</strong> 부족합니다. 문턱까지는 혜택 좋은 신용카드를, 초과분부터는 체크카드·현금영수증(30%)을 쓰세요.`);
+      } else if (r.basicUsed < r.basicLimit) {
+        const rem = r.basicLimit - r.basicUsed;
+        tips.push(`💳 신용카드 기본한도가 <strong>${fmtMan(rem)}</strong> 남았습니다. 체크카드나 전통시장·대중교통 사용 시 한계세율(${(r.marginalRate * 110).toFixed(1)}%)만큼 절세됩니다.`);
+      } else {
+        tips.push(`💳 카드 기본한도(${fmtMan(r.basicLimit)})를 100% 채웠습니다! 추가 절세는 전통시장·대중교통 추가한도나 연금계좌를 활용하세요.`);
+      }
+
+      // 2) 연금저축/IRP 추가 납입 여력
+      const remPension = 9000000 - r.pTotalValid;
+      if (remPension > 0) {
+        const extraRefund = remPension * r.pensionRate * 1.1;
+        tips.push(`🏦 연금저축·IRP를 <strong>${fmtMan(remPension)}</strong> 추가 납입하면 최대 <strong>${fmtWon(extraRefund)}</strong>(지방세 포함)을 더 환급받을 수 있습니다.`);
+      } else {
+        tips.push(`🏦 연금계좌 세액공제 한도(900만원)를 완벽하게 채우셨습니다!`);
+      }
+
+      // 3) 다음 낮은 세율 구간까지 필요한 소득공제액
+      if (r.currentBracketIdx > 0) {
+        const currB = TAX_BRACKETS[r.currentBracketIdx];
+        const prevB = TAX_BRACKETS[r.currentBracketIdx - 1];
+        const toDrop = r.taxBase - currB.min;
+        tips.push(`📉 소득공제를 <strong>${fmtMan(toDrop)}</strong> 더 챙기면 과세표준이 <strong>${Math.round(prevB.rate * 100)}% 구간</strong>으로 내려갑니다.`);
+      } else {
+        tips.push(`📉 현재 가장 낮은 <strong>6% 최저세율 구간</strong>에 위치해 있습니다.`);
+      }
+
+      document.getElementById('tipsList').innerHTML = tips.map(t => `<li class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70">${t}</li>`).join('');
+    }
+
+    function renderBracketTable(r) {
+      document.getElementById('tblTotalBase').textContent = fmtWon(r.taxBase);
+      document.getElementById('tblTotalCalc').textContent = fmtWon(r.calcTax);
+
+      const rows = r.bracketBreakdown.map((b, idx) => {
+        const isCurrent = idx === r.currentBracketIdx && r.taxBase > 0;
+        const activeClass = isCurrent ? 'bg-blue-50/70 dark:bg-blue-900/20 font-bold' : '';
+        return `
+          <tr class="${activeClass}">
+            <td class="py-2.5 pr-3 whitespace-nowrap">
+              ${b.label}
+              ${isCurrent ? '<span class="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-blue-600 text-white">내 구간</span>' : ''}
+            </td>
+            <td class="py-2.5 px-2 text-center font-bold text-slate-700 dark:text-slate-200">${Math.round(b.rate * 100)}%</td>
+            <td class="py-2.5 px-2">
+              <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full ${isCurrent ? 'bg-blue-600' : 'bg-blue-400/80'} rounded-full transition-all duration-200" style="width: ${b.fillPct}%"></div>
+              </div>
+            </td>
+            <td class="py-2.5 px-2 text-right">${fmtWon(b.inBracket)}</td>
+            <td class="py-2.5 pl-2 text-right font-semibold text-slate-900 dark:text-white">${fmtWon(b.taxInBracket)}</td>
+          </tr>
+        `;
+      }).join('');
+      document.getElementById('bracketTableBody').innerHTML = rows;
+    }
+
+    function renderSimChart() {
+      // 연봉 3,000만 ~ 2억원 구간 시뮬레이션
+      const salaries = [3000, 4000, 5000, 6000, 7000, 8000, 10000, 12000, 15000, 20000];
+      const points = salaries.map(sal => {
+        const res = calculateTax({ ...state, salary: sal });
+        return { sal, finalTax: res.finalTax, effRate: res.effectiveRate };
+      });
+
+      const maxTax = Math.max(...points.map(p => p.finalTax), 1000000);
+      const W = 760, H = 260, padL = 55, padR = 30, padT = 25, padB = 35;
+      const chartW = W - padL - padR;
+      const chartH = H - padT - padB;
+      const barW = chartW / points.length * 0.52;
+
+      let barsSvg = '';
+      let linePts = [];
+
+      points.forEach((p, i) => {
+        const cx = padL + (i + 0.5) * (chartW / points.length);
+        const bh = (p.finalTax / maxTax) * chartH;
+        const by = padT + chartH - bh;
+        const isNear = Math.abs(p.sal - state.salary) <= 500;
+
+        barsSvg += `
+          <rect x="${cx - barW / 2}" y="${by}" width="${barW}" height="${Math.max(2, bh)}" rx="5"
+                fill="${isNear ? '#2563eb' : '#93c5fd'}" class="transition-all duration-200" />
+          <text x="${cx}" y="${H - 12}" text-anchor="middle" font-size="11" fill="currentColor" class="text-slate-500 dark:text-slate-400">
+            ${p.sal >= 10000 ? (p.sal / 10000) + '억' : (p.sal / 1000) + '천'}
+          </text>
+          <text x="${cx}" y="${by - 6}" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" class="text-slate-700 dark:text-slate-200">
+            ${Math.round(p.finalTax / MAN).toLocaleString()}만
+          </text>
+        `;
+
+        // 실효세율 라인 (최대 35% 기준 스케일)
+        const ly = padT + chartH - (Math.min(35, p.effRate) / 35) * chartH;
+        linePts.push(`${cx},${ly}`);
+      });
+
+      const svg = `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[540px] h-auto">
+          <line x1="${padL}" y1="${padT + chartH}" x2="${W - padR}" y2="${padT + chartH}" stroke="currentColor" class="text-slate-200 dark:text-slate-700" stroke-width="1"/>
+          ${barsSvg}
+          <polyline fill="none" stroke="#f59e0b" stroke-width="2.5" points="${linePts.join(' ')}" />
+          ${points.map((p, i) => {
+            const cx = padL + (i + 0.5) * (chartW / points.length);
+            const ly = padT + chartH - (Math.min(35, p.effRate) / 35) * chartH;
+            return `<circle cx="${cx}" cy="${ly}" r="4" fill="#f59e0b" stroke="#fff" stroke-width="1.5"/>`;
+          }).join('')}
+          <g transform="translate(${padL}, 12)">
+            <rect width="10" height="10" rx="2" fill="#2563eb"/><text x="14" y="9" font-size="11" fill="currentColor">총 결정세액(만원)</text>
+            <circle cx="135" cy="5" r="4" fill="#f59e0b"/><text x="144" y="9" font-size="11" fill="currentColor">실효세율 추이(%)</text>
+          </g>
+        </svg>
+      `;
+      document.getElementById('simChartContainer').innerHTML = svg;
+    }
+
+    function renderReceipt(r) {
+      const leftItems = [
+        ['총 연봉 (세전)', fmtWon(r.salaryWon)],
+        ['비과세 소득', '-' + fmtWon(r.nontaxWon)],
+        ['총급여액', fmtWon(r.totalSalary), true],
+        ['근로소득공제', '-' + fmtWon(r.earnedDed)],
+        ['근로소득금액', fmtWon(r.earnedIncome), true],
+        ['인적공제 (기본+추가)', '-' + fmtWon(r.personalDedTotal)],
+        ['4대보험료 공제', '-' + fmtWon(r.insuranceDedTotal)],
+        ['신용카드 등 사용금액 공제', '-' + fmtWon(r.cardDedTotal)],
+        ['주택자금·청약 및 기타 공제', '-' + fmtWon(r.housingAndOtherDed)],
+        ['과세표준', fmtWon(r.taxBase), true]
+      ];
+      const rightItems = [
+        ['산출세액', fmtWon(r.calcTax), true],
+        ['중소기업 취업자 세액감면', '-' + fmtWon(r.smeReduction)],
+        ['근로소득세액공제', '-' + fmtWon(r.earnedTaxCredit)],
+        ['자녀·출산·결혼 세액공제', '-' + fmtWon(r.familyCreditTotal)],
+        ['연금계좌 세액공제', '-' + fmtWon(r.pensionCredit)],
+        [r.useStandardCredit ? '표준세액공제 + 기부금' : '특별세액공제 + 월세 + 기부금', '-' + fmtWon(r.appliedSpecialCredit)],
+        ['결정세액 (국세)', fmtWon(r.nationalTax)],
+        ['지방소득세 (10%)', fmtWon(r.localTax)],
+        ['총 결정세액', fmtWon(r.finalTax), true],
+        ['기납부세액', fmtWon(r.prepaidWon)],
+        ['차감징수세액 (환급/납부)', (r.balance <= 0 ? '+' : '-') + fmtWon(Math.abs(r.balance)), true]
+      ];
+
+      const renderCol = (title, items) => `
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 p-4 space-y-2">
+          <h4 class="font-bold text-xs text-slate-400 uppercase mb-2">${title}</h4>
+          ${items.map(([k, v, bold]) => `
+            <div class="flex justify-between ${bold ? 'font-bold text-slate-900 dark:text-white pt-1.5 border-t border-slate-100 dark:border-slate-800' : 'text-slate-600 dark:text-slate-300'}">
+              <span>${k}</span><span>${v}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      document.getElementById('receiptGrid').innerHTML =
+        renderCol('1. 소득금액 및 과세표준 명세', leftItems) +
+        renderCol('2. 세액공제 및 결정세액 명세', rightItems);
+    }
+
+    // =========================================================================
+    // 4. 이벤트 바인딩 (슬라이더 <-> 숫자입력 양방향 동기화)
+    // =========================================================================
+    function bindPair(key, slId, inId) {
+      const sl = document.getElementById(slId);
+      const inp = document.getElementById(inId);
+      if (sl) {
+        sl.addEventListener('input', () => {
+          state[key] = Number(sl.value);
+          if (inp) inp.value = state[key];
+          renderAll();
+        });
+      }
+      if (inp) {
+        inp.addEventListener('input', () => {
+          const v = Math.max(0, Number(inp.value) || 0);
+          state[key] = v;
+          if (sl) sl.value = Math.min(Number(sl.max), v);
+          renderAll();
+        });
+      }
+    }
+
+    // 양방향 바인딩 목록
+    [
+      ['salary', 'sl_salary', 'in_salary'],
+      ['nontax', 'sl_nontax', 'in_nontax'],
+      ['prepaid', 'sl_prepaid', 'in_prepaid'],
+      ['pensionIns', 'sl_pensionIns', 'in_pensionIns'],
+      ['healthIns', 'sl_healthIns', 'in_healthIns'],
+      ['empIns', 'sl_empIns', 'in_empIns'],
+      ['creditCard', 'sl_creditCard', 'in_creditCard'],
+      ['debitCard', 'sl_debitCard', 'in_debitCard'],
+      ['cultureCard', 'sl_cultureCard', 'in_cultureCard'],
+      ['marketCard', 'sl_marketCard', 'in_marketCard'],
+      ['transitCard', 'sl_transitCard', 'in_transitCard'],
+      ['housingSub', 'sl_housingSub', 'in_housingSub'],
+      ['jeonseLoan', 'sl_jeonseLoan', 'in_jeonseLoan'],
+      ['mortgage', 'sl_mortgage', 'in_mortgage'],
+      ['otherIncomeDed', 'sl_otherIncomeDed', 'in_otherIncomeDed'],
+      ['pensionSave', 'sl_pensionSave', 'in_pensionSave'],
+      ['irpSave', 'sl_irpSave', 'in_irpSave'],
+      ['genIns', 'sl_genIns', 'in_genIns'],
+      ['disIns', 'sl_disIns', 'in_disIns'],
+      ['medGen', 'sl_medGen', 'in_medGen'],
+      ['medSpec', 'sl_medSpec', 'in_medSpec'],
+      ['medInfert', 'sl_medInfert', 'in_medInfert'],
+      ['donHometown', 'sl_donHometown', 'in_donHometown'],
+      ['donGeneral', 'sl_donGeneral', 'in_donGeneral'],
+      ['rent', 'sl_rent', 'in_rent']
+    ].forEach(([k, s, i]) => bindPair(k, s, i));
+
+    // 단일 슬라이더
+    ['dependents', 'senior', 'disabled', 'children', 'eduSelf', 'eduK12', 'eduUni'].forEach(k => {
+      document.getElementById('sl_' + k).addEventListener('input', (e) => {
+        state[k] = Number(e.target.value);
+        renderAll();
+      });
+    });
+
+    // 체크박스 & 셀렉트
+    document.getElementById('chk_spouse').addEventListener('change', e => { state.spouse = e.target.checked; renderAll(); });
+    document.getElementById('chk_singleParent').addEventListener('change', e => {
+      state.singleParent = e.target.checked;
+      if (state.singleParent) { state.woman = false; document.getElementById('chk_woman').checked = false; }
+      renderAll();
+    });
+    document.getElementById('chk_woman').addEventListener('change', e => {
+      state.woman = e.target.checked;
+      if (state.woman) { state.singleParent = false; document.getElementById('chk_singleParent').checked = false; }
+      renderAll();
+    });
+    document.getElementById('chk_marriage').addEventListener('change', e => { state.marriage = e.target.checked; renderAll(); });
+    document.getElementById('sel_mortgageLimit').addEventListener('change', e => { state.mortgageLimit = Number(e.target.value); renderAll(); });
+    document.getElementById('sel_birth').addEventListener('change', e => { state.birth = Number(e.target.value); renderAll(); });
+
+    // 자동계산 토글
+    document.getElementById('chk_autoPrepaid').addEventListener('change', e => {
+      state.autoPrepaid = e.target.checked;
+      document.getElementById('sl_prepaid').disabled = state.autoPrepaid;
+      document.getElementById('in_prepaid').disabled = state.autoPrepaid;
+      if (!state.autoPrepaid) state.prepaid = Number(document.getElementById('in_prepaid').value);
+      renderAll();
+    });
+
+    document.getElementById('chk_autoIns').addEventListener('change', e => {
+      state.autoIns = e.target.checked;
+      ['pensionIns', 'healthIns', 'empIns'].forEach(k => {
+        document.getElementById('sl_' + k).disabled = state.autoIns;
+        document.getElementById('in_' + k).disabled = state.autoIns;
+        if (!state.autoIns) state[k] = Number(document.getElementById('in_' + k).value);
+      });
+      renderAll();
+    });
+
+    // 원천징수 비율 버튼
+    document.querySelectorAll('.wh-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.withholdRatio = Number(btn.dataset.withhold);
+        document.querySelectorAll('.wh-btn').forEach(b => {
+          b.className = 'wh-btn px-2 py-1 text-[11px] font-bold rounded-md border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800';
+        });
+        btn.className = 'wh-btn px-2 py-1 text-[11px] font-bold rounded-md bg-blue-600 text-white border border-blue-600';
+        renderAll();
+      });
+    });
+
+    // 중소기업 감면 버튼
+    document.querySelectorAll('.sme-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.smeRate = Number(btn.dataset.sme);
+        document.querySelectorAll('.sme-btn').forEach(b => {
+          b.className = 'sme-btn py-2 px-2 rounded-lg text-xs font-bold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300';
+        });
+        btn.className = 'sme-btn py-2 px-2 rounded-lg text-xs font-bold bg-blue-600 text-white border border-blue-600';
+        renderAll();
+      });
+    });
+
+    // 메인 탭 전환
+    document.querySelectorAll('.main-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.main-tab').forEach(t => {
+          t.className = 'main-tab flex-1 py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition';
+        });
+        tab.className = 'main-tab flex-1 py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm transition';
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(tab.dataset.tab).classList.remove('hidden');
+      });
+    });
+
+    // 하단 분석 탭 전환
+    document.querySelectorAll('.a-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.a-tab').forEach(t => {
+          t.className = 'a-tab py-3.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 whitespace-nowrap';
+        });
+        tab.className = 'a-tab py-3.5 text-xs sm:text-sm font-bold border-b-2 border-blue-600 text-blue-600 dark:text-blue-400 whitespace-nowrap';
+        document.querySelectorAll('.a-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(tab.dataset.atab).classList.remove('hidden');
+      });
+    });
+
+    // 프리셋 적용 함수
+    const PRESETS = {
+      junior: { salary: 3800, nontax: 240, spouse: false, dependents: 0, creditCard: 700, debitCard: 600, transitCard: 120, housingSub: 120, rent: 600, smeRate: 0.9, pensionSave: 120, irpSave: 0, children: 0, donHometown: 10 },
+      single: { salary: 6000, nontax: 240, spouse: false, dependents: 0, creditCard: 1500, debitCard: 600, transitCard: 100, housingSub: 120, rent: 0, smeRate: 0, pensionSave: 300, irpSave: 100, children: 0, donHometown: 10 },
+      dual:   { salary: 9000, nontax: 240, spouse: false, dependents: 1, creditCard: 2200, debitCard: 800, transitCard: 100, housingSub: 0, mortgage: 600, rent: 0, smeRate: 0, pensionSave: 600, irpSave: 300, children: 1, eduK12: 300, donHometown: 10 },
+      family: { salary: 12000, nontax: 360, spouse: true, dependents: 2, creditCard: 3000, debitCard: 1200, transitCard: 120, housingSub: 0, mortgage: 1000, rent: 0, smeRate: 0, pensionSave: 600, irpSave: 300, children: 2, eduK12: 500, donHometown: 10 },
+      high:   { salary: 20000, nontax: 240, spouse: true, dependents: 1, creditCard: 4500, debitCard: 1500, transitCard: 100, housingSub: 0, mortgage: 1500, rent: 0, smeRate: 0, pensionSave: 600, irpSave: 300, children: 1, eduUni: 800, donHometown: 50, donGeneral: 300 }
+    };
+
+    function applyStateToDOM() {
+      const pairs = ['salary','nontax','creditCard','debitCard','cultureCard','marketCard','transitCard','housingSub','jeonseLoan','mortgage','otherIncomeDed','pensionSave','irpSave','genIns','disIns','medGen','medSpec','medInfert','donHometown','donGeneral','rent'];
+      pairs.forEach(k => {
+        const sl = document.getElementById('sl_' + k);
+        const inp = document.getElementById('in_' + k);
+        if (sl) sl.value = Math.min(Number(sl.max), state[k]);
+        if (inp) inp.value = state[k];
+      });
+      ['dependents','senior','disabled','children','eduSelf','eduK12','eduUni'].forEach(k => {
+        document.getElementById('sl_' + k).value = state[k];
+      });
+      document.getElementById('chk_spouse').checked = state.spouse;
+      document.getElementById('chk_singleParent').checked = state.singleParent;
+      document.getElementById('chk_woman').checked = state.woman;
+      document.getElementById('chk_marriage').checked = state.marriage;
+      document.getElementById('sel_birth').value = state.birth;
+      document.querySelectorAll('.sme-btn').forEach(b => {
+        const active = Number(b.dataset.sme) === state.smeRate;
+        b.className = active
+          ? 'sme-btn py-2 px-2 rounded-lg text-xs font-bold bg-blue-600 text-white border border-blue-600'
+          : 'sme-btn py-2 px-2 rounded-lg text-xs font-bold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300';
+      });
+      renderAll();
+    }
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = PRESETS[btn.dataset.preset];
+        Object.assign(state, {
+          spouse: false, dependents: 0, senior: 0, disabled: 0, singleParent: false, woman: false,
+          jeonseLoan: 0, mortgage: 0, otherIncomeDed: 0, smeRate: 0, children: 0, birth: 0, marriage: false,
+          eduSelf: 0, eduK12: 0, eduUni: 0, donGeneral: 0, rent: 0
+        }, p);
+        applyStateToDOM();
+      });
+    });
+
+    document.getElementById('btnReset').addEventListener('click', () => {
+      Object.assign(state, PRESETS.single, { autoPrepaid: true, autoIns: true, withholdRatio: 1.0 });
+      document.getElementById('chk_autoPrepaid').checked = true;
+      document.getElementById('chk_autoIns').checked = true;
+      applyStateToDOM();
+    });
+
+    // 다크모드 토글
+    document.getElementById('btnDarkMode').addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+
+    // 초기 렌더링
+    renderAll();
   </script>
 </body>
 </html>

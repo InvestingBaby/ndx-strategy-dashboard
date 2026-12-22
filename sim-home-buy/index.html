@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ko" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 내집마련·주담대·스트레스DSR 3단계 초정밀 시뮬레이터 | 재테크베이비</title>
+  <meta name="description" content="연소득·자기자본·목표 집값·주담대 금리·스트레스DSR 3단계 가산금리를 슬라이더로 조정해 최대 대출 한도, 취득세·중개보수 부대비용, 월 원리금을 즉시 계산합니다." />
+  <meta name="google-site-verification" content="fgZoa6Tv4-49OJO8ACsJl1tcf7sHwGTnaSdmNBcetck" />
+  <meta name="naver-site-verification" content="4dcfb4bbea3d2187ac1053751640afae8da4c5cd" />
+  <link rel="canonical" href="https://investingbaby.com/sim-home-buy/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="재테크베이비" />
+  <meta property="og:title" content="2026 내집마련·주담대·스트레스DSR 3단계 초정밀 시뮬레이터 | 재테크베이비" />
+  <meta property="og:description" content="연소득·자기자본·목표 집값·주담대 금리·스트레스DSR 3단계 가산금리를 슬라이더로 조정해 최대 대출 한도, 취득세·중개보수 부대비용, 월 원리금을 즉시 계산합니다." />
+  <meta property="og:url" content="https://investingbaby.com/sim-home-buy/" />
+  <meta property="og:image" content="https://investingbaby.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="2026 내집마련·주담대·스트레스DSR 3단계 초정밀 시뮬레이터 | 재테크베이비" />
+  <meta name="twitter:description" content="연소득·자기자본·목표 집값·주담대 금리·스트레스DSR 3단계 가산금리를 슬라이더로 조정해 최대 대출 한도, 취득세·중개보수 부대비용, 월 원리금을 즉시 계산합니다." />
+  <meta name="twitter:image" content="https://investingbaby.com/og-image.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://investingbaby.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "금융 계산기·시뮬레이터",
+          "item": "https://investingbaby.com/calculators/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "2026 내집마련·스트레스DSR 3단계 시뮬레이터",
+          "item": "https://investingbaby.com/sim-home-buy/"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "name": "2026 내집마련·주담대·스트레스DSR 3단계 시뮬레이터",
+      "url": "https://investingbaby.com/sim-home-buy/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      }
+    }
+  ]
+}
+  </script>
+  <script src="../monetize_config.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'] },
+          colors: { brand: { 50:'#eff6ff', 100:'#dbeafe', 500:'#3b82f6', 600:'#2563eb', 700:'#1d4ed8' } }
+        }
+      }
+    }
+  </script>
+  <style>
+    input[type="range"] { -webkit-appearance:none; appearance:none; height:6px; border-radius:9999px; background:#e2e8f0; outline:none; transition:background 0.15s ease; }
+    .dark input[type="range"] { background:#334155; }
+    input[type="range"]::-webkit-slider-thumb { -webkit-appearance:none; appearance:none; width:20px; height:20px; border-radius:50%; background:#2563eb; border:3px solid #ffffff; box-shadow:0 2px 6px rgba(37,99,235,0.4); cursor:pointer; transition:transform 0.12s ease; }
+    .dark input[type="range"]::-webkit-slider-thumb { border-color:#1e293b; background:#3b82f6; }
+    input[type="range"]::-webkit-slider-thumb:hover { transform:scale(1.15); }
+    input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button { -webkit-appearance:none; margin:0; }
+    input[type="number"] { -moz-appearance:textfield; }
+    .tabular-nums { font-variant-numeric:tabular-nums; font-feature-settings:"tnum" 1; }
+    .custom-scroll::-webkit-scrollbar { width:6px; height:6px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background:#cbd5e1; border-radius:9999px; }
+    .dark .custom-scroll::-webkit-scrollbar-thumb { background:#475569; }
+    @media (max-width:1023px) { body { padding-bottom:130px; } }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased">
+
+  <div class="bg-slate-900 text-slate-200 border-b border-slate-800 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-between gap-2 overflow-x-auto whitespace-nowrap">
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="../" class="font-extrabold text-white hover:text-blue-400 transition-colors">재테크베이비 홈</a>
+        <span class="text-slate-600">·</span>
+        <a href="../calculators/" class="text-slate-300 hover:text-white transition-colors">전체 계산기 허브</a>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <span class="text-slate-500 hidden sm:inline">초정밀 시뮬레이터:</span>
+        <a href="../year-end-tax-2026/" class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">연말정산</a>
+        <a href="../sim-fire-retirement/" class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">파이어·은퇴</a>
+        <a href="../sim-home-buy/" class="px-2 py-0.5 rounded-full bg-blue-600 text-white font-bold transition-colors">내집마련·DSR</a>
+        <a href="../sim-us-tax-isa/" class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">미국주식·ISA</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-600 text-white font-extrabold flex items-center justify-center text-sm shrink-0">🏠</span>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight truncate">2026 내집마련·스트레스DSR 3단계 시뮬레이터</h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">LTV · 스트레스DSR 3단계 · 취득세 · 중개보수 통합</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btnReset" type="button" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700">초기화</button>
+        <button id="btnTheme" type="button" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800">🌙 다크</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 pb-12">
+    <section class="mb-5">
+      <div class="flex items-center gap-2 overflow-x-auto pb-1 custom-scroll">
+        <span class="text-xs font-bold text-slate-500 shrink-0">빠른 시나리오:</span>
+        <button type="button" data-preset="newlywed" class="preset-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 shrink-0">신혼부부 6억 생애최초</button>
+        <button type="button" data-preset="metro9" class="preset-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 shrink-0">수도권 9억 갈아타기</button>
+        <button type="button" data-preset="seoul12" class="preset-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 shrink-0">서울 12억 상급지</button>
+        <button type="button" data-preset="single45" class="preset-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 shrink-0">1인가구 4.5억 실거주</button>
+        <button type="button" data-preset="high18" class="preset-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 shrink-0">고소득 18억 매수</button>
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-7 space-y-5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+          <div class="flex border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50">
+            <button type="button" data-tab="panel-fund" class="in-tab flex-1 py-3 text-xs sm:text-sm font-bold text-blue-600 border-b-2 border-blue-600">1. 소득 · 자기자본 · 매수가</button>
+            <button type="button" data-tab="panel-loan" class="in-tab flex-1 py-3 text-xs sm:text-sm font-bold text-slate-500 border-b-2 border-transparent">2. 주담대 금리 · DSR 3단계</button>
+          </div>
+
+          <div id="panel-fund" class="p-5 space-y-5">
+            <div>
+              <div class="flex justify-between items-center mb-1.5">
+                <label class="text-xs font-bold">목표 주택 매수가</label>
+                <div class="flex items-center gap-1">
+                  <input id="priceNum" type="number" min="15000" max="300000" step="1000" value="90000" class="w-28 text-right font-extrabold text-sm bg-slate-100 dark:bg-slate-800 rounded-lg px-2 py-1 tabular-nums" />
+                  <span class="text-xs text-slate-500">만원</span>
+                </div>
+              </div>
+              <input id="price" type="range" min="15000" max="250000" step="1000" value="90000" class="w-full" />
+              <div class="flex justify-between text-[11px] text-slate-400 mt-1"><span>1.5억</span><span>6억</span><span>12억</span><span>25억</span></div>
+            </div>
+
+            <div>
+              <div class="flex justify-between items-center mb-1.5">
+                <label class="text-xs font-bold">보유 자기자본 (현금+보증금)</label>
+                <div class="flex items-center gap-1">
+                  <input id="equityNum" type="number" min="0" max="200000" step="500" value="35000" class="w-28 text-right font-extrabold text-sm bg-slate-100 dark:bg-slate-800 rounded-lg px-2 py-1 tabular-nums" />
+                  <span class="text-xs text-slate-500">만원</span>
+                </div>
+              </div>
+              <input id="equity" type="range" min="0" max="150000" step="500" value="35000" class="w-full" />
+            </div>
+
+            <div>
+              <div class="flex justify-between items-center mb-1.5">
+                <label class="text-xs font-bold">연소득 (부부합산 가능)</label>
+                <div class="flex items-center gap-1">
+                  <input id="incomeNum" type="number" min="2000" max="40000" step="200" value="11000" class="w-24 text-right font-extrabold text-sm bg-slate-100 dark:bg-slate-800 rounded-lg px-2 py-1 tabular-nums" />
+                  <span class="text-xs text-slate-500">만원</span>
+                </div>
+              </div>
+              <input id="income" type="range" min="2000" max="30000" step="200" value="11000" class="w-full" />
+            </div>
+
+            <div>
+              <div class="flex justify-between items-center mb-1.5">
+                <label class="text-xs font-bold">기존 대출 연 원리금 상환액 (신용·차량 등)</label>
+                <div class="flex items-center gap-1">
+                  <input id="otherDebtNum" type="number" min="0" max="5000" step="100" value="0" class="w-24 text-right font-extrabold text-sm bg-slate-100 dark:bg-slate-800 rounded-lg px-2 py-1 tabular-nums" />
+                  <span class="text-xs text-slate-500">만원/년</span>
+                </div>
+              </div>
+              <input id="otherDebt" type="range" min="0" max="3000" step="100" value="0" class="w-full" />
+            </div>
+          </div>
+
+          <div id="panel-loan" class="p-5 space-y-5 hidden">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <div class="flex justify-between items-center mb-1.5">
+                  <label class="text-xs font-bold">주담대 예상 금리</label>
+                  <div class="flex items-center gap-1">
+                    <input id="rateNum" type="number" min="2.0" max="7.5" step="0.1" value="4.2" class="w-16 text-right font-extrabold text-sm bg-slate-100 dark:bg-slate-800 rounded-lg px-2 py-1 tabular-nums" />
+                    <span class="text-xs text-slate-500">%</span>
+                  </div>
+                </div>
+                <input id="rate" type="range" min="2.0" max="7.5" step="0.1" value="4.2" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between items-center mb-1.5">
+                  <label class="text-xs font-bold">대출 만기</label>
+                  <div class="flex items-center gap-1">
+                    <input id="termNum" type="number" min="10" max="40" step="5" value="30" class="w-16 text-right font-extrabold text-sm bg-slate-100 dark:bg-slate-800 rounded-lg px-2 py-1 tabular-nums" />
+                    <span class="text-xs text-slate-500">년</span>
+                  </div>
+                </div>
+                <input id="term" type="range" min="10" max="40" step="5" value="30" class="w-full" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold mb-1.5">스트레스 DSR 3단계 유형</label>
+                <select id="dsrType" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs font-semibold">
+                  <option value="1.5">수도권 변동/혼합 (+1.5%p)</option>
+                  <option value="0.9">수도권 주기형 (+0.9%p)</option>
+                  <option value="0.75">비수도권 변동 (+0.75%p)</option>
+                  <option value="0">정책대출·특례 (가산 0%p)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1.5">주택 보유 / 생애최초 여부</label>
+                <select id="ltvType" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs font-semibold">
+                  <option value="first">생애최초 무주택 (LTV 80%, 취득세 200만 감면)</option>
+                  <option value="none" selected>일반 무주택/1주택 처분 (LTV 70%)</option>
+                  <option value="reg">규제지역(강남3구·용산) 무주택 (LTV 50%)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 우측 스티키 결과 카드 -->
+      <div class="lg:col-span-5 lg:sticky lg:top-20 space-y-4">
+        <div id="heroCard" class="rounded-2xl p-6 text-white bg-gradient-to-br from-blue-600 to-indigo-700 shadow-lg">
+          <div class="flex items-center justify-between mb-2">
+            <span id="statusBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-white/20">자금 진단</span>
+            <span id="limitReason" class="text-xs text-blue-100 font-semibold">DSR 3단계 기준</span>
+          </div>
+          <div class="text-xs text-blue-100">최대 대출 가능 한도</div>
+          <div id="maxLoanHero" class="text-3xl sm:text-4xl font-extrabold tracking-tight my-1 tabular-nums">0원</div>
+          <div id="gapText" class="text-xs text-blue-100 tabular-nums">자금 여유/부족: 0원</div>
+          <div class="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-white/20 text-xs">
+            <div>
+              <div class="text-blue-100">월 원리금 상환액</div>
+              <div id="monthlyPayVal" class="font-extrabold text-base tabular-nums mt-0.5">0만원</div>
+            </div>
+            <div>
+              <div class="text-blue-100">월 실수령 대비 주거비</div>
+              <div id="payRatioVal" class="font-extrabold text-base tabular-nums mt-0.5">0%</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+          <h2 class="text-sm font-extrabold mb-3">총 필요자금 워터폴 (부대비용 포함)</h2>
+          <div class="space-y-2 text-xs tabular-nums">
+            <div class="flex justify-between"><span class="text-slate-500">목표 주택 매수가</span><span id="wfPrice" class="font-bold">0원</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">취득세 (지방교육세 포함)</span><span id="wfAcqTax" class="font-bold">0만원</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">중개보수 상한 + 등기·법무비</span><span id="wfFees" class="font-bold">0만원</span></div>
+            <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex justify-between text-sm"><span class="font-extrabold">총 필요자금</span><span id="wfTotalNeed" class="font-extrabold">0원</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">(-) 보유 자기자본</span><span id="wfEquity" class="font-bold text-emerald-600">0원</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">필요 대출액 (vs 최대 한도)</span><span id="wfNeedLoan" class="font-extrabold text-blue-600">0원</span></div>
+          </div>
+        </div>
+
+        <div class="bg-amber-50/80 dark:bg-amber-950/30 rounded-2xl border border-amber-200 dark:border-amber-900/50 p-4">
+          <h3 class="text-xs font-extrabold text-amber-800 dark:text-amber-300 mb-2">💡 내집마련 맞춤형 전략 팁</h3>
+          <ul id="tipsList" class="space-y-1.5 text-xs text-amber-900 dark:text-amber-100 leading-relaxed"></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 하단 3탭 정밀 분석 -->
+    <section class="mt-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+      <div class="flex border-b border-slate-200 dark:border-slate-800 overflow-x-auto">
+        <button type="button" data-btab="bt-chart" class="b-tab px-5 py-3 text-xs sm:text-sm font-bold text-blue-600 border-b-2 border-blue-600 shrink-0">연도별 잔여원금·이자 곡선</button>
+        <button type="button" data-btab="bt-stress" class="b-tab px-5 py-3 text-xs sm:text-sm font-bold text-slate-500 border-b-2 border-transparent shrink-0">금리 변동 민감도 표</button>
+        <button type="button" data-btab="bt-fees" class="b-tab px-5 py-3 text-xs sm:text-sm font-bold text-slate-500 border-b-2 border-transparent shrink-0">부대비용 상세 영수증</button>
+      </div>
+      <div id="bt-chart" class="p-5">
+        <div id="svgChartWrap" class="w-full overflow-x-auto"></div>
+      </div>
+      <div id="bt-stress" class="p-5 hidden overflow-x-auto">
+        <table class="w-full text-xs text-right tabular-nums">
+          <thead>
+            <tr class="border-b border-slate-200 dark:border-slate-700 text-slate-500">
+              <th class="py-2 text-left">금리 시나리오</th>
+              <th class="py-2">적용 금리</th>
+              <th class="py-2">월 원리금</th>
+              <th class="py-2">현재 대비 월 변동</th>
+              <th class="py-2">만기 총이자</th>
+            </tr>
+          </thead>
+          <tbody id="stressBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+        </table>
+      </div>
+      <div id="bt-fees" class="p-5 hidden">
+        <div id="feesGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs tabular-nums"></div>
+      </div>
+    </section>
+
+    <section class="mt-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5">
+      <h2 class="text-sm font-extrabold mb-3">관련 시뮬레이터 & 계산기</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+        <a href="../stress-dsr-calc/" class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500">
+          <div class="font-bold mb-1">스트레스 DSR 3단계 빠른 한도 계산기</div>
+          <div class="text-slate-500">연봉별 DSR 40% 대출 한도 빠른 조회</div>
+        </a>
+        <a href="../jeonse-vs-wolse/" class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500">
+          <div class="font-bold mb-1">전세 vs 월세 손익분기 계산기</div>
+          <div class="text-slate-500">전세대출 금리 vs 월세 기회비용 비교</div>
+        </a>
+        <a href="../sim-fire-retirement/" class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500">
+          <div class="font-bold mb-1">파이어족·은퇴자산 초정밀 시뮬레이터</div>
+          <div class="text-slate-500">주거비 반영 장기 은퇴자산 시뮬레이션</div>
+        </a>
+      </div>
+      <p class="mt-4 text-[11px] text-slate-400">※ 투자 권유 아님 · 단순 시뮬레이션 참고용. 실제 대출 한도는 은행별 심사·신용점수·방공제(MCI/MCG) 등에 따라 달라질 수 있습니다.</p>
+    </section>
+  </main>
+
+  <div class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-4 py-3 shadow-lg">
+    <div class="flex items-center justify-between tabular-nums">
+      <div>
+        <div class="text-[11px] text-slate-500">최대 대출 한도</div>
+        <div id="mobLoan" class="text-base font-extrabold text-blue-600 dark:text-blue-400">0원</div>
+      </div>
+      <div class="text-right">
+        <div class="text-[11px] text-slate-500">예상 월 원리금</div>
+        <div id="mobPay" class="text-base font-extrabold">0만원</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const numIds = ['price','equity','income','otherDebt','rate','term'];
+      const presets = {
+        newlywed: { price:60000, equity:20000, income:9500, otherDebt:0, rate:3.9, term:30, dsrType:'0', ltvType:'first' },
+        metro9:   { price:90000, equity:35000, income:11000, otherDebt:0, rate:4.2, term:30, dsrType:'1.5', ltvType:'none' },
+        seoul12:  { price:120000, equity:55000, income:15000, otherDebt:0, rate:4.3, term:30, dsrType:'1.5', ltvType:'none' },
+        single45: { price:45000, equity:15000, income:6500, otherDebt:0, rate:4.1, term:30, dsrType:'1.5', ltvType:'first' },
+        high18:   { price:180000, equity:90000, income:22000, otherDebt:600, rate:4.3, term:30, dsrType:'1.5', ltvType:'reg' }
+      };
+
+      function fmtKRW(man) {
+        const sign = man < 0 ? '-' : '';
+        const a = Math.abs(Math.round(man));
+        if (a >= 10000) {
+          const uk = Math.floor(a / 10000);
+          const rem = a % 10000;
+          return sign + uk.toLocaleString() + '억' + (rem > 0 ? ' ' + rem.toLocaleString() + '만원' : '원');
+        }
+        return sign + a.toLocaleString() + '만원';
+      }
+
+      numIds.forEach(id => {
+        const r = document.getElementById(id), n = document.getElementById(id + 'Num');
+        r.addEventListener('input', () => { n.value = r.value; recalc(); });
+        n.addEventListener('input', () => { r.value = n.value; recalc(); });
+      });
+      ['dsrType','ltvType'].forEach(id => document.getElementById(id).addEventListener('change', recalc));
+
+      document.querySelectorAll('.in-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.in-tab').forEach(b => { b.classList.remove('text-blue-600','border-blue-600'); b.classList.add('text-slate-500','border-transparent'); });
+          btn.classList.add('text-blue-600','border-blue-600'); btn.classList.remove('text-slate-500','border-transparent');
+          ['panel-fund','panel-loan'].forEach(p => document.getElementById(p).classList.toggle('hidden', p !== btn.dataset.tab));
+        });
+      });
+
+      document.querySelectorAll('.b-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.b-tab').forEach(b => { b.classList.remove('text-blue-600','border-blue-600'); b.classList.add('text-slate-500','border-transparent'); });
+          btn.classList.add('text-blue-600','border-blue-600'); btn.classList.remove('text-slate-500','border-transparent');
+          ['bt-chart','bt-stress','bt-fees'].forEach(p => document.getElementById(p).classList.toggle('hidden', p !== btn.dataset.btab));
+        });
+      });
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = presets[btn.dataset.preset]; if (!p) return;
+          numIds.forEach(k => { document.getElementById(k).value = p[k]; document.getElementById(k+'Num').value = p[k]; });
+          document.getElementById('dsrType').value = p.dsrType;
+          document.getElementById('ltvType').value = p.ltvType;
+          recalc();
+        });
+      });
+
+      document.getElementById('btnReset').addEventListener('click', () => {
+        const p = presets.metro9;
+        numIds.forEach(k => { document.getElementById(k).value = p[k]; document.getElementById(k+'Num').value = p[k]; });
+        document.getElementById('dsrType').value = p.dsrType;
+        document.getElementById('ltvType').value = p.ltvType;
+        recalc();
+      });
+
+      document.getElementById('btnTheme').addEventListener('click', () => {
+        const h = document.documentElement;
+        const dark = h.classList.toggle('dark');
+        h.classList.toggle('light', !dark);
+        document.getElementById('btnTheme').textContent = dark ? '☀️ 라이트' : '🌙 다크';
+      });
+
+      function pmt(principal, annualRatePct, years) {
+        const r = (annualRatePct / 100) / 12;
+        const n = years * 12;
+        if (r <= 0) return principal / n;
+        return principal * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+      }
+
+      function maxLoanByDSR(incomeMan, otherDebtMan, stressRatePct, years) {
+        const availAnnual = Math.max(0, incomeMan * 0.40 - otherDebtMan);
+        const availMonthly = availAnnual / 12;
+        const r = (stressRatePct / 100) / 12;
+        const n = years * 12;
+        if (r <= 0) return availMonthly * n;
+        return availMonthly * (Math.pow(1 + r, n) - 1) / (r * Math.pow(1 + r, n));
+      }
+
+      function calcAcqTax(priceMan, isFirst) {
+        // 1주택 기준 취득세율 (6억 이하 1%, 6~9억 선형 1~3%, 9억 초과 3%) + 지방교육세(10%)
+        let baseRate = 0.01;
+        if (priceMan > 90000) baseRate = 0.03;
+        else if (priceMan > 60000) baseRate = ((priceMan / 10000) * (2/3) - 3) / 100;
+        let tax = priceMan * baseRate * 1.1;
+        if (isFirst && priceMan <= 120000) tax = Math.max(0, tax - 200);
+        return Math.round(tax);
+      }
+
+      function calcBrokerFee(priceMan) {
+        let r = 0.004;
+        if (priceMan >= 150000) r = 0.007;
+        else if (priceMan >= 120000) r = 0.006;
+        else if (priceMan >= 90000) r = 0.005;
+        return Math.round(priceMan * r * 1.1); // VAT 포함
+      }
+
+      function renderChart(loan, ratePct, years) {
+        const W = 720, H = 220, padL = 58, padR = 20, padT = 18, padB = 30;
+        const r = (ratePct / 100) / 12;
+        const mPay = pmt(loan, ratePct, years);
+        let bal = loan, cumInt = 0;
+        const ptsBal = [], ptsInt = [];
+        for (let y = 0; y <= years; y++) {
+          ptsBal.push({ y, v: bal });
+          ptsInt.push({ y, v: cumInt });
+          for (let m = 0; m < 12; m++) {
+            const intr = bal * r;
+            const prin = Math.max(0, mPay - intr);
+            bal = Math.max(0, bal - prin);
+            cumInt += intr;
+          }
+        }
+        const maxV = Math.max(10000, loan, cumInt);
+        const xs = y => padL + (y / years) * (W - padL - padR);
+        const ys = v => H - padB - (v / maxV) * (H - padT - padB);
+        const p1 = ptsBal.map(p => `${xs(p.y).toFixed(1)},${ys(p.v).toFixed(1)}`).join(' ');
+        const p2 = ptsInt.map(p => `${xs(p.y).toFixed(1)},${ys(p.v).toFixed(1)}`).join(' ');
+        let grid = '';
+        for (let k = 0; k <= 4; k++) {
+          const val = (maxV * k) / 4;
+          const y = ys(val).toFixed(1);
+          grid += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="currentColor" stroke-opacity="0.1" />`;
+          grid += `<text x="${padL-6}" y="${Number(y)+4}" text-anchor="end" font-size="10" fill="#94a3b8">${(val/10000).toFixed(1)}억</text>`;
+        }
+        document.getElementById('svgChartWrap').innerHTML = `
+          <div class="text-xs text-slate-500 mb-2">파란선: 잔여 대출 원금 · 주황선: 누적 납부 이자 (${years}년 원리금균등 기준)</div>
+          <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto">
+            ${grid}
+            <polyline fill="none" stroke="#2563eb" stroke-width="3" points="${p1}" />
+            <polyline fill="none" stroke="#f59e0b" stroke-width="3" points="${p2}" />
+            <text x="${xs(0)}" y="${H-8}" font-size="10" fill="#94a3b8">0년</text>
+            <text x="${xs(Math.floor(years/2))}" y="${H-8}" text-anchor="middle" font-size="10" fill="#94a3b8">${Math.floor(years/2)}년</text>
+            <text x="${xs(years)}" y="${H-8}" text-anchor="end" font-size="10" fill="#94a3b8">${years}년</text>
+          </svg>`;
+      }
+
+      function recalc() {
+        const price = parseFloat(document.getElementById('priceNum').value) || 0;
+        const equity = parseFloat(document.getElementById('equityNum').value) || 0;
+        const income = parseFloat(document.getElementById('incomeNum').value) || 0;
+        const otherDebt = parseFloat(document.getElementById('otherDebtNum').value) || 0;
+        const rate = parseFloat(document.getElementById('rateNum').value) || 4.0;
+        const term = parseFloat(document.getElementById('termNum').value) || 30;
+        const stressAdd = parseFloat(document.getElementById('dsrType').value) || 0;
+        const ltvType = document.getElementById('ltvType').value;
+
+        const isFirst = ltvType === 'first';
+        const ltvRatio = ltvType === 'first' ? 0.80 : (ltvType === 'reg' ? 0.50 : 0.70);
+        let ltvCap = price * ltvRatio;
+        if (isFirst) ltvCap = Math.min(ltvCap, 60000); // 생애최초 최대 6억 한도
+
+        const dsrCap = maxLoanByDSR(income, otherDebt, rate + stressAdd, term);
+        const maxLoan = Math.max(0, Math.round(Math.min(ltvCap, dsrCap)));
+        const cappedBy = dsrCap < ltvCap ? '스트레스 DSR 40% 제한' : 'LTV 한도 제한';
+
+        const acqTax = calcAcqTax(price, isFirst);
+        const brokerFee = calcBrokerFee(price);
+        const legalFee = Math.round(80 + price * 0.0015);
+        const totalNeed = price + acqTax + brokerFee + legalFee;
+        const needLoan = Math.max(0, totalNeed - equity);
+        const gap = maxLoan - needLoan;
+        const actualLoan = Math.min(needLoan, maxLoan);
+        const mPay = pmt(needLoan, rate, term);
+        const estNetMonthly = (income * 0.82) / 12;
+        const ratio = estNetMonthly > 0 ? Math.round((mPay / estNetMonthly) * 100) : 0;
+
+        const ok = gap >= 0;
+        const hero = document.getElementById('heroCard');
+        hero.className = 'rounded-2xl p-6 text-white shadow-lg bg-gradient-to-br ' + (ok ? 'from-blue-600 to-cyan-700' : 'from-rose-600 to-orange-600');
+        document.getElementById('statusBadge').textContent = ok ? '✅ 매수 자금 가능' : '⚠️ 자금 ' + fmtKRW(-gap) + ' 부족';
+        document.getElementById('limitReason').textContent = cappedBy;
+        document.getElementById('maxLoanHero').textContent = fmtKRW(maxLoan);
+        document.getElementById('gapText').textContent = ok ? '필요 대출 대비 한도 여유: +' + fmtKRW(gap) : '부족 자금(추가 현금/소득 필요): ' + fmtKRW(-gap);
+        document.getElementById('monthlyPayVal').textContent = Math.round(mPay).toLocaleString() + '만원';
+        document.getElementById('payRatioVal').textContent = ratio + '%';
+
+        document.getElementById('mobLoan').textContent = fmtKRW(maxLoan);
+        document.getElementById('mobPay').textContent = Math.round(mPay).toLocaleString() + '만원/월';
+
+        document.getElementById('wfPrice').textContent = fmtKRW(price);
+        document.getElementById('wfAcqTax').textContent = fmtKRW(acqTax);
+        document.getElementById('wfFees').textContent = fmtKRW(brokerFee + legalFee);
+        document.getElementById('wfTotalNeed').textContent = fmtKRW(totalNeed);
+        document.getElementById('wfEquity').textContent = '-' + fmtKRW(equity);
+        document.getElementById('wfNeedLoan').textContent = fmtKRW(needLoan);
+
+        renderChart(needLoan, rate, term);
+
+        // Stress table
+        const deltas = [-1.0, -0.5, 0, 0.5, 1.0, 1.5];
+        document.getElementById('stressBody').innerHTML = deltas.map(d => {
+          const rr = Math.max(1.0, rate + d);
+          const mp = pmt(needLoan, rr, term);
+          const totInt = mp * term * 12 - needLoan;
+          const diff = Math.round(mp - mPay);
+          return `<tr class="${d===0 ? 'bg-blue-50/70 dark:bg-blue-950/30 font-bold' : ''}">
+            <td class="py-2 text-left">${d===0 ? '현재 입력 금리' : (d>0 ? '+' : '') + d.toFixed(1) + '%p'}</td>
+            <td class="py-2">${rr.toFixed(1)}%</td>
+            <td class="py-2 font-semibold">${Math.round(mp).toLocaleString()}만원</td>
+            <td class="py-2 ${diff>0?'text-rose-500':diff<0?'text-emerald-600':''}">${diff===0?'-':(diff>0?'+':'')+diff.toLocaleString()+'만원'}</td>
+            <td class="py-2">${fmtKRW(totInt)}</td>
+          </tr>`;
+        }).join('');
+
+        document.getElementById('feesGrid').innerHTML = `
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700"><div class="text-slate-500 mb-1">취득세 (지방교육세 포함)</div><div class="text-lg font-extrabold">${fmtKRW(acqTax)}</div><div class="text-[11px] text-slate-400 mt-1">${isFirst ? '생애최초 200만원 감면 적용' : '1주택 표준세율 적용'}</div></div>
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700"><div class="text-slate-500 mb-1">부동산 중개보수 (VAT 포함)</div><div class="text-lg font-extrabold">${fmtKRW(brokerFee)}</div><div class="text-[11px] text-slate-400 mt-1">법정 상한요율 기준 (협의 가능)</div></div>
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700"><div class="text-slate-500 mb-1">등기·법무사·채권할인 추정</div><div class="text-lg font-extrabold">${fmtKRW(legalFee)}</div><div class="text-[11px] text-slate-400 mt-1">매수가 대비 약 0.2% 수준</div></div>`;
+
+        // Tips
+        const dsr40yr = maxLoanByDSR(income, otherDebt, rate + stressAdd, 40);
+        const tips = [
+          `현재 대출 한도는 <strong>${cappedBy}</strong>에 걸려 있습니다 (LTV 한도 ${fmtKRW(ltvCap)} vs DSR 3단계 한도 ${fmtKRW(dsrCap)}).`,
+          term < 40 ? `만기를 <strong>40년</strong>으로 늘리면 DSR 3단계 한도가 약 <strong>+${fmtKRW(Math.max(0, dsr40yr - dsrCap))}</strong> 확대됩니다.` : `최대 40년 만기를 적용 중입니다. 주기형(5년 고정) 선택 시 스트레스 가산금리가 낮아져 한도가 유리합니다.`,
+          ratio > 35 ? `월 실수령 대비 원리금 비중이 <strong>${ratio}%</strong>로 다소 높습니다(권장 30% 이내). 현금 버퍼 6개월치를 별도 확보하세요.` : `월 원리금 비중이 <strong>${ratio}%</strong>로 안정적 범위입니다.`
+        ];
+        document.getElementById('tipsList').innerHTML = tips.map(t => `<li>• ${t}</li>`).join('');
+      }
+
+      recalc();
+    })();
+  </script>
+</body>
+</html>

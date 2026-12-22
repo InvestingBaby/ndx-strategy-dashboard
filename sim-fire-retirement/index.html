@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="ko" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 파이어족·은퇴자산 초정밀 시뮬레이터 · 4%룰 은퇴 시점 계산 | 재테크베이비</title>
+  <meta name="description" content="현재 자산·월 저축액·기대수익률·물가상승률·국민연금·IRP를 슬라이더로 조정해 파이어(FIRE) 달성 나이와 100세 자산 고갈 여부를 실시간 시뮬레이션합니다." />
+  <meta name="google-site-verification" content="fgZoa6Tv4-49OJO8ACsJl1tcf7sHwGTnaSdmNBcetck" />
+  <meta name="naver-site-verification" content="4dcfb4bbea3d2187ac1053751640afae8da4c5cd" />
+  <link rel="canonical" href="https://investingbaby.com/sim-fire-retirement/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="재테크베이비" />
+  <meta property="og:title" content="2026 파이어족·은퇴자산 초정밀 시뮬레이터 · 4%룰 은퇴 시점 계산 | 재테크베이비" />
+  <meta property="og:description" content="현재 자산·월 저축액·기대수익률·물가상승률·국민연금·IRP를 슬라이더로 조정해 파이어(FIRE) 달성 나이와 100세 자산 고갈 여부를 실시간 시뮬레이션합니다." />
+  <meta property="og:url" content="https://investingbaby.com/sim-fire-retirement/" />
+  <meta property="og:image" content="https://investingbaby.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="2026 파이어족·은퇴자산 초정밀 시뮬레이터 · 4%룰 은퇴 시점 계산 | 재테크베이비" />
+  <meta name="twitter:description" content="현재 자산·월 저축액·기대수익률·물가상승률·국민연금·IRP를 슬라이더로 조정해 파이어(FIRE) 달성 나이와 100세 자산 고갈 여부를 실시간 시뮬레이션합니다." />
+  <meta name="twitter:image" content="https://investingbaby.com/og-image.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://investingbaby.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "금융 계산기·시뮬레이터",
+          "item": "https://investingbaby.com/calculators/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "파이어족·은퇴자산 초정밀 시뮬레이터",
+          "item": "https://investingbaby.com/sim-fire-retirement/"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "name": "파이어족·은퇴자산 초정밀 시뮬레이터",
+      "url": "https://investingbaby.com/sim-fire-retirement/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      }
+    }
+  ]
+}
+  </script>
+  <script src="../monetize_config.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'] },
+          colors: { brand: { 50:'#eff6ff', 100:'#dbeafe', 500:'#3b82f6', 600:'#2563eb', 700:'#1d4ed8' } }
+        }
+      }
+    }
+  </script>
+  <style>
+    input[type="range"] { -webkit-appearance:none; appearance:none; height:6px; border-radius:9999px; background:#e2e8f0; outline:none; transition:background 0.15s ease; }
+    .dark input[type="range"] { background:#334155; }
+    input[type="range"]::-webkit-slider-thumb { -webkit-appearance:none; appearance:none; width:20px; height:20px; border-radius:50%; background:#2563eb; border:3px solid #ffffff; box-shadow:0 2px 6px rgba(37,99,235,0.4); cursor:pointer; transition:transform 0.12s ease; }
+    .dark input[type="range"]::-webkit-slider-thumb { border-color:#1e293b; background:#3b82f6; }
+    input[type="range"]::-webkit-slider-thumb:hover { transform:scale(1.15); }
+    input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button { -webkit-appearance:none; margin:0; }
+    input[type="number"] { -moz-appearance:textfield; }
+    .tabular-nums { font-variant-numeric:tabular-nums; font-feature-settings:"tnum" 1; }
+    .custom-scroll::-webkit-scrollbar { width:6px; height:6px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background:#cbd5e1; border-radius:9999px; }
+    .dark .custom-scroll::-webkit-scrollbar-thumb { background:#475569; }
+    @media (max-width:1023px) { body { padding-bottom:130px; } }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased">
+
+  <div class="bg-slate-900 text-slate-200 border-b border-slate-800 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-between gap-2 overflow-x-auto whitespace-nowrap">
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="../" class="font-extrabold text-white hover:text-blue-400 transition-colors">재테크베이비 홈</a>
+        <span class="text-slate-600">·</span>
+        <a href="../calculators/" class="text-slate-300 hover:text-white transition-colors">전체 계산기 허브</a>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <span class="text-slate-500 hidden sm:inline">초정밀 시뮬레이터:</span>
+        <a href="../year-end-tax-2026/" class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">연말정산</a>
+        <a href="../sim-fire-retirement/" class="px-2 py-0.5 rounded-full bg-blue-600 text-white font-bold transition-colors">파이어·은퇴</a>
+        <a href="../sim-home-buy/" class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">내집마련·DSR</a>
+        <a href="../sim-us-tax-isa/" class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">미국주식·ISA</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500 to-blue-600 text-white font-extrabold flex items-center justify-center text-sm shrink-0">🔥</span>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight truncate">파이어족·은퇴자산 초정밀 시뮬레이터</h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">물가상승률 · 4% 안전인출 · 국민연금/IRP 반영</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btnReset" type="button" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">초기화</button>
+        <button id="btnTheme" type="button" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800">🌙 다크</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 pb-12">
+    <!-- 빠른 프리셋 바 -->
+    <section class="mb-5">
+      <div class="flex items-center gap-2 overflow-x-auto pb-1 custom-scroll">
+        <span class="text-xs font-bold text-slate-500 shrink-0">빠른 시나리오:</span>
+        <button type="button" data-preset="office30" class="preset-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 shrink-0">30대 직장인 기본</button>
+        <button type="button" data-preset="fireCouple" class="preset-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 shrink-0">맞벌이 45세 파이어</button>
+        <button type="button" data-preset="mid40" class="preset-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 shrink-0">40대 중반 은퇴준비</button>
+        <button type="button" data-preset="pre50" class="preset-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 shrink-0">50대 은퇴 임박</button>
+        <button type="button" data-preset="highSaver" class="preset-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 shrink-0">고소득 공격적 저축</button>
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- 좌측 입력 패널 -->
+      <div class="lg:col-span-7 space-y-5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+          <div class="flex border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50">
+            <button type="button" data-tab="panel-assets" class="in-tab flex-1 py-3 text-xs sm:text-sm font-bold text-blue-600 border-b-2 border-blue-600">1. 나이 · 자산 · 수익률</button>
+            <button type="button" data-tab="panel-spend" class="in-tab flex-1 py-3 text-xs sm:text-sm font-bold text-slate-500 border-b-2 border-transparent">2. 은퇴 생활비 · 연금 · 물가</button>
+          </div>
+
+          <div id="panel-assets" class="p-5 space-y-5">
+            <!-- 현재 나이 -->
+            <div>
+              <div class="flex justify-between items-center mb-1.5">
+                <label class="text-xs font-bold text-slate-700 dark:text-slate-300">현재 나이</label>
+                <div class="flex items-center gap-1">
+                  <input id="curAgeNum" type="number" min="20" max="65" step="1" value="34" class="w-20 text-right font-extrabold text-sm bg-slate-100 dark:bg-slate-800 rounded-lg px-2 py-1 tabular-nums" />
+                  <span class="text-xs text-slate-500">세</span>
+                </div>
+              </div>
+              <input id="curAge" type="range" min="20" max="65" step="1" value="34" class="w-full" />
+            </div>
+
+            <!-- 목표 은퇴 나이 -->
+            <div>
+              <div class="flex justify-between items-center mb-1.5">
+                <label class="text-xs font-bold text-slate-700 dark:text-slate-300">목표 은퇴 나이</label>
+                <div class="flex items-center gap-1">
+                  <input id="retAgeNum" type="number" min="30" max="75" step="1" value="55" class="w-20 text-right font-extrabold text-sm bg-slate-100 dark:bg-slate-800 rounded-lg px-2 py-1 tabular-nums" />
+                  <span class="text-xs text-slate-500">세</span>
+                </div>
+              </div>
+              <input id="retAge" type="range" min="30" max="75" step="1" value="55" class="w-full" />
+            </div>
+
+            <!-- 현재 금융자산 -->
+            <div>
+              <div class="flex justify-between items-center mb-1.5">
+                <label class="text-xs font-bold text-slate-700 dark:text-slate-300">현재 투자 가능 금융자산</label>
+                <div class="flex items-center gap-1">
+                  <input id="curAssetNum" type="number" min="0" max="300000" step="500" value="12000" class="w-28 text-right font-extrabold text-sm bg-slate-100 dark:bg-slate-800 rounded-lg px-2 py-1 tabular-nums" />
+                  <span class="text-xs text-slate-500">만원</span>
+                </div>
+              </div>
+              <input id="curAsset" type="range" min="0" max="200000" step="500" value="12000" class="w-full" />
+              <div class="flex justify-between text-[11px] text-slate-400 mt-1"><span>0원</span><span>5억</span><span>10억</span><span>20억</span></div>
+            </div>
+
+            <!-- 월 저축/투자액 -->
+            <div>
+              <div class="flex justify-between items-center mb-1.5">
+                <label class="text-xs font-bold text-slate-700 dark:text-slate-300">월 적립 투자액 (저축+연금 포함)</label>
+                <div class="flex items-center gap-1">
+                  <input id="monthlySaveNum" type="number" min="0" max="2000" step="10" value="200" class="w-24 text-right font-extrabold text-sm bg-slate-100 dark:bg-slate-800 rounded-lg px-2 py-1 tabular-nums" />
+                  <span class="text-xs text-slate-500">만원/월</span>
+                </div>
+              </div>
+              <input id="monthlySave" type="range" min="0" max="1500" step="10" value="200" class="w-full" />
+            </div>
+
+            <!-- 축적기 / 은퇴기 수익률 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <div class="flex justify-between items-center mb-1.5">
+                  <label class="text-xs font-bold text-slate-700 dark:text-slate-300">은퇴 전 연 수익률</label>
+                  <div class="flex items-center gap-1">
+                    <input id="preReturnNum" type="number" min="1" max="15" step="0.5" value="7.0" class="w-16 text-right font-extrabold text-sm bg-slate-100 dark:bg-slate-800 rounded-lg px-2 py-1 tabular-nums" />
+                    <span class="text-xs text-slate-500">%</span>
+                  </div>
+                </div>
+                <input id="preReturn" type="range" min="1" max="15" step="0.5" value="7.0" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between items-center mb-1.5">
+                  <label class="text-xs font-bold text-slate-700 dark:text-slate-300">은퇴 후 연 수익률</label>
+                  <div class="flex items-center gap-1">
+                    <input id="postReturnNum" type="number" min="1" max="10" step="0.5" value="4.5" class="w-16 text-right font-extrabold text-sm bg-slate-100 dark:bg-slate-800 rounded-lg px-2 py-1 tabular-nums" />
+                    <span class="text-xs text-slate-500">%</span>
+                  </div>
+                </div>
+                <input id="postReturn" type="range" min="1" max="10" step="0.5" value="4.5" class="w-full" />
+              </div>
+            </div>
+          </div>
+
+          <div id="panel-spend" class="p-5 space-y-5 hidden">
+            <div>
+              <div class="flex justify-between items-center mb-1.5">
+                <label class="text-xs font-bold text-slate-700 dark:text-slate-300">은퇴 후 희망 월 생활비 (현재가치)</label>
+                <div class="flex items-center gap-1">
+                  <input id="monthlySpendNum" type="number" min="100" max="1500" step="10" value="350" class="w-24 text-right font-extrabold text-sm bg-slate-100 dark:bg-slate-800 rounded-lg px-2 py-1 tabular-nums" />
+                  <span class="text-xs text-slate-500">만원/월</span>
+                </div>
+              </div>
+              <input id="monthlySpend" type="range" min="100" max="1200" step="10" value="350" class="w-full" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <div class="flex justify-between items-center mb-1.5">
+                  <label class="text-xs font-bold text-slate-700 dark:text-slate-300">연 물가상승률</label>
+                  <div class="flex items-center gap-1">
+                    <input id="inflationNum" type="number" min="0" max="6" step="0.1" value="2.5" class="w-16 text-right font-extrabold text-sm bg-slate-100 dark:bg-slate-800 rounded-lg px-2 py-1 tabular-nums" />
+                    <span class="text-xs text-slate-500">%</span>
+                  </div>
+                </div>
+                <input id="inflation" type="range" min="0" max="6" step="0.1" value="2.5" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between items-center mb-1.5">
+                  <label class="text-xs font-bold text-slate-700 dark:text-slate-300">기대 수명</label>
+                  <div class="flex items-center gap-1">
+                    <input id="lifeAgeNum" type="number" min="75" max="105" step="1" value="95" class="w-16 text-right font-extrabold text-sm bg-slate-100 dark:bg-slate-800 rounded-lg px-2 py-1 tabular-nums" />
+                    <span class="text-xs text-slate-500">세</span>
+                  </div>
+                </div>
+                <input id="lifeAge" type="range" min="75" max="105" step="1" value="95" class="w-full" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <div class="flex justify-between items-center mb-1.5">
+                  <label class="text-xs font-bold text-slate-700 dark:text-slate-300">예상 국민연금 (65세~, 현재가치)</label>
+                  <div class="flex items-center gap-1">
+                    <input id="npsNum" type="number" min="0" max="300" step="10" value="120" class="w-20 text-right font-extrabold text-sm bg-slate-100 dark:bg-slate-800 rounded-lg px-2 py-1 tabular-nums" />
+                    <span class="text-xs text-slate-500">만원/월</span>
+                  </div>
+                </div>
+                <input id="nps" type="range" min="0" max="300" step="10" value="120" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between items-center mb-1.5">
+                  <label class="text-xs font-bold text-slate-700 dark:text-slate-300">개인연금·IRP (55세~, 현재가치)</label>
+                  <div class="flex items-center gap-1">
+                    <input id="irpNum" type="number" min="0" max="300" step="10" value="60" class="w-20 text-right font-extrabold text-sm bg-slate-100 dark:bg-slate-800 rounded-lg px-2 py-1 tabular-nums" />
+                    <span class="text-xs text-slate-500">만원/월</span>
+                  </div>
+                </div>
+                <input id="irp" type="range" min="0" max="300" step="10" value="60" class="w-full" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 우측 스티키 결과 대시보드 -->
+      <div class="lg:col-span-5 lg:sticky lg:top-20 space-y-4">
+        <div id="heroCard" class="rounded-2xl p-6 text-white bg-gradient-to-br from-blue-600 to-indigo-700 shadow-lg">
+          <div class="flex items-center justify-between mb-2">
+            <span id="statusBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-white/20">파이어 진단</span>
+            <span id="yearsToRet" class="text-xs text-blue-100 font-semibold tabular-nums">은퇴까지 21년</span>
+          </div>
+          <div class="text-xs text-blue-100">은퇴 시점 예상 금융자산 (명목)</div>
+          <div id="retAssetHero" class="text-3xl sm:text-4xl font-extrabold tracking-tight my-1 tabular-nums">0원</div>
+          <div id="retRealSub" class="text-xs text-blue-100 tabular-nums">현재가치 환산: 0원</div>
+          <div class="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-white/20 text-xs">
+            <div>
+              <div class="text-blue-100">4% 룰 필요자산 (현재가치)</div>
+              <div id="fireNeedVal" class="font-extrabold text-base tabular-nums mt-0.5">0원</div>
+            </div>
+            <div>
+              <div class="text-blue-100">자산 유지 가능 나이</div>
+              <div id="sustainAgeVal" class="font-extrabold text-base tabular-nums mt-0.5">95세+</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 자산 워터폴 -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+          <h2 class="text-sm font-extrabold mb-3">은퇴 자금 구성 워터폴</h2>
+          <div class="space-y-2.5 text-xs tabular-nums">
+            <div class="flex justify-between"><span class="text-slate-500">현재 자산 복리 성장분</span><span id="wfInit" class="font-bold">0원</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">향후 월 적립 원금 합계</span><span id="wfContrib" class="font-bold">0원</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">적립금 복리 투자수익</span><span id="wfGain" class="font-bold text-emerald-600 dark:text-emerald-400">0원</span></div>
+            <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex justify-between text-sm"><span class="font-extrabold">은퇴 시점 총자산</span><span id="wfTotal" class="font-extrabold text-blue-600 dark:text-blue-400">0원</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">기대수명 시점 잔존자산</span><span id="wfEnd" class="font-bold">0원</span></div>
+          </div>
+        </div>
+
+        <!-- 맞춤형 동적 팁 -->
+        <div class="bg-amber-50/80 dark:bg-amber-950/30 rounded-2xl border border-amber-200 dark:border-amber-900/50 p-4">
+          <h3 class="text-xs font-extrabold text-amber-800 dark:text-amber-300 mb-2">💡 맞춤형 파이어 가속 팁</h3>
+          <ul id="tipsList" class="space-y-1.5 text-xs text-amber-900 dark:text-amber-100 leading-relaxed"></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 하단 3탭 정밀 분석 -->
+    <section class="mt-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+      <div class="flex border-b border-slate-200 dark:border-slate-800 overflow-x-auto">
+        <button type="button" data-btab="bt-chart" class="b-tab px-5 py-3 text-xs sm:text-sm font-bold text-blue-600 border-b-2 border-blue-600 shrink-0">연령별 자산 곡선 (SVG)</button>
+        <button type="button" data-btab="bt-table" class="b-tab px-5 py-3 text-xs sm:text-sm font-bold text-slate-500 border-b-2 border-transparent shrink-0">연령별 시뮬레이션 표</button>
+        <button type="button" data-btab="bt-rules" class="b-tab px-5 py-3 text-xs sm:text-sm font-bold text-slate-500 border-b-2 border-transparent shrink-0">인출률별(3.5%/4%/5%) 비교</button>
+      </div>
+      <div id="bt-chart" class="p-5">
+        <div class="flex items-center justify-between mb-3 text-xs text-slate-500">
+          <span>파란선: 은퇴 전 축적기 · 초록/빨강: 은퇴 후 인출기 (현재가치 기준)</span>
+          <span id="chartPeakLabel" class="font-bold text-slate-700 dark:text-slate-200 tabular-nums"></span>
+        </div>
+        <div id="svgChartWrap" class="w-full overflow-x-auto"></div>
+      </div>
+      <div id="bt-table" class="p-5 hidden overflow-x-auto">
+        <table class="w-full text-xs text-right tabular-nums">
+          <thead>
+            <tr class="border-b border-slate-200 dark:border-slate-700 text-slate-500">
+              <th class="py-2 text-left">나이</th>
+              <th class="py-2">구분</th>
+              <th class="py-2">연 저축/인출</th>
+              <th class="py-2">연금 수령</th>
+              <th class="py-2">연말 자산(명목)</th>
+              <th class="py-2">현재가치 환산</th>
+            </tr>
+          </thead>
+          <tbody id="ageTableBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+        </table>
+      </div>
+      <div id="bt-rules" class="p-5 hidden">
+        <div id="rulesGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs tabular-nums"></div>
+      </div>
+    </section>
+
+    <section class="mt-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5">
+      <h2 class="text-sm font-extrabold mb-3">관련 시뮬레이터 & 계산기</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+        <a href="../sim-us-tax-isa/" class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500">
+          <div class="font-bold mb-1">미국주식 양도세·ISA 절세 시뮬레이터</div>
+          <div class="text-slate-500">연금저축·ISA로 은퇴자산 세후 수익 극대화</div>
+        </a>
+        <a href="../national-pension-bep/" class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500">
+          <div class="font-bold mb-1">국민연금 조기·연기 손익분기 계산기</div>
+          <div class="text-slate-500">언제 받는 게 유리한지 손익분기 나이 계산</div>
+        </a>
+        <a href="../year-end-tax-2026/" class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500">
+          <div class="font-bold mb-1">2026 연말정산 초정밀 시뮬레이터</div>
+          <div class="text-slate-500">IRP·연금저축 세액공제 환급액 즉시 확인</div>
+        </a>
+      </div>
+      <p class="mt-4 text-[11px] text-slate-400">※ 투자 권유 아님 · 단순 시뮬레이션 참고용. 수익률과 물가는 미래를 보장하지 않으며 세금·건보료 변수는 단순화되어 있습니다.</p>
+    </section>
+  </main>
+
+  <!-- 모바일 스티키 요약 바 -->
+  <div class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-4 py-3 shadow-lg">
+    <div class="flex items-center justify-between tabular-nums">
+      <div>
+        <div class="text-[11px] text-slate-500">은퇴 시점 자산 (현재가치)</div>
+        <div id="mobHero" class="text-base font-extrabold text-blue-600 dark:text-blue-400">0원</div>
+      </div>
+      <div class="text-right">
+        <div class="text-[11px] text-slate-500">유지 가능 나이</div>
+        <div id="mobSustain" class="text-base font-extrabold">95세+</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const ids = ['curAge','retAge','curAsset','monthlySave','preReturn','postReturn','monthlySpend','inflation','lifeAge','nps','irp'];
+      const presets = {
+        office30:  { curAge:34, retAge:55, curAsset:12000, monthlySave:200, preReturn:7.0, postReturn:4.5, monthlySpend:350, inflation:2.5, lifeAge:95, nps:120, irp:60 },
+        fireCouple:{ curAge:33, retAge:45, curAsset:35000, monthlySave:450, preReturn:7.5, postReturn:5.0, monthlySpend:400, inflation:2.5, lifeAge:95, nps:180, irp:100 },
+        mid40:     { curAge:44, retAge:60, curAsset:32000, monthlySave:250, preReturn:6.5, postReturn:4.5, monthlySpend:380, inflation:2.5, lifeAge:95, nps:140, irp:80 },
+        pre50:     { curAge:53, retAge:62, curAsset:55000, monthlySave:300, preReturn:5.5, postReturn:4.0, monthlySpend:350, inflation:2.5, lifeAge:95, nps:150, irp:90 },
+        highSaver: { curAge:36, retAge:50, curAsset:40000, monthlySave:600, preReturn:8.0, postReturn:5.0, monthlySpend:500, inflation:2.5, lifeAge:95, nps:160, irp:120 }
+      };
+
+      function fmtKRW(man) {
+        const sign = man < 0 ? '-' : '';
+        const a = Math.abs(Math.round(man));
+        if (a >= 10000) {
+          const uk = Math.floor(a / 10000);
+          const rem = a % 10000;
+          return sign + uk.toLocaleString() + '억' + (rem > 0 ? ' ' + rem.toLocaleString() + '만원' : '원');
+        }
+        return sign + a.toLocaleString() + '만원';
+      }
+
+      function bindPair(id) {
+        const r = document.getElementById(id);
+        const n = document.getElementById(id + 'Num');
+        r.addEventListener('input', () => { n.value = r.value; recalc(); });
+        n.addEventListener('input', () => { r.value = n.value; recalc(); });
+      }
+      ids.forEach(bindPair);
+
+      document.querySelectorAll('.in-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.in-tab').forEach(b => {
+            b.classList.remove('text-blue-600','border-blue-600');
+            b.classList.add('text-slate-500','border-transparent');
+          });
+          btn.classList.add('text-blue-600','border-blue-600');
+          btn.classList.remove('text-slate-500','border-transparent');
+          ['panel-assets','panel-spend'].forEach(p => document.getElementById(p).classList.toggle('hidden', p !== btn.dataset.tab));
+        });
+      });
+
+      document.querySelectorAll('.b-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.b-tab').forEach(b => {
+            b.classList.remove('text-blue-600','border-blue-600');
+            b.classList.add('text-slate-500','border-transparent');
+          });
+          btn.classList.add('text-blue-600','border-blue-600');
+          btn.classList.remove('text-slate-500','border-transparent');
+          ['bt-chart','bt-table','bt-rules'].forEach(p => document.getElementById(p).classList.toggle('hidden', p !== btn.dataset.btab));
+        });
+      });
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = presets[btn.dataset.preset];
+          if (!p) return;
+          ids.forEach(k => { document.getElementById(k).value = p[k]; document.getElementById(k + 'Num').value = p[k]; });
+          recalc();
+        });
+      });
+
+      document.getElementById('btnReset').addEventListener('click', () => {
+        const p = presets.office30;
+        ids.forEach(k => { document.getElementById(k).value = p[k]; document.getElementById(k + 'Num').value = p[k]; });
+        recalc();
+      });
+
+      document.getElementById('btnTheme').addEventListener('click', () => {
+        const h = document.documentElement;
+        const dark = h.classList.toggle('dark');
+        h.classList.toggle('light', !dark);
+        document.getElementById('btnTheme').textContent = dark ? '☀️ 라이트' : '🌙 다크';
+      });
+
+      function simulate(v) {
+        const curAge = Math.min(v.curAge, v.retAge - 1);
+        const retAge = Math.max(v.retAge, curAge + 1);
+        const lifeAge = Math.max(v.lifeAge, retAge + 5);
+        const preR = v.preReturn / 100;
+        const postR = v.postReturn / 100;
+        const inf = v.inflation / 100;
+
+        let bal = v.curAsset;
+        let initGrown = v.curAsset;
+        let contribSum = 0;
+        let retBal = 0;
+        let retRealBal = 0;
+        let depleteAge = null;
+        const rows = [];
+
+        for (let age = curAge; age <= lifeAge; age++) {
+          const yr = age - curAge;
+          const deflator = Math.pow(1 + inf, yr);
+          const isRet = age >= retAge;
+          let flow = 0;
+          let pension = 0;
+          if (!isRet) {
+            const annSave = v.monthlySave * 12;
+            flow = annSave;
+            bal = bal * (1 + preR) + annSave;
+            initGrown = initGrown * (1 + preR);
+            contribSum += annSave;
+            if (age === retAge - 1) {
+              retBal = bal;
+              retRealBal = bal / Math.pow(1 + inf, retAge - curAge);
+            }
+          } else {
+            const needNom = v.monthlySpend * 12 * deflator;
+            const npsNom = age >= 65 ? v.nps * 12 * deflator : 0;
+            const irpNom = age >= 55 ? v.irp * 12 * deflator : 0;
+            pension = npsNom + irpNom;
+            const netDraw = Math.max(0, needNom - pension);
+            flow = -netDraw;
+            bal = bal * (1 + postR) - netDraw;
+            if (bal <= 0 && depleteAge === null) {
+              depleteAge = age;
+              bal = 0;
+            }
+          }
+          rows.push({ age, isRet, flow, pension, nom: bal, real: bal / deflator });
+        }
+        const netAnnualSpendNow = Math.max(0, (v.monthlySpend - (v.nps * 0.65 + v.irp * 0.7)) * 12);
+        const fireNeed4 = netAnnualSpendNow * 25;
+        return { curAge, retAge, lifeAge, retBal, retRealBal, initGrown, contribSum, gain: Math.max(0, retBal - initGrown - contribSum), endBal: bal, depleteAge, fireNeed4, rows };
+      }
+
+      function renderChart(rows, retAge) {
+        const W = 720, H = 240, padL = 58, padR = 20, padT = 20, padB = 32;
+        const maxVal = Math.max(10000, ...rows.map(r => r.real));
+        const xScale = i => padL + (i / Math.max(1, rows.length - 1)) * (W - padL - padR);
+        const yScale = v => H - padB - (Math.max(0, v) / maxVal) * (H - padT - padB);
+
+        const retIdx = rows.findIndex(r => r.age >= retAge);
+        const prePts = rows.slice(0, retIdx + 1).map((r, i) => `${xScale(i).toFixed(1)},${yScale(r.real).toFixed(1)}`).join(' ');
+        const postPts = rows.slice(Math.max(0, retIdx)).map((r, i) => `${xScale(retIdx + i).toFixed(1)},${yScale(r.real).toFixed(1)}`).join(' ');
+        const rx = xScale(Math.max(0, retIdx)).toFixed(1);
+        const endZero = rows[rows.length - 1].real <= 0;
+
+        let grid = '';
+        for (let k = 0; k <= 4; k++) {
+          const val = (maxVal * k) / 4;
+          const y = yScale(val).toFixed(1);
+          grid += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="currentColor" stroke-opacity="0.1" />`;
+          grid += `<text x="${padL-6}" y="${Number(y)+4}" text-anchor="end" font-size="10" fill="#94a3b8">${Math.round(val/10000)}억</text>`;
+        }
+        const xTicks = [0, Math.floor(rows.length/3), Math.floor(rows.length*2/3), rows.length-1];
+        let xLbls = '';
+        xTicks.forEach(idx => {
+          if (rows[idx]) xLbls += `<text x="${xScale(idx).toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="10" fill="#94a3b8">${rows[idx].age}세</text>`;
+        });
+
+        document.getElementById('svgChartWrap').innerHTML = `
+          <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto">
+            ${grid}
+            <line x1="${rx}" y1="${padT}" x2="${rx}" y2="${H-padB}" stroke="#f59e0b" stroke-dasharray="4 4" stroke-width="1.5" />
+            <text x="${rx}" y="${padT-5}" text-anchor="middle" font-size="10" font-weight="700" fill="#f59e0b">은퇴 ${retAge}세</text>
+            <polyline fill="none" stroke="#2563eb" stroke-width="3" points="${prePts}" />
+            <polyline fill="none" stroke="${endZero ? '#ef4444' : '#10b981'}" stroke-width="3" points="${postPts}" />
+            ${xLbls}
+          </svg>`;
+      }
+
+      function recalc() {
+        const v = {};
+        ids.forEach(k => { v[k] = parseFloat(document.getElementById(k + 'Num').value) || 0; });
+        const res = simulate(v);
+
+        const ok = res.depleteAge === null;
+        const hero = document.getElementById('heroCard');
+        hero.className = 'rounded-2xl p-6 text-white shadow-lg bg-gradient-to-br ' + (ok ? 'from-emerald-600 to-teal-700' : 'from-rose-600 to-orange-600');
+        document.getElementById('statusBadge').textContent = ok ? '✅ 파이어 유지 가능' : '⚠️ ' + res.depleteAge + '세 자산 고갈 위험';
+        document.getElementById('yearsToRet').textContent = '은퇴까지 ' + (res.retAge - res.curAge) + '년';
+        document.getElementById('retAssetHero').textContent = fmtKRW(res.retBal);
+        document.getElementById('retRealSub').textContent = '현재가치 환산: ' + fmtKRW(res.retRealBal);
+        document.getElementById('fireNeedVal').textContent = fmtKRW(res.fireNeed4);
+        document.getElementById('sustainAgeVal').textContent = ok ? res.lifeAge + '세 이상' : res.depleteAge + '세 고갈';
+
+        document.getElementById('mobHero').textContent = fmtKRW(res.retRealBal);
+        document.getElementById('mobSustain').textContent = ok ? res.lifeAge + '세+' : res.depleteAge + '세 고갈';
+
+        document.getElementById('wfInit').textContent = fmtKRW(res.initGrown);
+        document.getElementById('wfContrib').textContent = fmtKRW(res.contribSum);
+        document.getElementById('wfGain').textContent = '+' + fmtKRW(res.gain);
+        document.getElementById('wfTotal').textContent = fmtKRW(res.retBal);
+        document.getElementById('wfEnd').textContent = fmtKRW(res.endBal);
+
+        const peak = Math.max(...res.rows.map(r => r.real));
+        document.getElementById('chartPeakLabel').textContent = '최고 자산(현재가치): ' + fmtKRW(peak);
+        renderChart(res.rows, res.retAge);
+
+        // Table (every 5 years + retAge + lifeAge)
+        const tbody = document.getElementById('ageTableBody');
+        tbody.innerHTML = res.rows.filter((r, i) => i === 0 || r.age === res.retAge || r.age === res.lifeAge || r.age % 5 === 0).map(r => `
+          <tr class="${r.age === res.retAge ? 'bg-blue-50/70 dark:bg-blue-950/30 font-bold' : ''}">
+            <td class="py-2 text-left">${r.age}세</td>
+            <td class="py-2">${r.isRet ? '인출기' : '축적기'}</td>
+            <td class="py-2 ${r.flow >= 0 ? 'text-blue-600' : 'text-rose-500'}">${r.flow >= 0 ? '+' : ''}${fmtKRW(r.flow)}</td>
+            <td class="py-2">${r.pension > 0 ? fmtKRW(r.pension) : '-'}</td>
+            <td class="py-2 font-semibold">${fmtKRW(r.nom)}</td>
+            <td class="py-2 text-slate-500">${fmtKRW(r.real)}</td>
+          </tr>`).join('');
+
+        // Rules comparison
+        const annualNet = Math.max(0, v.monthlySpend * 12);
+        const rules = [
+          { name: '보수적 3.5% 룰', rate: 0.035, desc: '장기 저금리·40년 이상 초장기 은퇴 대비' },
+          { name: '표준 4.0% 룰', rate: 0.04, desc: '트리니티 스터디 표준 30년 안전인출' },
+          { name: '적극적 5.0% 룰', rate: 0.05, desc: '국민연금·배당 보완 시 유동적 인출' }
+        ];
+        document.getElementById('rulesGrid').innerHTML = rules.map(rl => {
+          const need = annualNet / rl.rate;
+          const pct = Math.min(100, Math.round((res.retRealBal / Math.max(1, need)) * 100));
+          return `<div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700">
+            <div class="font-extrabold text-sm mb-1">${rl.name}</div>
+            <div class="text-slate-500 text-[11px] mb-2">${rl.desc}</div>
+            <div class="text-lg font-extrabold text-blue-600 dark:text-blue-400">${fmtKRW(need)}</div>
+            <div class="mt-2 h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-blue-600" style="width:${pct}%"></div></div>
+            <div class="text-[11px] text-slate-500 mt-1">은퇴시점 달성률 ${pct}%</div>
+          </div>`;
+        }).join('');
+
+        // Dynamic Tips
+        const plus30 = simulate({ ...v, monthlySave: v.monthlySave + 30 });
+        const plus1r = simulate({ ...v, preReturn: v.preReturn + 1.0 });
+        const tips = [
+          `월 저축액을 <strong>30만원</strong> 늘리면 은퇴 시점 자산이 <strong>+${fmtKRW(plus30.retBal - res.retBal)}</strong> 증가합니다.`,
+          `은퇴 전 연 수익률을 <strong>+1.0%p</strong> 높이면(저비용 인덱스·절세 계좌 활용) 은퇴 자산이 <strong>+${fmtKRW(plus1r.retBal - res.retBal)}</strong> 늘어납니다.`,
+          ok ? `기대수명(${res.lifeAge}세)까지 자산이 유지됩니다. 은퇴 3년 전부터 현금성 버퍼(2년치 생활비)를 별도 확보해 폭락장 순서위험을 줄이세요.`
+             : `현재 설정에서는 ${res.depleteAge}세에 자산이 고갈됩니다. 은퇴 나이를 2~3년 늦추거나 월 생활비를 10~15% 조정해 보세요.`
+        ];
+        document.getElementById('tipsList').innerHTML = tips.map(t => `<li>• ${t}</li>`).join('');
+      }
+
+      recalc();
+    })();
+  </script>
+</body>
+</html>
