@@ -188,9 +188,9 @@ html, body { max-width: 100%; overflow-x: clip; }
     </div>
   </main>
   <script>
-    function val(id) { return Number(document.getElementById('inp_' + id)?.value || 0); }
-    function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
-    function man(n) {
+    function val(id) { var el = document.getElementById('inp_' + id); var v = Number(el ? el.value : 0); if (!Number.isFinite(v)) v = 0; if (el && el.min !== '' && Number.isFinite(Number(el.min))) v = Math.max(Number(el.min), v); if (el && el.max !== '' && Number.isFinite(Number(el.max))) v = Math.min(Number(el.max), v); return v; }
+    function won(n) { return (Number.isFinite(n) ? Math.round(n) : 0).toLocaleString('ko-KR') + '원'; }
+    function man(n) { if (!Number.isFinite(n)) return '0만 원';
       const v = Math.round(n);
       if (Math.abs(v) >= 10000) {
         const eok = Math.floor(Math.abs(v) / 10000);

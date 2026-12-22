@@ -776,7 +776,7 @@
   });
 
   els.slider.addEventListener('input', () => {
-    state.amountMan = Number(els.slider.value);
+    var _sv = Number(els.slider.value); state.amountMan = Math.min(10000, Math.max(100, Number.isFinite(_sv) ? _sv : 1000));
     els.quickAmts.querySelectorAll('.q-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.v) === state.amountMan));
     update();
   });

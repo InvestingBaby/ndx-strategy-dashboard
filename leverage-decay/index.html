@@ -15,7 +15,103 @@
   <meta property="og:url" content="https://investingbaby.com/leverage-decay/" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <script src="../monetize_config.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "레버리지 ETF (TQQQ · SOXL) 음의 복리 시뮬레이터", "url": "https://investingbaby.com/leverage-decay/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "일간 등락 변동성이 반복되는 횡보장·하락장에서 1배 지수 대비 2배(QLD)·3배(TQQQ) 레버리지 ETF에 발생하는 음의 복리(Volatility Drag)를 계산합니다."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "레버리지 ETF는 왜 장기 횡보장에서 녹나요?", "acceptedAnswer": {"@type": "Answer", "text": "레버리지 ETF는 기간 전체 수익률의 3배가 아니라 '매일 종가 대비 일간 수익률'의 3배를 추종하기 때문에 등락이 반복되면 원금 기준이 계속 낮아집니다."}}, {"@type": "Question", "name": "반대로 추세 상승장에서는 어떤가요?", "acceptedAnswer": {"@type": "Answer", "text": "연속 상승이 이어지는 강세장에서는 반대로 양의 복리 효과가 발생해 3배 이상 수익이 나기도 합니다. 그래서 200일선 추세·변동성 필터가 중요합니다."}}, {"@type": "Question", "name": "레버리지 ETF의 운용 보수도 높은가요?", "acceptedAnswer": {"@type": "Answer", "text": "네, TQQQ·SOXL 등은 연 0.85~0.95% 수준의 높은 보수와 스왑 이자 비용이 매일 기준가에 차감됩니다."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "미국증시 투자 허브", "item": "https://investingbaby.com/"}, {"@type": "ListItem", "position": 2, "name": "전체 계산기 36종", "item": "https://investingbaby.com/calculators/"}, {"@type": "ListItem", "position": 3, "name": "레버리지 ETF (TQQQ · SOXL) 음의 복리 시뮬레이터", "item": "https://investingbaby.com/leverage-decay/"}]}]}</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "레버리지 ETF (TQQQ · SOXL) 음의 복리 시뮬레이터",
+      "url": "https://investingbaby.com/leverage-decay/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "description": "일간 등락 변동성이 반복되는 횡보장·하락장에서 1배 지수 대비 2배(QLD)·3배(TQQQ) 레버리지 ETF에 발생하는 음의 복리(Volatility Drag)를 계산합니다."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "레버리지 ETF는 왜 장기 횡보장에서 녹나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "레버리지 ETF는 기간 전체 수익률의 3배가 아니라 '매일 종가 대비 일간 수익률'의 3배를 추종하기 때문에 등락이 반복되면 원금 기준이 계속 낮아집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "반대로 추세 상승장에서는 어떤가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "연속 상승이 이어지는 강세장에서는 반대로 양의 복리 효과가 발생해 3배 이상 수익이 나기도 합니다. 그래서 200일선 추세·변동성 필터가 중요합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "레버리지 ETF의 운용 보수도 높은가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네, TQQQ·SOXL 등은 연 0.85~0.95% 수준의 높은 보수와 스왑 이자 비용이 매일 기준가에 차감됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "기초지수가 하루 +10% 오르고 다음 날 -10% 내리면 3배 레버리지는 본전인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 기초지수는 1.10 × 0.90 = 0.99(-1%)이지만, 3배 레버리지는 하루 +30% 후 -30%를 겪어 1.30 × 0.70 = 0.91(-9%)이 됩니다. 변동 폭이 커질수록 본전 대비 손실 격차가 급격히 확대됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "지수가 하락한 뒤 다시 올라올 때 왜 회복이 느린가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "-50% 하락한 자산이 원금을 회복하려면 +50%가 아니라 +100% 상승이 필요하기 때문입니다. 3배 레버리지는 하락장에서 낙폭이 훨씬 깊어져 같은 지수 반등에도 원금 회복에 더 오랜 시간과 높은 상승률이 요구됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "레버리지 ETF를 장기 보유하면 무조건 손해를 보나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "강한 일방향 상승 추세에서는 일일 복리 효과가 유리하게 작용해 3배 이상의 성과가 나오기도 하지만, 횡보장·급락장에서는 변동성 끌림과 운용보수·금융비용(이자) 부담으로 장기 성과가 크게 훼손될 수 있습니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "미국증시 투자 허브",
+          "item": "https://investingbaby.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "전체 계산기 36종",
+          "item": "https://investingbaby.com/calculators/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "레버리지 ETF (TQQQ · SOXL) 음의 복리 시뮬레이터",
+          "item": "https://investingbaby.com/leverage-decay/"
+        }
+      ]
+    }
+  ]
+}
+</script>
   <style>
 :root { --bg:#070a0f; --panel:#0d121a; --panel2:#111824; --line:rgba(255,255,255,0.08); --line2:rgba(255,255,255,0.14); --text:#f1f5f9; --muted:#94a3b8; --faint:#64748b; --accent:#7aa2d8; --ok:#5eead4; --warn:#f59e0b; --bad:#e05263; }
 * { box-sizing:border-box; }
@@ -156,9 +252,9 @@ html, body { max-width: 100%; overflow-x: clip; }
     <p class="lead">일간 등락 변동성이 반복되는 횡보장·하락장에서 1배 지수 대비 2배(QLD)·3배(TQQQ) 레버리지 ETF에 발생하는 음의 복리(Volatility Drag)를 계산합니다.</p>
 
     <section class="card">
-      <div class="inp-grid"><div class="fld"><label for="inp_inv">투자 원금 (만 원)</label><input id="inp_inv" type="number" value="1000" step="100" oninput="runCalc()" /></div>
-<div class="fld"><label for="inp_vol">일간 평균 등락폭 (%, 예: 2%)</label><input id="inp_vol" type="number" value="2.0" step="0.2" oninput="runCalc()" /></div>
-<div class="fld"><label for="inp_days">횡보 반복 거래일 수 (일)</label><input id="inp_days" type="number" value="120" step="20" oninput="runCalc()" /></div></div>
+      <div class="inp-grid"><div class="fld"><label for="inp_inv">투자 원금 (만 원)</label><input id="inp_inv" inputmode="numeric" type="number" value="1000" step="100" oninput="runCalc()" /></div>
+<div class="fld"><label for="inp_vol">일간 평균 등락폭 (%, 예: 2%)</label><input id="inp_vol" inputmode="decimal" type="number" value="2.0" step="0.2" oninput="runCalc()" /></div>
+<div class="fld"><label for="inp_days">횡보 반복 거래일 수 (일)</label><input id="inp_days" inputmode="numeric" type="number" value="120" step="20" oninput="runCalc()" /></div></div>
       <div class="kpi-grid" id="kpiOut"></div>
       <div class="verdict" id="verdictOut"></div>
     </section>
@@ -182,7 +278,32 @@ html, body { max-width: 100%; overflow-x: clip; }
       <b>기준 출처:</b> 일간 리밸런싱 레버리지 ETF 수익률 수학 모델 (1 + k*r) 누적곱<br />
       ※ 본 계산기는 100% 브라우저 로컬에서 동작하며 입력 정보는 서버에 저장되지 않습니다. 법령·세율·금융사 조건에 따라 실제 금액과 차이가 있을 수 있으며, 순수 정보 제공·시뮬레이션 목적(투자·세무 자문 아님)으로만 참고해 주세요.
     </div>
-  </main>
+  
+<section id="ibP2GuideFaq" class="ib-p2-guide-faq" aria-label="레버리지 ETF 변동성 끌림 핵심 해설 & FAQ" style="margin:24px auto 16px;padding:18px 20px;border-radius:14px;background:rgba(15,23,42,0.72);border:1px solid rgba(148,163,184,0.22);color:#e2e8f0;max-width:960px;">
+  <h2 style="margin:0 0 12px;font-size:17px;font-weight:800;color:#f8fafc;">📘 레버리지 ETF 변동성 끌림 핵심 해설 & FAQ</h2>
+  <ol style="margin:0 0 16px;padding-left:20px;font-size:13.5px;color:#cbd5e1;">
+    <li style="margin-bottom:6px;line-height:1.65;">2배·3배 레버리지 ETF(예: TQQQ, SOXL 등)는 기간 누적 수익률이 아니라 <strong>하루(일일) 수익률의 배수</strong>를 추종하도록 매일 재조정(리밸런싱)됩니다.</li>
+    <li style="margin-bottom:6px;line-height:1.65;">지수가 상승과 하락을 반복하는 횡보장에서는 <strong>변동성 끌림(Volatility Decay)</strong> 때문에 기초지수가 원점으로 돌아와도 레버리지 ETF는 손실이 누적됩니다.</li>
+    <li style="margin-bottom:6px;line-height:1.65;">레버리지 상품은 고위험 구조로 원금의 대부분을 잃을 수 있으며, 본 계산기는 투자 권유가 아닌 구조 이해용 시뮬레이션입니다.</li>
+  </ol>
+  <div class="ib-p2-faq-list">
+    <details style="background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.2);border-radius:10px;padding:11px 14px;margin-bottom:8px;">
+      <summary style="cursor:pointer;font-weight:700;font-size:14px;color:#f8fafc;line-height:1.5;">Q1. 기초지수가 하루 +10% 오르고 다음 날 -10% 내리면 3배 레버리지는 본전인가요?</summary>
+      <p style="margin:8px 0 0;font-size:13.5px;color:#cbd5e1;line-height:1.65;">A. 아니요. 기초지수는 1.10 × 0.90 = 0.99(-1%)이지만, 3배 레버리지는 하루 +30% 후 -30%를 겪어 1.30 × 0.70 = 0.91(-9%)이 됩니다. 변동 폭이 커질수록 본전 대비 손실 격차가 급격히 확대됩니다.</p>
+    </details>
+    <details style="background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.2);border-radius:10px;padding:11px 14px;margin-bottom:8px;">
+      <summary style="cursor:pointer;font-weight:700;font-size:14px;color:#f8fafc;line-height:1.5;">Q2. 지수가 하락한 뒤 다시 올라올 때 왜 회복이 느린가요?</summary>
+      <p style="margin:8px 0 0;font-size:13.5px;color:#cbd5e1;line-height:1.65;">A. -50% 하락한 자산이 원금을 회복하려면 +50%가 아니라 +100% 상승이 필요하기 때문입니다. 3배 레버리지는 하락장에서 낙폭이 훨씬 깊어져 같은 지수 반등에도 원금 회복에 더 오랜 시간과 높은 상승률이 요구됩니다.</p>
+    </details>
+    <details style="background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.2);border-radius:10px;padding:11px 14px;margin-bottom:8px;">
+      <summary style="cursor:pointer;font-weight:700;font-size:14px;color:#f8fafc;line-height:1.5;">Q3. 레버리지 ETF를 장기 보유하면 무조건 손해를 보나요?</summary>
+      <p style="margin:8px 0 0;font-size:13.5px;color:#cbd5e1;line-height:1.65;">A. 강한 일방향 상승 추세에서는 일일 복리 효과가 유리하게 작용해 3배 이상의 성과가 나오기도 하지만, 횡보장·급락장에서는 변동성 끌림과 운용보수·금융비용(이자) 부담으로 장기 성과가 크게 훼손될 수 있습니다.</p>
+    </details>
+  </div>
+  <p class="ib-legal-disclaimer" style="margin:12px 0 0;padding:10px 12px;border-radius:8px;background:rgba(2,6,23,0.45);font-size:12px;color:#94a3b8;line-height:1.55;">※ 본 페이지의 계산 결과·해설·FAQ는 정보 제공 및 학습 참고용이며 투자·세무 자문이 아닙니다. 모든 투자 및 세무 신고 판단의 책임은 본인에게 있습니다.</p>
+</section>
+
+</main>
   <script>
     function val(id) { return Number(document.getElementById('inp_' + id)?.value || 0); }
     function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }

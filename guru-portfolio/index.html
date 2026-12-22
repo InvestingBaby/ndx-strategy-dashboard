@@ -460,7 +460,7 @@
     }
 
     function renderHoldings(g) {
-      const amt = Math.max(0, Number(document.getElementById('mirrorAmt')?.value || 1000));
+      const _mRaw = Number(document.getElementById('mirrorAmt')?.value); const amt = Math.min(10000000, Math.max(0, Number.isFinite(_mRaw) ? _mRaw : 1000));
       const q = searchQ.trim().toLowerCase();
       const rows = g.holdings.filter(h => {
         if (curAct !== 'all' && h.act !== curAct) return false;
@@ -491,7 +491,7 @@
     }
 
     function renderClassic() {
-      const amt = Math.max(0, Number(document.getElementById('classicAmt')?.value || 1000));
+      const _cRaw = Number(document.getElementById('classicAmt')?.value); const amt = Math.min(10000000, Math.max(0, Number.isFinite(_cRaw) ? _cRaw : 1000));
       document.getElementById('classicGrid').innerHTML = CLASSICS.map(c =>
         `<div class="classic-card">
           <h4>${c.name}</h4>

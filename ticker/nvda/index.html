@@ -55,8 +55,74 @@ h1{margin:0 0 6px;font-size:clamp(22px,4.5vw,30px);line-height:1.25}
 .cta-btn:hover{background:rgba(56,189,248,0.24)}
 .disclaimer{margin-top:18px;padding:12px 14px;border-radius:10px;background:rgba(15,23,42,0.8);border:1px solid var(--line);font-size:12px;color:var(--sub);line-height:1.6}
 .hl-list{margin:0;padding-left:18px;font-size:13.5px;color:#e2e8f0}
+
+.ib-ticker-faq{margin-top:16px}
+.ib-ticker-faq h2{font-size:16px;font-weight:800;margin:0 0 10px;color:var(--txt,#f8fafc)}
+.ib-faq-item{border:1px solid var(--line,rgba(148,163,184,0.22));border-radius:10px;background:rgba(15,23,42,0.55);margin-bottom:8px;overflow:hidden}
+.ib-faq-item:last-child{margin-bottom:0}
+.ib-faq-item summary{cursor:pointer;list-style:none;padding:12px 14px;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;font-weight:700;color:var(--txt,#f8fafc);line-height:1.45;word-break:keep-all}
+.ib-faq-item summary::-webkit-details-marker{display:none}
+.ib-faq-item summary::after{content:"＋";flex:0 0 auto;font-size:15px;color:#38bdf8;font-weight:800}
+.ib-faq-item[open] summary::after{content:"－"}
+.ib-faq-ans{padding:0 14px 13px;font-size:13.5px;line-height:1.68;color:var(--sub,#cbd5e1);word-break:keep-all;border-top:1px solid rgba(148,163,184,0.12);padding-top:10px}
+[data-theme="light"] .ib-faq-item{background:#f8fafc;border-color:rgba(15,23,42,0.12)}
+[data-theme="light"] .ib-faq-item summary{color:#0f172a}
+[data-theme="light"] .ib-faq-ans{color:#334155;border-top-color:rgba(15,23,42,0.08)}
+@media (max-width:480px){.ib-faq-item summary{font-size:13.5px;padding:11px 12px}.ib-faq-ans{font-size:13px;padding:9px 12px 12px}}
+
 </style>
   <script src="../../monetize_config.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://investingbaby.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "종목·ETF 허브",
+          "item": "https://investingbaby.com/calculators/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "NVDA (엔비디아)",
+          "item": "https://investingbaby.com/ticker/nvda/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "엔비디아(NVDA) 주가가 올랐는데 원화 수익률이 다른 이유는 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "미국 개별주는 달러 주가 수익률에 원·달러 환율 변동이 곱해져 원화 실수령 수익률이 결정됩니다. 보유 기간 중 환율이 하락하면 달러 수익 일부가 상쇄되므로 환율 수익률 계산기로 함께 점검해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "엔비디아 매도 차익의 해외주식 양도세 기준은 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "매년 1월 1일~12월 31일 결제일(미국 T+1) 기준 전체 해외주식 실현손익을 합산해 250만 원 기본공제 초과분에 22%가 과세되며, 다음 해 5월 신고·납부 대상입니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <header class="ib-hdr">
@@ -95,6 +161,17 @@ h1{margin:0 0 6px;font-size:clamp(22px,4.5vw,30px);line-height:1.25}
       <div class="cta-row"><a class="cta-btn" href="../../if-bought-stock/" onclick="window.ibTrackEvent && ibTrackEvent('related_tool_click',{target_slug:'/if-bought-stock/',source_page:'ticker-nvda'})">과거 매수 시뮬레이터 →</a><a class="cta-btn" href="../../overseas-tax/" onclick="window.ibTrackEvent && ibTrackEvent('related_tool_click',{target_slug:'/overseas-tax/',source_page:'ticker-nvda'})">해외주식 양도세 계산기 →</a><a class="cta-btn" href="../../guru-cross/" onclick="window.ibTrackEvent && ibTrackEvent('related_tool_click',{target_slug:'/guru-cross/',source_page:'ticker-nvda'})">거장 포트폴리오 교차 확인 →</a></div>
     </section>
 
+        <section class="card ib-ticker-faq" id="ibTickerFaq" aria-label="NVDA 자주 묻는 질문">
+      <h2>NVDA 자주 묻는 질문 (FAQ)</h2>
+      <details class="ib-faq-item" open>
+        <summary>엔비디아(NVDA) 주가가 올랐는데 원화 수익률이 다른 이유는 무엇인가요?</summary>
+        <div class="ib-faq-ans">미국 개별주는 달러 주가 수익률에 원·달러 환율 변동이 곱해져 원화 실수령 수익률이 결정됩니다. 보유 기간 중 환율이 하락하면 달러 수익 일부가 상쇄되므로 환율 수익률 계산기로 함께 점검해야 합니다.</div>
+      </details>
+      <details class="ib-faq-item">
+        <summary>엔비디아 매도 차익의 해외주식 양도세 기준은 어떻게 되나요?</summary>
+        <div class="ib-faq-ans">매년 1월 1일~12월 31일 결제일(미국 T+1) 기준 전체 해외주식 실현손익을 합산해 250만 원 기본공제 초과분에 22%가 과세되며, 다음 해 5월 신고·납부 대상입니다.</div>
+      </details>
+    </section>
     <div class="disclaimer">
       ※ 본 페이지의 시뮬레이션은 입력 가정치 기반 참고용 결과이며 과거 또는 미래 수익률을 보장하지 않습니다. 투자 자문·종목 추천 목적이 아니며, 해외주식 양도세·배당세는 개인별 조건에 따라 달라질 수 있습니다.
     </div>

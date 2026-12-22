@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>QQQ vs QQQM 비교 계산기 · 2026 보수·장기 복리 차이 | 재테크베이비</title>
-  <meta name="description" content="나스닥100 대표 ETF QQQ(0.18%)와 QQQM(0.15%)의 운용보수, 10년·20년 장기 복리 차이, 유동성, ISA 국내상장 대안까지 한눈에 비교합니다." />
+  <title>2026 QQQ vs QQQM 비교 계산기 · 0.18% vs 0.15% 보수·양도세 | 재테크베이비</title>
+  <meta name="description" content="2026년 QQQ(0.18%)와 QQQM(0.15%)의 연 0.03%p 보수 차이가 10년·20년 복리 수익에 미치는 영향을 계산하세요. 기존 보유 QQQ 매도 시 22% 양도세와 갈아타기 손익분기까지 한눈에 비교합니다." />
   <link rel="canonical" href="https://investingbaby.com/etf-compare/qqq-vs-qqqm/" />
-  <meta property="og:title" content="QQQ(0.18%) vs QQQM(0.15%) 보수 차이 · 갈아타기 손익 계산기" />
-  <meta property="og:description" content="연 0.03%p 보수 차이, 기존 QQQ를 팔고 갈아타면 양도세 때문에 손해일까? 내 투자 기간 기준으로 바로 비교해 보세요." />
+  <meta property="og:title" content="2026 QQQ vs QQQM 비교 계산기 · 0.18% vs 0.15% 보수·양도세 | 재테크베이비" />
+  <meta property="og:description" content="2026년 QQQ(0.18%)와 QQQM(0.15%)의 연 0.03%p 보수 차이가 10년·20년 복리 수익에 미치는 영향을 계산하세요. 기존 보유 QQQ 매도 시 22% 양도세와 갈아타기 손익분기까지 한눈에 비교합니다." />
   <meta property="og:url" content="https://investingbaby.com/etf-compare/qqq-vs-qqqm/" />
   <meta property="og:type" content="website" />
   <style>
@@ -36,12 +36,24 @@
     footer { max-width:820px; margin:12px auto 24px; padding:0 16px; text-align:center; font-size:12px; color:var(--muted); }
   
     .num, .kpi .v, .kpi .kv, .k-val, input[type="number"] { font-variant-numeric: tabular-nums; }
-  </style>
+  
+/* === WO-GROW-04 CROSSLINK MATRIX === */
+.ib-crosslink-box{margin:18px 0;padding:16px 18px;border-radius:14px;background:rgba(15,23,42,0.72);border:1px solid rgba(148,163,184,0.18);}
+.ib-crosslink-hdr{font-size:13.5px;font-weight:800;color:#f8fafc;margin:0 0 10px;display:flex;align-items:center;gap:6px;}
+.ib-crosslink-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+@media(max-width:640px){.ib-crosslink-grid{grid-template-columns:1fr;}}
+.ib-crosslink-card{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:11px;background:rgba(11,17,32,0.88);border:1px solid rgba(56,189,248,0.22);text-decoration:none;color:#f1f5f9;transition:border-color .15s,transform .15s;}
+.ib-crosslink-card:hover{border-color:#38bdf8;transform:translateY(-1px);}
+.ib-crosslink-tag{display:inline-block;width:fit-content;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.14);color:#38bdf8;}
+.ib-crosslink-ttl{font-size:14px;font-weight:800;color:#f8fafc;line-height:1.35;}
+.ib-crosslink-sub{font-size:12px;color:#94a3b8;line-height:1.45;}
+
+</style>
   <script src="/monetize_config.js" defer></script>
   <meta property="og:image" content="https://investingbaby.com/assets/brand-mark.png" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "QQQ vs QQQM 비교 계산기", "applicationCategory": "FinanceApplication", "url": "https://investingbaby.com/etf-compare/qqq-vs-qqqm/"}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://investingbaby.com/"},{"@type":"ListItem","position":2,"name":"ETF 비교 계산기","item":"https://investingbaby.com/etf-compare/"},{"@type":"ListItem","position":3,"name":"QQQ vs QQQM 비교","item":"https://investingbaby.com/etf-compare/qqq-vs-qqqm/"}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"QQQ와 QQQM의 총보수 차이는 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"Invesco QQQ 현대화 공지 기준 QQQ는 연 0.18%, QQQM은 연 0.15%로 연 0.03%p 차이가 납니다."}},{"@type":"Question","name":"기존에 보유 중인 QQQ를 팔고 QQQM으로 갈아타는 게 유리한가요?","acceptedAnswer":{"@type":"Answer","text":"평가이익이 크게 쌓여 있다면 전량 매도 시 해외주식 양도소득세(연 250만 원 초과분 22%)가 즉시 발생해 보수 절감 효과보다 세금 부담이 더 클 수 있습니다. 신규 매수 자금이나 연 250만 원 비과세 공제 범위 내 분할 교체가 유리합니다."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "QQQ vs QQQM 비교 계산기", "applicationCategory": "FinanceApplication", "url": "https://investingbaby.com/etf-compare/qqq-vs-qqqm/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://investingbaby.com/"}, {"@type": "ListItem", "position": 2, "name": "ETF 비교 계산기", "item": "https://investingbaby.com/etf-compare/"}, {"@type": "ListItem", "position": 3, "name": "QQQ vs QQQM 비교", "item": "https://investingbaby.com/etf-compare/qqq-vs-qqqm/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "QQQ와 QQQM의 총보수 차이는 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "Invesco QQQ 현대화 공지 기준 QQQ는 연 0.18%, QQQM은 연 0.15%로 연 0.03%p 차이가 납니다."}}, {"@type": "Question", "name": "기존에 보유 중인 QQQ를 팔고 QQQM으로 갈아타는 게 유리한가요?", "acceptedAnswer": {"@type": "Answer", "text": "평가이익이 크게 쌓여 있다면 전량 매도 시 해외주식 양도소득세(연 250만 원 초과분 22%)가 즉시 발생해 보수 절감 효과보다 세금 부담이 더 클 수 있습니다. 신규 매수 자금이나 연 250만 원 비과세 공제 범위 내 분할 교체가 유리합니다."}}]}</script>
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="QQQ vs QQQM 2026 장기 보수·갈아타기 비교기" />
   <meta name="twitter:description" content="0.03%p 보수 절감액과 기존 보유자 양도세 손익분기를 숫자로 비교합니다." />
@@ -98,7 +110,16 @@
         <p>또한 연금저축펀드·IRP·중개형 ISA 계좌를 활용 중이라면 미국 직투(QQQ/QQQM) 대신 국내 상장 나스닥100 ETF를 활용해 세액공제와 과세이연 혜택을 챙기는 편이 세후 수익률에서 앞서는 경우가 많습니다. 상단 계산기에서 본인 투자금 기준 차이를 확인한 뒤 <a href="/etf-compare/" style="color:#38bdf8;">전체 ETF 비교 계산기</a>와 <a href="/isa-pension/" style="color:#38bdf8;">ISA·연금저축 계산기</a>를 함께 대조해 보세요.</p>
       </article>
 
-  </main>
+  
+<!-- WO-GROW-04 INTERNAL CROSSLINKS (NO UTM) -->
+<section class="ib-crosslink-box" aria-label="함께 확인하면 좋은 도구">
+  <h2 class="ib-crosslink-hdr">함께 확인하면 좋은 도구</h2>
+  <div class="ib-crosslink-grid">
+    <a class="ib-crosslink-card" href="/ticker/qqq/"><span class="ib-crosslink-tag">티커</span><span class="ib-crosslink-ttl">QQQ 티커 상세 정보 →</span><span class="ib-crosslink-sub">거래량·보수 0.18%·구성종목 기준</span></a>
+    <a class="ib-crosslink-card" href="/ticker/qqqm/"><span class="ib-crosslink-tag">티커</span><span class="ib-crosslink-ttl">QQQM 티커 상세 정보 →</span><span class="ib-crosslink-sub">장기 적립용 저보수 0.15% 나스닥100 ETF</span></a>
+  </div>
+</section>
+</main>
   <footer>
     <p>© 재테크베이비 · 본 계산 결과는 정보 제공 목적의 시뮬레이션이며 투자·세무 자문이 아닙니다.</p>
   </footer>

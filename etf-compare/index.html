@@ -417,8 +417,8 @@ window.ibSubmitNl = window.ibSubmitNl || function(e, form) {
     }
     
         function calcEtf() {
-          const p = Math.max(100, Number(document.getElementById('ecPrin').value) || 5000);
-          const yr = Math.max(1, Number(document.getElementById('ecYr').value) || 10);
+          const _pRaw = Number(document.getElementById('ecPrin').value); const p = Math.min(1000000, Math.max(100, Number.isFinite(_pRaw) ? _pRaw : 5000));
+          const _yrRaw = Number(document.getElementById('ecYr').value); const yr = Math.min(50, Math.max(1, Number.isFinite(_yrRaw) ? _yrRaw : 10));
           const list = [
             { nm:'QQQ (미국 직투)', fee:0.0018, tax:'양도세 22% (250만 공제)' },
             { nm:'QQQM (미국 직투)', fee:0.0015, tax:'양도세 22% (250만 공제)' },

@@ -486,6 +486,30 @@ def next_update_iso_kst(now: datetime) -> str:
     return next_update_dt_kst(now).isoformat(timespec="seconds")
 
 
+def compute_meta_staleness(
+    updated_at_kst: str,
+    next_update_iso: str,
+    now: Optional[datetime] = None,
+) -> tuple[bool, str]:
+    """[WO-AUTO-02] 실행 시점 기준 데이터 지연 여부(is_stale) 및 안내 문구(stale_notice) 산출."""
+    cur = now if now is not None else datetime.now(KST)
+    if cur.tzinfo is None:
+        cur = cur.replace(tzinfo=KST)
+    else:
+        cur = cur.astimezone(KST)
+    try:
+        nxt = datetime.fromisoformat(next_update_iso)
+        if nxt.tzinfo is None:
+            nxt = nxt.replace(tzinfo=KST)
+        else:
+            nxt = nxt.astimezone(KST)
+    except Exception:
+        return True, f"갱신 예정 시각 파싱 오류 (최근 반영: {updated_at_kst})"
+    if cur > nxt:
+        return True, f"데이터 갱신 지연 중 (최근 반영: {updated_at_kst} · 예정: {nxt.strftime('%Y-%m-%d %H:%M KST')})"
+    return False, ""
+
+
 # ----------------------------------------------------------------------------
 # 백테스트
 # ----------------------------------------------------------------------------
@@ -979,6 +1003,8 @@ def build() -> Tuple[dict, dict]:
             "next_update_kst": next_update_kst(now),
             "next_update_iso": next_update_iso_kst(now),
             "schedule_rule": "Tue-Sat 07:30 KST (UTC Mon-Fri 22:30)",
+            "is_stale": compute_meta_staleness(now.strftime("%Y-%m-%d %H:%M KST"), next_update_iso_kst(now), now)[0],
+            "stale_notice": compute_meta_staleness(now.strftime("%Y-%m-%d %H:%M KST"), next_update_iso_kst(now), now)[1],
             "latest_date": L["d"],
             "sources": sources,
             "total_records": len(series),

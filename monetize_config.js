@@ -943,11 +943,21 @@ window.ibTrack = function(eventName, params) {
     };
 
     function mountPhase5UI() {
-      // 1) 계산 완료 이벤트(calc_complete) 바인딩 — 초기 자동값 제외, 사용자 입력 변경 후 최초 유효 계산 1회만 전송(금액 비전송)
-      if (slug && NEXT_TOOL_MAP[slug]) {
+      // 1) 계산 시작/완료 이벤트(calc_start / calc_complete) 바인딩 — 지표형 페이지 제외 + 초기 시그니처(initialSig) 변경 시 1회 전송
+      var EXCLUDED_INDICATOR_SLUGS = ["fear-greed", "seohak-temp"];
+      if (slug && NEXT_TOOL_MAP[slug] && EXCLUDED_INDICATOR_SLUGS.indexOf(slug) === -1) {
         var userModified = false;
+        var calcStartSent = false;
         var firstValidCalcSent = false;
         var calcDebounceTimer = null;
+        function getInputSig() {
+          var vals = [];
+          document.querySelectorAll("input, select").forEach(function(el) {
+            vals.push((el.id || el.name || "") + "=" + (el.type === "checkbox" || el.type === "radio" ? (el.checked ? "1" : "0") : String(el.value || "")));
+          });
+          return vals.join("|");
+        }
+        var initialSig = getInputSig();
 
         function isResultValid() {
           var box = document.getElementById("verdictOut") || document.getElementById("kpiOut") || document.getElementById("resultArea") || document.getElementById("txOut") || document.getElementById("isOut") || document.getElementById("dvOut") || document.querySelector(".result, .res-box");
@@ -960,6 +970,7 @@ window.ibTrack = function(eventName, params) {
 
         function tryFireFirstValidCalc() {
           if (firstValidCalcSent || !userModified) return;
+          if (getInputSig() === initialSig) return;
           if (isResultValid()) {
             firstValidCalcSent = true;
             window.ibTrackEvent("calc_complete", { tool_slug: slug });
@@ -969,7 +980,12 @@ window.ibTrack = function(eventName, params) {
         document.querySelectorAll("input, select").forEach(function(inp) {
           ["input", "change"].forEach(function(evName) {
             inp.addEventListener(evName, function(ev) {
+              if (window.__ibIsRestoring) return;
               if (ev && ev.isTrusted === false && !window.__ibPresetTriggered) return;
+              if (!calcStartSent) {
+                calcStartSent = true;
+                window.ibTrackEvent("calc_start", { tool_slug: slug });
+              }
               userModified = true;
               if (calcDebounceTimer) clearTimeout(calcDebounceTimer);
               calcDebounceTimer = setTimeout(tryFireFirstValidCalc, 350);
@@ -2020,3 +2036,955 @@ window.ibTrack = function(eventName, params) {
   } catch (_e) {}
 })();
 // === IB_GLOBAL_DISCLAIMER_END ===
+
+
+// === IB_TABLE_SCROLL_V32_START ===
+/* 13) Global Mobile Table Scroll Auto-Wrapper & Readability Guard (v3.2 / GPT IB-261221-2119 표 1) */
+(function(){
+  try {
+    function ensureTableScrollCss(){
+      if (document.getElementById("ibTblScrollCss")) return;
+      var style = document.createElement("style");
+      style.id = "ibTblScrollCss";
+      style.textContent = [
+        "html,body{max-width:100%;overflow-x:clip;}",
+        ".ib-tbl-scroll{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 12px;border-radius:10px;}",
+        ".ib-tbl-scroll>table{width:100%;min-width:max-content;border-collapse:collapse;}",
+        ".ib-tbl-scroll th,.ib-tbl-scroll td{word-break:keep-all;overflow-wrap:break-word;vertical-align:middle;}",
+        ".ib-tbl-scroll th{white-space:nowrap;font-weight:700;line-height:1.4;padding:9px 10px;}",
+        "@media (max-width:768px){",
+        "  .ib-tbl-scroll{overscroll-behavior-x:contain;}",
+        "  .ib-tbl-scroll th,.ib-tbl-scroll td{font-size:12.5px;padding:8px 9px;}",
+        "}"
+      ].join("\n");
+      (document.head || document.documentElement).appendChild(style);
+    }
+
+    function hasScrollAncestor(el){
+      var p = el.parentElement;
+      while (p && p !== document.body && p !== document.documentElement) {
+        if (p.classList && (p.classList.contains("ib-tbl-scroll") || p.classList.contains("table-wrap") || p.classList.contains("tbl-wrap") || p.classList.contains("scroll-x"))) {
+          return true;
+        }
+        try {
+          var ox = window.getComputedStyle(p).overflowX;
+          if (ox === "auto" || ox === "scroll") return true;
+        } catch (_e) {}
+        p = p.parentElement;
+      }
+      return false;
+    }
+
+    function wrapTables(){
+      ensureTableScrollCss();
+      var tables = document.querySelectorAll("table");
+      for (var i = 0; i < tables.length; i++) {
+        var tbl = tables[i];
+        if (!tbl || !tbl.parentNode) continue;
+        if (tbl.dataset && tbl.dataset.ibTblWrapped === "1") continue;
+        if (hasScrollAncestor(tbl)) {
+          if (tbl.dataset) tbl.dataset.ibTblWrapped = "1";
+          continue;
+        }
+        var wrap = document.createElement("div");
+        wrap.className = "ib-tbl-scroll";
+        tbl.parentNode.insertBefore(wrap, tbl);
+        wrap.appendChild(tbl);
+        if (tbl.dataset) tbl.dataset.ibTblWrapped = "1";
+      }
+    }
+
+    var rafPending = false;
+    function scheduleWrap(){
+      if (rafPending) return;
+      rafPending = true;
+      (window.requestAnimationFrame || function(cb){ return setTimeout(cb, 16); })(function(){
+        rafPending = false;
+        try { wrapTables(); } catch (_e) {}
+      });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", wrapTables);
+    } else {
+      wrapTables();
+    }
+    window.addEventListener("load", wrapTables);
+    if (window.MutationObserver) {
+      var obs = new MutationObserver(function(muts){
+        for (var i = 0; i < muts.length; i++) {
+          if (muts[i].addedNodes && muts[i].addedNodes.length) {
+            scheduleWrap();
+            return;
+          }
+        }
+      });
+      var startObs = function(){
+        if (document.body) obs.observe(document.body, { childList: true, subtree: true });
+      };
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", startObs);
+      } else {
+        startObs();
+      }
+    }
+    window.ibWrapTables = wrapTables;
+  } catch (_e) {}
+})();
+// === IB_TABLE_SCROLL_V32_END ===
+
+
+// === IB_INPUTMODE_AUTO_GUARD_START ===
+/* 14) Global Numeric Input inputmode Auto-Enhancer (WO-SITE-02) */
+(function(){
+  try {
+    var DEC_RE = /rate|pct|yld|yield|ret|vol|raise|dgr|priceg|ratio|tax|apr|apy|fee|div|growth|inf|spread|margin|pe|beta/i;
+    function applyInputModes(){
+      var inputs = document.querySelectorAll('input[type="number"]');
+      for (var i = 0; i < inputs.length; i++) {
+        var el = inputs[i];
+        if (!el || el.getAttribute("inputmode")) continue;
+        var step = String(el.getAttribute("step") || "");
+        var key = String((el.id || "") + " " + (el.name || ""));
+        var isDec = (step.indexOf(".") !== -1) || step === "any" || DEC_RE.test(key);
+        el.setAttribute("inputmode", isDec ? "decimal" : "numeric");
+      }
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", applyInputModes);
+    } else {
+      applyInputModes();
+    }
+    window.addEventListener("load", applyInputModes);
+    if (window.MutationObserver) {
+      var obs = new MutationObserver(function(muts){
+        for (var i = 0; i < muts.length; i++) {
+          if (muts[i].addedNodes && muts[i].addedNodes.length) {
+            applyInputModes();
+            return;
+          }
+        }
+      });
+      var startObs = function(){
+        if (document.body) obs.observe(document.body, { childList: true, subtree: true });
+      };
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", startObs);
+      } else {
+        startObs();
+      }
+    }
+    window.ibApplyInputModes = applyInputModes;
+  } catch (_e) {}
+})();
+// === IB_INPUTMODE_AUTO_GUARD_END ===
+
+
+// === IB_MOBILE_UI_GUARD_START ===
+(function () {
+  try {
+    // Ensure viewport-fit=cover without forbidden zoom locks
+    var vp = document.querySelector('meta[name="viewport"]');
+    if (vp) {
+      var vc = String(vp.getAttribute("content") || "width=device-width, initial-scale=1");
+      if (vc.indexOf("viewport-fit") === -1) {
+        vp.setAttribute("content", vc + ", viewport-fit=cover");
+      }
+    }
+    // Inject global mobile UI safety CSS once
+    if (!document.getElementById("ibMobileUiGuardStyle")) {
+      var st = document.createElement("style");
+      st.id = "ibMobileUiGuardStyle";
+      st.textContent = [
+        "html,body{overflow-x:clip;}",
+        "body{word-break:keep-all;overflow-wrap:anywhere;padding-bottom:max(16px,env(safe-area-inset-bottom,0px));}",
+        ".ib-table-scroll{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;margin:0 0 12px;border-radius:10px;}",
+        ".ib-table-scroll>table{width:100%;min-width:max-content;border-collapse:collapse;}",
+        "table,.kpi,.big,.val{font-variant-numeric:tabular-nums;}",
+        "@media (max-width:768px){",
+        "  input,select,textarea{font-size:16px !important;}",
+        "  button,.btn,a.cta-btn,summary,[role='tab'],[role='button']{min-height:44px;touch-action:manipulation;}",
+        "}"
+      ].join("\n");
+      (document.head || document.documentElement).appendChild(st);
+    }
+    function wrapTablesForMobile() {
+      var tables = document.querySelectorAll("table");
+      for (var i = 0; i < tables.length; i++) {
+        var t = tables[i];
+        var p = t && t.parentElement;
+        if (!p || !p.classList) continue;
+        if (p.classList.contains("ib-table-scroll") || p.classList.contains("ib-tbl-scroll") || p.classList.contains("table-wrap") || p.classList.contains("tbl-wrap")) continue;
+        var w = document.createElement("div");
+        w.className = "ib-table-scroll";
+        p.insertBefore(w, t);
+        w.appendChild(t);
+      }
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", wrapTablesForMobile);
+    } else {
+      wrapTablesForMobile();
+    }
+    window.addEventListener("load", wrapTablesForMobile);
+    window.ibMobileUiGuardWrapTables = wrapTablesForMobile;
+  } catch (_e) {}
+})();
+// === IB_MOBILE_UI_GUARD_END ===
+
+
+// === IB_OSS_MOBILE_V6_START ===
+(function () {
+  try {
+    var RECENT_KEY = "ib_recent_tools_v1";
+    var EXCLUDED_STICKY = ["", "fear-greed", "seohak-temp", "about", "privacy", "terms", "contact", "editorial-policy", "links", "calculators"];
+
+    // Pattern 3 & 4 & 6 CSS (Tabular numbers, flat mobile cards, scroll fade hint, sticky result bar)
+    if (!document.getElementById("ibOssMobileV6Style")) {
+      var st = document.createElement("style");
+      st.id = "ibOssMobileV6Style";
+      st.textContent = [
+        "table,th,td,.kpi,.kpi-val,.big,.val,.num{font-feature-settings:'tnum' 1,'ss01' 1;font-variant-numeric:tabular-nums;}",
+        ".ib-scroll-hint{position:relative;}",
+        ".ib-scroll-hint::after{content:'';position:sticky;right:0;top:0;bottom:0;float:right;width:26px;height:100%;pointer-events:none;background:linear-gradient(to left,rgba(15,23,42,0.82),transparent);transition:opacity .2s ease;opacity:1;}",
+        "[data-theme='light'] .ib-scroll-hint::after{background:linear-gradient(to left,rgba(255,255,255,0.92),transparent);}",
+        ".ib-scroll-hint[data-scroll-end='true']::after{opacity:0 !important;}",
+        "#ibStickyResultBar{display:none;}",
+        "@media (max-width:768px){",
+        "  .card,.box,.panel{box-shadow:none !important;}",
+        "  #ibStickyResultBar{display:flex;align-items:center;justify-content:space-between;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:940;padding:10px 14px max(10px,env(safe-area-inset-bottom,10px));background:rgba(15,23,42,0.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid rgba(56,189,248,0.32);box-shadow:0 -8px 24px rgba(0,0,0,0.38);transform:translateY(110%);transition:transform .22s ease;color:#f8fafc;}",
+        "  #ibStickyResultBar.visible{transform:translateY(0);}",
+        "  #ibStickyResultBar .ib-sr-txt{flex:1 1 auto;min-width:0;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-feature-settings:'tnum' 1,'ss01' 1;font-variant-numeric:tabular-nums;}",
+        "  #ibStickyResultBar .ib-sr-btn{flex:0 0 auto;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid rgba(56,189,248,0.45);background:rgba(56,189,248,0.18);color:#e0f2fe;font-size:12.5px;font-weight:800;cursor:pointer;touch-action:manipulation;}",
+        "  [data-theme='light'] #ibStickyResultBar{background:rgba(255,255,255,0.97);color:#0f172a;border-top-color:rgba(2,132,199,0.22);box-shadow:0 -8px 22px rgba(15,23,42,0.12);}",
+        "  [data-theme='light'] #ibStickyResultBar .ib-sr-btn{background:#e0f2fe;color:#0369a1;border-color:rgba(2,132,199,0.35);}",
+        "}"
+      ].join("\n");
+      (document.head || document.documentElement).appendChild(st);
+    }
+
+    // Pattern 2: bfcache ghost-overlay reset (shadcn-ui #7805)
+    window.addEventListener("pageshow", function (e) {
+      if (e && e.persisted) {
+        var bar = document.getElementById("ibStickyResultBar");
+        if (bar) bar.classList.remove("visible");
+        document.querySelectorAll(".modal.open,.drawer.open,.sheet.open").forEach(function (el) {
+          el.classList.remove("open");
+        });
+      }
+    });
+
+    // Pattern 4: Scroll right-fade hint & auto-clear
+    function initScrollHints() {
+      var els = document.querySelectorAll(".ib-table-scroll, .ib-tbl-scroll, .table-wrap, .tbl-wrap");
+      for (var i = 0; i < els.length; i++) {
+        (function (el) {
+          el.classList.add("ib-scroll-hint");
+          function upd() {
+            var end = (el.scrollWidth <= el.clientWidth + 4) || (el.scrollLeft + el.clientWidth >= el.scrollWidth - 4);
+            el.setAttribute("data-scroll-end", end ? "true" : "false");
+          }
+          if (!el.__ibScrollEndBound) {
+            el.__ibScrollEndBound = true;
+            el.addEventListener("scroll", upd, { passive: true });
+            window.addEventListener("resize", upd, { passive: true });
+          }
+          upd();
+        })(els[i]);
+      }
+    }
+
+    // Pattern 6A: Record recent visited calculator/ticker in localStorage (max 5, zero financial inputs)
+    function recordRecentTool() {
+      var p = String(window.location && window.location.pathname || "/").replace(/\/index\.html$/i, "/");
+      var clean = p.replace(/^\/|\/$/g, "");
+      if (!clean || clean === "about" || clean === "privacy" || clean === "terms" || clean === "contact" || clean === "links" || clean === "editorial-policy") return;
+      var h1 = document.querySelector("h1");
+      var rawTitle = (h1 && h1.textContent ? h1.textContent : document.title || clean).split("|")[0].trim();
+      var title = rawTitle.slice(0, 24);
+      var path = "/" + clean + "/";
+      try {
+        var list = JSON.parse(localStorage.getItem(RECENT_KEY) || "[]");
+        if (!Array.isArray(list)) list = [];
+        list = list.filter(function (x) { return x && x.path !== path; });
+        list.unshift({ slug: clean, title: title, path: path });
+        localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 5)));
+      } catch (_e) {}
+    }
+
+    // Pattern 6B: Mobile Sticky Result Summary Bar for 54 sub-calculators
+    function initStickyResultBar() {
+      var clean = String(window.location && window.location.pathname || "/").replace(/\/index\.html$/i, "/").replace(/^\/|\/$/g, "");
+      if (!clean || clean.indexOf("ticker/") === 0 || EXCLUDED_STICKY.indexOf(clean) !== -1) return;
+      var target = document.getElementById("kpiOut") || document.getElementById("verdictOut") || document.getElementById("resultArea") || document.getElementById("txOut") || document.getElementById("isOut") || document.getElementById("dvOut") || document.querySelector(".result, .res-box");
+      if (!target || document.getElementById("ibStickyResultBar")) return;
+
+      var bar = document.createElement("div");
+      bar.id = "ibStickyResultBar";
+      bar.setAttribute("role", "region");
+      bar.setAttribute("aria-label", "계산 결과 요약");
+      bar.innerHTML = '<div class="ib-sr-txt" id="ibStickyResultTxt">계산 결과 확인</div><button type="button" class="ib-sr-btn" id="ibStickyResultBtn">결과 보기 ↑</button>';
+      document.body.appendChild(bar);
+
+      var txtEl = document.getElementById("ibStickyResultTxt");
+      var btnEl = document.getElementById("ibStickyResultBtn");
+
+      function syncSummary() {
+        var src = document.getElementById("verdictOut") || target;
+        var s = String(src && src.textContent || "").replace(/\s+/g, " ").trim();
+        if (s && !/NaN|undefined|Infinity/.test(s)) {
+          txtEl.textContent = s.slice(0, 48);
+        }
+      }
+      syncSummary();
+      document.querySelectorAll("input, select").forEach(function (inp) {
+        ["input", "change"].forEach(function (ev) {
+          inp.addEventListener(ev, function () { setTimeout(syncSummary, 120); });
+        });
+      });
+      if (btnEl) {
+        btnEl.addEventListener("click", function () {
+          try { target.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (_e) { window.scrollTo(0, 0); }
+        });
+      }
+      if (window.IntersectionObserver) {
+        var io = new IntersectionObserver(function (entries) {
+          var ent = entries[0];
+          if (!ent) return;
+          syncSummary();
+          bar.classList.toggle("visible", !ent.isIntersecting);
+        }, { threshold: 0.1 });
+        io.observe(target);
+      }
+    }
+
+    function bootOssMc() {
+      initScrollHints();
+      recordRecentTool();
+      initStickyResultBar();
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", bootOssMc);
+    } else {
+      bootOssMc();
+    }
+    window.addEventListener("load", initScrollHints);
+  } catch (_e) {}
+})();
+// === IB_OSS_MOBILE_V6_END ===
+
+
+// === IB_BACK_STATE_GUARD_START ===
+(function () {
+  try {
+    var pathKey = String(window.location && window.location.pathname || "/");
+    // Homepage uses ib_home_state_v1 directly
+    if (pathKey === "/" || pathKey === "/index.html") return;
+    var STORAGE_KEY = "ib_page_state:" + pathKey;
+    var saveTimer = null;
+    var isRestoring = false;
+
+    function getFieldKey(el, idx) {
+      if (el.id) return "id:" + el.id;
+      if (el.name) return "name:" + el.name + ":" + idx;
+      return "idx:" + idx;
+    }
+
+    function savePageStateNow() {
+      if (isRestoring) return;
+      try {
+        var fields = {};
+        var controls = document.querySelectorAll("input, select, textarea");
+        for (var i = 0; i < controls.length; i++) {
+          var el = controls[i];
+          if (!el || el.type === "password" || el.type === "file" || el.type === "submit" || el.type === "button") continue;
+          var k = getFieldKey(el, i);
+          if (el.type === "checkbox" || el.type === "radio") {
+            fields[k] = { checked: !!el.checked };
+          } else {
+            fields[k] = { value: String(el.value != null ? el.value : "") };
+          }
+        }
+        var openDetails = [];
+        var dets = document.querySelectorAll("details");
+        for (var j = 0; j < dets.length; j++) {
+          if (dets[j].open) openDetails.push(j);
+        }
+        var payload = {
+          fields: fields,
+          openDetails: openDetails,
+          scrollY: Math.round(window.scrollY || window.pageYOffset || 0),
+          ts: Date.now()
+        };
+        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (_e) {}
+    }
+
+    function scheduleSave() {
+      if (isRestoring) return;
+      if (saveTimer) clearTimeout(saveTimer);
+      saveTimer = setTimeout(savePageStateNow, 150);
+    }
+
+    function restoreScroll(y) {
+      if (!Number.isFinite(y) || y <= 0) return;
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          window.scrollTo(0, y);
+        });
+      });
+    }
+
+    function restorePageState() {
+      try {
+        var raw = sessionStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        var st = JSON.parse(raw);
+        if (!st || typeof st !== "object") return;
+
+        isRestoring = true;
+        window.__ibIsRestoring = true;
+
+        var fields = st.fields || {};
+        var controls = document.querySelectorAll("input, select, textarea");
+        var changedEls = [];
+        for (var i = 0; i < controls.length; i++) {
+          var el = controls[i];
+          if (!el || el.type === "password" || el.type === "file" || el.type === "submit" || el.type === "button") continue;
+          var k = getFieldKey(el, i);
+          if (!Object.prototype.hasOwnProperty.call(fields, k)) continue;
+          var saved = fields[k];
+          if (el.type === "checkbox" || el.type === "radio") {
+            if (typeof saved.checked === "boolean" && el.checked !== saved.checked) {
+              el.checked = saved.checked;
+              changedEls.push(el);
+            }
+          } else if (typeof saved.value === "string" && el.value !== saved.value) {
+            el.value = saved.value;
+            changedEls.push(el);
+          }
+        }
+
+        // Restore <details> open states
+        if (Array.isArray(st.openDetails)) {
+          var dets = document.querySelectorAll("details");
+          for (var j = 0; j < dets.length; j++) {
+            dets[j].open = st.openDetails.indexOf(j) !== -1;
+          }
+        }
+
+        // Safely trigger recalculation once without firing calc_start GA4 event
+        for (var c = 0; c < changedEls.length; c++) {
+          try { changedEls[c].dispatchEvent(new Event("input", { bubbles: true })); } catch (_e) {}
+          try { changedEls[c].dispatchEvent(new Event("change", { bubbles: true })); } catch (_e) {}
+        }
+
+        setTimeout(function () {
+          isRestoring = false;
+          window.__ibIsRestoring = false;
+        }, 60);
+
+        if (Number.isFinite(st.scrollY) && st.scrollY > 0) {
+          restoreScroll(st.scrollY);
+        }
+      } catch (_e) {
+        isRestoring = false;
+        window.__ibIsRestoring = false;
+      }
+    }
+
+    function clearPageState() {
+      try { sessionStorage.removeItem(STORAGE_KEY); } catch (_e) {}
+    }
+
+    function bootBackStateGuard() {
+      restorePageState();
+
+      document.addEventListener("input", scheduleSave, true);
+      document.addEventListener("change", scheduleSave, true);
+      document.addEventListener("toggle", function (ev) {
+        if (ev && ev.target && ev.target.tagName === "DETAILS") scheduleSave();
+      }, true);
+      window.addEventListener("scroll", scheduleSave, { passive: true });
+      window.addEventListener("pagehide", savePageStateNow);
+
+      // Explicit reset exception & immediate save on link navigation
+      document.addEventListener("click", function (ev) {
+        var t = ev.target;
+        if (!t || !t.closest) return;
+        var rst = t.closest('button[type="reset"], [data-reset="true"]');
+        if (rst) { clearPageState(); return; }
+        var btn = t.closest("button");
+        if (btn && /(초기화|리셋|reset)/i.test((btn.textContent || "").trim()) && !/테마|다크|라이트/.test(btn.textContent || "")) {
+          clearPageState();
+          return;
+        }
+        var a = t.closest("a[href]");
+        if (a && a.getAttribute("href") && !/^javascript:/i.test(a.getAttribute("href"))) {
+          savePageStateNow();
+        }
+      }, true);
+    }
+
+    window.addEventListener("pageshow", function (e) {
+      if (e && e.persisted) {
+        restorePageState();
+      }
+    });
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", bootBackStateGuard);
+    } else {
+      bootBackStateGuard();
+    }
+  } catch (_e) {}
+})();
+// === IB_BACK_STATE_GUARD_END ===
+
+// === IB_VIRAL_SHARE_ENGINE_START (WO-SITE-08-GROWTH) ===
+(function () {
+  try {
+    if (window.__IB_VIRAL_SHARE_ENGINE_INIT__) return;
+    window.__IB_VIRAL_SHARE_ENGINE_INIT__ = true;
+
+    var rawPath = (location.pathname || "/").replace(/\/index\.html$/i, "/");
+    if (!rawPath.endsWith("/")) rawPath += "/";
+    var slug = rawPath.replace(/^\/|\/$/g, "") || "home";
+
+    var EXCLUDED = {
+      home: 1, "fear-greed": 1, "seohak-temp": 1,
+      calculators: 1, about: 1, links: 1, privacy: 1, "econ-calendar": 1,
+      "wall-st-chess": 1, "ant-survival": 1, "nasdaq-game": 1, "market-rogue": 1
+    };
+    if (EXCLUDED[slug]) return;
+
+    function fireShareEvent(evName, shareType, channel) {
+      try {
+        if (typeof window.ibTrackEvent === "function") {
+          window.ibTrackEvent(evName, {
+            tool_slug: slug.slice(0, 64),
+            share_type: String(shareType || "").slice(0, 64),
+            target_channel: String(channel || "").slice(0, 64)
+          });
+        } else if (typeof window.gtag === "function") {
+          window.gtag("event", evName, {
+            tool_slug: slug.slice(0, 64),
+            share_type: String(shareType || "").slice(0, 64),
+            target_channel: String(channel || "").slice(0, 64)
+          });
+        }
+      } catch (_e) {}
+    }
+
+    function ensureCleanCanonical() {
+      try {
+        var baseOrigin = /^https?:\/\/investingbaby\.com$/i.test(location.origin) ? "https://investingbaby.com" : location.origin;
+        var cleanPath = (location.pathname || "/").replace(/\/index\.html$/i, "/");
+        if (!cleanPath.endsWith("/") && cleanPath.indexOf(".") === -1) cleanPath += "/";
+        var cleanUrl = baseOrigin + cleanPath;
+        var link = document.querySelector('link[rel="canonical"]');
+        if (!link) {
+          link = document.createElement("link");
+          link.setAttribute("rel", "canonical");
+          document.head.appendChild(link);
+        }
+        if (link.getAttribute("href") !== cleanUrl) {
+          link.setAttribute("href", cleanUrl);
+        }
+        // Ensure 1200x630 OG image dimensions & og:url are always present
+        function upsertMeta(attr, key, val) {
+          var sel = 'meta[' + attr + '="' + key + '"]';
+          var m = document.querySelector(sel);
+          if (!m) {
+            m = document.createElement("meta");
+            m.setAttribute(attr, key);
+            m.setAttribute("content", val);
+            document.head.appendChild(m);
+          } else if (key === "og:url" && m.getAttribute("content") && m.getAttribute("content").indexOf("?") !== -1) {
+            m.setAttribute("content", val);
+          }
+        }
+        upsertMeta("property", "og:url", cleanUrl);
+        upsertMeta("property", "og:image", "https://investingbaby.com/assets/brand-mark.png");
+        upsertMeta("property", "og:image:width", "1200");
+        upsertMeta("property", "og:image:height", "630");
+        upsertMeta("name", "twitter:card", "summary_large_image");
+      } catch (_e) {}
+    }
+
+    function collectShareableFields() {
+      var list = [];
+      var els = document.querySelectorAll("input, select");
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        if (!el || el.disabled) continue;
+        var t = (el.type || "").toLowerCase();
+        if (t === "hidden" || t === "password" || t === "email" || t === "tel" || t === "file" || t === "submit" || t === "button") continue;
+        var key = el.id || el.name;
+        if (!key || key.length > 36) continue;
+        if (el.closest("#v9SearchPop, #settingsPanel, header, nav, footer")) continue;
+        var val = (t === "checkbox" || t === "radio") ? (el.checked ? "1" : "0") : String(el.value || "").trim();
+        if (val === "" || val.length > 40) continue;
+        list.push([key, val]);
+        if (list.length >= 16) break;
+      }
+      return list;
+    }
+
+    function applyPrefillFromUrl() {
+      try {
+        var sp = new URLSearchParams(location.search || "");
+        ensureCleanCanonical();
+        if (!location.search || location.search.length < 2) return;
+        var hasEligible = false;
+        sp.forEach(function (_v, k) {
+          if (k === "ibp" || /^utm_/i.test(k) || k === "debug_mode" || k === "fbclid" || k === "gclid") return;
+          if (document.getElementById(k) || document.querySelector('[name="' + k.replace(/"/g, "") + '"]')) hasEligible = true;
+        });
+        if (!hasEligible) return;
+        var applied = 0;
+        window.__ibIsRestoring = true;
+        sp.forEach(function (val, key) {
+          if (key === "ibp" || /^utm_/i.test(key) || key === "debug_mode") return;
+          var el = document.getElementById(key) || document.querySelector('[name="' + key.replace(/"/g, "") + '"]');
+          if (!el || el.disabled) return;
+          var t = (el.type || "").toLowerCase();
+          if (t === "hidden" || t === "password" || t === "email" || t === "tel" || t === "file") return;
+          if (t === "checkbox" || t === "radio") {
+            el.checked = (val === "1" || val === "true");
+          } else {
+            el.value = val;
+          }
+          el.dispatchEvent(new Event("input", { bubbles: true }));
+          el.dispatchEvent(new Event("change", { bubbles: true }));
+          applied++;
+        });
+        setTimeout(function () { window.__ibIsRestoring = false; }, 120);
+        if (applied > 0) {
+          showToast("공유된 시뮬레이션 값이 자동 반영되었습니다.");
+        }
+      } catch (_e) {
+        window.__ibIsRestoring = false;
+      }
+    }
+
+    function extractTopKpis() {
+      var pairs = [];
+      var seen = {};
+      var selectors = [
+        ".kpi", ".res-item", ".res-card", ".metric", ".result-row",
+        ".stat-box", ".summary-item", ".out-box", "[data-kpi]"
+      ];
+      var nodes = document.querySelectorAll(selectors.join(","));
+      for (var i = 0; i < nodes.length && pairs.length < 3; i++) {
+        var n = nodes[i];
+        if (!n || n.offsetParent === null) continue;
+        if (n.closest("#ibViralShareBar, header, nav, footer")) continue;
+        var lblEl = n.querySelector(".k-lbl, .lbl, .label, .t, .name, small, dt, span");
+        var valEl = n.querySelector(".k-val, .val, .v, .kv, .num, strong, b, dd");
+        var lbl = lblEl ? (lblEl.textContent || "").trim().replace(/\s+/g, " ") : "";
+        var val = valEl ? (valEl.textContent || "").trim().replace(/\s+/g, " ") : "";
+        if (!val || val === "-" || val === lbl) continue;
+        if (!lbl) lbl = "핵심 결과 " + (pairs.length + 1);
+        var sig = lbl + "|" + val;
+        if (seen[sig]) continue;
+        seen[sig] = 1;
+        pairs.push({ label: lbl.slice(0, 28), value: val.slice(0, 28) });
+      }
+      if (!pairs.length) {
+        var resBox = document.querySelector(".res-box, .result-box, #result, #resBox, main");
+        if (resBox) {
+          var strongs = resBox.querySelectorAll("strong, .k-val, .num");
+          for (var j = 0; j < strongs.length && pairs.length < 3; j++) {
+            var txt = (strongs[j].textContent || "").trim().replace(/\s+/g, " ");
+            if (!txt || !/\d/.test(txt) || txt.length > 28 || seen[txt]) continue;
+            seen[txt] = 1;
+            pairs.push({ label: "시뮬레이션 결과 " + (pairs.length + 1), value: txt });
+          }
+        }
+      }
+      if (!pairs.length) {
+        pairs.push({ label: "재테크베이비 계산기", value: "실시간 시뮬레이션 결과" });
+      }
+      return pairs.slice(0, 3);
+    }
+
+    function drawRoundedRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function wrapLines(ctx, text, maxW, maxLines) {
+      var chars = String(text || "").split("");
+      var lines = [];
+      var cur = "";
+      for (var i = 0; i < chars.length; i++) {
+        var test = cur + chars[i];
+        if (ctx.measureText(test).width > maxW && cur) {
+          lines.push(cur);
+          cur = chars[i];
+          if (lines.length >= maxLines - 1) break;
+        } else {
+          cur = test;
+        }
+      }
+      if (cur) lines.push(cur);
+      return lines.slice(0, maxLines);
+    }
+
+    function renderResultPngBlob(cb) {
+      var canvas = document.createElement("canvas");
+      canvas.width = 1080;
+      canvas.height = 1080;
+      var ctx = canvas.getContext("2d");
+
+      var bg = ctx.createLinearGradient(0, 0, 1080, 1080);
+      bg.addColorStop(0, "#070b14");
+      bg.addColorStop(0.55, "#0d1526");
+      bg.addColorStop(1, "#09101d");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, 1080, 1080);
+
+      var glow = ctx.createRadialGradient(540, 120, 40, 540, 120, 520);
+      glow.addColorStop(0, "rgba(56,189,248,0.18)");
+      glow.addColorStop(1, "rgba(56,189,248,0)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, 1080, 520);
+
+      drawRoundedRect(ctx, 48, 48, 984, 984, 34);
+      ctx.strokeStyle = "rgba(148,163,184,0.22)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      drawRoundedRect(ctx, 88, 92, 390, 54, 27);
+      ctx.fillStyle = "rgba(56,189,248,0.14)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(56,189,248,0.45)";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.fillStyle = "#38bdf8";
+      ctx.font = '700 24px "Pretendard", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif';
+      ctx.fillText("재테크베이비 · investingbaby.com", 116, 128);
+
+      var now = new Date();
+      var dtStr = now.getFullYear() + "." + String(now.getMonth() + 1).padStart(2, "0") + "." + String(now.getDate()).padStart(2, "0");
+      ctx.fillStyle = "#64748b";
+      ctx.font = '600 22px "Pretendard", -apple-system, sans-serif';
+      ctx.textAlign = "right";
+      ctx.fillText(dtStr, 990, 128);
+      ctx.textAlign = "left";
+
+      var h1 = document.querySelector("h1");
+      var pageTitle = (h1 ? h1.textContent : document.title || "재테크베이비 계산기").replace(/\|.*$/, "").trim();
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = '800 44px "Pretendard", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif';
+      var titleLines = wrapLines(ctx, pageTitle, 900, 2);
+      for (var tl = 0; tl < titleLines.length; tl++) {
+        ctx.fillText(titleLines[tl], 88, 224 + tl * 58);
+      }
+
+      var kpis = extractTopKpis();
+      var startY = titleLines.length > 1 ? 336 : 296;
+      var cardH = kpis.length === 3 ? 168 : 210;
+      var gap = 22;
+
+      for (var k = 0; k < kpis.length; k++) {
+        var cy = startY + k * (cardH + gap);
+        drawRoundedRect(ctx, 88, cy, 904, cardH, 24);
+        ctx.fillStyle = k === 0 ? "rgba(30,58,138,0.28)" : "rgba(15,23,42,0.85)";
+        ctx.fill();
+        ctx.strokeStyle = k === 0 ? "rgba(56,189,248,0.55)" : "rgba(148,163,184,0.20)";
+        ctx.lineWidth = k === 0 ? 2.5 : 1.5;
+        ctx.stroke();
+
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = '700 26px "Pretendard", -apple-system, sans-serif';
+        ctx.fillText(kpis[k].label, 126, cy + 56);
+
+        ctx.fillStyle = k === 0 ? "#38bdf8" : "#f8fafc";
+        ctx.font = '800 50px "Pretendard", -apple-system, sans-serif';
+        ctx.fillText(kpis[k].value, 126, cy + (kpis.length === 3 ? 128 : 146));
+      }
+
+      ctx.strokeStyle = "rgba(148,163,184,0.16)";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(88, 922);
+      ctx.lineTo(992, 922);
+      ctx.stroke();
+
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = '700 24px "Pretendard", -apple-system, sans-serif';
+      ctx.fillText("investingbaby.com", 88, 970);
+
+      ctx.fillStyle = "#64748b";
+      ctx.font = '600 21px "Pretendard", -apple-system, sans-serif';
+      ctx.textAlign = "right";
+      ctx.fillText("투자 권유 아님 · 단순 시뮬레이션 참고용", 992, 970);
+      ctx.textAlign = "left";
+
+      canvas.toBlob(function (blob) { cb(blob); }, "image/png");
+    }
+
+    function showToast(msg) {
+      try {
+        var id = "ibViralToast";
+        var el = document.getElementById(id);
+        if (!el) {
+          el = document.createElement("div");
+          el.id = id;
+          el.style.cssText = "position:fixed;left:50%;bottom:calc(74px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9999;background:#0f172a;color:#f8fafc;border:1px solid rgba(56,189,248,0.5);padding:10px 16px;border-radius:999px;font-size:13px;font-weight:700;box-shadow:0 10px 28px rgba(0,0,0,0.45);transition:opacity .2s;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis;";
+          document.body.appendChild(el);
+        }
+        el.textContent = msg;
+        el.style.opacity = "1";
+        clearTimeout(el.__t);
+        el.__t = setTimeout(function () { el.style.opacity = "0"; }, 2400);
+      } catch (_e) {}
+    }
+
+    function injectShareBar() {
+      if (document.getElementById("ibViralShareBar")) return;
+      if (!document.querySelector("input, select")) return;
+
+      var styleId = "ibViralShareStyle";
+      if (!document.getElementById(styleId)) {
+        var st = document.createElement("style");
+        st.id = styleId;
+        st.textContent =
+          "#ibViralShareBar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px;align-items:center;}" +
+          "#ibSharePngBtn,#ibShareUrlBtn{flex:1 1 160px;min-height:44px;padding:10px 14px;border-radius:11px;font-size:13.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .12s,border-color .15s,background .15s;}" +
+          "#ibSharePngBtn{background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff;border:1px solid rgba(56,189,248,0.55);}" +
+          "#ibShareUrlBtn{background:rgba(15,23,42,0.88);color:#e2e8f0;border:1px solid rgba(148,163,184,0.28);}" +
+          "#ibSharePngBtn:active,#ibShareUrlBtn:active{transform:scale(0.98);}";
+        document.head.appendChild(st);
+      }
+
+      var bar = document.createElement("div");
+      bar.id = "ibViralShareBar";
+      bar.innerHTML =
+        '<button type="button" id="ibSharePngBtn">📸 결과 PNG 카드 저장</button>' +
+        '<button type="button" id="ibShareUrlBtn">🔗 결과 링크 복사</button>';
+
+      var anchor = document.querySelector(".res-box, .result-box, .kpi-grid, .res-grid, #result, #resBox");
+      if (anchor && anchor.parentNode) {
+        anchor.parentNode.insertBefore(bar, anchor.nextSibling);
+      } else {
+        var card = document.querySelector("main .card, .wrap .card, main");
+        if (card) card.appendChild(bar);
+        else document.body.appendChild(bar);
+      }
+
+      var pngBtn = document.getElementById("ibSharePngBtn");
+      var urlBtn = document.getElementById("ibShareUrlBtn");
+
+      if (pngBtn) {
+        pngBtn.addEventListener("click", function () {
+          fireShareEvent("share_click", "png_card", "canvas_png");
+          renderResultPngBlob(function (blob) {
+            if (!blob) { showToast("이미지 생성에 실패했습니다."); return; }
+            var fname = "investingbaby-" + slug.replace(/[^a-z0-9_-]/gi, "-") + ".png";
+            try {
+              var file = new File([blob], fname, { type: "image/png" });
+              if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+                navigator.share({
+                  files: [file],
+                  title: document.title || "재테크베이비 계산 결과",
+                  text: "재테크베이비 계산 결과 카드 (investingbaby.com)"
+                }).then(function () {
+                  fireShareEvent("share_success", "png_card", "native_share");
+                  showToast("결과 PNG 카드를 공유했습니다.");
+                }).catch(function (err) {
+                  if (err && err.name === "AbortError") return;
+                  triggerPngDownload(blob, fname);
+                });
+                return;
+              }
+            } catch (_e) {}
+            triggerPngDownload(blob, fname);
+          });
+        });
+      }
+
+      function triggerPngDownload(blob, fname) {
+        try {
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = fname;
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(function () {
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+          }, 500);
+          fireShareEvent("share_success", "png_card", "download_png");
+          showToast("결과 PNG 카드(1080×1080)가 저장되었습니다.");
+        } catch (_e) {
+          showToast("이미지 저장에 실패했습니다.");
+        }
+      }
+
+      if (urlBtn) {
+        urlBtn.addEventListener("click", function () {
+          fireShareEvent("share_click", "prefill_url", "clipboard");
+          ensureCleanCanonical();
+          var fields = collectShareableFields();
+          var qs = new URLSearchParams();
+          qs.set("ibp", "1");
+          for (var i = 0; i < fields.length; i++) {
+            qs.set(fields[i][0], fields[i][1]);
+          }
+          var shareUrl = location.origin + location.pathname + "?" + qs.toString();
+          function onCopyOk() {
+            fireShareEvent("share_success", "prefill_url", "clipboard");
+            showToast("입력값이 담긴 결과 링크가 복사되었습니다.");
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(shareUrl).then(onCopyOk).catch(function () {
+              fallbackCopy(shareUrl, onCopyOk);
+            });
+          } else {
+            fallbackCopy(shareUrl, onCopyOk);
+          }
+        });
+      }
+
+      function fallbackCopy(text, okCb) {
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          if (ok && okCb) okCb();
+          else showToast("링크 복사에 실패했습니다.");
+        } catch (_e) {
+          showToast("링크 복사에 실패했습니다.");
+        }
+      }
+    }
+
+    function bootViralEngine() {
+      ensureCleanCanonical();
+      injectShareBar();
+      applyPrefillFromUrl();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", bootViralEngine);
+    } else {
+      bootViralEngine();
+    }
+  } catch (_e) {}
+})();
+// === IB_VIRAL_SHARE_ENGINE_END ===

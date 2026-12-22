@@ -1,12 +1,15 @@
 {
+  "dry_run": false,
   "meta": {
-    "schema_version": "econ-cal-1.0",
-    "updated_at_kst": "2026-12-21 23:15 KST",
+    "schema_version": "econ-cal-1.1",
+    "dry_run": false,
+    "updated_at_kst": "2026-12-22 09:09 KST",
     "next_update_kst": "2026-12-28 08:00 KST",
     "next_update_iso": "2026-12-28T08:00:00+09:00",
     "timezone": "Asia/Seoul",
     "schedule_rule": "Weekly Mon 08:00 KST (UTC Sun 23:00)",
-    "collector_mode": "seed_dry_run",
+    "collector_mode": "live_verified(bls=True,bls_parsed=14,fed=True,bok=False)",
+    "event_count": 10,
     "sources": [
       {
         "name": "U.S. Bureau of Labor Statistics (CPI)",
@@ -15,6 +18,14 @@
       {
         "name": "Federal Reserve (FOMC Calendar)",
         "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+      },
+      {
+        "name": "한국은행 금융통화위원회 (2027 정기회의 일정)",
+        "url": "https://www.bok.or.kr/portal/bbs/B0000502/view.do?menuNo=200690&nttId=11066075"
+      },
+      {
+        "name": "국가데이터처 KOSIS (소비자물가지수)",
+        "url": "https://kosis.kr/statHtml/statHtml.do?tblId=DT_1J22003&orgId=101"
       },
       {
         "name": "U.S. SEC (Form 13F 45-Day Rule)",
@@ -27,13 +38,14 @@
     ]
   },
   "weekly_highlight": [
-    "12/22 QQQ · QQQM 4분기 분배금 배당락일 (23:30 KST)",
-    "12/23 SCHD 4분기 배당락일 (예정) (23:30 KST)",
-    "01/04 JEPI · JEPQ 월간 분배금 배당락일 (예정) (23:30 KST)"
+    "12/22 [US] QQQ · QQQM 4분기 분배금 배당락일 (23:30 KST)",
+    "12/23 [US] SCHD 4분기 배당락일 (예정) (23:30 KST)",
+    "12/31 [KR] 한국 2026년 12월 및 연간 소비자물가동향 공표 (08:00 KST)"
   ],
   "events": [
     {
       "id": "div-2026-12-qqq",
+      "region": "US",
       "category": "dividend",
       "importance": "medium",
       "title_ko": "QQQ · QQQM 4분기 분배금 배당락일",
@@ -48,6 +60,7 @@
     },
     {
       "id": "div-2026-12-schd",
+      "region": "US",
       "category": "dividend",
       "importance": "medium",
       "title_ko": "SCHD 4분기 배당락일 (예정)",
@@ -61,7 +74,23 @@
       "related_page": "/dividend-calc/"
     },
     {
+      "id": "kr-cpi-2026-12",
+      "region": "KR",
+      "category": "cpi",
+      "importance": "high",
+      "title_ko": "한국 2026년 12월 및 연간 소비자물가동향 공표",
+      "date_kst": "2026-12-31",
+      "time_kst": "08:00 KST",
+      "datetime_iso": "2026-12-31T08:00:00+09:00",
+      "status": "confirmed",
+      "impact_note": "한국 공식 소비자물가지수 공표(08:00 KST). 실질수익률·한은 금통위 방향성 핵심 변수",
+      "source_name": "국가데이터처(KOSIS)",
+      "source_url": "https://kosis.kr/statHtml/statHtml.do?tblId=DT_1J22003&orgId=101",
+      "related_page": "/us-stock-fx-return/"
+    },
+    {
       "id": "div-2027-01-jepi",
+      "region": "US",
       "category": "dividend",
       "importance": "medium",
       "title_ko": "JEPI · JEPQ 월간 분배금 배당락일 (예정)",
@@ -75,7 +104,8 @@
       "related_page": "/dividend-calc/"
     },
     {
-      "id": "cpi-2027-01",
+      "id": "us-cpi-2027-01",
+      "region": "US",
       "category": "cpi",
       "importance": "high",
       "title_ko": "미국 12월 소비자물가지수(CPI) 발표",
@@ -89,10 +119,26 @@
       "related_page": "/nasdaq-200ma/"
     },
     {
-      "id": "fomc-2027-01",
+      "id": "kr-bok-2027-01",
+      "region": "KR",
       "category": "fomc",
       "importance": "high",
-      "title_ko": "2027년 1월 FOMC 기준금리 결정 & 기자회견",
+      "title_ko": "한국은행 2027년 1월 금통위 기준금리 결정",
+      "date_kst": "2027-01-14",
+      "time_kst": "10:00 KST",
+      "datetime_iso": "2027-01-14T10:00:00+09:00",
+      "status": "confirmed",
+      "impact_note": "한국은행 통화정책방향 결정회의(10:00 KST 전후 의결문 발표). 원/달러 환율·대출금리 핵심 변수",
+      "source_name": "한국은행 금융통화위원회 (BOK)",
+      "source_url": "https://www.bok.or.kr/portal/bbs/B0000502/view.do?menuNo=200690&nttId=11066075",
+      "related_page": "/stress-dsr-calc/"
+    },
+    {
+      "id": "us-fomc-2027-01",
+      "region": "US",
+      "category": "fomc",
+      "importance": "high",
+      "title_ko": "미국 2027년 1월 FOMC 기준금리 결정 & 기자회견",
       "date_kst": "2027-01-28",
       "time_kst": "04:00 KST",
       "datetime_iso": "2027-01-28T04:00:00+09:00",
@@ -103,13 +149,14 @@
       "related_page": "/fear-greed/"
     },
     {
-      "id": "cpi-2027-02",
+      "id": "us-cpi-2027-02",
+      "region": "US",
       "category": "cpi",
       "importance": "high",
       "title_ko": "미국 1월 소비자물가지수(CPI) 발표",
-      "date_kst": "2027-02-10",
+      "date_kst": "2027-02-11",
       "time_kst": "22:30 KST",
-      "datetime_iso": "2027-02-10T22:30:00+09:00",
+      "datetime_iso": "2027-02-11T22:30:00+09:00",
       "status": "confirmed",
       "impact_note": "ET 08:30 발표(동절기 22:30 / 하절기 21:30 KST). 나스닥 100 및 미 10년물 금리 핵심 변수",
       "source_name": "U.S. Bureau of Labor Statistics",
@@ -118,6 +165,7 @@
     },
     {
       "id": "13f-2026-q4",
+      "region": "US",
       "category": "13f",
       "importance": "high",
       "title_ko": "2026년 4분기 글로벌 거장 SEC 13F 공시 마감 (45일 규정)",
@@ -131,46 +179,19 @@
       "related_page": "/13f-deadlines/"
     },
     {
-      "id": "cpi-2027-03",
-      "category": "cpi",
-      "importance": "high",
-      "title_ko": "미국 2월 소비자물가지수(CPI) 발표",
-      "date_kst": "2027-03-10",
-      "time_kst": "22:30 KST",
-      "datetime_iso": "2027-03-10T22:30:00+09:00",
-      "status": "confirmed",
-      "impact_note": "ET 08:30 발표(동절기 22:30 / 하절기 21:30 KST). 나스닥 100 및 미 10년물 금리 핵심 변수",
-      "source_name": "U.S. Bureau of Labor Statistics",
-      "source_url": "https://www.bls.gov/schedule/news_release/cpi.htm",
-      "related_page": "/nasdaq-200ma/"
-    },
-    {
-      "id": "fomc-2027-03",
+      "id": "kr-bok-2027-02",
+      "region": "KR",
       "category": "fomc",
       "importance": "high",
-      "title_ko": "2027년 3월 FOMC 기준금리 결정 & 점도표 공개",
-      "date_kst": "2027-03-18",
-      "time_kst": "03:00 KST",
-      "datetime_iso": "2027-03-18T03:00:00+09:00",
+      "title_ko": "한국은행 2027년 2월 금통위 기준금리 결정",
+      "date_kst": "2027-02-25",
+      "time_kst": "10:00 KST",
+      "datetime_iso": "2027-02-25T10:00:00+09:00",
       "status": "confirmed",
-      "impact_note": "ET 14:00 성명서 발표(동절기 익일 04:00 / 하절기 익일 03:00 KST, 기자회견 +30분)",
-      "source_name": "Board of Governors of the Federal Reserve System",
-      "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-      "related_page": "/fear-greed/"
-    },
-    {
-      "id": "13f-2027-q1",
-      "category": "13f",
-      "importance": "high",
-      "title_ko": "2027년 1분기 글로벌 거장 SEC 13F 공시 마감 (45일 규정)",
-      "date_kst": "2027-05-18",
-      "time_kst": "06:30 KST",
-      "datetime_iso": "2027-05-18T06:30:00+09:00",
-      "status": "confirmed",
-      "impact_note": "국민연금·버크셔·듀케인 분기 보유종목 공시 직후 /guru-portfolio/ 자동 갱신",
-      "source_name": "U.S. Securities and Exchange Commission",
-      "source_url": "https://www.sec.gov/divisions/investment/13ffaq",
-      "related_page": "/13f-deadlines/"
+      "impact_note": "한국은행 통화정책방향 결정회의(10:00 KST 전후 의결문 발표). 원/달러 환율·대출금리 핵심 변수",
+      "source_name": "한국은행 금융통화위원회 (BOK)",
+      "source_url": "https://www.bok.or.kr/portal/bbs/B0000502/view.do?menuNo=200690&nttId=11066075",
+      "related_page": "/stress-dsr-calc/"
     }
   ]
 }

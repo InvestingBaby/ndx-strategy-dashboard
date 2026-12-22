@@ -55,8 +55,74 @@ h1{margin:0 0 6px;font-size:clamp(22px,4.5vw,30px);line-height:1.25}
 .cta-btn:hover{background:rgba(56,189,248,0.24)}
 .disclaimer{margin-top:18px;padding:12px 14px;border-radius:10px;background:rgba(15,23,42,0.8);border:1px solid var(--line);font-size:12px;color:var(--sub);line-height:1.6}
 .hl-list{margin:0;padding-left:18px;font-size:13.5px;color:#e2e8f0}
+
+.ib-ticker-faq{margin-top:16px}
+.ib-ticker-faq h2{font-size:16px;font-weight:800;margin:0 0 10px;color:var(--txt,#f8fafc)}
+.ib-faq-item{border:1px solid var(--line,rgba(148,163,184,0.22));border-radius:10px;background:rgba(15,23,42,0.55);margin-bottom:8px;overflow:hidden}
+.ib-faq-item:last-child{margin-bottom:0}
+.ib-faq-item summary{cursor:pointer;list-style:none;padding:12px 14px;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;font-weight:700;color:var(--txt,#f8fafc);line-height:1.45;word-break:keep-all}
+.ib-faq-item summary::-webkit-details-marker{display:none}
+.ib-faq-item summary::after{content:"＋";flex:0 0 auto;font-size:15px;color:#38bdf8;font-weight:800}
+.ib-faq-item[open] summary::after{content:"－"}
+.ib-faq-ans{padding:0 14px 13px;font-size:13.5px;line-height:1.68;color:var(--sub,#cbd5e1);word-break:keep-all;border-top:1px solid rgba(148,163,184,0.12);padding-top:10px}
+[data-theme="light"] .ib-faq-item{background:#f8fafc;border-color:rgba(15,23,42,0.12)}
+[data-theme="light"] .ib-faq-item summary{color:#0f172a}
+[data-theme="light"] .ib-faq-ans{color:#334155;border-top-color:rgba(15,23,42,0.08)}
+@media (max-width:480px){.ib-faq-item summary{font-size:13.5px;padding:11px 12px}.ib-faq-ans{font-size:13px;padding:9px 12px 12px}}
+
 </style>
   <script src="../../monetize_config.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://investingbaby.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "종목·ETF 허브",
+          "item": "https://investingbaby.com/calculators/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "SCHD (미국 배당성장 ETF)",
+          "item": "https://investingbaby.com/ticker/schd/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "SCHD 배당금은 매월 지급되나요, 세금은 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "SCHD는 연 4회(통상 3·6·9·12월) 지급되는 분기 배당 ETF이며, 한국 거주자는 한·미 조세조약에 따라 미국 현지에서 15% 배당소득세가 원천징수된 세후 금액을 수령합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "중개형 ISA나 연금저축 계좌에서도 SCHD를 직접 살 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "국내 절세계좌(ISA·연금저축·IRP)에서는 미국 상장 SCHD 직접 매수가 불가합니다. 절세계좌를 활용하려는 경우 국내 상장 미국배당다우존스 추종 ETF와 세금·보수 구조를 비교해 검토해야 합니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <header class="ib-hdr">
@@ -95,6 +161,17 @@ h1{margin:0 0 6px;font-size:clamp(22px,4.5vw,30px);line-height:1.25}
       <div class="cta-row"><a class="cta-btn" href="../../drip-compound/" onclick="window.ibTrackEvent && ibTrackEvent('related_tool_click',{target_slug:'/drip-compound/',source_page:'ticker-schd'})">DRIP 배당 복리 시뮬레이터 →</a><a class="cta-btn" href="../../dividend-calendar/" onclick="window.ibTrackEvent && ibTrackEvent('related_tool_click',{target_slug:'/dividend-calendar/',source_page:'ticker-schd'})">월배당 캘린더 →</a><a class="cta-btn" href="../../isa-pension-sim/" onclick="window.ibTrackEvent && ibTrackEvent('related_tool_click',{target_slug:'/isa-pension-sim/',source_page:'ticker-schd'})">ISA·연금 절세 비교 →</a></div>
     </section>
 
+        <section class="card ib-ticker-faq" id="ibTickerFaq" aria-label="SCHD 자주 묻는 질문">
+      <h2>SCHD 자주 묻는 질문 (FAQ)</h2>
+      <details class="ib-faq-item" open>
+        <summary>SCHD 배당금은 매월 지급되나요, 세금은 얼마인가요?</summary>
+        <div class="ib-faq-ans">SCHD는 연 4회(통상 3·6·9·12월) 지급되는 분기 배당 ETF이며, 한국 거주자는 한·미 조세조약에 따라 미국 현지에서 15% 배당소득세가 원천징수된 세후 금액을 수령합니다.</div>
+      </details>
+      <details class="ib-faq-item">
+        <summary>중개형 ISA나 연금저축 계좌에서도 SCHD를 직접 살 수 있나요?</summary>
+        <div class="ib-faq-ans">국내 절세계좌(ISA·연금저축·IRP)에서는 미국 상장 SCHD 직접 매수가 불가합니다. 절세계좌를 활용하려는 경우 국내 상장 미국배당다우존스 추종 ETF와 세금·보수 구조를 비교해 검토해야 합니다.</div>
+      </details>
+    </section>
     <div class="disclaimer">
       ※ 본 페이지의 시뮬레이션은 입력 가정치 기반 참고용 결과이며 과거 또는 미래 수익률을 보장하지 않습니다. 투자 자문·종목 추천 목적이 아니며, 해외주식 양도세·배당세는 개인별 조건에 따라 달라질 수 있습니다.
     </div>

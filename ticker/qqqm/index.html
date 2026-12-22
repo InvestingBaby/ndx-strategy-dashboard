@@ -55,8 +55,74 @@ h1{margin:0 0 6px;font-size:clamp(22px,4.5vw,30px);line-height:1.25}
 .cta-btn:hover{background:rgba(56,189,248,0.24)}
 .disclaimer{margin-top:18px;padding:12px 14px;border-radius:10px;background:rgba(15,23,42,0.8);border:1px solid var(--line);font-size:12px;color:var(--sub);line-height:1.6}
 .hl-list{margin:0;padding-left:18px;font-size:13.5px;color:#e2e8f0}
+
+.ib-ticker-faq{margin-top:16px}
+.ib-ticker-faq h2{font-size:16px;font-weight:800;margin:0 0 10px;color:var(--txt,#f8fafc)}
+.ib-faq-item{border:1px solid var(--line,rgba(148,163,184,0.22));border-radius:10px;background:rgba(15,23,42,0.55);margin-bottom:8px;overflow:hidden}
+.ib-faq-item:last-child{margin-bottom:0}
+.ib-faq-item summary{cursor:pointer;list-style:none;padding:12px 14px;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;font-weight:700;color:var(--txt,#f8fafc);line-height:1.45;word-break:keep-all}
+.ib-faq-item summary::-webkit-details-marker{display:none}
+.ib-faq-item summary::after{content:"＋";flex:0 0 auto;font-size:15px;color:#38bdf8;font-weight:800}
+.ib-faq-item[open] summary::after{content:"－"}
+.ib-faq-ans{padding:0 14px 13px;font-size:13.5px;line-height:1.68;color:var(--sub,#cbd5e1);word-break:keep-all;border-top:1px solid rgba(148,163,184,0.12);padding-top:10px}
+[data-theme="light"] .ib-faq-item{background:#f8fafc;border-color:rgba(15,23,42,0.12)}
+[data-theme="light"] .ib-faq-item summary{color:#0f172a}
+[data-theme="light"] .ib-faq-ans{color:#334155;border-top-color:rgba(15,23,42,0.08)}
+@media (max-width:480px){.ib-faq-item summary{font-size:13.5px;padding:11px 12px}.ib-faq-ans{font-size:13px;padding:9px 12px 12px}}
+
 </style>
   <script src="../../monetize_config.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://investingbaby.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "종목·ETF 허브",
+          "item": "https://investingbaby.com/calculators/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "QQQM (나스닥100 미니 ETF)",
+          "item": "https://investingbaby.com/ticker/qqqm/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "QQQM과 QQQ의 가장 큰 차이는 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "두 ETF는 동일한 나스닥100 지수를 추종하지만, QQQM은 1주당 단가가 낮고 운용보수가 연 0.15%로 QQQ(0.18%)보다 0.03%p 저렴해 소액 장기 적립식 투자에서 자주 비교됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "기존에 보유한 QQQ를 팔고 QQQM으로 갈아타는 게 유리한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "평가이익이 큰 상태에서 매도하면 22% 해외주식 양도세(250만 원 초과분)와 환전·매매 비용이 즉시 발생합니다. 연 0.03%p 보수 절감만으로 세금을 회수하기 어려울 수 있으므로 양도세 계산기로 손익분기점을 먼저 점검하는 것이 안전합니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <header class="ib-hdr">
@@ -95,6 +161,17 @@ h1{margin:0 0 6px;font-size:clamp(22px,4.5vw,30px);line-height:1.25}
       <div class="cta-row"><a class="cta-btn" href="../../etf-overlap/" onclick="window.ibTrackEvent && ibTrackEvent('related_tool_click',{target_slug:'/etf-overlap/',source_page:'ticker-qqqm'})">ETF 종목 겹침 비교 →</a><a class="cta-btn" href="../../nasdaq-backtest/" onclick="window.ibTrackEvent && ibTrackEvent('related_tool_click',{target_slug:'/nasdaq-backtest/',source_page:'ticker-qqqm'})">나스닥 백테스트 →</a><a class="cta-btn" href="../../overseas-tax/" onclick="window.ibTrackEvent && ibTrackEvent('related_tool_click',{target_slug:'/overseas-tax/',source_page:'ticker-qqqm'})">해외주식 양도세 계산기 →</a></div>
     </section>
 
+        <section class="card ib-ticker-faq" id="ibTickerFaq" aria-label="QQQM 자주 묻는 질문">
+      <h2>QQQM 자주 묻는 질문 (FAQ)</h2>
+      <details class="ib-faq-item" open>
+        <summary>QQQM과 QQQ의 가장 큰 차이는 무엇인가요?</summary>
+        <div class="ib-faq-ans">두 ETF는 동일한 나스닥100 지수를 추종하지만, QQQM은 1주당 단가가 낮고 운용보수가 연 0.15%로 QQQ(0.18%)보다 0.03%p 저렴해 소액 장기 적립식 투자에서 자주 비교됩니다.</div>
+      </details>
+      <details class="ib-faq-item">
+        <summary>기존에 보유한 QQQ를 팔고 QQQM으로 갈아타는 게 유리한가요?</summary>
+        <div class="ib-faq-ans">평가이익이 큰 상태에서 매도하면 22% 해외주식 양도세(250만 원 초과분)와 환전·매매 비용이 즉시 발생합니다. 연 0.03%p 보수 절감만으로 세금을 회수하기 어려울 수 있으므로 양도세 계산기로 손익분기점을 먼저 점검하는 것이 안전합니다.</div>
+      </details>
+    </section>
     <div class="disclaimer">
       ※ 본 페이지의 시뮬레이션은 입력 가정치 기반 참고용 결과이며 과거 또는 미래 수익률을 보장하지 않습니다. 투자 자문·종목 추천 목적이 아니며, 해외주식 양도세·배당세는 개인별 조건에 따라 달라질 수 있습니다.
     </div>

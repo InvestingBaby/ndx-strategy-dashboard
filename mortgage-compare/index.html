@@ -156,10 +156,10 @@ html, body { max-width: 100%; overflow-x: clip; }
     <p class="lead">원리금균등·원금균등·체증식(초기부담 완화) 3가지 상환방식의 첫 달 납입액과 총 이자 차이를 비교하고, 목돈 중도상환 시 이자 절감 효과를 계산합니다.</p>
 
     <section class="card">
-      <div class="inp-grid"><div class="fld"><label for="inp_loan">대출 원금 (만 원)</label><input id="inp_loan" type="number" value="35000" step="1000" oninput="runCalc()" /></div>
-<div class="fld"><label for="inp_rate">연 대출금리 (%)</label><input id="inp_rate" type="number" value="4.2" step="0.1" oninput="runCalc()" /></div>
-<div class="fld"><label for="inp_yrs">상환 기간 (년)</label><input id="inp_yrs" type="number" value="30" step="5" oninput="runCalc()" /></div>
-<div class="fld"><label for="inp_prepay">초기 목돈 중도상환 가정 (만 원)</label><input id="inp_prepay" type="number" value="3000" step="500" oninput="runCalc()" /></div></div>
+      <div class="inp-grid"><div class="fld"><label for="inp_loan">대출 원금 (만 원)</label><input id="inp_loan" inputmode="numeric" type="number" value="35000" step="1000" oninput="runCalc()" /></div>
+<div class="fld"><label for="inp_rate">연 대출금리 (%)</label><input id="inp_rate" inputmode="decimal" type="number" value="4.2" step="0.1" oninput="runCalc()" /></div>
+<div class="fld"><label for="inp_yrs">상환 기간 (년)</label><input id="inp_yrs" inputmode="numeric" type="number" value="30" step="5" oninput="runCalc()" /></div>
+<div class="fld"><label for="inp_prepay">초기 목돈 중도상환 가정 (만 원)</label><input id="inp_prepay" inputmode="numeric" type="number" value="3000" step="500" oninput="runCalc()" /></div></div>
       <div class="kpi-grid" id="kpiOut"></div>
       <div class="verdict" id="verdictOut"></div>
     </section>
