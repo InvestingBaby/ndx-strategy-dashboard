@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" class="light kr" data-theme="light">
+<html lang="ko" class="dark kr" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -3434,17 +3434,52 @@ html[data-theme="light"] .ib-tool-desc { color: #475569; }
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 
-<style id="IB_CONCEPT_B_FINTECH_261222">
+<style id="IB_DARK_SLATE_GREEN_261222">
 /* ============================================================================
-   IB_CONCEPT_B_FINTECH_261222
-   - Brand Accent: Ocean/Sky Blue (#0284c7 / #38bdf8) — ZERO dark green chrome
-   - Green (#16a34a / #22c55e): strictly semantic '+' gain/positive numbers only
-   - Official Logo: favicon.svg (#0284c7 -> #10b981 rising chart) preserved
-   - Default Mode: Crisp Fintech Light (#f4f6fa canvas, #ffffff cards, #0b1526 3-gauge hero)
-   - Dark Mode: Fully preserved via #btnTheme toggle
+   IB_DARK_SLATE_GREEN_261222
+   - Reference: supabase.com/open-source dark layering + BRIGHTER legible borders
+   - Signature Brand: Green / Emerald (#10B981 / #34D399) — InvestingBaby
+   - Supporting Accents: Teal (#2DD4BF) · Sky (#38BDF8) · Amber (#F59E0B)
+   - Semantic Up/Down ONLY: Up Red (#F87171) · Down Blue (#60A5FA)
    ============================================================================ */
 
-/* Canonical Brand Logo Guard */
+:root,
+html.dark,
+html[data-theme="dark"] {
+  --bg: #0F1419 !important;
+  --surface-1: #161D26;
+  --surface-2: #1E2733;
+  --surface-3: #273242;
+  --panel: #161D26 !important;
+  --panel2: #1E2733 !important;
+  --panel3: #273242 !important;
+  --line: #2F3C4E !important;
+  --line2: #44556C !important;
+  --line-bright: #60748E;
+  --text: #F1F5F9 !important;
+  --muted: #A3B1C2 !important;
+  --faint: #74849A !important;
+  /* Signature Green */
+  --brand-ink: #34D399;
+  --brand-solid: #10B981;
+  --brand-deep: #065F46;
+  --accent: #34D399 !important;
+  --accent-strong: #10B981 !important;
+  --accent-ink: #04130D !important;
+  /* Supporting Hues */
+  --sub-teal: #2DD4BF;
+  --sub-sky: #38BDF8;
+  --sub-amber: #F59E0B;
+  /* Up/Down Semantic */
+  --up: #F87171;
+  --down: #60A5FA;
+  --ok: #34D399 !important;
+  --watch: #F59E0B !important;
+  --alert: #F87171 !important;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.28) !important;
+}
+
+/* Official Logo Guard */
 .hdr .brand-logo {
   background: transparent !important;
   box-shadow: none !important;
@@ -3454,112 +3489,84 @@ html[data-theme="light"] .ib-tool-desc { color: #475569; }
   border-radius: 7px !important;
   flex-shrink: 0 !important;
 }
-.hdr .brand-logo svg {
-  display: block;
-  width: 100%;
-  height: 100%;
+.hdr .brand-logo svg { display: block; width: 100%; height: 100%; }
+
+/* Base Canvas */
+html.dark body,
+html[data-theme="dark"] body {
+  background: #0F1419 !important;
+  color: #F1F5F9 !important;
 }
 
-/* Concept B Light Palette Overrides (Checkout-inspired Crisp Fintech + Ocean Blue) */
-html.light,
-html[data-theme="light"] {
-  --bg: #f4f6fa !important;
-  --panel: #ffffff !important;
-  --panel2: #f1f5f9 !important;
-  --panel3: #e2e8f0 !important;
-  --line: #e3e8ef !important;
-  --line2: #cbd5e1 !important;
-  --text: #0b1526 !important;
-  --muted: #475569 !important;
-  --faint: #64748b !important;
-  --accent: #0284c7 !important;
-  --accent-strong: #0284c7 !important;
-  --accent-ink: #ffffff !important;
-  --ok: #16a34a !important;
-  --watch: #d97706 !important;
-  --alert: #dc2626 !important;
-  --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.045) !important;
-}
-
-html.light body {
-  background: #f4f6fa !important;
-  color: #0b1526 !important;
-}
-
-/* Header: Clean Frosted White Bar + True Ocean Blue Freshness Pill */
-html.light .hdr {
-  background: rgba(255, 255, 255, 0.94) !important;
-  border-bottom: 1px solid #e3e8ef !important;
+/* Sticky Frosted Header + Bright Bottom Border */
+html.dark .hdr,
+html[data-theme="dark"] .hdr {
+  background: rgba(15, 20, 25, 0.94) !important;
+  border-bottom: 1px solid #2F3C4E !important;
   backdrop-filter: blur(12px);
 }
-html.light .brand-main { color: #0b1526 !important; letter-spacing: -0.03em; }
-html.light .brand-by { color: #64748b !important; }
-html.light .hdr .btn {
-  background: #ffffff !important;
-  color: #0f172a !important;
-  border: 1px solid #d7e0ec !important;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+html.dark .brand-main { color: #F1F5F9 !important; letter-spacing: -0.03em; }
+html.dark .brand-by { color: #74849A !important; }
+html.dark .hdr .btn {
+  background: #1E2733 !important;
+  color: #F1F5F9 !important;
+  border: 1px solid #44556C !important;
 }
-html.light .hdr .btn:hover {
-  border-color: #0284c7 !important;
-  color: #0284c7 !important;
+html.dark .hdr .btn:hover {
+  background: #273242 !important;
+  border-color: #60748E !important;
+  color: #34D399 !important;
 }
-html.light .ib-fresh-pill,
-html[data-theme="light"] .ib-fresh-badge {
-  background: rgba(2, 132, 199, 0.09) !important;
-  color: #0369a1 !important;
-  border: 1px solid rgba(2, 132, 199, 0.22) !important;
+html.dark .ib-fresh-pill {
+  background: rgba(16, 185, 129, 0.14) !important;
+  color: #34D399 !important;
+  border: 1px solid rgba(52, 211, 153, 0.36) !important;
 }
-html.light .ib-fresh-pill .dot {
-  background: #0284c7 !important;
-  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16) !important;
+html.dark .ib-fresh-pill .dot {
+  background: #34D399 !important;
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.18) !important;
 }
 
-/* Nav Pill Active -> Brand Ocean Blue */
-html.light .v9-nav-pill {
-  color: #334155 !important;
+/* Top Nav Pills — Calm Slate + Signature Green Active */
+html.dark .v9-nav-pill {
+  color: #A3B1C2 !important;
   background: transparent !important;
-  border-color: transparent !important;
+  border: 1px solid transparent !important;
 }
-html.light .v9-nav-pill:hover {
-  background: rgba(2, 132, 199, 0.06) !important;
-  color: #0284c7 !important;
+html.dark .v9-nav-pill:hover {
+  background: #1E2733 !important;
+  color: #F1F5F9 !important;
+  border-color: #2F3C4E !important;
 }
-html.light .v9-nav-pill.active {
-  background: rgba(2, 132, 199, 0.11) !important;
-  color: #0284c7 !important;
-  border-color: rgba(2, 132, 199, 0.22) !important;
+html.dark .v9-nav-pill.active {
+  background: rgba(16, 185, 129, 0.16) !important;
+  color: #34D399 !important;
+  border-color: rgba(52, 211, 153, 0.42) !important;
 }
 
-/* ============================================================================
-   SIGNATURE CONCEPT B: Deep Navy 3-Gauge Hero Panel (#0b1526)
-   Stays crisp dark-navy even in Light Mode for commanding fintech contrast!
-   ============================================================================ */
-.v9-gauges-3 {
-  background: linear-gradient(180deg, #0d182b 0%, #091221 100%) !important;
-  border: 1px solid rgba(56, 189, 248, 0.14) !important;
-  border-radius: 20px !important;
-  padding: 18px !important;
-  box-shadow: 0 16px 40px rgba(11, 21, 38, 0.18) !important;
+/* Top 3 D1 Gauges Hero Shell — Brighter Crisp Borders */
+html.dark .v9-gauges-3 {
+  background: #161D26 !important;
+  border: 1px solid #44556C !important;
+  border-radius: 18px !important;
+  padding: 16px !important;
   gap: 14px !important;
-  margin-bottom: 18px !important;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25) !important;
 }
-.v9-gauges-3 .v9-card.ib-fg-d1-card {
-  background: rgba(255, 255, 255, 0.04) !important;
-  border: 1px solid rgba(148, 163, 184, 0.15) !important;
+html.dark .v9-gauges-3 .v9-card.ib-fg-d1-card {
+  background: #1E2733 !important;
+  border: 1px solid #2F3C4E !important;
   border-radius: 14px !important;
   box-shadow: none !important;
-  color: #f1f5f9 !important;
 }
-.v9-gauges-3 .ib-fg-d1-hud-top {
-  border-bottom-color: rgba(148, 163, 184, 0.15) !important;
+html.dark .v9-gauges-3 .ib-fg-d1-hud-top {
+  border-bottom-color: #2F3C4E !important;
 }
-.v9-gauges-3 .ib-fg-d1-hud-k { color: #7dd3fc !important; opacity: 0.9; }
-.v9-gauges-3 .v9-card-title { color: #f8fafc !important; }
-.v9-gauges-3 .ib-fg-d1-readout {
-  background: rgba(15, 23, 42, 0.72) !important;
-  border: 1px solid rgba(148, 163, 184, 0.16) !important;
-  color: #f8fafc !important;
+html.dark .v9-gauges-3 .ib-fg-d1-hud-k { color: #2DD4BF !important; }
+html.dark .v9-gauges-3 .v9-card-title { color: #F1F5F9 !important; }
+html.dark .v9-gauges-3 .ib-fg-d1-readout {
+  background: #161D26 !important;
+  border: 1px solid #44556C !important;
 }
 .v9-gauges-3 .gauge-val,
 .v9-gauges-3 #gFgVal,
@@ -3567,62 +3574,197 @@ html.light .v9-nav-pill.active {
 .v9-gauges-3 #gTempVal {
   white-space: nowrap !important;
   font-variant-numeric: tabular-nums !important;
-  letter-spacing: -0.03em !important;
 }
-.v9-gauges-3 .ib-fg-d1-sub { color: #94a3b8 !important; }
-.v9-gauges-3 .ib-fg-d1-tbl td {
-  color: #e2e8f0 !important;
-  border-top-color: rgba(148, 163, 184, 0.14) !important;
+html.dark .v9-gauges-3 .ib-fg-d1-tbl td {
+  border-top-color: #2F3C4E !important;
+  color: #F1F5F9 !important;
 }
-.v9-gauges-3 .ib-fg-d1-tbl td:first-child { color: #94a3b8 !important; }
-.v9-gauges-3 .gauge-scale { color: #94a3b8 !important; }
-.v9-gauges-3 .ib-gauge-meaning {
-  background: rgba(56, 189, 248, 0.09) !important;
-  border: 1px solid rgba(56, 189, 248, 0.22) !important;
-  color: #cbd5e1 !important;
+html.dark .v9-gauges-3 .ib-fg-d1-tbl td:first-child { color: #A3B1C2 !important; }
+html.dark .v9-gauges-3 .ib-gauge-meaning {
+  background: rgba(45, 212, 191, 0.08) !important;
+  border: 1px solid rgba(45, 212, 191, 0.28) !important;
+  color: #CBD5E1 !important;
 }
 
-/* Tool Shelf, M7 Bar & Cards in Light Mode */
-html.light .ib-tool-shelf {
-  background: #ffffff !important;
-  border: 1px solid #e3e8ef !important;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03), 0 6px 20px rgba(15, 23, 42, 0.035) !important;
+/* Tool Shelf, M7 Bar, Verdict Strip & Generic Cards — Bright Visible Borders */
+html.dark .ib-tool-shelf {
+  background: #161D26 !important;
+  border: 1px solid #2F3C4E !important;
+  border-radius: 16px !important;
 }
-html.light .ib-tool-shelf-title { color: #0b1526 !important; }
-html.light .ib-tool-shelf-all { color: #0284c7 !important; }
-html.light .ib-tool-card {
-  background: #f8fafc !important;
-  border: 1px solid #e3e8ef !important;
-  color: #0b1526 !important;
+html.dark .ib-tool-shelf-title { color: #F1F5F9 !important; }
+html.dark .ib-tool-shelf-all { color: #34D399 !important; }
+html.dark .ib-tool-card {
+  background: #1E2733 !important;
+  border: 1px solid #2F3C4E !important;
+  color: #F1F5F9 !important;
 }
-html.light .ib-tool-card:hover {
-  background: #ffffff !important;
-  border-color: #0284c7 !important;
-  box-shadow: 0 6px 18px rgba(2, 132, 199, 0.09) !important;
+html.dark .ib-tool-card:hover {
+  background: #273242 !important;
+  border-color: #34D399 !important;
 }
-html.light .v10-m7-bar {
-  background: #ffffff !important;
-  border: 1px solid #e3e8ef !important;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03) !important;
+html.dark .v10-m7-bar {
+  background: #161D26 !important;
+  border: 1px solid #2F3C4E !important;
 }
-html.light .v9-card:not(.ib-fg-d1-card),
-html.light .card,
-html.light .kpi-card,
-html.light .v9-sec-band {
-  background: #ffffff !important;
-  border-color: #e3e8ef !important;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03), 0 6px 18px rgba(15, 23, 42, 0.03) !important;
+html.dark .ib-verdict-bar {
+  background: #161D26 !important;
+  border: 1px solid #44556C !important;
+  color: #F1F5F9 !important;
+}
+html.dark .v9-card:not(.ib-fg-d1-card),
+html.dark .card,
+html.dark .kpi-card,
+html.dark .v9-sec-band {
+  background: #161D26 !important;
+  border-color: #2F3C4E !important;
+  color: #F1F5F9 !important;
 }
 
-/* Status Bar / Verdict Strip Light Mode */
-html.light .ib-verdict-bar {
-  background: #ffffff !important;
-  border: 1px solid #e3e8ef !important;
-  color: #0b1526 !important;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03) !important;
+/* ============================================================================
+   BUG FIX #1 & #2: ALL .v103-* Hub Hero & Tool Cards (Dark + Light Safe!)
+   Eliminates white-on-white headings, black wrapper bleed, and rainbow badges
+   ============================================================================ */
+html.dark .v103-hub-hero {
+  background: linear-gradient(135deg, #161D26 0%, #1B2532 100%) !important;
+  border: 1px solid #44556C !important;
+  border-radius: 16px !important;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.24) !important;
+}
+html.dark .v103-hub-badge {
+  background: rgba(16, 185, 129, 0.16) !important;
+  border: 1px solid rgba(52, 211, 153, 0.42) !important;
+  color: #34D399 !important;
+}
+html.dark .v103-hub-h2 {
+  color: #F1F5F9 !important;
+  border-left-color: #10B981 !important;
+}
+html.dark .v103-hub-sub { color: #A3B1C2 !important; }
+html.dark .v103-quick-btn {
+  background: #1E2733 !important;
+  border: 1px solid #44556C !important;
+  color: #F1F5F9 !important;
+}
+html.dark .v103-quick-btn:hover {
+  background: #273242 !important;
+  border-color: #34D399 !important;
+  color: #34D399 !important;
+}
+html.dark .v103-tool-grid {
+  background: transparent !important;
+}
+html.dark .v103-tool-card {
+  background: #161D26 !important;
+  border: 1px solid #2F3C4E !important;
+  box-shadow: none !important;
+}
+html.dark .v103-tool-card:hover {
+  background: #1E2733 !important;
+  border-color: #60748E !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34) !important;
+}
+html.dark .v103-tool-ico {
+  background: #1E2733 !important;
+  border: 1px solid #44556C !important;
+  color: #2DD4BF !important;
+}
+html.dark .v103-tool-tag {
+  background: rgba(56, 189, 248, 0.12) !important;
+  border: 1px solid rgba(56, 189, 248, 0.34) !important;
+  color: #38BDF8 !important;
+}
+html.dark .v103-tool-title { color: #F1F5F9 !important; }
+html.dark .v103-tool-desc { color: #A3B1C2 !important; }
+html.dark .v103-tool-cta { color: #34D399 !important; }
+html.dark .v103-all-banner {
+  background: #161D26 !important;
+  border: 1px solid #44556C !important;
+}
+html.dark .v103-all-btn {
+  background: #10B981 !important;
+  color: #04130D !important;
+  border: 0 !important;
+}
+
+/* Light Mode Safety Override (when user clicks "라이트" toggle) */
+html.light,
+html[data-theme="light"] {
+  --bg: #F4F6F8 !important;
+  --panel: #FFFFFF !important;
+  --panel2: #EDF1F5 !important;
+  --panel3: #E2E8F0 !important;
+  --line: #CBD5E1 !important;
+  --line2: #94A3B8 !important;
+  --text: #0F172A !important;
+  --muted: #475569 !important;
+  --faint: #64748B !important;
+  --accent: #059669 !important;
+  --accent-strong: #047857 !important;
+  --accent-ink: #FFFFFF !important;
+}
+html.light body,
+html[data-theme="light"] body {
+  background: #F4F6F8 !important;
+  color: #0F172A !important;
+}
+html.light .v103-hub-hero {
+  background: #FFFFFF !important;
+  border: 1px solid #CBD5E1 !important;
+}
+html.light .v103-hub-h2 { color: #0F172A !important; border-left-color: #059669 !important; }
+html.light .v103-hub-sub { color: #475569 !important; }
+html.light .v103-hub-badge {
+  background: rgba(5, 150, 105, 0.1) !important;
+  border: 1px solid rgba(5, 150, 105, 0.3) !important;
+  color: #047857 !important;
+}
+html.light .v103-quick-btn {
+  background: #F1F5F9 !important;
+  border: 1px solid #CBD5E1 !important;
+  color: #0F172A !important;
+}
+html.light .v103-tool-grid,
+html.light .v9-sec-band,
+html.light .tab-pane,
+html.light [id^="tab-"] > div {
+  background-color: transparent;
+}
+html.light .v103-tool-card {
+  background: #FFFFFF !important;
+  border: 1px solid #CBD5E1 !important;
+}
+html.light .v103-tool-title { color: #0F172A !important; }
+html.light .v103-tool-desc { color: #475569 !important; }
+html.light .v103-tool-cta { color: #047857 !important; }
+html.light .v103-tool-tag {
+  background: #E0F2FE !important;
+  color: #0369A1 !important;
+  border: 1px solid #BAE6FD !important;
+}
+html.light .ib-fresh-pill {
+  background: rgba(5, 150, 105, 0.1) !important;
+  color: #047857 !important;
+  border: 1px solid rgba(5, 150, 105, 0.28) !important;
+}
+html.light .v9-nav-pill.active {
+  background: rgba(5, 150, 105, 0.12) !important;
+  color: #047857 !important;
+  border-color: rgba(5, 150, 105, 0.3) !important;
 }
 
 /* 4-Column Structured Footer */
+.hub-footer {
+  background: #161D26 !important;
+  border-top: 1px solid #2F3C4E !important;
+  color: #A3B1C2 !important;
+  padding: 28px 20px 24px !important;
+}
+html.light .hub-footer {
+  background: #FFFFFF !important;
+  border-top: 1px solid #CBD5E1 !important;
+  color: #475569 !important;
+}
 .ib-ftr-grid {
   max-width: 1260px;
   margin: 0 auto 18px;
@@ -3631,137 +3773,63 @@ html.light .ib-verdict-bar {
   gap: 20px;
   text-align: left;
 }
-.ib-ftr-brand {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 8px;
-}
-.ib-ftr-brand strong { font-size: 14.5px; font-weight: 800; letter-spacing: -0.02em; }
-.ib-ftr-brand span { font-size: 11px; color: var(--muted); }
+.ib-ftr-brand { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.ib-ftr-brand strong { font-size: 14.5px; font-weight: 800; color: var(--text); }
+.ib-ftr-brand span { font-size: 11px; color: var(--faint); }
 .ib-ftr-desc { font-size: 12px; color: var(--muted); line-height: 1.55; margin: 0; }
 .ib-ftr-col h4 { font-size: 12px; font-weight: 800; margin: 0 0 8px; color: var(--text); }
 .ib-ftr-col a {
-  display: block;
-  font-size: 12px;
-  color: var(--muted);
-  text-decoration: none;
-  margin-bottom: 5px;
-  line-height: 1.4;
+  display: block; font-size: 12px; color: var(--muted);
+  text-decoration: none; margin-bottom: 5px; line-height: 1.4;
 }
-.ib-ftr-col a:hover { color: #0284c7; }
+.ib-ftr-col a:hover { color: #34D399; }
 .ib-ftr-bottom {
-  max-width: 1260px;
-  margin: 14px auto 0;
-  padding-top: 14px;
+  max-width: 1260px; margin: 14px auto 0; padding-top: 14px;
   border-top: 1px solid var(--line);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-  font-size: 11.5px;
-  color: var(--muted);
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted);
 }
 .ib-ftr-badges { display: flex; gap: 6px; flex-wrap: wrap; }
 .ib-ftr-badge {
-  font-size: 10.5px;
-  font-weight: 700;
-  padding: 3px 8px;
-  border-radius: 6px;
-  background: var(--panel2);
-  border: 1px solid var(--line);
-  color: var(--muted);
-}
-html.light .hub-footer {
-  background: #ffffff !important;
-  border-top: 1px solid #e3e8ef !important;
-  color: #475569 !important;
-  padding: 28px 20px 24px !important;
+  font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 6px;
+  background: var(--panel2); border: 1px solid var(--line); color: var(--muted);
 }
 
 /* ============================================================================
    MOBILE DEEP AUDIT (375px / 390px / 430px / 768px)
    ============================================================================ */
 @media (max-width: 900px) {
-  .ib-ftr-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-  }
+  .ib-ftr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .ib-ftr-brand-col { grid-column: span 2; }
 }
-
 @media (max-width: 768px) {
   html, body { max-width: 100vw !important; overflow-x: clip !important; }
-  .hdr .hdr-top {
-    min-height: 54px !important;
-    padding: 8px 12px !important;
-    gap: 8px !important;
-  }
-  .hdr .brand-logo {
-    width: 28px !important;
-    height: 28px !important;
-  }
-  .hdr .brand-main {
-    font-size: 14.5px !important;
-    white-space: nowrap !important;
-  }
-  .hdr .ib-fresh-pill {
-    font-size: 10.5px !important;
-    padding: 3px 7px !important;
-    white-space: nowrap !important;
-  }
-  .v9-gauges-3 {
-    padding: 12px !important;
-    border-radius: 16px !important;
-    gap: 10px !important;
-    margin-bottom: 14px !important;
-  }
-  .v9-gauges-3 .v9-card.ib-fg-d1-card {
-    padding: 14px 12px !important;
-  }
-  .v9-gauges-3 .ib-fg-d1-readout {
-    padding: 8px 10px !important;
-    gap: 8px !important;
-    flex-wrap: nowrap !important;
-  }
+  .hdr .hdr-top { min-height: 54px !important; padding: 8px 12px !important; gap: 8px !important; }
+  .hdr .brand-logo { width: 28px !important; height: 28px !important; }
+  .hdr .brand-main { font-size: 14.5px !important; white-space: nowrap !important; }
+  .hdr .ib-fresh-pill { font-size: 10.5px !important; padding: 3px 7px !important; white-space: nowrap !important; }
+  .v9-gauges-3 { padding: 12px !important; border-radius: 16px !important; gap: 10px !important; }
+  .v9-gauges-3 .v9-card.ib-fg-d1-card { padding: 14px 12px !important; }
+  .v9-gauges-3 .ib-fg-d1-readout { padding: 8px 10px !important; gap: 8px !important; flex-wrap: nowrap !important; }
   .v9-gauges-3 .gauge-val,
   .v9-gauges-3 #gFgVal,
   .v9-gauges-3 #gDdVal,
-  .v9-gauges-3 #gTempVal {
-    font-size: clamp(22px, 6.2vw, 27px) !important;
-    white-space: nowrap !important;
-  }
-  .v9-gauges-3 .ib-fg-d1-tbl {
-    font-size: 12px !important;
-  }
-  .ib-tool-shelf {
-    padding: 12px !important;
-    border-radius: 14px !important;
-  }
-  .ib-tool-shelf-grid,
-  .ib-tool-grid {
+  .v9-gauges-3 #gTempVal { font-size: clamp(22px, 6.2vw, 27px) !important; white-space: nowrap !important; }
+  .ib-tool-shelf { padding: 12px !important; border-radius: 14px !important; }
+  .ib-tool-shelf-grid, .ib-tool-grid, .v103-tool-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 8px !important;
   }
-  .ib-tool-card {
-    min-height: 44px !important;
-    padding: 11px 10px !important;
-  }
+  .ib-tool-card, .v103-tool-card { min-height: 44px !important; padding: 12px 10px !important; }
+  .v103-quick-row { flex-wrap: wrap !important; gap: 6px !important; }
   .v10-m7-bar {
-    flex-wrap: nowrap !important;
-    overflow-x: auto !important;
-    -webkit-overflow-scrolling: touch !important;
-    scrollbar-width: none !important;
+    flex-wrap: nowrap !important; overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important; scrollbar-width: none !important;
     padding: 7px 10px !important;
   }
   .v10-m7-bar::-webkit-scrollbar { display: none; }
-  .ib-ftr-bottom {
-    flex-direction: column;
-    align-items: flex-start;
-  }
+  .ib-ftr-bottom { flex-direction: column; align-items: flex-start; }
 }
-
 @media (max-width: 420px) {
   .hdr .brand-by { display: none !important; }
   .hdr .btn { padding: 5px 8px !important; font-size: 11.5px !important; }
@@ -8145,7 +8213,7 @@ html.light .hub-footer {
       if (tb) {
         tb.addEventListener('click', () => {
           setTimeout(() => {
-            const isLight = false;
+            const isLight = document.documentElement.classList.contains('light');
             try { localStorage.setItem('ndx_theme_v2', isLight ? 'light' : 'dark'); } catch(_e) {}
             const lbl = document.getElementById('themeLabel');
             if (lbl) lbl.textContent = isLight ? '다크' : '라이트';
@@ -10020,7 +10088,7 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
       }
     }
 
-    const isLight = false;
+    const isLight = document.documentElement.classList.contains('light');
     const txtColor = isLight ? '#475569' : '#94a3b8';
     const gridColor = isLight ? 'rgba(15,23,42,0.08)' : 'rgba(148,163,184,0.12)';
     const idxTitle = SIG.idx === 'spx' ? 'S&P 500' : '나스닥100';
@@ -11907,9 +11975,9 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
 </script>
 
 
-<script id="IB_CONCEPT_B_THEME_SYNC">
+<script id="IB_DARK_SLATE_THEME_SYNC">
 (function () {
-  function syncThemeAttr() {
+  function syncThemeUI() {
     var root = document.documentElement;
     var isLight = root.classList.contains('light');
     root.setAttribute('data-theme', isLight ? 'light' : 'dark');
@@ -11918,24 +11986,28 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
   }
   try {
     var saved = localStorage.getItem('ndx_theme_v2');
-    if (saved === 'dark') {
-      document.documentElement.classList.remove('light');
-      document.documentElement.classList.add('dark');
-    } else {
-      // Default to Concept B Crisp Fintech Light
+    if (saved === 'light') {
       document.documentElement.classList.add('light');
       document.documentElement.classList.remove('dark');
+    } else {
+      document.documentElement.classList.remove('light');
+      document.documentElement.classList.add('dark');
     }
-  } catch (_e) {}
-  syncThemeAttr();
+  } catch (_e) {
+    document.documentElement.classList.remove('light');
+    document.documentElement.classList.add('dark');
+  }
+  syncThemeUI();
 
   var btn = document.getElementById('btnTheme');
   if (btn) {
     btn.addEventListener('click', function () {
-      setTimeout(syncThemeAttr, 30);
+      setTimeout(syncThemeUI, 40);
+      setTimeout(syncThemeUI, 180);
     });
   }
-  window.addEventListener('DOMContentLoaded', syncThemeAttr);
+  window.addEventListener('DOMContentLoaded', syncThemeUI);
+  window.addEventListener('load', function () { setTimeout(syncThemeUI, 120); });
 })();
 </script>
 
