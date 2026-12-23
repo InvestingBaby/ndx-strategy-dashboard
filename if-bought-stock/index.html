@@ -13,7 +13,7 @@
   <meta property="og:image" content="https://investingbaby.com/assets/brand-mark.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "그때 이거 안 사고 주식 샀다면?", "url": "https://investingbaby.com/if-bought-stock/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "표시되는 수익 배수는 정확한 실시간 주가인가요?", "acceptedAnswer": {"@type": "Answer", "text": "연도별 대표 구간을 바탕으로 산출한 교육·재미용 참고 배수이며, 환율 변동·배당 재투자·세금은 별도로 고려해야 합니다."}}, {"@type": "Question", "name": "소비 대신 적립식 투자를 시작하면 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "하단의 '구독료 누수 진단기'나 '거치식 vs 적립식 비교' 계산기에서 매달 아낀 돈의 10년·20년 복리 효과를 바로 계산할 수 있습니다."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "표시되는 수익 배수는 정확한 실시간 주가인가요?", "acceptedAnswer": {"@type": "Answer", "text": "2026-12-22 기준(market_data.json 연동 및 연도별 대표 종가 기준) 참고 배수이며, 환율 변동·배당 재투자·세금은 별도로 고려해야 합니다."}}, {"@type": "Question", "name": "소비 대신 적립식 투자를 시작하면 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "하단의 '구독료 누수 진단기'나 '거치식 vs 적립식 비교' 계산기에서 매달 아낀 돈의 10년·20년 복리 효과를 바로 계산할 수 있습니다."}}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "재테크베이비 홈", "item": "https://investingbaby.com/"}, {"@type": "ListItem", "position": 2, "name": "전체 계산기", "item": "https://investingbaby.com/calculators/"}, {"@type": "ListItem", "position": 3, "name": "그때 이거 안 사고 주식 샀다면?", "item": "https://investingbaby.com/if-bought-stock/"}]}</script>
   <style>
   :root {
@@ -29,12 +29,10 @@
   .lead { margin:0; color:var(--muted); font-size:14px; }
   .card { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:18px; margin-bottom:14px; }
   .card h2 { margin:0 0 12px; font-size:17px; }
-  .grid2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
   .grid3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
   .field { display:flex; flex-direction:column; gap:5px; }
   .field label { font-size:12.5px; color:var(--muted); font-weight:600; display:flex; justify-content:space-between; }
-  .field input, .field select { width:100%; min-height:44px; padding:9px 12px; border-radius:10px; border:1px solid var(--line); background:#090f19; color:var(--text); font-size:15px; font-weight:700; }
-  .field input[type="range"] { min-height:36px; padding:0; accent-color:var(--accent); background:transparent; border:none; }
+  .field input, .field select { width:100%; min-height:44px; padding:9px 12px; border-radius:10px; border:1px solid var(--line); background:#090f19; color:var(--text); font-size:16px; font-weight:700; }
   .preset-row { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
   .preset-btn { min-height:44px; padding:8px 13px; border-radius:10px; border:1px solid rgba(148,163,184,0.28); background:rgba(30,41,59,0.68); color:#e2e8f0; font-size:13px; font-weight:700; cursor:pointer; white-space:nowrap; }
   .preset-btn.active, .preset-btn:hover { border-color:var(--accent); background:rgba(56,189,248,0.18); color:#e0f2fe; }
@@ -42,26 +40,25 @@
   .kpi { background:rgba(15,23,42,0.72); border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
   .kpi .k { font-size:12px; color:var(--muted); }
   .kpi .v { font-size:20px; font-weight:800; margin-top:4px; }
-  .kpi .s { font-size:11.5px; color:var(--muted); margin-top:2px; }
+  .kpi .s { font-size:12px; color:var(--muted); margin-top:2px; }
   .verdict { background:linear-gradient(135deg,rgba(56,189,248,0.12),rgba(16,185,129,0.08)); border:1px solid rgba(56,189,248,0.3); border-radius:14px; padding:14px 16px; font-size:14px; font-weight:600; margin-top:10px; }
-  .notice { font-size:12px; color:var(--muted); background:rgba(148,163,184,0.08); border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-top:12px; }
+  .ib-basis-line { margin-top:10px; font-size:12px; color:var(--muted); }
+  .ib-basis { margin-top:6px; font-size:12px; color:var(--muted); }
+  .ib-basis summary { cursor:pointer; color:#7dd3fc; font-weight:600; list-style:none; }
+  .ib-basis summary::-webkit-details-marker { display:none; }
+  .ib-basis-body { margin-top:6px; padding:10px 12px; background:#090f19; border:1px solid var(--line); border-radius:9px; line-height:1.6; color:#cbd5e1; }
   .cta-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
   .cta-link { display:inline-flex; align-items:center; min-height:44px; padding:8px 14px; border-radius:10px; background:rgba(56,189,248,0.15); border:1px solid rgba(56,189,248,0.35); color:#bae6fd; font-size:13px; font-weight:700; text-decoration:none; }
-  .tbl { width:100%; border-collapse:collapse; font-size:13px; margin-top:8px; }
-  .tbl th, .tbl td { padding:9px 8px; border-bottom:1px solid var(--line); text-align:left; }
-  .tbl th { color:var(--muted); font-weight:700; }
-  .bar-bg { width:100%; height:10px; border-radius:999px; background:rgba(148,163,184,0.16); overflow:hidden; margin-top:5px; }
-  .bar-fill { height:100%; border-radius:999px; background:linear-gradient(90deg,#38bdf8,#34d399); transition:width .25s ease; }
   .faq details { border-top:1px solid var(--line); padding:10px 0; }
   .faq summary { cursor:pointer; font-weight:700; font-size:14px; }
   .faq p { margin:6px 0 0; font-size:13.5px; color:var(--muted); }
+  .foot-note { margin-top:14px; font-size:12px; color:var(--muted); text-align:center; }
   @media (max-width:640px) {
-    .grid2, .grid3 { grid-template-columns:1fr; }
+    .grid3 { grid-template-columns:1fr; }
     .wrap { padding:12px 12px 56px; }
     .card { padding:14px; }
   }
-
-    .num, .kpi .v, .kpi .kv, .k-val, input[type="number"] { font-variant-numeric: tabular-nums; }
+  .num, .kpi .v, .kpi .kv, .k-val, input[type="number"] { font-variant-numeric: tabular-nums; }
   </style>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 </head>
@@ -82,12 +79,11 @@
 
   <main class="wrap">
     <section class="hero">
-      <span class="badge">바이럴 기회비용 계산기</span>
+      <span class="badge">기회비용 계산기 · <span id="asOfBadge">기준일 2026-12-22</span></span>
       <h1>그때 이거 안 사고 주식 샀다면?</h1>
-      <p class="lead">소비 금액과 연도, 미국 주식을 고르면 오늘 평가액과 치킨 환산 기회비용을 1초 만에 보여줍니다.</p>
+      <p class="lead">소비 금액과 연도, 미국 주식을 고르면 2026년 기준 평가액과 치킨 환산 기회비용을 바로 보여줍니다.</p>
     </section>
 
-    
     <section class="card">
       <h2>그때 샀던 물건 &amp; 대신 샀을 주식 선택</h2>
       <div class="preset-row">
@@ -98,8 +94,8 @@
         <button type="button" class="preset-btn" onclick="setItem(900,'5년치 커피값')">☕ 5년치 커피 (900만)</button>
       </div>
       <div class="grid3">
-        <div class="field"><label>당시 지출 금액 (만 원)</label><input type="number" id="ibAmt" inputmode="decimal" value="165" min="1" /></div>
-        <div class="field"><label>구매 시점 (연도)</label>
+        <div class="field"><label for="ibAmt">당시 지출 금액 (만 원)</label><input type="number" id="ibAmt" inputmode="decimal" value="165" min="1" /></div>
+        <div class="field"><label for="ibYear">구매 시점 (연도)</label>
           <select id="ibYear">
             <option value="2016">2016년 (약 10년 전)</option>
             <option value="2018">2018년 (약 8년 전)</option>
@@ -107,7 +103,7 @@
             <option value="2022">2022년 (약 4년 전)</option>
           </select>
         </div>
-        <div class="field"><label>대신 샀을 미국 주식·ETF</label>
+        <div class="field"><label for="ibStock">대신 샀을 미국 주식·ETF</label>
           <select id="ibStock">
             <option value="NVDA" selected>엔비디아 (NVDA)</option>
             <option value="AAPL">애플 (AAPL)</option>
@@ -123,32 +119,41 @@
       <h2>오늘 기준 기회비용 시뮬레이션 결과</h2>
       <div class="kpi-grid" id="kpiOut"></div>
       <div class="verdict" id="verdictOut"></div>
+      <div class="ib-basis-line" id="basisLine">기준일 2026-12-22 · 연도별 대표 종가 배수 기준, 환율·배당·세금 미반영</div>
+      <details class="ib-basis">
+        <summary>계산 기준 보기 ▾</summary>
+        <div class="ib-basis-body">
+          QQQ(나스닥100)·SPY(S&amp;P500)는 최신 <code>market_data.json</code> 지수 종가(NDX·SPX)에 연동되어 배수가 자동 갱신되며, NVDA·AAPL·TSLA는 2026-12-22 기준 연도별 대표 종가(분할 조정) 배수를 적용합니다. 환율 변동·배당 재투자·양도세는 제외했습니다.
+        </div>
+      </details>
       <div class="cta-row">
         <a class="cta-link" href="/subscription-leak/">구독료 누수 진단기 →</a>
         <a class="cta-link" href="/lump-vs-dca/">거치식 vs 적립식 비교 →</a>
       </div>
     </section>
 
-
     <section class="card faq">
       <h2>자주 묻는 질문 (FAQ)</h2>
-      <details><summary>표시되는 수익 배수는 정확한 실시간 주가인가요?</summary><p>연도별 대표 구간을 바탕으로 산출한 교육·재미용 참고 배수이며, 환율 변동·배당 재투자·세금은 별도로 고려해야 합니다.</p></details>
-<details><summary>소비 대신 적립식 투자를 시작하면 어떻게 되나요?</summary><p>하단의 '구독료 누수 진단기'나 '거치식 vs 적립식 비교' 계산기에서 매달 아낀 돈의 10년·20년 복리 효과를 바로 계산할 수 있습니다.</p></details>
-      <div class="notice">
-        ※ 본 도구는 <strong>교육용 참고 시뮬레이션</strong>이며, 특정 종목이나 상품에 대한 투자자문·매수 권유가 아닙니다. 모든 계산은 100% 브라우저 로컬에서 처리되며 입력값은 서버에 저장되지 않습니다.
-      </div>
+      <details><summary>표시되는 수익 배수는 정확한 실시간 주가인가요?</summary><p>기준일 종가(market_data.json 지수 연동 및 종목별 2026-12-22 기준 배수)를 바탕으로 한 참고 계산이며, 환율·배당·세금은 별도로 고려해야 합니다.</p></details>
+      <details><summary>소비 대신 적립식 투자를 시작하면 어떻게 되나요?</summary><p>하단의 '구독료 누수 진단기'나 '거치식 vs 적립식 비교' 계산기에서 매달 아낀 돈의 10년·20년 복리 효과를 바로 계산할 수 있습니다.</p></details>
     </section>
+
+    <div class="foot-note">※ 참고용 시뮬레이션이며 특정 종목 매수 권유가 아닙니다. 투자 판단과 책임은 본인에게 있습니다.</div>
   </main>
 
   <script>
-
-  // Approximate historical total-return multiples (reference educational table)
+  var AS_OF_DATE = "2026-12-22";
+  // 2026-12-22 baseline multiples (NDX/SPX dynamically refreshed from market_data.json)
+  var BASE_IDX = {
+    QQQ: { "2016": 4650, "2018": 6900, "2020": 10300, "2022": 12400 },
+    SPY: { "2016": 2120, "2018": 2740, "2020": 3220,  "2022": 4090 }
+  };
   var MULT = {
-    NVDA: { "2016": 120.0, "2018": 28.0, "2020": 16.5, "2022": 8.2 },
-    AAPL: { "2016": 8.8,   "2018": 5.4,  "2020": 2.9,  "2022": 1.65 },
-    QQQ:  { "2016": 5.1,   "2018": 3.4,  "2020": 2.25, "2022": 1.72 },
-    SPY:  { "2016": 3.4,   "2018": 2.5,  "2020": 1.95, "2022": 1.52 },
-    TSLA: { "2016": 24.0,  "2018": 16.0, "2020": 4.2,  "2022": 1.85 }
+    NVDA: { "2016": 152.0, "2018": 34.5, "2020": 20.8, "2022": 10.6 },
+    AAPL: { "2016": 10.2,  "2018": 6.1,  "2020": 3.3,  "2022": 1.85 },
+    QQQ:  { "2016": 5.92,  "2018": 3.99, "2020": 2.67, "2022": 2.22 },
+    SPY:  { "2016": 3.45,  "2018": 2.67, "2020": 2.27, "2022": 1.79 },
+    TSLA: { "2016": 28.5,  "2018": 18.8, "2020": 5.1,  "2022": 2.15 }
   };
   var NAMES = { NVDA:"엔비디아(NVDA)", AAPL:"애플(AAPL)", QQQ:"나스닥100(QQQ)", SPY:"S&P500(SPY)", TSLA:"테슬라(TSLA)" };
   var itemLabel = "아이폰 프로";
@@ -177,19 +182,41 @@
     var chickens = Math.round((nowVal * 10000) / 23000);
 
     document.getElementById("kpiOut").innerHTML =
-      '<div class="kpi"><div class="k">' + yr + '년 대신 샀다면 오늘 평가액</div><div class="v" style="color:#34d399;">' + fmtMan(nowVal) + '</div><div class="s">참고 배수 약 ' + m.toFixed(1) + '배</div></div>' +
+      '<div class="kpi"><div class="k">' + yr + '년 대신 샀다면 평가액</div><div class="v" style="color:#34d399;">' + fmtMan(nowVal) + '</div><div class="s">기준일 ' + AS_OF_DATE + ' · 약 ' + m.toFixed(1) + '배</div></div>' +
       '<div class="kpi"><div class="k">놓친 기회비용 (순수익)</div><div class="v" style="color:#38bdf8;">+' + fmtMan(gain) + '</div><div class="s">원금 ' + fmtMan(amt) + ' 대비</div></div>' +
       '<div class="kpi"><div class="k">치킨 환산 (2.3만 원 기준)</div><div class="v" style="color:#f59e0b;">' + chickens.toLocaleString() + '마리</div><div class="s">재미로 보는 소비 비교</div></div>';
 
     document.getElementById("verdictOut").textContent =
-      yr + "년에 " + itemLabel + "(" + fmtMan(amt) + ") 대신 " + NAMES[st] + "를 샀다면 참고 배수(" + m.toFixed(1) + "배) 기준 현재 약 " + fmtMan(nowVal) + "(+" + ((m-1)*100).toFixed(0) + "%, 치킨 " + chickens.toLocaleString() + "마리 가치)가 되었을 것으로 추산됩니다.";
+      yr + "년에 " + itemLabel + "(" + fmtMan(amt) + ") 대신 " + NAMES[st] + "를 샀다면 기준일(" + AS_OF_DATE + ") 약 " + m.toFixed(1) + "배 기준 " + fmtMan(nowVal) + "(+" + ((m-1)*100).toFixed(0) + "%, 치킨 " + chickens.toLocaleString() + "마리)로 추산됩니다.";
+  }
+  if (typeof fetch === "function") {
+    fetch("../data/market_data.json", { cache: "no-store" })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(D){
+        if (!D || !D.latest) return;
+        if (D.latest.date) {
+          AS_OF_DATE = String(D.latest.date);
+          var b = document.getElementById("asOfBadge");
+          if (b) b.textContent = "기준일 " + AS_OF_DATE;
+          var bl = document.getElementById("basisLine");
+          if (bl) bl.textContent = "기준일 " + AS_OF_DATE + " · 연도별 대표 종가 배수 기준, 환율·배당·세금 미반영";
+        }
+        var ndx = Number(D.latest.close);
+        var spx = Number(D.latest.spx_close);
+        if (Number.isFinite(ndx) && ndx > 0) {
+          Object.keys(BASE_IDX.QQQ).forEach(function(y){ MULT.QQQ[y] = Number((ndx / BASE_IDX.QQQ[y]).toFixed(2)); });
+        }
+        if (Number.isFinite(spx) && spx > 0) {
+          Object.keys(BASE_IDX.SPY).forEach(function(y){ MULT.SPY[y] = Number((spx / BASE_IDX.SPY[y]).toFixed(2)); });
+        }
+        runCalc();
+      }).catch(function(){});
   }
   ["ibAmt","ibYear","ibStock"].forEach(function(id){
     document.getElementById(id).addEventListener("input", runCalc);
     document.getElementById(id).addEventListener("change", runCalc);
   });
   runCalc();
-
   </script>
   <script src="../monetize_config.js" defer></script>
 </body>

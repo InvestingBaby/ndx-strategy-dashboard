@@ -18,14 +18,14 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="투자데이터허브 by InvestingBaby" />
   <meta property="og:title" content="S&P500 vs 코스피(KOSPI) 10년 세후 실수령·환율·혼합포트폴리오 비교 시뮬레이터 | 투자데이터허브" />
-  <meta property="og:description" content="초기 투자금·월 적립금·투자 기간·계좌(일반 vs ISA/연금)·환율 변동(-10%~+10%)을 조정해 S&P500 양도세 22%와 코스피 비과세 차감 후 10년 세후 실수령액과 7:3·5:5 혼합 포트폴리오를 비교합니다." />
+  <meta property="og:description" content="S&P500 양도세 22%와 코스피 비과세 차감 후 10년 세후 실수령액과 7:3·5:5 혼합 포트폴리오를 비교합니다." />
   <meta property="og:url" content="https://investingbaby.com/sp500-vs-kospi/" />
   <meta property="og:image" content="https://investingbaby.com/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="S&P500 vs 코스피(KOSPI) 10년 세후 실수령·환율·혼합포트폴리오 비교 시뮬레이터 | 투자데이터허브" />
-  <meta name="twitter:description" content="초기 투자금·월 적립금·투자 기간·계좌(일반 vs ISA/연금)·환율 변동(-10%~+10%)을 조정해 S&P500 양도세 22%와 코스피 비과세 차감 후 10년 세후 실수령액과 7:3·5:5 혼합 포트폴리오를 비교합니다." />
+  <meta name="twitter:title" content="S&P500 vs 코스피(KOSPI) 10년 세후 실수령 비교 시뮬레이터" />
+  <meta name="twitter:description" content="S&P500 양도세 22%와 코스피 비과세 차감 후 세후 실수령액 비교" />
   <meta name="twitter:image" content="https://investingbaby.com/og-image.png" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://investingbaby.com/"}, {"@type": "ListItem", "position": 2, "name": "계산기 허브", "item": "https://investingbaby.com/calculators/"}, {"@type": "ListItem", "position": 3, "name": "S&P500 vs 코스피 10년", "item": "https://investingbaby.com/sp500-vs-kospi/"}]}, {"@type": "WebApplication", "name": "S&P500 vs 코스피 10년 세후 실수령 비교 시뮬레이터", "url": "https://investingbaby.com/sp500-vs-kospi/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}]}</script>
   <style>
@@ -48,24 +48,23 @@ body{margin:0;background:var(--bg-0);color:var(--txt-1);font-family:'Pretendard'
 .brand-ico{width:24px;height:24px;border-radius:6px;background:linear-gradient(135deg,#0284c7,#10b981);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:800}
 .hdr-links{display:flex;align-items:center;gap:6px}
 .hdr-btn{padding:5px 9px;border-radius:8px;font-size:12px;font-weight:600;text-decoration:none;color:var(--txt-2);background:var(--bg-2);border:1px solid var(--bd-1);white-space:nowrap}
-.hdr-btn:hover{border-color:var(--bd-3);color:var(--txt-1)}
-.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(16,185,129,.14);color:var(--green-ink);border:1px solid rgba(16,185,129,.35)}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(16,185,129,.14);color:var(--green-ink);border:1px solid rgba(16,185,129,.35)}
 h1{margin:8px 0 6px;font-size:clamp(20px,4.8vw,28px);line-height:1.25;letter-spacing:-0.02em;font-weight:800}
 .sub{margin:0 0 12px;font-size:13.5px;color:var(--txt-2)}
 .presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.preset-btn{padding:6px 11px;border-radius:999px;font-size:12px;font-weight:700;background:var(--bg-2);color:var(--txt-2);border:1px solid var(--bd-1);cursor:pointer;min-height:34px;transition:all .15s}
+.preset-btn{padding:6px 11px;border-radius:999px;font-size:12px;font-weight:700;background:var(--bg-2);color:var(--txt-2);border:1px solid var(--bd-1);cursor:pointer;min-height:40px;transition:all .15s}
 .preset-btn:hover,.preset-btn.active{background:rgba(16,185,129,.16);color:var(--green-ink);border-color:var(--green-ring)}
 .hero-verdict{background:linear-gradient(135deg,rgba(16,185,129,.13),rgba(30,39,51,.92));border:1.5px solid var(--green-ring);border-radius:14px;padding:14px 16px;margin-bottom:14px}
 .hero-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px}
 .hero-lbl{font-size:12.5px;font-weight:700;color:var(--green-ink)}
-.hero-tag{font-size:11px;font-weight:700;color:var(--txt-3);background:rgba(15,20,25,.65);padding:2px 8px;border-radius:999px;border:1px solid var(--bd-1)}
+.hero-tag{font-size:12px;font-weight:700;color:var(--txt-3);background:rgba(15,20,25,.65);padding:2px 8px;border-radius:999px;border:1px solid var(--bd-1)}
 .hero-num{font-size:clamp(26px,7vw,36px);font-weight:900;letter-spacing:-0.02em;line-height:1.18;margin:4px 0 6px;color:var(--txt-1)}
 .hero-num.g{color:var(--green-ink)}
-.hero-num.up{color:var(--up)}
 .hero-num.dn{color:var(--down)}
 .hero-sub{font-size:12.5px;color:var(--txt-2);margin:0}
 .action-box{margin-top:10px;padding:11px 13px;border-radius:11px;background:rgba(15,20,25,.78);border:1px solid var(--bd-2);font-size:13px;line-height:1.5;color:var(--txt-1)}
 .action-box strong.act-tag{color:var(--amber);margin-right:4px}
+.ib-basis-line{margin-top:9px;font-size:12px;color:var(--txt-3)}
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .panel{background:var(--bg-1);border:1px solid var(--bd-1);border-radius:14px;padding:14px}
@@ -76,22 +75,16 @@ h1{margin:8px 0 6px;font-size:clamp(20px,4.8vw,28px);line-height:1.25;letter-spa
 .field .unit-hint{font-size:12px;color:var(--green-ink);font-weight:800;white-space:nowrap}
 .inp-row{display:grid;grid-template-columns:1fr 96px;gap:8px;align-items:center}
 .rng{width:100%;height:6px;accent-color:var(--green-ring);cursor:pointer;margin:0}
-.inp{width:100%;height:42px;padding:0 10px;border-radius:10px;background:var(--bg-0);border:1px solid var(--bd-2);color:var(--txt-1);font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
-.inp:focus{outline:none;border-color:var(--green-ring);box-shadow:0 0 0 2px rgba(16,185,129,.22)}
+.inp{width:100%;height:44px;padding:0 10px;border-radius:10px;background:var(--bg-0);border:1px solid var(--bd-2);color:var(--txt-1);font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
 select.inp{cursor:pointer}
-.chk-row{display:flex;align-items:center;gap:9px;min-height:42px;padding:8px 11px;border-radius:10px;background:var(--bg-0);border:1px solid var(--bd-1);cursor:pointer;font-size:13px;font-weight:600;color:var(--txt-2)}
-.chk-row input{width:18px;height:18px;accent-color:var(--green-ring);flex-shrink:0}
-.warn-box{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(245,158,11,.13);border:1px solid rgba(245,158,11,.45);color:#FCD34D;font-size:12.5px;font-weight:600;line-height:1.45}
+.warn-box{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(245,158,11,.13);border:1px solid rgba(245,158,11,.45);color:#FCD34D;font-size:12.5px;font-weight:600}
 .warn-box.show{display:block}
-.alert-red{background:rgba(248,113,113,.13);border-color:rgba(248,113,113,.5);color:#FCA5A5}
 .kpi-card{background:var(--bg-0);border:1px solid var(--bd-1);border-radius:11px;padding:11px}
 .kpi-card.hl{border-color:var(--green-ring);background:rgba(16,185,129,.08)}
-.kpi-lbl{font-size:11.5px;color:var(--txt-3);font-weight:600}
+.kpi-lbl{font-size:12px;color:var(--txt-3);font-weight:600}
 .kpi-val{font-size:clamp(18px,4.4vw,22px);font-weight:800;margin-top:3px;color:var(--txt-1);line-height:1.2}
 .kpi-val.g{color:var(--green-ink)}
-.kpi-val.up{color:var(--up)}
-.kpi-val.dn{color:var(--down)}
-.kpi-sub{font-size:11px;color:var(--txt-3);margin-top:3px}
+.kpi-sub{font-size:12px;color:var(--txt-3);margin-top:3px}
 .chart-box{margin-top:12px;padding:13px;border-radius:12px;background:var(--bg-0);border:1px solid var(--bd-1)}
 .chart-hdr{font-size:12px;font-weight:700;color:var(--txt-3);margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
 .bar-list{display:flex;flex-direction:column;gap:11px}
@@ -100,8 +93,6 @@ select.inp{cursor:pointer}
 .bar-val{font-weight:800;color:var(--txt-1);white-space:nowrap}
 .bar-track{width:100%;height:12px;border-radius:999px;background:var(--bg-2);overflow:hidden}
 .bar-fill{height:100%;border-radius:999px;transition:width .25s ease}
-.legend-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;font-size:12px;font-weight:700;color:var(--txt-2)}
-.lg-dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:middle}
 .acc{margin-top:12px;border:1px solid var(--bd-1);border-radius:12px;overflow:hidden;background:var(--bg-1)}
 .acc summary{padding:11px 13px;cursor:pointer;font-size:13px;font-weight:700;color:var(--txt-2);list-style:none;display:flex;justify-content:space-between;align-items:center}
 .acc summary::-webkit-details-marker{display:none}
@@ -110,25 +101,17 @@ select.inp{cursor:pointer}
 .acc-row:last-child{border-bottom:none}
 .acc-row strong{text-align:right;white-space:nowrap;color:var(--txt-1)}
 .loop-box{margin-top:16px;padding:16px;border-radius:14px;background:linear-gradient(180deg,var(--bg-1),rgba(16,185,129,.08));border:1.5px solid var(--bd-2)}
-.loop-badge{display:inline-block;font-size:11px;font-weight:800;color:var(--amber);margin-bottom:4px}
+.loop-badge{display:inline-block;font-size:12px;font-weight:800;color:var(--amber);margin-bottom:4px}
 .loop-title{font-size:15.5px;font-weight:800;color:var(--txt-1);margin:0 0 5px;line-height:1.35}
 .loop-sub{font-size:13px;color:var(--txt-2);margin:0 0 12px}
 .loop-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.btn-primary{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:11px 14px;border-radius:11px;background:var(--green-solid);border:1px solid var(--green-ring);color:#fff;font-size:13.5px;font-weight:800;text-decoration:none;text-align:center;cursor:pointer}
-.btn-primary:hover{background:#047857}
-.btn-secondary{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:11px 14px;border-radius:11px;background:var(--bg-2);border:1px solid var(--bd-3);color:var(--txt-1);font-size:13.5px;font-weight:800;text-decoration:none;text-align:center;cursor:pointer}
-.btn-secondary:hover{border-color:var(--green-ring);color:var(--green-ink)}
+.btn-primary{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:11px 14px;border-radius:11px;background:var(--green-solid);border:1px solid var(--green-ring);color:#fff;font-size:13.5px;font-weight:800;text-decoration:none;text-align:center}
+.btn-secondary{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:11px 14px;border-radius:11px;background:var(--bg-2);border:1px solid var(--bd-3);color:var(--txt-1);font-size:13.5px;font-weight:800;text-decoration:none;text-align:center}
 .next-grid{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .next-card{display:block;padding:12px 13px;border-radius:12px;background:var(--bg-1);border:1px solid var(--bd-1);text-decoration:none;color:var(--txt-1);font-size:13px;font-weight:700}
-.next-card:hover{border-color:var(--green-ring)}
-.next-card small{display:block;font-size:11.5px;color:var(--txt-3);font-weight:500;margin-top:2px}
-table.data-tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
-table.data-tbl th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--bd-2);color:var(--txt-3);font-size:11.5px;font-weight:700;white-space:nowrap}
-table.data-tbl td{padding:9px 6px;border-bottom:1px solid var(--bd-1);color:var(--txt-2)}
-table.data-tbl td.num{text-align:right;white-space:nowrap;font-weight:800;color:var(--txt-1)}
-.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.disc{margin-top:18px;font-size:11.5px;color:var(--txt-3);line-height:1.55}
-.toast{position:fixed;bottom:18px;right:18px;z-index:60;display:none;padding:10px 14px;border-radius:10px;background:var(--bg-3);border:1px solid var(--green-ring);color:var(--green-ink);font-size:12.5px;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.next-card small{display:block;font-size:12px;color:var(--txt-3);font-weight:500;margin-top:2px}
+.disc{margin-top:18px;font-size:12px;color:var(--txt-3);line-height:1.55}
+.toast{position:fixed;bottom:18px;right:18px;z-index:60;display:none;padding:10px 14px;border-radius:10px;background:var(--bg-3);border:1px solid var(--green-ring);color:var(--green-ink);font-size:12.5px;font-weight:700}
 @media (max-width:768px){
   .grid-2,.loop-btns,.next-grid{grid-template-columns:1fr}
   .grid-3{grid-template-columns:1fr 1fr}
@@ -138,7 +121,6 @@ table.data-tbl td.num{text-align:right;white-space:nowrap;font-weight:800;color:
   .inp-row{grid-template-columns:1fr 86px}
   .acc-row{flex-direction:column;gap:2px}
   .acc-row strong{text-align:left}
-  .col-hide-m{display:none}
 }
 </style>
 </head>
@@ -153,9 +135,9 @@ table.data-tbl td.num{text-align:right;white-space:nowrap;font-weight:800;color:
   </div>
 </header>
 <main class="wrap">
-  <span class="badge">Pillar 2 · 미국 vs 한국 증시</span>
+  <span class="badge">미국 vs 한국 증시 · 세후 비교</span>
   <h1>S&P500 vs 코스피 10년 세후 실수령 비교 시뮬레이터</h1>
-  <p class="sub">초기 투자금·월 적립금·투자 기간·계좌(일반 vs ISA/연금)·환율 변동(-10%~+10%)을 조정해 S&P500 양도세 22%와 코스피 비과세 차감 후 10년 세후 실수령액과 7:3·5:5 혼합 포트폴리오를 비교합니다.</p>
+  <p class="sub">초기 투자금·월 적립금·계좌·환율 변동을 조정해 양도세 22%와 코스피 비과세 차감 후 10년 세후 실수령액을 비교합니다.</p>
 
   <div class="presets" id="presetBar">
     <button type="button" class="preset-btn active" data-p="0">1억 거치 + 월 100만 · 10년 (일반)</button>
@@ -169,8 +151,9 @@ table.data-tbl td.num{text-align:right;white-space:nowrap;font-weight:800;color:
       <span id="heroTag" class="hero-tag tnum">양도세 22%·배당세 15.4% 반영</span>
     </div>
     <div id="heroNum" class="hero-num g tnum">-</div>
-    <p id="heroSub" class="hero-sub tnum">S&amp;P500 vs 코스피 세후 실수령액 계산 중...</p>
+    <p id="heroSub" class="hero-sub tnum">계산 중...</p>
     <div id="actionBox" class="action-box"></div>
+    <div class="ib-basis-line">2026년 세법 기준 · 예상수익률(S&amp;P500 10%·코스피 6.5%) 월복리 가정, 실제 과거 수익률 아님</div>
   </section>
 
   <div class="grid-2">
@@ -213,7 +196,7 @@ table.data-tbl td.num{text-align:right;white-space:nowrap;font-weight:800;color:
         </div>
       </div>
       <details class="acc" style="margin-top:10px">
-        <summary>예상 연 수익률 직접 수정 (기본: S&amp;P500 10.0% / 코스피 6.5%) <span>▼</span></summary>
+        <summary>예상 연 수익률 직접 수정 (기본: S&amp;P500 10.0% / 코스피 6.5%) <span>▾</span></summary>
         <div class="acc-body">
           <div class="grid-2">
             <div class="field">
@@ -251,7 +234,7 @@ table.data-tbl td.num{text-align:right;white-space:nowrap;font-weight:800;color:
       </div>
       <div class="chart-box" id="chartBox"></div>
       <details class="acc">
-        <summary>1원 단위 산식 투명 공개 (양도세 22% · 배당세 15.4% · 환율 반영) <span>▼</span></summary>
+        <summary>계산 기준 보기 ▾ (양도세 22% · 배당세 15.4% · 환율 반영)</summary>
         <div class="acc-body tnum" id="formulaBody"></div>
       </details>
     </section>
@@ -259,264 +242,91 @@ table.data-tbl td.num{text-align:right;white-space:nowrap;font-weight:800;color:
 
   <section class="loop-box" aria-label="4채널 심층 해설 및 영상 연결">
     <span class="loop-badge">⚡ 이 계산 결과, 근거까지 알고 움직이세요</span>
-    <h2 class="loop-title">왜 10년 뒤 통장이 이렇게 벌어질까? 양도세 22%·환율·코스피 비과세 함정 3가지</h2>
-    <p class="loop-sub">계좌별 절세 배치 공식과 7:3 혼합 전략, 3분 글·12분 영상으로 바로 확인하세요.</p>
+    <h2 class="loop-title">양도세 22%·환율·코스피 비과세 함정 3가지</h2>
+    <p class="loop-sub">계좌별 절세 배치 공식과 7:3 혼합 전략을 글·영상으로 바로 확인하세요.</p>
     <div class="loop-btns">
       <a class="btn-primary ib-loop-link" data-slot="blog_url" data-channel="blog" href="{{BLOG_URL}}" target="_blank" rel="noopener noreferrer">S&P500 vs 코스피 세후 수익·세금 함정 (3분 블로그 원문) →</a>
       <a class="btn-secondary ib-loop-link" data-slot="longform_url" data-channel="youtube_longform" href="{{LONGFORM_URL}}" target="_blank" rel="noopener noreferrer">1억 10년 실수령·절세 계좌 배치법 (12분 유튜브 영상) →</a>
     </div>
   </section>
   <nav class="next-grid" aria-label="다음 추천 시뮬레이터">
-    <a class="next-card ib-next-link" href="/productive-isa/">2027 생산적금융 ISA vs 기존 ISA 비교 →<small>이어서 계산하면 절세 구멍이 바로 보입니다</small></a>
+    <a class="next-card ib-next-link" href="/productive-isa/">2027 생산적금융 ISA(안) vs 기존 ISA 비교 →<small>이어서 계산하면 절세 구멍이 바로 보입니다</small></a>
     <a class="next-card ib-next-link" href="/jeonse-vs-sp500/">전세 3억 vs 월세차액 S&P500 적립 비교 →<small>내 자산 조건 그대로 바로 비교하기</small></a>
   </nav>
-  <p class="disc">※ 본 시뮬레이터는 2026~2027년 공개 세법·건보료율·장기 수익률 가정을 바탕으로 한 참고용 계산 도구이며, 실제 과세 조건과 시장 변동에 따라 실수령액이 달라질 수 있습니다. 입력하신 금액은 서버나 분석 도구로 전송되지 않습니다.</p>
+  <p class="disc">※ 참고용 시뮬레이션이며 입력값은 브라우저에만 머물고 투자 판단과 책임은 본인에게 있습니다.</p>
 </main>
 <div id="ibToast" class="toast" role="status" aria-live="polite"></div>
 <script src="/monetize_config.js"></script>
-
 <script>
 (function(){
   var TOOL_SLUG='sp500-vs-kospi';
-  
-function ibToast(msg){
-  var el=document.getElementById('ibToast');
-  if(!el)return;
-  el.textContent=msg; el.style.display='block';
-  clearTimeout(ibToast._t);
-  ibToast._t=setTimeout(function(){el.style.display='none';},2400);
-}
-function fmtWon(won){
-  if(!Number.isFinite(won))return '0원';
-  return Math.round(won).toLocaleString('ko-KR')+'원';
-}
-function fmtManExact(man){
-  if(!Number.isFinite(man))return '0원';
-  var won=Math.round(man*10000);
-  var sign=won<0?'-':'';
-  var a=Math.abs(won);
-  if(a>=100000000){
-    var eok=Math.floor(a/100000000);
-    var remMan=Math.round((a%100000000)/10000);
-    return sign+eok+'억'+(remMan>0?' '+remMan.toLocaleString('ko-KR')+'만 원':' 원');
+  function ibToast(msg){var el=document.getElementById('ibToast');if(!el)return;el.textContent=msg;el.style.display='block';clearTimeout(ibToast._t);ibToast._t=setTimeout(function(){el.style.display='none';},2400);}
+  function fmtWon(won){if(!Number.isFinite(won))return '0원';return Math.round(won).toLocaleString('ko-KR')+'원';}
+  function fmtManExact(man){if(!Number.isFinite(man))return '0원';var won=Math.round(man*10000),sign=won<0?'-':'',a=Math.abs(won);if(a>=100000000){var eok=Math.floor(a/100000000),remMan=Math.round((a%100000000)/10000);return sign+eok+'억'+(remMan>0?' '+remMan.toLocaleString('ko-KR')+'만 원':' 원');}if(a>=10000){var m=Math.floor(a/10000),r=a%10000;return sign+m.toLocaleString('ko-KR')+'만'+(r>0?' '+r.toLocaleString('ko-KR')+'원':' 원');}return sign+a.toLocaleString('ko-KR')+'원';}
+  function fmtManShort(man){if(!Number.isFinite(man))return '0만 원';var sign=man<0?'-':'',a=Math.abs(man);if(a>=10000){var eok=Math.floor(a/10000),rem=Math.round(a%10000);return sign+eok+'억'+(rem>0?' '+rem.toLocaleString('ko-KR')+'만':' 원');}return sign+Math.round(a).toLocaleString('ko-KR')+'만 원';}
+  function syncPair(rngId,inpId,onChange){var r=document.getElementById(rngId),i=document.getElementById(inpId);if(!r||!i)return;r.addEventListener('input',function(){i.value=r.value;onChange();});i.addEventListener('input',function(){var v=parseFloat(i.value);if(Number.isFinite(v)){r.value=Math.min(parseFloat(r.max),Math.max(parseFloat(r.min),v));}onChange();});}
+  var IB_GA_STARTED=false, IB_GA_COMPLETED=false;
+  function ibTrack(ev,params){try{if(typeof window.gtag==='function'){window.gtag('event',ev,Object.assign({tool_id:TOOL_SLUG},params||{}));}}catch(_e){}}
+  function bindCommonLoop(){
+    document.querySelectorAll('.ib-loop-link').forEach(function(a){a.addEventListener('click',function(e){var h=a.getAttribute('href')||'';if(h.indexOf('{{')!==-1){e.preventDefault();ibToast('블로그·유튜브 발행 직후 링크가 자동 연결됩니다.');}else{ibTrack('related_tool_click',{target_channel:a.dataset.channel||'loop'});}});});
+    document.querySelectorAll('.ib-next-link').forEach(function(a){a.addEventListener('click',function(){ibTrack('related_tool_click',{target_slug:a.getAttribute('href')});});});
   }
-  if(a>=10000){
-    var m=Math.floor(a/10000);
-    var r=a%10000;
-    return sign+m.toLocaleString('ko-KR')+'만'+(r>0?' '+r.toLocaleString('ko-KR')+'원':' 원');
-  }
-  return sign+a.toLocaleString('ko-KR')+'원';
-}
-function fmtManShort(man){
-  if(!Number.isFinite(man))return '0만 원';
-  var sign=man<0?'-':'';
-  var a=Math.abs(man);
-  if(a>=10000){
-    var eok=Math.floor(a/10000);
-    var rem=Math.round(a%10000);
-    return sign+eok+'억'+(rem>0?' '+rem.toLocaleString('ko-KR')+'만':' 원');
-  }
-  return sign+Math.round(a).toLocaleString('ko-KR')+'만 원';
-}
-function syncPair(rngId, inpId, onChange){
-  var r=document.getElementById(rngId), i=document.getElementById(inpId);
-  if(!r||!i)return;
-  r.addEventListener('input',function(){ i.value=r.value; onChange(); });
-  i.addEventListener('input',function(){
-    var v=parseFloat(i.value);
-    if(Number.isFinite(v)){
-      var mn=parseFloat(r.min), mx=parseFloat(r.max);
-      r.value=Math.min(mx, Math.max(mn, v));
-    }
-    onChange();
-  });
-}
-var IB_GA_STARTED=false, IB_GA_COMPLETED=false;
-function ibTrack(ev, params){
-  try{
-    if(typeof window.gtag==='function'){
-      window.gtag('event', ev, Object.assign({tool_id: TOOL_SLUG}, params||{}));
-    }
-  }catch(_e){}
-}
-function bindCommonLoop(){
-  document.querySelectorAll('.ib-loop-link').forEach(function(a){
-    a.addEventListener('click',function(e){
-      var h=a.getAttribute('href')||'';
-      if(h.indexOf('{{')!==-1){
-        e.preventDefault();
-        ibToast('블로그·유튜브 발행 직후 링크가 자동 연결됩니다.');
-      }else{
-        ibTrack('related_tool_click',{target_channel:a.dataset.channel||'loop'});
-      }
-    });
-  });
-  document.querySelectorAll('.ib-next-link').forEach(function(a){
-    a.addEventListener('click',function(){
-      ibTrack('related_tool_click',{target_slug:a.getAttribute('href')});
-    });
-  });
-}
-
   var PRESETS=[
     {init:10000,monthly:100,years:10,acct:'general',fxChg:0,spRet:10.0,kpRet:6.5},
     {init:10000,monthly:100,years:10,acct:'isa',fxChg:0,spRet:10.0,kpRet:6.5},
     {init:10000,monthly:100,years:10,acct:'general',fxChg:-10,spRet:10.0,kpRet:6.5}
   ];
-  // Simulate monthly compounding with split price growth + dividend reinvestment (after dividend tax where applicable)
-  function simMarket(initMan, monthlyMan, years, totalRetPct, divPct, acct, isUS, fxChgPct){
-    var months = Math.round(years * 12);
-    var priceRet = Math.max(0, (totalRetPct - divPct) / 100);
-    var divRet = (divPct / 100);
-    // Dividend tax during accumulation: general account 15.4% withheld immediately; ISA/pension deferred
-    var divDrag = (acct === 'general') ? (1 - 0.154) : 1.0;
-    var effAnnual = priceRet + divRet * divDrag;
-    var rM = Math.pow(1 + effAnnual, 1/12) - 1;
-    var principal = initMan + monthlyMan * months;
-    var bal = initMan;
-    var cumDivTaxPaid = 0;
-    for(var m=1; m<=months; m++){
-      var divMonth = bal * (divRet / 12);
-      if(acct === 'general') cumDivTaxPaid += divMonth * 0.154;
-      bal = bal * (1 + rM) + monthlyMan;
-    }
-    var fxMult = isUS ? (1 + fxChgPct / 100) : 1.0;
-    var grossKrw = bal * fxMult;
-    var gain = Math.max(0, grossKrw - principal);
-    var exitTax = 0;
-    if(acct === 'general'){
-      if(isUS){
-        // 해외주식 양도소득세 22% (연 250만 원 기본공제)
-        exitTax = Math.max(0, gain - 250) * 0.22;
-      } else {
-        // 국내주식(코스피) 소액주주 매매차익 비과세
-        exitTax = 0;
-      }
-    } else if(acct === 'isa'){
-      if(isUS){
-        // 국내상장 S&P500 ETF in ISA: 200만 비과세 + 초과분 9.9% 분리과세
-        exitTax = Math.max(0, gain - 200) * 0.099;
-      } else {
-        // 코스피 국내주식형 ETF 매매차익 비과세, 배당분만 200만 초과 시 9.9%
-        var estDivGain = gain * (divPct / Math.max(0.1, totalRetPct));
-        exitTax = Math.max(0, estDivGain - 200) * 0.099;
-      }
-    } else {
-      // 연금저축·IRP: 수령 시 연금소득세 4.4% 평균 적용
-      exitTax = gain * 0.044;
-    }
-    var netKrw = grossKrw - exitTax;
-    var totalTax = exitTax + cumDivTaxPaid;
-    return {principal:principal, grossKrw:grossKrw, gain:gain, exitTax:exitTax, divTax:cumDivTaxPaid, totalTax:totalTax, netKrw:netKrw};
+  function simMarket(initMan,monthlyMan,years,totalRetPct,divPct,acct,isUS,fxChgPct){
+    var months=Math.round(years*12),priceRet=Math.max(0,(totalRetPct-divPct)/100),divRet=divPct/100;
+    var divDrag=(acct==='general')?(1-0.154):1.0,effAnnual=priceRet+divRet*divDrag,rM=Math.pow(1+effAnnual,1/12)-1;
+    var principal=initMan+monthlyMan*months,bal=initMan,cumDivTaxPaid=0;
+    for(var m=1;m<=months;m++){var divMonth=bal*(divRet/12);if(acct==='general')cumDivTaxPaid+=divMonth*0.154;bal=bal*(1+rM)+monthlyMan;}
+    var fxMult=isUS?(1+fxChgPct/100):1.0,grossKrw=bal*fxMult,gain=Math.max(0,grossKrw-principal),exitTax=0;
+    if(acct==='general'){exitTax=isUS?Math.max(0,gain-250)*0.22:0;}
+    else if(acct==='isa'){exitTax=isUS?Math.max(0,gain-200)*0.099:Math.max(0,gain*(divPct/Math.max(0.1,totalRetPct))-200)*0.099;}
+    else{exitTax=gain*0.044;}
+    return {principal:principal,grossKrw:grossKrw,gain:gain,exitTax:exitTax,divTax:cumDivTaxPaid,totalTax:exitTax+cumDivTaxPaid,netKrw:grossKrw-exitTax};
   }
   function render(isUser){
-    var initM=parseFloat(document.getElementById('fInit').value);
-    var monM=parseFloat(document.getElementById('fMonthly').value);
-    var yrs=parseFloat(document.getElementById('fYears').value);
-    var acct=document.getElementById('fAcct').value;
-    var fxChg=parseFloat(document.getElementById('fFxChg').value);
-    var spRet=parseFloat(document.getElementById('fSpRet').value);
-    var kpRet=parseFloat(document.getElementById('fKpRet').value);
-    var wb=document.getElementById('warnBox');
-    if([initM,monM,yrs,fxChg,spRet,kpRet].some(function(v){return !Number.isFinite(v);})){
-      wb.textContent='숫자를 입력하면 10년 세후 실수령액이 바로 계산됩니다.'; wb.classList.add('show'); return;
-    }
-    if(initM<0||monM<0||yrs<=0){ wb.textContent='투자금과 기간은 0 이상이어야 합니다.'; wb.classList.add('show'); return; }
+    var initM=parseFloat(document.getElementById('fInit').value),monM=parseFloat(document.getElementById('fMonthly').value),yrs=parseFloat(document.getElementById('fYears').value),acct=document.getElementById('fAcct').value,fxChg=parseFloat(document.getElementById('fFxChg').value),spRet=parseFloat(document.getElementById('fSpRet').value),kpRet=parseFloat(document.getElementById('fKpRet').value),wb=document.getElementById('warnBox');
+    if([initM,monM,yrs,fxChg,spRet,kpRet].some(function(v){return !Number.isFinite(v);})){wb.textContent='숫자를 입력하면 세후 실수령액이 바로 계산됩니다.';wb.classList.add('show');return;}
+    if(initM<0||monM<0||yrs<=0){wb.textContent='투자금과 기간은 0 이상이어야 합니다.';wb.classList.add('show');return;}
     wb.classList.remove('show');
-
-    document.getElementById('uInit').textContent=fmtManShort(initM);
-    document.getElementById('uMonthly').textContent=fmtManShort(monM);
-    document.getElementById('uYears').textContent=yrs+'년';
+    document.getElementById('uInit').textContent=fmtManShort(initM);document.getElementById('uMonthly').textContent=fmtManShort(monM);document.getElementById('uYears').textContent=yrs+'년';
     document.getElementById('uFxChg').textContent=(fxChg>0?'+':'')+fxChg+'%'+(fxChg===0?' (변동없음)':fxChg>0?' (원화약세)':' (원화강세)');
-    document.getElementById('uSpRet').textContent=spRet.toFixed(1)+'%';
-    document.getElementById('uKpRet').textContent=kpRet.toFixed(1)+'%';
-
-    var sp = simMarket(initM, monM, yrs, spRet, 1.5, acct, true, fxChg);
-    var kp = simMarket(initM, monM, yrs, kpRet, 2.0, acct, false, 0);
-    var mix73Net = sp.netKrw * 0.7 + kp.netKrw * 0.3;
-    var mix55Net = sp.netKrw * 0.5 + kp.netKrw * 0.5;
-    var gap = sp.netKrw - kp.netKrw;
-
-    // Compare against ISA to power actionable diagnosis
-    var spIsa = simMarket(initM, monM, yrs, spRet, 1.5, 'isa', true, fxChg);
-    var isaTaxSave = Math.max(0, spIsa.netKrw - sp.netKrw);
-
-    document.getElementById('heroLbl').textContent = yrs + '년 후 내 통장 세후 격차 (S&P500 vs 코스피)';
-    document.getElementById('heroTag').textContent = (acct==='general'?'일반계좌':acct==='isa'?'중개형 ISA':'연금저축·IRP') + ' · 환율 ' + (fxChg>=0?'+':'') + fxChg + '%';
-    var hn = document.getElementById('heroNum');
-    hn.textContent = (gap>=0?'S&P500 +':'코스피 +') + fmtManExact(Math.abs(gap));
-    hn.className = 'hero-num tnum ' + (gap>=0?'g':'dn');
-    document.getElementById('heroSub').textContent = 'S&P500 세후 ' + fmtManExact(sp.netKrw) + ' vs 코스피 세후 ' + fmtManExact(kp.netKrw) + ' (총 원금 ' + fmtManShort(sp.principal) + ')';
-
+    document.getElementById('uSpRet').textContent=spRet.toFixed(1)+'%';document.getElementById('uKpRet').textContent=kpRet.toFixed(1)+'%';
+    var sp=simMarket(initM,monM,yrs,spRet,1.5,acct,true,fxChg),kp=simMarket(initM,monM,yrs,kpRet,2.0,acct,false,0);
+    var mix73Net=sp.netKrw*0.7+kp.netKrw*0.3,mix55Net=sp.netKrw*0.5+kp.netKrw*0.5,gap=sp.netKrw-kp.netKrw;
+    var spIsa=simMarket(initM,monM,yrs,spRet,1.5,'isa',true,fxChg),isaTaxSave=Math.max(0,spIsa.netKrw-sp.netKrw);
+    document.getElementById('heroLbl').textContent=yrs+'년 후 내 통장 세후 격차 (S&P500 vs 코스피)';
+    document.getElementById('heroTag').textContent=(acct==='general'?'일반계좌':acct==='isa'?'중개형 ISA':'연금저축·IRP')+' · 환율 '+(fxChg>=0?'+':'')+fxChg+'%';
+    var hn=document.getElementById('heroNum');hn.textContent=(gap>=0?'S&P500 +':'코스피 +')+fmtManExact(Math.abs(gap));hn.className='hero-num tnum '+(gap>=0?'g':'dn');
+    document.getElementById('heroSub').textContent='S&P500 세후 '+fmtManExact(sp.netKrw)+' vs 코스피 세후 '+fmtManExact(kp.netKrw)+' (총 원금 '+fmtManShort(sp.principal)+')';
     var actHtml='';
-    if(acct==='general' && sp.exitTax > 300){
-      actHtml = '<strong class="act-tag">지금 1순위 액션:</strong> 일반계좌 직투로 S&amp;P500만 굴리면 양도세로만 ' + fmtManExact(sp.exitTax) + '이 빠집니다. S&amp;P500은 중개형 ISA·연금저축으로 먼저 채우고(세후 +' + fmtManExact(isaTaxSave) + ' 절세), 매매차익 비과세인 코스피는 일반계좌에 분리 배치하세요.';
-    } else if(gap < 0){
-      actHtml = '<strong class="act-tag">지금 1순위 액션:</strong> 환율(' + fxChg + '%)·수익률 조건에서는 비과세 이점이 큰 코스피가 ' + fmtManExact(Math.abs(gap)) + ' 앞섭니다. 환율 변동이 걱정된다면 7:3(' + fmtManShort(mix73Net) + ')이나 5:5 혼합으로 환리스크를 반으로 줄이세요.';
-    } else {
-      actHtml = '<strong class="act-tag">지금 1순위 액션:</strong> 절세 계좌를 쓰면 S&amp;P500 세후 복리 격차가 ' + fmtManExact(gap) + '까지 벌어집니다. 단, 환율 급락 시 방어력을 원하면 7:3 혼합(' + fmtManExact(mix73Net) + ')으로 코어를 잡는 게 현실적입니다.';
-    }
-    document.getElementById('actionBox').innerHTML = actHtml;
-
-    document.getElementById('kSpNet').textContent = fmtManShort(sp.netKrw);
-    document.getElementById('kSpTax').textContent = '총 세금 -' + fmtManShort(sp.totalTax);
-    document.getElementById('kKpNet').textContent = fmtManShort(kp.netKrw);
-    document.getElementById('kKpTax').textContent = '배당세 등 -' + fmtManShort(kp.totalTax);
-    document.getElementById('kMix73').textContent = fmtManShort(mix73Net);
-    document.getElementById('kMixSub').textContent = '5:5 혼합 ' + fmtManShort(mix55Net);
-
-    var mx = Math.max(1, sp.netKrw, kp.netKrw, mix73Net, mix55Net);
-    var items = [
-      {name:'S&P500 100% (세후)', val:fmtManExact(sp.netKrw), pct:Math.max(6, Math.round(sp.netKrw/mx*100)), col:'#10B981', valCol:'#34D399'},
-      {name:'혼합 7:3 (S&P 70% + 코스피 30%)', val:fmtManExact(mix73Net), pct:Math.max(6, Math.round(mix73Net/mx*100)), col:'#2DD4BF', valCol:'#F8FAFC'},
-      {name:'혼합 5:5 (S&P 50% + 코스피 50%)', val:fmtManExact(mix55Net), pct:Math.max(6, Math.round(mix55Net/mx*100)), col:'#38BDF8', valCol:'#F8FAFC'},
-      {name:'코스피 100% (세후)', val:fmtManExact(kp.netKrw), pct:Math.max(6, Math.round(kp.netKrw/mx*100)), col:'#60A5FA', valCol:'#CBD5E1'}
+    if(acct==='general'&&sp.exitTax>300){actHtml='<strong class="act-tag">지금 1순위 액션:</strong> 일반계좌 직투로 S&amp;P500만 굴리면 양도세로 '+fmtManExact(sp.exitTax)+'이 빠집니다. S&amp;P500은 ISA·연금저축에 우선 배치(세후 +'+fmtManExact(isaTaxSave)+' 절세)하고 코스피는 일반계좌에 분리하세요.';}
+    else if(gap<0){actHtml='<strong class="act-tag">지금 1순위 액션:</strong> 환율('+fxChg+'%)·수익률 조건에서는 비과세 이점이 큰 코스피가 '+fmtManExact(Math.abs(gap))+' 앞섭니다. 7:3('+fmtManShort(mix73Net)+')이나 5:5 혼합으로 환리스크를 낮추세요.';}
+    else{actHtml='<strong class="act-tag">지금 1순위 액션:</strong> 절세 계좌를 쓰면 S&amp;P500 세후 격차가 '+fmtManExact(gap)+'까지 벌어집니다. 환율 방어를 원하면 7:3 혼합('+fmtManExact(mix73Net)+')을 고려하세요.';}
+    document.getElementById('actionBox').innerHTML=actHtml;
+    document.getElementById('kSpNet').textContent=fmtManShort(sp.netKrw);document.getElementById('kSpTax').textContent='총 세금 -'+fmtManShort(sp.totalTax);
+    document.getElementById('kKpNet').textContent=fmtManShort(kp.netKrw);document.getElementById('kKpTax').textContent='배당세 등 -'+fmtManShort(kp.totalTax);
+    document.getElementById('kMix73').textContent=fmtManShort(mix73Net);document.getElementById('kMixSub').textContent='5:5 혼합 '+fmtManShort(mix55Net);
+    var mx=Math.max(1,sp.netKrw,kp.netKrw,mix73Net,mix55Net);
+    var items=[
+      {name:'S&P500 100% (세후)',val:fmtManExact(sp.netKrw),pct:Math.max(6,Math.round(sp.netKrw/mx*100)),col:'#10B981',valCol:'#34D399'},
+      {name:'혼합 7:3 (S&P 70% + 코스피 30%)',val:fmtManExact(mix73Net),pct:Math.max(6,Math.round(mix73Net/mx*100)),col:'#2DD4BF',valCol:'#F8FAFC'},
+      {name:'혼합 5:5 (S&P 50% + 코스피 50%)',val:fmtManExact(mix55Net),pct:Math.max(6,Math.round(mix55Net/mx*100)),col:'#38BDF8',valCol:'#F8FAFC'},
+      {name:'코스피 100% (세후)',val:fmtManExact(kp.netKrw),pct:Math.max(6,Math.round(kp.netKrw/mx*100)),col:'#60A5FA',valCol:'#CBD5E1'}
     ];
-    document.getElementById('chartBox').innerHTML =
-      '<div class="chart-hdr"><span>4가지 포트폴리오 '+yrs+'년 세후 실수령액 비교</span><span>원금 '+fmtManShort(sp.principal)+'</span></div>'
-      +'<div class="bar-list">'
-      +items.map(function(it){
-        return '<div><div class="bar-item-top"><span class="bar-name">'+it.name+'</span><span class="bar-val tnum" style="color:'+it.valCol+'">'+it.val+'</span></div>'
-          +'<div class="bar-track"><div class="bar-fill" style="width:'+it.pct+'%;background:'+it.col+'"></div></div></div>';
-      }).join('')+'</div>';
-
-    document.getElementById('formulaBody').innerHTML =
-      '<div class="acc-row"><span>총 납입 원금 (초기 '+fmtManShort(initM)+' + 월 '+fmtManShort(monM)+' × '+yrs+'년)</span><strong>'+fmtWon(sp.principal*10000)+'</strong></div>'
-      +'<div class="acc-row"><span>S&amp;P500 세전 평가액 (환율 '+(fxChg>=0?'+':'')+fxChg+'% 반영)</span><strong>'+fmtWon(sp.grossKrw*10000)+'</strong></div>'
-      +'<div class="acc-row"><span>S&amp;P500 차감 세금 (매도·양도세 + 배당세)</span><strong style="color:var(--up)">-'+fmtWon(sp.totalTax*10000)+' (매도세 -'+fmtWon(sp.exitTax*10000)+')</strong></div>'
-      +'<div class="acc-row"><span>코스피 세전 평가액 / 차감 세금 (매매차익 비과세)</span><strong>'+fmtWon(kp.grossKrw*10000)+' / -'+fmtWon(kp.totalTax*10000)+'</strong></div>'
-      +'<div class="acc-row"><span>혼합 포트폴리오 세후 실수령 (7:3 / 5:5)</span><strong style="color:var(--green-ink)">'+fmtWon(mix73Net*10000)+' / '+fmtWon(mix55Net*10000)+'</strong></div>';
-
-    if(isUser && !IB_GA_COMPLETED){ IB_GA_COMPLETED=true; ibTrack('tool_complete'); }
+    document.getElementById('chartBox').innerHTML='<div class="chart-hdr"><span>4가지 포트폴리오 '+yrs+'년 세후 실수령액 비교</span><span>원금 '+fmtManShort(sp.principal)+'</span></div><div class="bar-list">'+items.map(function(it){return '<div><div class="bar-item-top"><span class="bar-name">'+it.name+'</span><span class="bar-val tnum" style="color:'+it.valCol+'">'+it.val+'</span></div><div class="bar-track"><div class="bar-fill" style="width:'+it.pct+'%;background:'+it.col+'"></div></div></div>';}).join('')+'</div>';
+    document.getElementById('formulaBody').innerHTML='<div class="acc-row"><span>총 납입 원금</span><strong>'+fmtWon(sp.principal*10000)+'</strong></div><div class="acc-row"><span>S&amp;P500 세전 평가액 (환율 '+(fxChg>=0?'+':'')+fxChg+'%)</span><strong>'+fmtWon(sp.grossKrw*10000)+'</strong></div><div class="acc-row"><span>S&amp;P500 차감 세금 (매도세+배당세)</span><strong style="color:var(--up)">-'+fmtWon(sp.totalTax*10000)+'</strong></div><div class="acc-row"><span>코스피 세전 평가액 / 차감 세금</span><strong>'+fmtWon(kp.grossKrw*10000)+' / -'+fmtWon(kp.totalTax*10000)+'</strong></div><div class="acc-row"><span>세율·배당 가정</span><strong>S&amp;P 배당 1.5%·코스피 2.0% · 해외양도세 22%(250만 공제) · ISA 200만 비과세 후 9.9%</strong></div>';
+    if(isUser&&!IB_GA_COMPLETED){IB_GA_COMPLETED=true;ibTrack('tool_complete');}
   }
-  function trigger(){ if(!IB_GA_STARTED){IB_GA_STARTED=true;ibTrack('tool_start');} render(true); }
-  syncPair('rInit','fInit',trigger);
-  syncPair('rMonthly','fMonthly',trigger);
-  syncPair('rYears','fYears',trigger);
-  syncPair('rFxChg','fFxChg',trigger);
-  ['fAcct','fSpRet','fKpRet'].forEach(function(id){
-    var el=document.getElementById(id);
-    el.addEventListener('input', trigger);
-    el.addEventListener('change', trigger);
-  });
-  document.getElementById('presetBar').addEventListener('click',function(e){
-    var btn=e.target.closest('[data-p]'); if(!btn)return;
-    document.querySelectorAll('.preset-btn').forEach(function(b){b.classList.remove('active');});
-    btn.classList.add('active');
-    var p=PRESETS[Number(btn.dataset.p)];
-    document.getElementById('fInit').value=p.init; document.getElementById('rInit').value=Math.min(30000,p.init);
-    document.getElementById('fMonthly').value=p.monthly; document.getElementById('rMonthly').value=Math.min(500,p.monthly);
-    document.getElementById('fYears').value=p.years; document.getElementById('rYears').value=Math.min(20,p.years);
-    document.getElementById('fAcct').value=p.acct;
-    document.getElementById('fFxChg').value=p.fxChg; document.getElementById('rFxChg').value=p.fxChg;
-    document.getElementById('fSpRet').value=p.spRet;
-    document.getElementById('fKpRet').value=p.kpRet;
-    render(true);
-  });
-  bindCommonLoop();
-  render(false);
+  function trigger(){if(!IB_GA_STARTED){IB_GA_STARTED=true;ibTrack('tool_start');}render(true);}
+  syncPair('rInit','fInit',trigger);syncPair('rMonthly','fMonthly',trigger);syncPair('rYears','fYears',trigger);syncPair('rFxChg','fFxChg',trigger);
+  ['fAcct','fSpRet','fKpRet'].forEach(function(id){var el=document.getElementById(id);el.addEventListener('input',trigger);el.addEventListener('change',trigger);});
+  document.getElementById('presetBar').addEventListener('click',function(e){var btn=e.target.closest('[data-p]');if(!btn)return;document.querySelectorAll('.preset-btn').forEach(function(b){b.classList.remove('active');});btn.classList.add('active');var p=PRESETS[Number(btn.dataset.p)];document.getElementById('fInit').value=p.init;document.getElementById('rInit').value=Math.min(30000,p.init);document.getElementById('fMonthly').value=p.monthly;document.getElementById('rMonthly').value=Math.min(500,p.monthly);document.getElementById('fYears').value=p.years;document.getElementById('rYears').value=Math.min(20,p.years);document.getElementById('fAcct').value=p.acct;document.getElementById('fFxChg').value=p.fxChg;document.getElementById('rFxChg').value=p.fxChg;document.getElementById('fSpRet').value=p.spRet;document.getElementById('fKpRet').value=p.kpRet;render(true);});
+  bindCommonLoop();render(false);
 })();
 </script>
-
 </body>
 </html>

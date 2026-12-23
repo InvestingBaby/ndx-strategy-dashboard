@@ -18,7 +18,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="투자데이터허브 by InvestingBaby" />
   <meta property="og:title" content="주식·채권 비중 조절(리밸런싱) 수익률 계산기" />
-  <meta property="og:description" content="60/40 · 올웨더 자산배분 리밸런싱 백테스터" />
+  <meta property="og:description" content="60/40 · 올웨더 자산배분 리밸런싱 시뮬레이터" />
   <meta property="og:url" content="https://investingbaby.com/rebalancing-backtest/" />
   <meta property="og:image" content="https://investingbaby.com/og-image.png" />
   <meta property="og:image:width" content="1200" />
@@ -35,32 +35,33 @@
     .top-hdr{height:48px;background:var(--bg-1);border-bottom:1px solid var(--bd-1);position:sticky;top:0;z-index:30}.top-hdr-in{max-width:980px;height:100%;margin:0 auto;padding:0 14px;display:flex;align-items:center;justify-content:space-between}
     .brand{display:flex;align-items:center;gap:7px;text-decoration:none;color:var(--txt-1);font-weight:800;font-size:14.5px}.brand-ico{width:24px;height:24px;border-radius:6px;background:linear-gradient(135deg,#0284c7,#10b981);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:12px}
     .hdr-links{display:flex;gap:6px}.hdr-btn{padding:5px 9px;border-radius:8px;font-size:12px;font-weight:600;text-decoration:none;color:var(--txt-2);background:var(--bg-2);border:1px solid var(--bd-1)}
-    .badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(16,185,129,.14);color:var(--green-ink);border:1px solid rgba(16,185,129,.35)}
+    .badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(16,185,129,.14);color:var(--green-ink);border:1px solid rgba(16,185,129,.35)}
     h1{margin:8px 0 6px;font-size:clamp(20px,4.8vw,28px);line-height:1.25;font-weight:800}.sub{margin:0 0 12px;font-size:13.5px;color:var(--txt-2)}
-    .presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.preset-btn{padding:6px 11px;border-radius:999px;font-size:12px;font-weight:700;background:var(--bg-2);color:var(--txt-2);border:1px solid var(--bd-1);cursor:pointer;min-height:34px}.preset-btn.active,.preset-btn:hover{background:rgba(16,185,129,.16);color:var(--green-ink);border-color:var(--green-ring)}
+    .presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.preset-btn{padding:6px 11px;border-radius:999px;font-size:12px;font-weight:700;background:var(--bg-2);color:var(--txt-2);border:1px solid var(--bd-1);cursor:pointer;min-height:40px}.preset-btn.active,.preset-btn:hover{background:rgba(16,185,129,.16);color:var(--green-ink);border-color:var(--green-ring)}
     .hero-verdict{background:linear-gradient(135deg,rgba(16,185,129,.13),rgba(30,39,51,.92));border:1.5px solid var(--green-ring);border-radius:14px;padding:14px 16px;margin-bottom:14px}
-    .hero-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}.hero-lbl{font-size:12.5px;font-weight:700;color:var(--green-ink)}.hero-tag{font-size:11px;font-weight:700;color:var(--txt-3);background:rgba(15,20,25,.65);padding:2px 8px;border-radius:999px;border:1px solid var(--bd-1)}
-    .hero-num{font-size:clamp(23px,6.2vw,33px);font-weight:900;line-height:1.2;margin:4px 0 6px}.hero-num.g{color:var(--green-ink)}.hero-num.dn{color:var(--down)}
+    .hero-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}.hero-lbl{font-size:12.5px;font-weight:700;color:var(--green-ink)}.hero-tag{font-size:12px;font-weight:700;color:var(--txt-3);background:rgba(15,20,25,.65);padding:2px 8px;border-radius:999px;border:1px solid var(--bd-1)}
+    .hero-num{font-size:clamp(23px,6.2vw,33px);font-weight:900;line-height:1.2;margin:4px 0 6px}.hero-num.g{color:var(--green-ink)}
     .hero-sub{font-size:12.5px;color:var(--txt-2);margin:0}.action-box{margin-top:10px;padding:11px 13px;border-radius:11px;background:rgba(15,20,25,.78);border:1px solid var(--bd-2);font-size:13px}.action-box strong.act-tag{color:var(--amber);margin-right:4px}
+    .ib-basis-line{margin-top:9px;font-size:12px;color:#fcd34d;font-weight:600}
     .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
     .panel{background:var(--bg-1);border:1px solid var(--bd-1);border-radius:14px;padding:14px}.panel-title{font-size:13px;font-weight:700;color:var(--txt-2);margin:0 0 11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
     .field{margin-bottom:11px}.field label{display:flex;justify-content:space-between;gap:6px;font-size:13px;font-weight:600;color:var(--txt-2);margin-bottom:5px}.unit-hint{font-size:12px;color:var(--green-ink);font-weight:800}
-    .inp-row{display:grid;grid-template-columns:1fr 92px;gap:8px;align-items:center}.rng{width:100%;height:6px;accent-color:var(--green-ring)}.inp{width:100%;height:42px;padding:0 10px;border-radius:10px;background:var(--bg-0);border:1px solid var(--bd-2);color:var(--txt-1);font-size:15px;font-weight:700}
+    .inp-row{display:grid;grid-template-columns:1fr 92px;gap:8px;align-items:center}.rng{width:100%;height:6px;accent-color:var(--green-ring)}.inp{width:100%;height:44px;padding:0 10px;border-radius:10px;background:var(--bg-0);border:1px solid var(--bd-2);color:var(--txt-1);font-size:16px;font-weight:700}
     .kpi-card{background:var(--bg-0);border:1px solid var(--bd-1);border-radius:11px;padding:11px}.kpi-card.hl{border-color:var(--green-ring);background:rgba(16,185,129,.08)}
-    .kpi-lbl{font-size:11.5px;color:var(--txt-3);font-weight:600}.kpi-val{font-size:clamp(17px,4.2vw,21px);font-weight:800;margin-top:3px}.kpi-val.g{color:var(--green-ink)}.kpi-val.dn{color:var(--down)}.kpi-sub{font-size:11px;color:var(--txt-3);margin-top:3px}
+    .kpi-lbl{font-size:12px;color:var(--txt-3);font-weight:600}.kpi-val{font-size:clamp(17px,4.2vw,21px);font-weight:800;margin-top:3px}.kpi-val.g{color:var(--green-ink)}.kpi-val.dn{color:var(--down)}.kpi-sub{font-size:12px;color:var(--txt-3);margin-top:3px}
     .chart-box{margin-top:12px;padding:13px;border-radius:12px;background:var(--bg-0);border:1px solid var(--bd-1)}.chart-hdr{font-size:12px;font-weight:700;color:var(--txt-3);margin:0 0 8px;display:flex;justify-content:space-between}.legend-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;font-size:12px;font-weight:700;color:var(--txt-2)}.lg-dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:middle}
     .acc{margin-top:12px;border:1px solid var(--bd-1);border-radius:12px;overflow:hidden;background:var(--bg-1)}.acc summary{padding:11px 13px;cursor:pointer;font-size:13px;font-weight:700;color:var(--txt-2);list-style:none;display:flex;justify-content:space-between}.acc-body{padding:10px 13px;border-top:1px solid var(--bd-1);font-size:12.5px;color:var(--txt-2)}.acc-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid rgba(47,60,78,.5)}.acc-row:last-child{border-bottom:none}
-    .next-grid{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.next-card{display:block;padding:12px 13px;border-radius:12px;background:var(--bg-1);border:1px solid var(--bd-1);text-decoration:none;color:var(--txt-1);font-size:13px;font-weight:700}.next-card small{display:block;font-size:11.5px;color:var(--txt-3);margin-top:2px}
-    .disc{margin-top:18px;font-size:11.5px;color:var(--txt-3)}
+    .next-grid{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.next-card{display:block;padding:12px 13px;border-radius:12px;background:var(--bg-1);border:1px solid var(--bd-1);text-decoration:none;color:var(--txt-1);font-size:13px;font-weight:700}.next-card small{display:block;font-size:12px;color:var(--txt-3);margin-top:2px}
+    .disc{margin-top:18px;font-size:12px;color:var(--txt-3)}
     @media(max-width:768px){.grid-2,.next-grid{grid-template-columns:1fr}.grid-3{grid-template-columns:1fr 1fr}.grid-3 .kpi-card.hl{grid-column:1/-1}.inp-row{grid-template-columns:1fr 84px}.acc-row{flex-direction:column;gap:2px}}
   </style>
 </head>
 <body>
 <header class="top-hdr"><div class="top-hdr-in"><a class="brand" href="/"><span class="brand-ico">↗</span><span>투자데이터허브</span></a><div class="hdr-links"><a class="hdr-btn" href="/calculators/">전체 계산기</a><a class="hdr-btn" href="/links/">핵심 링크</a></div></div></header>
 <main class="wrap">
-  <span class="badge">60/40 · 올웨더 자산배분 비교 · 10년 백테스트</span>
+  <span class="badge">60/40 · 올웨더 자산배분 비교 · 가정 모델</span>
   <h1>주식·채권 비중 조절(리밸런싱) 수익률 계산기</h1>
-  <p class="sub">주식·채권·현금을 그냥 들고 있을 때와 정기적으로 비중을 맞출 때(리밸런싱)의 연평균 수익률(CAGR)과 최대 하락폭(MDD)을 비교합니다.</p>
+  <p class="sub">주식·채권·현금을 단순 보유할 때와 정기 리밸런싱할 때의 연평균 수익률(CAGR)과 최대 하락폭(MDD)을 비교합니다.</p>
   <div class="presets" id="presetBar">
     <button type="button" class="preset-btn active" data-p="0">클래식 60/40 (주식60·채권40)</button>
     <button type="button" class="preset-btn" data-p="1">올웨더 (주식30·채권55·현금15)</button>
@@ -71,6 +72,7 @@
     <div id="heroNum" class="hero-num g tnum">-</div>
     <p id="heroSub" class="hero-sub tnum">계산 중...</p>
     <div id="actionBox" class="action-box"></div>
+    <div class="ib-basis-line">예상수익률 가정 모델, 실제 과거 수익률 아님 · 40분기 가상 사이클·리밸런싱 비용 0.05% 가정</div>
   </section>
   <div class="grid-2">
     <section class="panel">
@@ -89,11 +91,11 @@
         <div class="kpi-card"><div class="kpi-lbl">위험대비 성과(샤프)</div><div id="kShp" class="kpi-val tnum">-</div><div id="kBonus" class="kpi-sub">원화 차이</div></div>
       </div>
       <div class="chart-box" id="chartBox"></div>
-      <details class="acc"><summary>10년 누적 자산 · 리밸런싱 횟수 상세 <span>▼</span></summary><div class="acc-body tnum" id="formulaBody"></div></details>
+      <details class="acc"><summary>계산 기준 보기 ▾ (10년 누적 자산 · 가정 모델 상세)</summary><div class="acc-body tnum" id="formulaBody"></div></details>
     </section>
   </div>
   <nav class="next-grid"><a class="next-card" href="/momentum-ma-backtest/">하락장 대피(이동평균선 매매) 백테스터 →<small>50일·200일선 · 모멘텀 방어 전략</small></a><a class="next-card" href="/dip-buying-backtest/">폭락장 물타기 vs 매달 적립식 투자 비교 →<small>현금 대기 기회비용 백테스트</small></a></nav>
-  <p class="disc">※ 본 백테스터는 최근 10년(2017~2026) 대표적 시장 등락 사이클을 반영한 교육·참고용 시뮬레이터입니다.</p>
+  <p class="disc">※ 참고용 시뮬레이션이며 투자 판단과 책임은 본인에게 있습니다.</p>
 </main>
 <script src="/monetize_config.js"></script>
 <script>(function(){
@@ -130,7 +132,7 @@ function render(){
   var maxV=Math.max.apply(null,rb.curve.concat(bh.curve));
   function pts(arr){return arr.map(function(v,i){return(26+(i/(arr.length-1))*314).toFixed(1)+','+(124-(v/maxV)*104).toFixed(1);}).join(' ');}
   document.getElementById('chartBox').innerHTML='<div class="chart-hdr"><span>10년 누적 자산 곡선 비교</span><span>단위: 원화</span></div><div class="legend-row"><span><i class="lg-dot" style="background:#10B981"></i>리밸런싱 ('+fmtManS(rb.end)+')</span><span><i class="lg-dot" style="background:#60A5FA"></i>단순 보유 ('+fmtManS(bh.end)+')</span></div><svg viewBox="0 0 360 142" width="100%" role="img" aria-label="리밸런싱 누적 자산 곡선"><polyline fill="none" stroke="#60A5FA" stroke-width="2" stroke-dasharray="4 2" points="'+pts(bh.curve)+'"/><polyline fill="none" stroke="#10B981" stroke-width="2.6" points="'+pts(rb.curve)+'"/><text x="26" y="138" fill="#94A3B8" font-size="11">1년차</text><text x="183" y="138" text-anchor="middle" fill="#94A3B8" font-size="11">5년차(하락장)</text><text x="340" y="138" text-anchor="end" fill="#94A3B8" font-size="11">10년차</text></svg>';
-  document.getElementById('formulaBody').innerHTML='<div class="acc-row"><span>리밸런싱 최종 자산 / 실행 횟수</span><strong style="color:var(--green-ink)">'+fmtManS(rb.end)+' ('+rb.rebs+'회)</strong></div><div class="acc-row"><span>단순 보유 최종 자산</span><strong>'+fmtManS(bh.end)+'</strong></div><div class="acc-row"><span>위험대비 수익(샤프지수)</span><strong>리밸런싱 '+rb.sharpe.toFixed(2)+' vs 단순보유 '+bh.sharpe.toFixed(2)+'</strong></div>';
+  document.getElementById('formulaBody').innerHTML='<div class="acc-row"><span>리밸런싱 최종 자산 / 실행 횟수</span><strong style="color:var(--green-ink)">'+fmtManS(rb.end)+' ('+rb.rebs+'회)</strong></div><div class="acc-row"><span>단순 보유 최종 자산</span><strong>'+fmtManS(bh.end)+'</strong></div><div class="acc-row"><span>위험대비 수익(샤프지수)</span><strong>리밸런싱 '+rb.sharpe.toFixed(2)+' vs 단순보유 '+bh.sharpe.toFixed(2)+'</strong></div><div class="acc-row"><span>모델 가정</span><strong>40분기 대표 사이클 가정 · 현금 분기 0.85% · 리밸런싱 비용 0.05% · 세금 미반영</strong></div>';
 }
 syncPair('rSeed','fSeed',render);syncPair('rEq','fEq',render);syncPair('rBd','fBd',render);document.getElementById('fMode').addEventListener('change',render);
 document.getElementById('presetBar').addEventListener('click',function(e){var b=e.target.closest('[data-p]');if(!b)return;document.querySelectorAll('.preset-btn').forEach(function(x){x.classList.remove('active');});b.classList.add('active');var p=PRESETS[Number(b.dataset.p)];document.getElementById('fEq').value=p.eq;document.getElementById('rEq').value=p.eq;document.getElementById('fBd').value=p.bd;document.getElementById('rBd').value=p.bd;render();});
