@@ -3836,3 +3836,712 @@ window.ibTrack = function(eventName, params) {
     });
   });
 })();
+
+
+/* ============================================================================
+   IB_TAB8_MUTED_GAME_DASHBOARD_261223
+   1) Muted 8-Tab Per-Tab Color Palette (Dark + Light)
+   2) Merge 월급·퇴직 + 세금·연금 -> Tab 5 월급·세금 & Add Tab 7 투자 게임
+   3) Distribute ALL Simulators Across Matching Home Tabs (Zero Duplicates)
+   4) Populate #tab-hub-budget With Full Interactive Dashboard + Popular TOP 8
+   ============================================================================ */
+(function () {
+  if (window.__IB_TAB8_MUTED_DASH_INSTALLED) return;
+  window.__IB_TAB8_MUTED_DASH_INSTALLED = true;
+
+  var isHome = (location.pathname === '/' || location.pathname === '/index.html');
+  if (!isHome) return;
+
+  var PALETTE = {
+    c1: { dark: '#5FA8D3', light: '#2B7CB0', rgb: '95, 168, 211' },   // 시장 온도
+    c2: { dark: '#8B93D6', light: '#5862B5', rgb: '139, 147, 214' },  // 추세·밸류
+    c3: { dark: '#45B08C', light: '#1F8A67', rgb: '69, 176, 140' },   // 전략·ETF
+    c4: { dark: '#D46A7E', light: '#B84359', rgb: '212, 106, 126' },  // 미국주식·배당
+    c5: { dark: '#D4A04A', light: '#B07D26', rgb: '212, 160, 74' },   // 월급·세금
+    c6: { dark: '#D48655', light: '#B86532', rgb: '212, 134, 85' },   // 대출·부동산
+    c7: { dark: '#4BB5A8', light: '#1E8A7D', rgb: '75, 181, 168' },   // 투자 게임
+    c8: { dark: '#9D7CD8', light: '#704BB5', rgb: '157, 124, 216' }   // 가계·전체
+  };
+
+  function injectPaletteStyles() {
+    if (document.getElementById('ibTab8MutedPaletteStyle')) return;
+    var css = [
+      '/* === IB 8-Tab Muted Color Palette (Dark + Light) === */',
+      'html.dark body .v9-nav-pill { color: #9FB0C4 !important; background: transparent !important; border: 1px solid transparent !important; transition: all .18s ease !important; }',
+      'html.light body .v9-nav-pill { color: #475569 !important; background: transparent !important; border: 1px solid transparent !important; transition: all .18s ease !important; }'
+    ];
+
+    var keys = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8'];
+    keys.forEach(function (k) {
+      var p = PALETTE[k];
+      css.push('html.dark body .v9-nav-pill.' + k + ':hover { color: ' + p.dark + ' !important; background: rgba(' + p.rgb + ', 0.10) !important; border-color: rgba(' + p.rgb + ', 0.30) !important; }');
+      css.push('html.dark body .v9-nav-pill.' + k + '.active { color: ' + p.dark + ' !important; background: rgba(' + p.rgb + ', 0.16) !important; border-color: rgba(' + p.rgb + ', 0.50) !important; box-shadow: 0 0 0 1px rgba(' + p.rgb + ', 0.18) inset !important; }');
+      css.push('html.light body .v9-nav-pill.' + k + ':hover { color: ' + p.light + ' !important; background: rgba(' + p.rgb + ', 0.10) !important; border-color: rgba(' + p.rgb + ', 0.34) !important; }');
+      css.push('html.light body .v9-nav-pill.' + k + '.active { color: ' + p.light + ' !important; background: rgba(' + p.rgb + ', 0.16) !important; border-color: rgba(' + p.rgb + ', 0.48) !important; }');
+    });
+
+    var paneMap = [
+      { sel: '#tab-temp', key: 'c1' },
+      { sel: '#tab-macro, #tab-chart', key: 'c2' },
+      { sel: '#tab-strategy, #tab-bt, #tab-etf, #tab-pf', key: 'c3' },
+      { sel: '#tab-hub-us, #tab-tax, #tab-div', key: 'c4' },
+      { sel: '#tab-hub-tax, #tab-hub-salary, #tab-worker', key: 'c5' },
+      { sel: '#tab-hub-loan', key: 'c6' },
+      { sel: '#tab-hub-game', key: 'c7' },
+      { sel: '#tab-hub-budget, #tab-events', key: 'c8' }
+    ];
+
+    paneMap.forEach(function (m) {
+      var p = PALETTE[m.key];
+      var sels = m.sel.split(',').map(function (s) { return s.trim(); });
+      sels.forEach(function (s) {
+        css.push('html.dark body ' + s + ' .v103-hub-hero { border-top: 3px solid ' + p.dark + ' !important; border-color: rgba(' + p.rgb + ', 0.28) !important; border-top-color: ' + p.dark + ' !important; }');
+        css.push('html.dark body ' + s + ' .v103-hub-badge { color: ' + p.dark + ' !important; background: rgba(' + p.rgb + ', 0.14) !important; border-color: rgba(' + p.rgb + ', 0.38) !important; }');
+        css.push('html.dark body ' + s + ' .v103-hub-h2 { border-left: 3px solid ' + p.dark + ' !important; padding-left: 10px !important; }');
+        css.push('html.dark body ' + s + ' .v103-quick-btn:hover { border-color: ' + p.dark + ' !important; color: ' + p.dark + ' !important; }');
+        css.push('html.dark body ' + s + ' .v103-tool-card:hover { border-color: rgba(' + p.rgb + ', 0.58) !important; }');
+        css.push('html.dark body ' + s + ' .v103-tool-ico { border-color: rgba(' + p.rgb + ', 0.36) !important; background: rgba(' + p.rgb + ', 0.12) !important; }');
+        css.push('html.dark body ' + s + ' .v103-tool-tag { color: ' + p.dark + ' !important; background: rgba(' + p.rgb + ', 0.13) !important; border-color: rgba(' + p.rgb + ', 0.34) !important; }');
+        css.push('html.dark body ' + s + ' .v103-tool-cta { color: ' + p.dark + ' !important; }');
+        css.push('html.light body ' + s + ' .v103-hub-hero { border-top: 3px solid ' + p.light + ' !important; }');
+        css.push('html.light body ' + s + ' .v103-hub-badge { color: ' + p.light + ' !important; background: rgba(' + p.rgb + ', 0.12) !important; border-color: rgba(' + p.rgb + ', 0.35) !important; }');
+        css.push('html.light body ' + s + ' .v103-tool-tag, html.light body ' + s + ' .v103-tool-cta { color: ' + p.light + ' !important; }');
+      });
+    });
+
+    // Hot badge + Popular Spotlight + All-in-one Dashboard styles
+    css.push([
+      '/* === Popular Spotlight & Full Dashboard Styles === */',
+      '.ib-hot-card { position: relative; border-color: rgba(212, 160, 74, 0.38) !important; }',
+      'html.dark body .ib-hot-tag { color: #E8B86D !important; background: rgba(212, 160, 74, 0.18) !important; border-color: rgba(212, 160, 74, 0.45) !important; font-weight: 800 !important; }',
+      'html.light body .ib-hot-tag { color: #9A6700 !important; background: rgba(212, 160, 74, 0.16) !important; border-color: rgba(212, 160, 74, 0.42) !important; font-weight: 800 !important; }',
+      '.ib-hot-spotlight { margin: 18px 0 22px; padding: 18px 20px; border-radius: 16px; background: linear-gradient(135deg, rgba(212, 160, 74, 0.08) 0%, rgba(157, 124, 216, 0.07) 100%); border: 1px solid rgba(212, 160, 74, 0.34); }',
+      'html.light .ib-hot-spotlight { background: linear-gradient(135deg, rgba(212, 160, 74, 0.09) 0%, rgba(157, 124, 216, 0.06) 100%); border-color: rgba(176, 125, 38, 0.32); }',
+      '.ib-hot-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }',
+      '.ib-hot-title { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 800; color: #F1F5F9; margin: 0; }',
+      'html.light .ib-hot-title { color: #0F172A; }',
+      '.ib-hot-sub { font-size: 12.5px; color: #94A3B8; }',
+      '.ib-hot-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }',
+      '@media (max-width: 1024px) { .ib-hot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }',
+      '@media (max-width: 600px) { .ib-hot-grid { grid-template-columns: 1fr; } }',
+      '.ib-hot-item { display: flex; flex-direction: column; justify-content: space-between; gap: 6px; padding: 13px 14px; border-radius: 13px; background: #161D26; border: 1px solid #2F3C4E; text-decoration: none; transition: transform .15s ease, border-color .15s ease; }',
+      'html.light .ib-hot-item { background: #FFFFFF; border-color: #CBD5E1; }',
+      '.ib-hot-item:hover { transform: translateY(-2px); border-color: #D4A04A; }',
+      '.ib-hot-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }',
+      '.ib-hot-rank { display: inline-flex; align-items: center; justify-content: center; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; background: rgba(212, 160, 74, 0.18); color: #E8B86D; border: 1px solid rgba(212, 160, 74, 0.40); }',
+      'html.light .ib-hot-rank { color: #9A6700; }',
+      '.ib-hot-cat { font-size: 11px; font-weight: 700; color: #94A3B8; }',
+      '.ib-hot-name { font-size: 14px; font-weight: 800; color: #F1F5F9; line-height: 1.35; margin: 2px 0 0; }',
+      'html.light .ib-hot-name { color: #0F172A; }',
+      '.ib-hot-desc { font-size: 12px; color: #94A3B8; line-height: 1.45; margin: 0; }',
+      '.ib-dash-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 16px 0 14px; padding: 12px 14px; border-radius: 14px; background: #161D26; border: 1px solid #2F3C4E; }',
+      'html.light .ib-dash-bar { background: #FFFFFF; border-color: #CBD5E1; }',
+      '.ib-dash-filters { display: flex; flex-wrap: wrap; gap: 6px; }',
+      '.ib-dash-fbtn { padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; border: 1px solid #2F3C4E; background: #1E2733; color: #CBD5E1; cursor: pointer; transition: all .15s ease; }',
+      'html.light .ib-dash-fbtn { background: #F1F5F9; border-color: #CBD5E1; color: #334155; }',
+      '.ib-dash-fbtn.active { background: rgba(157, 124, 216, 0.20); border-color: #9D7CD8; color: #C4B5FD; }',
+      'html.light .ib-dash-fbtn.active { background: rgba(112, 75, 181, 0.14); border-color: #704BB5; color: #704BB5; }',
+      '.ib-dash-search { min-width: 220px; flex: 1 1 220px; max-width: 320px; padding: 8px 12px; border-radius: 10px; border: 1px solid #2F3C4E; background: #0F172A; color: #F1F5F9; font-size: 13px; }',
+      'html.light .ib-dash-search { background: #F8FAFC; border-color: #CBD5E1; color: #0F172A; }',
+      '.ib-dash-count { font-size: 12px; color: #94A3B8; font-weight: 700; }',
+      '.ib-game-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }',
+      '@media (max-width: 900px) { .ib-game-grid { grid-template-columns: 1fr; } }',
+      '.ib-game-card { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: 20px; border-radius: 16px; background: linear-gradient(155deg, #161D26 0%, #182729 100%); border: 1px solid rgba(75, 181, 168, 0.36); text-decoration: none; transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease; }',
+      'html.light .ib-game-card { background: #FFFFFF; border-color: rgba(30, 138, 125, 0.32); }',
+      '.ib-game-card:hover { transform: translateY(-3px); border-color: #4BB5A8; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32); }',
+      '.ib-game-cta { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border-radius: 10px; font-size: 13.5px; font-weight: 800; background: rgba(75, 181, 168, 0.18); border: 1px solid rgba(75, 181, 168, 0.45); color: #6EE7D8; }',
+      'html.light .ib-game-cta { background: rgba(30, 138, 125, 0.12); color: #1E8A7D; }'
+    ].join('\n'));
+
+    var style = document.createElement('style');
+    style.id = 'ibTab8MutedPaletteStyle';
+    style.textContent = css.join('\n');
+    document.head.appendChild(style);
+  }
+
+  function normHref(href) {
+    return String(href || '').replace(/^\.\//, '/').replace(/\/+$/, '') || '/';
+  }
+
+  function makeToolCard(item) {
+    var a = document.createElement('a');
+    a.className = 'v103-tool-card' + (item.hot ? ' ib-hot-card' : '');
+    a.href = item.href;
+    a.setAttribute('data-ib-cat', item.cat || 'all');
+    a.setAttribute('data-ib-hot', item.hot ? '1' : '0');
+    a.setAttribute('data-ib-q', (item.title + ' ' + item.desc + ' ' + (item.tag || '') + ' ' + (item.catLabel || '')).toLowerCase());
+    var tagCls = item.hot ? 'v103-tool-tag ib-hot-tag' : 'v103-tool-tag';
+    a.innerHTML =
+      '<div class="v103-tool-top">' +
+        '<span class="v103-tool-ico">' + (item.ico || '🧮') + '</span>' +
+        '<span class="' + tagCls + '">' + (item.tag || '시뮬레이터') + '</span>' +
+      '</div>' +
+      '<h3 class="v103-tool-title">' + item.title + '</h3>' +
+      '<p class="v103-tool-desc">' + item.desc + '</p>' +
+      '<div class="v103-tool-cta">' + (item.cta || '시뮬레이터 열기 →') + '</div>';
+    return a;
+  }
+
+  function appendUniqueCards(grid, items) {
+    if (!grid || !items || !items.length) return;
+    var existing = {};
+    var links = grid.querySelectorAll('a[href]');
+    for (var i = 0; i < links.length; i++) {
+      existing[normHref(links[i].getAttribute('href'))] = true;
+    }
+    items.forEach(function (it) {
+      var key = normHref(it.href);
+      if (existing[key]) return;
+      existing[key] = true;
+      grid.appendChild(makeToolCard(it));
+    });
+  }
+
+  // Master catalog of new / distributed simulators
+  var EXTRA_US = [
+    { href: './dcf-fair-value/', ico: '💎', tag: '🔥 인기 · 월가 DCF', title: '주식 적정주가 계산기', desc: '지금 싸게 사는 건지 확인 · 월가 2단계 DCF 적정가 & 민감도', hot: true, cat: 'us', catLabel: '미국주식·배당' },
+    { href: './wallst-target-price/', ico: '🎯', tag: '🔥 인기 · 월가 PER', title: '내년 목표주가·예상 수익률 계산기', desc: '예상 EPS × Bear·Base·Bull PER 밴드 & 피터 린치 PEG', hot: true, cat: 'us', catLabel: '미국주식·배당' },
+    { href: './ai-semi-2027/', ico: '🤖', tag: '🔥 인기 · 2027', title: '2027 AI 반도체·미국주식 수익률 예측 계산기', desc: '금리·환율·실적 시나리오별 엔비디아·SOXX 수익률 시뮬레이션', hot: true, cat: 'us', catLabel: '미국주식·배당' },
+    { href: './sp500-vs-kospi/', ico: '🇺🇸', tag: '🔥 인기 · 핵심 비교', title: 'S&P500 vs 코스피 10년 세후 실수령 비교', desc: '양도세 22%·ISA·환율까지 반영한 10년 통장 격차 & 혼합 비중', hot: true, cat: 'us', catLabel: '미국주식·배당' },
+    { href: './monthly-dividend-6etf/', ico: '💸', tag: '🔥 인기 · 월배당', title: '월배당 100만 6종 ETF 조합 계산기', desc: 'SCHD·JEPI·JEPQ·O·SGOV·국내월배당 조합으로 세후 현금흐름 설계', hot: true, cat: 'us', catLabel: '미국주식·배당' },
+    { href: './covered-call-sim/', ico: '🔄', tag: '고배당 점검', title: '고배당 커버드콜(JEPI·JEPQ) 원금·배당 시뮬레이터', desc: '상승장 상단 제한 vs 횡보장 배당 누적 원금 방어력 비교', hot: false, cat: 'us', catLabel: '미국주식·배당' },
+    { href: './sim-us-tax-isa/', ico: '🧾', tag: '절세 통합', title: '미국주식 양도세·ISA 통합 시뮬레이터', desc: '직투 22% 양도세 vs ISA·연금저축 국내상장 ETF 세후 격차', hot: false, cat: 'us', catLabel: '미국주식·배당' }
+  ];
+
+  var EXTRA_STRAT = [
+    { href: './monte-carlo-stock/', ico: '🎲', tag: '🔥 인기 · 확률 예측', title: '내 주식 5년 뒤 얼마 될까? 확률 예측 시뮬레이터', desc: '1,000회 주가 확률 시뮬레이션 · 상위/하위 구간 & 원금 손실 확률', hot: true, cat: 'strategy', catLabel: '전략·백테스트' },
+    { href: './dip-buying-backtest/', ico: '📉', tag: '🔥 인기 · 백테스트', title: '폭락장 물타기 vs 매달 적립식 투자 수익률 비교', desc: '-10%·-20%·-30% 하락장 추가매수 vs 꾸준한 적립식 성과 비교', hot: true, cat: 'strategy', catLabel: '전략·백테스트' },
+    { href: './rebalancing-backtest/', ico: '⚖️', tag: '자산배분', title: '주식·채권 비중 조절(리밸런싱) 수익률 계산기', desc: '60/40 · 올웨더 · 정기 리밸런싱 vs 방치 수익률·MDD 비교', hot: false, cat: 'strategy', catLabel: '전략·백테스트' },
+    { href: './momentum-ma-backtest/', ico: '🛡️', tag: '하락장 방어', title: '하락장 대피(이동평균선 매매) 수익률 백테스터', desc: '50일·200일선 이탈 시 현금 대피 모멘텀 방어 전략 검증', hot: false, cat: 'strategy', catLabel: '전략·백테스트' },
+    { href: './kelly-position-size/', ico: '📐', tag: '비중 관리', title: '1종목 얼마까지 사도 될까? 적정 비중 계산기', desc: '승률·손익비 기반 켈리 공식 적정 투자 비중 & 파산 위험 방지', hot: false, cat: 'strategy', catLabel: '전략·백테스트' },
+    { href: './nasdaq-backtest/', ico: '🕰️', tag: '과거 검증', title: '나스닥100 과거 국면 백테스트', desc: '현재와 유사한 공포탐욕·200일선 구간 진입 시 1년·3년 성과', hot: false, cat: 'strategy', catLabel: '전략·백테스트' },
+    { href: './portfolio-backtest/', ico: '📊', tag: '포트폴리오', title: '미국 ETF 포트폴리오 백테스트 비교기', desc: 'QQQ·VOO·SCHD·TLT 비중 조합별 CAGR·최대낙폭 비교', hot: false, cat: 'strategy', catLabel: '전략·백테스트' },
+    { href: './etf-compare/', ico: '🔍', tag: 'ETF 비교', title: 'QQQ vs QQQM vs 국내 ETF 보수·세금 비교', desc: '10년 장기 보유 시 총보수·과세이연 실질 수익률 격차', hot: false, cat: 'strategy', catLabel: '전략·백테스트' }
+  ];
+
+  var EXTRA_TAX = [
+    { href: './productive-isa/', ico: '🏛️', tag: '🔥 인기 · 2027 ISA', title: '2027 생산적금융 ISA vs 기존 ISA 절세 계산기', desc: '청년 소득공제·RIA 차감 경고·일반계좌 대비 세후 절세액 비교', hot: true, cat: 'tax', catLabel: '월급·세금·연금' },
+    { href: './pension-nhis-cliff/', ico: '⚠️', tag: '🔥 인기 · 건보료', title: '건보료 2,000만 × 국민연금 절벽 계산기', desc: '피부양자 탈락 기준·지역가입 건보료 폭탄 회피 시뮬레이션', hot: true, cat: 'tax', catLabel: '월급·세금·연금' },
+    { href: './sim-fire-retirement/', ico: '🏖️', tag: 'FIRE 은퇴', title: '파이어·은퇴 초정밀 시뮬레이터', desc: '목표 은퇴 시점·인플레이션·연금 인출까지 한 번에 시뮬레이션', hot: false, cat: 'tax', catLabel: '월급·세금·연금' }
+  ];
+
+  var EXTRA_LOAN = [
+    { href: './jeonse-vs-sp500/', ico: '🏠', tag: '🔥 인기 · 자산 비교', title: '전세 3억 vs 월세+S&P500 10년 자산 비교', desc: '전세자금대출 이자 vs 월세 세액공제(1,400만)+S&P500 복리 격차', hot: true, cat: 'loan', catLabel: '대출·부동산' },
+    { href: './sim-home-buy/', ico: '🔑', tag: '내집마련', title: '내집마련 · DSR 3단계 초정밀 시뮬레이터', desc: '보유 현금·연봉·DSR 한도·취득세 포함 매수 가능 아파트가 진단', hot: false, cat: 'loan', catLabel: '대출·부동산' }
+  ];
+
+  var EXTRA_BUDGET = [
+    { href: './goal-asset-roadmap/', ico: '🗺️', tag: '🔥 인기 · 로드맵', title: '목표 자산(1억·5억·10억) 달성 로드맵 계산기', desc: '월 저축액·수익률별 목표 달성 연도 & 복리 가속 구간 시각화', hot: true, cat: 'budget', catLabel: '가계·목표자산' }
+  ];
+
+  var GAMES = [
+    { href: './wall-st-chess/', ico: '♟️', tag: '🔥 대표작 · v19 AAA', title: '월가 체스 (WALL ST. CHESS v19)', desc: '엔비디아·애플·버크셔를 모아 ★★/★★★ 진화시키고 금융위기 보스를 격파하는 미국주식 오토배틀러 (76종 AAA 일러스트)', cta: '▶ 월가 체스 바로 플레이 →', hot: true, cat: 'game', catLabel: '투자 게임' },
+    { href: './wall-st-dungeon/', ico: '⚔️', tag: '🔥 신작 · v5.0 AAA', title: '월가 던전 (WALL ST. DUNGEON v5.0)', desc: '포트폴리오 덱빌딩·유물·장비로 하락장 던전을 돌파하는 하이브리드 AAA 그래픽 로그라이크 투자 RPG', cta: '▶ 월가 던전 바로 플레이 →', hot: true, cat: 'game', catLabel: '투자 게임' },
+    { href: './nasdaq-game/', ico: '🎮', tag: '미니게임 · 적중률', title: '나스닥 상승·하락 예측 게임 & 투자 멘탈 진단', desc: '오늘의 나스닥 방향 예측 투표, 내 적중률 뱃지, 60초 투자 성향·멘탈 강도 테스트', cta: '▶ 미니게임 바로 시작 →', hot: false, cat: 'game', catLabel: '투자 게임' }
+  ];
+
+  var HOT_TOP8 = [
+    { rank: 'TOP 1', cat: '미국주식·밸류', href: './dcf-fair-value/', title: '주식 적정주가 계산기', desc: '월가 DCF 모델로 지금 싸게 사는 건지 10초 확인' },
+    { rank: 'TOP 2', cat: '미국주식·밸류', href: './wallst-target-price/', title: '내년 목표주가·예상 수익률 계산기', desc: '애널리스트 PER 밴드 · Bear/Base/Bull 목표가' },
+    { rank: 'TOP 3', cat: '월급·세금·ISA', href: './productive-isa/', title: '2027 생산적금융 ISA 절세 계산기', desc: '기존 ISA·일반계좌 대비 세후 절세액 & 청년 공제' },
+    { rank: 'TOP 4', cat: '미국주식·비교', href: './sp500-vs-kospi/', title: 'S&P500 vs 코스피 10년 세후 비교', desc: '양도세·배당세·환율까지 반영한 10년 통장 격차' },
+    { rank: 'TOP 5', cat: '월배당·ETF', href: './monthly-dividend-6etf/', title: '월배당 100만 6종 ETF 조합 계산기', desc: 'SCHD·JEPI·JEPQ·O 조합으로 세후 월배당 설계' },
+    { rank: 'TOP 6', cat: '전략·확률', href: './monte-carlo-stock/', title: '내 주식 5년 뒤 얼마 될까? 확률 시뮬레이터', desc: '1,000회 확률 분포 · 원금 손실 확률 한눈에 확인' },
+    { rank: 'TOP 7', cat: '2027 전망', href: './ai-semi-2027/', title: '2027 AI 반도체·미국주식 수익률 예측', desc: '금리·환율·실적 시나리오별 기대 수익률 계산' },
+    { rank: 'TOP 8', cat: '전략·백테스트', href: './dip-buying-backtest/', title: '폭락장 물타기 vs 매달 적립식 비교', desc: '하락장 추가매수 vs 꾸준한 적립식 실전 수익률' }
+  ];
+
+  function createGameTabPane() {
+    if (document.getElementById('tab-hub-game')) return;
+    var main = document.getElementById('main');
+    var budgetPane = document.getElementById('tab-hub-budget');
+    if (!main) return;
+    var sec = document.createElement('section');
+    sec.className = 'tab-pane v103-hub-pane';
+    sec.id = 'tab-hub-game';
+    var cardsHtml = GAMES.map(function (g) {
+      return (
+        '<a class="ib-game-card" href="' + g.href + '">' +
+          '<div>' +
+            '<div class="v103-tool-top" style="margin-bottom:10px;">' +
+              '<span class="v103-tool-ico">' + g.ico + '</span>' +
+              '<span class="v103-tool-tag' + (g.hot ? ' ib-hot-tag' : '') + '">' + g.tag + '</span>' +
+            '</div>' +
+            '<h3 class="v103-tool-title" style="font-size:18px;margin-bottom:8px;">' + g.title + '</h3>' +
+            '<p class="v103-tool-desc" style="font-size:13.5px;line-height:1.55;">' + g.desc + '</p>' +
+          '</div>' +
+          '<div class="ib-game-cta">' + g.cta + '</div>' +
+        '</a>'
+      );
+    }).join('');
+    sec.innerHTML =
+      '<div class="v103-hub-hero">' +
+        '<div class="v103-hub-badge">투자 게임 · 아케이드 · 3종</div>' +
+        '<h2 class="v103-hub-h2">월가 투자 게임 아케이드</h2>' +
+        '<p class="v103-hub-sub">로그인·설치·결제 없이 PC와 모바일 브라우저에서 바로 즐기는 미국주식 오토배틀러·로그라이크 RPG·예측 미니게임입니다.</p>' +
+      '</div>' +
+      '<div class="ib-game-grid">' + cardsHtml + '</div>';
+    if (budgetPane && budgetPane.parentNode === main) {
+      main.insertBefore(sec, budgetPane);
+    } else {
+      main.appendChild(sec);
+    }
+  }
+
+  function mergeSalaryIntoTaxAndDistribute() {
+    // 1) Merge #tab-hub-salary cards into #tab-hub-tax
+    var salGrid = document.querySelector('#tab-hub-salary .v103-tool-grid');
+    var taxGrid = document.querySelector('#tab-hub-tax .v103-tool-grid');
+    if (salGrid && taxGrid && !taxGrid.getAttribute('data-ib-merged-sal')) {
+      taxGrid.setAttribute('data-ib-merged-sal', '1');
+      var salCards = Array.prototype.slice.call(salGrid.querySelectorAll('a.v103-tool-card'));
+      var existingTax = {};
+      Array.prototype.slice.call(taxGrid.querySelectorAll('a[href]')).forEach(function (a) {
+        existingTax[normHref(a.getAttribute('href'))] = true;
+      });
+      salCards.forEach(function (card) {
+        var k = normHref(card.getAttribute('href'));
+        if (!existingTax[k]) {
+          existingTax[k] = true;
+          taxGrid.appendChild(card.cloneNode(true));
+        }
+      });
+    }
+    // Append new tax/ISA/pension/FIRE simulators
+    appendUniqueCards(taxGrid, EXTRA_TAX);
+    var taxPane = document.getElementById('tab-hub-tax');
+    if (taxPane) {
+      var taxCount = taxPane.querySelectorAll('.v103-tool-grid .v103-tool-card').length;
+      var tBadge = taxPane.querySelector('.v103-hub-badge');
+      var tH2 = taxPane.querySelector('.v103-hub-h2');
+      var tSub = taxPane.querySelector('.v103-hub-sub');
+      if (tBadge) tBadge.textContent = '월급 · 퇴직 · 세금 · 연금 · ' + taxCount + '종';
+      if (tH2) tH2.textContent = '월급 · 세금 · ISA · 연금 통합 대시보드';
+      if (tSub) tSub.textContent = '2026 연봉 실수령·퇴직금·이직 계산기부터 2027 생산적금융 ISA, 연말정산, 건보료 2,000만 절벽, 국민연금·은퇴 시뮬레이터까지 한곳에 모았습니다.';
+    }
+
+    // 2) Distribute into #tab-hub-us
+    var usGrid = document.querySelector('#tab-hub-us .v103-tool-grid');
+    appendUniqueCards(usGrid, EXTRA_US);
+    var usPane = document.getElementById('tab-hub-us');
+    if (usPane) {
+      var usCount = usPane.querySelectorAll('.v103-tool-grid .v103-tool-card').length;
+      var uBadge = usPane.querySelector('.v103-hub-badge');
+      if (uBadge) uBadge.textContent = '미국주식 · 배당 · 밸류 · ' + usCount + '종';
+    }
+
+    // 3) Distribute into #tab-strategy
+    var stratGrid = document.querySelector('#tab-strategy .v103-tool-grid');
+    appendUniqueCards(stratGrid, EXTRA_STRAT);
+    var stratPane = document.getElementById('tab-strategy');
+    if (stratPane) {
+      var sCount = stratPane.querySelectorAll('.v103-tool-grid .v103-tool-card').length;
+      var sBadge = stratPane.querySelector('.v103-hub-badge');
+      if (sBadge) sBadge.textContent = '전략 · ETF · 백테스트 · ' + sCount + '종';
+    }
+
+    // 4) Distribute into #tab-hub-loan
+    var loanGrid = document.querySelector('#tab-hub-loan .v103-tool-grid');
+    appendUniqueCards(loanGrid, EXTRA_LOAN);
+    var loanPane = document.getElementById('tab-hub-loan');
+    if (loanPane) {
+      var lCount = loanPane.querySelectorAll('.v103-tool-grid .v103-tool-card').length;
+      var lBadge = loanPane.querySelector('.v103-hub-badge');
+      if (lBadge) lBadge.textContent = '대출 · 부동산 · DSR · ' + lCount + '종';
+    }
+  }
+
+  function rebuildNavBar() {
+    var nav = document.querySelector('nav.v9-nav-bar');
+    if (!nav || nav.getAttribute('data-ib-nav8-done') === '1') return;
+    nav.setAttribute('data-ib-nav8-done', '1');
+
+    var items = Array.prototype.slice.call(nav.querySelectorAll(':scope > .v9-nav-item'));
+    if (items.length < 8) return;
+
+    // Item 4 (index 4, was 월급·퇴직 c5) -> 월급·세금 (tab-hub-tax)
+    var item5 = items[4];
+    var btn5 = item5.querySelector('.v9-nav-pill');
+    if (btn5) {
+      btn5.className = 'v9-nav-pill c5';
+      btn5.setAttribute('data-v9tab', 'tab-hub-tax');
+      var sp5 = btn5.querySelector('span');
+      if (sp5) sp5.textContent = '월급·세금';
+    }
+    var dd5 = item5.querySelector('.v9-dd-menu');
+    if (dd5) {
+      dd5.innerHTML =
+        '<button class="v9-dd-btn" type="button" onclick="v9Jump(\'tab-hub-tax\')"><span>📊 월급·세금·연금 통합 대시보드</span><span class="v9-dd-sub">전체 보기</span></button>' +
+        '<a class="v9-dd-btn" href="./productive-isa/"><span>🔥 2027 생산적금융 ISA 절세 계산기</span><span class="v9-dd-sub">인기</span></a>' +
+        '<a class="v9-dd-btn" href="./pension-nhis-cliff/"><span>🔥 건보료 2,000만 × 국민연금 절벽</span><span class="v9-dd-sub">인기</span></a>' +
+        '<a class="v9-dd-btn" href="./salary-net-2026/"><span>2026 연봉 실수령액 계산기</span><span class="v9-dd-sub">월급</span></a>' +
+        '<a class="v9-dd-btn" href="./year-end-tax-2026/"><span>2026 연말정산 환급액 시뮬레이터</span><span class="v9-dd-sub">세금</span></a>' +
+        '<a class="v9-dd-btn" href="./severance-irp/"><span>퇴직금 · IRP 퇴직소득세 절세</span><span class="v9-dd-sub">퇴직</span></a>' +
+        '<a class="v9-dd-btn" href="./isa-pension/"><span>ISA · 연금저축 절세 비교</span><span class="v9-dd-sub">절세</span></a>';
+    }
+
+    // Item 5 (index 5, was 세금·연금 c6) -> 대출·부동산 (tab-hub-loan)
+    var item6 = items[5];
+    var btn6 = item6.querySelector('.v9-nav-pill');
+    if (btn6) {
+      btn6.className = 'v9-nav-pill c6';
+      btn6.setAttribute('data-v9tab', 'tab-hub-loan');
+      btn6.innerHTML =
+        '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/><path d="M9 22V12h6v10"/></svg>' +
+        '<span>대출·부동산</span>' +
+        '<svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+    }
+    var dd6 = item6.querySelector('.v9-dd-menu');
+    if (dd6) {
+      dd6.innerHTML =
+        '<button class="v9-dd-btn" type="button" onclick="v9Jump(\'tab-hub-loan\')"><span>📊 대출·부동산 5종 대시보드</span><span class="v9-dd-sub">한눈에 보기</span></button>' +
+        '<a class="v9-dd-btn" href="./jeonse-vs-sp500/"><span>🔥 전세 3억 vs 월세+S&P500 10년 비교</span><span class="v9-dd-sub">인기</span></a>' +
+        '<a class="v9-dd-btn" href="./stress-dsr-calc/"><span>스트레스 DSR 3단계 대출 한도</span><span class="v9-dd-sub">3단계</span></a>' +
+        '<a class="v9-dd-btn" href="./mortgage-compare/"><span>주담대 원리금 vs 원금균등 vs 체증식</span><span class="v9-dd-sub">이자 절감</span></a>' +
+        '<a class="v9-dd-btn" href="./jeonse-vs-wolse/"><span>전세 vs 월세 기회비용 비교</span><span class="v9-dd-sub">주거</span></a>' +
+        '<a class="v9-dd-btn" href="./sim-home-buy/"><span>내집마련 · DSR 초정밀 시뮬레이터</span><span class="v9-dd-sub">내집마련</span></a>';
+    }
+
+    // Item 6 (index 6, was 대출·부동산 c7) -> 투자 게임 (tab-hub-game)
+    var item7 = items[6];
+    var btn7 = item7.querySelector('.v9-nav-pill');
+    if (btn7) {
+      btn7.className = 'v9-nav-pill c7';
+      btn7.setAttribute('data-v9tab', 'tab-hub-game');
+      btn7.innerHTML =
+        '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4"/><path d="M8 10v4"/><circle cx="15.5" cy="11" r="1"/><circle cx="17.5" cy="13" r="1"/></svg>' +
+        '<span>투자 게임</span>' +
+        '<svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+    }
+    var dd7 = item7.querySelector('.v9-dd-menu');
+    if (dd7) {
+      dd7.innerHTML =
+        '<button class="v9-dd-btn" type="button" onclick="v9Jump(\'tab-hub-game\')"><span>🎮 투자 게임 아케이드 보기</span><span class="v9-dd-sub">3종 전체</span></button>' +
+        '<a class="v9-dd-btn" href="./wall-st-chess/"><span>♟️ 월가 체스 v19 (오토배틀러)</span><span class="v9-dd-sub">대표작</span></a>' +
+        '<a class="v9-dd-btn" href="./wall-st-dungeon/"><span>⚔️ 월가 던전 v5.0 (로그라이크)</span><span class="v9-dd-sub">신작</span></a>' +
+        '<a class="v9-dd-btn" href="./nasdaq-game/"><span>📈 나스닥 예측 미니게임</span><span class="v9-dd-sub">적중률</span></a>';
+    }
+
+    // Item 7 (index 7, c8) -> 가계·전체
+    var item8 = items[7];
+    var btn8 = item8.querySelector('.v9-nav-pill');
+    if (btn8) {
+      btn8.className = 'v9-nav-pill c8';
+      btn8.setAttribute('data-v9tab', 'tab-hub-budget');
+      var sp8 = btn8.querySelector('span');
+      if (sp8) sp8.textContent = '가계·전체';
+    }
+    var dd8 = item8.querySelector('.v9-dd-menu');
+    if (dd8) {
+      dd8.innerHTML =
+        '<button class="v9-dd-btn" type="button" onclick="v9Jump(\'tab-hub-budget\')"><span>📊 전체 시뮬레이터 대시보드</span><span class="v9-dd-sub">인기·검색</span></button>' +
+        '<a class="v9-dd-btn" href="./goal-asset-roadmap/"><span>🗺️ 목표 자산(1억·5억·10억) 로드맵</span><span class="v9-dd-sub">인기</span></a>' +
+        '<a class="v9-dd-btn" href="./calculators/"><span>🧭 전체 계산기 디렉터리 페이지</span><span class="v9-dd-sub">전용 허브</span></a>';
+    }
+
+    // Also update 미국주식·배당 (index 3) dropdown to surface new Wall St. / Pillar simulators
+    var dd4 = items[3] && items[3].querySelector('.v9-dd-menu');
+    if (dd4) {
+      dd4.innerHTML =
+        '<button class="v9-dd-btn" type="button" onclick="v9Jump(\'tab-hub-us\')"><span>📊 미국주식·배당 전체 대시보드</span><span class="v9-dd-sub">14종 보기</span></button>' +
+        '<a class="v9-dd-btn" href="./dcf-fair-value/"><span>🔥 주식 적정주가 계산기 (DCF)</span><span class="v9-dd-sub">인기</span></a>' +
+        '<a class="v9-dd-btn" href="./wallst-target-price/"><span>🔥 내년 목표주가·예상 수익률</span><span class="v9-dd-sub">인기</span></a>' +
+        '<a class="v9-dd-btn" href="./sp500-vs-kospi/"><span>🔥 S&P500 vs 코스피 10년 비교</span><span class="v9-dd-sub">인기</span></a>' +
+        '<a class="v9-dd-btn" href="./monthly-dividend-6etf/"><span>🔥 월배당 100만 6종 ETF 조합</span><span class="v9-dd-sub">인기</span></a>' +
+        '<a class="v9-dd-btn" href="./ai-semi-2027/"><span>2027 AI 반도체·미국주식 예측</span><span class="v9-dd-sub">2027</span></a>' +
+        '<a class="v9-dd-btn" href="./capital-gains-tax/"><span>미국주식 양도소득세 계산기</span><span class="v9-dd-sub">250만 공제</span></a>' +
+        '<a class="v9-dd-btn" href="./dividend-calc/"><span>미국 고배당 · 월배당 계산기</span><span class="v9-dd-sub">배당</span></a>';
+    }
+
+    // Update 전략·ETF (index 2) dropdown
+    var dd3 = items[2] && items[2].querySelector('.v9-dd-menu');
+    if (dd3) {
+      dd3.innerHTML =
+        '<button class="v9-dd-btn" type="button" onclick="v9Jump(\'tab-strategy\')"><span>📊 전략·백테스트 대시보드</span><span class="v9-dd-sub">전체 보기</span></button>' +
+        '<a class="v9-dd-btn" href="./monte-carlo-stock/"><span>🔥 내 주식 5년 뒤 확률 시뮬레이터</span><span class="v9-dd-sub">인기</span></a>' +
+        '<a class="v9-dd-btn" href="./dip-buying-backtest/"><span>🔥 폭락장 물타기 vs 적립식 비교</span><span class="v9-dd-sub">인기</span></a>' +
+        '<a class="v9-dd-btn" href="./rebalancing-backtest/"><span>주식·채권 비중 조절(리밸런싱)</span><span class="v9-dd-sub">자산배분</span></a>' +
+        '<a class="v9-dd-btn" href="./momentum-ma-backtest/"><span>하락장 대피(이동평균선) 백테스터</span><span class="v9-dd-sub">방어전략</span></a>' +
+        '<a class="v9-dd-btn" href="./kelly-position-size/"><span>1종목 적정 비중 계산기</span><span class="v9-dd-sub">비중관리</span></a>' +
+        '<button class="v9-dd-btn" type="button" onclick="v9Jump(\'tab-bt\')"><span>과거 백테스트 (지금 샀다면?)</span><span class="v9-dd-sub">내장 도구</span></button>' +
+        '<button class="v9-dd-btn" type="button" onclick="v9Jump(\'tab-etf\')"><span>한·미 ETF 심층 비교</span><span class="v9-dd-sub">내장 도구</span></button>';
+    }
+  }
+
+  function buildFullBudgetDashboard() {
+    var pane = document.getElementById('tab-hub-budget');
+    if (!pane || pane.getAttribute('data-ib-dash-built') === '1') return;
+    pane.setAttribute('data-ib-dash-built', '1');
+
+    // Collect every unique tool card across all hub tabs + EXTRA_BUDGET + GAMES
+    var allItems = [];
+    var seen = {};
+    var sources = [
+      { sel: '#tab-hub-us .v103-tool-grid a.v103-tool-card', cat: 'us', catLabel: '미국주식·배당' },
+      { sel: '#tab-strategy .v103-tool-grid a.v103-tool-card', cat: 'strategy', catLabel: '전략·백테스트' },
+      { sel: '#tab-hub-tax .v103-tool-grid a.v103-tool-card', cat: 'tax', catLabel: '월급·세금·연금' },
+      { sel: '#tab-hub-loan .v103-tool-grid a.v103-tool-card', cat: 'loan', catLabel: '대출·부동산' }
+    ];
+
+    var hotLookup = {};
+    HOT_TOP8.forEach(function (h) { hotLookup[normHref(h.href)] = true; });
+    ['./dividend-calc/', './capital-gains-tax/', './salary-net-2026/', './year-end-tax-2026/', './goal-asset-roadmap/', './wall-st-chess/', './wall-st-dungeon/'].forEach(function (u) {
+      hotLookup[normHref(u)] = true;
+    });
+
+    sources.forEach(function (src) {
+      var cards = document.querySelectorAll(src.sel);
+      for (var i = 0; i < cards.length; i++) {
+        var el = cards[i];
+        var href = el.getAttribute('href');
+        if (!href || href.charAt(0) === '#') continue;
+        var k = normHref(href);
+        if (seen[k]) continue;
+        seen[k] = true;
+        var ico = (el.querySelector('.v103-tool-ico') || {}).textContent || '🧮';
+        var tag = (el.querySelector('.v103-tool-tag') || {}).textContent || src.catLabel;
+        var title = (el.querySelector('.v103-tool-title') || {}).textContent || '';
+        var desc = (el.querySelector('.v103-tool-desc') || {}).textContent || '';
+        var isHot = !!hotLookup[k] || tag.indexOf('인기') !== -1;
+        allItems.push({
+          href: href,
+          ico: ico.trim(),
+          tag: isHot && tag.indexOf('🔥') === -1 ? '🔥 인기 · ' + tag.trim() : tag.trim(),
+          title: title.trim(),
+          desc: desc.trim(),
+          hot: isHot,
+          cat: src.cat,
+          catLabel: src.catLabel,
+          cta: '도구 열기 →'
+        });
+      }
+    });
+
+    EXTRA_BUDGET.concat(GAMES).forEach(function (it) {
+      var k = normHref(it.href);
+      if (seen[k]) return;
+      seen[k] = true;
+      allItems.push(it);
+    });
+
+    // Update hero header
+    var badge = pane.querySelector('.v103-hub-badge');
+    var h2 = pane.querySelector('.v103-hub-h2');
+    var sub = pane.querySelector('.v103-hub-sub');
+    if (badge) badge.textContent = '가계 · 전체 시뮬레이터 대시보드 · ' + allItems.length + '종';
+    if (h2) h2.textContent = '인기 시뮬레이터 & 전체 ' + allItems.length + '종 대시보드';
+    if (sub) sub.textContent = '가장 많이 찾는 인기 시뮬레이터 TOP 8부터 미국주식·백테스트·월급·세금·부동산·투자 게임까지 카테고리 필터와 검색으로 바로 실행하세요.';
+
+    var grid = pane.querySelector('.v103-tool-grid');
+    if (!grid) return;
+
+    // 1) Inject Popular TOP 8 Spotlight right above the filter bar
+    var spot = document.createElement('div');
+    spot.className = 'ib-hot-spotlight';
+    spot.id = 'ibHotSimSpotlight';
+    spot.innerHTML =
+      '<div class="ib-hot-head">' +
+        '<h3 class="ib-hot-title">🔥 지금 가장 많이 쓰는 인기 시뮬레이터 TOP 8</h3>' +
+        '<span class="ib-hot-sub">검색·유입 최상위 핵심 계산기 바로가기</span>' +
+      '</div>' +
+      '<div class="ib-hot-grid">' +
+        HOT_TOP8.map(function (h) {
+          return (
+            '<a class="ib-hot-item" href="' + h.href + '">' +
+              '<div class="ib-hot-top"><span class="ib-hot-rank">' + h.rank + '</span><span class="ib-hot-cat">' + h.cat + '</span></div>' +
+              '<div class="ib-hot-name">' + h.title + '</div>' +
+              '<p class="ib-hot-desc">' + h.desc + '</p>' +
+            '</a>'
+          );
+        }).join('') +
+      '</div>';
+    grid.parentNode.insertBefore(spot, grid);
+
+    // 2) Inject Interactive Category Filter + Instant Search Bar
+    var bar = document.createElement('div');
+    bar.className = 'ib-dash-bar';
+    bar.id = 'ibAllSimDashBar';
+    var cats = [
+      { id: 'all', label: '전체 (' + allItems.length + ')' },
+      { id: 'hot', label: '🔥 인기 시뮬레이터' },
+      { id: 'us', label: '미국주식·배당' },
+      { id: 'strategy', label: '전략·백테스트' },
+      { id: 'tax', label: '월급·세금·연금' },
+      { id: 'loan', label: '대출·부동산' },
+      { id: 'game', label: '투자 게임' },
+      { id: 'budget', label: '가계·목표자산' }
+    ];
+    bar.innerHTML =
+      '<div class="ib-dash-filters" role="group" aria-label="시뮬레이터 카테고리 필터">' +
+        cats.map(function (c, idx) {
+          return '<button type="button" class="ib-dash-fbtn' + (idx === 0 ? ' active' : '') + '" data-cat="' + c.id + '">' + c.label + '</button>';
+        }).join('') +
+      '</div>' +
+      '<div style="display:flex;align-items:center;gap:10px;flex:1 1 240px;justify-content:flex-end;">' +
+        '<span class="ib-dash-count" id="ibDashCount">' + allItems.length + '종 표시 중</span>' +
+        '<input type="search" id="ibDashSearch" class="ib-dash-search" placeholder="시뮬레이터 검색 (예: 적정주가, ISA, 배당)" aria-label="전체 시뮬레이터 검색" />' +
+      '</div>';
+    grid.parentNode.insertBefore(bar, grid);
+
+    // 3) Render all cards into #tab-hub-budget .v103-tool-grid (Popular first!)
+    allItems.sort(function (a, b) { return (b.hot ? 1 : 0) - (a.hot ? 1 : 0); });
+    grid.innerHTML = '';
+    allItems.forEach(function (it) {
+      grid.appendChild(makeToolCard(it));
+    });
+
+    // Update bottom banner text
+    var banner = pane.querySelector('.v103-all-banner');
+    if (banner) {
+      banner.innerHTML = banner.innerHTML.replace(/44종/g, allItems.length + '종');
+    }
+
+    // Wire filter + search
+    var activeCat = 'all';
+    var searchInp = document.getElementById('ibDashSearch');
+    var countEl = document.getElementById('ibDashCount');
+    function applyFilter() {
+      var q = (searchInp && searchInp.value ? searchInp.value.trim().toLowerCase() : '');
+      var cards = grid.querySelectorAll('.v103-tool-card');
+      var shown = 0;
+      for (var i = 0; i < cards.length; i++) {
+        var c = cards[i];
+        var cCat = c.getAttribute('data-ib-cat') || '';
+        var cHot = c.getAttribute('data-ib-hot') === '1';
+        var cQ = c.getAttribute('data-ib-q') || '';
+        var matchCat = (activeCat === 'all') || (activeCat === 'hot' ? cHot : cCat === activeCat);
+        var matchQ = !q || cQ.indexOf(q) !== -1;
+        var vis = matchCat && matchQ;
+        c.style.display = vis ? '' : 'none';
+        if (vis) shown++;
+      }
+      if (countEl) countEl.textContent = shown + '종 표시 중';
+    }
+
+    bar.addEventListener('click', function (e) {
+      var btn = e.target.closest('.ib-dash-fbtn');
+      if (!btn) return;
+      activeCat = btn.getAttribute('data-cat') || 'all';
+      var allBtns = bar.querySelectorAll('.ib-dash-fbtn');
+      for (var i = 0; i < allBtns.length; i++) {
+        allBtns[i].classList.toggle('active', allBtns[i] === btn);
+      }
+      applyFilter();
+    });
+    if (searchInp) {
+      searchInp.addEventListener('input', applyFilter);
+    }
+  }
+
+  function syncActiveNavPill(tabId) {
+    var target = tabId === 'tab-hub-salary' ? 'tab-hub-tax' : tabId;
+    var map = {
+      'tab-temp': 'tab-temp',
+      'tab-macro': 'tab-macro',
+      'tab-chart': 'tab-macro',
+      'tab-strategy': 'tab-strategy',
+      'tab-bt': 'tab-strategy',
+      'tab-etf': 'tab-strategy',
+      'tab-pf': 'tab-strategy',
+      'tab-hub-us': 'tab-hub-us',
+      'tab-tax': 'tab-hub-us',
+      'tab-div': 'tab-hub-us',
+      'tab-hub-tax': 'tab-hub-tax',
+      'tab-hub-salary': 'tab-hub-tax',
+      'tab-worker': 'tab-hub-tax',
+      'tab-hub-loan': 'tab-hub-loan',
+      'tab-hub-game': 'tab-hub-game',
+      'tab-hub-budget': 'tab-hub-budget',
+      'tab-events': 'tab-hub-budget'
+    };
+    var navKey = map[target] || target;
+    var pills = document.querySelectorAll('.v9-nav-pill');
+    for (var i = 0; i < pills.length; i++) {
+      pills[i].classList.toggle('active', pills[i].getAttribute('data-v9tab') === navKey);
+    }
+  }
+
+  function patchTabSwitching() {
+    if (window.__IB_TAB8_SWITCH_PATCHED) return;
+    window.__IB_TAB8_SWITCH_PATCHED = true;
+
+    function activateCustomTab(tabId) {
+      var resolved = tabId === 'tab-hub-salary' ? 'tab-hub-tax' : tabId;
+      var panes = document.querySelectorAll('.tab-pane');
+      var found = false;
+      for (var i = 0; i < panes.length; i++) {
+        var on = panes[i].id === resolved;
+        panes[i].classList.toggle('active', on);
+        if (on) found = true;
+      }
+      if (found) {
+        syncActiveNavPill(resolved);
+        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_e) { window.scrollTo(0, 0); }
+      }
+      return found;
+    }
+
+    var origV9Jump = window.v9Jump;
+    if (typeof origV9Jump === 'function') {
+      window.v9Jump = function (tabId) {
+        var resolved = tabId === 'tab-hub-salary' ? 'tab-hub-tax' : tabId;
+        if (resolved === 'tab-hub-game') {
+          activateCustomTab(resolved);
+          return;
+        }
+        try { origV9Jump.apply(this, [resolved]); } catch (_e) { activateCustomTab(resolved); }
+        syncActiveNavPill(resolved);
+      };
+    }
+
+    var origSwitchTab = window.switchTab;
+    if (typeof origSwitchTab === 'function') {
+      window.switchTab = function (tabId) {
+        var resolved = tabId === 'tab-hub-salary' ? 'tab-hub-tax' : tabId;
+        if (resolved === 'tab-hub-game') {
+          activateCustomTab(resolved);
+          return;
+        }
+        try { origSwitchTab.apply(this, [resolved]); } catch (_e) { activateCustomTab(resolved); }
+        syncActiveNavPill(resolved);
+      };
+    }
+
+    // Ensure direct clicks on newly wired pills work cleanly
+    var nav = document.querySelector('nav.v9-nav-bar');
+    if (nav) {
+      nav.addEventListener('click', function (e) {
+        var pill = e.target.closest('.v9-nav-pill[data-v9tab]');
+        if (!pill) return;
+        var tid = pill.getAttribute('data-v9tab');
+        if (tid === 'tab-hub-game' || tid === 'tab-hub-tax' || tid === 'tab-hub-loan') {
+          e.preventDefault();
+          e.stopPropagation();
+          if (typeof window.v9Jump === 'function') {
+            window.v9Jump(tid);
+          } else {
+            activateCustomTab(tid);
+          }
+        }
+      }, true);
+    }
+  }
+
+  function bootAll() {
+    injectPaletteStyles();
+    createGameTabPane();
+    mergeSalaryIntoTaxAndDistribute();
+    rebuildNavBar();
+    buildFullBudgetDashboard();
+    patchTabSwitching();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootAll);
+  } else {
+    bootAll();
+  }
+  window.addEventListener('load', function () {
+    setTimeout(bootAll, 150);
+  });
+})();
