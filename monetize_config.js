@@ -5037,3 +5037,266 @@ window.ibTrack = function(eventName, params) {
     setTimeout(bootCalcUx, 180);
   });
 })();
+
+/* === IB_PHASE1_FRESHNESS_AND_YEAREND_LINKS_261223 ([1-1 UI] 기준일·2영업일 지연배지 + [2-3] 연말 양도세 내부링크) === */
+(function () {
+  if (window.__IB_PHASE1_FRESHNESS_261223) return;
+  window.__IB_PHASE1_FRESHNESS_261223 = true;
+
+  function calcBusinessDaysSince(isoDateStr) {
+    if (!isoDateStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoDateStr)) return null;
+    var parts = isoDateStr.split('-');
+    var start = new Date(Date.UTC(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10)));
+    // Current KST date (UTC+9)
+    var nowKst = new Date(Date.now() + 9 * 3600 * 1000);
+    var end = new Date(Date.UTC(nowKst.getUTCFullYear(), nowKst.getUTCMonth(), nowKst.getUTCDate()));
+    if (start >= end) return 0;
+    var days = 0;
+    var cur = new Date(start.getTime());
+    while (cur < end) {
+      cur.setUTCDate(cur.getUTCDate() + 1);
+      var dow = cur.getUTCDay();
+      if (dow !== 0 && dow !== 6) days++;
+    }
+    return days;
+  }
+
+  function injectFreshnessBadge() {
+    var path = (window.location && window.location.pathname) ? window.location.pathname.toLowerCase() : '/';
+    var isHome = path === '/' || path === '/index.html';
+    var isFearGreed = path.indexOf('/fear-greed') === 0;
+    var isTicker = path.indexOf('/ticker/') === 0;
+    if (!isHome && !isFearGreed && !isTicker) return;
+
+    if (!document.getElementById('ib-freshness-css')) {
+      var st = document.createElement('style');
+      st.id = 'ib-freshness-css';
+      st.textContent = [
+        '.ib-fresh-bar{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(15,23,42,.88);border:1px solid rgba(148,163,184,.28);color:#e2e8f0;white-space:nowrap;}',
+        '.ib-fresh-dot{width:7px;height:7px;border-radius:50%;background:#34d399;flex-shrink:0;}',
+        '.ib-fresh-bar.is-stale{border-color:rgba(244,63,94,.55);background:rgba(244,63,94,.12);color:#fecdd3;}',
+        '.ib-fresh-bar.is-stale .ib-fresh-dot{background:#f43f5e;}',
+        '.ib-stale-pill{display:inline-flex;align-items:center;padding:1px 7px;border-radius:999px;background:#e11d48;color:#fff;font-size:11px;font-weight:800;letter-spacing:-.2px;}',
+        '.ib-fresh-ok-pill{display:inline-flex;align-items:center;padding:1px 6px;border-radius:999px;background:rgba(52,211,153,.16);color:#34d399;font-size:11px;font-weight:800;}'
+      ].join('\n');
+      document.head.appendChild(st);
+    }
+
+    var jsonUrl = isHome ? './data/market_data.json' : (isTicker ? '../../data/market_data.json' : '../data/market_data.json');
+    fetch(jsonUrl, { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (D) {
+        if (!D) return;
+        var latestDate = (D.meta && D.meta.latest_date) || (D.latest && D.latest.date) || '';
+        var updatedKst = (D.meta && D.meta.updated_at_kst) || '';
+        if (!latestDate) return;
+
+        var bizDays = calcBusinessDaysSince(latestDate);
+        var isStale = bizDays !== null && bizDays > 2;
+
+        var badge = document.getElementById('ibMarketFreshnessBadge');
+        if (!badge) {
+          badge = document.createElement('div');
+          badge.id = 'ibMarketFreshnessBadge';
+          badge.className = 'ib-fresh-bar';
+          var hdrTop = document.querySelector('.v9-hdr-top, .ib-hdr, header');
+          if (hdrTop) {
+            var brand = hdrTop.querySelector('.v9-brand, .ib-brand');
+            if (brand && brand.parentNode === hdrTop) {
+              brand.insertAdjacentElement('afterend', badge);
+            } else {
+              hdrTop.appendChild(badge);
+            }
+          } else {
+            var mainEl = document.querySelector('main') || document.body;
+            mainEl.insertBefore(badge, mainEl.firstChild);
+          }
+        }
+
+        badge.className = 'ib-fresh-bar' + (isStale ? ' is-stale' : '');
+        badge.setAttribute('data-as-of', latestDate);
+        badge.setAttribute('data-biz-days', String(bizDays));
+        badge.title = updatedKst ? ('최종 갱신: ' + updatedKst) : ('시장 데이터 기준일: ' + latestDate);
+        badge.innerHTML =
+          '<span class="ib-fresh-dot" aria-hidden="true"></span>' +
+          '<span>기준일 ' + latestDate + '</span>' +
+          (isStale
+            ? '<span class="ib-stale-pill">지연 (' + bizDays + '영업일)</span>'
+            : '<span class="ib-fresh-ok-pill">최신</span>');
+      })
+      .catch(function () {});
+  }
+
+  function injectYearEndSellDateLinks() {
+    var path = (window.location && window.location.pathname) ? window.location.pathname.toLowerCase() : '/';
+    var isHome = path === '/' || path === '/index.html';
+    var href = isHome ? './overseas-stock-tax-year-end-sell-date/' : '../overseas-stock-tax-year-end-sell-date/';
+
+    // 1) Add to Homepage #tab-hub-us tool grid if not present
+    var usGrid = document.querySelector('#tab-hub-us .v103-tool-grid');
+    if (usGrid && !usGrid.querySelector('a[href*="overseas-stock-tax-year-end-sell-date"]')) {
+      var a = document.createElement('a');
+      a.className = 'v103-tool-card';
+      a.href = href;
+      a.setAttribute('data-ib-cat', 'us');
+      a.setAttribute('data-ib-hot', '1');
+      a.setAttribute('data-ib-q', '해외주식 양도세 연말 매도 마지막 날 t+1 결제 250만원 공제 손익통산');
+      a.innerHTML =
+        '<div class="v103-tool-top"><span class="v103-tool-ico">📅</span><span class="v103-tool-tag">🔥 연말 필독 · T+1 마감</span></div>' +
+        '<div class="v103-tool-title">해외주식 양도세 연말 매도 마지막 날 · 250만 원 공제 계산</div>' +
+        '<p class="v103-tool-desc">2026년 귀속 미국주식 최종 매도일(12/29 장·한국 12/30 09:50)과 손익통산 절세액을 즉시 계산합니다.</p>' +
+        '<span class="v103-tool-cta">마감일·세금 계산 →</span>';
+      usGrid.insertBefore(a, usGrid.firstChild);
+    }
+
+    // 2) Add to 미국주식·배당 dropdown menu
+    var navItems = document.querySelectorAll('nav.v9-nav-bar > .v9-nav-item');
+    if (navItems.length >= 4) {
+      var ddUs = navItems[3].querySelector('.v9-dd-menu');
+      if (ddUs && !ddUs.querySelector('a[href*="overseas-stock-tax-year-end-sell-date"]')) {
+        var link = document.createElement('a');
+        link.className = 'v9-dd-btn';
+        link.href = href;
+        link.innerHTML = '<span>📅 해외주식 양도세 연말 매도 마감일</span><span class="v9-dd-sub">12/29 T+1</span>';
+        ddUs.insertBefore(link, ddUs.children[1] || ddUs.firstChild);
+      }
+    }
+  }
+
+  function bootPhase1() {
+    injectFreshnessBadge();
+    injectYearEndSellDateLinks();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootPhase1);
+  } else {
+    bootPhase1();
+  }
+  window.addEventListener('load', function () {
+    setTimeout(bootPhase1, 220);
+  });
+})();
+
+/* === IB_YEAR_END_TAX_1_2_FIX_261223 ([1-2] /year-end-tax-2026/ 무공제 기본값 + 한부모·배우자 동시선택 차단 안내) === */
+(function () {
+  if (window.__IB_YET_1_2_FIX_261223) return;
+  window.__IB_YET_1_2_FIX_261223 = true;
+
+  var path = (window.location && window.location.pathname) ? window.location.pathname.toLowerCase() : '';
+  if (path.indexOf('/year-end-tax-2026') === -1) return;
+
+  function fire(el, evtName) {
+    if (!el) return;
+    try { el.dispatchEvent(new Event(evtName, { bubbles: true })); } catch (_e) {}
+  }
+
+  function applyZeroDeductionDefaults() {
+    // 1) Ensure spouse / singleParent / woman / marriage unchecked
+    ['chk_spouse', 'chk_singleParent', 'chk_woman', 'chk_marriage'].forEach(function (id) {
+      var cb = document.getElementById(id);
+      if (cb && cb.checked) {
+        cb.checked = false;
+        fire(cb, 'change');
+      }
+    });
+    // 2) Ensure dependents / senior / disabled / children = 0
+    ['sl_dependents', 'sl_senior', 'sl_disabled', 'sl_children'].forEach(function (id) {
+      var sl = document.getElementById(id);
+      if (sl && Number(sl.value) !== 0) {
+        sl.value = '0';
+        fire(sl, 'input');
+      }
+    });
+    // 3) Reset pre-filled optional deductions to 0 so initial load reflects 무공제 기준
+    var zeroKeys = [
+      'creditCard', 'debitCard', 'cultureCard', 'marketCard', 'transitCard',
+      'housingSub', 'jeonseLoan', 'mortgage', 'otherIncomeDed',
+      'pensionSave', 'irpSave', 'genIns', 'disIns',
+      'medGen', 'medSpec', 'medInfert', 'donHometown', 'donGeneral', 'rent'
+    ];
+    zeroKeys.forEach(function (k) {
+      var inp = document.getElementById('in_' + k);
+      var sl = document.getElementById('sl_' + k);
+      if (inp && Number(inp.value) !== 0) {
+        inp.value = '0';
+        fire(inp, 'input');
+      } else if (sl && Number(sl.value) !== 0) {
+        sl.value = '0';
+        fire(sl, 'input');
+      }
+    });
+  }
+
+  function wireMutualExclusion() {
+    var cbSpouse = document.getElementById('chk_spouse');
+    var cbSingle = document.getElementById('chk_singleParent');
+    var cbWoman = document.getElementById('chk_woman');
+    if (!cbSpouse || !cbSingle) return;
+    if (cbSingle.getAttribute('data-ib-excl-wired') === '1') return;
+    cbSingle.setAttribute('data-ib-excl-wired', '1');
+
+    // Inject conflict notice banner right below singleParent/woman row
+    var notice = document.getElementById('ibPersonalConflictNotice');
+    if (!notice) {
+      notice = document.createElement('div');
+      notice.id = 'ibPersonalConflictNotice';
+      notice.setAttribute('role', 'status');
+      notice.style.cssText = 'margin-top:8px;padding:9px 12px;border-radius:10px;font-size:12px;font-weight:600;background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe;line-height:1.5;';
+      notice.textContent = 'ℹ️ 기본값은 무공제 기준(배우자·한부모·부녀자 미체크, 부양가족 0명)입니다. 세법상 배우자 공제와 한부모 공제는 동시에 선택할 수 없습니다.';
+      var row = cbSingle.closest('div');
+      if (row && row.parentNode) {
+        row.parentNode.insertBefore(notice, row.nextSibling);
+      }
+    }
+
+    function showWarn(msg) {
+      notice.style.background = '#fef2f2';
+      notice.style.color = '#991b1b';
+      notice.style.borderColor = '#fecaca';
+      notice.textContent = msg;
+    }
+
+    cbSingle.addEventListener('change', function () {
+      if (cbSingle.checked && cbSpouse.checked) {
+        cbSpouse.checked = false;
+        fire(cbSpouse, 'change');
+        showWarn('⚠️ 한부모 공제는 배우자가 없는 경우에만 적용됩니다. 배우자 공제와 동시 선택이 불가하여 배우자 공제가 자동 해제되었습니다.');
+      }
+    }, true);
+
+    cbSpouse.addEventListener('change', function () {
+      if (cbSpouse.checked && cbSingle.checked) {
+        cbSingle.checked = false;
+        fire(cbSingle, 'change');
+        showWarn('⚠️ 배우자 공제와 한부모 공제는 세법상 동시에 적용할 수 없습니다. 한부모 공제가 자동 해제되었습니다.');
+      }
+    }, true);
+
+    if (cbWoman) {
+      cbWoman.addEventListener('change', function () {
+        if (cbWoman.checked && cbSingle.checked) {
+          showWarn('⚠️ 한부모 공제와 부녀자 공제는 중복 적용이 불가합니다. 한부모 공제가 자동 해제되었습니다.');
+        }
+      }, true);
+    }
+
+    var btnReset = document.getElementById('btnReset');
+    if (btnReset) {
+      btnReset.addEventListener('click', function () {
+        setTimeout(applyZeroDeductionDefaults, 20);
+      });
+    }
+  }
+
+  function initFix() {
+    wireMutualExclusion();
+    applyZeroDeductionDefaults();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { setTimeout(initFix, 30); });
+  } else {
+    setTimeout(initFix, 30);
+  }
+})();

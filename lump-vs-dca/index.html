@@ -51,6 +51,9 @@ h1 { font-size:24px; margin:0 0 8px; letter-spacing:-0.03em; color:#f8fafc; font
 .kpi .kv { font-size:21px; font-weight:800; color:#f8fafc; margin:3px 0; font-variant-numeric:tabular-nums; }
 .kpi .ks { font-size:11.5px; color:var(--faint); }
 .verdict { margin-top:12px; padding:13px 15px; border-radius:11px; background:rgba(122,162,216,0.08); border:1px solid rgba(122,162,216,0.25); font-size:13px; color:#e2e8f0; line-height:1.6; }
+.assume-box { margin-top:12px; padding:12px 14px; border-radius:11px; background:rgba(15,23,42,0.78); border:1px solid rgba(148,163,184,0.24); font-size:12.5px; color:#cbd5e1; line-height:1.6; }
+.assume-box b { color:#f8fafc; }
+.assume-sub { font-size:11.5px; color:#94a3b8; margin-top:4px; }
 h2 { font-size:16px; font-weight:800; color:#f8fafc; margin:0 0 10px; }
 table { width:100%; border-collapse:collapse; font-size:13px; }
 th, td { padding:9px 10px; border-bottom:1px solid var(--line); text-align:left; }
@@ -174,6 +177,10 @@ html, body { max-width: 100%; overflow-x: clip; }
 <div class="fld"><label for="inp_cma">대기자금 파킹금리 (%)</label><input id="inp_cma" type="number" value="3.0" step="0.5" oninput="runCalc()" /></div></div>
       <div class="kpi-grid" id="kpiOut"></div>
       <div class="verdict" id="verdictOut"></div>
+      <div class="assume-box" id="assumeBox" role="note" aria-label="계산 가정 안내">
+        <div><b>📌 계산 가정:</b> 분할은 매월 초 균등 매수, 월복리, 대기자금 파킹금리 월복리 기준으로 5년(60개월) 평가액을 산출합니다.</div>
+        <div class="assume-sub">※ 매월 말 매수 또는 단리·연복리 환산식을 사용하는 타 계산기와 수십만 원 내외 차이가 발생할 수 있으며, 매매 수수료·세금은 제외한 세전 비교입니다.</div>
+      </div>
     </section>
 
     <section class="card">
