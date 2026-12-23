@@ -3,452 +3,585 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2026 나스닥100 200일선 이격도 · QQQ·TQQQ 추세 구간 진단 | 재테크베이비</title>
-  <meta name="description" content="2026년 나스닥100 지수의 200일 이동평균선 대비 실시간 이격도(%)를 확인하세요. 전 거래일 종가 기준 과열·중립·눌림목·하락 추세 구간과 QQQ·TQQQ 투자 시 참고할 변동성 지표를 한눈에 점검합니다." />
+  <title>나스닥100 200일선 이격도 차트 · 추세·밸류·시나리오 진단 | 재테크베이비</title>
+  <meta name="description" content="나스닥100 지수와 200일 이동평균선(200MA) 실시간 차트 및 이격도(%)를 한눈에 확인하세요. 선행 PER 밸류에이션 교차 점검, 오늘의 결론, 3가지 대응 시나리오까지 바로 진단합니다." />
   <link rel="canonical" href="https://investingbaby.com/nasdaq-200ma/" />
+  <meta property="og:type" content="website" />
   <meta property="og:url" content="https://investingbaby.com/nasdaq-200ma/" />
-  <meta property="og:title" content="2026 나스닥100 200일선 이격도 · QQQ·TQQQ 추세 구간 진단 | 재테크베이비" />
-  <meta property="og:description" content="2026년 나스닥100 지수의 200일 이동평균선 대비 실시간 이격도(%)를 확인하세요. 전 거래일 종가 기준 과열·중립·눌림목·하락 추세 구간과 QQQ·TQQQ 투자 시 참고할 변동성 지표를 한눈에 점검합니다." />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "2026년 나스닥100 200일 이동평균선 이격도 · 장기 추세 진단", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "나스닥100 지수의 200일 이동평균선 대비 현재 이격도를 확인하고, 과열·눌림목·하락추세 구간을 객관적으로 점검하세요.", "url": "https://investingbaby.com/nasdaq-200ma/"}</script>
-  <style>
-    :root { --bg:#070a0f; --panel:#0d121a; --panel2:#131b26; --line:#1e293b; --line2:#2b3a50; --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --ok:#22c55e; }
-    * { box-sizing:border-box; }
-    body { margin:0; background:var(--bg); color:var(--text); font-family:"Pretendard", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif; line-height:1.65; }
-    .v9-hdr { position:sticky; top:0; z-index:40; background:rgba(7,10,15,.92); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
-    .v9-hdr-top { max-width:1120px; margin:0 auto; padding:12px 16px 8px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
-    .v9-brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); }
-    .v9-brand-logo { width:28px; height:28px; border-radius:8px; background:linear-gradient(135deg,#0284c7,#2563eb); display:grid; place-items:center; flex-shrink:0; }
-    .v9-brand-txt { display:flex; align-items:center; gap:8px; font-size:15px; }
-    .v9-brand-main { font-weight:800; color:#f8fafc; letter-spacing:-.3px; }
-    .v9-brand-sep { color:#475569; font-weight:400; }
-    .v9-brand-sub { color:#94a3b8; font-weight:600; font-size:13.5px; }
-    .v9-home-link { font-size:12.5px; font-weight:700; color:#94a3b8; text-decoration:none; padding:6px 11px; border:1px solid var(--line2); border-radius:9px; transition:.15s; white-space:nowrap; }
-    .v9-home-link:hover { color:#f8fafc; border-color:#475569; background:#131b26; }
-    .v9-nav-bar { max-width:1120px; margin:0 auto; padding:4px 16px 10px; display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:6px; }
-    .v9-nav-item { position:relative; }
-    .v9-nav-pill { display:flex; align-items:center; justify-content:center; gap:5px; width:100%; padding:8px 6px; border-radius:10px; border:1px solid var(--line); background:#0d121a; color:#cbd5e1; text-decoration:none; font-size:12.5px; font-weight:700; white-space:nowrap; transition:.15s; }
-    .v9-nav-pill .ico { width:14px; height:14px; flex-shrink:0; opacity:.85; }
-    .v9-nav-pill .caret { width:12px; height:12px; opacity:.65; margin-left:-2px; }
-    .v9-nav-pill:hover { background:#131b26; border-color:#334155; color:#f8fafc; }
-    .v9-nav-pill.active { background:rgba(56,189,248,.14); border-color:rgba(56,189,248,.55); color:#f8fafc; }
-    .v9-nav-pill.active .ico { color:#38bdf8; opacity:1; }
-    .v9-dd-menu { display:none; position:absolute; top:calc(100% + 4px); left:0; min-width:210px; background:#0d121a; border:1px solid #2b3a50; border-radius:12px; padding:6px; box-shadow:0 16px 36px rgba(0,0,0,.55); z-index:60; }
-    .v9-nav-item.has-dd:hover .v9-dd-menu, .v9-nav-item.has-dd:focus-within .v9-dd-menu { display:block; }
-    .v9-dd-btn { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 10px; border-radius:8px; text-decoration:none; color:#e2e8f0; font-size:12.5px; font-weight:700; }
-    .v9-dd-btn:hover { background:#162030; color:#fff; }
-    .v9-dd-sub { font-size:11px; color:#64748b; font-weight:600; }
-    @media(max-width:980px){ .v9-nav-bar { grid-template-columns:repeat(4,minmax(0,1fr)); } }
-    @media(max-width:560px){ .v9-nav-bar { grid-template-columns:repeat(2,minmax(0,1fr)); } .v9-brand-sub,.v9-brand-sep { display:none; } }
-    main { max-width:960px; margin:0 auto; padding:24px 16px 40px; }
-    .trust { font-size:12px; color:#94a3b8; background:rgba(34,197,94,.07); border:1px solid rgba(34,197,94,.22); padding:9px 13px; border-radius:10px; margin-bottom:16px; }
-    h1 { font-size:25px; margin:0 0 8px; letter-spacing:-.4px; color:#f8fafc; font-weight:800; }
-    .lead { color:#94a3b8; font-size:14.5px; margin:0 0 18px; }
-    .card { background:#0d121a; border:1px solid #1e293b; border-radius:14px; padding:20px; margin-bottom:16px; }
-    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-    @media(max-width:680px){ .grid2 { grid-template-columns:1fr; } }
-    label { display:block; font-size:12.5px; color:#94a3b8; margin-bottom:5px; font-weight:600; }
-    input, select { width:100%; padding:10px 12px; border-radius:10px; border:1px solid #2b3a50; background:#070a0f; color:#f1f5f9; font-size:15px; font-weight:700; }
-    input:focus, select:focus { outline:none; border-color:#38bdf8; }
-    .res-box { margin-top:16px; padding:16px; border-radius:12px; background:#111824; border:1px solid rgba(56,189,248,.45); }
-    .big { font-size:28px; font-weight:900; color:#38bdf8; }
-    .ad-slot { margin:24px 0; min-height:100px; border:1px dashed #2b3a50; border-radius:12px; display:none; align-items:center; justify-content:center; color:#64748b; font-size:12px; }
-    table { width:100%; border-collapse:collapse; font-size:13px; margin:10px 0; }
-    th, td { padding:9px 10px; border-bottom:1px solid #1e293b; text-align:left; }
-    th { color:#94a3b8; font-weight:700; }
-    h2 { font-size:17.5px; margin:18px 0 8px; color:#f8fafc; font-weight:800; }
-    .card h2:first-child { margin-top:0; }
-    a { color:#38bdf8; }
-    footer { max-width:960px; margin:0 auto; padding:20px 16px 38px; border-top:1px solid #1e293b; font-size:12px; color:#94a3b8; }
-    footer a { color:#38bdf8; text-decoration:none; }
-    footer a:hover { text-decoration:underline; }
-
-    .v9-dd-menu::before { content:""; position:absolute; top:-14px; left:-8px; right:-8px; height:16px; }
-    .v9-nav-item.open .v9-dd-menu { display:block; }
-    .v9-slot1-cta { margin:40px 0 20px; padding:18px 20px; border-radius:14px; background:#0d121a; border:1px solid #2b3a50; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
-    .v9-slot1-badge { display:inline-block; font-size:11px; font-weight:800; color:#38bdf8; background:rgba(56,189,248,.12); border:1px solid rgba(56,189,248,.3); padding:3px 9px; border-radius:999px; margin-bottom:6px; }
-    .v9-slot1-title { font-size:15.5px; font-weight:800; color:#f8fafc; margin-bottom:4px; }
-    .v9-slot1-desc { font-size:13px; color:#94a3b8; line-height:1.55; max-width:620px; }
-    .v9-slot1-btn { display:inline-flex; align-items:center; gap:6px; padding:10px 16px; border-radius:10px; background:#0284c7; color:#ffffff !important; text-decoration:none !important; font-size:13px; font-weight:800; white-space:nowrap; transition:.15s; }
-    .v9-slot1-btn:hover { background:#0369a1; }
-    .v9-faq-card { background:#0d121a; border:1px solid #1e293b; border-radius:14px; padding:22px 20px; margin:20px 0; }
-    .v9-faq-card h2 { margin:0 0 12px; font-size:18px; color:#f8fafc; }
-    .v9-faq-card p { font-size:14px; color:#cbd5e1; line-height:1.75; margin:0 0 12px; }
-    .v9-faq-item { border-top:1px solid #1e293b; padding:12px 0; }
-    .v9-faq-item:first-of-type { border-top:0; padding-top:4px; }
-    .v9-faq-q { font-size:14.5px; font-weight:800; color:#e2e8f0; margin-bottom:6px; }
-    .v9-faq-a { font-size:13.5px; color:#94a3b8; line-height:1.7; margin:0; }
-    .v9-rel-sec { margin:24px 0 16px; }
-    .v9-rel-sec h2 { font-size:17px; color:#f8fafc; margin:0 0 12px; }
-    .v9-rel-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
-    .v9-rel-card { display:block; padding:14px 15px; border-radius:12px; background:#0d121a; border:1px solid #1e293b; text-decoration:none !important; transition:.15s; }
-    .v9-rel-card:hover { border-color:#38bdf8; background:#111824; }
-    .v9-rel-t { font-size:14px; font-weight:800; color:#f8fafc; margin-bottom:4px; }
-    .v9-rel-d { font-size:12px; color:#94a3b8; line-height:1.45; }
-    .ad-slot { min-height:120px; }
-
-  
-    .num, .kpi .v, .kpi .kv, .k-val, input[type="number"] { font-variant-numeric: tabular-nums; }
-  </style>
-<meta property="og:type" content="website" />
-<meta property="og:image" content="https://investingbaby.com/assets/og.png" />
-  <script src="../monetize_config.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "재테크베이비 홈", "item": "https://investingbaby.com/"}, {"@type": "ListItem", "position": 2, "name": "나스닥100 200일선 이격도", "item": "https://investingbaby.com/nasdaq-200ma/"}]}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "200일 이동평균선 이격도는 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "(현재 지수 - 200일 이동평균선) ÷ 200일 이동평균선 × 100 공식으로 계산합니다. 0%이면 현재 지수가 200일선과 정확히 일치한다는 뜻입니다."}}, {"@type": "Question", "name": "나스닥이 200일선 아래로 내려오면 무조건 매수 기회인가요?", "acceptedAnswer": {"@type": "Answer", "text": "아닙니다. 200일선 하향 돌파는 장기 약세장의 시작일 수도 있고 단기 과매도 구간일 수도 있습니다. 단일 지표로 단정하지 말고 분할매수 계획과 본인 감내 가능한 최대낙폭(MDD)을 함께 고려해야 합니다."}}, {"@type": "Question", "name": "QQQ와 나스닥100 지수의 200일선 이격도는 비슷한가요?", "acceptedAnswer": {"@type": "Answer", "text": "QQQ는 나스닥100 지수를 추종하는 ETF이므로 배당·보수 미세 차이를 제외하면 200일선 대비 이격도 흐름은 거의 동일하게 움직입니다."}}]}</script>
-<style id="v10-5-sub-mobile">
-html, body { max-width: 100%; overflow-x: clip; }
-@media (max-width: 768px) {
-  .v9-nav-bar { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 8px !important; padding: 8px 10px !important; }
-  .v9-nav-bar::-webkit-scrollbar { display: none; }
-  .v9-nav-item { flex: 0 0 auto !important; }
-  .v9-nav-pill { white-space: nowrap !important; padding: 7px 12px !important; font-size: 12.5px !important; }
-}
-
-/* === WO-GROW-04 CROSSLINK MATRIX === */
-.ib-crosslink-box{margin:18px 0;padding:16px 18px;border-radius:14px;background:rgba(15,23,42,0.72);border:1px solid rgba(148,163,184,0.18);}
-.ib-crosslink-hdr{font-size:13.5px;font-weight:800;color:#f8fafc;margin:0 0 10px;display:flex;align-items:center;gap:6px;}
-.ib-crosslink-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
-@media(max-width:640px){.ib-crosslink-grid{grid-template-columns:1fr;}}
-.ib-crosslink-card{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:11px;background:rgba(11,17,32,0.88);border:1px solid rgba(56,189,248,0.22);text-decoration:none;color:#f1f5f9;transition:border-color .15s,transform .15s;}
-.ib-crosslink-card:hover{border-color:#38bdf8;transform:translateY(-1px);}
-.ib-crosslink-tag{display:inline-block;width:fit-content;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.14);color:#38bdf8;}
-.ib-crosslink-ttl{font-size:14px;font-weight:800;color:#f8fafc;line-height:1.35;}
-.ib-crosslink-sub{font-size:12px;color:#94a3b8;line-height:1.45;}
-
-</style>
+  <meta property="og:title" content="나스닥100 200일선 이격도 차트 · 추세·밸류·시나리오 진단 | 재테크베이비" />
+  <meta property="og:description" content="나스닥100 지수와 200일선 실시간 차트, 이격도(%), 선행 PER 밸류에이션 점검, 3가지 대응 시나리오를 한 화면에서 확인하세요." />
+  <meta property="og:image" content="https://investingbaby.com/assets/og.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"나스닥100 200일선 이격도 차트 · 추세·밸류 진단","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"나스닥100 지수의 200일 이동평균선 실시간 차트와 이격도(%), 밸류에이션, 3가지 대응 시나리오를 점검하는 무료 도구","url":"https://investingbaby.com/nasdaq-200ma/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"재테크베이비 홈","item":"https://investingbaby.com/"},{"@type":"ListItem","position":2,"name":"나스닥100 200일선 이격도 차트","item":"https://investingbaby.com/nasdaq-200ma/"}]}</script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+  <script src="../monetize_config.js"></script>
+  <style>
+    :root {
+      --bg: #0B1120;
+      --panel: #111827;
+      --panel2: #161F30;
+      --line: #233044;
+      --line2: #33455E;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+      --accent: #8B93D6;
+      --sky: #5FA8D3;
+      --emerald: #45B08C;
+      --rose: #D46A7E;
+      --gold: #D4A04A;
+      --orange: #D48655;
+      --teal: #4BB5A8;
+      --violet: #9D7CD8;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); color: var(--text); font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif; line-height: 1.65; max-width: 100%; overflow-x: clip; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* Sticky 8-Tab Muted Header */
+    .v9-hdr { position: sticky; top: 0; z-index: 50; background: rgba(11, 17, 32, 0.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .v9-hdr-top { max-width: 1120px; margin: 0 auto; padding: 11px 16px 7px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .v9-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+    .v9-brand-logo { width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, #2B7CB0, #1F8A67); display: grid; place-items: center; flex-shrink: 0; }
+    .v9-brand-txt { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+    .v9-brand-main { font-weight: 800; color: #F8FAFC; letter-spacing: -0.3px; }
+    .v9-brand-sep { color: #475569; }
+    .v9-brand-sub { color: #94A3B8; font-weight: 600; font-size: 13px; }
+    .v9-home-link { font-size: 12.5px; font-weight: 700; color: #CBD5E1; text-decoration: none; padding: 6px 12px; border: 1px solid var(--line2); border-radius: 9px; transition: .15s; white-space: nowrap; }
+    .v9-home-link:hover { color: #FFF; border-color: var(--accent); background: var(--panel2); }
+
+    .v9-nav-bar { max-width: 1120px; margin: 0 auto; padding: 4px 16px 10px; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
+    .v9-nav-pill { display: flex; align-items: center; justify-content: center; gap: 5px; width: 100%; padding: 7px 6px; border-radius: 10px; border: 1px solid transparent; background: transparent; color: #9FB0C4; text-decoration: none; font-size: 12.5px; font-weight: 700; white-space: nowrap; transition: .15s; }
+    .v9-nav-pill.c1:hover { color: #5FA8D3; background: rgba(95,168,211,.10); border-color: rgba(95,168,211,.32); }
+    .v9-nav-pill.c2:hover, .v9-nav-pill.c2.active { color: #8B93D6; background: rgba(139,147,214,.16); border-color: rgba(139,147,214,.50); }
+    .v9-nav-pill.c3:hover { color: #45B08C; background: rgba(69,176,140,.10); border-color: rgba(69,176,140,.32); }
+    .v9-nav-pill.c4:hover { color: #D46A7E; background: rgba(212,106,126,.10); border-color: rgba(212,106,126,.32); }
+    .v9-nav-pill.c5:hover { color: #D4A04A; background: rgba(212,160,74,.10); border-color: rgba(212,160,74,.32); }
+    .v9-nav-pill.c6:hover { color: #D48655; background: rgba(212,134,85,.10); border-color: rgba(212,134,85,.32); }
+    .v9-nav-pill.c7:hover { color: #4BB5A8; background: rgba(75,181,168,.10); border-color: rgba(75,181,168,.32); }
+    .v9-nav-pill.c8:hover { color: #9D7CD8; background: rgba(157,124,216,.10); border-color: rgba(157,124,216,.32); }
+
+    @media (max-width: 900px) {
+      .v9-nav-bar { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 6px; padding: 6px 12px 10px; }
+      .v9-nav-bar::-webkit-scrollbar { display: none; }
+      .v9-nav-pill { flex: 0 0 auto; width: auto; padding: 7px 12px; }
+      .v9-brand-sub, .v9-brand-sep { display: none; }
+    }
+
+    main { max-width: 1020px; margin: 0 auto; padding: 24px 16px 48px; }
+
+    /* Hero Title Card (Always Visible, Never Clipped) */
+    .ma-hero { background: linear-gradient(135deg, #111827 0%, #161F33 100%); border: 1px solid rgba(139,147,214,.35); border-top: 3px solid var(--accent); border-radius: 16px; padding: 20px 22px; margin-bottom: 16px; }
+    .ma-badge-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .ma-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 800; color: var(--accent); background: rgba(139,147,214,.15); border: 1px solid rgba(139,147,214,.40); }
+    .ma-date { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+    .ma-hero h1 { font-size: clamp(22px, 3vw, 28px); font-weight: 900; color: #F8FAFC; margin: 0 0 8px; letter-spacing: -0.4px; line-height: 1.3; }
+    .ma-lead { margin: 0; font-size: 14.5px; color: #CBD5E1; line-height: 1.6; }
+
+    /* 4-KPI Strip */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+    @media (max-width: 720px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .kpi-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+    .kpi-k { font-size: 12px; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+    .kpi-v { font-size: 24px; font-weight: 900; color: #F8FAFC; line-height: 1.2; }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    /* Main Chart Card */
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-bottom: 16px; }
+    .card-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .card-title { font-size: 17.5px; font-weight: 800; color: #F8FAFC; margin: 0; display: flex; align-items: center; gap: 8px; }
+    .controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .seg { display: inline-flex; background: #0B1120; border: 1px solid var(--line2); border-radius: 10px; padding: 3px; gap: 2px; }
+    .seg button { background: transparent; border: 0; color: var(--muted); font-size: 12.5px; font-weight: 700; padding: 5px 11px; border-radius: 7px; cursor: pointer; transition: .15s; }
+    .seg button.on { background: rgba(139,147,214,.22); color: #E0E7FF; }
+    .tog-lbl { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 600; color: #CBD5E1; cursor: pointer; padding: 5px 9px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel2); }
+    #ma200Chart { width: 100%; height: 470px; }
+    @media (max-width: 640px) { #ma200Chart { height: 420px; } }
+    .chart-legend-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+
+    /* Verdict / Conclusion Card */
+    .verdict-card { background: linear-gradient(135deg, rgba(95,168,211,.10) 0%, rgba(139,147,214,.10) 100%); border: 1px solid rgba(139,147,214,.42); border-radius: 16px; padding: 18px 20px; margin-bottom: 16px; }
+    .verdict-tag { display: inline-block; font-size: 11.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: rgba(139,147,214,.22); color: #C7D2FE; margin-bottom: 8px; }
+    .verdict-main { font-size: 18px; font-weight: 900; color: #F8FAFC; margin: 0 0 8px; line-height: 1.4; }
+    .verdict-list { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14px; color: #CBD5E1; }
+
+    /* Valuation Cross-Check Grid */
+    .val-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+    @media (max-width: 760px) { .val-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .val-box { background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; }
+    .val-k { font-size: 12px; color: var(--muted); font-weight: 700; }
+    .val-v { font-size: 20px; font-weight: 900; color: #F8FAFC; margin: 4px 0; }
+    .val-note { font-size: 11.5px; color: #94A3B8; line-height: 1.45; }
+    .val-pill { display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px; margin-top: 6px; }
+    .val-pill.ok { background: rgba(69,176,140,.16); color: #6EE7B7; }
+    .val-pill.warn { background: rgba(212,160,74,.18); color: #FCD34D; }
+    .val-pill.high { background: rgba(212,106,126,.18); color: #FDA4AF; }
+
+    /* 3-Scenario Playbook */
+    .sc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+    @media (max-width: 820px) { .sc-grid { grid-template-columns: 1fr; } }
+    .sc-card { background: var(--panel2); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .sc-card.bull { border-top: 3px solid var(--emerald); }
+    .sc-card.base { border-top: 3px solid var(--gold); }
+    .sc-card.bear { border-top: 3px solid var(--rose); }
+    .sc-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .sc-name { font-size: 15px; font-weight: 800; color: #F8FAFC; }
+    .sc-trig { font-size: 11.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: rgba(255,255,255,.06); color: #CBD5E1; }
+    .sc-body { font-size: 13.5px; color: #CBD5E1; margin: 0; line-height: 1.6; }
+    .sc-act { font-size: 12.5px; color: #94A3B8; padding-top: 8px; border-top: 1px solid var(--line); margin-top: auto; }
+
+    /* Table & Related Links */
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 10px; }
+    th, td { padding: 10px; border-bottom: 1px solid var(--line); text-align: left; }
+    th { color: var(--muted); font-weight: 700; }
+    .rel-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .rel-btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 10px; border: 1px solid var(--line2); background: var(--panel2); color: #E2E8F0; text-decoration: none; font-size: 13px; font-weight: 700; transition: .15s; }
+    .rel-btn:hover { border-color: var(--accent); color: #FFF; }
+    .rel-btn.primary { background: rgba(139,147,214,.20); border-color: rgba(139,147,214,.55); color: #E0E7FF; }
+
+    footer { max-width: 1020px; margin: 0 auto; padding: 20px 16px 40px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+    footer a { color: var(--sky); text-decoration: none; }
+  </style>
 </head>
 <body>
-    <header class="v9-hdr">
+  <header class="v9-hdr">
     <div class="v9-hdr-top">
       <a class="v9-brand" href="../index.html">
         <div class="v9-brand-logo" aria-hidden="true">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
         </div>
         <div class="v9-brand-txt">
-          <span class="v9-brand-main">미국증시 투자 허브</span>
+          <span class="v9-brand-main">투자데이터허브</span>
           <span class="v9-brand-sep">|</span>
-          <span class="v9-brand-sub">재테크베이비</span>
+          <span class="v9-brand-sub">by InvestingBaby</span>
         </div>
       </a>
       <a class="v9-home-link" href="../index.html">전체 대시보드 →</a>
     </div>
     <nav class="v9-nav-bar" aria-label="8대 카테고리 메뉴">
-      <div class="v9-nav-item">
-        <a class="v9-nav-pill c1" href="../"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="M2 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M12 12 16 8"/><path d="M5.6 18.4A9 9 0 1 1 18.4 18.4"/></svg><span>시장 온도</span></a>
-      </div>
-      <div class="v9-nav-item has-dd">
-        <a class="v9-nav-pill c2 active" href="../?tab=tab-macro"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>추세·밸류</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
-        <div class="v9-dd-menu">
-          <a class="v9-dd-btn" href="../?tab=tab-macro"><span>밸류에이션 · 심리 · 신용</span><span class="v9-dd-sub">PER·VIX·스프레드</span></a>
-          <a class="v9-dd-btn" href="../?tab=tab-chart"><span>나스닥·S&P 5년 추세 차트</span><span class="v9-dd-sub">200일선·피보나치</span></a>
-          <a class="v9-dd-btn" href="../fear-greed/"><span>오늘의 공포탐욕지수 가이드</span><span class="v9-dd-sub">독립 페이지</span></a>
-          <a class="v9-dd-btn" href="../nasdaq-200ma/"><span>나스닥 200일선 이격도</span><span class="v9-dd-sub">독립 페이지</span></a>
-        </div>
-      </div>
-      <div class="v9-nav-item has-dd">
-        <a class="v9-nav-pill c3" href="../?tab=tab-strategy"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/></svg><span>전략·ETF</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
-        <div class="v9-dd-menu">
-          <a class="v9-dd-btn" href="../?tab=tab-strategy"><span>8단계 분할매수 전략</span><span class="v9-dd-sub">구간별 비중</span></a>
-          <a class="v9-dd-btn" href="../?tab=tab-bt"><span>과거 백테스트 (지금 샀다면?)</span><span class="v9-dd-sub">역사적 수익률</span></a>
-          <a class="v9-dd-btn" href="../?tab=tab-etf"><span>한·미 ETF 심층 비교</span><span class="v9-dd-sub">최대 4종 비교</span></a>
-          <a class="v9-dd-btn" href="../?tab=tab-pf"><span>포트폴리오 · 리밸런싱</span><span class="v9-dd-sub">자산배분</span></a>
-          <a class="v9-dd-btn" href="../etf-compare/"><span>QQQ vs QQQM vs 국내 ETF</span><span class="v9-dd-sub">독립 페이지</span></a>
-        </div>
-      </div>
-      <div class="v9-nav-item has-dd">
-        <a class="v9-nav-pill c4" href="../?tab=tab-hub-us"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9a2.5 2.5 0 0 0-2.5-2h-1a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4h-1a2.5 2.5 0 0 1-2.5-2"/><path d="M12 5v2m0 10v2"/></svg><span>미국주식·배당</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
-        <div class="v9-dd-menu"><a class="v9-dd-btn" href="../?tab=tab-hub-us"><span>📊 미국주식·배당 7종 대시보드</span><span class="v9-dd-sub">한눈에 보기</span></a><a class="v9-dd-btn" href="../capital-gains-tax/"><span>미국주식 양도소득세 계산기</span><span class="v9-dd-sub">2026 세법</span></a><a class="v9-dd-btn" href="../dividend-calc/"><span>미국 고배당 · 월배당 계산기</span><span class="v9-dd-sub">인기 1위</span></a><a class="v9-dd-btn" href="../stock-averaging/"><span>미국주식 물타기 · 평단가 계산기</span><span class="v9-dd-sub">실전 필수</span></a><a class="v9-dd-btn" href="../leverage-decay/"><span>레버리지 ETF 음의복리 시뮬레이터</span><span class="v9-dd-sub">리스크</span></a><a class="v9-dd-btn" href="../drip-compound/"><span>배당 재투자(DRIP) 복리 계산기</span><span class="v9-dd-sub">장기 복리</span></a><a class="v9-dd-btn" href="../lump-vs-dca/"><span>거치식 vs 적립식 수익률 비교</span><span class="v9-dd-sub">전략 비교</span></a><a class="v9-dd-btn" href="../us-stock-fx-return/"><span>미국주식 환율·환차익 실질수익률</span><span class="v9-dd-sub">환율 반영</span></a></div>
-      </div>
-      <div class="v9-nav-item has-dd">
-        <a class="v9-nav-pill c5" href="../?tab=tab-hub-salary"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg><span>월급·퇴직</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
-        <div class="v9-dd-menu"><a class="v9-dd-btn" href="../?tab=tab-hub-salary"><span>📊 월급·퇴직 5종 대시보드</span><span class="v9-dd-sub">한눈에 보기</span></a><a class="v9-dd-btn" href="../salary-net-2026/"><span>2026 연봉 실수령액 계산기</span><span class="v9-dd-sub">2026 개정</span></a><a class="v9-dd-btn" href="../severance-irp/"><span>퇴직금 · IRP 퇴직소득세 절세 계산기</span><span class="v9-dd-sub">절세 핵심</span></a><a class="v9-dd-btn" href="../job-switch-offer/"><span>이직 연봉 인상률 · 실질 체감 계산기</span><span class="v9-dd-sub">이직 필수</span></a><a class="v9-dd-btn" href="../unemployment-benefit/"><span>실업급여 수급액 · 기간 계산기</span><span class="v9-dd-sub">2026 기준</span></a><a class="v9-dd-btn" href="../parental-leave/"><span>육아휴직 급여 · 6+6 부모육아 계산기</span><span class="v9-dd-sub">2026 개정</span></a></div>
-      </div>
-      <div class="v9-nav-item has-dd">
-        <a class="v9-nav-pill c6" href="../?tab=tab-hub-tax"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg><span>세금·연금</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
-        <div class="v9-dd-menu"><a class="v9-dd-btn" href="../?tab=tab-hub-tax"><span>📊 세금·연금 11종 대시보드</span><span class="v9-dd-sub">한눈에 보기</span></a><a class="v9-dd-btn" href="../year-end-tax-2026/"><span>2026 연말정산 환급액 시뮬레이터</span><span class="v9-dd-sub">2026 개정</span></a><a class="v9-dd-btn" href="../isa-pension/"><span>ISA · 연금저축 절세 비교 계산기</span><span class="v9-dd-sub">필수 절세</span></a><a class="v9-dd-btn" href="../financial-income-tax/"><span>금융소득종합과세 2,000만 원 계산기</span><span class="v9-dd-sub">고액 투자</span></a><a class="v9-dd-btn" href="../freelancer-tax/"><span>프리랜서 3.3% 종소세 환급 계산기</span><span class="v9-dd-sub">N잡·프리</span></a><a class="v9-dd-btn" href="../side-hustle-tax/"><span>직장인 부업 · 합산 종합소득세 계산기</span><span class="v9-dd-sub">부업 필수</span></a><a class="v9-dd-btn" href="../gift-tax-planner/"><span>증여세 10년 공제 플래너</span><span class="v9-dd-sub">자산 이전</span></a><a class="v9-dd-btn" href="../calculators/"><span>나머지 연금·절세 5종 더보기 →</span><span class="v9-dd-sub">전체 11종</span></a></div>
-      </div>
-      <div class="v9-nav-item has-dd">
-        <a class="v9-nav-pill c7" href="../?tab=tab-hub-loan"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/><path d="M9 22V12h6v10"/></svg><span>대출·부동산</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
-        <div class="v9-dd-menu"><a class="v9-dd-btn" href="../?tab=tab-hub-loan"><span>📊 대출·부동산 5종 대시보드</span><span class="v9-dd-sub">한눈에 보기</span></a><a class="v9-dd-btn" href="../stress-dsr-calc/"><span>스트레스 DSR 3단계 대출 한도 계산기</span><span class="v9-dd-sub">3단계 반영</span></a><a class="v9-dd-btn" href="../mortgage-compare/"><span>주담대 원리금 vs 원금균등 vs 체증식</span><span class="v9-dd-sub">이자 절감</span></a><a class="v9-dd-btn" href="../refinance-breakeven/"><span>대환대출 갈아타기 손익분기 계산기</span><span class="v9-dd-sub">금리 절약</span></a><a class="v9-dd-btn" href="../jeonse-vs-wolse/"><span>전세 vs 월세 기회비용 비교 계산기</span><span class="v9-dd-sub">주거 결정</span></a><a class="v9-dd-btn" href="../housing-cost-calc/"><span>내집마련 취득세 · 중개보수 부대비용</span><span class="v9-dd-sub">매수 필수</span></a></div>
-      </div>
-      <div class="v9-nav-item has-dd">
-        <a class="v9-nav-pill c8" href="../?tab=tab-hub-budget"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>가계·전체 36종</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
-        <div class="v9-dd-menu"><a class="v9-dd-btn" href="../?tab=tab-hub-budget"><span>📊 가계·전체 36종 대시보드</span><span class="v9-dd-sub">한눈에 보기</span></a><a class="v9-dd-btn" href="../card-deduction-ratio/"><span>신용·체크카드 소득공제 황금비율</span><span class="v9-dd-sub">연말정산</span></a><a class="v9-dd-btn" href="../budget-health-check/"><span>월급 가계부 건강진단 (50/30/20)</span><span class="v9-dd-sub">가계 관리</span></a><a class="v9-dd-btn" href="../car-buy-compare/"><span>자동차 현금 vs 할부 vs 리스·렌트</span><span class="v9-dd-sub">큰 지출</span></a><a class="v9-dd-btn" href="../emergency-fund-cma/"><span>비상금 목표액 · CMA/파킹통장 이자</span><span class="v9-dd-sub">현금 관리</span></a><a class="v9-dd-btn" href="../subscription-leak/"><span>고정비 · 구독료 누수 진단기</span><span class="v9-dd-sub">지출 절감</span></a><a class="v9-dd-btn" href="../calculators/"><span>🧭 전체 36종 계산기 디렉터리</span><span class="v9-dd-sub">검색·필터</span></a></div>
-      </div>
+      <a class="v9-nav-pill c1" href="../">시장 온도</a>
+      <a class="v9-nav-pill c2 active" href="../?tab=tab-macro">추세·밸류</a>
+      <a class="v9-nav-pill c3" href="../?tab=tab-strategy">전략·ETF</a>
+      <a class="v9-nav-pill c4" href="../?tab=tab-hub-us">미국주식·배당</a>
+      <a class="v9-nav-pill c5" href="../?tab=tab-hub-tax">월급·세금</a>
+      <a class="v9-nav-pill c6" href="../?tab=tab-hub-loan">대출·부동산</a>
+      <a class="v9-nav-pill c7" href="../wall-st-chess/">투자 게임</a>
+      <a class="v9-nav-pill c8" href="../?tab=tab-hub-budget">가계·전체</a>
     </nav>
   </header>
+
   <main>
-    <div class="trust">🛡️ <b>100% 브라우저 로컬 계산</b> · 입력값은 외부 서버에 저장되지 않습니다 · 과거 데이터 및 현행 세법 기준 참고용</div>
-    <h1>2026년 나스닥100 200일선 이격도 · 추세 진단기</h1>
-    <p class="lead">나스닥100 지수의 200일 이동평균선 대비 현재 이격도를 확인하고, 과열·눌림목·하락추세 구간을 객관적으로 점검하세요.</p>
-    
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-            <b>나스닥100 200일선 실시간 이격도</b>
-            <span id="maDate" style="font-size:12px;color:var(--muted)">불러오는 중...</span>
-          </div>
-          <div class="res-box" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
-            <div>
-              <div style="font-size:12.5px;color:var(--muted)">200일선 대비 이격도</div>
-              <div class="big" id="maDispVal">--</div>
-            </div>
-            <div id="maDispMsg" style="font-size:14px;font-weight:700">추세 계산 중...</div>
-            <a href="../index.html?tab=tab-chart" style="padding:9px 14px;border-radius:10px;background:var(--accent);color:#0b1120;font-weight:800;text-decoration:none;font-size:13px">일목·매물대 차트 열기 →</a>
-          </div>
-        </div>
-    <aside class="v9-slot1-cta" aria-label="추천 차트 도구 안내">
-      <div>
-        <span class="v9-slot1-badge">글로벌 차트 도구</span>
-        <div class="v9-slot1-title">TradingView 실시간 나스닥100 · 200일선 · 일목균형표</div>
-        <div class="v9-slot1-desc">나스닥100(NDX)·QQQ·미국 개별주의 200일 이동평균선, 매물대, 가격 알림을 PC와 모바일에서 실시간으로 점검해 보세요.</div>
+    <!-- 1. Clear Visible Title & Tool Identity -->
+    <section class="ma-hero">
+      <div class="ma-badge-row">
+        <span class="ma-badge">📈 추세·밸류 · 나스닥100 200일선 실시간 차트</span>
+        <span class="ma-date num" id="maDate">기준일 데이터 불러오는 중...</span>
       </div>
-      <a class="v9-slot1-btn" href="https://kr.tradingview.com/pricing/" target="_blank" rel="noopener sponsored nofollow">TradingView 살펴보기 →</a>
-    </aside>
-    <div class="ad-slot" id="subAdSlot">AD SLOT</div>
-    <article class="card">
-      
-        <h2>200일 이동평균선(200MA)이 기관의 마지노선인 이유</h2>
-        <p>200일 이동평균선은 약 1년(연간 거래일 약 252일 중 핵심 추세) 동안의 평균 매입 단가를 의미합니다. 글로벌 연기금과 퀀트 펀드 다수가 200일선 상향 돌파를 장기 강세장, 하향 이탈을 방어 국면 전환 신호로 활용합니다. 특히 나스닥100(QQQ) 및 레버리지(QLD·TQQQ) 투자에서 200일선은 변동성(MDD)을 통제하는 가장 널리 검증된 기준선입니다.</p>
-        <h2>나스닥100 200일선 이격도 구간별 참고표</h2>
+      <h1>나스닥100 200일선 이격도 차트 · 추세·밸류 진단</h1>
+      <p class="lead">나스닥100(^NDX) 실제 종가와 200일 이동평균선(200MA) 이격도 차트를 바로 확인하고, 선행 PER 밸류에이션 교차 점검과 3가지 대응 시나리오까지 한눈에 판단하세요.</p>
+    </section>
+
+    <!-- 2. 4-KPI Summary Strip -->
+    <section class="kpi-grid" aria-label="핵심 지표 요약">
+      <div class="kpi-card">
+        <div class="kpi-k">나스닥100 종가</div>
+        <div class="kpi-v num" id="kpiClose">--</div>
+        <div class="kpi-sub num" id="kpiChg">전일 대비 --</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-k">200일 이동평균선 (200MA)</div>
+        <div class="kpi-v num" id="kpiMa200" style="color:var(--gold)">--</div>
+        <div class="kpi-sub num" id="kpiMa120">120일선 --</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-k">200일선 대비 이격도</div>
+        <div class="kpi-v num" id="maDispVal" style="color:var(--sky)">--</div>
+        <div class="kpi-sub" id="maDispMsg">구간 판독 중...</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-k">104주 고점 대비 낙폭 · RSI</div>
+        <div class="kpi-v num" id="kpiDd">--</div>
+        <div class="kpi-sub num" id="kpiRsi">RSI(14) -- · 공탐 --</div>
+      </div>
+    </section>
+
+    <!-- 3. Live Dual-Panel Interactive Chart Directly On Page -->
+    <section class="card" aria-label="나스닥100 200일선 이격도 실시간 차트">
+      <div class="card-head">
+        <h2 class="card-title">📊 나스닥100 종가 × 200일선 · 이격도(%) 실시간 차트</h2>
+        <div class="controls">
+          <div class="seg" id="rangeSeg" role="group" aria-label="차트 기간 선택">
+            <button type="button" data-days="126">6M</button>
+            <button type="button" class="on" data-days="252">1Y</button>
+            <button type="button" data-days="756">3Y</button>
+            <button type="button" data-days="1260">5Y</button>
+          </div>
+          <label class="tog-lbl"><input type="checkbox" id="chkMa120" checked /> 120일선</label>
+        </div>
+      </div>
+      <div id="ma200Chart" role="img" aria-label="나스닥100 종가와 200일 이동평균선 및 이격도 추이 차트"></div>
+      <div class="chart-legend-foot">
+        <span>🔵 실선: 나스닥100 종가 · 🟡 점선: 200일선(200MA) · 하단 막대: 200일선 이격도(%) (+15% 과열 / -10% 저점 기준선)</span>
+        <span>차트를 터치·드래그하면 날짜별 종가·200MA·이격도·RSI가 동시 표시됩니다.</span>
+      </div>
+    </section>
+
+    <!-- 4. Today's Clear Verdict (결론) -->
+    <section class="verdict-card" id="verdictBox" aria-label="오늘의 핵심 결론">
+      <span class="verdict-tag">🎯 오늘의 핵심 결론 · 실전 행동 진단</span>
+      <h2 class="verdict-main" id="verdictHeadline">실시간 데이터를 바탕으로 현재 200일선 구간 결론을 산출하고 있습니다...</h2>
+      <ul class="verdict-list" id="verdictBullets">
+        <li>데이터 로딩 완료 시 적립식·거치식·레버리지 투자자별 대응 기준이 자동 표시됩니다.</li>
+      </ul>
+    </section>
+
+    <!-- 5. Valuation Cross-Check (밸류에이션 점검) -->
+    <section class="card" aria-label="나스닥100 밸류에이션 교차 점검">
+      <div class="card-head">
+        <h2 class="card-title">💎 밸류에이션 교차 점검 (200일선 × 선행 PER · ERP)</h2>
+        <span style="font-size:12px;color:var(--muted)" id="valAsOf">FactSet · MacroMicro · FRED 기준</span>
+      </div>
+      <p style="margin:0;font-size:13.5px;color:#CBD5E1;">기술적 추세(200일선)가 흔들릴 때 <b>실적 대비 밸류에이션이 싼지 비싼지</b>를 함께 봐야 단순 조정인지 버블 붕괴인지 구분할 수 있습니다.</p>
+      <div class="val-grid">
+        <div class="val-box">
+          <div class="val-k">나스닥100 선행 PER</div>
+          <div class="val-v num" id="valNdxFpe">--</div>
+          <div class="val-note num" id="valNdxAvg">5년 평균 -- · 10년 평균 --</div>
+          <span class="val-pill ok" id="valNdxPill">점검 중</span>
+        </div>
+        <div class="val-box">
+          <div class="val-k">S&amp;P 500 선행 PER</div>
+          <div class="val-v num" id="valSpxFpe">--</div>
+          <div class="val-note num" id="valSpxAvg">5년 평균 -- · 10년 평균 --</div>
+          <span class="val-pill ok" id="valSpxPill">점검 중</span>
+        </div>
+        <div class="val-box">
+          <div class="val-k">나스닥 ERP (이익수익률-국채10Y)</div>
+          <div class="val-v num" id="valErp">--</div>
+          <div class="val-note num" id="valT10">미 10년물 국채금리 --</div>
+          <span class="val-pill warn" id="valErpPill">금리 부담 체크</span>
+        </div>
+        <div class="val-box">
+          <div class="val-k">버핏지수 · 실러 CAPE</div>
+          <div class="val-v num" id="valBuffett">--</div>
+          <div class="val-note num" id="valCape">실러 CAPE --</div>
+          <span class="val-pill high" id="valMacroPill">장기 밸류 경계</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 3-Scenario Playbook (향후 3가지 대응 시나리오 — 필수!) -->
+    <section class="card" aria-label="향후 3가지 대응 시나리오">
+      <div class="card-head">
+        <h2 class="card-title">🧭 향후 3가지 대응 시나리오 (200일선 기준 실전 플레이북)</h2>
+        <span style="font-size:12px;color:var(--muted)" id="scBasePrice">현재 200일선 기준 자동 산출</span>
+      </div>
+      <div class="sc-grid">
+        <div class="sc-card bull">
+          <div class="sc-head">
+            <span class="sc-name">🟢 시나리오 A · 강세 회복</span>
+            <span class="sc-trig num" id="scBullTrig">이격도 +3% 이상</span>
+          </div>
+          <p class="sc-body">나스닥100이 200일선을 종가 기준으로 3~5거래일 이상 안착·돌파하며 120일선까지 회복하는 흐름입니다. 빅테크 실적 가이던스 상향과 국채금리 안정이 동반될 가능성이 높습니다.</p>
+          <div class="sc-act"><b>대응:</b> 기존 정기 적립식 유지, 유보 현금은 눌림목(이격도 0~+3%) 재확인 시 분할 투입.</div>
+        </div>
+        <div class="sc-card base">
+          <div class="sc-head">
+            <span class="sc-name">🟡 시나리오 B · 200일선 공방(횡보)</span>
+            <span class="sc-trig num" id="scBaseTrig">이격도 -5% ~ +3%</span>
+          </div>
+          <p class="sc-body">200일선을 중심으로 돌파와 이탈을 반복하는 속임수(Whipsaw) 구간입니다. 하루 종가만 보고 전량 매수·매도하면 거래 비용과 손실이 누적되기 가장 쉬운 구간입니다.</p>
+          <div class="sc-act"><b>대응:</b> 레버리지(TQQQ·SOXL) 추격 금지, 주봉 종가 확인 전까지 정액 적립식만 기계적 유지.</div>
+        </div>
+        <div class="sc-card bear">
+          <div class="sc-head">
+            <span class="sc-name">🔴 시나리오 C · 하방 이탈·조정</span>
+            <span class="sc-trig num" id="scBearTrig">이격도 -5% 이하</span>
+          </div>
+          <p class="sc-body">고금리 장기화나 경기 둔화 우려로 200일선 하회가 고착되며 변동성(VIX)이 25 이상으로 뛰는 구간입니다. 단기 고통은 크지만 12~24개월 장기 기대수익률은 역사적으로 높아집니다.</p>
+          <div class="sc-act"><b>대응:</b> 이격도 -10%·-15%·-20% 3~4단계 현금 분할 매수 가동, 레버리지 비중 축소 후 본주(QQQM·VOO) 집중.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Reference Table & Quick Links -->
+    <section class="card" aria-label="200일선 이격도 구간별 참고표 및 연관 도구">
+      <h2 class="card-title" style="margin-bottom:8px;">📋 200일선 이격도 구간별 해석 기준</h2>
+      <div style="overflow-x:auto;">
         <table>
           <thead><tr><th>이격도 구간</th><th>시장 성격</th><th>실전 점검 포인트</th></tr></thead>
           <tbody>
-            <tr><td><b>+15% 이상</b></td><td>단기 과열권</td><td>추격 매수 자제 · 리밸런싱 점검</td></tr>
-            <tr><td><b>0% ~ +15%</b></td><td>안정적 상승 추세</td><td>정기 적립식 유지 · 120일선 지지 체크</td></tr>
-            <tr><td><b>-5% ~ 0%</b></td><td>추세 분기점</td><td>종가 기준 회복 여부 · 거래량 확인</td></tr>
-            <tr><td><b>-5% 이하</b></td><td>하락 추세·침체 경계</td><td>레버리지 비중 축소 · 현금 분할 호흡 길게</td></tr>
+            <tr><td><b>+15% 이상</b></td><td>단기 과열권</td><td>추격 매수 자제 · 일부 리밸런싱 점검</td></tr>
+            <tr><td><b>+3% ~ +15%</b></td><td>안정적 상승 추세</td><td>정기 적립식 유지 · 120일선 지지 체크</td></tr>
+            <tr><td><b>-5% ~ +3%</b></td><td>200일선 공방 (추세 분기점)</td><td>휩소 주의 · 주봉 종가 안착 여부 확인</td></tr>
+            <tr><td><b>-5% ~ -10%</b></td><td>조정 구간</td><td>1차 분할매수 관심 · 밸류에이션(선행 PER) 교차 확인</td></tr>
+            <tr><td><b>-10% 이하</b></td><td>깊은 조정 · 침체 공포</td><td>레버리지 축소 · 장기 분할매수 구간</td></tr>
           </tbody>
         </table>
-        
-    
-      <div class="ib-seo-deep" style="margin-top:26px;padding-top:22px;border-top:1px solid rgba(148,163,184,0.16);line-height:1.78;color:#cbd5e1;font-size:14.5px;">
-        <h2 style="font-size:18px;color:#f8fafc;margin:0 0 12px;">나스닥100 200일 이동평균선(200MA) 이격도 해석 가이드</h2>
-        <p>200일 단순이동평균선(200-Day SMA)은 약 10개월간의 거래일 종가 평균으로, 월가 기관과 시스템 트레이더가 <b>장기 상승장(Bull)과 하락장(Bear)을 가르는 가장 보편적인 추세 분기선</b>으로 활용합니다. 현재 지수가 200일선 대비 얼마나 떨어져 있는지를 백분율로 나타낸 값이 바로 <b>200일선 이격도(%)</b>입니다.</p>
-        <div style="overflow-x:auto;margin:14px 0;">
-          <table style="width:100%;border-collapse:collapse;font-size:13.5px;background:#0b1120;border:1px solid rgba(148,163,184,0.2);">
-            <thead>
-              <tr style="background:#131f35;color:#f8fafc;">
-                <th style="padding:10px;border-bottom:1px solid rgba(148,163,184,0.2);text-align:left;">200MA 이격도 구간</th>
-                <th style="padding:10px;border-bottom:1px solid rgba(148,163,184,0.2);text-align:left;">시장 상태 진단</th>
-                <th style="padding:10px;border-bottom:1px solid rgba(148,163,184,0.2);text-align:left;">역사적 변동성·리스크 특징</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td style="padding:9px 10px;border-bottom:1px solid rgba(148,163,184,0.12);">+15% 이상</td><td style="padding:9px 10px;border-bottom:1px solid rgba(148,163,184,0.12);">단기 과열 경계 구간</td><td style="padding:9px 10px;border-bottom:1px solid rgba(148,163,184,0.12);">평균 회귀(단기 5~10% 숨 고르기) 빈도가 높아지는 구간</td></tr>
-              <tr><td style="padding:9px 10px;border-bottom:1px solid rgba(148,163,184,0.12);">+3% ~ +15%</td><td style="padding:9px 10px;border-bottom:1px solid rgba(148,163,184,0.12);">안정적 상승 추세</td><td style="padding:9px 10px;border-bottom:1px solid rgba(148,163,184,0.12);">장기 우상향 구간에서 가장 오래 머무는 정상 추세 영역</td></tr>
-              <tr><td style="padding:9px 10px;border-bottom:1px solid rgba(148,163,184,0.12);">-3% ~ +3%</td><td style="padding:9px 10px;border-bottom:1px solid rgba(148,163,184,0.12);">200일선 공방(방향성 전환)</td><td style="padding:9px 10px;border-bottom:1px solid rgba(148,163,184,0.12);">지지 시 반등, 종가 이탈 지속 시 변동성 확대(휩소 주의 구간)</td></tr>
-              <tr><td style="padding:9px 10px;">-10% 이하</td><td style="padding:9px 10px;">깊은 조정 · 침체 공포 구간</td><td style="padding:9px 10px;">단기 급락 변동성이 크나 12~24개월 장기 기대수익률은 역사적으로 높은 편</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3 style="font-size:16px;color:#f8fafc;margin:20px 0 8px;">실전 데이터 관찰 사례 3가지</h3>
-        <ul style="padding-left:18px;margin:0 0 14px;display:grid;gap:8px;">
-          <li><b>사례 ① 2022년 금리 인상기 하락장</b>: 나스닥100이 200일선 아래로 내려간 뒤 1년 가까이 하회하며 이격도가 -20% 이하까지 벌어졌습니다. 레버리지(TQQQ 등) 상품은 200일선 하회 구간에서 변동성 끌림(음의 복리)이 극대화되는 패턴이 반복 확인됩니다.</li>
-          <li><b>사례 ② 2023~2024년 AI 강세장</b>: 200일선 돌파 후 조정 때마다 200일선(+0~3%) 부근에서 지지받는 흐름이 이어졌고, +18% 이상 과열 구간에서는 단기 눌림목이 발생했습니다.</li>
-          <li><b>사례 ③ 버퍼(±2~3%) 필터의 역할</b>: 200일선을 정확히 0% 선에서 매매하면 횡보장에서 잦은 가짜 신호(휩소)가 발생합니다. 상단 이격도 데이터에 2~3% 버퍼나 주간 종가 확인 기준을 함께 적용하면 불필요한 신호 빈도를 크게 줄일 수 있습니다.</li>
-        </ul>
-
-        <h3 style="font-size:16px;color:#f8fafc;margin:20px 0 8px;">자주 묻는 질문 (FAQ)</h3>
-        <div style="display:grid;gap:10px;">
-          <div style="padding:12px 14px;background:#0b1120;border-radius:10px;border:1px solid rgba(148,163,184,0.14);">
-            <b style="color:#f8fafc;">Q1. QQQ 200일선과 나스닥100 지수(NDX) 200일선은 같나요?</b>
-            <p style="margin:4px 0 0;">QQQ는 나스닥100 지수를 추종하는 대표 ETF이므로 일간 이격도와 추세 방향은 99.9% 이상 동일합니다. 배당 재투자·운용보수 차이로 소수점 둘째 자리 수준의 미세한 차이만 존재합니다.</p>
-          </div>
-          <div style="padding:12px 14px;background:#0b1120;border-radius:10px;border:1px solid rgba(148,163,184,0.14);">
-            <b style="color:#f8fafc;">Q2. 200일선이 깨지면 무조건 하락장인가요?</b>
-            <p style="margin:4px 0 0;">단 하루 장중 이탈만으로 하락장을 단정할 수는 없습니다. 역사적으로 일시적 이탈 후 5~10거래일 내 복귀한 사례도 많으므로 공포탐욕지수, VIX, 52주 고점 대비 낙폭(MDD)을 함께 교차 확인하는 것이 안전합니다.</p>
-          </div>
-          <div style="padding:12px 14px;background:#0b1120;border-radius:10px;border:1px solid rgba(148,163,184,0.14);">
-            <b style="color:#f8fafc;">Q3. 200일선 데이터는 얼마나 자주 업데이트되나요?</b>
-            <p style="margin:4px 0 0;">미국 정규장 마감 후 자동 파이프라인을 통해 최신 종가와 200일 단순이동평균선, 52주 고점 대비 낙폭이 매일 자동 갱신됩니다.</p>
-          </div>
-          <div style="padding:12px 14px;background:#0b1120;border-radius:10px;border:1px solid rgba(148,163,184,0.14);">
-            <b style="color:#f8fafc;">Q4. 200일선 전략에서 레버리지 ETF(TQQQ)가 자주 언급되는 이유는 무엇인가요?</b>
-            <p style="margin:4px 0 0;">학계(Gayed 등)와 백테스트 연구에서 지수가 200일선 위에 있을 때 평균 변동성이 크게 낮아지고, 아래에 있을 때 변동성이 급증하는 현상이 관찰되었기 때문입니다. 다만 세금·수수료·횡보장 휩소 리스크를 반드시 감안해야 합니다.</p>
-          </div>
-          <div style="padding:12px 14px;background:#0b1120;border-radius:10px;border:1px solid rgba(148,163,184,0.14);">
-            <b style="color:#f8fafc;">Q5. QQQ와 QQQM 중 장기 투자 시 어떤 차이가 있나요?</b>
-            <p style="margin:4px 0 0;">두 ETF 모두 동일한 나스닥100 지수를 추종하지만 보수가 다릅니다(QQQ 0.20% vs QQQM 0.15%). <a href="/etf-compare/qqq-vs-qqqm/" style="color:#38bdf8;text-decoration:underline;">QQQ vs QQQM 전용 비교 페이지</a>에서 10년·20년 보수 차이를 확인해 보세요.</p>
-          </div>
-        </div>
-        <p style="margin:14px 0 0;font-size:12px;color:#94a3b8;">기준일: 2026년 12월 · 데이터 출처: Nasdaq-100(^NDX) 일간 종가 기준 200일 단순이동평균선 산출. 본 자료는 정보 제공 목적이며 특정 종목의 매수·매도 권유가 아닙니다.</p>
       </div>
-
-    </article>
-  
-  <section class="card" aria-label="핵심 시나리오 예시표">
-    <h2 style="margin-top:0">📊 나스닥100 200일 이동평균선 대비 이격도 구간별 역사적 해석 표</h2>
-    <div style="overflow-x:auto">
-      <table>
-        <thead><tr><th>구분 / 조건</th><th>핵심 수치</th><th>해석 및 참고 기준</th></tr></thead>
-        <tbody><tr><td><b>이격도 +15% 이상</b></td><td>장기 평균 대비 과열</td><td>신규 일괄매수 보류, 분할 접근 권장</td></tr>
-<tr><td><b>이격도 0% ~ +15%</b></td><td>건강한 상승 추세</td><td>정기 적립식 유지</td></tr>
-<tr><td><b>이격도 -5% ~ 0%</b></td><td>200일선 지지 테스트</td><td>1차 분할매수 관심 구간</td></tr>
-<tr><td><b>이격도 -5% 이하</b></td><td>장기 추세 하회(침체·충격)</td><td>매수 보류 조건 확인 후 단계별 분할 대응</td></tr></tbody>
-      </table>
-    </div>
-    <p style="font-size:12px;color:#94a3b8;margin-bottom:0">기준일: 2026-12-20 · 위 표는 이해를 돕기 위한 정적 예시 데이터이며 실제 세액·수익률은 환율·거래 수수료·개별 소득 요건에 따라 달라질 수 있습니다.</p>
-  </section>
-  <section class="card" aria-label="관련 해설 및 도구">
-    <h2 style="margin-top:0">🔗 함께 확인하면 좋은 해설 · 도구</h2>
-    <p style="margin:0 0 12px">
-      <a href="https://blog.naver.com/PostSearchList.naver?blogId=investingbaby&SearchText=200일선&utm_source=investingbaby_site&utm_medium=tool_result&utm_campaign=nasdaq-200ma" target="_blank" rel="noopener"
-         onclick="if(window.ibTrack)ibTrack('blog_click',{tool:'nasdaq-200ma'});"
-         style="display:inline-block;padding:10px 14px;border-radius:10px;background:#0284c7;color:#fff;text-decoration:none;font-weight:700;font-size:13.5px">나스닥 200일선 지지 테스트 · 주간 전략 글 보기 →</a>
-    </p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:13px">
-      <a href="../fear-greed/" style="padding:6px 12px;border:1px solid #33486b;border-radius:8px;color:#38bdf8;text-decoration:none">→ 공포탐욕지수</a>
-      <a href="../etf-compare/" style="padding:6px 12px;border:1px solid #33486b;border-radius:8px;color:#38bdf8;text-decoration:none">→ 나스닥 ETF 비교</a>
-      <a href="../isa-pension/" style="padding:6px 12px;border:1px solid #33486b;border-radius:8px;color:#38bdf8;text-decoration:none">→ ISA·연금 비교</a>
-      <a href="../about/" style="padding:6px 12px;border:1px solid #33486b;border-radius:8px;color:#94a3b8;text-decoration:none">운영자 · 데이터 출처</a>
-    </div>
-  </section>
-  <script>
-  document.addEventListener('DOMContentLoaded', function() {
-    document.querySelectorAll('input, select').forEach(function(el) {
-      el.addEventListener('change', function() {
-        if (window.ibTrack) ibTrack('calc_submit', { tool: 'nasdaq-200ma' });
-      });
-    });
-  });
-  </script>
-<div class="card"><h2>200일 이동평균선 이격도 해석 기준</h2><p>이격도는 <code>(현재 종가 ÷ 200일 단순이동평균 - 1) × 100</code>으로 계산합니다. 역사적으로 +15% 이상 구간은 단기 과열 리스크가 커지고, 0% 하회 구간은 변동성 확대와 분할 매수 기회가 교차하는 영역으로 관찰됩니다.</p></div>
-
-<section class="v9-faq-card">
-      <h2>나스닥100 200일 이동평균선(200MA) 전략 원리와 실전 주의사항</h2>
-      <p><b>200일 이동평균선</b>은 글로벌 기관투자자와 퀀트 전략에서 장기 상승장(Bull)과 하락장(Bear)을 구분하는 가장 대표적인 기준선입니다. 나스닥100 지수가 200일선 위에 머물 때는 장기 상승 추세가 유효한 구간으로 보며, 200일선 대비 이격도가 +20% 이상 과도하게 벌어지면 단기 과열을 경계합니다. 반대로 지수가 200일선 아래로 이탈할 때는 변동성이 확대되므로 무리한 레버리지 추격 매수를 피하고, 104주 고점 대비 낙폭(-10%, -15%, -20%)에 맞춘 단계별 분할 매수 전략이 리스크 관리에 효과적입니다.</p>
-      <div class="v9-faq-item">
-        <div class="v9-faq-q">Q1. 200일선을 하루만 이탈해도 바로 매도해야 하나요?</div>
-        <p class="v9-faq-a">단기 휩소(속임수 이탈)가 빈번하므로 일간 1회 이탈만으로 전량 매매하면 잦은 손실이 발생합니다. 실전에서는 200일선 대비 ±2~3% 버퍼 밴드를 두거나, 주봉 종가 또는 월말 종가 기준으로 추세 전환을 확인하는 필터를 함께 사용합니다.</p>
-      </div>
-      <div class="v9-faq-item">
-        <div class="v9-faq-q">Q2. 200일선 전략은 레버리지 ETF(TQQQ)에도 적용되나요?</div>
-        <p class="v9-faq-a">3배 레버리지 ETF는 하락장에서 음의 복리(변동성 끌림)가 크게 작용하므로 200일선 하회 구간에서 방어 효과가 두드러집니다. 다만 신호 전환이 잦은 횡보장에서는 세금(양도세 22%)과 슬리피지 비용이 누적될 수 있으므로 반드시 백테스트로 본인 성향을 확인해야 합니다.</p>
-      </div>
-      <div class="v9-faq-item">
-        <div class="v9-faq-q">Q3. 120일선과 200일선을 같이 보는 이유는 무엇인가요?</div>
-        <p class="v9-faq-a">120일선(약 6개월)은 중기 경기·실적 사이클을, 200일선(약 10개월)은 장기 추세를 반영합니다. 두 선이 정배열(120MA &gt; 200MA)일 때의 눌림목과 역배열 구간의 반등은 리스크 성격이 완전히 다릅니다.</p>
-      </div>
-      <div class="v9-faq-item">
-        <div class="v9-faq-q">Q4. 적립식 투자자도 200일선 이격도를 활용할 수 있나요?</div>
-        <p class="v9-faq-a">네. 매월 정액을 꾸준히 매수하되, 이격도가 +15% 이상 과열일 때는 현금을 일부 유보하고 200일선 부근이나 하회 구간(-5%~-15%)에서 유보 현금을 추가 투입하는 '가변 적립식'으로 응용하면 평단가 개선에 도움이 됩니다.</p>
+      <div class="rel-row">
+        <a class="rel-btn primary" href="../momentum-ma-backtest/">📉 하락장 대피(이동평균선 매매) 백테스터 →</a>
+        <a class="rel-btn" href="../fear-greed/">🌡️ 오늘의 공포탐욕지수 →</a>
+        <a class="rel-btn" href="../dip-buying-backtest/">⚖️ 폭락장 물타기 vs 적립식 비교 →</a>
+        <a class="rel-btn" href="../index.html?tab=tab-chart">📈 홈 5년 기술적 차트 →</a>
       </div>
     </section>
-<section class="v9-rel-sec" aria-label="연관 금융 계산기">
-      <h2>함께 쓰면 좋은 무료 미국주식 계산기</h2>
-      <div class="v9-rel-grid"><a class="v9-rel-card" href="../capital-gains-tax/"><div class="v9-rel-t">미국주식 양도소득세 계산기</div><div class="v9-rel-d">250만 원 공제 · 22% 세율 · 손익통산 절세액</div></a><a class="v9-rel-card" href="../dividend-calc/"><div class="v9-rel-t">미국주식 월배당 계산기</div><div class="v9-rel-d">15% 원천징수 · 세후 월 현금흐름 · 금융소득종합과세</div></a><a class="v9-rel-card" href="../isa-pension/"><div class="v9-rel-t">ISA · 연금저축 절세 비교</div><div class="v9-rel-d">직투 vs 중개형 ISA vs 연금저축 3계좌 실수령 비교</div></a><a class="v9-rel-card" href="../etf-compare/"><div class="v9-rel-t">미국 ETF 보수·수익 비교</div><div class="v9-rel-d">QQQ vs QQQM vs 국내 상장 나스닥100 장기 복리</div></a><a class="v9-rel-card" href="../fear-greed/"><div class="v9-rel-t">미국 증시 공포·탐욕 지수</div><div class="v9-rel-d">CNN 7대 심리 지표 해석 및 역발상 분할매수 구간</div></a><a class="v9-rel-card" href="../index.html"><div class="v9-rel-t">오늘의 미국 증시 온도계</div><div class="v9-rel-d">3대 게이지 · 일봉 캔들 · 8단계 매수전략 대시보드</div></a></div>
-    </section>
+  </main>
 
-<!-- IB_EDITORIAL_GUIDE_FAQ_START -->
-<section class="ib-editorial-guide" style="margin:24px auto;max-width:1040px;padding:22px 20px;border-radius:16px;background:rgba(15,23,42,0.72);border:1px solid rgba(148,163,184,0.2);"><div style="font-size:11.5px;font-weight:700;color:#38bdf8;letter-spacing:0.04em;margin-bottom:6px;">2026 공식 기준 · 오리지널 해설 가이드</div><h2 style="margin:0 0 14px;font-size:19px;font-weight:800;color:#f8fafc;line-height:1.4;">나스닥100 200일 이동평균선 이격도 실전 해설</h2><p style="margin:0 0 12px;color:#cbd5e1;font-size:14px;line-height:1.8;">200일 이동평균선(200MA)은 약 10개월간의 거래일 종가를 평균 낸 지표로, 미국 증시 기관 투자자와 장기 투자자들이 상승 추세와 하락 추세를 가르는 대표 기준선으로 가장 널리 참고합니다. 200일선 이격도는 현재 나스닥100 지수가 200일 이동평균선보다 몇 퍼센트 위에 있는지(또는 아래에 있는지)를 수치로 나타낸 것입니다.</p>
-<p style="margin:0 0 12px;color:#cbd5e1;font-size:14px;line-height:1.8;">이격도가 0%보다 크게 높아지면(예: +15% 이상) 단기적으로 추세가 강하지만 평균 회귀에 따른 숨 고르기 변동성이 커질 수 있는 구간으로 해석합니다. 반대로 지수가 200일선 부근(0% 전후)이나 그 아래(마이너스 이격도)로 내려오면 시장 심리가 위축되고 변동성이 확대되는 경우가 많습니다. 장기 적립식 투자자 입장에서는 이격도를 '매수·매도 타이밍을 맞히는 마법 지표'로 쓰기보다, 현재 시장이 장기 평균 대비 과열 상태인지 침체 상태인지를 객관화해 현금 비중과 분할매수 속도를 조절하는 기준표로 활용하는 것이 현실적입니다.</p>
-<p style="margin:0 0 12px;color:#cbd5e1;font-size:14px;line-height:1.8;">특히 200일선 이탈 구간에서는 단기 반등과 재하락이 반복되는 '속임수 구간(whipsaw)'이 자주 나타나므로, 하루 종가만으로 전량 매매 결정을 내리기보다 주봉 추세, VIX 변동성, 거시경제 일정(FOMC·CPI)을 함께 점검해야 합니다. 본 페이지의 이격도 시뮬레이터와 하단 나스닥100 과거 백테스트 도구를 함께 활용하면, 과거 조정 구간에서 분할 대응했을 때의 위험·수익 특성을 숫자로 비교해 볼 수 있습니다.</p><h3 style="margin:18px 0 10px;font-size:16px;font-weight:800;color:#f8fafc;">자주 묻는 질문 (FAQ)</h3><details style="background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.18);border-radius:10px;padding:12px 14px;margin-bottom:8px;"><summary style="cursor:pointer;font-weight:700;color:#f1f5f9;font-size:14px;line-height:1.5;">Q1. 200일 이동평균선 이격도는 어떻게 계산하나요?</summary><div style="margin-top:8px;color:#cbd5e1;font-size:13.5px;line-height:1.7;">(현재 지수 - 200일 이동평균선) ÷ 200일 이동평균선 × 100 공식으로 계산합니다. 0%이면 현재 지수가 200일선과 정확히 일치한다는 뜻입니다.</div></details>
-<details style="background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.18);border-radius:10px;padding:12px 14px;margin-bottom:8px;"><summary style="cursor:pointer;font-weight:700;color:#f1f5f9;font-size:14px;line-height:1.5;">Q2. 나스닥이 200일선 아래로 내려오면 무조건 매수 기회인가요?</summary><div style="margin-top:8px;color:#cbd5e1;font-size:13.5px;line-height:1.7;">아닙니다. 200일선 하향 돌파는 장기 약세장의 시작일 수도 있고 단기 과매도 구간일 수도 있습니다. 단일 지표로 단정하지 말고 분할매수 계획과 본인 감내 가능한 최대낙폭(MDD)을 함께 고려해야 합니다.</div></details>
-<details style="background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.18);border-radius:10px;padding:12px 14px;margin-bottom:8px;"><summary style="cursor:pointer;font-weight:700;color:#f1f5f9;font-size:14px;line-height:1.5;">Q3. QQQ와 나스닥100 지수의 200일선 이격도는 비슷한가요?</summary><div style="margin-top:8px;color:#cbd5e1;font-size:13.5px;line-height:1.7;">QQQ는 나스닥100 지수를 추종하는 ETF이므로 배당·보수 미세 차이를 제외하면 200일선 대비 이격도 흐름은 거의 동일하게 움직입니다.</div></details></section>
-<!-- IB_EDITORIAL_GUIDE_FAQ_END -->
+  <footer>
+    <p>※ 공식 출처: Nasdaq-100(^NDX) 일간 종가(Yahoo Finance), FactSet·MacroMicro 선행 PER, FRED 국채금리. 본 페이지는 정보 제공 목적이며 특정 종목의 매수·매도 권유가 아닙니다.</p>
+    <p><a href="../index.html">← 전체 대시보드</a> · <a href="../calculators/">전체 시뮬레이터 허브</a> · <a href="https://blog.naver.com/investingbaby" target="_blank" rel="noopener">재테크베이비 네이버 블로그</a> · <a href="https://www.youtube.com/@Invest_ing_Baby" target="_blank" rel="noopener">유튜브</a></p>
+  </footer>
 
-<!-- WO-GROW-04 INTERNAL CROSSLINKS (NO UTM) -->
-<section class="ib-crosslink-box" aria-label="함께 확인하면 좋은 도구">
-  <h2 class="ib-crosslink-hdr">함께 확인하면 좋은 도구</h2>
-  <div class="ib-crosslink-grid">
-    <a class="ib-crosslink-card" href="/ticker/qqq/"><span class="ib-crosslink-tag">티커</span><span class="ib-crosslink-ttl">QQQ 나스닥100 대표 ETF 상세 →</span><span class="ib-crosslink-sub">지표·보수·배당 상세 페이지</span></a>
-    <a class="ib-crosslink-card" href="/ticker/tqqq/"><span class="ib-crosslink-tag">티커</span><span class="ib-crosslink-ttl">TQQQ 3배 레버리지 ETF 상세 →</span><span class="ib-crosslink-sub">변동성·괴리 리스크 점검</span></a>
-  </div>
-</section>
-</main>
-  
-<section class="ib-nl-slot" id="toolNewsletterSlot" style="margin:24px 0;padding:20px 22px;background:#0d121a;border:1px solid #1e293b;border-radius:14px;">
-  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
-    <div style="flex:1 1 280px;">
-      <div style="font-size:12px;font-weight:700;color:#38bdf8;margin-bottom:4px;">📩 무료 주간 리포트 · 월요일 07:30</div>
-      <div style="font-size:16px;font-weight:800;color:#f1f5f9;">월요일 아침 미국증시 온도계 레터</div>
-      <div style="font-size:13px;color:#94a3b8;margin-top:4px;line-height:1.5;">공포탐욕지수·200일선 이격도·주요 세법 변경점을 1분 요약으로 받아보세요.</div>
-    </div>
-    <form class="ib-nl-form" style="display:flex;gap:8px;flex:1 1 260px;max-width:400px;" onsubmit="return window.ibSubmitNl(event, this)">
-      <input type="email" name="email" required placeholder="이메일 주소 입력 (예: you@email.com)" style="flex:1;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid #334155;background:#070a0f;color:#f1f5f9;font-size:13.5px;" />
-      <button type="submit" style="padding:10px 16px;border-radius:10px;border:0;background:#38bdf8;color:#070a0f;font-weight:800;font-size:13.5px;cursor:pointer;white-space:nowrap;">무료 신청</button>
-    </form>
-  </div>
-  <div class="ib-nl-msg" style="font-size:12px;color:#94a3b8;margin-top:8px;"></div>
-</section>
-<script>
-window.ibSubmitNl = window.ibSubmitNl || function(e, form) {
-  e.preventDefault();
-  var msg = form.parentNode.parentNode.querySelector('.ib-nl-msg');
-  var cfg = window.IB_MONETIZE && window.IB_MONETIZE.newsletter;
-  if (cfg && cfg.formAction) {
-    form.action = cfg.formAction;
-    form.method = 'POST';
-    form.target = '_blank';
-    form.submit();
-    if (window.ibTrack) window.ibTrack('newsletter_submit', { page: location.pathname });
-    if (msg) msg.textContent = '구독 확인 창이 열렸습니다. 이메일 인증을 완료해 주세요.';
-  } else {
-    if (msg) msg.textContent = '뉴스레터 정식 오픈 준비 중입니다. 오픈 즉시 네이버 블로그(@investingbaby)와 유튜브(@Invest_ing_Baby)에서 안내해 드립니다.';
-  }
-  return false;
-};
-</script>
-
-<section class="ib-source-box" style="margin:20px 0;padding:16px 20px;background:#0b111c;border:1px solid #1e293b;border-radius:12px;font-size:12.5px;color:#94a3b8;line-height:1.6;">
-  <strong style="color:#cbd5e1;">공식 출처 및 기준일</strong> · Nasdaq-100 Index(^NDX) 일봉 종가, Yahoo Finance 공식 시장 데이터, 52주 전고점 대비 낙폭(Drawdown) 산식 (기준일: 2026년 12월)<br />
-  본 계산기는 일반 정보 제공을 목적으로 하며, 개별 세무·투자 자문이 아닙니다. 실제 신고·투자 전 국세청 홈택스 및 금융기관 최신 공시를 확인하세요.
-</section>
-
-<footer>
-    <p>※ 본 페이지는 공개 데이터와 공식에 기반한 정보 제공 목적이며 투자 권유가 아닙니다. 최종 투자·세무 판단은 본인 책임입니다.</p>
-    <p><a href="../index.html">← 전체 대시보드</a> · <a href="../privacy.html">개인정보처리방침·면책고지</a> · <a href="https://blog.naver.com/investingbaby" target="_blank" rel="noopener">재테크베이비 네이버 블로그</a></p>
-  <p style="margin-top:8px;">공식 채널: <a href="https://blog.naver.com/investingbaby" target="_blank" rel="noopener">네이버 블로그</a> · <a href="https://www.youtube.com/@Invest_ing_Baby" target="_blank" rel="noopener">유튜브</a> · <a href="https://clip.naver.com/@investingbaby" target="_blank" rel="noopener">네이버 클립</a> · <a href="https://x.com/investingbaby" target="_blank" rel="noopener">X(트위터)</a> · <a href="../about/">운영자 소개</a> · <a href="../privacy.html">개인정보처리방침</a></p>
-</footer>
   <script>
-  (() => {
-    if (window.IB_MONETIZE?.adsense?.enabled) {
-      const s = document.getElementById('subAdSlot'); if (s) s.style.display = 'flex';
+  (function () {
+    var allSeries = [];
+    var chartInst = null;
+    var activeDays = 252;
+    var showMa120 = true;
+
+    function fmtNum(v, digits) {
+      if (!Number.isFinite(v)) return '--';
+      return v.toLocaleString('ko-KR', { minimumFractionDigits: digits, maximumFractionDigits: digits });
     }
-    
-        fetch('../data/market_data.json?t=' + Date.now(), { cache: 'no-store' }).then(r => {
-          if (!r.ok) throw new Error('HTTP ' + r.status);
-          return r.json();
-        }).then(d => {
-          const L = (d && d.latest) ? d.latest : null;
-          const disp = (L && L.disp200 !== null && L.disp200 !== undefined && L.disp200 !== '') ? Number(L.disp200) : NaN;
-          const cls = (L && L.close !== null && L.close !== undefined && L.close !== '') ? Number(L.close) : NaN;
-          if (!Number.isFinite(disp)) throw new Error('missing disp200');
-          const dt = (d.meta && d.meta.latest_date) ? String(d.meta.latest_date) : '';
-          const diffDays = dt ? Math.floor((Date.now() - Date.parse(dt)) / 86400000) : 0;
-          const staleTag = diffDays >= 5 ? ' (지연 데이터 주의)' : '';
-          document.getElementById('maDate').textContent = '기준일: ' + (dt || '미확인') + staleTag + (Number.isFinite(cls) && cls > 0 ? ' · 종가 ' + cls.toLocaleString() : '');
-          document.getElementById('maDispVal').textContent = (disp > 0 ? '+' : '') + disp.toFixed(2) + '%';
-          document.getElementById('maDispMsg').textContent = disp < -5 ? '200일선 하향 이탈 (방어·분할 구간)' : disp < 0 ? '200일선 부근 시험대' : disp < 12 ? '건강한 상승 추세 유지' : '장기 평균 대비 과열 구간';
-        }).catch(() => {
-          document.getElementById('maDate').textContent = '데이터 일시 불러오기 실패';
-          document.getElementById('maDispVal').textContent = '미확인';
-          document.getElementById('maDispMsg').textContent = '실시간 200일선 데이터를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.';
-        });
-  })();
-  </script>
 
-  <script>
-  (function(){
-    document.querySelectorAll('.v9-nav-item.has-dd').forEach(function(item){
-      var link = item.querySelector('.v9-nav-pill');
-      if (!link) return;
-      link.addEventListener('click', function(e){
-        if (window.innerWidth <= 980 && !item.classList.contains('open')) {
-          e.preventDefault();
-          document.querySelectorAll('.v9-nav-item.open').forEach(function(el){ el.classList.remove('open'); });
-          item.classList.add('open');
+    function renderChart() {
+      var dom = document.getElementById('ma200Chart');
+      if (!dom || !allSeries.length || typeof echarts === 'undefined') return;
+      if (!chartInst) {
+        chartInst = echarts.init(dom, null, { renderer: 'canvas' });
+        window.addEventListener('resize', function () { if (chartInst) chartInst.resize(); });
+      }
+      var slice = allSeries.slice(-activeDays);
+      var dates = slice.map(function (r) { return r.d; });
+      var closes = slice.map(function (r) { return r.c; });
+      var ma200s = slice.map(function (r) { return r.m200; });
+      var ma120s = slice.map(function (r) { return r.m120; });
+      var disps = slice.map(function (r) { return r.d200; });
+
+      var seriesList = [
+        {
+          name: '나스닥100 종가',
+          type: 'line',
+          xAxisIndex: 0,
+          yAxisIndex: 0,
+          data: closes,
+          showSymbol: false,
+          lineStyle: { color: '#5FA8D3', width: 2.2 },
+          areaStyle: { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: 'rgba(95,168,211,0.22)' }, { offset: 1, color: 'rgba(95,168,211,0.01)' }]) }
+        },
+        {
+          name: '200일선 (200MA)',
+          type: 'line',
+          xAxisIndex: 0,
+          yAxisIndex: 0,
+          data: ma200s,
+          showSymbol: false,
+          lineStyle: { color: '#D4A04A', width: 2, type: 'dashed' }
+        }
+      ];
+      if (showMa120) {
+        seriesList.push({
+          name: '120일선 (120MA)',
+          type: 'line',
+          xAxisIndex: 0,
+          yAxisIndex: 0,
+          data: ma120s,
+          showSymbol: false,
+          lineStyle: { color: '#9D7CD8', width: 1.4, opacity: 0.85 }
+        });
+      }
+      seriesList.push({
+        name: '200일선 이격도(%)',
+        type: 'bar',
+        xAxisIndex: 1,
+        yAxisIndex: 1,
+        data: disps.map(function (v) {
+          var col = v >= 15 ? '#D46A7E' : v >= 0 ? '#5FA8D3' : v <= -10 ? '#45B08C' : '#D4A04A';
+          return { value: v, itemStyle: { color: col, opacity: 0.85 } };
+        }),
+        markLine: {
+          silent: true,
+          symbol: 'none',
+          label: { color: '#94A3B8', fontSize: 10, position: 'insideEndTop' },
+          data: [
+            { yAxis: 15, lineStyle: { color: '#D46A7E', type: 'dashed', width: 1 }, label: { formatter: '+15% 과열' } },
+            { yAxis: 0, lineStyle: { color: '#64748B', type: 'solid', width: 1 }, label: { formatter: '0% 기준' } },
+            { yAxis: -10, lineStyle: { color: '#45B08C', type: 'dashed', width: 1 }, label: { formatter: '-10% 저점' } }
+          ]
         }
       });
-    });
-    document.addEventListener('click', function(e){
-      if (!e.target.closest('.v9-nav-item')) {
-        document.querySelectorAll('.v9-nav-item.open').forEach(function(el){ el.classList.remove('open'); });
+
+      chartInst.setOption({
+        backgroundColor: 'transparent',
+        animationDuration: 350,
+        tooltip: {
+          trigger: 'axis',
+          axisPointer: { type: 'cross', link: [{ xAxisIndex: 'all' }] },
+          backgroundColor: 'rgba(15,23,42,0.95)',
+          borderColor: '#33455E',
+          textStyle: { color: '#F1F5F9', fontSize: 12.5 },
+          formatter: function (params) {
+            if (!params || !params.length) return '';
+            var idx = params[0].dataIndex;
+            var row = slice[idx];
+            if (!row) return '';
+            var dCol = row.d200 >= 0 ? '#5FA8D3' : '#D4A04A';
+            return (
+              '<div style="font-weight:800;margin-bottom:4px;">' + row.d + '</div>' +
+              '<div>종가: <b>' + fmtNum(row.c, 2) + '</b></div>' +
+              '<div>200일선: <b style="color:#D4A04A">' + fmtNum(row.m200, 2) + '</b></div>' +
+              '<div>200MA 이격도: <b style="color:' + dCol + '">' + (row.d200 > 0 ? '+' : '') + fmtNum(row.d200, 2) + '%</b></div>' +
+              (Number.isFinite(row.rsi) ? '<div>RSI(14): <b>' + fmtNum(row.rsi, 1) + '</b>' + (Number.isFinite(row.fg) ? ' · 공탐: <b>' + fmtNum(row.fg, 1) + '</b>' : '') + '</div>' : '')
+            );
+          }
+        },
+        axisPointer: { link: [{ xAxisIndex: 'all' }] },
+        grid: [
+          { left: 56, right: 16, top: 18, height: '56%' },
+          { left: 56, right: 16, top: '70%', height: '22%' }
+        ],
+        xAxis: [
+          { type: 'category', gridIndex: 0, data: dates, axisLine: { lineStyle: { color: '#233044' } }, axisLabel: { show: false } },
+          { type: 'category', gridIndex: 1, data: dates, axisLine: { lineStyle: { color: '#233044' } }, axisLabel: { color: '#94A3B8', fontSize: 11 } }
+        ],
+        yAxis: [
+          { type: 'value', gridIndex: 0, scale: true, splitLine: { lineStyle: { color: '#1E293B' } }, axisLabel: { color: '#94A3B8', fontSize: 11 } },
+          { type: 'value', gridIndex: 1, splitLine: { lineStyle: { color: '#1E293B' } }, axisLabel: { color: '#94A3B8', fontSize: 11, formatter: '{value}%' } }
+        ],
+        series: seriesList
+      }, true);
+    }
+
+    function populateAll(d) {
+      var L = d.latest || {};
+      var V = d.valuation || {};
+      allSeries = Array.isArray(d.series) ? d.series.filter(function (r) { return r && r.d && Number.isFinite(r.c) && Number.isFinite(r.m200); }) : [];
+
+      var dt = (d.meta && d.meta.latest_date) || L.date || '--';
+      var cls = Number(L.close);
+      var ma200 = Number(L.ma200);
+      var ma120 = Number(L.ma120);
+      var disp = Number(L.disp200);
+      var chg = Number(L.change_pct);
+      var dd = Number(L.dd104);
+      var rsi = Number(L.rsi);
+      var fg = Number(L.fg);
+
+      document.getElementById('maDate').textContent = '기준일: ' + dt + ' 미국장 종가';
+      document.getElementById('kpiClose').textContent = fmtNum(cls, 2);
+      document.getElementById('kpiChg').textContent = '전일 대비 ' + (chg > 0 ? '+' : '') + fmtNum(chg, 2) + '%';
+      document.getElementById('kpiMa200').textContent = fmtNum(ma200, 2);
+      document.getElementById('kpiMa120').textContent = '120일선 ' + fmtNum(ma120, 2);
+
+      var dispEl = document.getElementById('maDispVal');
+      dispEl.textContent = (disp > 0 ? '+' : '') + fmtNum(disp, 2) + '%';
+      dispEl.style.color = disp >= 15 ? '#D46A7E' : disp >= 0 ? '#45B08C' : disp <= -5 ? '#D48655' : '#D4A04A';
+      var zoneMsg = disp >= 15 ? '단기 과열 경계 구간' : disp >= 3 ? '안정적 상승 추세' : disp >= -5 ? '200일선 공방 · 추세 시험대' : '200일선 하향 이탈 (방어·분할 구간)';
+      document.getElementById('maDispMsg').textContent = zoneMsg;
+
+      document.getElementById('kpiDd').textContent = (dd > 0 ? '+' : '') + fmtNum(dd, 2) + '%';
+      document.getElementById('kpiRsi').textContent = 'RSI(14) ' + fmtNum(rsi, 1) + ' · 공탐 ' + fmtNum(fg, 1);
+
+      // Verdict (결론)
+      var headline = '';
+      var bullets = [];
+      if (disp >= 15) {
+        headline = '현재 나스닥100은 200일선 대비 +' + fmtNum(disp, 2) + '% 과열 구간 — 추격 매수보다 현금 비중 점검이 우선입니다.';
+        bullets = [
+          '적립식 투자자: 정액 적립만 유지하고 추가 목돈 투입은 숨 고르기(이격도 +5% 이하)까지 대기하세요.',
+          '레버리지 보유자: 단기 변동성 확대 가능성에 대비해 목표 비중 초과분을 일부 리밸런싱하는 구간입니다.',
+          '밸류에이션: 선행 PER(' + fmtNum(Number(V.fpe_forward), 1) + '배)과 국채 10년물(' + fmtNum(Number(L.t10), 2) + '%) 부담을 함께 체크하세요.'
+        ];
+      } else if (disp >= 3) {
+        headline = '현재 나스닥100은 200일선 위(+' + fmtNum(disp, 2) + '%) 건강한 상승 추세 — 정기 적립식을 흔들림 없이 유지할 구간입니다.';
+        bullets = [
+          '적립식 투자자: 장기 우상향 추세가 유효하므로 매월 정액 적립을 그대로 이어가세요.',
+          '거치식 대기자: 추격 몰빵보다 120일선·200일선 눌림목 구간에서 2~3회 분할 진입이 유리합니다.',
+          '리스크 점검: 공포탐욕지수(' + fmtNum(fg, 1) + ')와 104주 고점 대비 낙폭(' + fmtNum(dd, 1) + '%)을 함께 모니터링하세요.'
+        ];
+      } else if (disp >= -5) {
+        headline = '현재 나스닥100은 200일선 부근(' + (disp > 0 ? '+' : '') + fmtNum(disp, 2) + '%) 추세 시험대 — 몰빵·투매 모두 피하고 분할 대응할 시점입니다.';
+        bullets = [
+          '적립식 투자자: 200일선 공방 구간은 평단가를 낮추는 자연스러운 조정입니다. 정기 적립을 중단하지 마세요.',
+          '거치식·현금 대기자: 주봉 종가 안착 여부를 보며 1차 분할(20~30%)만 진입하고, -10% 이하 대비 현금을 남겨두세요.',
+          '레버리지(TQQQ·SOXL) 주의: 200일선 전후 횡보장은 휩소(음의 복리)가 가장 심한 구간이므로 본주(QQQM·VOO) 비중을 우선하세요.'
+        ];
+      } else {
+        headline = '현재 나스닥100은 200일선 하향 이탈(' + fmtNum(disp, 2) + '%) — 단기 변동성 방어와 장기 분할매수를 병행할 구간입니다.';
+        bullets = [
+          '적립식 투자자: 공포가 커질수록 장기 기대수익률은 높아집니다. 감내 가능한 범위에서 적립을 유지하세요.',
+          '거치식 대기자: 바닥을 한 번에 맞히려 하지 말고 이격도 -10%·-15%·-20% 단위로 기계적 분할 투입하세요.',
+          '레버리지 주의: 200일선 아래에서는 변동성 끌림이 급증하므로 레버리지 신규 추격을 자제하세요.'
+        ];
       }
+      document.getElementById('verdictHeadline').textContent = headline;
+      document.getElementById('verdictBullets').innerHTML = bullets.map(function (b) { return '<li>' + b + '</li>'; }).join('');
+
+      // Valuation Cross-Check
+      var ndxFpe = Number(V.fpe_forward);
+      var ndx5y = Number(V.ndx_fpe_5y_avg);
+      var ndx10y = Number(V.ndx_fpe_10y_avg);
+      var spxFpe = Number(V.spx_fpe_forward);
+      var spx5y = Number(V.spx_fpe_5y_avg);
+      var spx10y = Number(V.spx_fpe_10y_avg);
+      var erp = Number(V.ndx_erp_pct);
+      var t10 = Number(V.erp_t10_basis_pct || L.t10);
+      var buffett = Number(V.buffett_indicator_pct);
+      var cape = Number(V.shiller_cape);
+
+      document.getElementById('valNdxFpe').textContent = fmtNum(ndxFpe, 2) + '배';
+      document.getElementById('valNdxAvg').textContent = '5년 평균 ' + fmtNum(ndx5y, 1) + '배 · 10년 ' + fmtNum(ndx10y, 1) + '배';
+      var ndxPill = document.getElementById('valNdxPill');
+      if (ndxFpe <= ndx5y) { ndxPill.className = 'val-pill ok'; ndxPill.textContent = '5년 평균 대비 적정·할인'; }
+      else { ndxPill.className = 'val-pill warn'; ndxPill.textContent = '5년 평균 대비 할증'; }
+
+      document.getElementById('valSpxFpe').textContent = fmtNum(spxFpe, 1) + '배';
+      document.getElementById('valSpxAvg').textContent = '5년 평균 ' + fmtNum(spx5y, 1) + '배 · 10년 ' + fmtNum(spx10y, 1) + '배';
+      var spxPill = document.getElementById('valSpxPill');
+      if (spxFpe <= spx10y) { spxPill.className = 'val-pill ok'; spxPill.textContent = '10년 평균 이하 (밸류 여유)'; }
+      else { spxPill.className = 'val-pill warn'; spxPill.textContent = '장기 평균 상회'; }
+
+      document.getElementById('valErp').textContent = (erp > 0 ? '+' : '') + fmtNum(erp, 2) + '%p';
+      document.getElementById('valT10').textContent = '미 10년물 국채금리 ' + fmtNum(t10, 2) + '% 기준';
+      var erpPill = document.getElementById('valErpPill');
+      if (erp < 0) { erpPill.className = 'val-pill high'; erpPill.textContent = '음수 ERP · 고금리 부담'; }
+      else { erpPill.className = 'val-pill ok'; erpPill.textContent = '양수 ERP · 주식 매력 우위'; }
+
+      document.getElementById('valBuffett').textContent = fmtNum(buffett, 1) + '%';
+      document.getElementById('valCape').textContent = '실러 CAPE ' + fmtNum(cape, 2) + '배 (장기평균 17.8)';
+
+      // Scenario Price Triggers (based on live ma200)
+      if (Number.isFinite(ma200) && ma200 > 0) {
+        document.getElementById('scBasePrice').textContent = '현재 200일선 ' + fmtNum(ma200, 0) + 'pt 기준 자동 산출';
+        document.getElementById('scBullTrig').textContent = fmtNum(ma200 * 1.03, 0) + 'pt 이상 (+3%↑)';
+        document.getElementById('scBaseTrig').textContent = fmtNum(ma200 * 0.95, 0) + '~' + fmtNum(ma200 * 1.03, 0) + 'pt';
+        document.getElementById('scBearTrig').textContent = fmtNum(ma200 * 0.95, 0) + 'pt 이하 (-5%↓)';
+      }
+
+      renderChart();
+    }
+
+    document.getElementById('rangeSeg').addEventListener('click', function (e) {
+      var btn = e.target.closest('button[data-days]');
+      if (!btn) return;
+      activeDays = Number(btn.getAttribute('data-days')) || 252;
+      var btns = document.querySelectorAll('#rangeSeg button');
+      for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('on', btns[i] === btn);
+      renderChart();
     });
+    document.getElementById('chkMa120').addEventListener('change', function (e) {
+      showMa120 = !!e.target.checked;
+      renderChart();
+    });
+
+    fetch('../data/market_data.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(populateAll)
+      .catch(function () {
+        document.getElementById('maDate').textContent = '데이터 일시 불러오기 실패 (새로고침 필요)';
+      });
   })();
   </script>
-
 </body>
 </html>
