@@ -3252,3 +3252,587 @@ window.ibTrack = function(eventName, params) {
     else injectSim10UI();
   } catch(_e) {}
 })();
+
+
+/* ============================================================================
+ * IB_HOME_GAUGE_OVERLAY_PATCH_261223
+ * 1) 3대 게이지 아크 색상에 맞춰 숫자·배지 색상 100% 동기화 (#gFg, #gDd, #gTemp)
+ * 2) 104주 낙폭 게이지 눈금 -35% ~ +35% 대칭 스케일 전환 (-35% / 0% / +35%)
+ * 3) 미국 증시 종합 온도 단위 °C 적용 + VIX/풋콜 '(역방향)/(역)' 문구 제거
+ * 4) '지금 사도 될까? 오버레이 차트(#v10SignalCard)'를 3대 게이지 바로 아래로 이동
+ * 5) 오버레이 차트에서 종합온도 <= 25°C 구간에 'BUY' 배지 마커 표시
+ * ========================================================================== */
+(function () {
+  'use strict';
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+  if (window.__IB_HOME_GAUGE_OVERLAY_PATCH_261223__) return;
+  window.__IB_HOME_GAUGE_OVERLAY_PATCH_261223__ = true;
+
+  var isHomePath = function () {
+    var p = (window.location && window.location.pathname) || '/';
+    return p === '/' || p === '/index.html' || p.endsWith('/index.html') || !!document.querySelector('.v9-gauges-3');
+  };
+
+  function hexToRgba(hex, alpha) {
+    var h = String(hex || '#60a5fa').replace('#', '');
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    var r = parseInt(h.slice(0, 2), 16) || 96;
+    var g = parseInt(h.slice(2, 4), 16) || 165;
+    var b = parseInt(h.slice(4, 6), 16) || 250;
+    return 'rgba(' + r + ',' + g + ',' + b + ',' + alpha + ')';
+  }
+
+  function applyColorToReadout(valId, lblId, color) {
+    var valEl = document.getElementById(valId);
+    if (valEl) {
+      valEl.style.setProperty('color', color, 'important');
+    }
+    var lblEl = document.getElementById(lblId);
+    if (lblEl) {
+      lblEl.style.setProperty('color', color, 'important');
+      lblEl.style.setProperty('border-color', hexToRgba(color, 0.42), 'important');
+      lblEl.style.setProperty('background-color', hexToRgba(color, 0.14), 'important');
+    }
+  }
+
+  function buildTicks() {
+    var out = [];
+    for (var i = 0; i <= 20; i++) {
+      var a = Math.PI * (1 - i / 20);
+      var major = i % 5 === 0;
+      var r1 = major ? 72 : 76, r2 = 82;
+      var x1 = (130 + r1 * Math.cos(a)).toFixed(1), y1 = (116 - r1 * Math.sin(a)).toFixed(1);
+      var x2 = (130 + r2 * Math.cos(a)).toFixed(1), y2 = (116 - r2 * Math.sin(a)).toFixed(1);
+      out.push('<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="rgba(148,163,184,0.45)" stroke-width="' + (major ? '1.6' : '1') + '" opacity="' + (major ? '0.8' : '0.35') + '"/>');
+    }
+    return out.join('');
+  }
+
+  // Exact 5-segment ratio breakpoints matching the 5 SVG arcs (0-25%, 25-45%, 45-55%, 55-75%, 75-100%)
+  function fgZoneByRatio(v) {
+    if (v < 25) return { label: '극공포', en: 'EXTREME FEAR', color: '#3b82f6' };
+    if (v < 45) return { label: '공포', en: 'FEAR', color: '#60a5fa' };
+    if (v < 55) return { label: '중립', en: 'NEUTRAL', color: '#94a3b8' };
+    if (v < 75) return { label: '탐욕', en: 'GREED', color: '#f59e0b' };
+    return { label: '극탐욕', en: 'EXTREME GREED', color: '#ef4444' };
+  }
+
+  // Symmetric -35% ~ +35% scale: ratio = (clamp(v, -35, 35) + 35) / 70
+  // Breakpoints: ratio 0.25 -> -17.5%, 0.45 -> -3.5%, 0.55 -> +3.5%, 0.75 -> +17.5%
+  function ddZoneByRatio(v) {
+    var clamped = Math.max(-35, Math.min(35, v));
+    var ratio = (clamped + 35) / 70;
+    if (ratio < 0.25) return { color: '#3b82f6', label: '침체 구간', ratio: ratio };
+    if (ratio < 0.45) return { color: '#60a5fa', label: '조정·눌림 구간', ratio: ratio };
+    if (ratio < 0.55) return { color: '#10b981', label: '전고점 부근', ratio: ratio };
+    if (ratio < 0.75) return { color: '#f59e0b', label: '상승 돌파 구간', ratio: ratio };
+    return { color: '#ef4444', label: '강세 과열 구간', ratio: ratio };
+  }
+
+  function renderGaugeSvg(arcs, labels, deg, needleColor) {
+    var isLight = document.documentElement.getAttribute('data-theme') === 'light' || document.documentElement.classList.contains('light');
+    var hubFill = isLight ? '#ffffff' : '#0e1526';
+    return (
+      '<svg viewBox="0 0 260 134" aria-hidden="true">' +
+        '<g>' + buildTicks() + '</g>' +
+        '<path d="M 38 116 A 92 92 0 0 1 65 51" fill="none" stroke="' + arcs[0] + '" stroke-width="10"/>' +
+        '<path d="M 68 48 A 92 92 0 0 1 116 25" fill="none" stroke="' + arcs[1] + '" stroke-width="10"/>' +
+        '<path d="M 120 24.5 A 92 92 0 0 1 140 24.5" fill="none" stroke="' + arcs[2] + '" stroke-width="10"/>' +
+        '<path d="M 144 25 A 92 92 0 0 1 192 48" fill="none" stroke="' + arcs[3] + '" stroke-width="10"/>' +
+        '<path d="M 195 51 A 92 92 0 0 1 222 116" fill="none" stroke="' + arcs[4] + '" stroke-width="10"/>' +
+        '<text x="20" y="128" fill="#64748b" font-size="10" font-weight="700" text-anchor="middle">' + labels[0] + '</text>' +
+        '<text x="130" y="11" fill="#64748b" font-size="10" font-weight="700" text-anchor="middle">' + labels[1] + '</text>' +
+        '<text x="240" y="128" fill="#64748b" font-size="10" font-weight="700" text-anchor="middle">' + labels[2] + '</text>' +
+        '<g transform="rotate(' + deg + ' 130 116)">' +
+          '<polygon points="127,116 130,36 133,116" fill="' + needleColor + '"/>' +
+          '<circle cx="130" cy="116" r="7" fill="' + hubFill + '" stroke="' + needleColor + '" stroke-width="3"/>' +
+        '</g>' +
+      '</svg>'
+    );
+  }
+
+  function patchedRenderFgRadarD1(L) {
+    if (!L) return;
+    var host = document.getElementById('gFg');
+    if (!host) return;
+    var raw = Number(L.fg);
+    var v = Number.isFinite(raw) ? Math.max(0, Math.min(100, raw)) : 50;
+    var z = fgZoneByRatio(v);
+    var deg = (-90 + (v / 100) * 180).toFixed(1);
+    host.innerHTML = renderGaugeSvg(['#3b82f6', '#60a5fa', '#94a3b8', '#f59e0b', '#ef4444'], ['0', '50', '100'], deg, z.color);
+
+    applyColorToReadout('gFgVal', 'gFgLbl', z.color);
+
+    var prev = Number(L.fg_prev);
+    var diff = Number.isFinite(Number(L.fg_diff)) ? Number(L.fg_diff) : (Number.isFinite(prev) ? +(v - prev).toFixed(1) : NaN);
+    var chEl = document.getElementById('gFgD1Chg');
+    var subEl = document.getElementById('gFgD1Sub');
+    if (chEl) {
+      if (Number.isFinite(diff)) {
+        var pctStr = (Number.isFinite(prev) && prev > 0) ? (' (' + (diff >= 0 ? '+' : '') + ((diff / prev) * 100).toFixed(1) + '%)') : '';
+        chEl.textContent = (diff >= 0 ? '+' : '') + diff.toFixed(1) + pctStr;
+        chEl.style.color = diff >= 0 ? '#10b981' : '#f87171';
+      } else {
+        chEl.textContent = '-';
+      }
+    }
+    if (subEl) {
+      if (Number.isFinite(prev) && Number.isFinite(diff)) {
+        subEl.textContent = '전일(' + Math.round(prev) + ') 대비 ' + (diff >= 0 ? '+' : '') + diff.toFixed(1) + 'p';
+      } else {
+        subEl.textContent = z.label + ' (' + z.en + ')';
+      }
+    }
+
+    var chipsEl = document.getElementById('gFgChips');
+    if (chipsEl) {
+      var rows = [
+        ['전일 (1D)', L.fg_prev],
+        ['1주 전 (1W)', L.fg_1w],
+        ['1달 전 (1M)', L.fg_1m],
+        ['1년 전 (1Y)', L.fg_1y]
+      ];
+      chipsEl.innerHTML = '<table class="ib-fg-d1-tbl"><tbody>' + rows.map(function (r) {
+        var b = Number(r[1]);
+        if (!Number.isFinite(b)) return '<tr><td>' + r[0] + '</td><td>-</td><td style="color:#64748b">-</td></tr>';
+        var d = +(v - b).toFixed(1);
+        var col = d >= 0 ? '#10b981' : '#f87171';
+        var arrow = d >= 0 ? '▲ +' : '▼ ';
+        return '<tr><td>' + r[0] + '</td><td>' + Math.round(b) + '</td><td style="color:' + col + '">' + arrow + d.toFixed(1) + '</td></tr>';
+      }).join('') + '</tbody></table>';
+    }
+  }
+
+  function patchedRenderDdRadarD1(D) {
+    if (!D) return;
+    var host = document.getElementById('gDd');
+    if (!host) return;
+    var P = D.peak_info || {};
+    var L = D.latest || {};
+    var raw = Number(P.drawdown_104w_pct);
+    var v = Number.isFinite(raw) ? raw : 0;
+    var z = ddZoneByRatio(v);
+    var deg = (-90 + z.ratio * 180).toFixed(1);
+
+    host.innerHTML = renderGaugeSvg(['#3b82f6', '#60a5fa', '#10b981', '#f59e0b', '#ef4444'], ['-35%', '0%', '+35%'], deg, z.color);
+
+    var valEl = document.getElementById('gDdVal');
+    if (valEl) {
+      valEl.textContent = Number.isFinite(raw) ? ((raw > 0 ? '+' : '') + raw.toFixed(2) + '%') : '-';
+    }
+    applyColorToReadout('gDdVal', 'gDdLbl', z.color);
+
+    // Update card footer caption from (0% ~ -35% 하락 전용) to (-35% ~ +35%)
+    var ddCard = host.closest ? host.closest('.v9-card, .ib-fg-d1-card, section, article, div.card') : null;
+    if (!ddCard && host.parentElement) ddCard = host.parentElement.parentElement;
+    if (ddCard) {
+      var walkers = ddCard.querySelectorAll('div, p, span, small, footer');
+      for (var w = 0; w < walkers.length; w++) {
+        var t = walkers[w].textContent || '';
+        if (walkers[w].children.length === 0 && t.indexOf('0% ~ -35%') !== -1) {
+          walkers[w].textContent = '최근 104주(2년) 기준 (-35% ~ +35%)';
+        }
+      }
+    }
+
+    var chEl = document.getElementById('gDdD1Chg');
+    var dd1w = Number(L.dd_1w);
+    if (chEl) {
+      if (Number.isFinite(dd1w)) {
+        chEl.textContent = (dd1w >= 0 ? '+' : '') + dd1w.toFixed(2) + '%p';
+        chEl.style.color = dd1w >= 0 ? '#10b981' : '#f87171';
+      } else {
+        chEl.textContent = '-';
+      }
+    }
+    var subEl = document.getElementById('gDdD1Sub');
+    var hiVal = Number(P.high_104w);
+    if (subEl) {
+      subEl.textContent = Number.isFinite(hiVal)
+        ? ('최고가 ' + Math.round(hiVal).toLocaleString() + ' 대비')
+        : z.label;
+    }
+    var chipsEl = document.getElementById('gDdChips');
+    if (chipsEl) {
+      var chg1m = Number(L.chg_1m);
+      var rows = [
+        ['104주 최고가', Number.isFinite(hiVal) ? Math.round(hiVal).toLocaleString() : '-', z.label, z.color],
+        ['고점 기록일', P.high_104w_date || '-', '2년 기준', '#94a3b8'],
+        ['1주 낙폭 변화', Number.isFinite(dd1w) ? ((dd1w >= 0 ? '+' : '') + dd1w.toFixed(2) + '%p') : '-', Number.isFinite(dd1w) ? (dd1w >= 0 ? '▲ 회복' : '▼ 확대') : '-', Number.isFinite(dd1w) ? (dd1w >= 0 ? '#10b981' : '#f87171') : '#64748b'],
+        ['1달 지수 변화', Number.isFinite(chg1m) ? ((chg1m >= 0 ? '+' : '') + chg1m.toFixed(2) + '%') : '-', Number.isFinite(chg1m) ? (chg1m >= 0 ? '▲ 상승' : '▼ 하락') : '-', Number.isFinite(chg1m) ? (chg1m >= 0 ? '#10b981' : '#f87171') : '#64748b']
+      ];
+      chipsEl.innerHTML = '<table class="ib-fg-d1-tbl"><tbody>' + rows.map(function (r) {
+        return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td style="color:' + r[3] + '">' + r[2] + '</td></tr>';
+      }).join('') + '</tbody></table>';
+    }
+  }
+
+  function patchedRenderTempRadarD1(D) {
+    if (!D) return;
+    var host = document.getElementById('gTemp');
+    if (!host) return;
+    var T = D.temperature || D.temperature_v10 || D.v10_temperature || {};
+    var L = D.latest || {};
+    var raw = Number(T.score);
+    var v = Number.isFinite(raw) ? Math.max(0, Math.min(100, raw)) : 50;
+    var z = fgZoneByRatio(v);
+    var deg = (-90 + (v / 100) * 180).toFixed(1);
+
+    host.innerHTML = renderGaugeSvg(['#3b82f6', '#60a5fa', '#94a3b8', '#f59e0b', '#ef4444'], ['0', '50', '100'], deg, z.color);
+
+    var closeDate = (D.meta && D.meta.latest_date) || L.date || '-';
+    var dEl = document.getElementById('gTempD1Date');
+    if (dEl) {
+      dEl.textContent = closeDate;
+      dEl.style.color = '#94a3b8';
+    }
+    var valEl = document.getElementById('gTempVal');
+    if (valEl) {
+      valEl.textContent = Number.isFinite(raw) ? (raw.toFixed(1) + '°C') : '-';
+    }
+    var lblEl = document.getElementById('gTempLbl');
+    if (lblEl) {
+      lblEl.textContent = T.label || z.label;
+    }
+    applyColorToReadout('gTempVal', 'gTempLbl', z.color);
+
+    var subEl = document.getElementById('gTempD1Sub');
+    if (subEl) {
+      subEl.textContent = closeDate + ' 종가 기준';
+    }
+    var descEl = document.getElementById('gTempDesc');
+    if (descEl) descEl.style.display = 'none';
+
+    var chipsEl = document.getElementById('gTempChips');
+    var comp = T.components || {};
+    if (chipsEl) {
+      var rows = [
+        ['RSI(14)', comp.rsi],
+        ['200일 이격도', comp.disp200],
+        ['공포탐욕지수', comp.fg],
+        ['VIX', comp.vix],
+        ['풋/콜 비율', comp.pcr]
+      ];
+      chipsEl.innerHTML = '<table class="ib-fg-d1-tbl"><tbody>' + rows.map(function (r) {
+        var c = r[1];
+        if (!c || !Number.isFinite(Number(c.heat))) return '<tr><td>' + r[0] + '</td><td>-</td><td style="color:#64748b">-</td></tr>';
+        var h = Math.round(Number(c.heat));
+        var col = h <= 35 ? '#60a5fa' : (h >= 65 ? '#f59e0b' : '#94a3b8');
+        var st = h <= 35 ? '냉각' : (h >= 65 ? '과열' : '중립');
+        return '<tr><td>' + r[0] + '</td><td>' + h + '°C</td><td style="color:' + col + '">' + st + '</td></tr>';
+      }).join('') + '</tbody></table>';
+    }
+  }
+
+  function cleanTempTextAndUnits() {
+    var valEl = document.getElementById('gTempVal');
+    if (valEl && valEl.textContent && valEl.textContent.indexOf('점') !== -1) {
+      valEl.textContent = valEl.textContent.replace(/점/g, '°C');
+    }
+    var chipsEl = document.getElementById('gTempChips');
+    if (chipsEl) {
+      var tds = chipsEl.querySelectorAll('td');
+      for (var i = 0; i < tds.length; i++) {
+        var txt = tds[i].textContent || '';
+        if (txt.indexOf('(역방향)') !== -1 || txt.indexOf('(역)') !== -1) {
+          tds[i].textContent = txt.replace(/\s*\(역방향\)/g, '').replace(/\s*\(역\)/g, '');
+        }
+        if (/^\d+(\.\d+)?점$/.test(txt.trim())) {
+          tds[i].textContent = txt.replace(/점/g, '°C');
+        }
+      }
+    }
+  }
+
+  // Move #v10SignalCard directly underneath .v9-gauges-3
+  function moveSignalCardBelowGauges() {
+    var gauges = document.querySelector('.v9-gauges-3');
+    var sigCard = document.getElementById('v10SignalCard');
+    if (!gauges || !sigCard) return false;
+    if (gauges.nextElementSibling !== sigCard) {
+      gauges.insertAdjacentElement('afterend', sigCard);
+      sigCard.style.marginTop = '16px';
+      sigCard.style.marginBottom = '18px';
+      var chartEl = document.getElementById('v10SignalOverlayChart');
+      if (chartEl && typeof window.echarts !== 'undefined') {
+        var ins = window.echarts.getInstanceByDom(chartEl);
+        if (ins) {
+          setTimeout(function () { try { ins.resize(); } catch (_e) {} }, 60);
+        }
+      }
+    }
+    return true;
+  }
+
+  // Compute 252D rolling percentile helper (matches live_index.html)
+  function calcPctSeries(arr, invert) {
+    var out = new Array(arr.length);
+    for (var i = 0; i < arr.length; i++) {
+      var cur = arr[i];
+      if (cur == null || !isFinite(Number(cur))) { out[i] = null; continue; }
+      var cNum = Number(cur);
+      var s = Math.max(0, i - 251);
+      var cnt = 0, le = 0;
+      for (var j = s; j <= i; j++) {
+        var v = arr[j];
+        if (v != null && isFinite(Number(v))) {
+          cnt++;
+          if (Number(v) <= cNum) le++;
+        }
+      }
+      if (cnt < 10) { out[i] = null; continue; }
+      var pct = (le / cnt) * 100;
+      out[i] = invert ? (100 - pct) : pct;
+    }
+    return out;
+  }
+
+  function buildTempMapFromData(D) {
+    var map = {};
+    var ndxAll = (D && Array.isArray(D.series)) ? D.series : [];
+    if (!ndxAll.length) return map;
+    var rsiP = calcPctSeries(ndxAll.map(function (r) { return r.rsi; }), false);
+    var d200P = calcPctSeries(ndxAll.map(function (r) { return r.d200; }), false);
+    var fgP = calcPctSeries(ndxAll.map(function (r) { return r.fg; }), false);
+    var vixP = calcPctSeries(ndxAll.map(function (r) { return r.vix; }), true);
+    var pcrP = calcPctSeries(ndxAll.map(function (r) { return r.pcr; }), true);
+    for (var i = 0; i < ndxAll.length; i++) {
+      var parts = [rsiP[i], d200P[i], fgP[i], vixP[i], pcrP[i]].filter(function (v) { return v != null; });
+      if (parts.length) {
+        var sum = 0;
+        for (var k = 0; k < parts.length; k++) sum += parts[k];
+        map[ndxAll[i].d] = Number((sum / parts.length).toFixed(1));
+      }
+    }
+    return map;
+  }
+
+  // Enhance overlay chart: add BUY badge markers whenever 종합온도 <= 25°C + °C unit sync
+  function enhanceOverlayChart() {
+    var el = document.getElementById('v10SignalOverlayChart');
+    if (!el || typeof window.echarts === 'undefined') return;
+    var ins = window.echarts.getInstanceByDom(el);
+    if (!ins) return;
+
+    // 1) Update #sigMetricPills: 종합온도 점 -> °C
+    var mp = document.getElementById('sigMetricPills');
+    if (mp && mp.innerHTML && mp.innerHTML.indexOf('점') !== -1) {
+      mp.innerHTML = mp.innerHTML.replace(/(\d+(?:\.\d+)?)점/g, '$1°C');
+    }
+
+    // 2) Update legend footer to mention BUY <= 25°C
+    var sigCard = document.getElementById('v10SignalCard');
+    if (sigCard) {
+      var footNodes = sigCard.querySelectorAll('.v10-sig-foot, .v10-sig-legend, small, div');
+      for (var f = 0; f < footNodes.length; f++) {
+        var fn = footNodes[f];
+        if (fn.innerHTML && fn.innerHTML.indexOf('공포탐욕 ≤ 25') !== -1 && fn.innerHTML.indexOf('종합온도 ≤ 25°C') === -1 && fn.children.length <= 4) {
+          fn.innerHTML = fn.innerHTML.replace(
+            '차트를 터치·드래그하면 해당일 3대 지표 동시 표시',
+            '<span style="color:#10b981;font-weight:800;">BUY 배지: 종합온도 ≤ 25°C</span> · 차트를 터치·드래그하면 해당일 3대 지표 동시 표시'
+          );
+          break;
+        }
+      }
+    }
+
+    var opt = ins.getOption();
+    if (!opt || !opt.xAxis || !opt.xAxis[0] || !Array.isArray(opt.xAxis[0].data) || !opt.series || !opt.series.length) return;
+
+    var dates = opt.xAxis[0].data;
+    var priceSeries = opt.series[0];
+    var prices = Array.isArray(priceSeries.data) ? priceSeries.data : [];
+    if (!dates.length || !prices.length) return;
+
+    // Get temps from existing '종합온도(0~100)' series or compute from window.__ibLastData
+    var temps = null;
+    for (var s = 0; s < opt.series.length; s++) {
+      if (opt.series[s].name && opt.series[s].name.indexOf('종합온도') !== -1 && Array.isArray(opt.series[s].data)) {
+        temps = opt.series[s].data;
+        break;
+      }
+    }
+    if (!temps) {
+      var D = window.__ibLastData || (window.state && window.state.data);
+      var tMap = buildTempMapFromData(D);
+      temps = dates.map(function (d) { return tMap[d] != null ? tMap[d] : null; });
+    }
+
+    // Build BUY markers for every contiguous/clustered stretch where temp <= 25°C
+    // Pick the lowest-price day in each cluster (spaced >= minGap) so labels never collide
+    var isMob = window.innerWidth <= 768;
+    var minGap = isMob ? Math.max(22, Math.round(dates.length / 8)) : Math.max(15, Math.round(dates.length / 13));
+    var clusters = [];
+    var curCluster = null;
+    for (var i = 0; i < dates.length; i++) {
+      var tv = temps[i];
+      var pv = Number(prices[i]);
+      if (tv != null && Number(tv) <= 25 && isFinite(pv)) {
+        if (!curCluster || (i - curCluster.endIdx) > 8) {
+          curCluster = { startIdx: i, endIdx: i, bestIdx: i, minPrice: pv, bestTemp: Number(tv) };
+          clusters.push(curCluster);
+        } else {
+          curCluster.endIdx = i;
+          if (pv < curCluster.minPrice) {
+            curCluster.minPrice = pv;
+            curCluster.bestIdx = i;
+            curCluster.bestTemp = Number(tv);
+          }
+        }
+      }
+    }
+
+    var buyTempPts = [];
+    var lastPlaced = -999;
+    for (var c = 0; c < clusters.length; c++) {
+      var idx = clusters[c].bestIdx;
+      if ((idx - lastPlaced) >= minGap) {
+        buyTempPts.push({
+          value: [dates[idx], Number(prices[idx])],
+          temp: clusters[c].bestTemp
+        });
+        lastPlaced = idx;
+      }
+    }
+
+    // Replace or append '종합온도 BUY (≤25°C)' series
+    var newSeries = opt.series.filter(function (sr) {
+      return sr.name !== '종합온도 BUY (≤25°C)';
+    });
+
+    if (buyTempPts.length) {
+      newSeries.push({
+        name: '종합온도 BUY (≤25°C)',
+        type: 'scatter',
+        xAxisIndex: 0,
+        yAxisIndex: 0,
+        data: buyTempPts,
+        symbol: 'circle',
+        symbolSize: isMob ? 7 : 8,
+        itemStyle: {
+          color: '#10b981',
+          borderColor: '#ecfdf5',
+          borderWidth: 1.5,
+          shadowBlur: 6,
+          shadowColor: 'rgba(16,185,129,0.55)'
+        },
+        label: {
+          show: true,
+          formatter: 'BUY',
+          position: 'top',
+          distance: 6,
+          backgroundColor: '#10b981',
+          color: '#042f2e',
+          fontWeight: 900,
+          fontSize: isMob ? 9 : 10,
+          fontFamily: 'Pretendard, -apple-system, sans-serif',
+          padding: [2, 6],
+          borderRadius: 4,
+          borderColor: '#6ee7b7',
+          borderWidth: 1
+        },
+        z: 12
+      });
+    }
+
+    // Patch tooltip formatter so 종합온도 shows °C and [BUY] tag when <= 25°C
+    var origTooltip = (opt.tooltip && opt.tooltip[0]) ? opt.tooltip[0] : (opt.tooltip || {});
+    var origFmt = origTooltip.formatter;
+    if (typeof origFmt === 'function' && !origFmt.__ibTempBuyWrapped) {
+      var wrappedFmt = function (params) {
+        var html = origFmt.call(this, params);
+        if (typeof html === 'string') {
+          html = html.replace(/(\d+(?:\.\d+)?)점/g, '$1°C');
+          if (params && params.length && params[0].dataIndex != null) {
+            var tv = temps[params[0].dataIndex];
+            if (tv != null && Number(tv) <= 25 && html.indexOf('BUY') === -1) {
+              html = html.replace('종합온도:', '<b style="color:#10b981">[BUY]</b> 종합온도:');
+            }
+          }
+        }
+        return html;
+      };
+      wrappedFmt.__ibTempBuyWrapped = true;
+      ins.setOption({ series: newSeries, tooltip: { formatter: wrappedFmt } }, false);
+    } else {
+      ins.setOption({ series: newSeries }, false);
+    }
+  }
+
+  function installOverrides() {
+    if (!isHomePath()) return;
+    moveSignalCardBelowGauges();
+
+    window.renderFgRadarD1 = patchedRenderFgRadarD1;
+    window.renderDdRadarD1 = patchedRenderDdRadarD1;
+    window.renderTempRadarD1 = patchedRenderTempRadarD1;
+
+    if (typeof window.renderV10SignalOverlay === 'function' && !window.renderV10SignalOverlay.__ibBuyPatched) {
+      var origOverlay = window.renderV10SignalOverlay;
+      var wrappedOverlay = function () {
+        var res = origOverlay.apply(this, arguments);
+        try { enhanceOverlayChart(); } catch (_e) {}
+        return res;
+      };
+      wrappedOverlay.__ibBuyPatched = true;
+      window.renderV10SignalOverlay = wrappedOverlay;
+    }
+
+    try {
+      var D = window.__ibLastData || (window.state && window.state.data);
+      if (D) {
+        if (D.latest) patchedRenderFgRadarD1(D.latest);
+        patchedRenderDdRadarD1(D);
+        patchedRenderTempRadarD1(D);
+      }
+      cleanTempTextAndUnits();
+      enhanceOverlayChart();
+    } catch (_e) {}
+  }
+
+  // Guard #gTempVal against late timers (e.g., ibTempVerdictScript 1200ms) reverting °C -> 점
+  function watchTempVal() {
+    var valEl = document.getElementById('gTempVal');
+    if (!valEl || valEl.__ibTempWatched || typeof MutationObserver === 'undefined') return;
+    valEl.__ibTempWatched = true;
+    var obs = new MutationObserver(function () {
+      if (valEl.textContent && valEl.textContent.indexOf('점') !== -1) {
+        valEl.textContent = valEl.textContent.replace(/점/g, '°C');
+        var num = parseFloat(valEl.textContent);
+        if (Number.isFinite(num)) {
+          applyColorToReadout('gTempVal', 'gTempLbl', fgZoneByRatio(num).color);
+        }
+      }
+    });
+    obs.observe(valEl, { childList: true, characterData: true, subtree: true });
+  }
+
+  function bindUiRehooks() {
+    var ids = ['sigIdx', 'sigRange', 'sigToggles', 'btnTheme'];
+    ids.forEach(function (id) {
+      var node = document.getElementById(id);
+      if (!node || node.__ibPatchBound) return;
+      node.__ibPatchBound = true;
+      node.addEventListener('click', function () {
+        setTimeout(installOverrides, 80);
+        setTimeout(enhanceOverlayChart, 220);
+      });
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    moveSignalCardBelowGauges();
+    watchTempVal();
+    bindUiRehooks();
+    setTimeout(installOverrides, 120);
+  });
+
+  window.addEventListener('load', function () {
+    moveSignalCardBelowGauges();
+    watchTempVal();
+    bindUiRehooks();
+    [80, 350, 1000, 1450, 2200].forEach(function (ms) {
+      setTimeout(installOverrides, ms);
+    });
+  });
+})();
