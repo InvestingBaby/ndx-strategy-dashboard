@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>워너뮤직그룹 (WMG) 주가·배당·적립식·양도세 계산기 | 재테크베이비</title>
+  <meta name="description" content="글로벌 음반·음원 IP 기업 워너뮤직그룹(NASDAQ: WMG) 2026-12-22 기준 주가·배당률 스냅샷과 장기 적립식 투자 예상 평가자산·양도세를 계산합니다." />
+  <link rel="canonical" href="https://investingbaby.com/ticker/wmg/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="워너뮤직그룹 (WMG) 시세·배당·양도세 계산기 | 재테크베이비" />
+  <meta property="og:description" content="워너뮤직그룹(WMG) 기준일 종가·배당률과 함께 적립식 투자 예상 평가자산·양도세를 계산합니다." />
+  <meta property="og:image" content="https://investingbaby.com/assets/brand-mark.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LLL58NH3H5"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-LLL58NH3H5',{anonymize_ip:true});</script>
+  <style>
+:root{--bg:#070a0f;--panel:#0e1522;--panel2:#131c2e;--line:rgba(148,163,184,0.18);--txt:#f8fafc;--sub:#94a3b8;--acc:#38bdf8;--ok:#34d399;--warn:#f59e0b;--bad:#f43f5e;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR",sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--acc);text-decoration:none}
+.ib-hdr{position:sticky;top:0;z-index:20;background:rgba(7,10,15,0.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ib-brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;color:var(--txt);white-space:nowrap}
+.ib-brand img{width:24px;height:24px;border-radius:6px}
+.ib-nav{display:flex;gap:8px;overflow-x:auto;align-items:center}
+.ib-nav a{font-size:12.5px;font-weight:700;color:#cbd5e1;padding:6px 10px;border-radius:8px;border:1px solid var(--line);white-space:nowrap}
+.wrap{max-width:960px;margin:0 auto;padding:18px 16px 48px}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--ok);background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);border-radius:999px;padding:4px 10px;margin-bottom:8px}
+h1{margin:0 0 6px;font-size:clamp(22px,4.5vw,30px);line-height:1.25}
+.lead{margin:0 0 14px;color:var(--sub);font-size:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.card h2{margin:0 0 10px;font-size:16px}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:12px}
+.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:12px}
+.kl{font-size:12px;color:var(--sub);margin-bottom:4px}
+.kv{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.ks{font-size:12px;color:#cbd5e1;margin-top:3px}
+.inp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:12px}
+.fld label{display:block;font-size:12px;color:#cbd5e1;margin-bottom:5px;font-weight:700}
+.fld input{width:100%;min-height:44px;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:#070a0f;color:#fff;font-size:16px;font-weight:700}
+.cta-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.cta-btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:10px;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.4);color:#e0f2fe;font-size:13px;font-weight:800;min-height:44px}
+.ib-basis-line{margin-top:10px;font-size:12px;color:var(--sub)}
+.ib-basis{margin-top:6px;font-size:12px;color:var(--sub)}
+.ib-basis summary{cursor:pointer;color:var(--acc);font-weight:700;list-style:none}
+.ib-basis summary::-webkit-details-marker{display:none}
+.ib-basis-body{margin-top:6px;padding:10px 12px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;color:#cbd5e1}
+.ib-faq-item{border:1px solid rgba(148,163,184,0.22);border-radius:10px;background:rgba(15,23,42,0.55);margin-bottom:8px;overflow:hidden}
+.ib-faq-item summary{cursor:pointer;list-style:none;padding:12px 14px;min-height:44px;display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:700}
+.ib-faq-item summary::-webkit-details-marker{display:none}
+.ib-faq-ans{padding:10px 14px 13px;font-size:13.5px;color:#cbd5e1;border-top:1px solid rgba(148,163,184,0.12)}
+.disclaimer{margin-top:16px;font-size:12px;color:var(--sub);text-align:center}
+</style>
+  <script src="../../monetize_config.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://investingbaby.com/"},{"@type":"ListItem","position":2,"name":"계산기 허브","item":"https://investingbaby.com/calculators/"},{"@type":"ListItem","position":3,"name":"WMG (워너뮤직그룹)","item":"https://investingbaby.com/ticker/wmg/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"워너뮤직그룹(WMG)은 배당을 지급하나요?","acceptedAnswer":{"@type":"Answer","text":"워너뮤직그룹(Warner Music Group Corp., NASDAQ: WMG)은 분기 배당을 지급하며 2026-12-22 기준 연 배당수익률은 약 2.38%입니다(미국 배당소득세 15% 원천징수)."}},{"@type":"Question","name":"워너뮤직그룹(WMG) 매도 차익의 해외주식 양도세 기준은 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"매년 1월 1일~12월 31일 결제일(미국 T+1) 기준 전체 해외주식 실현손익을 합산해 250만 원 공제 초과분에 22%가 과세됩니다."}}]}]}</script>
+</head>
+<body>
+  <header class="ib-hdr">
+    <a class="ib-brand" href="../../"><img src="https://investingbaby.com/assets/brand-mark.png" alt="재테크베이비" /><span>재테크베이비</span></a>
+    <nav class="ib-nav" aria-label="주요 메뉴">
+      <a href="../../">시장 온도</a>
+      <a href="../../calculators/">전체 계산기</a>
+      <a href="../../dividend-calc/">배당 계산기</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <div class="eyebrow">✓ 글로벌 음원·엔터 IP · NASDAQ: WMG</div>
+    <h1>워너뮤직그룹 (WMG) 주가·배당·양도세 계산기</h1>
+    <p class="lead">글로벌 3대 음반·음원 퍼블리싱 기업 워너뮤직그룹(WMG). 기준일 종가·배당률과 장기 적립식 예상 평가자산을 계산합니다.</p>
+
+    <section class="card">
+      <h2>📊 시장 스냅샷 <small style="color:#94a3b8;font-weight:600;" id="mdDate">기준일 2026-12-22</small></h2>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kl">WMG 종가 (USD)</div><div class="kv">$33.67</div><div class="ks">전일 대비 +0.99%</div></div>
+        <div class="kpi"><div class="kl">52주 가격 범위</div><div class="kv">$23~$35</div><div class="ks">시가총액 약 $17.7B</div></div>
+        <div class="kpi"><div class="kl">배당률 / P/E</div><div class="kv">2.38% / 24.1x</div><div class="ks">기준일 2026-12-22</div></div>
+        <div class="kpi"><div class="kl">원/달러 환율</div><div class="kv" id="k3Val">1,337원</div><div class="ks">환차익 영향 점검</div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>🧮 WMG 간편 적립식 시뮬레이터</h2>
+      <div class="inp-grid">
+        <div class="fld"><label for="inp_init">초기 투자금 (만 원)</label><input id="inp_init" type="number" value="1000" min="0" max="1000000" oninput="runCalc()" /></div>
+        <div class="fld"><label for="inp_mon">월 적립금 (만 원)</label><input id="inp_mon" type="number" value="50" min="0" max="100000" oninput="runCalc()" /></div>
+        <div class="fld"><label for="inp_ret">가정 연 수익률 (%)</label><input id="inp_ret" type="number" value="9.0" min="-30" max="40" step="0.5" oninput="runCalc()" /></div>
+        <div class="fld"><label for="inp_yrs">투자 기간 (년)</label><input id="inp_yrs" type="number" value="10" min="1" max="35" oninput="runCalc()" /></div>
+      </div>
+      <div class="kpi-grid" id="calcOut"></div>
+      <div class="ib-basis-line">기준일 2026-12-22 · 입력 수익률 월복리 가정(실제 과거·미래 수익률 아님) · 양도세 22%(250만 공제)</div>
+      <details class="ib-basis">
+        <summary>계산 기준 보기 ▾</summary>
+        <div class="ib-basis-body">시세 출처: Google Finance / WMG IR (NASDAQ: WMG, 2026-12-22 종가 $33.67, 연 배당수익률 약 2.38%). 적립식은 매월 말 납입 월복리, 양도세는 일시 매도 시 250만 원 공제 후 22% 단순 가정입니다.</div>
+      </details>
+      <div class="cta-row">
+        <a class="cta-btn" href="../../dividend-calc/">미국 배당 계산기 →</a>
+        <a class="cta-btn" href="../../capital-gains-tax/">해외주식 양도세 계산기 →</a>
+        <a class="cta-btn" href="../../overseas-stock-tax-year-end-sell-date/">연말 양도세 매도 마감일 →</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>WMG 자주 묻는 질문 (FAQ)</h2>
+      <details class="ib-faq-item" open><summary>워너뮤직그룹(WMG)은 배당을 지급하나요?</summary><div class="ib-faq-ans">분기 배당을 지급하며 2026-12-22 기준 연 배당수익률은 약 2.38%입니다(미국 배당소득세 15% 원천징수).</div></details>
+      <details class="ib-faq-item"><summary>워너뮤직그룹(WMG) 매도 차익의 해외주식 양도세 기준은 어떻게 되나요?</summary><div class="ib-faq-ans">매년 1월 1일~12월 31일 결제일(미국 T+1) 기준 전체 해외주식 실현손익을 합산해 250만 원 공제 초과분에 22%가 과세됩니다.</div></details>
+    </section>
+
+    <div class="disclaimer">※ 참고용 시뮬레이션이며 특정 종목 매수·매도 권유가 아닙니다. 투자 판단과 책임은 본인에게 있습니다.</div>
+  </main>
+  <script>
+    function clamp(n,lo,hi){return Number.isFinite(n)?Math.max(lo,Math.min(hi,n)):lo;}
+    function man(n){if(!Number.isFinite(n))return '0만 원';const v=Math.round(n);if(Math.abs(v)>=10000){const e=Math.floor(Math.abs(v)/10000),r=Math.abs(v)%10000;return(v<0?'-':'')+e.toLocaleString('ko-KR')+'억'+(r?' '+r.toLocaleString('ko-KR')+'만 원':' 원');}return v.toLocaleString('ko-KR')+'만 원';}
+    function runCalc(){
+      const init=clamp(Number(document.getElementById('inp_init').value||0),0,1000000);
+      const mon=clamp(Number(document.getElementById('inp_mon').value||0),0,100000);
+      const retPct=clamp(Number(document.getElementById('inp_ret').value||0),-30,40);
+      const yrs=Math.round(clamp(Number(document.getElementById('inp_yrs').value||1),1,35));
+      const r=retPct/100/12,n=yrs*12,prin=init+mon*n;
+      const fv=Math.round(r===0?(init+mon*n):(init*Math.pow(1+r,n)+mon*((Math.pow(1+r,n)-1)/r)));
+      const profit=fv-prin,estTax=profit>250?Math.round((profit-250)*0.22):0;
+      document.getElementById('calcOut').innerHTML=[
+        ['총 납입 원금',man(prin),`${yrs}년간 누적`],
+        ['예상 평가자산 (세전)',man(fv),`가정 연 ${retPct}%`],
+        ['예상 차익',man(profit),profit>=0?'수익 시나리오':'손실 시나리오'],
+        ['참고 양도세(250만 공제)',man(estTax),'일시 매도 22% 가정']
+      ].map(([l,v,s])=>`<div class="kpi"><div class="kl">${l}</div><div class="kv">${v}</div><div class="ks">${s}</div></div>`).join('');
+    }
+    runCalc();
+    fetch('../../data/market_data.json').then(r=>r.ok?r.json():null).then(D=>{if(D&&D.latest&&D.latest.usdkrw){document.getElementById('k3Val').textContent=Math.round(Number(D.latest.usdkrw)).toLocaleString('ko-KR')+'원';}}).catch(()=>{});
+  </script>
+</body>
+</html>
