@@ -5686,3 +5686,288 @@ window.ibTrack = function(eventName, params) {
     boot();
   }
 })();
+
+/* === IB_HOME_POLISH_261224 (기준일 1회·갱신 배지 앞 배치 + 최근 본 도구 제거 + H1 '재테크 시뮬레이터' + 3버튼 미니 다이어그램) === */
+(function () {
+  if (window.__IB_HOME_POLISH_261224) return;
+  window.__IB_HOME_POLISH_261224 = true;
+
+  var pathname = (window.location && window.location.pathname) ? window.location.pathname.toLowerCase() : '/';
+  var isHome = (pathname === '/' || pathname === '/index.html');
+
+  function injectHomePolishCss() {
+    if (document.getElementById('ibHomePolishCss261224')) return;
+    var st = document.createElement('style');
+    st.id = 'ibHomePolishCss261224';
+    st.textContent = [
+      '#ibGlobalAsOfPill{display:none!important}',
+      '#ibRecentToolsBar,.ib-recent-bar,.recent-tools,.v9-recent-bar,.ib-recent-collapse{display:none!important}',
+      '#ibMarketFreshnessBadge{margin-right:8px!important;vertical-align:middle!important}',
+      '#ibHero3Btns{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;margin:8px 0 16px!important}',
+      '#ibHero3Btns a{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;min-height:48px!important;padding:10px 16px!important;border-radius:12px!important;background:rgba(15,23,42,.9)!important;border:1px solid rgba(148,163,184,.24)!important;color:#f8fafc!important;font-size:13.5px!important;font-weight:800!important;text-decoration:none!important;transition:border-color .15s,background .15s,transform .15s!important}',
+      '#ibHero3Btns a:hover{border-color:#38bdf8!important;background:rgba(30,41,59,.96)!important;transform:translateY(-1px)}',
+      '#ibHero3Btns .ib-mini-diag{width:34px;height:24px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;border-radius:7px;background:rgba(30,41,59,.85);border:1px solid rgba(148,163,184,.18);padding:2px}',
+      '#ibHero3Btns .ib-hero-lbl{flex:1;text-align:center;padding-right:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      '@media(max-width:768px){#ibHero3Btns{grid-template-columns:1fr!important}#ibHero3Btns .ib-hero-lbl{text-align:left;padding-right:0}}'
+    ].join('\n');
+    document.head.appendChild(st);
+  }
+
+  function placeFreshnessBeforeUpdatePill() {
+    var dup = document.getElementById('ibGlobalAsOfPill');
+    if (dup && dup.parentNode) dup.parentNode.removeChild(dup);
+
+    var badge = document.getElementById('ibMarketFreshnessBadge');
+    if (!badge) return false;
+
+    // Find the 'KST 갱신' pill in the header
+    var header = document.querySelector('header, .v9-hdr, .v9-hdr-top') || document.body;
+    var candidates = header.querySelectorAll('span, div, button, a');
+    var updatePill = null;
+    for (var i = 0; i < candidates.length; i++) {
+      var el = candidates[i];
+      if (el.id === 'ibMarketFreshnessBadge' || el.contains(badge)) continue;
+      var txt = (el.textContent || '').trim();
+      if (txt.indexOf('KST 갱신') !== -1 && txt.length < 32) {
+        updatePill = el;
+      }
+    }
+    if (updatePill && updatePill.parentNode) {
+      // Walk up one level if updatePill is an inner text span inside the pill container
+      var target = updatePill;
+      if (target.parentNode && target.parentNode.children.length <= 2 && (target.parentNode.textContent || '').trim().length < 32) {
+        target = target.parentNode;
+      }
+      if (badge.nextSibling !== target) {
+        target.parentNode.insertBefore(badge, target);
+      }
+      return true;
+    }
+    return false;
+  }
+
+  function removeRecentToolsBar() {
+    if (!isHome) return;
+    var nodes = document.querySelectorAll('span, div, p, h2, h3, label, summary');
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (el.children.length === 0 && (el.textContent || '').trim() === '최근 본 도구') {
+        var cur = el.parentElement;
+        var target = el;
+        while (cur && cur !== document.body && cur.tagName !== 'MAIN') {
+          if (cur.querySelector('h1, #ibHero3Btns, canvas, svg.gauge')) break;
+          target = cur;
+          if (cur.tagName === 'SECTION' || /recent/i.test(cur.className || '') || /recent/i.test(cur.id || '')) break;
+          cur = cur.parentElement;
+        }
+        target.style.display = 'none';
+      }
+    }
+  }
+
+  function polishHomeHero() {
+    if (!isHome) return;
+
+    // 1) Shorten H1 to '재테크 시뮬레이터'
+    var h1 = document.querySelector('h1');
+    if (h1) {
+      h1.textContent = '재테크 시뮬레이터';
+      h1.style.margin = '8px 0 8px';
+      h1.style.fontSize = '21px';
+      h1.style.fontWeight = '800';
+      h1.style.letterSpacing = '-0.02em';
+    }
+
+    // 2) Add crisp mini SVG diagrams to the 3 hero buttons
+    var hero = document.getElementById('ibHero3Btns');
+    if (hero && hero.getAttribute('data-ib-diag-v1') !== '1') {
+      hero.setAttribute('data-ib-diag-v1', '1');
+      var svgTax =
+        '<span class="ib-mini-diag" aria-hidden="true">' +
+        '<svg viewBox="0 0 32 20" width="30" height="18" fill="none">' +
+        '<rect x="3" y="11" width="5" height="7" rx="1.2" fill="#38bdf8"/>' +
+        '<rect x="11" y="7" width="5" height="11" rx="1.2" fill="#34d399"/>' +
+        '<rect x="19" y="4" width="5" height="14" rx="1.2" fill="#fbbf24"/>' +
+        '<line x1="1" y1="9.5" x2="31" y2="9.5" stroke="#f87171" stroke-width="1.3" stroke-dasharray="2.5 2"/>' +
+        '</svg></span>';
+      var svgSalary =
+        '<span class="ib-mini-diag" aria-hidden="true">' +
+        '<svg viewBox="0 0 32 20" width="30" height="18" fill="none">' +
+        '<circle cx="10" cy="10" r="6.5" stroke="#334155" stroke-width="3.2"/>' +
+        '<circle cx="10" cy="10" r="6.5" stroke="#34d399" stroke-width="3.2" stroke-dasharray="28 14" stroke-dashoffset="6"/>' +
+        '<rect x="20" y="10" width="3.5" height="7" rx="1" fill="#818cf8"/>' +
+        '<rect x="25.5" y="5" width="3.5" height="12" rx="1" fill="#34d399"/>' +
+        '</svg></span>';
+      var svgDecay =
+        '<span class="ib-mini-diag" aria-hidden="true">' +
+        '<svg viewBox="0 0 32 20" width="30" height="18" fill="none">' +
+        '<path d="M2 8 L8 5 L14 8 L20 5 L26 8 L30 7" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="2 2"/>' +
+        '<path d="M2 8 L8 4 L14 11 L20 9 L26 15 L30 16.5" stroke="#fb7185" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '</svg></span>';
+
+      hero.innerHTML =
+        '<a href="/capital-gains-tax/">' + svgTax + '<span class="ib-hero-lbl">해외주식 양도세 계산기 →</span></a>' +
+        '<a href="/salary-net-2026/">' + svgSalary + '<span class="ib-hero-lbl">2026 연봉 실수령액 →</span></a>' +
+        '<a href="/leverage-decay/">' + svgDecay + '<span class="ib-hero-lbl">TQQQ 음의 복리 계산기 →</span></a>';
+    }
+  }
+
+  function runHomePolish() {
+    injectHomePolishCss();
+    placeFreshnessBeforeUpdatePill();
+    removeRecentToolsBar();
+    polishHomeHero();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', runHomePolish);
+  } else {
+    runHomePolish();
+  }
+  window.addEventListener('load', function () {
+    setTimeout(runHomePolish, 120);
+    setTimeout(runHomePolish, 450);
+    setTimeout(runHomePolish, 1200);
+  });
+})();
+
+/* === IB_GAUGE_CARDS_POLISH_261224 (104주→2년 + -2단계 구간 제거 + 하단 안내 줄바꿈 방지 + 온도 5단계 차가움~뜨거움) === */
+(function () {
+  if (window.__IB_GAUGE_CARDS_POLISH_261224) return;
+  window.__IB_GAUGE_CARDS_POLISH_261224 = true;
+
+  var pathname = (window.location && window.location.pathname) ? window.location.pathname.toLowerCase() : '/';
+  if (pathname !== '/' && pathname !== '/index.html' && pathname.indexOf('/fear-greed') !== 0) return;
+
+  function injectGaugePolishCss() {
+    if (document.getElementById('ibGaugePolishCss261224')) return;
+    var st = document.createElement('style');
+    st.id = 'ibGaugePolishCss261224';
+    st.textContent = [
+      '.ib-tip-oneline{word-break:keep-all!important;overflow-wrap:normal!important;text-wrap:balance!important;font-size:11.5px!important;line-height:1.45!important;letter-spacing:-0.02em!important}',
+      '.ib-nowrap-cell{white-space:nowrap!important;word-break:keep-all!important}'
+    ].join('\n');
+    document.head.appendChild(st);
+  }
+
+  function tempTo5Step(val) {
+    if (isNaN(val)) return null;
+    if (val < 25) return '매우 차가움';
+    if (val < 45) return '차가움';
+    if (val <= 55) return '보통';
+    if (val <= 75) return '뜨거움';
+    return '매우 뜨거움';
+  }
+
+  function replace104wTextNodes(root) {
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+    var node;
+    while ((node = walker.nextNode())) {
+      var v = node.nodeValue;
+      if (!v) continue;
+      if (v.indexOf('104주') !== -1 || v.indexOf('104W') !== -1) {
+        node.nodeValue = v
+          .replace(/104주\s*\(\s*2년\s*\)/g, '2년')
+          .replace(/104주/g, '2년')
+          .replace(/104W/g, '2Y');
+      }
+    }
+  }
+
+  function polishGaugeCards() {
+    injectGaugePolishCss();
+    replace104wTextNodes(document.body);
+
+    // 1) Remove '-2단계 구간' / '고점 대비 ... 구간' badge pill inside drawdown card
+    var allEls = document.querySelectorAll('span, div, p');
+    for (var i = 0; i < allEls.length; i++) {
+      var el = allEls[i];
+      if (el.children.length > 1) continue;
+      var txt = (el.textContent || '').trim();
+      if (!txt) continue;
+
+      // Remove the '-2단계 구간' pill (and similar step pills like -1단계 구간, -3단계 구간)
+      if (/고점\s*대비\s*-?\d+단계\s*구간/.test(txt) || /^-?\d+단계\s*구간$/.test(txt)) {
+        el.style.display = 'none';
+        continue;
+      }
+
+      // Prevent 2-line wrap on '조정·눌림 구간'
+      if (txt === '조정·눌림 구간' || txt === '조정·눌림구간') {
+        el.textContent = '조정·눌림';
+        el.classList.add('ib-nowrap-cell');
+        continue;
+      }
+
+      // Fix orphan-word line wraps in bottom green hint boxes
+      if (txt.indexOf('가까울수록 투매') !== -1 && txt.indexOf('과열') !== -1) {
+        el.textContent = '공포(0)일수록 저평가 기회 · 탐욕(100)일수록 과열 경계';
+        el.classList.add('ib-tip-oneline');
+        continue;
+      }
+      if (txt.indexOf('2년 최고가 대비 할인율') !== -1) {
+        el.textContent = '2년 최고가 대비 할인율 · 낙폭이 클수록 분할매수 유리';
+        el.classList.add('ib-tip-oneline');
+        continue;
+      }
+      if (txt.indexOf('5대 지표 종합') !== -1 && (txt.indexOf('매수') !== -1 || txt.indexOf('과열') !== -1)) {
+        el.textContent = '5대 지표 종합 온도 · 45°C 미만 차가움, 55°C 초과 뜨거움';
+        el.classList.add('ib-tip-oneline');
+        continue;
+      }
+    }
+
+    // 2) Card 3 ('미국 증시 종합 온도'): convert status pills & sub-row labels to 5-step temperature scale (매우 차가움 ~ 매우 뜨거움)
+    var cards = document.querySelectorAll('section, article, .card, .v9-card, .gauge-card, div');
+    var tempCard = null;
+    for (var c = 0; c < cards.length; c++) {
+      var cand = cards[c];
+      var t = cand.textContent || '';
+      if (t.indexOf('미국 증시 종합 온도') !== -1 && t.indexOf('5-FACTOR COMPOSITE') !== -1 && t.indexOf('CNN FEAR & GREED') === -1) {
+        tempCard = cand;
+      }
+    }
+    if (tempCard) {
+      // Find main temperature reading (e.g. '33.0°C')
+      var mainTempMatch = (tempCard.textContent || '').match(/(\d+(?:\.\d+)?)\s*°C/);
+      var mainTempVal = mainTempMatch ? parseFloat(mainTempMatch[1]) : NaN;
+      var mainLabel = tempTo5Step(mainTempVal);
+
+      // Update main status badge (currently '공포', '극단공포', '중립', '탐욕', '극단탐욕')
+      var moodWords = /^(극단\s*공포|극단공포|공포|중립|탐욕|극단\s*탐욕|극단탐욕|냉각|과열|침체|안정)$/;
+      var innerEls = tempCard.querySelectorAll('span, div, td');
+      for (var j = 0; j < innerEls.length; j++) {
+        var nodeEl = innerEls[j];
+        if (nodeEl.children.length > 0) continue;
+        var stxt = (nodeEl.textContent || '').trim();
+        if (!moodWords.test(stxt)) continue;
+
+        // Check if this element is inside a sub-factor row with its own °C value
+        var row = nodeEl.closest('tr, .row, .metric-row, div');
+        var rowText = row ? (row.textContent || '') : '';
+        var rowMatch = rowText.match(/(\d+(?:\.\d+)?)\s*°C/);
+        if (rowMatch && rowText.indexOf('종가 기준') === -1 && rowText.length < 60) {
+          var subLabel = tempTo5Step(parseFloat(rowMatch[1]));
+          if (subLabel) {
+            nodeEl.textContent = subLabel;
+            nodeEl.classList.add('ib-nowrap-cell');
+          }
+        } else if (mainLabel) {
+          nodeEl.textContent = mainLabel;
+          nodeEl.classList.add('ib-nowrap-cell');
+        }
+      }
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', polishGaugeCards);
+  } else {
+    polishGaugeCards();
+  }
+  window.addEventListener('load', function () {
+    setTimeout(polishGaugeCards, 150);
+    setTimeout(polishGaugeCards, 500);
+    setTimeout(polishGaugeCards, 1300);
+  });
+})();
