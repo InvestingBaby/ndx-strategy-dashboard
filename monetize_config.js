@@ -4545,3 +4545,495 @@ window.ibTrack = function(eventName, params) {
     setTimeout(bootAll, 150);
   });
 })();
+
+/* === IB_UNIVERSAL_CALC_UX_V1 (2026-12-23): Editable Input Highlight + 3-Preset Quick Bar + Muted 8-Tab Subpage Sync === */
+(function () {
+  if (window.__IB_UNIVERSAL_CALC_UX_V1) return;
+  window.__IB_UNIVERSAL_CALC_UX_V1 = true;
+
+  function getSlug() {
+    var p = (window.location && window.location.pathname) ? window.location.pathname : '/';
+    var parts = p.replace(/\/index\.html$/i, '').split('/').filter(Boolean);
+    return parts.length ? parts[parts.length - 1].toLowerCase() : '';
+  }
+
+  var SKIP_CALC_SLUGS = {
+    '': true, 'index.html': true, 'calculators': true, 'links': true, 'about': true,
+    'privacy.html': true, 'privacy': true, 'terms': true, 'disclaimer': true,
+    'wall-st-chess': true, 'wall-st-dungeon': true, 'nasdaq-game': true,
+    'nasdaq-200ma': true, 'fear-greed': true, 'guru-portfolio': true, 'glossary': true
+  };
+
+  function injectSubpageMutedNavAndUxCss() {
+    if (document.getElementById('ib-universal-calc-ux-css')) return;
+    var st = document.createElement('style');
+    st.id = 'ib-universal-calc-ux-css';
+    st.textContent = [
+      /* 1) Muted 8-Tab Palette on Subpages (.v9-nav-bar) */
+      '.v9-nav-pill.c1.active,.v9-nav-pill.c1:hover{border-color:rgba(95,168,211,.65)!important;background:rgba(95,168,211,.15)!important;color:#EBF6FC!important;}',
+      '.v9-nav-pill.c1.active .ico{color:#5FA8D3!important;}',
+      '.v9-nav-pill.c2.active,.v9-nav-pill.c2:hover{border-color:rgba(139,147,214,.65)!important;background:rgba(139,147,214,.15)!important;color:#EEF0FA!important;}',
+      '.v9-nav-pill.c2.active .ico{color:#8B93D6!important;}',
+      '.v9-nav-pill.c3.active,.v9-nav-pill.c3:hover{border-color:rgba(69,176,140,.65)!important;background:rgba(69,176,140,.15)!important;color:#E7F7F1!important;}',
+      '.v9-nav-pill.c3.active .ico{color:#45B08C!important;}',
+      '.v9-nav-pill.c4.active,.v9-nav-pill.c4:hover{border-color:rgba(212,106,126,.65)!important;background:rgba(212,106,126,.15)!important;color:#FCECEF!important;}',
+      '.v9-nav-pill.c4.active .ico{color:#D46A7E!important;}',
+      '.v9-nav-pill.c5.active,.v9-nav-pill.c5:hover{border-color:rgba(212,160,74,.65)!important;background:rgba(212,160,74,.15)!important;color:#FCF5E8!important;}',
+      '.v9-nav-pill.c5.active .ico{color:#D4A04A!important;}',
+      '.v9-nav-pill.c6.active,.v9-nav-pill.c6:hover{border-color:rgba(212,134,85,.65)!important;background:rgba(212,134,85,.15)!important;color:#FCF1EA!important;}',
+      '.v9-nav-pill.c6.active .ico{color:#D48655!important;}',
+      '.v9-nav-pill.c7.active,.v9-nav-pill.c7:hover{border-color:rgba(75,181,168,.65)!important;background:rgba(75,181,168,.15)!important;color:#E8F8F6!important;}',
+      '.v9-nav-pill.c7.active .ico{color:#4BB5A8!important;}',
+      '.v9-nav-pill.c8.active,.v9-nav-pill.c8:hover{border-color:rgba(157,124,216,.65)!important;background:rgba(157,124,216,.15)!important;color:#F2ECFA!important;}',
+      '.v9-nav-pill.c8.active .ico{color:#9D7CD8!important;}',
+
+      /* 2) Unmistakable Editable Input Area Highlight */
+      '.ib-ux-calc-card{border-left:3px solid #5FA8D3!important;box-shadow:0 8px 28px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.04);position:relative;}',
+      '.ib-ux-calc-card label.ib-ux-lbl{color:#E2E8F0!important;font-weight:700!important;display:flex!important;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px!important;}',
+      '.ib-ux-edit-pill{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:800;padding:1px 7px;border-radius:999px;background:rgba(95,168,211,.15);color:#7CC4EE;border:1px solid rgba(95,168,211,.36);letter-spacing:-.1px;white-space:nowrap;flex-shrink:0;}',
+      '.ib-ux-calc-card input[type="number"],.ib-ux-calc-card input[type="text"],.ib-ux-calc-card select{background:#0E1B2E!important;border:1.5px solid rgba(95,168,211,.55)!important;color:#F8FAFC!important;box-shadow:inset 0 1px 2px rgba(0,0,0,.35), 0 0 0 1px rgba(95,168,211,.10);transition:border-color .15s, box-shadow .15s, background .15s;}',
+      '.ib-ux-calc-card input[type="number"]:hover,.ib-ux-calc-card input[type="text"]:hover,.ib-ux-calc-card select:hover{border-color:rgba(124,196,238,.85)!important;background:#12223A!important;}',
+      '.ib-ux-calc-card input[type="number"]:focus,.ib-ux-calc-card input[type="text"]:focus,.ib-ux-calc-card select:focus{outline:none!important;border-color:#7CC4EE!important;background:#142844!important;box-shadow:0 0 0 3px rgba(95,168,211,.28)!important;}',
+      '.ib-ux-calc-card input[type="range"]{accent-color:#5FA8D3!important;cursor:pointer;}',
+
+      /* 3) Step-1 Guide + 3-Preset Quick Bar */
+      '.ib-ux-quickbar{margin:0 0 16px;padding:12px 14px;border-radius:12px;background:linear-gradient(135deg,rgba(95,168,211,.11),rgba(15,23,42,.72));border:1px solid rgba(95,168,211,.30);}',
+      '.ib-ux-qb-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;}',
+      '.ib-ux-qb-title{font-size:12.5px;font-weight:800;color:#EBF6FC;display:flex;align-items:center;gap:6px;line-height:1.4;}',
+      '.ib-ux-qb-step{display:inline-block;padding:2px 7px;border-radius:6px;background:#5FA8D3;color:#06121E;font-size:10.5px;font-weight:900;letter-spacing:.2px;}',
+      '.ib-ux-qb-status{font-size:11px;font-weight:700;color:#7CC4EE;background:rgba(95,168,211,.14);border:1px solid rgba(95,168,211,.3);padding:2px 8px;border-radius:999px;}',
+      '.ib-ux-qb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}',
+      '@media(max-width:640px){.ib-ux-qb-grid{grid-template-columns:1fr;}}',
+      '.ib-ux-pbtn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:9px 11px;border-radius:10px;border:1px solid rgba(148,163,184,.26);background:rgba(13,18,26,.88);color:#E2E8F0;cursor:pointer;text-align:left;font-family:inherit;transition:all .15s;}',
+      '.ib-ux-pbtn:hover{border-color:#7CC4EE;background:rgba(95,168,211,.16);transform:translateY(-1px);}',
+      '.ib-ux-pbtn.active{border-color:#5FA8D3;background:rgba(95,168,211,.22);box-shadow:0 0 0 2px rgba(95,168,211,.22);}',
+      '.ib-ux-pbtn-main{font-size:12.5px;font-weight:800;color:#F8FAFC;line-height:1.3;}',
+      '.ib-ux-pbtn-sub{font-size:11px;font-weight:600;color:#94A3B8;line-height:1.3;}',
+      '.ib-ux-pbtn.active .ib-ux-pbtn-sub{color:#BAE6FD;}',
+
+      /* 4) Result Box Live Flash Animation */
+      '@keyframes ibResFlash{0%{box-shadow:0 0 0 0 rgba(95,168,211,.55);border-color:#7CC4EE;}60%{box-shadow:0 0 0 6px rgba(95,168,211,.18);border-color:#5FA8D3;}100%{box-shadow:none;}}',
+      '.ib-res-flash{animation:ibResFlash .65s ease-out;}',
+
+      /* Light theme compatibility */
+      'body.light .ib-ux-calc-card input[type="number"],body.light .ib-ux-calc-card input[type="text"],body.light .ib-ux-calc-card select,html.light .ib-ux-calc-card input[type="number"],html.light .ib-ux-calc-card input[type="text"],html.light .ib-ux-calc-card select{background:#F0F7FC!important;border:1.5px solid #2B7CB0!important;color:#0F172A!important;}',
+      'body.light .ib-ux-quickbar,html.light .ib-ux-quickbar{background:#EFF6FB;border-color:rgba(43,124,176,.35);}',
+      'body.light .ib-ux-qb-title,html.light .ib-ux-qb-title{color:#0F172A;}',
+      'body.light .ib-ux-pbtn,html.light .ib-ux-pbtn{background:#FFFFFF;color:#1E293B;border-color:#CBD5E1;}',
+      'body.light .ib-ux-pbtn-main,html.light .ib-ux-pbtn-main{color:#0F172A;}'
+    ].join('\n');
+    document.head.appendChild(st);
+  }
+
+  /* Sync subpage 8-tab header (.v9-nav-bar) to approved Muted 8-Tab layout (월급·세금 merged + 투자 게임 added) */
+  function syncSubpageNavBar() {
+    var nav = document.querySelector('nav.v9-nav-bar');
+    if (!nav) return;
+    // Homepage uses <button data-v9tab>, subpages use <a href="../...">
+    if (nav.querySelector('button.v9-nav-pill[data-v9tab]')) return;
+    if (nav.getAttribute('data-ib-subnav-synced') === '1') return;
+    nav.setAttribute('data-ib-subnav-synced', '1');
+
+    var slug = getSlug();
+    var items = nav.querySelectorAll(':scope > .v9-nav-item');
+    if (items.length < 8) return;
+
+    var taxSlugs = {
+      'salary-net-2026': 1, 'severance-irp': 1, 'job-switch-offer': 1, 'unemployment-benefit': 1,
+      'parental-leave': 1, 'year-end-tax-2026': 1, 'isa-pension': 1, 'financial-income-tax': 1,
+      'freelancer-tax': 1, 'side-hustle-tax': 1, 'gift-tax-planner': 1, 'tax-account-order': 1,
+      'national-pension-bep': 1, 'retirement-drawdown': 1, 'child-gift-compound': 1,
+      'dc-vs-db-pension': 1, 'sim-us-tax-isa': 1, 'productive-isa': 1, 'pension-nhis-cliff': 1
+    };
+    var loanSlugs = {
+      'stress-dsr-calc': 1, 'mortgage-compare': 1, 'refinance-breakeven': 1,
+      'jeonse-vs-wolse': 1, 'housing-cost-calc': 1, 'sim-home-buy': 1, 'jeonse-vs-sp500': 1
+    };
+    var gameSlugs = { 'wall-st-chess': 1, 'wall-st-dungeon': 1, 'nasdaq-game': 1 };
+
+    // Slot 5 (index 4, c5): 월급·세금 (merged)
+    var p5 = items[4].querySelector('.v9-nav-pill');
+    if (p5) {
+      p5.className = 'v9-nav-pill c5' + (taxSlugs[slug] ? ' active' : '');
+      p5.setAttribute('href', '../?tab=tab-hub-tax');
+      var s5 = p5.querySelector('span');
+      if (s5) s5.textContent = '월급·세금';
+    }
+    var dd5 = items[4].querySelector('.v9-dd-menu');
+    if (dd5) {
+      dd5.innerHTML =
+        '<a class="v9-dd-btn" href="../?tab=tab-hub-tax"><span>📊 월급·세금·연금 전체 대시보드</span><span class="v9-dd-sub">통합 허브</span></a>' +
+        '<a class="v9-dd-btn" href="../salary-net-2026/"><span>2026 연봉 실수령액 계산기</span><span class="v9-dd-sub">인기</span></a>' +
+        '<a class="v9-dd-btn" href="../year-end-tax-2026/"><span>2026 연말정산 환급액 시뮬레이터</span><span class="v9-dd-sub">2026 개정</span></a>' +
+        '<a class="v9-dd-btn" href="../productive-isa/"><span>🔥 생산적금융 ISA 절세 계산기</span><span class="v9-dd-sub">신규</span></a>' +
+        '<a class="v9-dd-btn" href="../pension-nhis-cliff/"><span>연금·배당 건보료 절벽 진단기</span><span class="v9-dd-sub">절벽 진단</span></a>' +
+        '<a class="v9-dd-btn" href="../severance-irp/"><span>퇴직금 · IRP 절세 계산기</span><span class="v9-dd-sub">퇴직·연금</span></a>' +
+        '<a class="v9-dd-btn" href="../isa-pension/"><span>ISA · 연금저축 절세 비교</span><span class="v9-dd-sub">절세 핵심</span></a>';
+    }
+
+    // Slot 6 (index 5, c6): 대출·부동산
+    var p6 = items[5].querySelector('.v9-nav-pill');
+    if (p6) {
+      p6.className = 'v9-nav-pill c6' + (loanSlugs[slug] ? ' active' : '');
+      p6.setAttribute('href', '../?tab=tab-hub-loan');
+      p6.innerHTML =
+        '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/><path d="M9 22V12h6v10"/></svg>' +
+        '<span>대출·부동산</span>' +
+        '<svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+    }
+    var dd6 = items[5].querySelector('.v9-dd-menu');
+    if (dd6) {
+      dd6.innerHTML =
+        '<a class="v9-dd-btn" href="../?tab=tab-hub-loan"><span>📊 대출·부동산 전체 대시보드</span><span class="v9-dd-sub">한눈에 보기</span></a>' +
+        '<a class="v9-dd-btn" href="../jeonse-vs-sp500/"><span>🔥 전세 3억 vs S&amp;P500 월세 투자</span><span class="v9-dd-sub">인기</span></a>' +
+        '<a class="v9-dd-btn" href="../stress-dsr-calc/"><span>스트레스 DSR 3단계 대출 한도</span><span class="v9-dd-sub">3단계 반영</span></a>' +
+        '<a class="v9-dd-btn" href="../mortgage-compare/"><span>주담대 원리금 vs 원금균등 vs 체증식</span><span class="v9-dd-sub">이자 절감</span></a>' +
+        '<a class="v9-dd-btn" href="../jeonse-vs-wolse/"><span>전세 vs 월세 기회비용 비교</span><span class="v9-dd-sub">주거</span></a>' +
+        '<a class="v9-dd-btn" href="../housing-cost-calc/"><span>내집마련 취득세 · 중개보수</span><span class="v9-dd-sub">매수 필수</span></a>';
+    }
+
+    // Slot 7 (index 6, c7): 투자 게임 (NEW)
+    var p7 = items[6].querySelector('.v9-nav-pill');
+    if (p7) {
+      p7.className = 'v9-nav-pill c7' + (gameSlugs[slug] ? ' active' : '');
+      p7.setAttribute('href', '../?tab=tab-hub-game');
+      p7.innerHTML =
+        '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4"/><path d="M8 10v4"/><circle cx="15.5" cy="11" r="1"/><circle cx="17.5" cy="13" r="1"/></svg>' +
+        '<span>투자 게임</span>' +
+        '<svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+    }
+    var dd7 = items[6].querySelector('.v9-dd-menu');
+    if (dd7) {
+      dd7.innerHTML =
+        '<a class="v9-dd-btn" href="../?tab=tab-hub-game"><span>🎮 투자 게임 아케이드 보기</span><span class="v9-dd-sub">3종 전체</span></a>' +
+        '<a class="v9-dd-btn" href="../wall-st-chess/"><span>♟️ 월가 체스 v19 (오토배틀러)</span><span class="v9-dd-sub">대표작</span></a>' +
+        '<a class="v9-dd-btn" href="../wall-st-dungeon/"><span>⚔️ 월가 던전 v5.0 (로그라이크)</span><span class="v9-dd-sub">신작</span></a>' +
+        '<a class="v9-dd-btn" href="../nasdaq-game/"><span>📈 나스닥 예측 미니게임</span><span class="v9-dd-sub">적중률</span></a>';
+    }
+
+    // Slot 8 (index 7, c8): 가계·전체
+    var p8 = items[7].querySelector('.v9-nav-pill');
+    if (p8) {
+      var s8 = p8.querySelector('span');
+      if (s8) s8.textContent = '가계·전체';
+    }
+  }
+
+  /* Tailored 3-Preset Definitions per Calculator Slug (label + sub + optional explicit numeric values array) */
+  var CUSTOM_PRESETS = {
+    'capital-gains-tax': [
+      { label: '🟢 소액 투자자', sub: '수익 500만 · 손실 100만', values: [500, 100] },
+      { label: '🔵 직장인 평균', sub: '수익 1,200만 · 손실 250만', values: [1200, 250] },
+      { label: '🟣 고액 실현', sub: '수익 3,500만 · 손실 600만', values: [3500, 600] }
+    ],
+    'dividend-calc': [
+      { label: '🟢 월 30만 입문', sub: '초기 소액 · 안정 배당주', mode: 'low' },
+      { label: '🔵 월 100만 목표', sub: '직장인 표준 세팅', mode: 'mid' },
+      { label: '🟣 월 300만 은퇴', sub: '고액 배당 포트폴리오', mode: 'high' }
+    ],
+    'stock-averaging': [
+      { label: '🟢 가벼운 조정 (-15%)', sub: '소액 1차 물타기', mode: 'low' },
+      { label: '🔵 표준 분할 물타기', sub: '직장인 평균 세팅', mode: 'mid' },
+      { label: '🟣 폭락장 비중 확대', sub: '대규모 추가 매수', mode: 'high' }
+    ],
+    'leverage-decay': [
+      { label: '🟢 횡보장 (변동성 낮음)', sub: '2배·3배 완만 시나리오', mode: 'low' },
+      { label: '🔵 표준 변동성 장세', sub: '기본 추천 세팅', mode: 'mid' },
+      { label: '🟣 고변동 폭락·반등장', sub: '음의복리 극대화 점검', mode: 'high' }
+    ],
+    'drip-compound': [
+      { label: '🟢 사회초년생 (월 소액)', sub: '장기 배당 재투자 시작', mode: 'low' },
+      { label: '🔵 직장인 표준 복리', sub: '기본 추천 세팅', mode: 'mid' },
+      { label: '🟣 고액 장기 스노우볼', sub: '적극 적립·배당 재투자', mode: 'high' }
+    ],
+    'lump-vs-dca': [
+      { label: '🟢 소액 종잣돈 비교', sub: '부담 없는 입문 금액', mode: 'low' },
+      { label: '🔵 직장인 표준 비교', sub: '기본 추천 세팅', mode: 'mid' },
+      { label: '🟣 목돈 거치 vs 적립', sub: '대규모 자금 시나리오', mode: 'high' }
+    ],
+    'us-stock-fx-return': [
+      { label: '🟢 원화 강세 (환율 하락)', sub: '보수적 환율 시나리오', mode: 'low' },
+      { label: '🔵 현재 환율 표준', sub: '기본 추천 세팅', mode: 'mid' },
+      { label: '🟣 원화 약세 (환율 상승)', sub: '고액·환차익 시나리오', mode: 'high' }
+    ],
+    'salary-net-2026': [
+      { label: '🟢 신입·주니어', sub: '연봉 3,800~4,500만 대', mode: 'low' },
+      { label: '🔵 직장인 평균', sub: '기본 표준 연봉 세팅', mode: 'mid' },
+      { label: '🟣 억대 연봉·시니어', sub: '고연봉 실수령 구간', mode: 'high' }
+    ],
+    'severance-irp': [
+      { label: '🟢 3~5년 근속 이직', sub: '단기 근속 퇴직금', mode: 'low' },
+      { label: '🔵 10년 근속 표준', sub: '기본 추천 세팅', mode: 'mid' },
+      { label: '🟣 20년+ 장기 근속', sub: '고액 퇴직금 IRP 절세', mode: 'high' }
+    ],
+    'job-switch-offer': [
+      { label: '🟢 연봉 +10% 이직', sub: '안정적 점프 시나리오', mode: 'low' },
+      { label: '🔵 표준 오퍼 비교', sub: '기본 추천 세팅', mode: 'mid' },
+      { label: '🟣 빅테크·고연봉 점프', sub: '큰 폭 인상 실수령 체감', mode: 'high' }
+    ],
+    'year-end-tax-2026': [
+      { label: '🟢 1인 가구·초년생', sub: '소액 공제 시나리오', mode: 'low' },
+      { label: '🔵 직장인 표준 공제', sub: '기본 추천 세팅', mode: 'mid' },
+      { label: '🟣 맞벌이·고소득 절세', sub: '최대 환급 점검 세팅', mode: 'high' }
+    ],
+    'isa-pension': [
+      { label: '🟢 월 30만 입문 절세', sub: '부담 없는 절세 시작', mode: 'low' },
+      { label: '🔵 직장인 표준 납입', sub: '기본 추천 세팅', mode: 'mid' },
+      { label: '🟣 연 한도 풀납입', sub: '최대 세액공제·비과세', mode: 'high' }
+    ],
+    'stress-dsr-calc': [
+      { label: '🟢 신혼·생애최초', sub: '보수적 소득·한도 점검', mode: 'low' },
+      { label: '🔵 직장인 표준 한도', sub: '기본 추천 세팅', mode: 'mid' },
+      { label: '🟣 맞벌이 고소득 한도', sub: '스트레스 3단계 최대치', mode: 'high' }
+    ],
+    'mortgage-compare': [
+      { label: '🟢 2억~3억 소형 주담대', sub: '부담 적은 원리금 점검', mode: 'low' },
+      { label: '🔵 표준 아파트 주담대', sub: '기본 추천 세팅', mode: 'mid' },
+      { label: '🟣 6억+ 수도권 주담대', sub: '고액 이자 절감 비교', mode: 'high' }
+    ],
+    'jeonse-vs-wolse': [
+      { label: '🟢 1인·소형 원룸/오피', sub: '소액 보증금·월세 비교', mode: 'low' },
+      { label: '🔵 수도권 표준 전월세', sub: '기본 추천 세팅', mode: 'mid' },
+      { label: '🟣 고액 전세 vs 반전세', sub: '대규모 기회비용 비교', mode: 'high' }
+    ],
+    'financial-income-tax': [
+      { label: '🟢 2,000만 경계선', sub: '종합과세 직전 점검', mode: 'low' },
+      { label: '🔵 표준 초과 구간', sub: '기본 추천 세팅', mode: 'mid' },
+      { label: '🟣 고액 배당·이자 자산가', sub: '누진세·건보료 점검', mode: 'high' }
+    ],
+    'gift-tax-planner': [
+      { label: '🟢 미성년 자녀 (2천만)', sub: '비과세 한도 활용', mode: 'low' },
+      { label: '🔵 성인 자녀 (5천만)', sub: '기본 추천 세팅', mode: 'mid' },
+      { label: '🟣 배우자·고액 증여', sub: '대규모 자산 이전', mode: 'high' }
+    ],
+    'retirement-drawdown': [
+      { label: '🟢 소박한 은퇴 (월 200만)', sub: '보수적 인출 시나리오', mode: 'low' },
+      { label: '🔵 표준 은퇴 (월 350만)', sub: '기본 추천 세팅', mode: 'mid' },
+      { label: '🟣 여유 은퇴 (월 600만)', sub: '고액 자산 인출 계획', mode: 'high' }
+    ],
+    'car-buy-compare': [
+      { label: '🟢 준중형 실속 (2,500만)', sub: '부담 적은 입문 차량', mode: 'low' },
+      { label: '🔵 패밀리카 표준', sub: '기본 추천 세팅', mode: 'mid' },
+      { label: '🟣 프리미엄 수입차', sub: '고액 할부·리스 비교', mode: 'high' }
+    ]
+  };
+
+  function getLabelText(inp) {
+    if (inp.id) {
+      var lbl = document.querySelector('label[for="' + inp.id.replace(/"/g, '') + '"]');
+      if (lbl) return (lbl.textContent || '').trim();
+    }
+    var p = inp.parentElement;
+    if (p) {
+      var l2 = p.querySelector('label');
+      if (l2) return (l2.textContent || '').trim();
+    }
+    return '';
+  }
+
+  function smartScaleValue(meta, mode) {
+    if (mode === 'mid') return meta.orig;
+    var v = meta.orig;
+    if (isNaN(v)) return meta.orig;
+    var lbl = meta.label || '';
+    var isRateOrSmall =
+      /[%|률|금리|세율|수익|인상|비율|배수|년|개월|세|연령|명|회|건]/.test(lbl) ||
+      (meta.max !== null && meta.max <= 100 && Math.abs(v) <= 50);
+
+    var next = v;
+    if (isRateOrSmall) {
+      if (/[%|률|금리|세율|수익|인상|비율]/.test(lbl)) {
+        next = mode === 'low' ? v * 0.8 : v * 1.25;
+        next = Math.round(next * 10) / 10;
+      } else {
+        next = mode === 'low' ? Math.max(1, Math.round(v * 0.7)) : Math.round(v * 1.4);
+      }
+    } else {
+      // Monetary / share count amount
+      next = mode === 'low' ? v * 0.5 : v * 2.2;
+      if (Math.abs(next) >= 1000000) next = Math.round(next / 100000) * 100000;
+      else if (Math.abs(next) >= 10000) next = Math.round(next / 1000) * 1000;
+      else if (Math.abs(next) >= 100) next = Math.round(next / 10) * 10;
+      else if (Math.abs(next) >= 10) next = Math.round(next / 5) * 5;
+      else next = Math.round(next * 10) / 10;
+    }
+
+    if (meta.step && meta.step > 0 && meta.step < 1000000) {
+      next = Math.round(next / meta.step) * meta.step;
+      next = Math.round(next * 1000) / 1000;
+    }
+    if (meta.min !== null && next < meta.min) next = meta.min;
+    if (meta.max !== null && next > meta.max) next = meta.max;
+    return next;
+  }
+
+  function enhanceCalculatorPage() {
+    var slug = getSlug();
+    if (SKIP_CALC_SLUGS[slug]) return;
+
+    var mainEl = document.querySelector('main') || document.body;
+    if (!mainEl) return;
+
+    // Locate the first card/container that holds calculator inputs
+    var candidates = mainEl.querySelectorAll('.card, .panel, .calc-box, .calc-card, form');
+    var calcCard = null;
+    for (var i = 0; i < candidates.length; i++) {
+      var c = candidates[i];
+      if (c.closest('footer') || c.closest('.ib-newsletter') || c.id === 'ibNewsletter') continue;
+      var inps = c.querySelectorAll('input[type="number"], input[type="range"], select');
+      if (inps.length >= 1) {
+        calcCard = c;
+        break;
+      }
+    }
+    if (!calcCard || calcCard.getAttribute('data-ib-ux-done') === '1') return;
+    calcCard.setAttribute('data-ib-ux-done', '1');
+    calcCard.classList.add('ib-ux-calc-card');
+
+    // Collect all editable inputs in this calculator card
+    var allInputs = Array.prototype.slice.call(
+      calcCard.querySelectorAll('input[type="number"], input[type="range"], input[type="text"], select')
+    ).filter(function (el) {
+      if (el.disabled || el.readOnly) return false;
+      if (el.type === 'email' || el.type === 'search' || el.type === 'hidden') return false;
+      if (el.closest('.ib-ux-quickbar')) return false;
+      return true;
+    });
+
+    if (allInputs.length === 0) return;
+
+    // 1) Highlight every label with an inline "✏️ 입력" pill
+    allInputs.forEach(function (inp) {
+      var lbl = null;
+      if (inp.id) {
+        lbl = calcCard.querySelector('label[for="' + inp.id.replace(/"/g, '') + '"]');
+      }
+      if (!lbl && inp.parentElement) {
+        lbl = inp.parentElement.querySelector('label');
+      }
+      if (lbl && !lbl.querySelector('.ib-ux-edit-pill')) {
+        lbl.classList.add('ib-ux-lbl');
+        var pill = document.createElement('span');
+        pill.className = 'ib-ux-edit-pill';
+        pill.textContent = inp.tagName === 'SELECT' ? '▼ 선택' : '✏️ 입력';
+        lbl.appendChild(pill);
+      }
+    });
+
+    // 2) Skip injecting quickbar if page ALREADY has built-in preset buttons (>=2)
+    var existingPresets = document.querySelectorAll('.preset-btn, #presetBar button, .presets button');
+    if (existingPresets.length >= 2) return;
+
+    // Snapshot numeric/range inputs for smart 3-preset scaling
+    var numInputs = allInputs.filter(function (el) {
+      return el.tagName === 'INPUT' && (el.type === 'number' || el.type === 'range');
+    });
+    if (numInputs.length === 0) return;
+
+    var metas = numInputs.map(function (el) {
+      var v = parseFloat(el.value);
+      var mn = el.min !== '' && el.min !== undefined ? parseFloat(el.min) : null;
+      var mx = el.max !== '' && el.max !== undefined ? parseFloat(el.max) : null;
+      var stp = el.step && el.step !== 'any' ? parseFloat(el.step) : null;
+      return {
+        el: el,
+        orig: isNaN(v) ? 0 : v,
+        min: isNaN(mn) ? null : mn,
+        max: isNaN(mx) ? null : mx,
+        step: isNaN(stp) ? null : stp,
+        label: getLabelText(el)
+      };
+    });
+
+    var presets = CUSTOM_PRESETS[slug] || [
+      { label: '🟢 입문 · 보수형', sub: '부담 적은 소액 기준 자동 입력', mode: 'low' },
+      { label: '🔵 직장인 표준형', sub: '가장 많이 쓰는 평균값 세팅', mode: 'mid' },
+      { label: '🟣 적극 · 고액형', sub: '큰 금액·적극 조건 시뮬레이션', mode: 'high' }
+    ];
+
+    var qb = document.createElement('div');
+    qb.className = 'ib-ux-quickbar';
+    qb.setAttribute('role', 'region');
+    qb.setAttribute('aria-label', '1초 빠른 세팅');
+    qb.innerHTML =
+      '<div class="ib-ux-qb-head">' +
+        '<div class="ib-ux-qb-title"><span class="ib-ux-qb-step">STEP 1</span><span>파란 테두리 칸에 내 숫자를 넣거나, <b>빠른 세팅 3종</b>을 눌러 바로 계산하세요</span></div>' +
+        '<span class="ib-ux-qb-status" id="ibUxQbStatus">⚡ 1초 자동 계산</span>' +
+      '</div>' +
+      '<div class="ib-ux-qb-grid">' +
+        presets.map(function (pr, idx) {
+          return (
+            '<button type="button" class="ib-ux-pbtn' + (idx === 1 ? ' active' : '') + '" data-pidx="' + idx + '">' +
+              '<span class="ib-ux-pbtn-main">' + pr.label + '</span>' +
+              '<span class="ib-ux-pbtn-sub">' + pr.sub + '</span>' +
+            '</button>'
+          );
+        }).join('') +
+      '</div>';
+
+    calcCard.insertBefore(qb, calcCard.firstChild);
+
+    qb.addEventListener('click', function (e) {
+      var btn = e.target.closest('.ib-ux-pbtn');
+      if (!btn) return;
+      var idx = parseInt(btn.getAttribute('data-pidx'), 10);
+      var pr = presets[idx];
+      if (!pr) return;
+
+      var allBtns = qb.querySelectorAll('.ib-ux-pbtn');
+      for (var k = 0; k < allBtns.length; k++) {
+        allBtns[k].classList.toggle('active', k === idx);
+      }
+
+      metas.forEach(function (m, mIdx) {
+        var newVal;
+        if (pr.values && typeof pr.values[mIdx] === 'number') {
+          newVal = pr.values[mIdx];
+          if (m.min !== null && newVal < m.min) newVal = m.min;
+          if (m.max !== null && newVal > m.max) newVal = m.max;
+        } else {
+          newVal = smartScaleValue(m, pr.mode || (idx === 0 ? 'low' : idx === 2 ? 'high' : 'mid'));
+        }
+        m.el.value = String(newVal);
+        try {
+          m.el.dispatchEvent(new Event('input', { bubbles: true }));
+          m.el.dispatchEvent(new Event('change', { bubbles: true }));
+        } catch (_e) {}
+      });
+
+      // Trigger explicit calculate button if calculator uses manual submit
+      var calcBtn = calcCard.querySelector('button[type="submit"], button.calc-btn, button#calcBtn, button[onclick*="calc"]');
+      if (calcBtn && !calcBtn.classList.contains('ib-ux-pbtn')) {
+        try { calcBtn.click(); } catch (_e) {}
+      }
+
+      // Flash result box so user sees live update immediately
+      var resBox = calcCard.querySelector('.res-box, .result, .out-box, .kpi-grid') || document.querySelector('.res-box');
+      if (resBox) {
+        resBox.classList.remove('ib-res-flash');
+        void resBox.offsetWidth;
+        resBox.classList.add('ib-res-flash');
+      }
+
+      var stEl = qb.querySelector('#ibUxQbStatus');
+      if (stEl) {
+        stEl.textContent = '✓ ' + pr.label.replace(/^[^\s]+\s*/, '') + ' 적용 완료!';
+      }
+    });
+  }
+
+  function bootCalcUx() {
+    injectSubpageMutedNavAndUxCss();
+    syncSubpageNavBar();
+    enhanceCalculatorPage();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootCalcUx);
+  } else {
+    bootCalcUx();
+  }
+  window.addEventListener('load', function () {
+    setTimeout(bootCalcUx, 180);
+  });
+})();
