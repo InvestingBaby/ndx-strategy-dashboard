@@ -6,12 +6,12 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://investingbaby.com/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://investingbaby.com/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://investingbaby.com/" />
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>daily</changefreq>
   </url>
   <url>
     <loc>https://investingbaby.com/calculators/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
@@ -361,5 +361,80 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://investingbaby.com/" />
     <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
+  </url>
+  <url>
+    <loc>https://investingbaby.com/productive-isa/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://investingbaby.com/sp500-vs-kospi/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://investingbaby.com/pension-nhis-cliff/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://investingbaby.com/jeonse-vs-sp500/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://investingbaby.com/monthly-dividend-6etf/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://investingbaby.com/dcf-fair-value/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://investingbaby.com/wallst-target-price/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://investingbaby.com/monte-carlo-stock/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://investingbaby.com/ai-semi-2027/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://investingbaby.com/rebalancing-backtest/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://investingbaby.com/momentum-ma-backtest/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://investingbaby.com/dip-buying-backtest/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://investingbaby.com/kelly-position-size/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://investingbaby.com/covered-call-sim/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://investingbaby.com/goal-asset-roadmap/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
   </url>
 </urlset>

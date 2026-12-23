@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>주식·채권 비중 조절(리밸런싱) 수익률 계산기 (60/40 · 올웨더 자산배분 비교) | 투자데이터허브</title>
+  <meta name="description" content="그냥 들고만 있을 때 vs 연 1회·분기별·±5%p 비중 조절(리밸런싱)할 때의 연평균 수익률(CAGR), 최대 하락폭(MDD), 샤프지수와 원화 보너스를 10년 사이클로 비교합니다." />
+  <meta name="google-site-verification" content="fgZoa6Tv4-49OJO8ACsJl1tcf7sHwGTnaSdmNBcetck" />
+  <meta name="naver-site-verification" content="4dcfb4bbea3d2187ac1053751640afae8da4c5cd" />
+  <link rel="canonical" href="https://investingbaby.com/rebalancing-backtest/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="투자데이터허브 by InvestingBaby" />
+  <meta property="og:title" content="주식·채권 비중 조절(리밸런싱) 수익률 계산기" />
+  <meta property="og:description" content="60/40 · 올웨더 자산배분 리밸런싱 백테스터" />
+  <meta property="og:url" content="https://investingbaby.com/rebalancing-backtest/" />
+  <meta property="og:image" content="https://investingbaby.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="주식·채권 비중 조절(리밸런싱) 수익률 계산기" />
+  <meta name="twitter:description" content="60/40 · 올웨더 자산배분 수익률·최대 하락폭(MDD) 비교" />
+  <meta name="twitter:image" content="https://investingbaby.com/og-image.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://investingbaby.com/"},{"@type":"ListItem","position":2,"name":"계산기 허브","item":"https://investingbaby.com/calculators/"},{"@type":"ListItem","position":3,"name":"주식·채권 비중 조절(리밸런싱) 수익률 계산기","item":"https://investingbaby.com/rebalancing-backtest/"}]},{"@type":"WebApplication","name":"주식·채권 비중 조절(리밸런싱) 수익률 계산기","url":"https://investingbaby.com/rebalancing-backtest/","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}]}</script>
+  <style>
+    :root{--bg-0:#0F1419;--bg-1:#161D26;--bg-2:#1E2733;--bd-1:#2F3C4E;--bd-2:#44556C;--green-ink:#34D399;--green-ring:#10B981;--amber:#F59E0B;--up:#F87171;--down:#60A5FA;--txt-1:#F8FAFC;--txt-2:#CBD5E1;--txt-3:#94A3B8}
+    *{box-sizing:border-box}html,body{max-width:100%;overflow-x:hidden}body{margin:0;background:var(--bg-0);color:var(--txt-1);font-family:'Pretendard','Inter','Noto Sans KR',-apple-system,sans-serif;line-height:1.55;word-break:keep-all}
+    .tnum{font-variant-numeric:tabular-nums}.wrap{max-width:980px;margin:0 auto;padding:12px 14px 48px}
+    .top-hdr{height:48px;background:var(--bg-1);border-bottom:1px solid var(--bd-1);position:sticky;top:0;z-index:30}.top-hdr-in{max-width:980px;height:100%;margin:0 auto;padding:0 14px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:7px;text-decoration:none;color:var(--txt-1);font-weight:800;font-size:14.5px}.brand-ico{width:24px;height:24px;border-radius:6px;background:linear-gradient(135deg,#0284c7,#10b981);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:12px}
+    .hdr-links{display:flex;gap:6px}.hdr-btn{padding:5px 9px;border-radius:8px;font-size:12px;font-weight:600;text-decoration:none;color:var(--txt-2);background:var(--bg-2);border:1px solid var(--bd-1)}
+    .badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(16,185,129,.14);color:var(--green-ink);border:1px solid rgba(16,185,129,.35)}
+    h1{margin:8px 0 6px;font-size:clamp(20px,4.8vw,28px);line-height:1.25;font-weight:800}.sub{margin:0 0 12px;font-size:13.5px;color:var(--txt-2)}
+    .presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.preset-btn{padding:6px 11px;border-radius:999px;font-size:12px;font-weight:700;background:var(--bg-2);color:var(--txt-2);border:1px solid var(--bd-1);cursor:pointer;min-height:34px}.preset-btn.active,.preset-btn:hover{background:rgba(16,185,129,.16);color:var(--green-ink);border-color:var(--green-ring)}
+    .hero-verdict{background:linear-gradient(135deg,rgba(16,185,129,.13),rgba(30,39,51,.92));border:1.5px solid var(--green-ring);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+    .hero-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}.hero-lbl{font-size:12.5px;font-weight:700;color:var(--green-ink)}.hero-tag{font-size:11px;font-weight:700;color:var(--txt-3);background:rgba(15,20,25,.65);padding:2px 8px;border-radius:999px;border:1px solid var(--bd-1)}
+    .hero-num{font-size:clamp(23px,6.2vw,33px);font-weight:900;line-height:1.2;margin:4px 0 6px}.hero-num.g{color:var(--green-ink)}.hero-num.dn{color:var(--down)}
+    .hero-sub{font-size:12.5px;color:var(--txt-2);margin:0}.action-box{margin-top:10px;padding:11px 13px;border-radius:11px;background:rgba(15,20,25,.78);border:1px solid var(--bd-2);font-size:13px}.action-box strong.act-tag{color:var(--amber);margin-right:4px}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .panel{background:var(--bg-1);border:1px solid var(--bd-1);border-radius:14px;padding:14px}.panel-title{font-size:13px;font-weight:700;color:var(--txt-2);margin:0 0 11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+    .field{margin-bottom:11px}.field label{display:flex;justify-content:space-between;gap:6px;font-size:13px;font-weight:600;color:var(--txt-2);margin-bottom:5px}.unit-hint{font-size:12px;color:var(--green-ink);font-weight:800}
+    .inp-row{display:grid;grid-template-columns:1fr 92px;gap:8px;align-items:center}.rng{width:100%;height:6px;accent-color:var(--green-ring)}.inp{width:100%;height:42px;padding:0 10px;border-radius:10px;background:var(--bg-0);border:1px solid var(--bd-2);color:var(--txt-1);font-size:15px;font-weight:700}
+    .kpi-card{background:var(--bg-0);border:1px solid var(--bd-1);border-radius:11px;padding:11px}.kpi-card.hl{border-color:var(--green-ring);background:rgba(16,185,129,.08)}
+    .kpi-lbl{font-size:11.5px;color:var(--txt-3);font-weight:600}.kpi-val{font-size:clamp(17px,4.2vw,21px);font-weight:800;margin-top:3px}.kpi-val.g{color:var(--green-ink)}.kpi-val.dn{color:var(--down)}.kpi-sub{font-size:11px;color:var(--txt-3);margin-top:3px}
+    .chart-box{margin-top:12px;padding:13px;border-radius:12px;background:var(--bg-0);border:1px solid var(--bd-1)}.chart-hdr{font-size:12px;font-weight:700;color:var(--txt-3);margin:0 0 8px;display:flex;justify-content:space-between}.legend-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;font-size:12px;font-weight:700;color:var(--txt-2)}.lg-dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:middle}
+    .acc{margin-top:12px;border:1px solid var(--bd-1);border-radius:12px;overflow:hidden;background:var(--bg-1)}.acc summary{padding:11px 13px;cursor:pointer;font-size:13px;font-weight:700;color:var(--txt-2);list-style:none;display:flex;justify-content:space-between}.acc-body{padding:10px 13px;border-top:1px solid var(--bd-1);font-size:12.5px;color:var(--txt-2)}.acc-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid rgba(47,60,78,.5)}.acc-row:last-child{border-bottom:none}
+    .next-grid{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.next-card{display:block;padding:12px 13px;border-radius:12px;background:var(--bg-1);border:1px solid var(--bd-1);text-decoration:none;color:var(--txt-1);font-size:13px;font-weight:700}.next-card small{display:block;font-size:11.5px;color:var(--txt-3);margin-top:2px}
+    .disc{margin-top:18px;font-size:11.5px;color:var(--txt-3)}
+    @media(max-width:768px){.grid-2,.next-grid{grid-template-columns:1fr}.grid-3{grid-template-columns:1fr 1fr}.grid-3 .kpi-card.hl{grid-column:1/-1}.inp-row{grid-template-columns:1fr 84px}.acc-row{flex-direction:column;gap:2px}}
+  </style>
+</head>
+<body>
+<header class="top-hdr"><div class="top-hdr-in"><a class="brand" href="/"><span class="brand-ico">↗</span><span>투자데이터허브</span></a><div class="hdr-links"><a class="hdr-btn" href="/calculators/">전체 계산기</a><a class="hdr-btn" href="/links/">핵심 링크</a></div></div></header>
+<main class="wrap">
+  <span class="badge">60/40 · 올웨더 자산배분 비교 · 10년 백테스트</span>
+  <h1>주식·채권 비중 조절(리밸런싱) 수익률 계산기</h1>
+  <p class="sub">주식·채권·현금을 그냥 들고 있을 때와 정기적으로 비중을 맞출 때(리밸런싱)의 연평균 수익률(CAGR)과 최대 하락폭(MDD)을 비교합니다.</p>
+  <div class="presets" id="presetBar">
+    <button type="button" class="preset-btn active" data-p="0">클래식 60/40 (주식60·채권40)</button>
+    <button type="button" class="preset-btn" data-p="1">올웨더 (주식30·채권55·현금15)</button>
+    <button type="button" class="preset-btn" data-p="2">공격형 80/20 (주식80·채권20)</button>
+  </div>
+  <section class="hero-verdict" aria-live="polite">
+    <div class="hero-top"><span class="hero-lbl">비중 조절(리밸런싱) 최대 하락폭(MDD) 방어 &amp; 최종 자산</span><span id="heroTag" class="hero-tag tnum">연 1회 vs 단순보유</span></div>
+    <div id="heroNum" class="hero-num g tnum">-</div>
+    <p id="heroSub" class="hero-sub tnum">계산 중...</p>
+    <div id="actionBox" class="action-box"></div>
+  </section>
+  <div class="grid-2">
+    <section class="panel">
+      <div class="panel-title"><span>자산 비중 &amp; 리밸런싱 주기</span><span class="tnum" style="color:var(--green-ink)">10년 사이클</span></div>
+      <div class="field"><label for="fSeed">초기 투자금 (만 원) <span id="uSeed" class="unit-hint">1억 원</span></label><div class="inp-row"><input id="rSeed" class="rng" type="range" min="1000" max="50000" step="1000" value="10000" /><input id="fSeed" class="inp" type="number" inputmode="decimal" value="10000" step="1000" /></div></div>
+      <div class="field"><label for="fEq">주식 비중 (%) <span id="uEq" class="unit-hint">60%</span></label><div class="inp-row"><input id="rEq" class="rng" type="range" min="10" max="95" step="5" value="60" /><input id="fEq" class="inp" type="number" inputmode="decimal" value="60" step="5" /></div></div>
+      <div class="field"><label for="fBd">채권 비중 (%) <span id="uBd" class="unit-hint">40%</span></label><div class="inp-row"><input id="rBd" class="rng" type="range" min="0" max="85" step="5" value="40" /><input id="fBd" class="inp" type="number" inputmode="decimal" value="40" step="5" /></div></div>
+      <div class="field"><label>자동 배정 현금(파킹) 비중: <span id="uCash" class="unit-hint">0%</span></label></div>
+      <div class="field"><label for="fMode">비중 조절(리밸런싱) 방식</label><select id="fMode" class="inp"><option value="annual">연 1회 정기 리밸런싱</option><option value="quarter">분기별 (연 4회) 리밸런싱</option><option value="band">±5%p 비중 이탈 시 리밸런싱</option></select></div>
+    </section>
+    <section class="panel">
+      <div class="panel-title"><span>연평균 수익률(CAGR) · 최대 하락폭(MDD) 비교</span></div>
+      <div class="grid-3">
+        <div class="kpi-card hl"><div class="kpi-lbl">연평균 수익률(CAGR)</div><div id="kCagr" class="kpi-val g tnum">-</div><div id="kBhCagr" class="kpi-sub">단순보유 대비</div></div>
+        <div class="kpi-card"><div class="kpi-lbl">최대 하락폭(MDD)</div><div id="kMdd" class="kpi-val dn tnum">-</div><div id="kBhMdd" class="kpi-sub">단순보유 대비</div></div>
+        <div class="kpi-card"><div class="kpi-lbl">위험대비 성과(샤프)</div><div id="kShp" class="kpi-val tnum">-</div><div id="kBonus" class="kpi-sub">원화 차이</div></div>
+      </div>
+      <div class="chart-box" id="chartBox"></div>
+      <details class="acc"><summary>10년 누적 자산 · 리밸런싱 횟수 상세 <span>▼</span></summary><div class="acc-body tnum" id="formulaBody"></div></details>
+    </section>
+  </div>
+  <nav class="next-grid"><a class="next-card" href="/momentum-ma-backtest/">하락장 대피(이동평균선 매매) 백테스터 →<small>50일·200일선 · 모멘텀 방어 전략</small></a><a class="next-card" href="/dip-buying-backtest/">폭락장 물타기 vs 매달 적립식 투자 비교 →<small>현금 대기 기회비용 백테스트</small></a></nav>
+  <p class="disc">※ 본 백테스터는 최근 10년(2017~2026) 대표적 시장 등락 사이클을 반영한 교육·참고용 시뮬레이터입니다.</p>
+</main>
+<script src="/monetize_config.js"></script>
+<script>(function(){
+function fmtManS(man){var s=man<0?'-':'',a=Math.abs(man);if(a>=10000){var e=Math.floor(a/10000),r=Math.round(a%10000);return s+e+'억'+(r>0?' '+r.toLocaleString()+'만':' 원');}return s+Math.round(a).toLocaleString()+'만 원';}
+function syncPair(rId,iId,fn){var r=document.getElementById(rId),i=document.getElementById(iId);r.addEventListener('input',function(){i.value=r.value;fn();});i.addEventListener('input',function(){var v=parseFloat(i.value);if(Number.isFinite(v))r.value=Math.min(parseFloat(r.max),Math.max(parseFloat(r.min),v));fn();});}
+var EQ_Q=[5.5,3.1,4.0,6.1,-1.2,3.4,7.2,-13.5,13.1,3.8,1.2,8.5,-19.6,20.0,8.5,11.7,5.8,8.2,0.2,10.6,-4.9,-16.4,-5.3,7.1,7.0,8.3,-3.6,11.2,10.2,3.9,5.5,2.4,-3.5,6.8,4.2,5.1,3.8,-2.1,5.4,4.9];
+var BD_Q=[0.8,1.4,0.9,-0.4,-1.5,-0.2,0.1,1.6,2.9,3.1,2.3,0.2,3.2,2.9,0.6,0.7,-3.4,1.8,0.1,0.0,-5.9,-4.7,-4.8,1.9,3.0,-0.8,-3.2,6.8,-0.8,0.1,5.2,-3.1,2.5,1.2,1.8,0.9,1.1,1.5,0.8,1.2];
+var CS_Q=EQ_Q.map(function(){return 0.85;});
+var PRESETS=[{eq:60,bd:40},{eq:30,bd:55},{eq:80,bd:20}];
+function sim(seed,wE,wB,wC,mode){
+  var e=seed*wE,b=seed*wB,c=seed*wC,curve=[seed],qR=[],pk=seed,mdd=0,rebs=0;
+  for(var i=0;i<EQ_Q.length;i++){
+    var prev=e+b+c;e*=(1+EQ_Q[i]/100);b*=(1+BD_Q[i]/100);c*=(1+CS_Q[i]/100);var tot=e+b+c;qR.push(tot/prev-1);
+    if(tot>pk)pk=tot;var dd=(tot-pk)/pk*100;if(dd<mdd)mdd=dd;
+    var doR=(mode==='quarter')||(mode==='annual'&&(i+1)%4===0)||(mode==='band'&&(Math.abs(e/tot-wE)>=0.05||Math.abs(b/tot-wB)>=0.05));
+    if(doR&&i<EQ_Q.length-1){tot*=0.9995;e=tot*wE;b=tot*wB;c=tot*wC;rebs++;}
+    curve.push(tot);
+  }
+  var end=curve[curve.length-1],cagr=(Math.pow(end/seed,1/10)-1)*100,mean=qR.reduce(function(a,x){return a+x;},0)/qR.length;
+  var sd=Math.sqrt(qR.reduce(function(a,x){return a+(x-mean)*(x-mean);},0)/qR.length),sharpe=sd>0?((mean*4-0.03)/(sd*2)):0;
+  return{end:end,cagr:cagr,mdd:mdd,sharpe:sharpe,curve:curve,rebs:rebs};
+}
+function render(){
+  var seed=parseFloat(document.getElementById('fSeed').value)||10000,eq=Math.max(0,Math.min(100,parseFloat(document.getElementById('fEq').value)||60)),bd=Math.max(0,Math.min(100-eq,parseFloat(document.getElementById('fBd').value)||40)),cs=Math.max(0,100-eq-bd),mode=document.getElementById('fMode').value;
+  document.getElementById('uSeed').textContent=fmtManS(seed);document.getElementById('uEq').textContent=eq+'%';document.getElementById('uBd').textContent=bd+'%';document.getElementById('uCash').textContent=cs+'%';
+  var rb=sim(seed,eq/100,bd/100,cs/100,mode),bh=sim(seed,eq/100,bd/100,cs/100,'none'),bonus=rb.end-bh.end,mddSave=Math.abs(bh.mdd)-Math.abs(rb.mdd);
+  document.getElementById('heroTag').textContent=(mode==='annual'?'연 1회':mode==='quarter'?'분기별':'±5%p 밴드')+' ('+rb.rebs+'회 실행)';
+  document.getElementById('heroNum').textContent='최대낙폭 '+rb.mdd.toFixed(1)+'% · 최종 '+fmtManS(rb.end);
+  document.getElementById('heroSub').textContent='단순 보유 대비 최대 하락폭(MDD) '+(mddSave>=0?'-'+mddSave.toFixed(1)+'%p 방어':'+'+Math.abs(mddSave).toFixed(1)+'%p')+' · 샤프지수 '+rb.sharpe.toFixed(2)+' vs '+bh.sharpe.toFixed(2);
+  document.getElementById('actionBox').innerHTML=mddSave>1.5?'<strong class="act-tag">지금 1순위 액션:</strong> 비중 조절만으로 폭락장 최대 하락폭(MDD)을 '+mddSave.toFixed(1)+'%p 줄였습니다. 강세장에서 커진 주식 비중을 연 1회 덜어내야 다음 하락장에서 계좌가 버팁니다.':'<strong class="act-tag">지금 1순위 액션:</strong> 매도 수수료와 세금을 아끼려면 주식을 팔기보다 매달 넣는 신규 적립금을 비중이 줄어든 자산에 채워 넣는 "적립식 리밸런싱"부터 시작하세요.';
+  document.getElementById('kCagr').textContent=rb.cagr.toFixed(2)+'%';document.getElementById('kBhCagr').textContent='단순보유 '+bh.cagr.toFixed(2)+'%';
+  document.getElementById('kMdd').textContent=rb.mdd.toFixed(1)+'%';document.getElementById('kBhMdd').textContent='단순보유 '+bh.mdd.toFixed(1)+'%';
+  document.getElementById('kShp').textContent=rb.sharpe.toFixed(2);document.getElementById('kBonus').textContent=(bonus>=0?'+':'')+fmtManS(bonus);
+  var maxV=Math.max.apply(null,rb.curve.concat(bh.curve));
+  function pts(arr){return arr.map(function(v,i){return(26+(i/(arr.length-1))*314).toFixed(1)+','+(124-(v/maxV)*104).toFixed(1);}).join(' ');}
+  document.getElementById('chartBox').innerHTML='<div class="chart-hdr"><span>10년 누적 자산 곡선 비교</span><span>단위: 원화</span></div><div class="legend-row"><span><i class="lg-dot" style="background:#10B981"></i>리밸런싱 ('+fmtManS(rb.end)+')</span><span><i class="lg-dot" style="background:#60A5FA"></i>단순 보유 ('+fmtManS(bh.end)+')</span></div><svg viewBox="0 0 360 142" width="100%" role="img" aria-label="리밸런싱 누적 자산 곡선"><polyline fill="none" stroke="#60A5FA" stroke-width="2" stroke-dasharray="4 2" points="'+pts(bh.curve)+'"/><polyline fill="none" stroke="#10B981" stroke-width="2.6" points="'+pts(rb.curve)+'"/><text x="26" y="138" fill="#94A3B8" font-size="11">1년차</text><text x="183" y="138" text-anchor="middle" fill="#94A3B8" font-size="11">5년차(하락장)</text><text x="340" y="138" text-anchor="end" fill="#94A3B8" font-size="11">10년차</text></svg>';
+  document.getElementById('formulaBody').innerHTML='<div class="acc-row"><span>리밸런싱 최종 자산 / 실행 횟수</span><strong style="color:var(--green-ink)">'+fmtManS(rb.end)+' ('+rb.rebs+'회)</strong></div><div class="acc-row"><span>단순 보유 최종 자산</span><strong>'+fmtManS(bh.end)+'</strong></div><div class="acc-row"><span>위험대비 수익(샤프지수)</span><strong>리밸런싱 '+rb.sharpe.toFixed(2)+' vs 단순보유 '+bh.sharpe.toFixed(2)+'</strong></div>';
+}
+syncPair('rSeed','fSeed',render);syncPair('rEq','fEq',render);syncPair('rBd','fBd',render);document.getElementById('fMode').addEventListener('change',render);
+document.getElementById('presetBar').addEventListener('click',function(e){var b=e.target.closest('[data-p]');if(!b)return;document.querySelectorAll('.preset-btn').forEach(function(x){x.classList.remove('active');});b.classList.add('active');var p=PRESETS[Number(b.dataset.p)];document.getElementById('fEq').value=p.eq;document.getElementById('rEq').value=p.eq;document.getElementById('fBd').value=p.bd;document.getElementById('rBd').value=p.bd;render();});
+render();
+})();</script>
+</body>
+</html>

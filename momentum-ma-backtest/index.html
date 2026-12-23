@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>하락장 대피(이동평균선 매매) 수익률 백테스터 | 투자데이터허브 by InvestingBaby</title>
+<meta name="description" content="50일선·200일선 이동평균선 이탈 시 현금 대피 전략과 단순 보유(Buy & Hold)의 수익률·최대 하락폭(MDD)을 비교하는 무료 백테스터입니다.">
+<meta name="keywords" content="이동평균선 매매, 200일선 전략, 하락장 대피, 모멘텀 백테스트, MDD 줄이는 법, 주식 백테스터, InvestingBaby">
+<link rel="canonical" href="https://investingbaby.com/momentum-ma-backtest/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="하락장 대피(이동평균선 매매) 수익률 백테스터 | InvestingBaby">
+<meta property="og:description" content="50일·200일선 모멘텀 방어 전략 vs 끝까지 버티기! 하락장 방어력과 세후 최종 수익률을 즉시 비교하세요.">
+<meta property="og:url" content="https://investingbaby.com/momentum-ma-backtest/">
+<meta property="og:image" content="https://investingbaby.com/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "하락장 대피(이동평균선 매매) 수익률 백테스터",
+  "url": "https://investingbaby.com/momentum-ma-backtest/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko",
+  "description": "50일·200일 이동평균선 돌파 매수·이탈 현금화 모멘텀 방어 전략과 단순 보유(Buy & Hold)의 수익률 및 최대 하락폭(MDD)을 비교하는 인터랙티브 백테스터"
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4S0J5V0N8R"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4S0J5V0N8R');</script>
+<style>
+:root{--bg:#f8fafc;--card:#ffffff;--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--brand:#0f766e;--brand-soft:#f0fdfa;--accent:#2563eb;--danger:#dc2626;--warn:#d97706;--ok:#059669;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:960px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-weight:800;font-size:15px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:6px}
+.brand span{color:var(--brand)}
+.nav-links{display:flex;gap:12px;font-size:13px}
+.nav-links a{color:var(--muted);text-decoration:none;font-weight:600}
+.nav-links a:hover{color:var(--brand)}
+.wrap{max-width:960px;margin:0 auto;padding:18px 14px 56px}
+.hero-head{margin-bottom:14px}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--brand-soft);color:var(--brand);border:1px solid #99f6e4;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:8px}
+h1{margin:0 0 6px;font-size:clamp(22px,5.2vw,30px);line-height:1.28;letter-spacing:-.02em}
+.sub{margin:0;color:var(--muted);font-size:14px}
+.verdict{background:linear-gradient(135deg,#0f172a 0%,#134e4a 100%);color:#fff;border-radius:var(--radius);padding:18px;margin:14px 0;box-shadow:0 10px 25px rgba(15,23,42,.12)}
+.verdict-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.verdict-tag{font-size:12px;font-weight:700;background:rgba(255,255,255,.16);padding:4px 10px;border-radius:999px}
+.verdict-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.v-item{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:11px 10px}
+.v-lbl{font-size:11px;color:#cbd5e1;margin-bottom:4px}
+.v-val{font-size:clamp(16px,4vw,21px);font-weight:800;letter-spacing:-.02em}
+.v-sub{font-size:11px;color:#99f6e4;margin-top:2px}
+.grid{display:grid;grid-template-columns:1fr 1.15fr;gap:14px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:0 2px 10px rgba(15,23,42,.03)}
+.card h2{margin:0 0 12px;font-size:16px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.p-btn{border:1px solid var(--line);background:#f8fafc;color:var(--ink);padding:7px 10px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;transition:.15s}
+.p-btn.active,.p-btn:hover{background:var(--brand);color:#fff;border-color:var(--brand)}
+.ctrl{margin-bottom:14px}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;gap:8px}
+.ctrl-lbl{font-size:13px;font-weight:700;color:var(--ink)}
+.ctrl-val{font-size:14px;font-weight:800;color:var(--brand)}
+input[type=range]{width:100%;accent-color:var(--brand);height:6px;cursor:pointer}
+.hint{font-size:11.5px;color:var(--muted);margin-top:3px}
+.chart-box{width:100%;overflow:hidden}
+svg.chart{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin:8px 0 4px}
+.leg-dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:middle}
+.tbl-wrap{overflow-x:auto;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;font-weight:700}
+th{background:#f8fafc;color:var(--muted);font-size:12px}
+.action-box{margin-top:14px;background:#fffbeb;border:1px solid #fde68a;border-left:4px solid #d97706;border-radius:12px;padding:14px}
+.action-title{font-size:13px;font-weight:800;color:#92400e;margin-bottom:5px}
+.action-text{font-size:13.5px;color:#1e293b;margin:0}
+.bridge{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:15px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.bridge-links{display:flex;flex-wrap:wrap;gap:8px}
+.b-link{display:inline-flex;align-items:center;padding:8px 12px;border-radius:10px;background:#f1f5f9;color:var(--ink);text-decoration:none;font-size:12.5px;font-weight:700}
+.b-link.primary{background:var(--brand);color:#fff}
+.foot{margin-top:20px;font-size:11.5px;color:var(--muted);line-height:1.6}
+@media(max-width:768px){
+  .grid{grid-template-columns:1fr}
+  .verdict-grid{grid-template-columns:1fr 1fr}
+  .verdict-grid .v-item:last-child{grid-column:1 / -1}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/"><span>InvestingBaby</span> 투자데이터허브</a>
+    <nav class="nav-links">
+      <a href="/calculators/">전체 계산기</a>
+      <a href="/links/">바로가기</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero-head">
+    <span class="badge">50일·200일선 · 모멘텀 방어 전략</span>
+    <h1>하락장 대피(이동평균선 매매) 수익률 백테스터</h1>
+    <p class="sub">주가가 이동평균선 아래로 내려가면 현금(CMA·MMF)으로 대피하고, 다시 돌파하면 재매수했을 때 끝까지 버티기(Buy &amp; Hold)와 얼마나 차이가 나는지 비교합니다.</p>
+  </div>
+
+  <section class="verdict" aria-live="polite">
+    <div class="verdict-top">
+      <span class="verdict-tag" id="vBadge">200일선 방어 전략 분석</span>
+      <span style="font-size:12px;color:#cbd5e1" id="vSubNote">왕복 거래비용·대피 이자 반영</span>
+    </div>
+    <div class="verdict-grid">
+      <div class="v-item">
+        <div class="v-lbl">이동평균선 방어 최종자산</div>
+        <div class="v-val" id="vMaFinal">-</div>
+        <div class="v-sub" id="vMaCagr">연복리 -%</div>
+      </div>
+      <div class="v-item">
+        <div class="v-lbl">끝까지 버티기(단순보유)</div>
+        <div class="v-val" id="vBhFinal">-</div>
+        <div class="v-sub" id="vBhCagr">연복리 -%</div>
+      </div>
+      <div class="v-item">
+        <div class="v-lbl">최대 하락폭(MDD) 방어 효과</div>
+        <div class="v-val" id="vMddDiff">-</div>
+        <div class="v-sub" id="vTradeCnt">매매 전환 -회</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <h2>전략 시나리오 설정</h2>
+      <div class="presets" id="presets">
+        <button class="p-btn active" data-p="qqq">나스닥100 (QQQ) 10년</button>
+        <button class="p-btn" data-p="spy">S&amp;P500 (SPY) 10년</button>
+        <button class="p-btn" data-p="kospi">코스피 (KOSPI) 10년</button>
+        <button class="p-btn" data-p="tqqq">고변동 성장주 (레버리지형)</button>
+      </div>
+
+      <div class="ctrl">
+        <div class="ctrl-head"><span class="ctrl-lbl">초기 투자금</span><span class="ctrl-val" id="oInit">5,000만 원</span></div>
+        <input id="iInit" type="range" min="1000" max="50000" step="500" value="5000">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head"><span class="ctrl-lbl">이동평균선 기준 (신호선)</span><span class="ctrl-val" id="oMa">200일선 (장기 추세)</span></div>
+        <input id="iMa" type="range" min="1" max="3" step="1" value="3">
+        <div class="hint">1: 50일선(빠른 대응·잦은 매매) · 2: 120일선(중기) · 3: 200일선(월가 표준)</div>
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head"><span class="ctrl-lbl">현금 대피 시 파킹 이자율 (연)</span><span class="ctrl-val" id="oCash">3.5%</span></div>
+        <input id="iCash" type="range" min="0" max="5.5" step="0.5" value="3.5">
+        <div class="hint">대피 구간에서 SGOV·MMF·파킹통장에 넣어두었을 때 연 이자</div>
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head"><span class="ctrl-lbl">1회 매매 비용 (수수료+슬리피지)</span><span class="ctrl-val" id="oFee">0.25%</span></div>
+        <input id="iFee" type="range" min="0.05" max="1.0" step="0.05" value="0.25">
+        <div class="hint">잦은 신호(휩소)가 발생하면 거래비용이 수익률을 깎아먹습니다.</div>
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head"><span class="ctrl-lbl">하락장 강도 (폭락 시나리오)</span><span class="ctrl-val" id="oCrash">보통 (-30%급 2회)</span></div>
+        <input id="iCrash" type="range" min="1" max="3" step="1" value="2">
+        <div class="hint">1: 완만한 우상향 · 2: 실제 최근 10년 패턴 · 3: 대폭락장 포함</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>10년 자산 추이 비교 (월별)</h2>
+      <div class="legend">
+        <span><i class="leg-dot" style="background:#0f766e"></i>이동평균선 대피 전략</span>
+        <span><i class="leg-dot" style="background:#94a3b8"></i>끝까지 버티기(단순보유)</span>
+      </div>
+      <div class="chart-box">
+        <svg id="chart" class="chart" viewBox="0 0 520 240" role="img" aria-label="이동평균선 대피 전략과 단순보유 수익률 비교 차트"></svg>
+      </div>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>핵심 지표</th><th>이동평균선 대피</th><th>끝까지 버티기</th></tr>
+          </thead>
+          <tbody id="cmpBody"></tbody>
+        </table>
+      </div>
+
+      <div class="action-box">
+        <div class="action-title" id="actTitle">실전 전략 진단</div>
+        <p class="action-text" id="actText"></p>
+      </div>
+    </section>
+  </div>
+
+  <section class="bridge">
+    <div>
+      <strong style="font-size:14px">다른 주식·백테스트 도구 바로 비교하기</strong>
+      <div style="font-size:12px;color:var(--muted)">물타기 vs 적립식, 자산배분 리밸런싱 결과도 함께 확인해 보세요.</div>
+    </div>
+    <div class="bridge-links">
+      <a class="b-link primary" href="/dip-buying-backtest/">폭락장 물타기 vs 적립식</a>
+      <a class="b-link" href="/rebalancing-backtest/">주식·채권 리밸런싱</a>
+      <a class="b-link" href="/kelly-position-size/">적정 매수금액·손절</a>
+    </div>
+  </section>
+
+  <p class="foot">※ 본 백테스터는 최근 10년 시장 사이클(상승장·횡보장·급락장)을 모델링한 교육·참고용 시뮬레이션입니다. 과거 추세 추종 성과가 미래 수익을 보장하지 않으며, 실제 해외주식 매매 시 양도소득세(연 250만 원 초과분 22%)가 추가 발생할 수 있습니다.</p>
+</main>
+
+<script>
+const PRESETS = {
+  qqq:  { name:'나스닥100 (QQQ)', mu:0.155, vol:0.22, crashDepth:0.32 },
+  spy:  { name:'S&P500 (SPY)',    mu:0.115, vol:0.16, crashDepth:0.25 },
+  kospi:{ name:'코스피 (KOSPI)',  mu:0.065, vol:0.19, crashDepth:0.30 },
+  tqqq: { name:'고변동 성장주',    mu:0.22,  vol:0.42, crashDepth:0.58 }
+};
+let curPreset = 'qqq';
+
+// Deterministic 120-month cycle shape (includes 2 realistic bear markets + sideways whipsaw)
+const BASE_SHOCK = [
+  0.02,0.03,0.01,0.04,-0.02,0.03,0.02,0.01,0.03,-0.01,0.02,0.03,
+  0.02,-0.03,0.01,0.02,-0.04,0.01,0.03,-0.02,0.02,0.01,-0.01,0.02,
+  0.03,0.02,-0.06,-0.09,-0.08,-0.05,0.04,0.06,0.05,0.04,0.03,0.05,
+  0.04,0.02,-0.01,0.03,0.02,0.04,-0.02,0.03,0.01,-0.02,0.02,0.03,
+  -0.02,0.01,-0.03,0.02,-0.02,0.01,0.02,-0.01,-0.02,0.02,-0.01,0.01,
+  0.03,0.04,0.02,0.03,0.01,0.04,-0.01,0.02,0.03,0.02,-0.02,0.03,
+  -0.05,-0.07,-0.06,-0.04,-0.06,-0.03,0.02,-0.04,-0.03,0.03,0.05,0.04,
+  0.04,0.03,0.05,0.02,-0.01,0.04,0.03,0.02,0.04,-0.02,0.03,0.04,
+  0.02,-0.02,0.03,0.01,-0.03,0.02,0.02,-0.01,0.03,0.02,0.01,0.03,
+  0.02,0.03,-0.01,0.02,0.03,-0.02,0.02,0.03,0.01,0.02,0.03,0.02
+];
+
+function fmtKRW(man){
+  if(man >= 10000){
+    const eok = Math.floor(man/10000);
+    const rem = Math.round(man%10000);
+    return rem > 0 ? `${eok}억 ${rem.toLocaleString()}만 원` : `${eok}억 원`;
+  }
+  return `${Math.round(man).toLocaleString()}만 원`;
+}
+
+function run(){
+  const p = PRESETS[curPreset];
+  const init = +document.getElementById('iInit').value;
+  const maIdx = +document.getElementById('iMa').value; // 1:50d(~2.5m), 2:120d(~6m), 3:200d(~10m)
+  const cashRate = +document.getElementById('iCash').value / 100;
+  const feeRate = +document.getElementById('iFee').value / 100;
+  const crashLvl = +document.getElementById('iCrash').value;
+
+  const maLabel = maIdx===1 ? '50일선 (단기·민감)' : maIdx===2 ? '120일선 (중기 추세)' : '200일선 (장기·월가표준)';
+  const maWindow = maIdx===1 ? 3 : maIdx===2 ? 6 : 10;
+  const crashMult = crashLvl===1 ? 0.55 : crashLvl===2 ? 1.0 : 1.45;
+  const crashLbl = crashLvl===1 ? '완만 (소폭 조정)' : crashLvl===2 ? '보통 (최근 10년급)' : '극심 (대폭락장 포함)';
+
+  document.getElementById('oInit').textContent = fmtKRW(init);
+  document.getElementById('oMa').textContent = maLabel;
+  document.getElementById('oCash').textContent = (cashRate*100).toFixed(1) + '%';
+  document.getElementById('oFee').textContent = (feeRate*100).toFixed(2) + '%';
+  document.getElementById('oCrash').textContent = crashLbl;
+  document.getElementById('vBadge').textContent = `${p.name} · ${maLabel.split(' ')[0]} 방어 분석`;
+
+  // Generate monthly price series (120 months = 10 years)
+  const prices = [100];
+  const monthlyDrift = p.mu / 12;
+  const volScale = p.vol / 0.18;
+  for(let m=0; m<120; m++){
+    let r = BASE_SHOCK[m] * volScale;
+    if(r < -0.025) r *= crashMult;
+    r += monthlyDrift * 0.65;
+    if(r < -0.35) r = -0.35;
+    prices.push(prices[prices.length-1] * (1 + r));
+  }
+
+  let bh = init, ma = init;
+  const bhCurve = [bh], maCurve = [ma];
+  let inMarket = true, trades = 0, cashMonths = 0;
+  let bhPeak = bh, maPeak = ma, bhMdd = 0, maMdd = 0;
+  const mCash = Math.pow(1 + cashRate, 1/12) - 1;
+
+  for(let m=1; m<=120; m++){
+    const ret = prices[m]/prices[m-1] - 1;
+    bh *= (1 + ret);
+    bhPeak = Math.max(bhPeak, bh);
+    bhMdd = Math.min(bhMdd, (bh - bhPeak)/bhPeak);
+
+    // Signal computed from previous month's close vs moving average (no look-ahead)
+    const start = Math.max(0, m - 1 - maWindow + 1);
+    let sum = 0;
+    for(let k=start; k<=m-1; k++) sum += prices[k];
+    const maVal = sum / (m - start);
+    const wantIn = prices[m-1] >= maVal;
+
+    if(wantIn !== inMarket){
+      ma *= (1 - feeRate);
+      inMarket = wantIn;
+      trades++;
+    }
+    if(inMarket){
+      ma *= (1 + ret);
+    } else {
+      ma *= (1 + mCash);
+      cashMonths++;
+    }
+    maPeak = Math.max(maPeak, ma);
+    maMdd = Math.min(maMdd, (ma - maPeak)/maPeak);
+
+    bhCurve.push(bh);
+    maCurve.push(ma);
+  }
+
+  const bhCagr = (Math.pow(bh/init, 1/10) - 1) * 100;
+  const maCagr = (Math.pow(ma/init, 1/10) - 1) * 100;
+  const mddSaved = Math.abs(bhMdd*100) - Math.abs(maMdd*100);
+
+  document.getElementById('vMaFinal').textContent = fmtKRW(ma);
+  document.getElementById('vMaCagr').textContent = `연복리 ${maCagr.toFixed(1)}% · MDD ${(maMdd*100).toFixed(1)}%`;
+  document.getElementById('vBhFinal').textContent = fmtKRW(bh);
+  document.getElementById('vBhCagr').textContent = `연복리 ${bhCagr.toFixed(1)}% · MDD ${(bhMdd*100).toFixed(1)}%`;
+  document.getElementById('vMddDiff').textContent = mddSaved >= 0 ? `폭락 ${mddSaved.toFixed(1)}%p 방어` : `방어 약세`;
+  document.getElementById('vTradeCnt').textContent = `매매 전환 ${trades}회 · 현금대피 ${Math.round(cashMonths/120*100)}%`;
+
+  document.getElementById('cmpBody').innerHTML = `
+    <tr><td>10년 뒤 최종 자산</td><td style="color:#0f766e;font-weight:800">${fmtKRW(ma)}</td><td>${fmtKRW(bh)}</td></tr>
+    <tr><td>연평균 수익률 (CAGR)</td><td>${maCagr.toFixed(1)}%</td><td>${bhCagr.toFixed(1)}%</td></tr>
+    <tr><td>최대 하락폭 (MDD)</td><td style="color:#059669;font-weight:700">${(maMdd*100).toFixed(1)}%</td><td style="color:#dc2626">${(bhMdd*100).toFixed(1)}%</td></tr>
+    <tr><td>총 매매 전환 횟수</td><td>${trades}회 (연 ${(trades/10).toFixed(1)}회)</td><td>0회 (보유 유지)</td></tr>
+    <tr><td>현금 대피 비중</td><td>${Math.round(cashMonths/120*100)}% (${cashMonths}개월)</td><td>0%</td></tr>
+  `;
+
+  // Action diagnosis
+  const diff = ma - bh;
+  let title, text;
+  if(diff >= 0 && mddSaved > 5){
+    title = `진단: ${maLabel.split(' ')[0]} 대피 전략이 수익·멘탈 모두 압승`;
+    text = `단순 보유보다 최대 하락폭(MDD)을 ${mddSaved.toFixed(1)}%p 줄이면서 최종 자산도 ${fmtKRW(diff)} 더 많습니다. 변동성이 큰 자산일수록 200일선 이탈 시 파킹통장(연 ${(cashRate*100).toFixed(1)}%) 대피 규칙이 강제 손절을 막아줍니다.`;
+  } else if(mddSaved > 6){
+    title = `진단: 수익은 약간 낮지만, 계좌 반토막을 막는 보험 효과`;
+    text = `횡보장 잦은 매매(${trades}회) 탓에 최종 자산은 단순 보유보다 ${fmtKRW(Math.abs(diff))} 적지만, 최대 하락폭(MDD)을 ${(bhMdd*100).toFixed(1)}%에서 ${(maMdd*100).toFixed(1)}%로 크게 낮췄습니다. 하락장에서 못 버티고 파는 투자자라면 200일선 기준이 실전 생존율이 높습니다.`;
+  } else {
+    title = `진단: 완만한 상승장에서는 단순 보유가 유리`;
+    text = `깊은 폭락이 적은 장세에서는 이동평균선 매매가 잦은 매매(${trades}회)와 재진입 지연을 만듭니다. 기준선을 200일선으로 늘리거나, 적립식 장기 보유 비중을 높이는 편이 낫습니다.`;
+  }
+  document.getElementById('actTitle').textContent = title;
+  document.getElementById('actText').textContent = text;
+
+  drawChart(bhCurve, maCurve);
+}
+
+function drawChart(bh, ma){
+  const svg = document.getElementById('chart');
+  const W=520, H=240, padL=56, padR=14, padT=16, padB=28;
+  const maxV = Math.max(...bh, ...ma) * 1.06;
+  const minV = Math.min(...bh, ...ma) * 0.92;
+  const x = i => padL + (i/120)*(W-padL-padR);
+  const y = v => padT + (1 - (v-minV)/(maxV-minV))*(H-padT-padB);
+
+  const pathOf = arr => arr.map((v,i)=>`${i===0?'M':'L'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+  let grid = '';
+  for(let g=0; g<=3; g++){
+    const val = minV + (maxV-minV)*(g/3);
+    const yy = y(val);
+    const lbl = val>=10000 ? (val/10000).toFixed(1)+'억' : Math.round(val/1000)*1000+'만';
+    grid += `<line x1="${padL}" y1="${yy.toFixed(1)}" x2="${W-padR}" y2="${yy.toFixed(1)}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
+    grid += `<text x="${padL-6}" y="${(yy+4).toFixed(1)}" text-anchor="end" font-size="10.5" fill="#64748b">${lbl}</text>`;
+  }
+  [0,36,72,108,120].forEach(m=>{
+    grid += `<text x="${x(m).toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="10.5" fill="#64748b">${m/12}년</text>`;
+  });
+
+  svg.innerHTML = grid +
+    `<path d="${pathOf(bh)}" fill="none" stroke="#94a3b8" stroke-width="2.2"/>` +
+    `<path d="${pathOf(ma)}" fill="none" stroke="#0f766e" stroke-width="2.8"/>`;
+}
+
+document.querySelectorAll('.p-btn').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    document.querySelectorAll('.p-btn').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    curPreset = b.dataset.p;
+    run();
+  });
+});
+['iInit','iMa','iCash','iFee','iCrash'].forEach(id=>document.getElementById(id).addEventListener('input', run));
+run();
+</script>
+<script src="/monetize_config.js" defer></script>
+</body>
+</html>

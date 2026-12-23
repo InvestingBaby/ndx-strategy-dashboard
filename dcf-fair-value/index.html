@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>주식 적정주가 계산기 (지금 싸게 사는 건지 확인 · 월가 DCF 모델) | 투자데이터허브</title>
+  <meta name="description" content="지금 이 주식이 싼지 비싼지 바로 확인하세요. 엔비디아·애플·삼성전자 등 현금흐름(FCF)·성장률·기대 할인율(WACC)·안전마진으로 월가 2단계 DCF 적정주가와 민감도 표를 계산합니다." />
+  <meta name="google-site-verification" content="fgZoa6Tv4-49OJO8ACsJl1tcf7sHwGTnaSdmNBcetck" />
+  <meta name="naver-site-verification" content="4dcfb4bbea3d2187ac1053751640afae8da4c5cd" />
+  <link rel="canonical" href="https://investingbaby.com/dcf-fair-value/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="투자데이터허브 by InvestingBaby" />
+  <meta property="og:title" content="주식 적정주가 계산기 (지금 싸게 사는 건지 확인 · 월가 DCF 모델)" />
+  <meta property="og:description" content="현금흐름(FCF)·성장률·기대 할인율(WACC)로 내 주식의 적정주가와 안전마진 매수가를 계산합니다." />
+  <meta property="og:url" content="https://investingbaby.com/dcf-fair-value/" />
+  <meta property="og:image" content="https://investingbaby.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="주식 적정주가 계산기 | 투자데이터허브" />
+  <meta name="twitter:description" content="지금 싸게 사는 건지 확인 · 월가 2단계 DCF 적정주가 계산기" />
+  <meta name="twitter:image" content="https://investingbaby.com/og-image.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://investingbaby.com/"},{"@type":"ListItem","position":2,"name":"계산기 허브","item":"https://investingbaby.com/calculators/"},{"@type":"ListItem","position":3,"name":"주식 적정주가 계산기","item":"https://investingbaby.com/dcf-fair-value/"}]},{"@type":"WebApplication","name":"주식 적정주가 계산기","url":"https://investingbaby.com/dcf-fair-value/","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}]}</script>
+  <style>
+    :root{--bg-0:#0F1419;--bg-1:#161D26;--bg-2:#1E2733;--bg-3:#273242;--bd-1:#2F3C4E;--bd-2:#44556C;--bd-3:#60748E;--green-ink:#34D399;--green-solid:#059669;--green-ring:#10B981;--amber:#F59E0B;--up:#F87171;--down:#60A5FA;--txt-1:#F8FAFC;--txt-2:#CBD5E1;--txt-3:#94A3B8}
+    *{box-sizing:border-box}html,body{max-width:100%;overflow-x:hidden}body{margin:0;background:var(--bg-0);color:var(--txt-1);font-family:'Pretendard','Inter','Noto Sans KR',-apple-system,sans-serif;line-height:1.55;word-break:keep-all}
+    .tnum{font-variant-numeric:tabular-nums}.wrap{max-width:980px;margin:0 auto;padding:12px 14px 48px}
+    .top-hdr{height:48px;background:var(--bg-1);border-bottom:1px solid var(--bd-1);position:sticky;top:0;z-index:30}
+    .top-hdr-in{max-width:980px;height:100%;margin:0 auto;padding:0 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .brand{display:flex;align-items:center;gap:7px;text-decoration:none;color:var(--txt-1);font-weight:800;font-size:14.5px}.brand-ico{width:24px;height:24px;border-radius:6px;background:linear-gradient(135deg,#0284c7,#10b981);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:12px}
+    .hdr-links{display:flex;gap:6px}.hdr-btn{padding:5px 9px;border-radius:8px;font-size:12px;font-weight:600;text-decoration:none;color:var(--txt-2);background:var(--bg-2);border:1px solid var(--bd-1)}
+    .badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(16,185,129,.14);color:var(--green-ink);border:1px solid rgba(16,185,129,.35)}
+    h1{margin:8px 0 6px;font-size:clamp(20px,4.8vw,28px);line-height:1.25;font-weight:800}.sub{margin:0 0 12px;font-size:13.5px;color:var(--txt-2)}
+    .presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.preset-btn{padding:6px 11px;border-radius:999px;font-size:12px;font-weight:700;background:var(--bg-2);color:var(--txt-2);border:1px solid var(--bd-1);cursor:pointer;min-height:34px}
+    .preset-btn.active,.preset-btn:hover{background:rgba(16,185,129,.16);color:var(--green-ink);border-color:var(--green-ring)}
+    .hero-verdict{background:linear-gradient(135deg,rgba(16,185,129,.13),rgba(30,39,51,.92));border:1.5px solid var(--green-ring);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+    .hero-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}.hero-lbl{font-size:12.5px;font-weight:700;color:var(--green-ink)}.hero-tag{font-size:11px;font-weight:700;color:var(--txt-3);background:rgba(15,20,25,.65);padding:2px 8px;border-radius:999px;border:1px solid var(--bd-1)}
+    .hero-num{font-size:clamp(25px,6.8vw,35px);font-weight:900;line-height:1.18;margin:4px 0 6px}.hero-num.g{color:var(--green-ink)}.hero-num.up{color:var(--up)}.hero-num.dn{color:var(--down)}
+    .hero-sub{font-size:12.5px;color:var(--txt-2);margin:0}.action-box{margin-top:10px;padding:11px 13px;border-radius:11px;background:rgba(15,20,25,.78);border:1px solid var(--bd-2);font-size:13px}.action-box strong.act-tag{color:var(--amber);margin-right:4px}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .panel{background:var(--bg-1);border:1px solid var(--bd-1);border-radius:14px;padding:14px}.panel-title{font-size:13px;font-weight:700;color:var(--txt-2);margin:0 0 11px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+    .field{margin-bottom:11px}.field label{display:flex;justify-content:space-between;gap:6px;font-size:13px;font-weight:600;color:var(--txt-2);margin-bottom:5px}.unit-hint{font-size:12px;color:var(--green-ink);font-weight:800;white-space:nowrap}
+    .inp-row{display:grid;grid-template-columns:1fr 92px;gap:8px;align-items:center}.rng{width:100%;height:6px;accent-color:var(--green-ring);cursor:pointer}
+    .inp{width:100%;height:42px;padding:0 10px;border-radius:10px;background:var(--bg-0);border:1px solid var(--bd-2);color:var(--txt-1);font-size:15px;font-weight:700}
+    .warn-box{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(245,158,11,.13);border:1px solid rgba(245,158,11,.45);color:#FCD34D;font-size:12.5px;font-weight:600}.warn-box.show{display:block}
+    .kpi-card{background:var(--bg-0);border:1px solid var(--bd-1);border-radius:11px;padding:11px}.kpi-card.hl{border-color:var(--green-ring);background:rgba(16,185,129,.08)}
+    .kpi-lbl{font-size:11.5px;color:var(--txt-3);font-weight:600}.kpi-val{font-size:clamp(17px,4.2vw,21px);font-weight:800;margin-top:3px}.kpi-val.g{color:var(--green-ink)}.kpi-val.up{color:var(--up)}.kpi-sub{font-size:11px;color:var(--txt-3);margin-top:3px}
+    .chart-box{margin-top:12px;padding:13px;border-radius:12px;background:var(--bg-0);border:1px solid var(--bd-1)}.chart-hdr{font-size:12px;font-weight:700;color:var(--txt-3);margin:0 0 9px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+    .tbl-wrap{overflow-x:auto}table.hm-tbl{width:100%;border-collapse:collapse;font-size:12px;text-align:center}table.hm-tbl th,table.hm-tbl td{padding:7px 4px;border:1px solid var(--bd-1);white-space:nowrap}table.hm-tbl th{background:var(--bg-2);color:var(--txt-2)}
+    .acc{margin-top:12px;border:1px solid var(--bd-1);border-radius:12px;overflow:hidden;background:var(--bg-1)}.acc summary{padding:11px 13px;cursor:pointer;font-size:13px;font-weight:700;color:var(--txt-2);list-style:none;display:flex;justify-content:space-between}.acc-body{padding:10px 13px;border-top:1px solid var(--bd-1);font-size:12.5px;color:var(--txt-2)}.acc-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid rgba(47,60,78,.5)}.acc-row:last-child{border-bottom:none}
+    .next-grid{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.next-card{display:block;padding:12px 13px;border-radius:12px;background:var(--bg-1);border:1px solid var(--bd-1);text-decoration:none;color:var(--txt-1);font-size:13px;font-weight:700}.next-card small{display:block;font-size:11.5px;color:var(--txt-3);margin-top:2px}
+    .disc{margin-top:18px;font-size:11.5px;color:var(--txt-3)}
+    @media(max-width:768px){.grid-2,.next-grid{grid-template-columns:1fr}.grid-3{grid-template-columns:1fr 1fr}.grid-3 .kpi-card.hl{grid-column:1/-1}.inp-row{grid-template-columns:1fr 84px}.acc-row{flex-direction:column;gap:2px}}
+  </style>
+</head>
+<body>
+<header class="top-hdr"><div class="top-hdr-in"><a class="brand" href="/"><span class="brand-ico">↗</span><span>투자데이터허브</span></a><div class="hdr-links"><a class="hdr-btn" href="/calculators/">전체 계산기</a><a class="hdr-btn" href="/links/">핵심 링크</a></div></div></header>
+<main class="wrap">
+  <span class="badge">지금 싸게 사는 건지 확인 · 월가 DCF 모델</span>
+  <h1>주식 적정주가 계산기</h1>
+  <p class="sub">기업이 벌어들이는 현금(FCF)과 예상 성장률, 기대 할인율(WACC)을 넣어 지금 주가가 싼지 비싼지 바로 확인하세요.</p>
+  <div class="presets" id="presetBar">
+    <button type="button" class="preset-btn active" data-p="0">NVDA (엔비디아)</button>
+    <button type="button" class="preset-btn" data-p="1">AAPL (애플)</button>
+    <button type="button" class="preset-btn" data-p="2">MSFT (마이크로소프트)</button>
+    <button type="button" class="preset-btn" data-p="3">TSLA (테슬라)</button>
+    <button type="button" class="preset-btn" data-p="4">삼성전자 (원화)</button>
+  </div>
+  <section class="hero-verdict" aria-live="polite">
+    <div class="hero-top"><span class="hero-lbl">계산된 적정주가 vs 현재가 저평가/고평가</span><span id="heroTag" class="hero-tag tnum">안전마진 20%</span></div>
+    <div id="heroNum" class="hero-num g tnum">-</div>
+    <p id="heroSub" class="hero-sub tnum">계산 중...</p>
+    <div id="actionBox" class="action-box"></div>
+  </section>
+  <div class="grid-2">
+    <section class="panel">
+      <div class="panel-title"><span>기업 실적·성장 조건 입력</span><span id="curUnit" class="tnum" style="color:var(--green-ink)">USD ($)</span></div>
+      <div class="grid-2">
+        <div class="field"><label for="fPrice">현재 주가 <span id="uPrice" class="unit-hint">$135</span></label><input id="fPrice" class="inp" type="number" inputmode="decimal" value="135" step="1" /></div>
+        <div class="field"><label for="fFcf">주당 잉여현금흐름(FCF) <span id="uFcf" class="unit-hint">$2.95</span></label><input id="fFcf" class="inp" type="number" inputmode="decimal" value="2.95" step="0.1" /></div>
+      </div>
+      <div class="field"><label for="fGr">향후 5년 연 성장률 (%) <span id="uGr" class="unit-hint">24.0%</span></label><div class="inp-row"><input id="rGr" class="rng" type="range" min="0" max="45" step="1" value="24" /><input id="fGr" class="inp" type="number" inputmode="decimal" value="24" step="0.5" /></div></div>
+      <div class="field"><label for="fWacc">기대 할인율(WACC, %) <span id="uWacc" class="unit-hint">9.5%</span></label><div class="inp-row"><input id="rWacc" class="rng" type="range" min="6" max="15" step="0.5" value="9.5" /><input id="fWacc" class="inp" type="number" inputmode="decimal" value="9.5" step="0.1" /></div></div>
+      <div class="field"><label for="fTg">장기 영구성장률(g, %) <span id="uTg" class="unit-hint">3.5%</span></label><div class="inp-row"><input id="rTg" class="rng" type="range" min="1" max="5" step="0.5" value="3.5" /><input id="fTg" class="inp" type="number" inputmode="decimal" value="3.5" step="0.1" /></div></div>
+      <div class="field"><label for="fMos">안전마진(싸게 살 여유폭, %) <span id="uMos" class="unit-hint">20%</span></label><div class="inp-row"><input id="rMos" class="rng" type="range" min="0" max="40" step="5" value="20" /><input id="fMos" class="inp" type="number" inputmode="decimal" value="20" step="1" /></div></div>
+      <div id="warnBox" class="warn-box"></div>
+    </section>
+    <section class="panel">
+      <div class="panel-title"><span>적정주가 &amp; 할인율×성장률 민감도 표</span></div>
+      <div class="grid-3">
+        <div class="kpi-card hl"><div class="kpi-lbl">적정주가 (내재가치)</div><div id="kFair" class="kpi-val g tnum">-</div><div class="kpi-sub">5년 가치 + 장기 가치</div></div>
+        <div class="kpi-card"><div class="kpi-lbl">안전마진 매수가</div><div id="kBuy" class="kpi-val tnum">-</div><div id="kMosSub" class="kpi-sub">안전마진 반영</div></div>
+        <div class="kpi-card"><div class="kpi-lbl">현재가 대비 여력</div><div id="kGap" class="kpi-val tnum">-</div><div class="kpi-sub">저평가 / 고평가</div></div>
+      </div>
+      <div class="chart-box"><div class="chart-hdr"><span>기대 할인율(행) × 5년 성장률(열) 적정주가 표</span><span>초록=저평가 / 빨강=고평가</span></div><div class="tbl-wrap" id="hmWrap"></div></div>
+      <details class="acc"><summary>월가 2단계 DCF 계산식 분해 보기 <span>▼</span></summary><div class="acc-body tnum" id="formulaBody"></div></details>
+    </section>
+  </div>
+  <nav class="next-grid"><a class="next-card" href="/wallst-target-price/">내년 목표주가·예상 수익률 계산기 →<small>PER 적정가 · 월가 애널리스트 모델</small></a><a class="next-card" href="/monte-carlo-stock/">내 주식 5년 뒤 얼마 될까? 확률 예측 →<small>1,000회 주가 확률 · 원금 손실 확률</small></a></nav>
+  <p class="disc">※ 본 계산기는 월가 2단계 현금흐름할인(DCF) 모델을 바탕으로 한 참고용 도구이며 투자 권유가 아닙니다. 입력하신 수치는 서버로 전송되지 않습니다.</p>
+</main>
+<script src="/monetize_config.js"></script>
+<script>(function(){
+var TOOL_SLUG='dcf-fair-value';
+var PRESETS=[
+  {name:'NVDA',price:135,fcf:2.95,gr:24,wacc:9.5,tg:3.5,mos:20,krw:false},
+  {name:'AAPL',price:245,fcf:7.20,gr:11,wacc:8.5,tg:3.0,mos:15,krw:false},
+  {name:'MSFT',price:435,fcf:10.1,gr:14,wacc:8.5,tg:3.5,mos:15,krw:false},
+  {name:'TSLA',price:380,fcf:3.10,gr:26,wacc:11.0,tg:3.5,mos:25,krw:false},
+  {name:'삼성전자',price:62000,fcf:3800,gr:12,wacc:9.0,tg:2.5,mos:20,krw:true}
+];
+var isKrw=false;
+function fmtP(v){return isKrw?Math.round(v).toLocaleString('ko-KR')+'원':'$'+v.toFixed(2);}
+function syncPair(rId,iId,fn){var r=document.getElementById(rId),i=document.getElementById(iId);r.addEventListener('input',function(){i.value=r.value;fn();});i.addEventListener('input',function(){var v=parseFloat(i.value);if(Number.isFinite(v))r.value=Math.min(parseFloat(r.max),Math.max(parseFloat(r.min),v));fn();});}
+function calcDCF(fcf,grPct,waccPct,tgPct){var g=grPct/100,w=waccPct/100,tg=tgPct/100;if(w<=tg+0.005)return null;var pv5=0,cur=fcf;for(var t=1;t<=5;t++){cur*=(1+g);pv5+=cur/Math.pow(1+w,t);}var tv=(cur*(1+tg))/(w-tg);var pvTv=tv/Math.pow(1+w,5);return{fair:pv5+pvTv,pv5:pv5,pvTv:pvTv,fcf5:cur};}
+function render(){
+  var price=parseFloat(document.getElementById('fPrice').value),fcf=parseFloat(document.getElementById('fFcf').value),gr=parseFloat(document.getElementById('fGr').value),wacc=parseFloat(document.getElementById('fWacc').value),tg=parseFloat(document.getElementById('fTg').value),mos=parseFloat(document.getElementById('fMos').value);
+  var wb=document.getElementById('warnBox');
+  if([price,fcf,gr,wacc,tg,mos].some(function(v){return !Number.isFinite(v);})||price<=0||fcf<=0){wb.textContent='현재가와 주당 현금흐름(FCF)은 0보다 커야 합니다.';wb.classList.add('show');return;}
+  var res=calcDCF(fcf,gr,wacc,tg);
+  if(!res){wb.textContent='기대 할인율(WACC)은 영구성장률(g)보다 최소 0.5%p 높아야 합니다.';wb.classList.add('show');return;}
+  wb.classList.remove('show');
+  document.getElementById('uPrice').textContent=fmtP(price);document.getElementById('uFcf').textContent=fmtP(fcf);document.getElementById('uGr').textContent=gr.toFixed(1)+'%';document.getElementById('uWacc').textContent=wacc.toFixed(1)+'%';document.getElementById('uTg').textContent=tg.toFixed(1)+'%';document.getElementById('uMos').textContent=mos+'%';document.getElementById('curUnit').textContent=isKrw?'KRW (원)':'USD ($)';
+  var buyP=res.fair*(1-mos/100),upside=((res.fair-price)/price)*100;
+  var hn=document.getElementById('heroNum');hn.textContent=fmtP(res.fair)+' ('+(upside>=0?'+':'')+upside.toFixed(1)+'%)';hn.className='hero-num tnum '+(upside>=10?'g':upside<=-10?'up':'dn');
+  document.getElementById('heroTag').textContent='안전마진 '+mos+'% 매수가 '+fmtP(buyP);
+  document.getElementById('heroSub').textContent='현재가 '+fmtP(price)+' 대비 '+(upside>=0?'저평가 여력 +':'고평가 부담 ')+upside.toFixed(1)+'% · 5년 현금가치 '+fmtP(res.pv5)+' + 장기 가치 '+fmtP(res.pvTv);
+  var act=price<=buyP?'<strong class="act-tag">지금 1순위 액션:</strong> 현재 주가가 안전마진 매수가('+fmtP(buyP)+') 아래입니다. 아래 민감도 표에서 성장률이 -4%p 낮아져도 버티는지 확인한 뒤 분할 매수로 접근하세요.':upside>=0?'<strong class="act-tag">지금 1순위 액션:</strong> 적정주가보다 싸지만 안전마진('+mos+'%)까지는 여유가 부족합니다. '+fmtP(buyP)+' 부근 조정 시 분할 진입할 알림을 걸어두세요.':'<strong class="act-tag">지금 1순위 액션:</strong> 현재 주가는 연 '+gr.toFixed(1)+'% 성장 가정 대비 '+Math.abs(upside).toFixed(1)+'% 비싼 구간입니다. 추격 매수보다 실적 발표 후 현금흐름 상향 여부를 보고 들어가세요.';
+  document.getElementById('actionBox').innerHTML=act;
+  document.getElementById('kFair').textContent=fmtP(res.fair);document.getElementById('kBuy').textContent=fmtP(buyP);document.getElementById('kMosSub').textContent='안전마진 '+mos+'% 적용';
+  var gEl=document.getElementById('kGap');gEl.textContent=(upside>=0?'+':'')+upside.toFixed(1)+'%';gEl.className='kpi-val tnum '+(upside>=0?'g':'up');
+  var wArr=[wacc-1.0,wacc-0.5,wacc,wacc+0.5,wacc+1.0],gArr=[Math.max(0,gr-4),Math.max(0,gr-2),gr,gr+2,gr+4];
+  var tbl='<table class="hm-tbl tnum"><thead><tr><th>할인율 \\ 성장</th>'+gArr.map(function(gx){return '<th>'+gx.toFixed(0)+'%</th>';}).join('')+'</tr></thead><tbody>';
+  wArr.forEach(function(wx){tbl+='<tr><th>'+wx.toFixed(1)+'%</th>';gArr.forEach(function(gx){var c=calcDCF(fcf,gx,wx,tg);if(!c){tbl+='<td>-</td>';return;}var diff=(c.fair-price)/price;var bg=diff>=0.15?'rgba(16,185,129,.28)':diff>=0?'rgba(16,185,129,.12)':diff>=-0.15?'rgba(248,113,113,.14)':'rgba(248,113,113,.30)';var bdr=(Math.abs(wx-wacc)<0.01&&Math.abs(gx-gr)<0.01)?'outline:2px solid #F59E0B;':'';tbl+='<td style="background:'+bg+';'+bdr+'font-weight:700">'+fmtP(c.fair)+'</td>';});tbl+='</tr>';});
+  document.getElementById('hmWrap').innerHTML=tbl+'</tbody></table>';
+  document.getElementById('formulaBody').innerHTML='<div class="acc-row"><span>5년차 예상 주당 현금흐름(FCF)</span><strong>'+fmtP(res.fcf5)+'</strong></div><div class="acc-row"><span>1~5년 현금흐름 현재가치 합계</span><strong>'+fmtP(res.pv5)+'</strong></div><div class="acc-row"><span>장기 영구가치 현재가치</span><strong>'+fmtP(res.pvTv)+'</strong></div><div class="acc-row"><span>영구가치 비중 (높을수록 금리 민감)</span><strong>'+Math.round(res.pvTv/res.fair*100)+'%</strong></div>';
+}
+syncPair('rGr','fGr',render);syncPair('rWacc','fWacc',render);syncPair('rTg','fTg',render);syncPair('rMos','fMos',render);
+['fPrice','fFcf'].forEach(function(id){document.getElementById(id).addEventListener('input',render);});
+document.getElementById('presetBar').addEventListener('click',function(e){var b=e.target.closest('[data-p]');if(!b)return;document.querySelectorAll('.preset-btn').forEach(function(x){x.classList.remove('active');});b.classList.add('active');var p=PRESETS[Number(b.dataset.p)];isKrw=p.krw;document.getElementById('fPrice').value=p.price;document.getElementById('fFcf').value=p.fcf;document.getElementById('fGr').value=p.gr;document.getElementById('rGr').value=p.gr;document.getElementById('fWacc').value=p.wacc;document.getElementById('rWacc').value=p.wacc;document.getElementById('fTg').value=p.tg;document.getElementById('rTg').value=p.tg;document.getElementById('fMos').value=p.mos;document.getElementById('rMos').value=p.mos;render();});
+render();
+})();</script>
+</body>
+</html>

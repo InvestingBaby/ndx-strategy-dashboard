@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>내년 목표주가·예상 수익률 계산기 (PER 적정가 · 월가 애널리스트 모델) | 투자데이터허브</title>
+  <meta name="description" content="내년 예상 주당순이익(EPS)과 약세·기본·강세 PER 배수, 피터 린치 PEG 지수로 내년 목표주가 3단계와 원화 세후 기대수익률을 바로 계산합니다." />
+  <meta name="google-site-verification" content="fgZoa6Tv4-49OJO8ACsJl1tcf7sHwGTnaSdmNBcetck" />
+  <meta name="naver-site-verification" content="4dcfb4bbea3d2187ac1053751640afae8da4c5cd" />
+  <link rel="canonical" href="https://investingbaby.com/wallst-target-price/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="투자데이터허브 by InvestingBaby" />
+  <meta property="og:title" content="내년 목표주가·예상 수익률 계산기 (PER 적정가 · 월가 애널리스트 모델)" />
+  <meta property="og:description" content="예상 EPS와 PER 밴드·피터 린치 PEG로 내년 목표주가와 원화 세후 수익을 계산합니다." />
+  <meta property="og:url" content="https://investingbaby.com/wallst-target-price/" />
+  <meta property="og:image" content="https://investingbaby.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="내년 목표주가·예상 수익률 계산기 | 투자데이터허브" />
+  <meta name="twitter:description" content="PER 적정가 · 월가 애널리스트 목표주가 계산기" />
+  <meta name="twitter:image" content="https://investingbaby.com/og-image.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://investingbaby.com/"},{"@type":"ListItem","position":2,"name":"계산기 허브","item":"https://investingbaby.com/calculators/"},{"@type":"ListItem","position":3,"name":"내년 목표주가·예상 수익률 계산기","item":"https://investingbaby.com/wallst-target-price/"}]},{"@type":"WebApplication","name":"내년 목표주가·예상 수익률 계산기","url":"https://investingbaby.com/wallst-target-price/","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}]}</script>
+  <style>
+    :root{--bg-0:#0F1419;--bg-1:#161D26;--bg-2:#1E2733;--bd-1:#2F3C4E;--bd-2:#44556C;--green-ink:#34D399;--green-ring:#10B981;--amber:#F59E0B;--up:#F87171;--down:#60A5FA;--txt-1:#F8FAFC;--txt-2:#CBD5E1;--txt-3:#94A3B8}
+    *{box-sizing:border-box}html,body{max-width:100%;overflow-x:hidden}body{margin:0;background:var(--bg-0);color:var(--txt-1);font-family:'Pretendard','Inter','Noto Sans KR',-apple-system,sans-serif;line-height:1.55;word-break:keep-all}
+    .tnum{font-variant-numeric:tabular-nums}.wrap{max-width:980px;margin:0 auto;padding:12px 14px 48px}
+    .top-hdr{height:48px;background:var(--bg-1);border-bottom:1px solid var(--bd-1);position:sticky;top:0;z-index:30}.top-hdr-in{max-width:980px;height:100%;margin:0 auto;padding:0 14px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:7px;text-decoration:none;color:var(--txt-1);font-weight:800;font-size:14.5px}.brand-ico{width:24px;height:24px;border-radius:6px;background:linear-gradient(135deg,#0284c7,#10b981);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:12px}
+    .hdr-links{display:flex;gap:6px}.hdr-btn{padding:5px 9px;border-radius:8px;font-size:12px;font-weight:600;text-decoration:none;color:var(--txt-2);background:var(--bg-2);border:1px solid var(--bd-1)}
+    .badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(16,185,129,.14);color:var(--green-ink);border:1px solid rgba(16,185,129,.35)}
+    h1{margin:8px 0 6px;font-size:clamp(20px,4.8vw,28px);line-height:1.25;font-weight:800}.sub{margin:0 0 12px;font-size:13.5px;color:var(--txt-2)}
+    .presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.preset-btn{padding:6px 11px;border-radius:999px;font-size:12px;font-weight:700;background:var(--bg-2);color:var(--txt-2);border:1px solid var(--bd-1);cursor:pointer;min-height:34px}.preset-btn.active,.preset-btn:hover{background:rgba(16,185,129,.16);color:var(--green-ink);border-color:var(--green-ring)}
+    .hero-verdict{background:linear-gradient(135deg,rgba(16,185,129,.13),rgba(30,39,51,.92));border:1.5px solid var(--green-ring);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+    .hero-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}.hero-lbl{font-size:12.5px;font-weight:700;color:var(--green-ink)}.hero-tag{font-size:11px;font-weight:700;color:var(--txt-3);background:rgba(15,20,25,.65);padding:2px 8px;border-radius:999px;border:1px solid var(--bd-1)}
+    .hero-num{font-size:clamp(25px,6.8vw,35px);font-weight:900;line-height:1.18;margin:4px 0 6px}.hero-num.g{color:var(--green-ink)}.hero-num.up{color:var(--up)}
+    .hero-sub{font-size:12.5px;color:var(--txt-2);margin:0}.action-box{margin-top:10px;padding:11px 13px;border-radius:11px;background:rgba(15,20,25,.78);border:1px solid var(--bd-2);font-size:13px}.action-box strong.act-tag{color:var(--amber);margin-right:4px}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .panel{background:var(--bg-1);border:1px solid var(--bd-1);border-radius:14px;padding:14px}.panel-title{font-size:13px;font-weight:700;color:var(--txt-2);margin:0 0 11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+    .field{margin-bottom:11px}.field label{display:flex;justify-content:space-between;gap:6px;font-size:13px;font-weight:600;color:var(--txt-2);margin-bottom:5px}.unit-hint{font-size:12px;color:var(--green-ink);font-weight:800}
+    .inp-row{display:grid;grid-template-columns:1fr 92px;gap:8px;align-items:center}.rng{width:100%;height:6px;accent-color:var(--green-ring)}.inp{width:100%;height:42px;padding:0 10px;border-radius:10px;background:var(--bg-0);border:1px solid var(--bd-2);color:var(--txt-1);font-size:15px;font-weight:700}
+    .warn-box{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(245,158,11,.13);border:1px solid rgba(245,158,11,.45);color:#FCD34D;font-size:12.5px;font-weight:600}.warn-box.show{display:block}
+    .kpi-card{background:var(--bg-0);border:1px solid var(--bd-1);border-radius:11px;padding:11px}.kpi-card.hl{border-color:var(--green-ring);background:rgba(16,185,129,.08)}
+    .kpi-lbl{font-size:11.5px;color:var(--txt-3);font-weight:600}.kpi-val{font-size:clamp(17px,4.2vw,21px);font-weight:800;margin-top:3px}.kpi-val.g{color:var(--green-ink)}.kpi-val.up{color:var(--up)}.kpi-val.dn{color:var(--down)}.kpi-sub{font-size:11px;color:var(--txt-3);margin-top:3px}
+    .chart-box{margin-top:12px;padding:13px;border-radius:12px;background:var(--bg-0);border:1px solid var(--bd-1)}.chart-hdr{font-size:12px;font-weight:700;color:var(--txt-3);margin:0 0 9px}.bar-list{display:flex;flex-direction:column;gap:10px}.bar-item-top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}.bar-name{color:var(--txt-2);font-weight:700}.bar-val{font-weight:800}.bar-track{width:100%;height:12px;border-radius:999px;background:var(--bg-2);overflow:hidden}.bar-fill{height:100%;border-radius:999px}
+    .acc{margin-top:12px;border:1px solid var(--bd-1);border-radius:12px;overflow:hidden;background:var(--bg-1)}.acc summary{padding:11px 13px;cursor:pointer;font-size:13px;font-weight:700;color:var(--txt-2);list-style:none;display:flex;justify-content:space-between}.acc-body{padding:10px 13px;border-top:1px solid var(--bd-1);font-size:12.5px;color:var(--txt-2)}.acc-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid rgba(47,60,78,.5)}.acc-row:last-child{border-bottom:none}
+    .next-grid{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.next-card{display:block;padding:12px 13px;border-radius:12px;background:var(--bg-1);border:1px solid var(--bd-1);text-decoration:none;color:var(--txt-1);font-size:13px;font-weight:700}.next-card small{display:block;font-size:11.5px;color:var(--txt-3);margin-top:2px}
+    .disc{margin-top:18px;font-size:11.5px;color:var(--txt-3)}
+    @media(max-width:768px){.grid-2,.next-grid{grid-template-columns:1fr}.grid-3{grid-template-columns:1fr 1fr}.grid-3 .kpi-card.hl{grid-column:1/-1}.inp-row{grid-template-columns:1fr 84px}.acc-row{flex-direction:column;gap:2px}}
+  </style>
+</head>
+<body>
+<header class="top-hdr"><div class="top-hdr-in"><a class="brand" href="/"><span class="brand-ico">↗</span><span>투자데이터허브</span></a><div class="hdr-links"><a class="hdr-btn" href="/calculators/">전체 계산기</a><a class="hdr-btn" href="/links/">핵심 링크</a></div></div></header>
+<main class="wrap">
+  <span class="badge">PER 적정가 · 월가 애널리스트 모델</span>
+  <h1>내년 목표주가·예상 수익률 계산기</h1>
+  <p class="sub">내년 예상 순이익(EPS)에 약세·기본·강세 주가수익비율(PER)과 피터 린치 PEG를 적용해 1년 목표주가와 원화 세후 수익을 계산합니다.</p>
+  <div class="presets" id="presetBar">
+    <button type="button" class="preset-btn active" data-p="0">AI 빅테크 성장주</button>
+    <button type="button" class="preset-btn" data-p="1">우량 배당성장주</button>
+    <button type="button" class="preset-btn" data-p="2">고성장 AI 소프트웨어</button>
+  </div>
+  <section class="hero-verdict" aria-live="polite">
+    <div class="hero-top"><span class="hero-lbl">기본(Base) 내년 목표주가 &amp; 1년 기대수익률</span><span id="heroTag" class="hero-tag tnum">PEG 진단</span></div>
+    <div id="heroNum" class="hero-num g tnum">-</div>
+    <p id="heroSub" class="hero-sub tnum">계산 중...</p>
+    <div id="actionBox" class="action-box"></div>
+  </section>
+  <div class="grid-2">
+    <section class="panel">
+      <div class="panel-title"><span>예상 실적 &amp; 주가수익비율(PER) 조건</span><span class="tnum" style="color:var(--green-ink)">양도세 22% 반영</span></div>
+      <div class="grid-2">
+        <div class="field"><label for="fCur">현재 주가 ($) <span id="uCur" class="unit-hint">$150</span></label><input id="fCur" class="inp" type="number" inputmode="decimal" value="150" step="1" /></div>
+        <div class="field"><label for="fEps">내년 예상 주당순이익(EPS) <span id="uEps" class="unit-hint">$6.50</span></label><input id="fEps" class="inp" type="number" inputmode="decimal" value="6.5" step="0.1" /></div>
+      </div>
+      <div class="field"><label for="fEpsG">연평균 이익 성장률 (%) <span id="uEpsG" class="unit-hint">22%</span></label><div class="inp-row"><input id="rEpsG" class="rng" type="range" min="3" max="50" step="1" value="22" /><input id="fEpsG" class="inp" type="number" inputmode="decimal" value="22" step="1" /></div></div>
+      <div class="grid-3">
+        <div class="field"><label for="fBear">약세 PER</label><input id="fBear" class="inp" type="number" inputmode="decimal" value="20" step="1" /></div>
+        <div class="field"><label for="fBase">기본 PER</label><input id="fBase" class="inp" type="number" inputmode="decimal" value="28" step="1" /></div>
+        <div class="field"><label for="fBull">강세 PER</label><input id="fBull" class="inp" type="number" inputmode="decimal" value="35" step="1" /></div>
+      </div>
+      <div class="field"><label for="fInvest">내 투자 원금 (만 원 · 세후 수익 계산) <span id="uInvest" class="unit-hint">3,000만 원</span></label><div class="inp-row"><input id="rInvest" class="rng" type="range" min="100" max="20000" step="100" value="3000" /><input id="fInvest" class="inp" type="number" inputmode="decimal" value="3000" step="100" /></div></div>
+      <div id="warnBox" class="warn-box"></div>
+    </section>
+    <section class="panel">
+      <div class="panel-title"><span>3단계 목표주가 &amp; 피터 린치 PEG 진단</span></div>
+      <div class="grid-3">
+        <div class="kpi-card"><div class="kpi-lbl">약세 (Bear)</div><div id="kBear" class="kpi-val dn tnum">-</div><div id="kBearR" class="kpi-sub">-</div></div>
+        <div class="kpi-card hl"><div class="kpi-lbl">기본 (Base)</div><div id="kBase" class="kpi-val g tnum">-</div><div id="kBaseR" class="kpi-sub">-</div></div>
+        <div class="kpi-card"><div class="kpi-lbl">강세 (Bull)</div><div id="kBull" class="kpi-val up tnum">-</div><div id="kBullR" class="kpi-sub">-</div></div>
+      </div>
+      <div class="chart-box" id="chartBox"></div>
+      <details class="acc"><summary>예상 PER · PEG · 원화 세후 수익 분해 <span>▼</span></summary><div class="acc-body tnum" id="formulaBody"></div></details>
+    </section>
+  </div>
+  <nav class="next-grid"><a class="next-card" href="/dcf-fair-value/">주식 적정주가 계산기 →<small>지금 싸게 사는 건지 확인 · 월가 DCF 모델</small></a><a class="next-card" href="/ai-semi-2027/">2027 AI 반도체·미국주식 수익률 예측 →<small>금리·환율·실적 시나리오</small></a></nav>
+  <p class="disc">※ 본 계산기는 월가 애널리스트 리포트의 Forward PER 밴드 및 피터 린치 PEG 모델을 적용한 참고용 도구이며 투자 권유가 아닙니다.</p>
+</main>
+<script src="/monetize_config.js"></script>
+<script>(function(){
+function fmtMan(man){var w=Math.round(man*10000),s=w<0?'-':'',a=Math.abs(w);if(a>=1e8){var e=Math.floor(a/1e8),r=Math.round((a%1e8)/1e4);return s+e+'억'+(r>0?' '+r.toLocaleString()+'만 원':' 원');}if(a>=1e4){var m=Math.floor(a/1e4),rm=a%1e4;return s+m.toLocaleString()+'만'+(rm>0?' '+rm.toLocaleString()+'원':' 원');}return s+a.toLocaleString()+'원';}
+function syncPair(rId,iId,fn){var r=document.getElementById(rId),i=document.getElementById(iId);r.addEventListener('input',function(){i.value=r.value;fn();});i.addEventListener('input',function(){var v=parseFloat(i.value);if(Number.isFinite(v))r.value=Math.min(parseFloat(r.max),Math.max(parseFloat(r.min),v));fn();});}
+var PRESETS=[{cur:150,eps:6.5,epsG:22,bear:20,base:28,bull:35,inv:3000},{cur:100,eps:5.8,epsG:10,bear:14,base:18,bull:22,inv:3000},{cur:220,eps:6.0,epsG:32,bear:28,base:42,bull:55,inv:3000}];
+function render(){
+  var cur=parseFloat(document.getElementById('fCur').value),eps=parseFloat(document.getElementById('fEps').value),epsG=parseFloat(document.getElementById('fEpsG').value),bear=parseFloat(document.getElementById('fBear').value),base=parseFloat(document.getElementById('fBase').value),bull=parseFloat(document.getElementById('fBull').value),inv=parseFloat(document.getElementById('fInvest').value);
+  var wb=document.getElementById('warnBox');
+  if([cur,eps,epsG,bear,base,bull,inv].some(function(v){return !Number.isFinite(v);})||cur<=0||eps<=0||epsG<=0){wb.textContent='현재가·예상 순이익(EPS)·성장률은 0보다 커야 합니다.';wb.classList.add('show');return;}
+  wb.classList.remove('show');
+  document.getElementById('uCur').textContent='$'+cur.toFixed(1);document.getElementById('uEps').textContent='$'+eps.toFixed(2);document.getElementById('uEpsG').textContent=epsG+'%';document.getElementById('uInvest').textContent=Math.round(inv).toLocaleString()+'만 원';
+  var fwdPer=cur/eps,peg=fwdPer/epsG,tBear=eps*bear,tBase=eps*base,tBull=eps*bull,tPeg1=eps*epsG;
+  var rBear=(tBear/cur-1)*100,rBase=(tBase/cur-1)*100,rBull=(tBull/cur-1)*100;
+  var grossGain=inv*(rBase/100),tax=grossGain>250?(grossGain-250)*0.22:0,netGain=grossGain-tax;
+  var pegTxt=peg<=1.0?'PEG '+peg.toFixed(2)+' (저평가)':peg<=1.5?'PEG '+peg.toFixed(2)+' (적정)':'PEG '+peg.toFixed(2)+' (고평가 주의)';
+  document.getElementById('heroTag').textContent=pegTxt;
+  var hn=document.getElementById('heroNum');hn.textContent='$'+tBase.toFixed(1)+' ('+(rBase>=0?'+':'')+rBase.toFixed(1)+'%)';hn.className='hero-num tnum '+(rBase>=0?'g':'up');
+  document.getElementById('heroSub').textContent='원금 '+Math.round(inv).toLocaleString()+'만 원 투자 시 1년 세후 예상 손익 '+(netGain>=0?'+':'')+fmtMan(netGain)+' · 피터 린치 PEG=1.0 적정가 $'+tPeg1.toFixed(1);
+  var act=peg<=1.0&&rBase>10?'<strong class="act-tag">지금 1순위 액션:</strong> 내년 예상 PER('+fwdPer.toFixed(1)+'배)이 이익 성장률('+epsG+'%)보다 낮아 저평가 구간입니다. 약세 가격($'+tBear.toFixed(1)+')을 지지선으로 잡고 분할 매수해 볼 만합니다.':peg>1.8?'<strong class="act-tag">지금 1순위 액션:</strong> 성장 기대감이 이미 주가에 많이 녹아(PEG '+peg.toFixed(2)+') 실적이 조금만 흔들려도 약세 목표가($'+tBear.toFixed(1)+')까지 빠질 수 있으니 비중을 절반 이하로 줄이세요.':'<strong class="act-tag">지금 1순위 액션:</strong> 적정 주가 구간(PEG '+peg.toFixed(2)+')입니다. 기본 목표가($'+tBase.toFixed(1)+') 도달 시 세후 수익 '+fmtMan(netGain)+'을 목표로 하되 연 250만 원 양도세 공제 한도를 챙겨 분할 매도하세요.';
+  document.getElementById('actionBox').innerHTML=act;
+  document.getElementById('kBear').textContent='$'+tBear.toFixed(1);document.getElementById('kBearR').textContent=(rBear>=0?'+':'')+rBear.toFixed(1)+'%';
+  document.getElementById('kBase').textContent='$'+tBase.toFixed(1);document.getElementById('kBaseR').textContent=(rBase>=0?'+':'')+rBase.toFixed(1)+'%';
+  document.getElementById('kBull').textContent='$'+tBull.toFixed(1);document.getElementById('kBullR').textContent=(rBull>=0?'+':'')+rBull.toFixed(1)+'%';
+  var mx=Math.max(cur,tBear,tBase,tBull,tPeg1,1);
+  var items=[{n:'현재 주가 (예상 PER '+fwdPer.toFixed(1)+'배)',v:'$'+cur.toFixed(1),p:Math.round(cur/mx*100),c:'#94A3B8',vc:'#CBD5E1'},{n:'약세 목표가 ('+bear+'배)',v:'$'+tBear.toFixed(1)+' ('+(rBear>=0?'+':'')+rBear.toFixed(0)+'%)',p:Math.round(tBear/mx*100),c:'#60A5FA',vc:'#93C5FD'},{n:'기본 목표가 ('+base+'배)',v:'$'+tBase.toFixed(1)+' ('+(rBase>=0?'+':'')+rBase.toFixed(0)+'%)',p:Math.round(tBase/mx*100),c:'#10B981',vc:'#34D399'},{n:'강세 목표가 ('+bull+'배)',v:'$'+tBull.toFixed(1)+' ('+(rBull>=0?'+':'')+rBull.toFixed(0)+'%)',p:Math.round(tBull/mx*100),c:'#F59E0B',vc:'#FCD34D'},{n:'피터 린치 PEG 1.0 적정가',v:'$'+tPeg1.toFixed(1),p:Math.round(tPeg1/mx*100),c:'#A78BFA',vc:'#DDD6FE'}];
+  document.getElementById('chartBox').innerHTML='<div class="chart-hdr">현재가 vs 내년 3단계 목표주가 비교</div><div class="bar-list">'+items.map(function(it){return '<div><div class="bar-item-top"><span class="bar-name">'+it.n+'</span><span class="bar-val tnum" style="color:'+it.vc+'">'+it.v+'</span></div><div class="bar-track"><div class="bar-fill" style="width:'+Math.max(5,it.p)+'%;background:'+it.c+'"></div></div></div>';}).join('')+'</div>';
+  document.getElementById('formulaBody').innerHTML='<div class="acc-row"><span>현재 선행 PER (현재가 ÷ 내년 EPS)</span><strong>'+fwdPer.toFixed(2)+'배</strong></div><div class="acc-row"><span>PEG 지수 (선행 PER ÷ 이익 성장률)</span><strong>'+peg.toFixed(2)+' ('+pegTxt+')</strong></div><div class="acc-row"><span>기본 목표가 달성 시 세전 수익 / 양도세(22%)</span><strong>'+fmtMan(grossGain)+' / -'+fmtMan(tax)+'</strong></div><div class="acc-row"><span>내 통장 세후 순수익</span><strong style="color:var(--green-ink)">'+(netGain>=0?'+':'')+fmtMan(netGain)+'</strong></div>';
+}
+syncPair('rEpsG','fEpsG',render);syncPair('rInvest','fInvest',render);
+['fCur','fEps','fBear','fBase','fBull'].forEach(function(id){document.getElementById(id).addEventListener('input',render);});
+document.getElementById('presetBar').addEventListener('click',function(e){var b=e.target.closest('[data-p]');if(!b)return;document.querySelectorAll('.preset-btn').forEach(function(x){x.classList.remove('active');});b.classList.add('active');var p=PRESETS[Number(b.dataset.p)];document.getElementById('fCur').value=p.cur;document.getElementById('fEps').value=p.eps;document.getElementById('fEpsG').value=p.epsG;document.getElementById('rEpsG').value=p.epsG;document.getElementById('fBear').value=p.bear;document.getElementById('fBase').value=p.base;document.getElementById('fBull').value=p.bull;document.getElementById('fInvest').value=p.inv;document.getElementById('rInvest').value=p.inv;render();});
+render();
+})();</script>
+</body>
+</html>

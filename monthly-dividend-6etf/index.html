@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>월배당 100만 원 현실 역산: SCHD·JEPI·JEPQ·QQQI·GPIQ·SPYI 6종 세후·건보료 시뮬레이터 | 투자데이터허브</title>
+  <meta name="description" content="목표 월배당금과 계좌(직투·ISA·연금)·지역가입자 건보료를 선택해 SCHD·JEPI·JEPQ·QQQI·GPIQ·SPYI 6종 ETF의 세전·세후 실제 필요 원금을 즉시 비교합니다." />
+  <meta name="google-site-verification" content="fgZoa6Tv4-49OJO8ACsJl1tcf7sHwGTnaSdmNBcetck" />
+  <meta name="naver-site-verification" content="4dcfb4bbea3d2187ac1053751640afae8da4c5cd" />
+  <link rel="canonical" href="https://investingbaby.com/monthly-dividend-6etf/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="투자데이터허브 by InvestingBaby" />
+  <meta property="og:title" content="월배당 100만 원 현실 역산: SCHD·JEPI·JEPQ·QQQI·GPIQ·SPYI 6종 세후·건보료 시뮬레이터 | 투자데이터허브" />
+  <meta property="og:description" content="목표 월배당금과 계좌(직투·ISA·연금)·지역가입자 건보료를 선택해 SCHD·JEPI·JEPQ·QQQI·GPIQ·SPYI 6종 ETF의 세전·세후 실제 필요 원금을 즉시 비교합니다." />
+  <meta property="og:url" content="https://investingbaby.com/monthly-dividend-6etf/" />
+  <meta property="og:image" content="https://investingbaby.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="월배당 100만 원 현실 역산: SCHD·JEPI·JEPQ·QQQI·GPIQ·SPYI 6종 세후·건보료 시뮬레이터 | 투자데이터허브" />
+  <meta name="twitter:description" content="목표 월배당금과 계좌(직투·ISA·연금)·지역가입자 건보료를 선택해 SCHD·JEPI·JEPQ·QQQI·GPIQ·SPYI 6종 ETF의 세전·세후 실제 필요 원금을 즉시 비교합니다." />
+  <meta name="twitter:image" content="https://investingbaby.com/og-image.png" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://investingbaby.com/"}, {"@type": "ListItem", "position": 2, "name": "계산기 허브", "item": "https://investingbaby.com/calculators/"}, {"@type": "ListItem", "position": 3, "name": "월배당 100만 6종 ETF", "item": "https://investingbaby.com/monthly-dividend-6etf/"}]}, {"@type": "WebApplication", "name": "월배당 100만 원 현실 역산: 6종 ETF 세후·건보료 시뮬레이터", "url": "https://investingbaby.com/monthly-dividend-6etf/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}]}</script>
+  <style>
+:root {
+  --bg-0:#0F1419; --bg-1:#161D26; --bg-2:#1E2733; --bg-3:#273242;
+  --bd-1:#2F3C4E; --bd-2:#44556C; --bd-3:#60748E;
+  --green-ink:#34D399; --green-solid:#059669; --green-ring:#10B981;
+  --teal:#2DD4BF; --sky:#38BDF8; --amber:#F59E0B;
+  --up:#F87171; --down:#60A5FA;
+  --txt-1:#F8FAFC; --txt-2:#CBD5E1; --txt-3:#94A3B8;
+}
+*{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--bg-0);color:var(--txt-1);font-family:'Pretendard','Inter','Noto Sans KR',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.55;word-break:keep-all;overflow-wrap:break-word}
+.tnum{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.wrap{max-width:980px;margin:0 auto;padding:12px 14px 48px}
+.top-hdr{height:48px;background:var(--bg-1);border-bottom:1px solid var(--bd-1);position:sticky;top:0;z-index:30}
+.top-hdr-in{max-width:980px;height:100%;margin:0 auto;padding:0 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{display:flex;align-items:center;gap:7px;text-decoration:none;color:var(--txt-1);font-weight:800;font-size:14.5px;white-space:nowrap}
+.brand-ico{width:24px;height:24px;border-radius:6px;background:linear-gradient(135deg,#0284c7,#10b981);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:800}
+.hdr-links{display:flex;align-items:center;gap:6px}
+.hdr-btn{padding:5px 9px;border-radius:8px;font-size:12px;font-weight:600;text-decoration:none;color:var(--txt-2);background:var(--bg-2);border:1px solid var(--bd-1);white-space:nowrap}
+.hdr-btn:hover{border-color:var(--bd-3);color:var(--txt-1)}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(16,185,129,.14);color:var(--green-ink);border:1px solid rgba(16,185,129,.35)}
+h1{margin:8px 0 6px;font-size:clamp(20px,4.8vw,28px);line-height:1.25;letter-spacing:-0.02em;font-weight:800}
+.sub{margin:0 0 12px;font-size:13.5px;color:var(--txt-2)}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.preset-btn{padding:6px 11px;border-radius:999px;font-size:12px;font-weight:700;background:var(--bg-2);color:var(--txt-2);border:1px solid var(--bd-1);cursor:pointer;min-height:34px;transition:all .15s}
+.preset-btn:hover,.preset-btn.active{background:rgba(16,185,129,.16);color:var(--green-ink);border-color:var(--green-ring)}
+.hero-verdict{background:linear-gradient(135deg,rgba(16,185,129,.13),rgba(30,39,51,.92));border:1.5px solid var(--green-ring);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.hero-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px}
+.hero-lbl{font-size:12.5px;font-weight:700;color:var(--green-ink)}
+.hero-tag{font-size:11px;font-weight:700;color:var(--txt-3);background:rgba(15,20,25,.65);padding:2px 8px;border-radius:999px;border:1px solid var(--bd-1)}
+.hero-num{font-size:clamp(26px,7vw,36px);font-weight:900;letter-spacing:-0.02em;line-height:1.18;margin:4px 0 6px;color:var(--txt-1)}
+.hero-num.g{color:var(--green-ink)}
+.hero-num.up{color:var(--up)}
+.hero-num.dn{color:var(--down)}
+.hero-sub{font-size:12.5px;color:var(--txt-2);margin:0}
+.action-box{margin-top:10px;padding:11px 13px;border-radius:11px;background:rgba(15,20,25,.78);border:1px solid var(--bd-2);font-size:13px;line-height:1.5;color:var(--txt-1)}
+.action-box strong.act-tag{color:var(--amber);margin-right:4px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.panel{background:var(--bg-1);border:1px solid var(--bd-1);border-radius:14px;padding:14px}
+.panel-title{font-size:13px;font-weight:700;color:var(--txt-2);margin:0 0 11px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.field{margin-bottom:12px}
+.field:last-child{margin-bottom:0}
+.field label{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--txt-2);margin-bottom:5px}
+.field .unit-hint{font-size:12px;color:var(--green-ink);font-weight:800;white-space:nowrap}
+.inp-row{display:grid;grid-template-columns:1fr 96px;gap:8px;align-items:center}
+.rng{width:100%;height:6px;accent-color:var(--green-ring);cursor:pointer;margin:0}
+.inp{width:100%;height:42px;padding:0 10px;border-radius:10px;background:var(--bg-0);border:1px solid var(--bd-2);color:var(--txt-1);font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.inp:focus{outline:none;border-color:var(--green-ring);box-shadow:0 0 0 2px rgba(16,185,129,.22)}
+select.inp{cursor:pointer}
+.chk-row{display:flex;align-items:center;gap:9px;min-height:42px;padding:8px 11px;border-radius:10px;background:var(--bg-0);border:1px solid var(--bd-1);cursor:pointer;font-size:13px;font-weight:600;color:var(--txt-2)}
+.chk-row input{width:18px;height:18px;accent-color:var(--green-ring);flex-shrink:0}
+.warn-box{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(245,158,11,.13);border:1px solid rgba(245,158,11,.45);color:#FCD34D;font-size:12.5px;font-weight:600;line-height:1.45}
+.warn-box.show{display:block}
+.alert-red{background:rgba(248,113,113,.13);border-color:rgba(248,113,113,.5);color:#FCA5A5}
+.kpi-card{background:var(--bg-0);border:1px solid var(--bd-1);border-radius:11px;padding:11px}
+.kpi-card.hl{border-color:var(--green-ring);background:rgba(16,185,129,.08)}
+.kpi-lbl{font-size:11.5px;color:var(--txt-3);font-weight:600}
+.kpi-val{font-size:clamp(18px,4.4vw,22px);font-weight:800;margin-top:3px;color:var(--txt-1);line-height:1.2}
+.kpi-val.g{color:var(--green-ink)}
+.kpi-val.up{color:var(--up)}
+.kpi-val.dn{color:var(--down)}
+.kpi-sub{font-size:11px;color:var(--txt-3);margin-top:3px}
+.chart-box{margin-top:12px;padding:13px;border-radius:12px;background:var(--bg-0);border:1px solid var(--bd-1)}
+.chart-hdr{font-size:12px;font-weight:700;color:var(--txt-3);margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.bar-list{display:flex;flex-direction:column;gap:11px}
+.bar-item-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px;font-size:13px}
+.bar-name{color:var(--txt-2);font-weight:700}
+.bar-val{font-weight:800;color:var(--txt-1);white-space:nowrap}
+.bar-track{width:100%;height:12px;border-radius:999px;background:var(--bg-2);overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;transition:width .25s ease}
+.legend-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;font-size:12px;font-weight:700;color:var(--txt-2)}
+.lg-dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:middle}
+.acc{margin-top:12px;border:1px solid var(--bd-1);border-radius:12px;overflow:hidden;background:var(--bg-1)}
+.acc summary{padding:11px 13px;cursor:pointer;font-size:13px;font-weight:700;color:var(--txt-2);list-style:none;display:flex;justify-content:space-between;align-items:center}
+.acc summary::-webkit-details-marker{display:none}
+.acc-body{padding:10px 13px;border-top:1px solid var(--bd-1);font-size:12.5px;color:var(--txt-2)}
+.acc-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:6px 0;border-bottom:1px solid rgba(47,60,78,.5)}
+.acc-row:last-child{border-bottom:none}
+.acc-row strong{text-align:right;white-space:nowrap;color:var(--txt-1)}
+.loop-box{margin-top:16px;padding:16px;border-radius:14px;background:linear-gradient(180deg,var(--bg-1),rgba(16,185,129,.08));border:1.5px solid var(--bd-2)}
+.loop-badge{display:inline-block;font-size:11px;font-weight:800;color:var(--amber);margin-bottom:4px}
+.loop-title{font-size:15.5px;font-weight:800;color:var(--txt-1);margin:0 0 5px;line-height:1.35}
+.loop-sub{font-size:13px;color:var(--txt-2);margin:0 0 12px}
+.loop-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn-primary{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:11px 14px;border-radius:11px;background:var(--green-solid);border:1px solid var(--green-ring);color:#fff;font-size:13.5px;font-weight:800;text-decoration:none;text-align:center;cursor:pointer}
+.btn-primary:hover{background:#047857}
+.btn-secondary{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:11px 14px;border-radius:11px;background:var(--bg-2);border:1px solid var(--bd-3);color:var(--txt-1);font-size:13.5px;font-weight:800;text-decoration:none;text-align:center;cursor:pointer}
+.btn-secondary:hover{border-color:var(--green-ring);color:var(--green-ink)}
+.next-grid{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.next-card{display:block;padding:12px 13px;border-radius:12px;background:var(--bg-1);border:1px solid var(--bd-1);text-decoration:none;color:var(--txt-1);font-size:13px;font-weight:700}
+.next-card:hover{border-color:var(--green-ring)}
+.next-card small{display:block;font-size:11.5px;color:var(--txt-3);font-weight:500;margin-top:2px}
+table.data-tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+table.data-tbl th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--bd-2);color:var(--txt-3);font-size:11.5px;font-weight:700;white-space:nowrap}
+table.data-tbl td{padding:9px 6px;border-bottom:1px solid var(--bd-1);color:var(--txt-2)}
+table.data-tbl td.num{text-align:right;white-space:nowrap;font-weight:800;color:var(--txt-1)}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.disc{margin-top:18px;font-size:11.5px;color:var(--txt-3);line-height:1.55}
+.toast{position:fixed;bottom:18px;right:18px;z-index:60;display:none;padding:10px 14px;border-radius:10px;background:var(--bg-3);border:1px solid var(--green-ring);color:var(--green-ink);font-size:12.5px;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+@media (max-width:768px){
+  .grid-2,.loop-btns,.next-grid{grid-template-columns:1fr}
+  .grid-3{grid-template-columns:1fr 1fr}
+  .grid-3 .kpi-card.hl{grid-column:1 / -1}
+  .wrap{padding:10px 12px 40px}
+  .panel{padding:12px}
+  .inp-row{grid-template-columns:1fr 86px}
+  .acc-row{flex-direction:column;gap:2px}
+  .acc-row strong{text-align:left}
+  .col-hide-m{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top-hdr">
+  <div class="top-hdr-in">
+    <a class="brand" href="/"><span class="brand-ico">↗</span><span>투자데이터허브</span></a>
+    <div class="hdr-links">
+      <a class="hdr-btn" href="/calculators/">전체 계산기</a>
+      <a class="hdr-btn" href="/links/">핵심 링크</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <span class="badge">Pillar 5 · 월배당 6종 역산</span>
+  <h1>월배당 100만 원 현실 역산: 6종 ETF 세후·건보료 시뮬레이터</h1>
+  <p class="sub">목표 월배당금과 계좌(직투·ISA·연금)·지역가입자 건보료를 선택해 SCHD·JEPI·JEPQ·QQQI·GPIQ·SPYI 6종 ETF의 세전·세후 실제 필요 원금을 즉시 비교합니다.</p>
+
+  <div class="presets" id="presetBar">
+    <button type="button" class="preset-btn active" data-p="0">월 100만 원 · 해외직투</button>
+    <button type="button" class="preset-btn" data-p="1">월 200만 원 · 지역가입자</button>
+    <button type="button" class="preset-btn" data-p="2">월 100만 원 · ISA 절세</button>
+  </div>
+
+  <section class="hero-verdict" aria-live="polite">
+    <div class="hero-top">
+      <span id="heroLbl" class="hero-lbl">세후 월 100만 원 만들기 실제 필요 원금 범위 (6종 ETF)</span>
+      <span id="heroTag" class="hero-tag tnum">세금 15.4% 반영</span>
+    </div>
+    <div id="heroNum" class="hero-num g tnum">-</div>
+    <p id="heroSub" class="hero-sub tnum">QQQI 최소 원금 vs SCHD 배당성장 원금 계산 중...</p>
+    <div id="actionBox" class="action-box"></div>
+  </section>
+
+  <div class="grid-2">
+    <section class="panel">
+      <div class="panel-title"><span>목표 월배당 · 계좌·건보료 조건</span><span class="tnum" style="color:var(--green-ink)">2026.12 최신 배당률</span></div>
+      <div class="field">
+        <label for="fTarget">목표 세후 월배당금 (만 원) <span id="uTarget" class="unit-hint">100만 원 / 월</span></label>
+        <div class="inp-row">
+          <input id="rTarget" class="rng" type="range" min="30" max="500" step="10" value="100" aria-label="목표 월배당금 슬라이더" />
+          <input id="fTarget" class="inp" type="number" inputmode="decimal" value="100" min="1" max="5000" step="10" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="fAcct">투자 계좌 유형</label>
+        <select id="fAcct" class="inp">
+          <option value="direct">해외 직투 일반계좌 (배당소득세 15.4% 기준)</option>
+          <option value="isa">중개형 ISA (국내상장 ETF · 9.9% 분리과세)</option>
+          <option value="pension">연금저축·IRP (과세이연 · 수령 시 평균 4.4%)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="chk-row"><input id="fReg" type="checkbox" /> 지역가입자 건보료 반영 (세전 금융소득 1,000만 초과 시 8.1348%)</label>
+      </div>
+      <div id="warnBox" class="warn-box"></div>
+      <div id="nhisWarn" class="warn-box alert-red"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title"><span>6종 ETF 세후 필요 원금 비교</span><span class="tnum" style="color:var(--txt-3)">연 목표 <strong id="annGoalTxt">1,200만 원</strong></span></div>
+      <div class="tbl-wrap">
+        <table class="data-tbl tnum">
+          <thead><tr><th>ETF</th><th>배당률</th><th class="col-hide-m">총보수</th><th style="text-align:right">세전 원금</th><th style="text-align:right">세후·건보 원금</th></tr></thead>
+          <tbody id="etfTbody"></tbody>
+        </table>
+      </div>
+      <div class="chart-box" id="chartBox"></div>
+      <details class="acc">
+        <summary>1원 단위 산식 &amp; 고배당 커버드콜(ROC) 유의사항 <span>▼</span></summary>
+        <div class="acc-body tnum" id="formulaBody"></div>
+      </details>
+    </section>
+  </div>
+
+  <section class="loop-box" aria-label="4채널 심층 해설 및 영상 연결">
+    <span class="loop-badge">⚡ 이 계산 결과, 근거까지 알고 움직이세요</span>
+    <h2 class="loop-title">분배율 14% QQQI·SPYI의 숨은 원금잠식(ROC)과 건보료 폭탄 피하는 법</h2>
+    <p class="loop-sub">세후 현금흐름과 원금을 동시에 지키는 6종 조합 전략, 3분 글·12분 영상으로 바로 확인하세요.</p>
+    <div class="loop-btns">
+      <a class="btn-primary ib-loop-link" data-slot="blog_url" data-channel="blog" href="{{BLOG_URL}}" target="_blank" rel="noopener noreferrer">월배당 100만 원 6종 ETF 현실 비교 (3분 블로그 원문) →</a>
+      <a class="btn-secondary ib-loop-link" data-slot="longform_url" data-channel="youtube_longform" href="{{LONGFORM_URL}}" target="_blank" rel="noopener noreferrer">커버드콜 ROC 함정·절세 계좌 조합 (12분 유튜브 영상) →</a>
+    </div>
+  </section>
+  <nav class="next-grid" aria-label="다음 추천 시뮬레이터">
+    <a class="next-card ib-next-link" href="/pension-nhis-cliff/">2027 은퇴 건보료 2,000만 절벽 × 국민연금 →<small>이어서 계산하면 절세 구멍이 바로 보입니다</small></a>
+    <a class="next-card ib-next-link" href="/sp500-vs-kospi/">S&P500 vs 코스피 10년 세후 실수령 비교 →<small>내 자산 조건 그대로 바로 비교하기</small></a>
+  </nav>
+  <p class="disc">※ 본 시뮬레이터는 2026~2027년 공개 세법·건보료율·장기 수익률 가정을 바탕으로 한 참고용 계산 도구이며, 실제 과세 조건과 시장 변동에 따라 실수령액이 달라질 수 있습니다. 입력하신 금액은 서버나 분석 도구로 전송되지 않습니다.</p>
+</main>
+<div id="ibToast" class="toast" role="status" aria-live="polite"></div>
+<script src="/monetize_config.js"></script>
+
+<script>
+(function(){
+  var TOOL_SLUG='monthly-dividend-6etf';
+  
+function ibToast(msg){
+  var el=document.getElementById('ibToast');
+  if(!el)return;
+  el.textContent=msg; el.style.display='block';
+  clearTimeout(ibToast._t);
+  ibToast._t=setTimeout(function(){el.style.display='none';},2400);
+}
+function fmtWon(won){
+  if(!Number.isFinite(won))return '0원';
+  return Math.round(won).toLocaleString('ko-KR')+'원';
+}
+function fmtManExact(man){
+  if(!Number.isFinite(man))return '0원';
+  var won=Math.round(man*10000);
+  var sign=won<0?'-':'';
+  var a=Math.abs(won);
+  if(a>=100000000){
+    var eok=Math.floor(a/100000000);
+    var remMan=Math.round((a%100000000)/10000);
+    return sign+eok+'억'+(remMan>0?' '+remMan.toLocaleString('ko-KR')+'만 원':' 원');
+  }
+  if(a>=10000){
+    var m=Math.floor(a/10000);
+    var r=a%10000;
+    return sign+m.toLocaleString('ko-KR')+'만'+(r>0?' '+r.toLocaleString('ko-KR')+'원':' 원');
+  }
+  return sign+a.toLocaleString('ko-KR')+'원';
+}
+function fmtManShort(man){
+  if(!Number.isFinite(man))return '0만 원';
+  var sign=man<0?'-':'';
+  var a=Math.abs(man);
+  if(a>=10000){
+    var eok=Math.floor(a/10000);
+    var rem=Math.round(a%10000);
+    return sign+eok+'억'+(rem>0?' '+rem.toLocaleString('ko-KR')+'만':' 원');
+  }
+  return sign+Math.round(a).toLocaleString('ko-KR')+'만 원';
+}
+function syncPair(rngId, inpId, onChange){
+  var r=document.getElementById(rngId), i=document.getElementById(inpId);
+  if(!r||!i)return;
+  r.addEventListener('input',function(){ i.value=r.value; onChange(); });
+  i.addEventListener('input',function(){
+    var v=parseFloat(i.value);
+    if(Number.isFinite(v)){
+      var mn=parseFloat(r.min), mx=parseFloat(r.max);
+      r.value=Math.min(mx, Math.max(mn, v));
+    }
+    onChange();
+  });
+}
+var IB_GA_STARTED=false, IB_GA_COMPLETED=false;
+function ibTrack(ev, params){
+  try{
+    if(typeof window.gtag==='function'){
+      window.gtag('event', ev, Object.assign({tool_id: TOOL_SLUG}, params||{}));
+    }
+  }catch(_e){}
+}
+function bindCommonLoop(){
+  document.querySelectorAll('.ib-loop-link').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var h=a.getAttribute('href')||'';
+      if(h.indexOf('{{')!==-1){
+        e.preventDefault();
+        ibToast('블로그·유튜브 발행 직후 링크가 자동 연결됩니다.');
+      }else{
+        ibTrack('related_tool_click',{target_channel:a.dataset.channel||'loop'});
+      }
+    });
+  });
+  document.querySelectorAll('.ib-next-link').forEach(function(a){
+    a.addEventListener('click',function(){
+      ibTrack('related_tool_click',{target_slug:a.getAttribute('href')});
+    });
+  });
+}
+
+  var ETFS=[
+    {t:'SCHD', type:'배당성장·분기', yld:3.39, er:0.06, color:'#34D399'},
+    {t:'JEPI', type:'S&P 커버드콜', yld:9.09, er:0.35, color:'#38BDF8'},
+    {t:'GPIQ', type:'나스닥 유연옵션', yld:10.00, er:0.29, color:'#2DD4BF'},
+    {t:'JEPQ', type:'나스닥 ELN', yld:10.40, er:0.35, color:'#60A5FA'},
+    {t:'SPYI', type:'S&P Sec.1256', yld:12.15, er:0.68, color:'#F59E0B'},
+    {t:'QQQI', type:'나스닥 Sec.1256', yld:14.10, er:0.68, color:'#A78BFA'}
+  ];
+  var PRESETS=[
+    {target:100,acct:'direct',reg:false},
+    {target:200,acct:'direct',reg:true},
+    {target:100,acct:'isa',reg:false}
+  ];
+  function render(isUser){
+    var target=parseFloat(document.getElementById('fTarget').value);
+    var acct=document.getElementById('fAcct').value;
+    var reg=document.getElementById('fReg').checked;
+    var wb=document.getElementById('warnBox');
+    var nw=document.getElementById('nhisWarn');
+    if(!Number.isFinite(target)||target<=0){ wb.textContent='목표 월배당금은 1만 원 이상 입력해 주세요.'; wb.classList.add('show'); return; }
+    wb.classList.remove('show');
+
+    var annNetGoal = target * 12;
+    document.getElementById('uTarget').textContent=fmtManShort(target)+' / 월';
+    document.getElementById('annGoalTxt').textContent=fmtManShort(annNetGoal);
+
+    var taxRate = acct==='direct' ? 0.154 : acct==='isa' ? 0.099 : 0.044;
+    // Check gross before NHIS to accurately detect the 1,000만 원 NHIS threshold
+    var prelimGross = annNetGoal / (1 - taxRate);
+    var nhisRate = (reg && acct==='direct' && prelimGross > 1000) ? 0.081348 : 0;
+    var effTakeHome = 1 - taxRate - nhisRate;
+    var reqGrossAnn = annNetGoal / effTakeHome;
+
+    if(acct==='direct' && reqGrossAnn > 2000){
+      nw.textContent='⚠ 세전 연 배당금 '+fmtManExact(reqGrossAnn)+' → 2,000만 원 초과로 금융소득종합과세 및 피부양자 탈락 구간에 진입합니다.';
+      nw.classList.add('show');
+    } else if(nhisRate > 0){
+      nw.textContent='⚠ 세전 연 배당금 '+fmtManExact(reqGrossAnn)+' (1,000만 원 초과) → 지역가입자 건보·장기요양 8.1348%가 추가 부과됩니다.';
+      nw.classList.add('show');
+    } else {
+      nw.classList.remove('show');
+    }
+
+    var rows = ETFS.map(function(e){
+      var grossCap = annNetGoal / (e.yld / 100);
+      var netCap = reqGrossAnn / (e.yld / 100);
+      return {e:e, grossCap:grossCap, netCap:netCap};
+    });
+
+    var minRow = rows[rows.length-1]; // QQQI
+    var maxRow = rows[0];             // SCHD
+    document.getElementById('heroLbl').textContent = '세후 월 ' + fmtManShort(target) + ' 만들기 실제 필요 원금 (최소 vs 안정)';
+    document.getElementById('heroTag').textContent = (acct==='direct'?'직투 15.4%':acct==='isa'?'ISA 9.9%':'연금 4.4%') + (nhisRate>0?' + 건보 8.13%':'');
+    document.getElementById('heroNum').textContent = fmtManShort(minRow.netCap) + ' ~ ' + fmtManShort(maxRow.netCap);
+    document.getElementById('heroSub').textContent = 'QQQI(14.1%) 최소 ' + fmtManExact(minRow.netCap) + ' · SCHD(3.39%) ' + fmtManExact(maxRow.netCap) + ' 필요';
+
+    var actHtml='';
+    if(acct==='direct' && reqGrossAnn > 2000){
+      actHtml = '<strong class="act-tag">지금 1순위 액션:</strong> 해외직투로 월 ' + fmtManShort(target) + '을 받으면 세전 연 ' + fmtManShort(reqGrossAnn) + '을 넘어 종합과세·건보료 직격탄을 맞습니다. 최소 절반 이상을 ISA·연금저축 국내상장 배당 ETF로 쪼개 과세 구간을 낮추세요.';
+    } else if(acct==='direct'){
+      actHtml = '<strong class="act-tag">지금 1순위 액션:</strong> QQQI(' + fmtManShort(minRow.netCap) + ') 숫자만 보고 올인하면 상승장 소외·원금 잠식 위험이 큽니다. SCHD 50% + 커버드콜(GPIQ·JEPI·JEPQ) 50%로 섞어 원금과 현금흐름을 함께 지키세요.';
+    } else {
+      actHtml = '<strong class="act-tag">지금 1순위 액션:</strong> ' + (acct==='isa'?'ISA(9.9%)':'연금계좌(평균 4.4%)') + '를 쓰면 직투보다 필요 원금이 확 줄고 건보료 폭탄도 피할 수 있습니다. 납입 한도를 먼저 채운 뒤 초과분만 직투로 넘기세요.';
+    }
+    document.getElementById('actionBox').innerHTML = actHtml;
+
+    document.getElementById('etfTbody').innerHTML = rows.map(function(r){
+      return '<tr><td><strong>'+r.e.t+'</strong><div style="font-size:10.5px;color:var(--txt-3)">'+r.e.type+'</div></td>'
+        +'<td>'+r.e.yld.toFixed(2)+'%</td>'
+        +'<td class="col-hide-m">'+r.e.er.toFixed(2)+'%</td>'
+        +'<td class="num">'+fmtManShort(r.grossCap)+'</td>'
+        +'<td class="num" style="color:var(--green-ink)">'+fmtManShort(r.netCap)+'</td></tr>';
+    }).join('');
+
+    var mx = Math.max.apply(null, rows.map(function(r){return r.netCap;}));
+    document.getElementById('chartBox').innerHTML =
+      '<div class="chart-hdr"><span>6종 ETF 세후·건보 반영 필요 원금</span><span>짧을수록 적은 원금으로 달성</span></div>'
+      +'<div class="bar-list">'
+      +rows.map(function(r){
+        var pct = Math.max(6, Math.round(r.netCap/mx*100));
+        return '<div><div class="bar-item-top"><span class="bar-name">'+r.e.t+' <span style="font-size:11.5px;color:var(--txt-3);font-weight:500">('+r.e.yld.toFixed(2)+'%)</span></span><span class="bar-val tnum" style="color:'+r.e.color+'">'+fmtManExact(r.netCap)+'</span></div>'
+          +'<div class="bar-track"><div class="bar-fill" style="width:'+pct+'%;background:'+r.e.color+'"></div></div></div>';
+      }).join('')+'</div>';
+
+    document.getElementById('formulaBody').innerHTML =
+      '<div class="acc-row"><span>적용 세율 ('+(acct==='direct'?'배당소득세 15.4% 기준':acct==='isa'?'ISA 9.9%':'연금저축 4.4% 평균')+')</span><strong>'+(taxRate*100).toFixed(1)+'%</strong></div>'
+      +'<div class="acc-row"><span>지역가입자 건보료 추가 부담 (1,000만 초과 시)</span><strong>'+(nhisRate*100).toFixed(4)+'%</strong></div>'
+      +'<div class="acc-row"><span>세후 '+fmtWon(annNetGoal*10000)+' 달성을 위한 필요 세전 배당금</span><strong>'+fmtWon(reqGrossAnn*10000)+'</strong></div>'
+      +'<div class="acc-row"><span>커버드콜·ROC 주의</span><span>QQQI·SPYI·GPIQ는 고분배율 대신 상승장 상방 제한 및 원금 변동(ROC) 리스크 존재</span></div>';
+
+    if(isUser && !IB_GA_COMPLETED){ IB_GA_COMPLETED=true; ibTrack('tool_complete'); }
+  }
+  function trigger(){ if(!IB_GA_STARTED){IB_GA_STARTED=true;ibTrack('tool_start');} render(true); }
+  syncPair('rTarget','fTarget',trigger);
+  document.getElementById('fAcct').addEventListener('change', trigger);
+  document.getElementById('fReg').addEventListener('change', trigger);
+  document.getElementById('presetBar').addEventListener('click',function(e){
+    var btn=e.target.closest('[data-p]'); if(!btn)return;
+    document.querySelectorAll('.preset-btn').forEach(function(b){b.classList.remove('active');});
+    btn.classList.add('active');
+    var p=PRESETS[Number(btn.dataset.p)];
+    document.getElementById('fTarget').value=p.target; document.getElementById('rTarget').value=Math.min(500,p.target);
+    document.getElementById('fAcct').value=p.acct;
+    document.getElementById('fReg').checked=p.reg;
+    render(true);
+  });
+  bindCommonLoop();
+  render(false);
+})();
+</script>
+
+</body>
+</html>

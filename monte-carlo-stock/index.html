@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>내 주식 5년 뒤 얼마 될까? 확률 예측 시뮬레이터 (1,000회 주가 확률 · 원금 손실 확률) | 투자데이터허브</title>
+  <meta name="description" content="내 주식과 적립금이 5년~15년 뒤 얼마가 될지 월가 몬테카를로(GBM) 1,000회 시뮬레이션으로 상위 10%·중앙값·하위 10% 팬 차트와 원금 손실 확률을 바로 계산합니다." />
+  <meta name="google-site-verification" content="fgZoa6Tv4-49OJO8ACsJl1tcf7sHwGTnaSdmNBcetck" />
+  <meta name="naver-site-verification" content="4dcfb4bbea3d2187ac1053751640afae8da4c5cd" />
+  <link rel="canonical" href="https://investingbaby.com/monte-carlo-stock/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="투자데이터허브 by InvestingBaby" />
+  <meta property="og:title" content="내 주식 5년 뒤 얼마 될까? 확률 예측 시뮬레이터" />
+  <meta property="og:description" content="1,000회 주가 확률 경로 · 상위/하위 10% 팬 차트 · 원금 손실 확률 계산" />
+  <meta property="og:url" content="https://investingbaby.com/monte-carlo-stock/" />
+  <meta property="og:image" content="https://investingbaby.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="내 주식 5년 뒤 얼마 될까? 확률 예측 시뮬레이터" />
+  <meta name="twitter:description" content="1,000회 주가 확률 · 원금 손실 확률 시뮬레이터" />
+  <meta name="twitter:image" content="https://investingbaby.com/og-image.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://investingbaby.com/"},{"@type":"ListItem","position":2,"name":"계산기 허브","item":"https://investingbaby.com/calculators/"},{"@type":"ListItem","position":3,"name":"내 주식 5년 뒤 얼마 될까? 확률 예측 시뮬레이터","item":"https://investingbaby.com/monte-carlo-stock/"}]},{"@type":"WebApplication","name":"내 주식 5년 뒤 얼마 될까? 확률 예측 시뮬레이터","url":"https://investingbaby.com/monte-carlo-stock/","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}]}</script>
+  <style>
+    :root{--bg-0:#0F1419;--bg-1:#161D26;--bg-2:#1E2733;--bd-1:#2F3C4E;--bd-2:#44556C;--green-ink:#34D399;--green-solid:#059669;--green-ring:#10B981;--amber:#F59E0B;--up:#F87171;--down:#60A5FA;--txt-1:#F8FAFC;--txt-2:#CBD5E1;--txt-3:#94A3B8}
+    *{box-sizing:border-box}html,body{max-width:100%;overflow-x:hidden}body{margin:0;background:var(--bg-0);color:var(--txt-1);font-family:'Pretendard','Inter','Noto Sans KR',-apple-system,sans-serif;line-height:1.55;word-break:keep-all}
+    .tnum{font-variant-numeric:tabular-nums}.wrap{max-width:980px;margin:0 auto;padding:12px 14px 48px}
+    .top-hdr{height:48px;background:var(--bg-1);border-bottom:1px solid var(--bd-1);position:sticky;top:0;z-index:30}.top-hdr-in{max-width:980px;height:100%;margin:0 auto;padding:0 14px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:7px;text-decoration:none;color:var(--txt-1);font-weight:800;font-size:14.5px}.brand-ico{width:24px;height:24px;border-radius:6px;background:linear-gradient(135deg,#0284c7,#10b981);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:12px}
+    .hdr-links{display:flex;gap:6px}.hdr-btn{padding:5px 9px;border-radius:8px;font-size:12px;font-weight:600;text-decoration:none;color:var(--txt-2);background:var(--bg-2);border:1px solid var(--bd-1)}
+    .badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(16,185,129,.14);color:var(--green-ink);border:1px solid rgba(16,185,129,.35)}
+    h1{margin:8px 0 6px;font-size:clamp(20px,4.8vw,28px);line-height:1.25;font-weight:800}.sub{margin:0 0 12px;font-size:13.5px;color:var(--txt-2)}
+    .presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.preset-btn{padding:6px 11px;border-radius:999px;font-size:12px;font-weight:700;background:var(--bg-2);color:var(--txt-2);border:1px solid var(--bd-1);cursor:pointer;min-height:34px}.preset-btn.active,.preset-btn:hover{background:rgba(16,185,129,.16);color:var(--green-ink);border-color:var(--green-ring)}
+    .hero-verdict{background:linear-gradient(135deg,rgba(16,185,129,.13),rgba(30,39,51,.92));border:1.5px solid var(--green-ring);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+    .hero-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}.hero-lbl{font-size:12.5px;font-weight:700;color:var(--green-ink)}.hero-tag{font-size:11px;font-weight:700;color:var(--txt-3);background:rgba(15,20,25,.65);padding:2px 8px;border-radius:999px;border:1px solid var(--bd-1)}
+    .hero-num{font-size:clamp(25px,6.8vw,35px);font-weight:900;line-height:1.18;margin:4px 0 6px;color:var(--green-ink)}
+    .hero-sub{font-size:12.5px;color:var(--txt-2);margin:0}.action-box{margin-top:10px;padding:11px 13px;border-radius:11px;background:rgba(15,20,25,.78);border:1px solid var(--bd-2);font-size:13px}.action-box strong.act-tag{color:var(--amber);margin-right:4px}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .panel{background:var(--bg-1);border:1px solid var(--bd-1);border-radius:14px;padding:14px}.panel-title{font-size:13px;font-weight:700;color:var(--txt-2);margin:0 0 11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+    .field{margin-bottom:11px}.field label{display:flex;justify-content:space-between;gap:6px;font-size:13px;font-weight:600;color:var(--txt-2);margin-bottom:5px}.unit-hint{font-size:12px;color:var(--green-ink);font-weight:800}
+    .inp-row{display:grid;grid-template-columns:1fr 92px;gap:8px;align-items:center}.rng{width:100%;height:6px;accent-color:var(--green-ring)}.inp{width:100%;height:42px;padding:0 10px;border-radius:10px;background:var(--bg-0);border:1px solid var(--bd-2);color:var(--txt-1);font-size:15px;font-weight:700}
+    .btn-run{width:100%;min-height:42px;margin-top:8px;border-radius:10px;background:var(--green-solid);border:1px solid var(--green-ring);color:#fff;font-size:13.5px;font-weight:800;cursor:pointer}
+    .kpi-card{background:var(--bg-0);border:1px solid var(--bd-1);border-radius:11px;padding:11px}.kpi-card.hl{border-color:var(--green-ring);background:rgba(16,185,129,.08)}
+    .kpi-lbl{font-size:11.5px;color:var(--txt-3);font-weight:600}.kpi-val{font-size:clamp(17px,4.2vw,21px);font-weight:800;margin-top:3px}.kpi-val.g{color:var(--green-ink)}.kpi-val.up{color:var(--up)}.kpi-val.dn{color:var(--down)}.kpi-sub{font-size:11px;color:var(--txt-3);margin-top:3px}
+    .chart-box{margin-top:12px;padding:13px;border-radius:12px;background:var(--bg-0);border:1px solid var(--bd-1)}.chart-hdr{font-size:12px;font-weight:700;color:var(--txt-3);margin:0 0 8px;display:flex;justify-content:space-between}.legend-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;font-size:12px;font-weight:700;color:var(--txt-2)}.lg-dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:middle}
+    .acc{margin-top:12px;border:1px solid var(--bd-1);border-radius:12px;overflow:hidden;background:var(--bg-1)}.acc summary{padding:11px 13px;cursor:pointer;font-size:13px;font-weight:700;color:var(--txt-2);list-style:none;display:flex;justify-content:space-between}.acc-body{padding:10px 13px;border-top:1px solid var(--bd-1);font-size:12.5px;color:var(--txt-2)}.acc-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid rgba(47,60,78,.5)}.acc-row:last-child{border-bottom:none}
+    .next-grid{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.next-card{display:block;padding:12px 13px;border-radius:12px;background:var(--bg-1);border:1px solid var(--bd-1);text-decoration:none;color:var(--txt-1);font-size:13px;font-weight:700}.next-card small{display:block;font-size:11.5px;color:var(--txt-3);margin-top:2px}
+    .disc{margin-top:18px;font-size:11.5px;color:var(--txt-3)}
+    @media(max-width:768px){.grid-2,.next-grid{grid-template-columns:1fr}.grid-3{grid-template-columns:1fr 1fr}.grid-3 .kpi-card.hl{grid-column:1/-1}.inp-row{grid-template-columns:1fr 84px}.acc-row{flex-direction:column;gap:2px}}
+  </style>
+</head>
+<body>
+<header class="top-hdr"><div class="top-hdr-in"><a class="brand" href="/"><span class="brand-ico">↗</span><span>투자데이터허브</span></a><div class="hdr-links"><a class="hdr-btn" href="/calculators/">전체 계산기</a><a class="hdr-btn" href="/links/">핵심 링크</a></div></div></header>
+<main class="wrap">
+  <span class="badge">1,000회 주가 확률 · 원금 손실 확률 · 월가 몬테카를로</span>
+  <h1>내 주식 5년 뒤 얼마 될까? 확률 예측 시뮬레이터</h1>
+  <p class="sub">월가 퀀트 표준 몬테카를로(GBM) 모델로 미래 주가 경로를 브라우저에서 1,000번 돌려 상위 10%·중앙값·하위 10%와 원금 손실 확률을 보여줍니다.</p>
+  <div class="presets" id="presetBar">
+    <button type="button" class="preset-btn active" data-p="0">S&amp;P500 (수익 9.5% · 변동 16%)</button>
+    <button type="button" class="preset-btn" data-p="1">나스닥100 (수익 12% · 변동 22%)</button>
+    <button type="button" class="preset-btn" data-p="2">개별 성장주 (수익 15% · 변동 35%)</button>
+    <button type="button" class="preset-btn" data-p="3">채권혼합 (수익 6.5% · 변동 9%)</button>
+  </div>
+  <section class="hero-verdict" aria-live="polite">
+    <div class="hero-top"><span class="hero-lbl">1,000회 시뮬레이션 중앙값 (가장 현실적인 예상 자산)</span><span id="heroTag" class="hero-tag tnum">손실확률 · 목표확률</span></div>
+    <div id="heroNum" class="hero-num tnum">-</div>
+    <p id="heroSub" class="hero-sub tnum">계산 중...</p>
+    <div id="actionBox" class="action-box"></div>
+  </section>
+  <div class="grid-2">
+    <section class="panel">
+      <div class="panel-title"><span>내 투자금·변동성 조건</span><span class="tnum" style="color:var(--green-ink)">1,000회 실시간</span></div>
+      <div class="field"><label for="fInit">현재 투자금 (만 원) <span id="uInit" class="unit-hint">5,000만 원</span></label><div class="inp-row"><input id="rInit" class="rng" type="range" min="0" max="30000" step="500" value="5000" /><input id="fInit" class="inp" type="number" inputmode="decimal" value="5000" step="500" /></div></div>
+      <div class="field"><label for="fMon">매달 추가 적립금 (만 원) <span id="uMon" class="unit-hint">100만 원</span></label><div class="inp-row"><input id="rMon" class="rng" type="range" min="0" max="500" step="10" value="100" /><input id="fMon" class="inp" type="number" inputmode="decimal" value="100" step="10" /></div></div>
+      <div class="field"><label for="fYrs">투자 기간 (1~15년) <span id="uYrs" class="unit-hint">5년</span></label><div class="inp-row"><input id="rYrs" class="rng" type="range" min="1" max="15" step="1" value="5" /><input id="fYrs" class="inp" type="number" inputmode="decimal" value="5" step="1" /></div></div>
+      <div class="grid-2">
+        <div class="field"><label for="fMu">연 기대수익률(μ, %) <span id="uMu" class="unit-hint">9.5%</span></label><input id="fMu" class="inp" type="number" inputmode="decimal" value="9.5" step="0.5" /></div>
+        <div class="field"><label for="fSig">연 주가 변동성(σ, %) <span id="uSig" class="unit-hint">16%</span></label><input id="fSig" class="inp" type="number" inputmode="decimal" value="16" step="1" /></div>
+      </div>
+      <div class="field"><label for="fGoal">목표 자산 (만 원 · 달성 확률 확인) <span id="uGoal" class="unit-hint">1억 5,000만 원</span></label><input id="fGoal" class="inp" type="number" inputmode="decimal" value="15000" step="1000" /></div>
+      <button type="button" id="btnRerun" class="btn-run">🎲 새로운 난수로 1,000회 다시 예측하기</button>
+    </section>
+    <section class="panel">
+      <div class="panel-title"><span>확률 분포 (하위 10% · 중앙값 · 상위 10%)</span></div>
+      <div class="grid-3">
+        <div class="kpi-card"><div class="kpi-lbl">하위 10% (불운장)</div><div id="kP10" class="kpi-val dn tnum">-</div><div class="kpi-sub">보수적 결과</div></div>
+        <div class="kpi-card hl"><div class="kpi-lbl">중앙값 (P50)</div><div id="kP50" class="kpi-val g tnum">-</div><div class="kpi-sub">가장 흔한 결과</div></div>
+        <div class="kpi-card"><div class="kpi-lbl">상위 10% (상승장)</div><div id="kP90" class="kpi-val up tnum">-</div><div class="kpi-sub">낙관적 결과</div></div>
+      </div>
+      <div class="chart-box" id="chartBox"></div>
+      <details class="acc"><summary>1,000회 시뮬레이션 통계 (원금손실·목표달성 확률) <span>▼</span></summary><div class="acc-body tnum" id="formulaBody"></div></details>
+    </section>
+  </div>
+  <nav class="next-grid"><a class="next-card" href="/goal-asset-roadmap/">1억·5억·10억 모으기 기간 계산기 →<small>매달 얼마 모아야 할까 · 물가 반영</small></a><a class="next-card" href="/rebalancing-backtest/">주식·채권 비중 조절(리밸런싱) 계산기 →<small>60/40 · 올웨더 자산배분 비교</small></a></nav>
+  <p class="disc">※ 본 시뮬레이터는 기하 브라운 운동(GBM) 확률 모델을 활용한 교육·참고용 도구이며, 미래 수익을 보장하지 않습니다.</p>
+</main>
+<script src="/monetize_config.js"></script>
+<script>(function(){
+function fmtManS(man){var s=man<0?'-':'',a=Math.abs(man);if(a>=10000){var e=Math.floor(a/10000),r=Math.round(a%10000);return s+e+'억'+(r>0?' '+r.toLocaleString()+'만':' 원');}return s+Math.round(a).toLocaleString()+'만 원';}
+function syncPair(rId,iId,fn){var r=document.getElementById(rId),i=document.getElementById(iId);r.addEventListener('input',function(){i.value=r.value;fn();});i.addEventListener('input',function(){var v=parseFloat(i.value);if(Number.isFinite(v))r.value=Math.min(parseFloat(r.max),Math.max(parseFloat(r.min),v));fn();});}
+var PRESETS=[{mu:9.5,sig:16},{mu:12.0,sig:22},{mu:15.0,sig:35},{mu:6.5,sig:9}];
+function randn(){var u=0,v=0;while(u===0)u=Math.random();while(v===0)v=Math.random();return Math.sqrt(-2.0*Math.log(u))*Math.cos(2.0*Math.PI*v);}
+function runMC(){
+  var init=parseFloat(document.getElementById('fInit').value)||0,mon=parseFloat(document.getElementById('fMon').value)||0,yrs=Math.max(1,Math.min(15,Math.round(parseFloat(document.getElementById('fYrs').value)||5))),mu=(parseFloat(document.getElementById('fMu').value)||0)/100,sig=Math.max(0.01,(parseFloat(document.getElementById('fSig').value)||16)/100),goal=parseFloat(document.getElementById('fGoal').value)||15000;
+  document.getElementById('uInit').textContent=fmtManS(init);document.getElementById('uMon').textContent=fmtManS(mon);document.getElementById('uYrs').textContent=yrs+'년';document.getElementById('uMu').textContent=(mu*100).toFixed(1)+'%';document.getElementById('uSig').textContent=(sig*100).toFixed(0)+'%';document.getElementById('uGoal').textContent=fmtManS(goal);
+  var N=1000,dt=1/12,steps=yrs*12,drift=(mu-0.5*sig*sig)*dt,vol=sig*Math.sqrt(dt),byYear=[];for(var y=0;y<=yrs;y++)byYear.push([]);
+  var prin=init+mon*steps,lossCnt=0,goalCnt=0;
+  for(var i=0;i<N;i++){var w=init;byYear[0].push(w);for(var s=1;s<=steps;s++){w=w*Math.exp(drift+vol*randn())+mon;if(s%12===0)byYear[s/12].push(w);}if(w<prin)lossCnt++;if(w>=goal)goalCnt++;}
+  var p10=[],p50=[],p90=[];for(var y=0;y<=yrs;y++){var arr=byYear[y].sort(function(a,b){return a-b;});p10.push(arr[100]);p50.push(arr[500]);p90.push(arr[900]);}
+  var f10=p10[yrs],f50=p50[yrs],f90=p90[yrs],lossP=lossCnt/10,goalP=goalCnt/10;
+  document.getElementById('heroNum').textContent=fmtManS(f50);
+  document.getElementById('heroTag').textContent='원금손실 '+lossP.toFixed(1)+'% · 목표달성 '+goalP.toFixed(1)+'%';
+  document.getElementById('heroSub').textContent='총 원금 '+fmtManS(prin)+' 대비 상위10% '+fmtManS(f90)+' / 하위10% '+fmtManS(f10);
+  var act=lossP>=20?'<strong class="act-tag">지금 1순위 액션:</strong> 원금 손실 확률이 '+lossP.toFixed(1)+'%로 높습니다. 변동성('+(sig*100).toFixed(0)+'%)이 큰 개별주 비중을 줄이거나 투자 기간을 3년 이상 늘려 손실 확률을 10% 밑으로 낮추세요.':goalP<50?'<strong class="act-tag">지금 1순위 액션:</strong> 목표('+fmtManS(goal)+') 달성 확률이 '+goalP.toFixed(1)+'%로 절반 미만입니다. 무리한 고위험 종목보다 월 적립금을 30~50만 원 늘리는 게 가장 확실합니다.':'<strong class="act-tag">지금 1순위 액션:</strong> 목표 달성 확률 '+goalP.toFixed(1)+'%·원금 손실 확률 '+lossP.toFixed(1)+'%로 안정적인 구간입니다. 하위 10% 하락장('+fmtManS(f10)+')에서도 적립을 멈추지 않도록 비상금만 따로 떼어두세요.';
+  document.getElementById('actionBox').innerHTML=act;
+  document.getElementById('kP10').textContent=fmtManS(f10);document.getElementById('kP50').textContent=fmtManS(f50);document.getElementById('kP90').textContent=fmtManS(f90);
+  var maxV=Math.max(f90,prin,1);function xP(y){return 28+(y/yrs)*312;}function yP(v){return 124-(v/maxV)*104;}
+  var poly90=p90.map(function(v,y){return xP(y).toFixed(1)+','+yP(v).toFixed(1);}).join(' '),poly50=p50.map(function(v,y){return xP(y).toFixed(1)+','+yP(v).toFixed(1);}).join(' '),poly10=p10.map(function(v,y){return xP(y).toFixed(1)+','+yP(v).toFixed(1);}).join(' '),rev10=p10.slice().reverse().map(function(v,idx){return xP(yrs-idx).toFixed(1)+','+yP(v).toFixed(1);}).join(' '),prinLine='28,'+yP(init).toFixed(1)+' '+xP(yrs).toFixed(1)+','+yP(prin).toFixed(1);
+  document.getElementById('chartBox').innerHTML='<div class="chart-hdr"><span>1,000회 주가 확률 팬 차트 (하위 10% ~ 상위 10%)</span><span>'+yrs+'년 경로</span></div><div class="legend-row"><span><i class="lg-dot" style="background:#F87171"></i>상위10%</span><span><i class="lg-dot" style="background:#10B981"></i>중앙값</span><span><i class="lg-dot" style="background:#60A5FA"></i>하위10%</span><span><i class="lg-dot" style="background:#94A3B8"></i>원금</span></div><svg viewBox="0 0 360 144" width="100%" role="img" aria-label="주가 확률 팬 차트"><polygon fill="rgba(16,185,129,0.14)" points="'+poly90+' '+rev10+'"/><polyline fill="none" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="4 3" points="'+prinLine+'"/><polyline fill="none" stroke="#F87171" stroke-width="1.8" points="'+poly90+'"/><polyline fill="none" stroke="#10B981" stroke-width="2.8" points="'+poly50+'"/><polyline fill="none" stroke="#60A5FA" stroke-width="1.8" points="'+poly10+'"/><text x="28" y="139" fill="#94A3B8" font-size="11">현재</text><text x="184" y="139" text-anchor="middle" fill="#94A3B8" font-size="11">'+Math.round(yrs/2)+'년차</text><text x="340" y="139" text-anchor="end" fill="#94A3B8" font-size="11">'+yrs+'년차</text></svg>';
+  document.getElementById('formulaBody').innerHTML='<div class="acc-row"><span>총 납입 원금</span><strong>'+fmtManS(prin)+'</strong></div><div class="acc-row"><span>원금 손실 확률 (만기 평가액 &lt; 원금)</span><strong style="color:var(--up)">'+lossP.toFixed(1)+'% ('+lossCnt+'/1,000회)</strong></div><div class="acc-row"><span>목표 자산('+fmtManS(goal)+') 달성 확률</span><strong style="color:var(--green-ink)">'+goalP.toFixed(1)+'% ('+goalCnt+'/1,000회)</strong></div><div class="acc-row"><span>변동성 차감 실질 복리 수익률 (μ - σ²/2)</span><strong>'+((mu-0.5*sig*sig)*100).toFixed(2)+'% / 년</strong></div>';
+}
+syncPair('rInit','fInit',runMC);syncPair('rMon','fMon',runMC);syncPair('rYrs','fYrs',runMC);
+['fMu','fSig','fGoal'].forEach(function(id){document.getElementById(id).addEventListener('input',runMC);});
+document.getElementById('btnRerun').addEventListener('click',runMC);
+document.getElementById('presetBar').addEventListener('click',function(e){var b=e.target.closest('[data-p]');if(!b)return;document.querySelectorAll('.preset-btn').forEach(function(x){x.classList.remove('active');});b.classList.add('active');var p=PRESETS[Number(b.dataset.p)];document.getElementById('fMu').value=p.mu;document.getElementById('fSig').value=p.sig;runMC();});
+runMC();
+})();</script>
+</body>
+</html>

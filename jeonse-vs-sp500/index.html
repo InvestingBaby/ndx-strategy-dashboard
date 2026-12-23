@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 전세 3억 vs 월세차액 S&P500 적립 × 월세 세액공제(1,400만) 시뮬레이터 | 투자데이터허브</title>
+  <meta name="description" content="전세보증금·월세·전세대출 금리·S&P500 수익률을 조정해 2027 월세 세액공제(1,400만 한도)와 해외주식 양도세 22%(250만 공제) 차감 후 최종 순자산 차이를 비교합니다." />
+  <meta name="google-site-verification" content="fgZoa6Tv4-49OJO8ACsJl1tcf7sHwGTnaSdmNBcetck" />
+  <meta name="naver-site-verification" content="4dcfb4bbea3d2187ac1053751640afae8da4c5cd" />
+  <link rel="canonical" href="https://investingbaby.com/jeonse-vs-sp500/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="투자데이터허브 by InvestingBaby" />
+  <meta property="og:title" content="2027 전세 3억 vs 월세차액 S&P500 적립 × 월세 세액공제(1,400만) 시뮬레이터 | 투자데이터허브" />
+  <meta property="og:description" content="전세보증금·월세·전세대출 금리·S&P500 수익률을 조정해 2027 월세 세액공제(1,400만 한도)와 해외주식 양도세 22%(250만 공제) 차감 후 최종 순자산 차이를 비교합니다." />
+  <meta property="og:url" content="https://investingbaby.com/jeonse-vs-sp500/" />
+  <meta property="og:image" content="https://investingbaby.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="2027 전세 3억 vs 월세차액 S&P500 적립 × 월세 세액공제(1,400만) 시뮬레이터 | 투자데이터허브" />
+  <meta name="twitter:description" content="전세보증금·월세·전세대출 금리·S&P500 수익률을 조정해 2027 월세 세액공제(1,400만 한도)와 해외주식 양도세 22%(250만 공제) 차감 후 최종 순자산 차이를 비교합니다." />
+  <meta name="twitter:image" content="https://investingbaby.com/og-image.png" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://investingbaby.com/"}, {"@type": "ListItem", "position": 2, "name": "계산기 허브", "item": "https://investingbaby.com/calculators/"}, {"@type": "ListItem", "position": 3, "name": "전세 3억 vs S&P500", "item": "https://investingbaby.com/jeonse-vs-sp500/"}]}, {"@type": "WebApplication", "name": "2027 전세 3억 vs 월세차액 S&P500 × 월세 세액공제 시뮬레이터", "url": "https://investingbaby.com/jeonse-vs-sp500/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}]}</script>
+  <style>
+:root {
+  --bg-0:#0F1419; --bg-1:#161D26; --bg-2:#1E2733; --bg-3:#273242;
+  --bd-1:#2F3C4E; --bd-2:#44556C; --bd-3:#60748E;
+  --green-ink:#34D399; --green-solid:#059669; --green-ring:#10B981;
+  --teal:#2DD4BF; --sky:#38BDF8; --amber:#F59E0B;
+  --up:#F87171; --down:#60A5FA;
+  --txt-1:#F8FAFC; --txt-2:#CBD5E1; --txt-3:#94A3B8;
+}
+*{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--bg-0);color:var(--txt-1);font-family:'Pretendard','Inter','Noto Sans KR',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.55;word-break:keep-all;overflow-wrap:break-word}
+.tnum{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.wrap{max-width:980px;margin:0 auto;padding:12px 14px 48px}
+.top-hdr{height:48px;background:var(--bg-1);border-bottom:1px solid var(--bd-1);position:sticky;top:0;z-index:30}
+.top-hdr-in{max-width:980px;height:100%;margin:0 auto;padding:0 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{display:flex;align-items:center;gap:7px;text-decoration:none;color:var(--txt-1);font-weight:800;font-size:14.5px;white-space:nowrap}
+.brand-ico{width:24px;height:24px;border-radius:6px;background:linear-gradient(135deg,#0284c7,#10b981);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:800}
+.hdr-links{display:flex;align-items:center;gap:6px}
+.hdr-btn{padding:5px 9px;border-radius:8px;font-size:12px;font-weight:600;text-decoration:none;color:var(--txt-2);background:var(--bg-2);border:1px solid var(--bd-1);white-space:nowrap}
+.hdr-btn:hover{border-color:var(--bd-3);color:var(--txt-1)}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(16,185,129,.14);color:var(--green-ink);border:1px solid rgba(16,185,129,.35)}
+h1{margin:8px 0 6px;font-size:clamp(20px,4.8vw,28px);line-height:1.25;letter-spacing:-0.02em;font-weight:800}
+.sub{margin:0 0 12px;font-size:13.5px;color:var(--txt-2)}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.preset-btn{padding:6px 11px;border-radius:999px;font-size:12px;font-weight:700;background:var(--bg-2);color:var(--txt-2);border:1px solid var(--bd-1);cursor:pointer;min-height:34px;transition:all .15s}
+.preset-btn:hover,.preset-btn.active{background:rgba(16,185,129,.16);color:var(--green-ink);border-color:var(--green-ring)}
+.hero-verdict{background:linear-gradient(135deg,rgba(16,185,129,.13),rgba(30,39,51,.92));border:1.5px solid var(--green-ring);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.hero-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px}
+.hero-lbl{font-size:12.5px;font-weight:700;color:var(--green-ink)}
+.hero-tag{font-size:11px;font-weight:700;color:var(--txt-3);background:rgba(15,20,25,.65);padding:2px 8px;border-radius:999px;border:1px solid var(--bd-1)}
+.hero-num{font-size:clamp(26px,7vw,36px);font-weight:900;letter-spacing:-0.02em;line-height:1.18;margin:4px 0 6px;color:var(--txt-1)}
+.hero-num.g{color:var(--green-ink)}
+.hero-num.up{color:var(--up)}
+.hero-num.dn{color:var(--down)}
+.hero-sub{font-size:12.5px;color:var(--txt-2);margin:0}
+.action-box{margin-top:10px;padding:11px 13px;border-radius:11px;background:rgba(15,20,25,.78);border:1px solid var(--bd-2);font-size:13px;line-height:1.5;color:var(--txt-1)}
+.action-box strong.act-tag{color:var(--amber);margin-right:4px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.panel{background:var(--bg-1);border:1px solid var(--bd-1);border-radius:14px;padding:14px}
+.panel-title{font-size:13px;font-weight:700;color:var(--txt-2);margin:0 0 11px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.field{margin-bottom:12px}
+.field:last-child{margin-bottom:0}
+.field label{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--txt-2);margin-bottom:5px}
+.field .unit-hint{font-size:12px;color:var(--green-ink);font-weight:800;white-space:nowrap}
+.inp-row{display:grid;grid-template-columns:1fr 96px;gap:8px;align-items:center}
+.rng{width:100%;height:6px;accent-color:var(--green-ring);cursor:pointer;margin:0}
+.inp{width:100%;height:42px;padding:0 10px;border-radius:10px;background:var(--bg-0);border:1px solid var(--bd-2);color:var(--txt-1);font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.inp:focus{outline:none;border-color:var(--green-ring);box-shadow:0 0 0 2px rgba(16,185,129,.22)}
+select.inp{cursor:pointer}
+.chk-row{display:flex;align-items:center;gap:9px;min-height:42px;padding:8px 11px;border-radius:10px;background:var(--bg-0);border:1px solid var(--bd-1);cursor:pointer;font-size:13px;font-weight:600;color:var(--txt-2)}
+.chk-row input{width:18px;height:18px;accent-color:var(--green-ring);flex-shrink:0}
+.warn-box{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(245,158,11,.13);border:1px solid rgba(245,158,11,.45);color:#FCD34D;font-size:12.5px;font-weight:600;line-height:1.45}
+.warn-box.show{display:block}
+.alert-red{background:rgba(248,113,113,.13);border-color:rgba(248,113,113,.5);color:#FCA5A5}
+.kpi-card{background:var(--bg-0);border:1px solid var(--bd-1);border-radius:11px;padding:11px}
+.kpi-card.hl{border-color:var(--green-ring);background:rgba(16,185,129,.08)}
+.kpi-lbl{font-size:11.5px;color:var(--txt-3);font-weight:600}
+.kpi-val{font-size:clamp(18px,4.4vw,22px);font-weight:800;margin-top:3px;color:var(--txt-1);line-height:1.2}
+.kpi-val.g{color:var(--green-ink)}
+.kpi-val.up{color:var(--up)}
+.kpi-val.dn{color:var(--down)}
+.kpi-sub{font-size:11px;color:var(--txt-3);margin-top:3px}
+.chart-box{margin-top:12px;padding:13px;border-radius:12px;background:var(--bg-0);border:1px solid var(--bd-1)}
+.chart-hdr{font-size:12px;font-weight:700;color:var(--txt-3);margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.bar-list{display:flex;flex-direction:column;gap:11px}
+.bar-item-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px;font-size:13px}
+.bar-name{color:var(--txt-2);font-weight:700}
+.bar-val{font-weight:800;color:var(--txt-1);white-space:nowrap}
+.bar-track{width:100%;height:12px;border-radius:999px;background:var(--bg-2);overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;transition:width .25s ease}
+.legend-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;font-size:12px;font-weight:700;color:var(--txt-2)}
+.lg-dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:middle}
+.acc{margin-top:12px;border:1px solid var(--bd-1);border-radius:12px;overflow:hidden;background:var(--bg-1)}
+.acc summary{padding:11px 13px;cursor:pointer;font-size:13px;font-weight:700;color:var(--txt-2);list-style:none;display:flex;justify-content:space-between;align-items:center}
+.acc summary::-webkit-details-marker{display:none}
+.acc-body{padding:10px 13px;border-top:1px solid var(--bd-1);font-size:12.5px;color:var(--txt-2)}
+.acc-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:6px 0;border-bottom:1px solid rgba(47,60,78,.5)}
+.acc-row:last-child{border-bottom:none}
+.acc-row strong{text-align:right;white-space:nowrap;color:var(--txt-1)}
+.loop-box{margin-top:16px;padding:16px;border-radius:14px;background:linear-gradient(180deg,var(--bg-1),rgba(16,185,129,.08));border:1.5px solid var(--bd-2)}
+.loop-badge{display:inline-block;font-size:11px;font-weight:800;color:var(--amber);margin-bottom:4px}
+.loop-title{font-size:15.5px;font-weight:800;color:var(--txt-1);margin:0 0 5px;line-height:1.35}
+.loop-sub{font-size:13px;color:var(--txt-2);margin:0 0 12px}
+.loop-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn-primary{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:11px 14px;border-radius:11px;background:var(--green-solid);border:1px solid var(--green-ring);color:#fff;font-size:13.5px;font-weight:800;text-decoration:none;text-align:center;cursor:pointer}
+.btn-primary:hover{background:#047857}
+.btn-secondary{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:11px 14px;border-radius:11px;background:var(--bg-2);border:1px solid var(--bd-3);color:var(--txt-1);font-size:13.5px;font-weight:800;text-decoration:none;text-align:center;cursor:pointer}
+.btn-secondary:hover{border-color:var(--green-ring);color:var(--green-ink)}
+.next-grid{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.next-card{display:block;padding:12px 13px;border-radius:12px;background:var(--bg-1);border:1px solid var(--bd-1);text-decoration:none;color:var(--txt-1);font-size:13px;font-weight:700}
+.next-card:hover{border-color:var(--green-ring)}
+.next-card small{display:block;font-size:11.5px;color:var(--txt-3);font-weight:500;margin-top:2px}
+table.data-tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+table.data-tbl th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--bd-2);color:var(--txt-3);font-size:11.5px;font-weight:700;white-space:nowrap}
+table.data-tbl td{padding:9px 6px;border-bottom:1px solid var(--bd-1);color:var(--txt-2)}
+table.data-tbl td.num{text-align:right;white-space:nowrap;font-weight:800;color:var(--txt-1)}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.disc{margin-top:18px;font-size:11.5px;color:var(--txt-3);line-height:1.55}
+.toast{position:fixed;bottom:18px;right:18px;z-index:60;display:none;padding:10px 14px;border-radius:10px;background:var(--bg-3);border:1px solid var(--green-ring);color:var(--green-ink);font-size:12.5px;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+@media (max-width:768px){
+  .grid-2,.loop-btns,.next-grid{grid-template-columns:1fr}
+  .grid-3{grid-template-columns:1fr 1fr}
+  .grid-3 .kpi-card.hl{grid-column:1 / -1}
+  .wrap{padding:10px 12px 40px}
+  .panel{padding:12px}
+  .inp-row{grid-template-columns:1fr 86px}
+  .acc-row{flex-direction:column;gap:2px}
+  .acc-row strong{text-align:left}
+  .col-hide-m{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top-hdr">
+  <div class="top-hdr-in">
+    <a class="brand" href="/"><span class="brand-ico">↗</span><span>투자데이터허브</span></a>
+    <div class="hdr-links">
+      <a class="hdr-btn" href="/calculators/">전체 계산기</a>
+      <a class="hdr-btn" href="/links/">핵심 링크</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <span class="badge">Pillar 4 · 주거·S&P500</span>
+  <h1>2027 전세 3억 vs 월세차액 S&P500 × 월세 세액공제 시뮬레이터</h1>
+  <p class="sub">전세보증금·월세·전세대출 금리·S&P500 수익률을 조정해 2027 월세 세액공제(1,400만 한도)와 해외주식 양도세 22%(250만 공제) 차감 후 최종 순자산 차이를 비교합니다.</p>
+
+  <div class="presets" id="presetBar">
+    <button type="button" class="preset-btn active" data-p="0">전세 3억 vs 월세 3천/110만 (10년)</button>
+    <button type="button" class="preset-btn" data-p="1">전세 5억 vs 월세 5천/160만 (10년)</button>
+    <button type="button" class="preset-btn" data-p="2">보수적 연 6% · 15년 장기</button>
+  </div>
+
+  <section class="hero-verdict" aria-live="polite">
+    <div class="hero-top">
+      <span id="heroLbl" class="hero-lbl">10년 후 내 통장 세후 순자산 격차 (월세+S&amp;P500 기준)</span>
+      <span id="heroTag" class="hero-tag tnum">양도세 22%·월세공제 1,400만 반영</span>
+    </div>
+    <div id="heroNum" class="hero-num g tnum">-</div>
+    <p id="heroSub" class="hero-sub tnum">전세 유지 vs 월세차액 S&amp;P500 순자산 비교 중...</p>
+    <div id="actionBox" class="action-box"></div>
+  </section>
+
+  <div class="grid-2">
+    <section class="panel">
+      <div class="panel-title"><span>주거 · S&amp;P500 조건</span><span class="tnum" style="color:var(--green-ink)">월세공제 1,400만 한도</span></div>
+      <div class="field">
+        <label for="fJeonse">전세보증금 (만 원) <span id="uJeonse" class="unit-hint">3억 원</span></label>
+        <div class="inp-row">
+          <input id="rJeonse" class="rng" type="range" min="10000" max="80000" step="1000" value="30000" aria-label="전세보증금 슬라이더" />
+          <input id="fJeonse" class="inp" type="number" inputmode="decimal" value="30000" min="0" max="200000" step="1000" />
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="fDep">월세 보증금 (만 원) <span id="uDep" class="unit-hint">3,000만</span></label>
+          <input id="fDep" class="inp" type="number" inputmode="decimal" value="3000" min="0" max="100000" step="500" />
+        </div>
+        <div class="field">
+          <label for="fRent">월세액 (만 원) <span id="uRent" class="unit-hint">110만</span></label>
+          <input id="fRent" class="inp" type="number" inputmode="decimal" value="110" min="0" max="1000" step="5" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="fSp">S&amp;P500 예상 연수익률 (%) <span id="uSp" class="unit-hint">9.0%</span></label>
+        <div class="inp-row">
+          <input id="rSp" class="rng" type="range" min="3" max="14" step="0.5" value="9.0" aria-label="S&P500 수익률 슬라이더" />
+          <input id="fSp" class="inp" type="number" inputmode="decimal" value="9.0" min="0" max="25" step="0.5" />
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="fLoan">전세대출 금리 (%) <span id="uLoan" class="unit-hint">4.0%</span></label>
+          <input id="fLoan" class="inp" type="number" inputmode="decimal" value="4.0" min="0" max="15" step="0.1" />
+        </div>
+        <div class="field">
+          <label for="fYears">보유 기간 (5~15년) <span id="uYears" class="unit-hint">10년</span></label>
+          <input id="fYears" class="inp" type="number" inputmode="decimal" value="10" min="1" max="30" step="1" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="fCredit">2027 월세 세액공제율 (연 1,400만 원 한도)</label>
+        <select id="fCredit" class="inp">
+          <option value="15">15% (총급여 5,500만 초과 ~ 8,000만 이하)</option>
+          <option value="17">17% (총급여 5,500만 이하)</option>
+          <option value="0">0% (미적용 / 소득 기준 초과)</option>
+        </select>
+      </div>
+      <div id="warnBox" class="warn-box"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title"><span>최종 세후 순자산 비교</span><span class="tnum" style="color:var(--txt-3)">양도세 22% 차감</span></div>
+      <div class="grid-3">
+        <div class="kpi-card">
+          <div class="kpi-lbl">전세 유지 순자산</div>
+          <div id="kJeonseNet" class="kpi-val tnum">-</div>
+          <div class="kpi-sub">보증금+절감월세-이자</div>
+        </div>
+        <div class="kpi-card hl">
+          <div class="kpi-lbl">월세+S&amp;P500 순자산</div>
+          <div id="kSpNet" class="kpi-val g tnum">-</div>
+          <div id="kSpTax" class="kpi-sub">양도세·공제 반영</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-lbl">순자산 격차</div>
+          <div id="kGap" class="kpi-val tnum">-</div>
+          <div id="kWinner" class="kpi-sub">우위 전략</div>
+        </div>
+      </div>
+      <div class="chart-box" id="chartBox"></div>
+      <details class="acc">
+        <summary>1원 단위 산식 투명 공개 (월세공제 1,400만 · 양도세 22%) <span>▼</span></summary>
+        <div class="acc-body tnum" id="formulaBody"></div>
+      </details>
+    </section>
+  </div>
+
+  <section class="loop-box" aria-label="4채널 심층 해설 및 영상 연결">
+    <span class="loop-badge">⚡ 이 계산 결과, 근거까지 알고 움직이세요</span>
+    <h2 class="loop-title">전세 3억 빼서 S&P500 넣기 전 꼭 봐야 할 세금·주거 함정 3가지</h2>
+    <p class="loop-sub">양도세 22%·월세 세액공제 1,400만 요건과 역전 수익률, 3분 글·12분 영상으로 바로 확인하세요.</p>
+    <div class="loop-btns">
+      <a class="btn-primary ib-loop-link" data-slot="blog_url" data-channel="blog" href="{{BLOG_URL}}" target="_blank" rel="noopener noreferrer">전세 vs 월세+S&P500 세후 손익 분석 (3분 블로그 원문) →</a>
+      <a class="btn-secondary ib-loop-link" data-slot="longform_url" data-channel="youtube_longform" href="{{LONGFORM_URL}}" target="_blank" rel="noopener noreferrer">10년 순자산 격차·월세공제 핵심 정리 (12분 유튜브 영상) →</a>
+    </div>
+  </section>
+  <nav class="next-grid" aria-label="다음 추천 시뮬레이터">
+    <a class="next-card ib-next-link" href="/sp500-vs-kospi/">S&P500 vs 코스피 10년 세후 실수령 비교 →<small>이어서 계산하면 절세 구멍이 바로 보입니다</small></a>
+    <a class="next-card ib-next-link" href="/productive-isa/">2027 생산적금융 ISA 절세 시뮬레이터 →<small>내 자산 조건 그대로 바로 비교하기</small></a>
+  </nav>
+  <p class="disc">※ 본 시뮬레이터는 2026~2027년 공개 세법·건보료율·장기 수익률 가정을 바탕으로 한 참고용 계산 도구이며, 실제 과세 조건과 시장 변동에 따라 실수령액이 달라질 수 있습니다. 입력하신 금액은 서버나 분석 도구로 전송되지 않습니다.</p>
+</main>
+<div id="ibToast" class="toast" role="status" aria-live="polite"></div>
+<script src="/monetize_config.js"></script>
+
+<script>
+(function(){
+  var TOOL_SLUG='jeonse-vs-sp500';
+  
+function ibToast(msg){
+  var el=document.getElementById('ibToast');
+  if(!el)return;
+  el.textContent=msg; el.style.display='block';
+  clearTimeout(ibToast._t);
+  ibToast._t=setTimeout(function(){el.style.display='none';},2400);
+}
+function fmtWon(won){
+  if(!Number.isFinite(won))return '0원';
+  return Math.round(won).toLocaleString('ko-KR')+'원';
+}
+function fmtManExact(man){
+  if(!Number.isFinite(man))return '0원';
+  var won=Math.round(man*10000);
+  var sign=won<0?'-':'';
+  var a=Math.abs(won);
+  if(a>=100000000){
+    var eok=Math.floor(a/100000000);
+    var remMan=Math.round((a%100000000)/10000);
+    return sign+eok+'억'+(remMan>0?' '+remMan.toLocaleString('ko-KR')+'만 원':' 원');
+  }
+  if(a>=10000){
+    var m=Math.floor(a/10000);
+    var r=a%10000;
+    return sign+m.toLocaleString('ko-KR')+'만'+(r>0?' '+r.toLocaleString('ko-KR')+'원':' 원');
+  }
+  return sign+a.toLocaleString('ko-KR')+'원';
+}
+function fmtManShort(man){
+  if(!Number.isFinite(man))return '0만 원';
+  var sign=man<0?'-':'';
+  var a=Math.abs(man);
+  if(a>=10000){
+    var eok=Math.floor(a/10000);
+    var rem=Math.round(a%10000);
+    return sign+eok+'억'+(rem>0?' '+rem.toLocaleString('ko-KR')+'만':' 원');
+  }
+  return sign+Math.round(a).toLocaleString('ko-KR')+'만 원';
+}
+function syncPair(rngId, inpId, onChange){
+  var r=document.getElementById(rngId), i=document.getElementById(inpId);
+  if(!r||!i)return;
+  r.addEventListener('input',function(){ i.value=r.value; onChange(); });
+  i.addEventListener('input',function(){
+    var v=parseFloat(i.value);
+    if(Number.isFinite(v)){
+      var mn=parseFloat(r.min), mx=parseFloat(r.max);
+      r.value=Math.min(mx, Math.max(mn, v));
+    }
+    onChange();
+  });
+}
+var IB_GA_STARTED=false, IB_GA_COMPLETED=false;
+function ibTrack(ev, params){
+  try{
+    if(typeof window.gtag==='function'){
+      window.gtag('event', ev, Object.assign({tool_id: TOOL_SLUG}, params||{}));
+    }
+  }catch(_e){}
+}
+function bindCommonLoop(){
+  document.querySelectorAll('.ib-loop-link').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var h=a.getAttribute('href')||'';
+      if(h.indexOf('{{')!==-1){
+        e.preventDefault();
+        ibToast('블로그·유튜브 발행 직후 링크가 자동 연결됩니다.');
+      }else{
+        ibTrack('related_tool_click',{target_channel:a.dataset.channel||'loop'});
+      }
+    });
+  });
+  document.querySelectorAll('.ib-next-link').forEach(function(a){
+    a.addEventListener('click',function(){
+      ibTrack('related_tool_click',{target_slug:a.getAttribute('href')});
+    });
+  });
+}
+
+  var PRESETS=[
+    {jeonse:30000,dep:3000,rent:110,loan:4.0,sp:9.0,years:10,credit:15},
+    {jeonse:50000,dep:5000,rent:160,loan:4.2,sp:8.5,years:10,credit:15},
+    {jeonse:30000,dep:3000,rent:110,loan:3.8,sp:6.0,years:15,credit:17}
+  ];
+  function render(isUser){
+    var j=parseFloat(document.getElementById('fJeonse').value);
+    var d=parseFloat(document.getElementById('fDep').value);
+    var rent=parseFloat(document.getElementById('fRent').value);
+    var loanR=parseFloat(document.getElementById('fLoan').value);
+    var spR=parseFloat(document.getElementById('fSp').value);
+    var yrs=parseFloat(document.getElementById('fYears').value);
+    var cr=parseFloat(document.getElementById('fCredit').value);
+    var wb=document.getElementById('warnBox');
+    if([j,d,rent,loanR,spR,yrs,cr].some(function(v){return !Number.isFinite(v);})){ wb.textContent='숫자를 입력하면 순자산 차이가 바로 계산됩니다.'; wb.classList.add('show'); return; }
+    if(j<0||d<0||rent<0||yrs<=0){ wb.textContent='유효한 양수 값을 입력해 주세요.'; wb.classList.add('show'); return; }
+    wb.classList.remove('show');
+
+    document.getElementById('uJeonse').textContent=fmtManShort(j);
+    document.getElementById('uDep').textContent=fmtManShort(d);
+    document.getElementById('uRent').textContent=fmtManShort(rent);
+    document.getElementById('uLoan').textContent=loanR.toFixed(1)+'%';
+    document.getElementById('uSp').textContent=spR.toFixed(1)+'%';
+    document.getElementById('uYears').textContent=yrs+'년';
+
+    var investSeed = Math.max(0, j - d);
+    var r = spR / 100;
+    var annRent = rent * 12;
+    var annCredit = Math.min(annRent, 1400) * (cr / 100); // 2027 월세 세액공제 연 1,400만 원 한도
+    var annLoanInt = j * 0.5 * (loanR / 100); // 전세금 50% 대출 가정
+    var jeonseNet = j + (annRent - annLoanInt) * yrs;
+
+    var spGross = investSeed * Math.pow(1 + r, yrs);
+    for(var y=1;y<=yrs;y++){ spGross += annCredit * Math.pow(1 + r, yrs - y); }
+    var totalCostBasis = investSeed + annCredit * yrs;
+    var gain = Math.max(0, spGross - totalCostBasis);
+    var capTax = Math.max(0, gain - 250) * 0.22; // 해외주식 양도세 22% (250만 공제)
+    var spNet = d + spGross - capTax;
+    var gap = spNet - jeonseNet;
+
+    document.getElementById('heroLbl').textContent = yrs + '년 후 내 통장 세후 순자산 격차 (월세+S&P500 기준)';
+    var hn = document.getElementById('heroNum');
+    hn.textContent = (gap>=0?'+':'') + fmtManExact(gap);
+    hn.className = 'hero-num tnum ' + (gap>=0?'g':'dn');
+    document.getElementById('heroSub').textContent = '월세+S&P500 ' + fmtManExact(spNet) + ' vs 전세 유지 ' + fmtManExact(jeonseNet) + ' (양도세 -' + fmtManShort(capTax) + ' 차감 후)';
+
+    var actHtml='';
+    if(gap > 0){
+      actHtml = '<strong class="act-tag">지금 1순위 액션:</strong> 보증금 차액 ' + fmtManShort(investSeed) + '을 S&P500에 굴리고 월세 세액공제(연 ' + fmtManExact(annCredit) + ')까지 재투자하면 ' + yrs + '년 뒤 ' + fmtManExact(gap) + ' 더 남습니다. 계약 전 무주택·전입신고·면적 요건부터 챙기세요.';
+    } else {
+      actHtml = '<strong class="act-tag">지금 1순위 액션:</strong> 연 ' + spR.toFixed(1) + '% 수익률·월세 ' + fmtManShort(rent) + ' 조건에서는 무리하게 월세로 갈아타지 말고 전세 유지가 ' + fmtManExact(Math.abs(gap)) + ' 유리합니다. 전세보증보험 가입과 저금리 전세대출 갈아타기부터 확인하세요.';
+    }
+    document.getElementById('actionBox').innerHTML = actHtml;
+
+    document.getElementById('kJeonseNet').textContent = fmtManShort(jeonseNet);
+    document.getElementById('kSpNet').textContent = fmtManShort(spNet);
+    document.getElementById('kSpTax').textContent = '양도세 -'+fmtManShort(capTax)+' / 공제 +'+fmtManShort(annCredit*yrs);
+    var gapEl = document.getElementById('kGap');
+    gapEl.textContent = (gap>=0?'+':'') + fmtManShort(gap);
+    gapEl.className = 'kpi-val tnum ' + (gap>=0?'g':'dn');
+    document.getElementById('kWinner').textContent = gap>=0 ? '월세+S&P500 우위' : '전세 유지 우위';
+
+    var mx = Math.max(1, jeonseNet, spNet);
+    var items = [
+      {name:'전세 유지 최종 순자산', val:fmtManExact(jeonseNet), pct:Math.max(4, Math.round(jeonseNet/mx*100)), col:'#60A5FA', valCol:'#F8FAFC'},
+      {name:'월세+S&P500 세후 순자산', val:fmtManExact(spNet), pct:Math.max(4, Math.round(spNet/mx*100)), col:'#10B981', valCol:'#34D399'}
+    ];
+    document.getElementById('chartBox').innerHTML =
+      '<div class="chart-hdr"><span>'+yrs+'년 뒤 최종 세후 순자산 비교</span><span>전세 50% 대출·양도세 22% 차감</span></div>'
+      +'<div class="bar-list">'
+      +items.map(function(it){
+        return '<div><div class="bar-item-top"><span class="bar-name">'+it.name+'</span><span class="bar-val tnum" style="color:'+it.valCol+'">'+it.val+'</span></div>'
+          +'<div class="bar-track"><div class="bar-fill" style="width:'+it.pct+'%;background:'+it.col+'"></div></div></div>';
+      }).join('')+'</div>';
+
+    document.getElementById('formulaBody').innerHTML =
+      '<div class="acc-row"><span>월세 전환 시 S&amp;P500 초기 투자금 (전세-보증금)</span><strong>'+fmtWon(investSeed*10000)+'</strong></div>'
+      +'<div class="acc-row"><span>2027 월세 세액공제 환급 (연 1,400만 한도 × '+cr+'%)</span><strong style="color:var(--green-ink)">연 +'+fmtWon(annCredit*10000)+' ('+yrs+'년 '+fmtWon(annCredit*yrs*10000)+')</strong></div>'
+      +'<div class="acc-row"><span>S&amp;P500 세전 평가액 / 양도차익</span><strong>'+fmtWon(spGross*10000)+' / +'+fmtWon(gain*10000)+'</strong></div>'
+      +'<div class="acc-row"><span>해외주식 양도세 22% (250만 원 공제)</span><strong style="color:var(--up)">-'+fmtWon(capTax*10000)+'</strong></div>';
+
+    if(isUser && !IB_GA_COMPLETED){ IB_GA_COMPLETED=true; ibTrack('tool_complete'); }
+  }
+  function trigger(){ if(!IB_GA_STARTED){IB_GA_STARTED=true;ibTrack('tool_start');} render(true); }
+  syncPair('rJeonse','fJeonse',trigger);
+  syncPair('rSp','fSp',trigger);
+  ['fDep','fRent','fLoan','fYears','fCredit'].forEach(function(id){
+    var el=document.getElementById(id);
+    el.addEventListener('input', trigger);
+    el.addEventListener('change', trigger);
+  });
+  document.getElementById('presetBar').addEventListener('click',function(e){
+    var btn=e.target.closest('[data-p]'); if(!btn)return;
+    document.querySelectorAll('.preset-btn').forEach(function(b){b.classList.remove('active');});
+    btn.classList.add('active');
+    var p=PRESETS[Number(btn.dataset.p)];
+    document.getElementById('fJeonse').value=p.jeonse; document.getElementById('rJeonse').value=Math.min(80000,p.jeonse);
+    document.getElementById('fDep').value=p.dep;
+    document.getElementById('fRent').value=p.rent;
+    document.getElementById('fLoan').value=p.loan;
+    document.getElementById('fSp').value=p.sp; document.getElementById('rSp').value=p.sp;
+    document.getElementById('fYears').value=p.years;
+    document.getElementById('fCredit').value=p.credit;
+    render(true);
+  });
+  bindCommonLoop();
+  render(false);
+})();
+</script>
+
+</body>
+</html>

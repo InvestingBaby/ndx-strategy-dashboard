@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>폭락장 물타기 vs 매달 적립식 투자 수익률 비교 | 투자데이터허브 by InvestingBaby</title>
+<meta name="description" content="현금을 쥐고 폭락장(-10%~-30%)만 기다려 물타기하는 전략과 매달 기계적 적립식(DCA) 투자의 최종 수익률과 기회비용을 비교합니다.">
+<meta name="keywords" content="폭락장 물타기, 적립식 투자 수익률, DCA 백테스트, 현금 대기 기회비용, 저점 매수 비교, 주식 계산기, InvestingBaby">
+<link rel="canonical" href="https://investingbaby.com/dip-buying-backtest/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="폭락장 물타기 vs 매달 적립식 투자 수익률 비교 | InvestingBaby">
+<meta property="og:description" content="떨어지면 사려고 현금 모으기 vs 매달 자동 적립식(DCA)! 실제 10년 뒤 통장 차이를 지금 계산해 보세요.">
+<meta property="og:url" content="https://investingbaby.com/dip-buying-backtest/">
+<meta property="og:image" content="https://investingbaby.com/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "폭락장 물타기 vs 매달 적립식 투자 수익률 비교",
+  "url": "https://investingbaby.com/dip-buying-backtest/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko",
+  "description": "현금 대기 후 고점 대비 하락 구간 물타기 전략과 매달 적립식(DCA) 투자의 기회비용과 최종 자산을 비교하는 백테스터"
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4S0J5V0N8R"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4S0J5V0N8R');</script>
+<style>
+:root{--bg:#f8fafc;--card:#ffffff;--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--brand:#2563eb;--brand-soft:#eff6ff;--teal:#0f766e;--danger:#dc2626;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:960px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:800;font-size:15px;color:var(--ink);text-decoration:none}
+.brand span{color:var(--brand)}
+.nav-links{display:flex;gap:12px;font-size:13px}
+.nav-links a{color:var(--muted);text-decoration:none;font-weight:600}
+.wrap{max-width:960px;margin:0 auto;padding:18px 14px 56px}
+.badge{display:inline-flex;background:var(--brand-soft);color:var(--brand);border:1px solid #bfdbfe;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:8px}
+h1{margin:0 0 6px;font-size:clamp(22px,5.2vw,30px);line-height:1.28;letter-spacing:-.02em}
+.sub{margin:0;color:var(--muted);font-size:14px}
+.verdict{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 100%);color:#fff;border-radius:var(--radius);padding:18px;margin:14px 0;box-shadow:0 10px 25px rgba(15,23,42,.12)}
+.verdict-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.v-item{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:11px 10px}
+.v-lbl{font-size:11px;color:#cbd5e1;margin-bottom:4px}
+.v-val{font-size:clamp(16px,4vw,21px);font-weight:800}
+.v-sub{font-size:11px;color:#93c5fd;margin-top:2px}
+.grid{display:grid;grid-template-columns:1fr 1.15fr;gap:14px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.card h2{margin:0 0 12px;font-size:16px}
+.ctrl{margin-bottom:14px}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.ctrl-lbl{font-size:13px;font-weight:700}
+.ctrl-val{font-size:14px;font-weight:800;color:var(--brand)}
+input[type=range]{width:100%;accent-color:var(--brand);height:6px;cursor:pointer}
+.hint{font-size:11.5px;color:var(--muted);margin-top:3px}
+svg.chart{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin-bottom:6px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:middle}
+.tbl-wrap{overflow-x:auto;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;font-weight:700}
+th{background:#f8fafc;color:var(--muted);font-size:12px}
+.action-box{margin-top:14px;background:#eff6ff;border:1px solid #bfdbfe;border-left:4px solid #2563eb;border-radius:12px;padding:14px}
+.action-title{font-size:13px;font-weight:800;color:#1e40af;margin-bottom:5px}
+.action-text{font-size:13.5px;color:#1e293b;margin:0}
+.bridge{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:15px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.bridge-links{display:flex;flex-wrap:wrap;gap:8px}
+.b-link{padding:8px 12px;border-radius:10px;background:#f1f5f9;color:var(--ink);text-decoration:none;font-size:12.5px;font-weight:700}
+.b-link.primary{background:var(--brand);color:#fff}
+.foot{margin-top:20px;font-size:11.5px;color:var(--muted)}
+@media(max-width:768px){.grid{grid-template-columns:1fr}.verdict-grid{grid-template-columns:1fr 1fr}.verdict-grid .v-item:last-child{grid-column:1 / -1}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/"><span>InvestingBaby</span> 투자데이터허브</a>
+    <nav class="nav-links">
+      <a href="/calculators/">전체 계산기</a>
+      <a href="/links/">바로가기</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <span class="badge">현금 대기 기회비용 백테스트</span>
+  <h1>폭락장 물타기 vs 매달 적립식 투자 수익률 비교</h1>
+  <p class="sub">"조금만 떨어지면 사야지" 하며 현금을 모아두는 물타기 전략과, 가격을 보지 않고 매달 똑같이 사는 적립식(DCA)의 최종 통장 차이를 비교합니다.</p>
+
+  <section class="verdict" aria-live="polite">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+      <span style="font-size:12px;font-weight:700;background:rgba(255,255,255,.16);padding:4px 10px;border-radius:999px" id="vWinner">비교 결과</span>
+      <span style="font-size:12px;color:#cbd5e1" id="vTotalIn">총 투입 원금 -</span>
+    </div>
+    <div class="verdict-grid">
+      <div class="v-item">
+        <div class="v-lbl">매달 적립식(DCA) 최종자산</div>
+        <div class="v-val" id="vDca">-</div>
+        <div class="v-sub" id="vDcaRoi">수익률 -%</div>
+      </div>
+      <div class="v-item">
+        <div class="v-lbl">폭락장 대기 물타기 최종자산</div>
+        <div class="v-val" id="vDip">-</div>
+        <div class="v-sub" id="vDipRoi">수익률 -%</div>
+      </div>
+      <div class="v-item">
+        <div class="v-lbl">두 전략 통장 격차</div>
+        <div class="v-val" id="vGap">-</div>
+        <div class="v-sub" id="vDipHits">물타기 체결 -회</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <h2>투자 규칙 설정</h2>
+      <div class="ctrl">
+        <div class="ctrl-head"><span class="ctrl-lbl">매달 투자 가능 금액</span><span class="ctrl-val" id="oMon">100만 원</span></div>
+        <input id="iMon" type="range" min="20" max="500" step="10" value="100">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head"><span class="ctrl-lbl">투자 기간</span><span class="ctrl-val" id="oYr">10년</span></div>
+        <input id="iYr" type="range" min="3" max="20" step="1" value="10">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head"><span class="ctrl-lbl">물타기 발동 기준 (고점 대비 하락률)</span><span class="ctrl-val" id="oDrop">-15% 이상 하락 시</span></div>
+        <input id="iDrop" type="range" min="5" max="35" step="5" value="15">
+        <div class="hint">기준이 깊을수록(-25%~-35%) 매수 기회가 드물어 현금이 놀게 됩니다.</div>
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head"><span class="ctrl-lbl">시장 연평균 기대수익률</span><span class="ctrl-val" id="oMu">10% (미국지수 평균)</span></div>
+        <input id="iMu" type="range" min="5" max="16" step="1" value="10">
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head"><span class="ctrl-lbl">대기 현금 파킹 이자율 (연)</span><span class="ctrl-val" id="oPark">3.0%</span></div>
+        <input id="iPark" type="range" min="0" max="5" step="0.5" value="3.0">
+        <div class="hint">물타기 전까지 현금을 파킹통장·CMA에 넣어두는 이자</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>전략별 자산 성장 곡선</h2>
+      <div class="legend">
+        <span><i class="dot" style="background:#2563eb"></i>매달 적립식(DCA)</span>
+        <span><i class="dot" style="background:#f59e0b"></i>폭락장 대기 물타기</span>
+        <span><i class="dot" style="background:#cbd5e1"></i>투입 원금</span>
+      </div>
+      <svg id="chart" class="chart" viewBox="0 0 520 240" role="img" aria-label="매달 적립식과 폭락장 물타기 자산 비교 차트"></svg>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>비교 항목</th><th>매달 적립식(DCA)</th><th>폭락장 물타기</th></tr></thead>
+          <tbody id="cmpBody"></tbody>
+        </table>
+      </div>
+
+      <div class="action-box">
+        <div class="action-title" id="actTitle">기회비용 핵심 진단</div>
+        <p class="action-text" id="actText"></p>
+      </div>
+    </section>
+  </div>
+
+  <section class="bridge">
+    <div>
+      <strong style="font-size:14px">내 투자 습관에 맞는 다음 계산기</strong>
+      <div style="font-size:12px;color:var(--muted)">목표 자산 달성 기간과 적정 매수금액도 함께 점검하세요.</div>
+    </div>
+    <div class="bridge-links">
+      <a class="b-link primary" href="/goal-asset-roadmap/">1억·5억·10억 모으기 기간</a>
+      <a class="b-link" href="/momentum-ma-backtest/">하락장 대피(이평선)</a>
+      <a class="b-link" href="/rebalancing-backtest/">주식·채권 비중조절</a>
+    </div>
+  </section>
+
+  <p class="foot">※ 미국 S&amp;P500·나스닥의 역사적 상승·조정 사이클(평균 3~4년 주기 -15%~-30% 조정 포함)을 반영한 교육용 시뮬레이터입니다. 세금 및 거래수수료는 단순화를 위해 제외했습니다.</p>
+</main>
+
+<script>
+// Realistic repeating 48-month cycle with bull runs and periodic -12% / -24% corrections
+const CYCLE = [
+  0.025,0.03,0.015,0.02,-0.015,0.025,0.02,0.01,-0.04,-0.05,-0.03,0.03,
+  0.04,0.025,0.02,0.03,0.015,-0.01,0.025,0.02,0.03,0.01,-0.02,0.025,
+  0.02,0.03,-0.06,-0.08,-0.07,-0.05,0.04,0.06,0.05,0.03,0.025,0.03,
+  0.02,-0.01,0.025,0.02,0.015,0.03,-0.02,0.025,0.02,0.015,0.025,0.02
+];
+
+function fmtKRW(man){
+  if(man >= 10000){
+    const e = Math.floor(man/10000), r = Math.round(man%10000);
+    return r > 0 ? `${e}억 ${r.toLocaleString()}만 원` : `${e}억 원`;
+  }
+  return `${Math.round(man).toLocaleString()}만 원`;
+}
+
+function run(){
+  const mon = +document.getElementById('iMon').value;
+  const yr = +document.getElementById('iYr').value;
+  const dropTh = +document.getElementById('iDrop').value / 100;
+  const mu = +document.getElementById('iMu').value / 100;
+  const park = +document.getElementById('iPark').value / 100;
+
+  document.getElementById('oMon').textContent = `${mon.toLocaleString()}만 원`;
+  document.getElementById('oYr').textContent = `${yr}년`;
+  document.getElementById('oDrop').textContent = `-${Math.round(dropTh*100)}% 이상 하락 시`;
+  document.getElementById('oMu').textContent = `${Math.round(mu*100)}%`;
+  document.getElementById('oPark').textContent = `${(park*100).toFixed(1)}%`;
+
+  const months = yr * 12;
+  const mPark = Math.pow(1 + park, 1/12) - 1;
+  // Adjust cycle drift so annualized return matches mu closely
+  const prices = [100];
+  let baseMult = 1;
+  for(let i=0;i<48;i++) baseMult *= (1 + CYCLE[i]);
+  const baseAnnual = Math.pow(baseMult, 1/4) - 1;
+  const driftAdj = (mu - baseAnnual) / 12;
+
+  for(let m=0; m<months; m++){
+    const r = Math.max(-0.30, CYCLE[m % 48] + driftAdj);
+    prices.push(prices[prices.length-1] * (1 + r));
+  }
+
+  let dcaShares = 0, dipShares = 0, dipCash = 0, dipHits = 0, peak = 100;
+  let totalIn = 0;
+  const dcaC = [0], dipC = [0], inC = [0];
+
+  for(let m=1; m<=months; m++){
+    const px = prices[m];
+    peak = Math.max(peak, px);
+    const dd = (peak - px) / peak;
+
+    totalIn += mon;
+    // DCA buys every month
+    dcaShares += mon / px;
+
+    // Dip buyer parks cash, buys all accumulated cash whenever drawdown >= threshold
+    dipCash = dipCash * (1 + mPark) + mon;
+    if(dd >= dropTh){
+      dipShares += dipCash / px;
+      dipCash = 0;
+      dipHits++;
+    }
+    dcaC.push(dcaShares * px);
+    dipC.push(dipShares * px + dipCash);
+    inC.push(totalIn);
+  }
+
+  const dcaFinal = dcaC[months];
+  const dipFinal = dipC[months];
+  const dcaRoi = (dcaFinal/totalIn - 1) * 100;
+  const dipRoi = (dipFinal/totalIn - 1) * 100;
+  const gap = dcaFinal - dipFinal;
+
+  document.getElementById('vTotalIn').textContent = `총 투입 원금 ${fmtKRW(totalIn)}`;
+  document.getElementById('vDca').textContent = fmtKRW(dcaFinal);
+  document.getElementById('vDcaRoi').textContent = `누적 수익률 +${dcaRoi.toFixed(1)}%`;
+  document.getElementById('vDip').textContent = fmtKRW(dipFinal);
+  document.getElementById('vDipRoi').textContent = `누적 수익률 +${dipRoi.toFixed(1)}% (대기현금 ${fmtKRW(dipCash)})`;
+
+  if(gap >= 0){
+    document.getElementById('vWinner').textContent = '매달 적립식(DCA) 승리!';
+    document.getElementById('vGap').textContent = `적립식 +${fmtKRW(gap)}`;
+  } else {
+    document.getElementById('vWinner').textContent = '폭락장 물타기 승리!';
+    document.getElementById('vGap').textContent = `물타기 +${fmtKRW(Math.abs(gap))}`;
+  }
+  document.getElementById('vDipHits').textContent = `물타기 체결 ${dipHits}회 (기간 내)`;
+
+  document.getElementById('cmpBody').innerHTML = `
+    <tr><td>최종 평가자산</td><td style="color:#2563eb;font-weight:800">${fmtKRW(dcaFinal)}</td><td style="color:#d97706;font-weight:800">${fmtKRW(dipFinal)}</td></tr>
+    <tr><td>총 투입 원금</td><td>${fmtKRW(totalIn)}</td><td>${fmtKRW(totalIn)}</td></tr>
+    <tr><td>순수 투자 수익</td><td>+${fmtKRW(dcaFinal-totalIn)}</td><td>+${fmtKRW(dipFinal-totalIn)}</td></tr>
+    <tr><td>매수 체결 횟수</td><td>${months}회 (매달 자동)</td><td>${dipHits}회 (-${Math.round(dropTh*100)}% 이상)</td></tr>
+    <tr><td>마지막 남은 대기현금</td><td>0원 (100% 투자)</td><td>${fmtKRW(dipCash)}</td></tr>
+  `;
+
+  let title, text;
+  if(gap > 0){
+    title = `진단: 폭락을 기다리다 놓친 상승장이 ${fmtKRW(gap)}입니다`;
+    text = `고점 대비 -${Math.round(dropTh*100)}% 이상 하락을 기다리는 동안 현금이 시장 밖에 머물며 복리 기회를 놓쳤습니다. 월가 연구에서도 70% 이상 구간에서 "매달 자동 적립식(DCA) + 보너스만 추가 물타기"가 전액 현금 대기보다 수익이 높게 나타납니다.`;
+  } else {
+    title = `진단: -${Math.round(dropTh*100)}% 조정 구간을 정확히 잡은 시나리오`;
+    text = `폭락 타이밍에 공포를 이기고 대기 현금을 전액 매수했다면 적립식보다 ${fmtKRW(Math.abs(gap))} 앞섰습니다. 다만 실전에서는 폭락 시 더 떨어질까 봐 못 사는 경우가 많으므로, 적립식 70% + 물타기 예비현금 30% 혼합이 현실적입니다.`;
+  }
+  document.getElementById('actTitle').textContent = title;
+  document.getElementById('actText').textContent = text;
+
+  drawChart(dcaC, dipC, inC, yr);
+}
+
+function drawChart(dca, dip, inp, yr){
+  const svg = document.getElementById('chart');
+  const W=520, H=240, padL=56, padR=14, padT=16, padB=28;
+  const n = dca.length - 1;
+  const maxV = Math.max(...dca, ...dip, ...inp) * 1.06;
+  const x = i => padL + (i/n)*(W-padL-padR);
+  const y = v => padT + (1 - v/maxV)*(H-padT-padB);
+  const pathOf = arr => arr.map((v,i)=>`${i===0?'M':'L'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+
+  let g = '';
+  for(let k=0;k<=3;k++){
+    const v = maxV*(k/3);
+    const yy = y(v);
+    const lbl = v>=10000 ? (v/10000).toFixed(1)+'억' : Math.round(v/100)*100+'만';
+    g += `<line x1="${padL}" y1="${yy.toFixed(1)}" x2="${W-padR}" y2="${yy.toFixed(1)}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
+    g += `<text x="${padL-6}" y="${(yy+4).toFixed(1)}" text-anchor="end" font-size="10.5" fill="#64748b">${lbl}</text>`;
+  }
+  [0, Math.round(yr/2), yr].forEach(yIdx=>{
+    const m = yIdx * 12;
+    g += `<text x="${x(m).toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="10.5" fill="#64748b">${yIdx}년</text>`;
+  });
+
+  svg.innerHTML = g +
+    `<path d="${pathOf(inp)}" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4,3"/>` +
+    `<path d="${pathOf(dip)}" fill="none" stroke="#f59e0b" stroke-width="2.4"/>` +
+    `<path d="${pathOf(dca)}" fill="none" stroke="#2563eb" stroke-width="2.8"/>`;
+}
+
+['iMon','iYr','iDrop','iMu','iPark'].forEach(id=>document.getElementById(id).addEventListener('input', run));
+run();
+</script>
+<script src="/monetize_config.js" defer></script>
+</body>
+</html>

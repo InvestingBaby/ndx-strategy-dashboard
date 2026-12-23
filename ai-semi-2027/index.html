@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 AI 반도체·미국주식 수익률 예측 계산기 (금리·환율·실적 시나리오) | 투자데이터허브</title>
+  <meta name="description" content="미국 10년물 국채금리·기업 실적(EPS)·AI 설비투자(CAPEX)·원/달러 환율 슬라이더로 2027년 AI 반도체 ETF(SOXX/국내 반도체)와 S&P500 예상 수익률과 하락 방어선을 비교합니다." />
+  <meta name="google-site-verification" content="fgZoa6Tv4-49OJO8ACsJl1tcf7sHwGTnaSdmNBcetck" />
+  <meta name="naver-site-verification" content="4dcfb4bbea3d2187ac1053751640afae8da4c5cd" />
+  <link rel="canonical" href="https://investingbaby.com/ai-semi-2027/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="투자데이터허브 by InvestingBaby" />
+  <meta property="og:title" content="2027 AI 반도체·미국주식 수익률 예측 계산기" />
+  <meta property="og:description" content="금리·환율·AI 투자 시나리오로 2027 반도체 vs S&P500 수익률을 예측합니다." />
+  <meta property="og:url" content="https://investingbaby.com/ai-semi-2027/" />
+  <meta property="og:image" content="https://investingbaby.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="2027 AI 반도체·미국주식 수익률 예측 계산기" />
+  <meta name="twitter:description" content="금리·환율·실적 시나리오 · 연준 모델(Fed Model)" />
+  <meta name="twitter:image" content="https://investingbaby.com/og-image.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://investingbaby.com/"},{"@type":"ListItem","position":2,"name":"계산기 허브","item":"https://investingbaby.com/calculators/"},{"@type":"ListItem","position":3,"name":"2027 AI 반도체·미국주식 수익률 예측 계산기","item":"https://investingbaby.com/ai-semi-2027/"}]},{"@type":"WebApplication","name":"2027 AI 반도체·미국주식 수익률 예측 계산기","url":"https://investingbaby.com/ai-semi-2027/","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}]}</script>
+  <style>
+    :root{--bg-0:#0F1419;--bg-1:#161D26;--bg-2:#1E2733;--bd-1:#2F3C4E;--bd-2:#44556C;--green-ink:#34D399;--green-ring:#10B981;--amber:#F59E0B;--up:#F87171;--down:#60A5FA;--txt-1:#F8FAFC;--txt-2:#CBD5E1;--txt-3:#94A3B8}
+    *{box-sizing:border-box}html,body{max-width:100%;overflow-x:hidden}body{margin:0;background:var(--bg-0);color:var(--txt-1);font-family:'Pretendard','Inter','Noto Sans KR',-apple-system,sans-serif;line-height:1.55;word-break:keep-all}
+    .tnum{font-variant-numeric:tabular-nums}.wrap{max-width:980px;margin:0 auto;padding:12px 14px 48px}
+    .top-hdr{height:48px;background:var(--bg-1);border-bottom:1px solid var(--bd-1);position:sticky;top:0;z-index:30}.top-hdr-in{max-width:980px;height:100%;margin:0 auto;padding:0 14px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:7px;text-decoration:none;color:var(--txt-1);font-weight:800;font-size:14.5px}.brand-ico{width:24px;height:24px;border-radius:6px;background:linear-gradient(135deg,#0284c7,#10b981);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:12px}
+    .hdr-links{display:flex;gap:6px}.hdr-btn{padding:5px 9px;border-radius:8px;font-size:12px;font-weight:600;text-decoration:none;color:var(--txt-2);background:var(--bg-2);border:1px solid var(--bd-1)}
+    .badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(16,185,129,.14);color:var(--green-ink);border:1px solid rgba(16,185,129,.35)}
+    h1{margin:8px 0 6px;font-size:clamp(20px,4.8vw,28px);line-height:1.25;font-weight:800}.sub{margin:0 0 12px;font-size:13.5px;color:var(--txt-2)}
+    .presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.preset-btn{padding:6px 11px;border-radius:999px;font-size:12px;font-weight:700;background:var(--bg-2);color:var(--txt-2);border:1px solid var(--bd-1);cursor:pointer;min-height:34px}.preset-btn.active,.preset-btn:hover{background:rgba(16,185,129,.16);color:var(--green-ink);border-color:var(--green-ring)}
+    .hero-verdict{background:linear-gradient(135deg,rgba(16,185,129,.13),rgba(30,39,51,.92));border:1.5px solid var(--green-ring);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+    .hero-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}.hero-lbl{font-size:12.5px;font-weight:700;color:var(--green-ink)}.hero-tag{font-size:11px;font-weight:700;color:var(--txt-3);background:rgba(15,20,25,.65);padding:2px 8px;border-radius:999px;border:1px solid var(--bd-1)}
+    .hero-num{font-size:clamp(23px,6.2vw,33px);font-weight:900;line-height:1.2;margin:4px 0 6px}.hero-num.g{color:var(--green-ink)}.hero-num.up{color:var(--up)}.hero-num.dn{color:var(--down)}
+    .hero-sub{font-size:12.5px;color:var(--txt-2);margin:0}.action-box{margin-top:10px;padding:11px 13px;border-radius:11px;background:rgba(15,20,25,.78);border:1px solid var(--bd-2);font-size:13px}.action-box strong.act-tag{color:var(--amber);margin-right:4px}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .panel{background:var(--bg-1);border:1px solid var(--bd-1);border-radius:14px;padding:14px}.panel-title{font-size:13px;font-weight:700;color:var(--txt-2);margin:0 0 11px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+    .field{margin-bottom:11px}.field label{display:flex;justify-content:space-between;gap:6px;font-size:13px;font-weight:600;color:var(--txt-2);margin-bottom:5px}.unit-hint{font-size:12px;color:var(--green-ink);font-weight:800}
+    .inp-row{display:grid;grid-template-columns:1fr 92px;gap:8px;align-items:center}.rng{width:100%;height:6px;accent-color:var(--green-ring)}.inp{width:100%;height:42px;padding:0 10px;border-radius:10px;background:var(--bg-0);border:1px solid var(--bd-2);color:var(--txt-1);font-size:15px;font-weight:700}
+    .kpi-card{background:var(--bg-0);border:1px solid var(--bd-1);border-radius:11px;padding:11px}.kpi-card.hl{border-color:var(--green-ring);background:rgba(16,185,129,.08)}
+    .kpi-lbl{font-size:11.5px;color:var(--txt-3);font-weight:600}.kpi-val{font-size:clamp(17px,4.2vw,21px);font-weight:800;margin-top:3px}.kpi-val.g{color:var(--green-ink)}.kpi-sub{font-size:11px;color:var(--txt-3);margin-top:3px}
+    .chart-box{margin-top:12px;padding:13px;border-radius:12px;background:var(--bg-0);border:1px solid var(--bd-1)}.chart-hdr{font-size:12px;font-weight:700;color:var(--txt-3);margin:0 0 9px;display:flex;justify-content:space-between}.bar-list{display:flex;flex-direction:column;gap:10px}.bar-item-top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}.bar-name{color:var(--txt-2);font-weight:700}.bar-val{font-weight:800}.bar-track{width:100%;height:12px;border-radius:999px;background:var(--bg-2);overflow:hidden}.bar-fill{height:100%;border-radius:999px}
+    .acc{margin-top:12px;border:1px solid var(--bd-1);border-radius:12px;overflow:hidden;background:var(--bg-1)}.acc summary{padding:11px 13px;cursor:pointer;font-size:13px;font-weight:700;color:var(--txt-2);list-style:none;display:flex;justify-content:space-between}.acc-body{padding:10px 13px;border-top:1px solid var(--bd-1);font-size:12.5px;color:var(--txt-2)}.acc-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid rgba(47,60,78,.5)}.acc-row:last-child{border-bottom:none}
+    .next-grid{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.next-card{display:block;padding:12px 13px;border-radius:12px;background:var(--bg-1);border:1px solid var(--bd-1);text-decoration:none;color:var(--txt-1);font-size:13px;font-weight:700}.next-card small{display:block;font-size:11.5px;color:var(--txt-3);margin-top:2px}
+    .disc{margin-top:18px;font-size:11.5px;color:var(--txt-3)}
+    @media(max-width:768px){.grid-2,.next-grid{grid-template-columns:1fr}.grid-3{grid-template-columns:1fr 1fr}.grid-3 .kpi-card.hl{grid-column:1/-1}.inp-row{grid-template-columns:1fr 84px}.acc-row{flex-direction:column;gap:2px}}
+  </style>
+</head>
+<body>
+<header class="top-hdr"><div class="top-hdr-in"><a class="brand" href="/"><span class="brand-ico">↗</span><span>투자데이터허브</span></a><div class="hdr-links"><a class="hdr-btn" href="/calculators/">전체 계산기</a><a class="hdr-btn" href="/links/">핵심 링크</a></div></div></header>
+<main class="wrap">
+  <span class="badge">금리·환율·실적 시나리오 · 연준 모델(Fed Model)</span>
+  <h1>2027 AI 반도체·미국주식 수익률 예측 계산기</h1>
+  <p class="sub">미국 국채금리·기업 이익(EPS)·AI 설비투자(CAPEX)·원/달러 환율 변화에 따른 2027년 AI 반도체(SOXX·국내 반도체)와 S&amp;P500 예상 수익을 비교합니다.</p>
+  <div class="presets" id="presetBar">
+    <button type="button" class="preset-btn active" data-p="0">기본: 금리 4.5% · AI 투자 +20%</button>
+    <button type="button" class="preset-btn" data-p="1">금리 인하(3.8%) · AI 호황(+30%)</button>
+    <button type="button" class="preset-btn" data-p="2">고금리 쇼크(5.3%) · AI 둔화(+5%)</button>
+  </div>
+  <section class="hero-verdict" aria-live="polite">
+    <div class="hero-top"><span class="hero-lbl">2027 AI 반도체 ETF vs S&amp;P500 원화 예상 수익률</span><span id="heroTag" class="hero-tag tnum">연준 모델(Fed Model)</span></div>
+    <div id="heroNum" class="hero-num g tnum">-</div>
+    <p id="heroSub" class="hero-sub tnum">계산 중...</p>
+    <div id="actionBox" class="action-box"></div>
+  </section>
+  <div class="grid-2">
+    <section class="panel">
+      <div class="panel-title"><span>금리·실적·환율 시나리오 슬라이더</span><span class="tnum" style="color:var(--green-ink)">ERP 기준</span></div>
+      <div class="field"><label for="fRate">미국 10년물 국채금리 (3.5~5.5%) <span id="uRate" class="unit-hint">4.50%</span></label><div class="inp-row"><input id="rRate" class="rng" type="range" min="3.5" max="5.5" step="0.1" value="4.5" /><input id="fRate" class="inp" type="number" inputmode="decimal" value="4.5" step="0.05" /></div></div>
+      <div class="field"><label for="fEps">S&amp;P500 기업 이익 성장률(EPS, %) <span id="uEps" class="unit-hint">11.0%</span></label><div class="inp-row"><input id="rEps" class="rng" type="range" min="-5" max="25" step="1" value="11" /><input id="fEps" class="inp" type="number" inputmode="decimal" value="11" step="0.5" /></div></div>
+      <div class="field"><label for="fCapex">빅테크 AI 설비투자 증가율(CAPEX, %) <span id="uCapex" class="unit-hint">20%</span></label><div class="inp-row"><input id="rCapex" class="rng" type="range" min="0" max="40" step="2" value="20" /><input id="fCapex" class="inp" type="number" inputmode="decimal" value="20" step="1" /></div></div>
+      <div class="field"><label for="fFx">예상 원/달러 환율 (기준 1,350원) <span id="uFx" class="unit-hint">1,350원</span></label><div class="inp-row"><input id="rFx" class="rng" type="range" min="1200" max="1550" step="10" value="1350" /><input id="fFx" class="inp" type="number" inputmode="decimal" value="1350" step="10" /></div></div>
+    </section>
+    <section class="panel">
+      <div class="panel-title"><span>2027 섹터별 예상 수익률 &amp; 하락 방어선</span></div>
+      <div class="grid-3">
+        <div class="kpi-card hl"><div class="kpi-lbl">AI 반도체 (SOXX)</div><div id="kSemi" class="kpi-val g tnum">-</div><div id="kSemiDn" class="kpi-sub">하락 방어선</div></div>
+        <div class="kpi-card"><div class="kpi-lbl">S&amp;P500 예상</div><div id="kSp" class="kpi-val tnum">-</div><div id="kSpPer" class="kpi-sub">적정 PER</div></div>
+        <div class="kpi-card"><div class="kpi-lbl">국내 반도체</div><div id="kKr" class="kpi-val tnum">-</div><div class="kpi-sub">환율·HBM 반영</div></div>
+      </div>
+      <div class="chart-box" id="chartBox"></div>
+      <details class="acc"><summary>연준 모델(Fed Model) · 주식위험프리미엄(ERP) 산식 <span>▼</span></summary><div class="acc-body tnum" id="formulaBody"></div></details>
+    </section>
+  </div>
+  <nav class="next-grid"><a class="next-card" href="/sp500-vs-kospi/">S&amp;P500 vs 코스피 10년 세후 실수령 →<small>양도세 22%·환율·7:3 혼합 비교</small></a><a class="next-card" href="/wallst-target-price/">내년 목표주가·예상 수익률 계산기 →<small>PER 적정가 · 월가 애널리스트 모델</small></a></nav>
+  <p class="disc">※ 본 계산기는 연준 모델(1/PER vs 미 10년물 국채금리 ERP)과 AI 설비투자 민감도 가정에 따른 참고용 시나리오 도구입니다.</p>
+</main>
+<script src="/monetize_config.js"></script>
+<script>(function(){
+function syncPair(rId,iId,fn){var r=document.getElementById(rId),i=document.getElementById(iId);r.addEventListener('input',function(){i.value=r.value;fn();});i.addEventListener('input',function(){var v=parseFloat(i.value);if(Number.isFinite(v))r.value=Math.min(parseFloat(r.max),Math.max(parseFloat(r.min),v));fn();});}
+var PRESETS=[{r:4.5,e:11,c:20,fx:1350},{r:3.8,e:15,c:30,fx:1300},{r:5.3,e:5,c:5,fx:1450}];
+function render(){
+  var rate=parseFloat(document.getElementById('fRate').value)||4.5,eps=parseFloat(document.getElementById('fEps').value)||11,capex=parseFloat(document.getElementById('fCapex').value)||20,fx=parseFloat(document.getElementById('fFx').value)||1350;
+  document.getElementById('uRate').textContent=rate.toFixed(2)+'%';document.getElementById('uEps').textContent=eps.toFixed(1)+'%';document.getElementById('uCapex').textContent=capex+'%';document.getElementById('uFx').textContent=Math.round(fx).toLocaleString()+'원';
+  var fxRet=(fx/1350-1)*100,fairPer=100/(rate+0.8),multShift=(fairPer/21.5-1)*100;
+  var spUsd=eps+multShift*0.55,spKrw=spUsd+fxRet;
+  var semiUsd=capex*0.75+eps*0.45+multShift*0.95-5,semiKrw=semiUsd+fxRet;
+  var krSemi=capex*0.65+eps*0.35+multShift*0.70+fxRet*0.35-4;
+  var semiFloor=Math.min(-8,Math.round(semiUsd-18));
+  document.getElementById('heroTag').textContent='적정 PER '+fairPer.toFixed(1)+'배 · 환율 '+(fxRet>=0?'+':'')+fxRet.toFixed(1)+'%';
+  var hn=document.getElementById('heroNum');hn.textContent='SOXX '+(semiKrw>=0?'+':'')+semiKrw.toFixed(1)+'% vs S&P '+(spKrw>=0?'+':'')+spKrw.toFixed(1)+'%';hn.className='hero-num tnum '+(semiKrw>=spKrw&&semiKrw>0?'g':semiKrw<0?'up':'dn');
+  document.getElementById('heroSub').textContent='국내 반도체(HBM·메모리) 예상 '+(krSemi>=0?'+':'')+krSemi.toFixed(1)+'% · 반도체 변동성 하락 방어선 '+semiFloor+'%';
+  var act=rate>=5.0?'<strong class="act-tag">지금 1순위 액션:</strong> 국채금리 '+rate.toFixed(1)+'%대에서는 성장주 밸류에이션 압박이 커집니다. 반도체 비중을 30% 이내로 줄이고 S&amp;P500 본체와 단기채로 방어막을 세우세요.':capex>=20&&semiKrw>spKrw?'<strong class="act-tag">지금 1순위 액션:</strong> AI 설비투자(+'+capex+'%)와 금리 안정이 맞물려 반도체 초과수익이 뚜렷합니다. 단, 하락 방어선('+semiFloor+'%)을 감안해 S&amp;P500 70% + 반도체 30%로 조합하세요.':'<strong class="act-tag">지금 1순위 액션:</strong> AI 투자 둔화 시 반도체 변동성이 지수보다 크게 흔들립니다. 신규 자금은 S&amp;P500 중심으로 넣고 반도체는 실적 확인 후 분할 대응하세요.';
+  document.getElementById('actionBox').innerHTML=act;
+  document.getElementById('kSemi').textContent=(semiKrw>=0?'+':'')+semiKrw.toFixed(1)+'%';document.getElementById('kSemiDn').textContent='방어선 '+semiFloor+'%';
+  document.getElementById('kSp').textContent=(spKrw>=0?'+':'')+spKrw.toFixed(1)+'%';document.getElementById('kSpPer').textContent='적정 PER '+fairPer.toFixed(1)+'배';
+  document.getElementById('kKr').textContent=(krSemi>=0?'+':'')+krSemi.toFixed(1)+'%';
+  var mx=Math.max(25,Math.abs(semiKrw),Math.abs(spKrw),Math.abs(krSemi));
+  var items=[{n:'AI 반도체 ETF (SOXX · 원화환산)',v:(semiKrw>=0?'+':'')+semiKrw.toFixed(1)+'%',p:Math.round(Math.abs(semiKrw)/mx*100),c:semiKrw>=0?'#10B981':'#F87171',vc:semiKrw>=0?'#34D399':'#FCA5A5'},{n:'S&P500 지수 (원화환산)',v:(spKrw>=0?'+':'')+spKrw.toFixed(1)+'%',p:Math.round(Math.abs(spKrw)/mx*100),c:spKrw>=0?'#38BDF8':'#F87171',vc:'#F8FAFC'},{n:'국내 반도체 (HBM·수출주)',v:(krSemi>=0?'+':'')+krSemi.toFixed(1)+'%',p:Math.round(Math.abs(krSemi)/mx*100),c:krSemi>=0?'#A78BFA':'#F87171',vc:'#DDD6FE'}];
+  document.getElementById('chartBox').innerHTML='<div class="chart-hdr"><span>2027 원화 환산 기대수익률 비교</span><span>환차손익 '+(fxRet>=0?'+':'')+fxRet.toFixed(1)+'%</span></div><div class="bar-list">'+items.map(function(it){return '<div><div class="bar-item-top"><span class="bar-name">'+it.n+'</span><span class="bar-val tnum" style="color:'+it.vc+'">'+it.v+'</span></div><div class="bar-track"><div class="bar-fill" style="width:'+Math.max(6,it.p)+'%;background:'+it.c+'"></div></div></div>';}).join('')+'</div>';
+  document.getElementById('formulaBody').innerHTML='<div class="acc-row"><span>연준 모델 적정 PER (1 ÷ (국채금리+ERP 0.8%))</span><strong>'+fairPer.toFixed(2)+'배 (현재 21.5배 기준)</strong></div><div class="acc-row"><span>달러 기준 순수 수익률 (SOXX / S&amp;P500)</span><strong>'+(semiUsd>=0?'+':'')+semiUsd.toFixed(1)+'% / '+(spUsd>=0?'+':'')+spUsd.toFixed(1)+'%</strong></div><div class="acc-row"><span>원/달러 환율 효과 (1,350원 → '+Math.round(fx).toLocaleString()+'원)</span><strong>'+(fxRet>=0?'+':'')+fxRet.toFixed(1)+'%</strong></div>';
+}
+syncPair('rRate','fRate',render);syncPair('rEps','fEps',render);syncPair('rCapex','fCapex',render);syncPair('rFx','fFx',render);
+document.getElementById('presetBar').addEventListener('click',function(e){var b=e.target.closest('[data-p]');if(!b)return;document.querySelectorAll('.preset-btn').forEach(function(x){x.classList.remove('active');});b.classList.add('active');var p=PRESETS[Number(b.dataset.p)];document.getElementById('fRate').value=p.r;document.getElementById('rRate').value=p.r;document.getElementById('fEps').value=p.e;document.getElementById('rEps').value=p.e;document.getElementById('fCapex').value=p.c;document.getElementById('rCapex').value=p.c;document.getElementById('fFx').value=p.fx;document.getElementById('rFx').value=p.fx;render();});
+render();
+})();</script>
+</body>
+</html>

@@ -3179,3 +3179,76 @@ window.ibTrack = function(eventName, params) {
   } catch (_e) {}
 })();
 
+
+
+/* IB_PILLAR5_MONETIZE_REG_261223 */
+(function(){
+  try {
+    window.IB_PILLAR5_TOOLS = [
+      { slug: 'productive-isa', title: '2027 생산적금융 ISA vs 기존 ISA', next: '/monthly-dividend-6etf/', synonyms: ['생산적금융','청년ISA','RIA','소득공제','비과세ISA'] },
+      { slug: 'sp500-vs-kospi', title: 'S&P500 vs 코스피 10년 세후 실수령', next: '/productive-isa/', synonyms: ['S&P500','코스피','KOSPI','미장국장','양도세22','혼합포트폴리오'] },
+      { slug: 'pension-nhis-cliff', title: '건보료 2,000만 절벽 × 국민연금', next: '/monthly-dividend-6etf/', synonyms: ['건보료절벽','피부양자탈락','국민연금조기수령','76.7세','장기요양'] },
+      { slug: 'jeonse-vs-sp500', title: '전세 3억 vs 월세차액 S&P500', next: '/sp500-vs-kospi/', synonyms: ['전세월세','월세세액공제','1400만','S&P500적립','전세대출'] },
+      { slug: 'monthly-dividend-6etf', title: '월배당 100만 6종 ETF 역산', next: '/pension-nhis-cliff/', synonyms: ['월배당100만','SCHD','JEPI','JEPQ','QQQI','GPIQ','SPYI'] }
+    ];
+    window.NEXT_TOOL_MAP = window.NEXT_TOOL_MAP || {};
+    window.IB_SYNONYMS = window.IB_SYNONYMS || {};
+    window.IB_PILLAR5_TOOLS.forEach(function(t){
+      window.NEXT_TOOL_MAP['/' + t.slug + '/'] = t.next;
+      window.IB_SYNONYMS[t.slug] = t.synonyms;
+    });
+  } catch(_e) {}
+})();
+
+/* IB_SIM10_EASY_KR_MONETIZE_REG_261223 */
+(function(){
+  try {
+    var S10 = [
+      { slug: 'dcf-fair-value', title: '주식 적정주가 계산기', sub: '지금 싸게 사는 건지 확인 · 월가 DCF 모델', cat: '적정주가', next: '/wallst-target-price/', synonyms: ['적정주가','주식적정주가','적정주가계산기','DCF','싸게사는건지','저평가주','엔비디아적정주가','삼성전자적정주가','내재가치','안전마진'] },
+      { slug: 'wallst-target-price', title: '내년 목표주가·예상 수익률 계산기', sub: 'PER 적정가 · 월가 애널리스트 모델', cat: '목표주가', next: '/dcf-fair-value/', synonyms: ['목표주가','내년목표주가','목표주가계산기','PER적정가','예상수익률','PEG','피터린치','EPS'] },
+      { slug: 'monte-carlo-stock', title: '내 주식 5년 뒤 얼마 될까? 확률 예측 시뮬레이터', sub: '1,000회 주가 확률 · 원금 손실 확률', cat: '주가예측', next: '/goal-asset-roadmap/', synonyms: ['내주식5년뒤','주식확률예측','원금손실확률','몬테카를로','주가시뮬레이터','미래자산예측'] },
+      { slug: 'ai-semi-2027', title: '2027 AI 반도체·미국주식 수익률 예측 계산기', sub: '금리·환율·실적 시나리오', cat: 'AI반도체', next: '/sp500-vs-kospi/', synonyms: ['AI반도체','2027반도체','미국주식수익률','SOXX','반도체전망','금리환율예측','연준모델'] },
+      { slug: 'rebalancing-backtest', title: '주식·채권 비중 조절(리밸런싱) 수익률 계산기', sub: '60/40 · 올웨더 자산배분 비교', cat: '자산배분', next: '/momentum-ma-backtest/', synonyms: ['리밸런싱','비중조절','자산배분','60/40','올웨더','최대하락폭','MDD','주식채권비중'] },
+      { slug: 'momentum-ma-backtest', title: '하락장 대피(이동평균선 매매) 수익률 백테스터', sub: '50일·200일선 · 모멘텀 방어 전략', cat: '하락장대피', next: '/rebalancing-backtest/', synonyms: ['하락장대피','이동평균선매매','200일선','50일선','골든크로스','데드크로스','듀얼모멘텀','백테스터'] },
+      { slug: 'dip-buying-backtest', title: '폭락장 물타기 vs 매달 적립식 투자 수익률 비교', sub: '현금 대기 기회비용 백테스트', cat: '물타기vs적립', next: '/rebalancing-backtest/', synonyms: ['물타기','폭락장물타기','적립식투자','매달적립식','DCA','폭락장줍줍','현금대기'] },
+      { slug: 'kelly-position-size', title: '1종목 얼마까지 살까? 적정 매수금액·손절 계산기', sub: '월가 켈리 공식 · 2% 손실 방어', cat: '손절·비중', next: '/monte-carlo-stock/', synonyms: ['손절계산기','적정매수금액','1종목비중','얼마까지살까','켈리공식','포지션사이징','손익비'] },
+      { slug: 'covered-call-sim', title: '고배당 커버드콜(JEPQ·JEPI) vs 나스닥·S&P500 비교 계산기', sub: '상승·횡보·하락장 원금잠식 검증', cat: '커버드콜', next: '/monthly-dividend-6etf/', synonyms: ['커버드콜','커버드콜원금잠식','JEPQ','JEPI','고배당ETF','QQQI','원금잠식','나스닥비교'] },
+      { slug: 'goal-asset-roadmap', title: '1억·5억·10억 모으기 기간 계산기', sub: '매달 얼마 모아야 할까 · 물가 반영', cat: '목표자산', next: '/monte-carlo-stock/', synonyms: ['1억모으기','5억모으기','10억모으기','기간계산기','매달얼마모아야','복리계산기','물가반영'] }
+    ];
+    window.IB_SIM10_TOOLS = S10;
+    window.NEXT_TOOL_MAP = window.NEXT_TOOL_MAP || {};
+    window.IB_SYNONYMS = window.IB_SYNONYMS || {};
+    S10.forEach(function(t){
+      window.NEXT_TOOL_MAP['/' + t.slug + '/'] = t.next;
+      window.IB_SYNONYMS[t.slug] = t.synonyms;
+    });
+    function injectSim10UI(){
+      var p = location.pathname || '/';
+      if ((p === '/' || p === '/index.html') && !document.getElementById('ibSim10Strip')) {
+        var anchor = document.getElementById('ibPillar5Strip');
+        var sec = document.createElement('section');
+        sec.id = 'ibSim10Strip';
+        sec.style.cssText = 'max-width:1280px;margin:12px auto;padding:12px 16px;border-radius:12px;background:#161D26;border:1px solid #2F3C4E;';
+        sec.innerHTML = '<div style="font-size:12px;font-weight:800;color:#38BDF8;margin-bottom:8px;">주식·적정주가·백테스터 핵심 계산기 10선 (바로가기)</div><div style="display:flex;flex-wrap:wrap;gap:8px;">'
+          + S10.map(function(t){ return '<a href="/' + t.slug + '/" style="padding:7px 12px;border-radius:8px;background:#0F1419;border:1px solid #2F3C4E;color:#F8FAFC;font-size:12.5px;font-weight:700;text-decoration:none;">' + t.title + ' →</a>'; }).join('')
+          + '</div>';
+        if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(sec, anchor.nextSibling);
+        else if (document.body) document.body.appendChild(sec);
+      }
+      if (p.indexOf('/calculators') === 0 && !document.getElementById('ibSim10CalcSec')) {
+        var main = document.querySelector('main') || document.body;
+        if (main) {
+          var wrap = document.createElement('section');
+          wrap.id = 'ibSim10CalcSec';
+          wrap.style.cssText = 'max-width:1200px;margin:18px auto;padding:0 16px;';
+          wrap.innerHTML = '<h2 style="font-size:16px;font-weight:800;color:#38BDF8;margin:0 0 10px;">주식·적정주가·백테스터 신규 계산기 10선</h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;">'
+            + S10.map(function(t){ return '<a href="/' + t.slug + '/" style="display:block;padding:14px;border-radius:14px;background:linear-gradient(135deg,#161D26,#1E293B);border:1px solid rgba(56,189,248,.35);color:#F8FAFC;text-decoration:none;"><div style="font-size:11px;font-weight:800;color:#38BDF8;margin-bottom:4px;">' + t.cat + ' · NEW</div><div style="font-size:14.5px;font-weight:800;margin-bottom:4px;line-height:1.3;">' + t.title + '</div><div style="font-size:12px;color:#CBD5E1;">' + t.sub + '</div></a>'; }).join('')
+            + '</div>';
+          main.appendChild(wrap);
+        }
+      }
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', injectSim10UI);
+    else injectSim10UI();
+  } catch(_e) {}
+})();
