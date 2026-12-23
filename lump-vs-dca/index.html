@@ -42,7 +42,7 @@ h1 { font-size:24px; margin:0 0 8px; letter-spacing:-0.03em; color:#f8fafc; font
 .inp-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-bottom:14px; }
 @media(max-width:640px){ .inp-grid { grid-template-columns:1fr; } }
 .fld label { display:block; font-size:12px; color:var(--muted); font-weight:700; margin-bottom:5px; }
-.fld input { width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--line2); background:#070a0f; color:#f8fafc; font-size:15px; font-weight:700; font-variant-numeric:tabular-nums; }
+.fld input { width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--line2); background:#070a0f; color:#f8fafc; font-size:16px; font-weight:700; font-variant-numeric:tabular-nums; }
 .fld input:focus { outline:none; border-color:var(--accent); }
 .kpi-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:12px; }
 @media(max-width:640px){ .kpi-grid { grid-template-columns:1fr; } }
@@ -51,9 +51,11 @@ h1 { font-size:24px; margin:0 0 8px; letter-spacing:-0.03em; color:#f8fafc; font
 .kpi .kv { font-size:21px; font-weight:800; color:#f8fafc; margin:3px 0; font-variant-numeric:tabular-nums; }
 .kpi .ks { font-size:11.5px; color:var(--faint); }
 .verdict { margin-top:12px; padding:13px 15px; border-radius:11px; background:rgba(122,162,216,0.08); border:1px solid rgba(122,162,216,0.25); font-size:13px; color:#e2e8f0; line-height:1.6; }
-.assume-box { margin-top:12px; padding:12px 14px; border-radius:11px; background:rgba(15,23,42,0.78); border:1px solid rgba(148,163,184,0.24); font-size:12.5px; color:#cbd5e1; line-height:1.6; }
-.assume-box b { color:#f8fafc; }
-.assume-sub { font-size:11.5px; color:#94a3b8; margin-top:4px; }
+.ib-assume-line { margin-top:10px; font-size:12px; color:#94a3b8; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; }
+.ib-basis { margin-top:6px; font-size:12px; color:#94a3b8; }
+.ib-basis summary { cursor:pointer; color:#7aa2d8; font-weight:700; list-style:none; display:inline-flex; align-items:center; gap:4px; }
+.ib-basis summary::-webkit-details-marker { display:none; }
+.ib-basis .ib-basis-body { margin-top:6px; padding:10px 12px; border-radius:9px; background:rgba(15,23,42,0.72); border:1px solid var(--line); line-height:1.6; color:#cbd5e1; }
 h2 { font-size:16px; font-weight:800; color:#f8fafc; margin:0 0 10px; }
 table { width:100%; border-collapse:collapse; font-size:13px; }
 th, td { padding:9px 10px; border-bottom:1px solid var(--line); text-align:left; }
@@ -68,7 +70,7 @@ th { background:#0a0f16; color:var(--muted); font-size:12px; font-weight:700; }
 .rel-card:hover { border-color:var(--accent); }
 .rel-card b { display:block; font-size:13px; margin-bottom:3px; color:#f8fafc; }
 .rel-card span { font-size:11.5px; color:var(--muted); }
-.foot-note { font-size:11.5px; color:var(--faint); margin-top:14px; line-height:1.6; }
+.foot-note { font-size:11.5px; color:var(--faint); margin-top:16px; line-height:1.5; text-align:center; }
 
   .v9-nav-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px auto 0;max-width:1120px;padding:0 16px}
   .v9-nav-item{position:relative}
@@ -160,15 +162,15 @@ html, body { max-width: 100%; overflow-x: clip; }
         <div class="v9-dd-menu"><a class="v9-dd-btn" href="../?tab=tab-hub-loan"><span>📊 대출·부동산 5종 대시보드</span><span class="v9-dd-sub">한눈에 보기</span></a><a class="v9-dd-btn" href="../stress-dsr-calc/"><span>스트레스 DSR 3단계 대출 한도 계산기</span><span class="v9-dd-sub">3단계 반영</span></a><a class="v9-dd-btn" href="../mortgage-compare/"><span>주담대 원리금 vs 원금균등 vs 체증식</span><span class="v9-dd-sub">이자 절감</span></a><a class="v9-dd-btn" href="../refinance-breakeven/"><span>대환대출 갈아타기 손익분기 계산기</span><span class="v9-dd-sub">금리 절약</span></a><a class="v9-dd-btn" href="../jeonse-vs-wolse/"><span>전세 vs 월세 기회비용 비교 계산기</span><span class="v9-dd-sub">주거 결정</span></a><a class="v9-dd-btn" href="../housing-cost-calc/"><span>내집마련 취득세 · 중개보수 부대비용</span><span class="v9-dd-sub">매수 필수</span></a></div>
       </div>
       <div class="v9-nav-item has-dd">
-        <a class="v9-nav-pill c8" href="../?tab=tab-hub-budget"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>가계·전체 36종</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
-        <div class="v9-dd-menu"><a class="v9-dd-btn" href="../?tab=tab-hub-budget"><span>📊 가계·전체 36종 대시보드</span><span class="v9-dd-sub">한눈에 보기</span></a><a class="v9-dd-btn" href="../card-deduction-ratio/"><span>신용·체크카드 소득공제 황금비율</span><span class="v9-dd-sub">연말정산</span></a><a class="v9-dd-btn" href="../budget-health-check/"><span>월급 가계부 건강진단 (50/30/20)</span><span class="v9-dd-sub">가계 관리</span></a><a class="v9-dd-btn" href="../car-buy-compare/"><span>자동차 현금 vs 할부 vs 리스·렌트</span><span class="v9-dd-sub">큰 지출</span></a><a class="v9-dd-btn" href="../emergency-fund-cma/"><span>비상금 목표액 · CMA/파킹통장 이자</span><span class="v9-dd-sub">현금 관리</span></a><a class="v9-dd-btn" href="../subscription-leak/"><span>고정비 · 구독료 누수 진단기</span><span class="v9-dd-sub">지출 절감</span></a><a class="v9-dd-btn" href="../calculators/"><span>🧭 전체 36종 계산기 디렉터리</span><span class="v9-dd-sub">검색·필터</span></a></div>
+        <a class="v9-nav-pill c8" href="../?tab=tab-hub-budget"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>가계·전체 44종</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
+        <div class="v9-dd-menu"><a class="v9-dd-btn" href="../?tab=tab-hub-budget"><span>📊 가계·전체 44종 대시보드</span><span class="v9-dd-sub">한눈에 보기</span></a><a class="v9-dd-btn" href="../card-deduction-ratio/"><span>신용·체크카드 소득공제 황금비율</span><span class="v9-dd-sub">연말정산</span></a><a class="v9-dd-btn" href="../budget-health-check/"><span>월급 가계부 건강진단 (50/30/20)</span><span class="v9-dd-sub">가계 관리</span></a><a class="v9-dd-btn" href="../car-buy-compare/"><span>자동차 현금 vs 할부 vs 리스·렌트</span><span class="v9-dd-sub">큰 지출</span></a><a class="v9-dd-btn" href="../emergency-fund-cma/"><span>비상금 목표액 · CMA/파킹통장 이자</span><span class="v9-dd-sub">현금 관리</span></a><a class="v9-dd-btn" href="../subscription-leak/"><span>고정비 · 구독료 누수 진단기</span><span class="v9-dd-sub">지출 절감</span></a><a class="v9-dd-btn" href="../calculators/"><span>🧭 전체 44종 계산기 디렉터리</span><span class="v9-dd-sub">검색·필터</span></a></div>
       </div>
     </nav>
 </header>
   <main>
     <div class="bc"><a href="../">홈</a> › <a href="../calculators/">전체 계산기 44종</a> › 미국주식·ETF</div>
     <h1>거치식(목돈 일시투자) vs 적립식(분할매수) 비교기</h1>
-    <p class="lead">목돈이 생겼을 때 한 번에 투자(Lump Sum)할지, 6~24개월 나눠서 분할매수(DCA)할지 상승장·조정장 시나리오별 최종 자산과 심리적 최대 낙폭을 비교합니다.</p>
+    <p class="lead">목돈을 한 번에 투자할지, 6~24개월 나눠 분할매수할지 5년 예상 자산과 하락장 방어력을 비교합니다.</p>
 
     <section class="card">
       <div class="inp-grid"><div class="fld"><label for="inp_lump">투자할 목돈 (만 원)</label><input id="inp_lump" type="number" value="5000" step="500" oninput="runCalc()" /></div>
@@ -177,10 +179,17 @@ html, body { max-width: 100%; overflow-x: clip; }
 <div class="fld"><label for="inp_cma">대기자금 파킹금리 (%)</label><input id="inp_cma" type="number" value="3.0" step="0.5" oninput="runCalc()" /></div></div>
       <div class="kpi-grid" id="kpiOut"></div>
       <div class="verdict" id="verdictOut"></div>
-      <div class="assume-box" id="assumeBox" role="note" aria-label="계산 가정 안내">
-        <div><b>📌 계산 가정:</b> 분할은 매월 초 균등 매수, 월복리, 대기자금 파킹금리 월복리 기준으로 5년(60개월) 평가액을 산출합니다.</div>
-        <div class="assume-sub">※ 매월 말 매수 또는 단리·연복리 환산식을 사용하는 타 계산기와 수십만 원 내외 차이가 발생할 수 있으며, 매매 수수료·세금은 제외한 세전 비교입니다.</div>
+      <div class="ib-assume-line" id="assumeBox">
+        <span>2026년 기준 · 매월 초 균등 매수·월복리·파킹금리 월복리 가정 (세전)</span>
       </div>
+      <details class="ib-basis">
+        <summary>계산 기준 보기 ▾</summary>
+        <div class="ib-basis-body">
+          · 5년(60개월) 기준, 분할매수 대기자금은 파킹금리 월복리 후 매월 초 균등 투입.<br />
+          · 매매 수수료·세금 미반영 세전 모델이며, 월말 매수·단리 계산식과 차이가 날 수 있습니다.<br />
+          · 참고 프레임워크: Vanguard 거치식 vs 적립식 비교 연구.
+        </div>
+      </details>
     </section>
 
     <section class="card">
@@ -198,11 +207,6 @@ html, body { max-width: 100%; overflow-x: clip; }
       <div class="rel-grid"><a class="rel-card" href="../stock-averaging/"><b>주식 물타기 평단가 & 본전 회복률 계산기</b><span>미국주식·ETF · 바로 계산하기 →</span></a><a class="rel-card" href="../emergency-fund-cma/"><b>내 비상금 적정액 & 파킹통장 · CMA 세후 이자 비교기</b><span>가계부·재무진단 · 바로 계산하기 →</span></a><a class="rel-card" href="../etf-compare/"><b>QQQ vs QQQM vs 국내 ETF 비교</b><span>미국주식·ETF · 바로 계산하기 →</span></a></div>
     </section>
 
-    <div class="foot-note">
-      <b>기준 출처:</b> Vanguard 거치식 vs 적립식 실증 프레임워크(상승장 거치식 우세 · 급락장 분할매수 MDD 방어)<br />
-      ※ 본 계산기는 100% 브라우저 로컬에서 동작하며 입력 정보는 서버에 저장되지 않습니다. 법령·세율·금융사 조건에 따라 실제 금액과 차이가 있을 수 있으며, 순수 정보 제공·시뮬레이션 목적(투자·세무 자문 아님)으로만 참고해 주세요.
-    </div>
-  
 <!-- WO-GROW-04 INTERNAL CROSSLINKS (NO UTM) -->
 <section class="ib-crosslink-box" aria-label="함께 확인하면 좋은 도구">
   <h2 class="ib-crosslink-hdr">함께 확인하면 좋은 도구</h2>
@@ -211,6 +215,8 @@ html, body { max-width: 100%; overflow-x: clip; }
     <a class="ib-crosslink-card" href="/nasdaq-200ma/"><span class="ib-crosslink-tag">계산기</span><span class="ib-crosslink-ttl">나스닥100 200일선 이격도 진단 →</span><span class="ib-crosslink-sub">현재 시장 국면 확인 후 분할 기간 점검</span></a>
   </div>
 </section>
+
+    <div class="foot-note">※ 참고용 시뮬레이션이며 투자 판단과 책임은 본인에게 있습니다.</div>
 </main>
   <script>
     function val(id) { var el = document.getElementById('inp_' + id); var v = Number(el ? el.value : 0); if (!Number.isFinite(v)) v = 0; if (el && el.min !== '' && Number.isFinite(Number(el.min))) v = Math.max(Number(el.min), v); if (el && el.max !== '' && Number.isFinite(Number(el.max))) v = Math.min(Number(el.max), v); return v; }
@@ -225,16 +231,14 @@ html, body { max-width: 100%; overflow-x: clip; }
       return v.toLocaleString('ko-KR') + '만 원';
     }
     function computeModel() {
-      
           const L = Math.max(100, val('lump')), sm = Math.max(2, val('splitM')), r = val('ret') / 100, cma = val('cma') / 100;
           const yrs = 5;
           const lump5 = Math.round(L * Math.pow(1 + Math.max(-0.5, Math.min(1.0, r)), yrs));
-          // 분할매수: sm개월간 나눠 진입(남은 현금은 cma 이자) 후 나머지 기간 r 복리
           const mAmt = L / sm;
           let eq = 0, cash = L;
           for (let m = 1; m <= yrs * 12; m++) {
             const rSafe = Math.max(-0.5, Math.min(1.0, r)), cmaSafe = Math.max(-0.5, Math.min(0.5, cma));
-    const rM = Math.pow(1 + rSafe, 1 / 12) - 1, cmaM = Math.pow(1 + cmaSafe, 1 / 12) - 1;
+            const rM = Math.pow(1 + rSafe, 1 / 12) - 1, cmaM = Math.pow(1 + cmaSafe, 1 / 12) - 1;
             eq = eq * (1 + rM);
             cash = cash * (1 + cmaM);
             if (m <= sm) { const mv = Math.min(cash, mAmt); cash -= mv; eq += mv; }
@@ -250,7 +254,6 @@ html, body { max-width: 100%; overflow-x: clip; }
             ],
             verdict: `연 ${val('ret')}% 상승장 가정 시 거치식이 5년 뒤 약 ${man(diff)} 더 많지만, 진입 직후 조정장이 오면 ${sm}개월 분할매수가 체감 낙폭을 크게 줄여 끝까지 버티게 해줍니다.`
           };
-        
     }
     function runCalc() {
       const res = computeModel();
