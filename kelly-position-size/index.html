@@ -25,8 +25,8 @@
   "description": "월가 켈리 공식(Half-Kelly)과 2% 리스크 룰을 기반으로 1종목 적정 매수금액, 매수 수량, 손절 시 손실액을 계산하는 포지션 사이징 도구"
 }
 </script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-4S0J5V0N8R"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4S0J5V0N8R');</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LLL58NH3H5"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-LLL58NH3H5');</script>
 <style>
 :root{--bg:#f8fafc;--card:#ffffff;--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--brand:#7c3aed;--brand-soft:#f5f3ff;--ok:#059669;--danger:#dc2626;--radius:16px}
 *{box-sizing:border-box}
@@ -55,7 +55,7 @@ h1{margin:0 0 6px;font-size:clamp(22px,5.2vw,30px);line-height:1.28;letter-spaci
 .ctrl-lbl{font-size:13px;font-weight:700}
 .ctrl-val{font-size:14px;font-weight:800;color:var(--brand)}
 input[type=range]{width:100%;accent-color:var(--brand);height:6px;cursor:pointer}
-.hint{font-size:11.5px;color:var(--muted);margin-top:3px}
+.hint{font-size:12px;color:var(--muted);margin-top:3px}
 .bar-group{margin:10px 0 14px}
 .bar-row{margin-bottom:10px}
 .bar-top{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:4px}
@@ -69,11 +69,16 @@ th{background:#f8fafc;color:var(--muted);font-size:12px}
 .action-box{margin-top:14px;background:#f5f3ff;border:1px solid #ddd6fe;border-left:4px solid #7c3aed;border-radius:12px;padding:14px}
 .action-title{font-size:13px;font-weight:800;color:#5b21b6;margin-bottom:5px}
 .action-text{font-size:13.5px;color:#1e293b;margin:0}
+.ib-note-line{margin:10px 0 4px;font-size:12px;color:var(--muted)}
+.ib-basis{margin:4px 0 0;font-size:12px;color:var(--muted)}
+.ib-basis summary{cursor:pointer;font-weight:700;color:var(--ink);list-style:none;display:inline-flex;align-items:center;gap:4px}
+.ib-basis summary::-webkit-details-marker{display:none}
+.ib-basis-body{margin-top:6px;padding:10px 12px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;line-height:1.6}
 .bridge{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:15px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
 .bridge-links{display:flex;flex-wrap:wrap;gap:8px}
 .b-link{padding:8px 12px;border-radius:10px;background:#f1f5f9;color:var(--ink);text-decoration:none;font-size:12.5px;font-weight:700}
 .b-link.primary{background:var(--brand);color:#fff}
-.foot{margin-top:20px;font-size:11.5px;color:var(--muted)}
+.foot{margin-top:20px;font-size:12px;color:var(--muted)}
 @media(max-width:768px){.grid{grid-template-columns:1fr}.verdict-grid{grid-template-columns:1fr 1fr}.verdict-grid .v-item:last-child{grid-column:1 / -1}}
 </style>
 </head>
@@ -172,6 +177,16 @@ th{background:#f8fafc;color:var(--muted);font-size:12px}
         <div class="action-title" id="actTitle">포지션 사이징 진단</div>
         <p class="action-text" id="actText"></p>
       </div>
+
+      <p class="ib-note-line">2026-12-23 기준 · 하프 켈리·손실 방어 룰 중 보수적 값 적용(단일종목 상한 40%)</p>
+      <details class="ib-basis">
+        <summary>계산 기준 보기 ▾</summary>
+        <div class="ib-basis-body">
+          • 켈리 공식: f* = p - (1 - p) / b (p = 승률, b = 손익비)<br>
+          • 하프 켈리 = f* ÷ 2, 손실 방어 비중 = 허용 손실률 ÷ 손절폭<br>
+          • 최종 권장 비중 = min(하프 켈리, 손실 방어 비중, 40%) (기대값 ≤ 0이면 0%)
+        </div>
+      </details>
     </section>
   </div>
 
@@ -187,7 +202,7 @@ th{background:#f8fafc;color:var(--muted);font-size:12px}
     </div>
   </section>
 
-  <p class="foot">※ 켈리 공식 $f^* = p - (1-p)/b$ (단, $p$=승률, $b$=손익비)를 기반으로 계산합니다. 실전에서는 추정 오차를 고려해 풀 켈리의 절반(하프 켈리)과 2% 손실 방어 한도 중 더 보수적인 금액을 선택하는 것이 안전합니다.</p>
+  <p class="foot">※ 본 계산 결과는 참고용 시뮬레이션이며, 투자 판단과 책임은 본인에게 있습니다.</p>
 </main>
 
 <script>
@@ -212,13 +227,12 @@ function run(){
   document.getElementById('oSl').textContent = `-${sl}%`;
   document.getElementById('oRisk').textContent = `${(risk*100).toFixed(1)}%`;
 
-  const rr = tp / sl; // Risk-Reward ratio
-  const ev = win * tp - (1 - win) * sl; // Expected return per trade (%)
+  const rr = tp / sl;
+  const ev = win * tp - (1 - win) * sl;
   const fullKelly = Math.max(0, win - (1 - win) / rr);
   const halfKelly = fullKelly / 2;
   const riskRulePct = Math.min(1, risk / (sl / 100));
 
-  // Final recommended weight = min(halfKelly, riskRulePct), capped at 40% single-stock safety cap
   const recPct = ev <= 0 ? 0 : Math.min(halfKelly, riskRulePct, 0.40);
   const recAmt = cap * recPct;
   const recLoss = recAmt * (sl / 100);

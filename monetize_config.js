@@ -5300,3 +5300,389 @@ window.ibTrack = function(eventName, params) {
     setTimeout(initFix, 30);
   }
 })();
+
+/* === IB_MASTER_AUDIT_261223 (GA4 Spec 1 + Items 8/9 + 1-1/2-1/2-2/2-4/4-1~4-4/5-2 + 7 New Internal Links) === */
+(function () {
+  if (window.__IB_MASTER_AUDIT_261223) return;
+  window.__IB_MASTER_AUDIT_261223 = true;
+
+  var pathname = (window.location && window.location.pathname) ? window.location.pathname.toLowerCase() : '/';
+  var slug = pathname.replace(/^\/+|\/+$/g, '') || 'home';
+
+  /* 0. [5-2] CTA Slot default disabled unless explicitly enabled */
+  if (typeof window.IB_MONETIZE_CTA_ENABLED === 'undefined') {
+    window.IB_MONETIZE_CTA_ENABLED = false;
+  }
+
+  /* 1. [GA4 Spec 1] Safe window.ibTrackEvent() — strictly blocks financial input values */
+  var SAFE_KEYS = {
+    tool_slug: 1, trigger: 1, partner: 1, cta_slot: 1,
+    source_page: 1, method: 1, label: 1, action: 1, category: 1
+  };
+  function sanitizeParams(raw) {
+    var out = {};
+    if (!raw || typeof raw !== 'object') return out;
+    Object.keys(raw).forEach(function (k) {
+      if (SAFE_KEYS[k] && raw[k] !== undefined && raw[k] !== null) {
+        out[k] = String(raw[k]).slice(0, 120);
+      }
+    });
+    return out;
+  }
+  window.ibTrackEvent = function (eventName, params) {
+    if (!eventName || typeof eventName !== 'string') return;
+    var clean = sanitizeParams(params);
+    try {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', eventName, clean);
+      } else if (Array.isArray(window.dataLayer)) {
+        window.dataLayer.push(['event', eventName, clean]);
+      }
+    } catch (_e) {}
+  };
+
+  /* 1a. tool_calc_done right after tool_complete (via dataLayer hook + fallback input listener) */
+  var calcDoneFired = false;
+  function fireToolCalcDone(triggerType) {
+    if (calcDoneFired) return;
+    calcDoneFired = true;
+    window.ibTrackEvent('tool_calc_done', {
+      tool_slug: slug,
+      trigger: triggerType || 'interaction'
+    });
+  }
+  if (Array.isArray(window.dataLayer) && !window.dataLayer.__ibHooked261223) {
+    var origPush = window.dataLayer.push.bind(window.dataLayer);
+    window.dataLayer.push = function () {
+      var res = origPush.apply(window.dataLayer, arguments);
+      try {
+        for (var i = 0; i < arguments.length; i++) {
+          var item = arguments[i];
+          if (item && (item[0] === 'event' && item[1] === 'tool_complete')) {
+            var trig = (item[2] && item[2].trigger) ? item[2].trigger : 'tool_complete';
+            setTimeout(function () { fireToolCalcDone(trig); }, 0);
+          }
+        }
+      } catch (_e) {}
+      return res;
+    };
+    window.dataLayer.__ibHooked261223 = true;
+  }
+
+  /* 1b. outbound_affiliate (sponsored cards & TradingView slim bar) + share_click dedup */
+  var lastShareTs = {};
+  document.addEventListener('click', function (e) {
+    var target = e.target && e.target.closest ? e.target.closest('a, button') : null;
+    if (!target) return;
+
+    // Deduplicate #ibSharePngBtn / #ibShareUrlBtn rapid double-firing
+    if (target.id === 'ibSharePngBtn' || target.id === 'ibShareUrlBtn') {
+      var now = Date.now();
+      if (lastShareTs[target.id] && (now - lastShareTs[target.id]) < 800) {
+        e.stopImmediatePropagation();
+        return;
+      }
+      lastShareTs[target.id] = now;
+    }
+
+    // Track outbound_affiliate only for sponsored affiliate cards or TradingView affiliate links
+    if (target.tagName === 'A' && target.href) {
+      var href = target.href.toLowerCase();
+      var isTv = href.indexOf('tradingview.com') !== -1;
+      var card = target.closest('[data-sponsored="true"], .ib-card--sponsored, .ib-aff-card, [data-partner]');
+      var isSponsored = !!(card && (card.getAttribute('data-sponsored') === 'true' || card.classList.contains('ib-card--sponsored') || card.classList.contains('ib-aff-card')));
+      if (isTv || isSponsored) {
+        var partner = isTv ? 'tradingview' : (target.getAttribute('data-partner') || (card && card.getAttribute('data-partner')) || 'affiliate');
+        var slot = isTv ? 'slim_tv_bar' : (target.getAttribute('data-cta-slot') || (card && card.getAttribute('data-cta-slot')) || 'affiliate_card');
+        window.ibTrackEvent('outbound_affiliate', {
+          tool_slug: slug,
+          partner: partner,
+          cta_slot: slot,
+          source_page: pathname
+        });
+      }
+    }
+  }, true);
+
+  /* 2. [Item 9 + 4-1~4-4 + 5-2] Mobile 360px above-the-fold, STEP 1 nowrap, 44px touch targets, 16px inputs */
+  function injectGlobalStyles() {
+    if (document.getElementById('ibMasterAuditCss261223')) return;
+    var st = document.createElement('style');
+    st.id = 'ibMasterAuditCss261223';
+    st.textContent = [
+      '.step-badge,.step-tag,[class*="step-pill"],[class*="stepBadge"]{white-space:nowrap!important}',
+      'input[type="number"],input[type="text"],select{font-size:16px}',
+      'button,.b-link,.g-btn,.p-btn,.preset-btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}',
+      '@media(max-width:480px){',
+      '  .wrap,main{padding-top:12px!important}',
+      '  h1{font-size:21px!important;line-height:1.25!important}',
+      '  .sub,.hero-sub{font-size:13px!important;margin-bottom:8px!important}',
+      '  .verdict{padding:12px!important;margin:10px 0!important}',
+      '  p,li,td,th,.hint,.foot,.ib-note-line{font-size:max(12px,1em)}',
+      '}',
+      '.ib-date-pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;margin:6px 0}',
+      '.ib-date-pill.is-delayed{background:#fef2f2;color:#991b1b;border-color:#fecaca}',
+      '.ib-delay-tag{background:#dc2626;color:#fff;font-size:11px;padding:1px 6px;border-radius:999px;margin-left:2px}',
+      '.ib-hero-3btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}',
+      '.ib-hero-3btns a{flex:1 1 160px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:12px;font-size:13px;font-weight:800;text-decoration:none;background:#0f172a;color:#fff;border:1px solid #1e293b}',
+      '.ib-hero-3btns a:hover{background:#2563eb;border-color:#2563eb}',
+      '.ib-seo-faq{margin-top:18px;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:14px 16px}',
+      '.ib-seo-faq h2{margin:0 0 10px;font-size:15px;color:#0f172a}',
+      '.ib-seo-faq details{border-top:1px solid #f1f5f9;padding:8px 0}',
+      '.ib-seo-faq summary{cursor:pointer;font-size:13px;font-weight:700;color:#1e293b;min-height:36px;display:flex;align-items:center}',
+      '.ib-seo-faq p{margin:6px 0 2px;font-size:13px;color:#475569;line-height:1.6}',
+      '.ib-calc-hub-bar{margin:12px 0 16px;padding:14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px}',
+      '.ib-calc-hub-bar h2{margin:0 0 8px;font-size:14px;color:#0f172a}',
+      '.ib-calc-hub-links{display:flex;flex-wrap:wrap;gap:6px}',
+      '.ib-calc-hub-links a{padding:7px 11px;min-height:40px;display:inline-flex;align-items:center;border-radius:10px;background:#fff;border:1px solid #cbd5e1;color:#0f172a;font-size:12.5px;font-weight:700;text-decoration:none}'
+    ].join('\n');
+    document.head.appendChild(st);
+  }
+
+  /* 3. [Item 8] Unify tool count label across Home, /calculators/, and subpages */
+  function unifyToolCounts() {
+    var TARGET_LABEL = '전체 도구 94종';
+    var links = document.querySelectorAll('a[href="/calculators/"], a[href="/calculators"]');
+    links.forEach(function (a) {
+      var txt = (a.textContent || '').trim();
+      if (/도구\s*\d+\+?종|계산기\s*\d+\+?종/.test(txt)) {
+        a.textContent = txt.replace(/(도구|계산기)\s*\d+\+?종/g, TARGET_LABEL);
+      }
+    });
+  }
+
+  /* 4. [1-1 잔여] Sync Home static 2026-12-16 snapshot + /ticker/* & /fear-greed/ delay badge */
+  function businessDaysBetween(ymdStr) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(ymdStr)) return 0;
+    var p = ymdStr.split('-');
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    var now = new Date();
+    var cur = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var count = 0;
+    var iter = new Date(d.getTime());
+    while (iter < cur) {
+      iter.setDate(iter.getDate() + 1);
+      var day = iter.getDay();
+      if (day !== 0 && day !== 6) count++;
+    }
+    return count;
+  }
+
+  function syncMarketDateAndBadge() {
+    var needDate = (pathname === '/' || pathname === '/index.html' || pathname.indexOf('/fear-greed') === 0 || pathname.indexOf('/ticker/') === 0);
+    if (!needDate) return;
+
+    fetch('/market_data.json', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        var asOf = (data && (data.as_of || data.date || data.updated_at)) ? String(data.as_of || data.date || data.updated_at).slice(0, 10) : '2026-12-22';
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(asOf)) asOf = '2026-12-22';
+
+        // Replace stale 2026-12-16 snapshot strings on Home
+        if (pathname === '/' || pathname === '/index.html') {
+          var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+          var node;
+          while ((node = walker.nextNode())) {
+            if (node.nodeValue && node.nodeValue.indexOf('2026-12-16') !== -1) {
+              node.nodeValue = node.nodeValue.replace(/2026-12-16/g, asOf);
+            }
+          }
+        }
+
+        // Inject or update top date + delay badge if not already present
+        if (!document.getElementById('ibGlobalAsOfPill')) {
+          var bdays = businessDaysBetween(asOf);
+          var delayed = bdays > 2;
+          var pill = document.createElement('div');
+          pill.id = 'ibGlobalAsOfPill';
+          pill.className = 'ib-date-pill' + (delayed ? ' is-delayed' : '');
+          pill.innerHTML = '기준일 ' + asOf + (delayed ? ' <span class="ib-delay-tag">지연</span>' : '');
+          var main = document.querySelector('main, .wrap, .container') || document.body;
+          if (main && main.firstChild) {
+            main.insertBefore(pill, main.firstChild);
+          }
+        }
+      })
+      .catch(function () {});
+  }
+
+  /* 5. [2-1] Home H1, 3 Hero Tool Buttons, Collapse '최근 본 도구' */
+  function enhanceHome() {
+    if (pathname !== '/' && pathname !== '/index.html') return;
+    var main = document.querySelector('main, .wrap, .container');
+    if (main && !document.getElementById('ibHero3Btns')) {
+      if (!document.querySelector('h1')) {
+        var h1 = document.createElement('h1');
+        h1.textContent = '미국주식·세금·월급 실전 투자 계산기 허브';
+        h1.style.cssText = 'margin:8px 0 6px;font-size:24px;font-weight:800;letter-spacing:-0.02em;';
+        main.insertBefore(h1, main.firstChild);
+      }
+      var hero = document.createElement('div');
+      hero.id = 'ibHero3Btns';
+      hero.className = 'ib-hero-3btns';
+      hero.innerHTML =
+        '<a href="/capital-gains-tax/">해외주식 양도세 계산기 →</a>' +
+        '<a href="/salary-net-2026/">2026 연봉 실수령액 →</a>' +
+        '<a href="/leverage-decay/">TQQQ 음의 복리 계산기 →</a>';
+      var h1El = document.querySelector('h1');
+      if (h1El && h1El.parentNode) {
+        h1El.parentNode.insertBefore(hero, h1El.nextSibling);
+      } else {
+        main.insertBefore(hero, main.firstChild);
+      }
+    }
+
+    // Collapse '최근 본 도구' section into <details>
+    var headings = document.querySelectorAll('h2, h3, .section-title, div');
+    for (var i = 0; i < headings.length; i++) {
+      var el = headings[i];
+      if (el.children.length === 0 && (el.textContent || '').trim() === '최근 본 도구') {
+        var sec = el.closest('section, .card, .recent-box');
+        if (sec && !sec.querySelector('details.ib-recent-collapse')) {
+          var det = document.createElement('details');
+          det.className = 'ib-recent-collapse';
+          var sum = document.createElement('summary');
+          sum.textContent = '최근 본 도구 펼쳐보기 ▾';
+          sum.style.cssText = 'cursor:pointer;font-weight:700;font-size:13px;padding:6px 0;';
+          det.appendChild(sum);
+          while (sec.firstChild) det.appendChild(sec.firstChild);
+          sec.appendChild(det);
+        }
+        break;
+      }
+    }
+  }
+
+  /* 6. [2-2] 6 Core Tool Pages Expanded SEO/FAQ + New Long-Tail Internal Links */
+  var CORE_FAQ = {
+    '/capital-gains-tax/': {
+      title: '해외주식 양도소득세 자주 묻는 질문',
+      links: [
+        { href: '/overseas-stock-tax-year-end-sell-date/', txt: '연말 매도 마지막 날(T+1) 계산 →' },
+        { href: '/sim-us-tax-isa/', txt: '미국주식 절세 계좌 비교 →' }
+      ],
+      faqs: [
+        ['해외주식 양도세 250만 원 공제는 어떻게 적용되나요?', '매년 1월 1일부터 12월 31일까지 결제 완료된 해외주식 순수익(이익-손실) 합계에서 연 250만 원을 기본공제한 뒤 초과분에 22%(지방소득세 포함)를 과세합니다.'],
+        ['2026년 귀속 마지막 매도일은 언제인가요?', '미국 T+1 결제 기준으로 미국 현지 2026-12-29(화) 장(한국시간 12-30 오전 애프터마켓 종료 전)까지 체결되어야 2026년 귀속으로 반영됩니다.']
+      ]
+    },
+    '/salary-net-2026/': {
+      title: '2026 연봉 실수령액 자주 묻는 질문',
+      links: [
+        { href: '/stress-dsr-income-limit/', txt: '연봉별 스트레스 DSR 대출한도 →' },
+        { href: '/year-end-tax-2026/', txt: '2026 연말정산 환급 계산기 →' }
+      ],
+      faqs: [
+        ['실수령액에서 공제되는 4대보험 항목은 무엇인가요?', '국민연금, 건강보험, 장기요양보험, 고용보험 및 근로소득세·지방소득세가 월 급여에서 원천징수됩니다.'],
+        ['비과세 식대 월 20만 원을 반영하면 얼마나 달라지나요?', '비과세 식대는 과세표준에서 제외되어 소득세와 4대보험 산정 기준이 낮아지므로 월 실수령액이 소폭 늘어납니다.']
+      ]
+    },
+    '/stress-dsr-calc/': {
+      title: '스트레스 DSR 3단계 자주 묻는 질문',
+      links: [
+        { href: '/stress-dsr-income-limit/', txt: '연봉별 주담대 한도표 바로보기 →' },
+        { href: '/mortgage-compare/', txt: '주담대 금리·상환방식 비교 →' }
+      ],
+      faqs: [
+        ['스트레스 DSR 가산금리는 왜 적용되나요?', '향후 금리 상승 위험을 대출 한도 산정에 미리 반영하기 위해 실제 대출금리에 일정 가산금리를 더해 DSR 40%(은행권)를 계산합니다.'],
+        ['혼합형·주기형·변동형 중 어떤 상품이 한도가 큰가요?', '고정금리 유지 기간이 길수록 스트레스 가산금리 반영 비율이 낮아져 주기형·혼합형이 순수 변동형보다 한도가 유리합니다.']
+      ]
+    },
+    '/leverage-decay/': {
+      title: '3배 레버리지(TQQQ) 음의 복리 자주 묻는 질문',
+      links: [
+        { href: '/tqqq-sideways-decay/', txt: 'TQQQ 횡보장 녹는 비율 시뮬레이터 →' },
+        { href: '/etf-compare/tqqq-vs-qld/', txt: 'TQQQ vs QLD 비교 →' }
+      ],
+      faqs: [
+        ['지수가 제자리인데 TQQQ는 왜 손실이 나나요?', '일간 수익률의 3배를 추종하므로 등락이 반복되는 횡보장에서는 변동성 끌림(Volatility Drag) 때문에 원금이 점진적으로 감소합니다.'],
+        ['장기 보유 시 리스크를 줄이는 방법은?', '200일 이동평균선 대피 규칙이나 현금·채권 정기 리밸런싱을 병행하면 극단적 낙폭(MDD)을 완화할 수 있습니다.']
+      ]
+    },
+    '/dividend-calc/schd/': {
+      title: 'SCHD 배당금 계산 자주 묻는 질문',
+      links: [
+        { href: '/schd-1eok-monthly-dividend/', txt: 'SCHD 1억 투자 월 배당금 계산 →' },
+        { href: '/etf-compare/schd-vs-jepi/', txt: 'SCHD vs JEPI 비교 →' }
+      ],
+      faqs: [
+        ['미국 배당주 세금은 얼마나 빠지나요?', '미국 현지 배당소득세 15%가 원천징수되며, 연간 금융소득이 2,000만 원을 초과하면 금융소득종합과세 대상이 됩니다.'],
+        ['SCHD 배당은 언제 지급되나요?', '매년 3·6·9·12월 분기 배당으로 지급되며, 배당성장률과 재투자(DRIP) 여부에 따라 장기 현금흐름이 크게 달라집니다.']
+      ]
+    },
+    '/etf-compare/qqq-vs-qqqm/': {
+      title: 'QQQ vs QQQM 비교 자주 묻는 질문',
+      links: [
+        { href: '/ticker/qqq/', txt: 'QQQ 상세 분석 →' },
+        { href: '/ticker/qqqm/', txt: 'QQQM 상세 분석 →' }
+      ],
+      faqs: [
+        ['QQQ와 QQQM의 가장 큰 차이는 무엇인가요?', '둘 다 나스닥100 지수를 추종하지만 QQQM의 총보수(0.15%)가 QQQ(0.20%)보다 연 0.05%p 낮아 장기 적립식 투자에 유리합니다.'],
+        ['단기 매매나 옵션 거래에는 어떤 ETF가 맞나요?', '거래량과 호가 스프레드 유동성이 압도적인 QQQ가 단기 트레이딩과 옵션 활용에 적합합니다.']
+      ]
+    }
+  };
+
+  function injectCoreSeoFaq() {
+    var norm = pathname.endsWith('/') ? pathname : pathname + '/';
+    var cfg = CORE_FAQ[norm];
+    if (!cfg || document.getElementById('ibCoreSeoFaq261223')) return;
+    var main = document.querySelector('main, .wrap, .container');
+    if (!main) return;
+    var box = document.createElement('section');
+    box.id = 'ibCoreSeoFaq261223';
+    box.className = 'ib-seo-faq';
+    var linkHtml = cfg.links.map(function (l) {
+      return '<a href="' + l.href + '" style="display:inline-flex;align-items:center;padding:7px 11px;border-radius:10px;background:#f1f5f9;color:#0f172a;font-size:12.5px;font-weight:700;text-decoration:none;margin-right:6px;margin-bottom:6px">' + l.txt + '</a>';
+    }).join('');
+    var faqHtml = cfg.faqs.map(function (f) {
+      return '<details><summary>' + f[0] + '</summary><p>' + f[1] + '</p></details>';
+    }).join('');
+    box.innerHTML = '<h2>' + cfg.title + '</h2><div style="margin-bottom:8px">' + linkHtml + '</div>' + faqHtml;
+    main.appendChild(box);
+  }
+
+  /* 7. [2-4] /calculators/ 4 Topic Sections & Internal Links to 7 Newly Published Pages */
+  function enhanceCalculatorsHub() {
+    if (pathname.indexOf('/calculators') !== 0) return;
+    if (document.getElementById('ibCalcHubNewLinks261223')) return;
+    var main = document.querySelector('main, .wrap, .container');
+    if (!main) return;
+    var bar = document.createElement('section');
+    bar.id = 'ibCalcHubNewLinks261223';
+    bar.className = 'ib-calc-hub-bar';
+    bar.innerHTML =
+      '<h2>핵심 주제별 바로가기 · 신규 인기 도구</h2>' +
+      '<div class="ib-calc-hub-links">' +
+      '<a href="/overseas-stock-tax-year-end-sell-date/">연말 양도세 매도 마감일</a>' +
+      '<a href="/tqqq-sideways-decay/">TQQQ 횡보장 음의 복리</a>' +
+      '<a href="/schd-1eok-monthly-dividend/">SCHD 1억 월 배당금</a>' +
+      '<a href="/stress-dsr-income-limit/">연봉별 스트레스 DSR 한도</a>' +
+      '<a href="/ticker/app/">APP 티커 분석</a>' +
+      '<a href="/ticker/sndk/">SNDK 티커 분석</a>' +
+      '<a href="/ticker/rklb/">RKLB 티커 분석</a>' +
+      '<a href="/ticker/wmg/">WMG 티커 분석</a>' +
+      '</div>';
+    var h1 = main.querySelector('h1');
+    if (h1 && h1.parentNode) {
+      h1.parentNode.insertBefore(bar, h1.nextSibling);
+    } else {
+      main.insertBefore(bar, main.firstChild);
+    }
+  }
+
+  function boot() {
+    injectGlobalStyles();
+    unifyToolCounts();
+    syncMarketDateAndBadge();
+    enhanceHome();
+    injectCoreSeoFaq();
+    enhanceCalculatorsHub();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();

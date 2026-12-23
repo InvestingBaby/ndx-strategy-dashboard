@@ -25,8 +25,8 @@
   "description": "현금 대기 후 고점 대비 하락 구간 물타기 전략과 매달 적립식(DCA) 투자의 기회비용과 최종 자산을 비교하는 백테스터"
 }
 </script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-4S0J5V0N8R"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-4S0J5V0N8R');</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LLL58NH3H5"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-LLL58NH3H5');</script>
 <style>
 :root{--bg:#f8fafc;--card:#ffffff;--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--brand:#2563eb;--brand-soft:#eff6ff;--teal:#0f766e;--danger:#dc2626;--radius:16px}
 *{box-sizing:border-box}
@@ -55,7 +55,7 @@ h1{margin:0 0 6px;font-size:clamp(22px,5.2vw,30px);line-height:1.28;letter-spaci
 .ctrl-lbl{font-size:13px;font-weight:700}
 .ctrl-val{font-size:14px;font-weight:800;color:var(--brand)}
 input[type=range]{width:100%;accent-color:var(--brand);height:6px;cursor:pointer}
-.hint{font-size:11.5px;color:var(--muted);margin-top:3px}
+.hint{font-size:12px;color:var(--muted);margin-top:3px}
 svg.chart{width:100%;height:auto;display:block}
 .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin-bottom:6px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:middle}
@@ -67,11 +67,16 @@ th{background:#f8fafc;color:var(--muted);font-size:12px}
 .action-box{margin-top:14px;background:#eff6ff;border:1px solid #bfdbfe;border-left:4px solid #2563eb;border-radius:12px;padding:14px}
 .action-title{font-size:13px;font-weight:800;color:#1e40af;margin-bottom:5px}
 .action-text{font-size:13.5px;color:#1e293b;margin:0}
+.ib-note-line{margin:10px 0 4px;font-size:12px;color:var(--muted)}
+.ib-basis{margin:4px 0 0;font-size:12px;color:var(--muted)}
+.ib-basis summary{cursor:pointer;font-weight:700;color:var(--ink);list-style:none;display:inline-flex;align-items:center;gap:4px}
+.ib-basis summary::-webkit-details-marker{display:none}
+.ib-basis-body{margin-top:6px;padding:10px 12px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;line-height:1.6}
 .bridge{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:15px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
 .bridge-links{display:flex;flex-wrap:wrap;gap:8px}
 .b-link{padding:8px 12px;border-radius:10px;background:#f1f5f9;color:var(--ink);text-decoration:none;font-size:12.5px;font-weight:700}
 .b-link.primary{background:var(--brand);color:#fff}
-.foot{margin-top:20px;font-size:11.5px;color:var(--muted)}
+.foot{margin-top:20px;font-size:12px;color:var(--muted)}
 @media(max-width:768px){.grid{grid-template-columns:1fr}.verdict-grid{grid-template-columns:1fr 1fr}.verdict-grid .v-item:last-child{grid-column:1 / -1}}
 </style>
 </head>
@@ -162,6 +167,16 @@ th{background:#f8fafc;color:var(--muted);font-size:12px}
         <div class="action-title" id="actTitle">기회비용 핵심 진단</div>
         <p class="action-text" id="actText"></p>
       </div>
+
+      <p class="ib-note-line">2026-12-23 기준 · 48개월 반복 사이클 모델(예상수익률 가정 모델, 실제 과거 수익률 아님)</p>
+      <details class="ib-basis">
+        <summary>계산 기준 보기 ▾</summary>
+        <div class="ib-basis-body">
+          • 48개월 주기(-12%·-24% 조정 포함) 가상 시장 경로에 입력 기대수익률(μ)을 보정<br>
+          • 적립식(DCA)은 매월 동일 금액 전액 매수, 물타기는 고점 대비 설정 낙폭 도달 시 대기현금(월복리 파킹이자 반영) 일괄 매수<br>
+          • 세금·거래수수료 미포함 기준
+        </div>
+      </details>
     </section>
   </div>
 
@@ -177,11 +192,10 @@ th{background:#f8fafc;color:var(--muted);font-size:12px}
     </div>
   </section>
 
-  <p class="foot">※ 미국 S&amp;P500·나스닥의 역사적 상승·조정 사이클(평균 3~4년 주기 -15%~-30% 조정 포함)을 반영한 교육용 시뮬레이터입니다. 세금 및 거래수수료는 단순화를 위해 제외했습니다.</p>
+  <p class="foot">※ 본 계산 결과는 참고용 시뮬레이션이며, 투자 판단과 책임은 본인에게 있습니다.</p>
 </main>
 
 <script>
-// Realistic repeating 48-month cycle with bull runs and periodic -12% / -24% corrections
 const CYCLE = [
   0.025,0.03,0.015,0.02,-0.015,0.025,0.02,0.01,-0.04,-0.05,-0.03,0.03,
   0.04,0.025,0.02,0.03,0.015,-0.01,0.025,0.02,0.03,0.01,-0.02,0.025,
@@ -212,7 +226,6 @@ function run(){
 
   const months = yr * 12;
   const mPark = Math.pow(1 + park, 1/12) - 1;
-  // Adjust cycle drift so annualized return matches mu closely
   const prices = [100];
   let baseMult = 1;
   for(let i=0;i<48;i++) baseMult *= (1 + CYCLE[i]);
@@ -234,10 +247,8 @@ function run(){
     const dd = (peak - px) / peak;
 
     totalIn += mon;
-    // DCA buys every month
     dcaShares += mon / px;
 
-    // Dip buyer parks cash, buys all accumulated cash whenever drawdown >= threshold
     dipCash = dipCash * (1 + mPark) + mon;
     if(dd >= dropTh){
       dipShares += dipCash / px;
