@@ -1,0 +1,59 @@
+# ==============================================================================
+# [LIVE] InvestingBaby Wave 2-B 월간 ETF 구성종목 비중 & Overlap 갱신
+# 실행 주기: 매월 5일 00:30 UTC (09:30 KST) + 수동 실행
+# ==============================================================================
+name: Update ETF Overlap Data (Monthly LIVE)
+
+on:
+  schedule:
+    - cron: "30 0 5 * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry-run mode (no commit/push)"
+        required: false
+        default: "false"
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-etf-overlap-live
+  cancel-in-progress: false
+
+jobs:
+  update-etf-overlap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Build ETF Overlap JSON (Wave 2-B)
+        run: |
+          python3 scripts/update_etf_overlap.py \
+            --input-csv-dir data/etf_holdings_csv \
+            --out data/etf_overlap_sample.json
+
+      - name: Run Wave 2~3 Pre-Deploy Gate (Fail-Closed)
+        run: |
+          python3 scripts/pre_deploy_check_w23.py --data-dir data
+
+      - name: Commit & Push if changed
+        if: github.event.inputs.dry_run != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/etf_overlap_sample.json
+          if git diff --cached --quiet; then
+            echo "[INFO] 변경 없음 — 커밋 생략"
+          else
+            git commit -m "chore(w2b): monthly ETF overlap update [skip ci]"
+            git push
+          fi
