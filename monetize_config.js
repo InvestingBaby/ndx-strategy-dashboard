@@ -5971,3 +5971,2306 @@ window.ibTrack = function(eventName, params) {
     setTimeout(polishGaugeCards, 1300);
   });
 })();
+
+/* === IB_PRO_INVESTOR_UX_261224 (벤치마크 기반 프로 투자자 UX: 오늘의 대응 브리핑 + 차트 가시성/확대 + A/B 시나리오 비교 + 투자 루틴 동선) === */
+(function () {
+  if (window.__IB_PRO_INVESTOR_UX_261224) return;
+  window.__IB_PRO_INVESTOR_UX_261224 = true;
+
+  var pathname = (window.location && window.location.pathname) ? window.location.pathname.toLowerCase() : '/';
+  var isHome = (pathname === '/' || pathname === '/index.html');
+  var isGame = pathname.indexOf('/wall-st-') !== -1 || pathname.indexOf('/nasdaq-game') !== -1 || pathname.indexOf('/ant-survival') !== -1;
+  if (isGame) return;
+
+  function injectProInvestorCss() {
+    if (document.getElementById('ibProInvestorCss261224')) return;
+    var st = document.createElement('style');
+    st.id = 'ibProInvestorCss261224';
+    st.textContent = [
+      /* 1. Bloomberg/Toss-style tabular numbers across all KPIs & tables */
+      '.v-val,.kpi-val,.res-val,.ctrl-val,td,th,[id^="v"],[id^="o"]{font-variant-numeric:tabular-nums}',
+      /* 2. Crisp table readability & hover cue */
+      'table tbody tr{transition:background .12s ease}',
+      'table tbody tr:hover{background:rgba(56,189,248,.07)}',
+      /* 3. Chart frame visibility & fullscreen-width toggle */
+      '.ib-chart-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 8px;flex-wrap:wrap}',
+      '.ib-chart-pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(56,189,248,.12);color:#0284c7;border:1px solid rgba(56,189,248,.28)}',
+      '.ib-chart-zoom-btn{min-height:30px!important;padding:4px 10px!important;border-radius:8px;border:1px solid rgba(148,163,184,.35);background:rgba(15,23,42,.06);color:inherit;font-size:11.5px;font-weight:700;cursor:pointer}',
+      '.ib-chart-zoom-btn:hover{border-color:#38bdf8;color:#0284c7}',
+      '.ib-chart-expanded{position:fixed!important;inset:16px!important;z-index:9999!important;background:#0f172a!important;color:#f8fafc!important;padding:18px!important;border-radius:16px!important;box-shadow:0 24px 64px rgba(0,0,0,.65)!important;overflow:auto!important;display:flex!important;flex-direction:column!important;justify-content:center!important}',
+      '.ib-chart-expanded svg,.ib-chart-expanded canvas{max-height:76vh!important;width:100%!important;height:auto!important}',
+      /* 4. Home Today's Actionable Signal Briefing Card */
+      '.ib-signal-brief{margin:14px 0 18px;padding:14px 18px;border-radius:14px;background:linear-gradient(135deg,rgba(15,23,42,.95) 0%,rgba(17,34,64,.95) 100%);border:1px solid rgba(56,189,248,.28);color:#f8fafc;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}',
+      '.ib-signal-left{flex:1 1 320px;min-width:0}',
+      '.ib-signal-eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:#38bdf8;letter-spacing:.02em;margin-bottom:4px}',
+      '.ib-signal-badge{padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;background:rgba(56,189,248,.16);color:#7dd3fc;border:1px solid rgba(56,189,248,.3)}',
+      '.ib-signal-badge.hot{background:rgba(244,63,94,.16);color:#fda4af;border-color:rgba(244,63,94,.35)}',
+      '.ib-signal-badge.warm{background:rgba(245,158,11,.16);color:#fcd34d;border-color:rgba(245,158,11,.35)}',
+      '.ib-signal-badge.cool{background:rgba(16,185,129,.16);color:#6ee7b7;border-color:rgba(16,185,129,.35)}',
+      '.ib-signal-msg{margin:0;font-size:13.5px;font-weight:700;color:#e2e8f0;line-height:1.45;word-break:keep-all}',
+      '.ib-signal-actions{display:flex;flex-wrap:wrap;gap:7px}',
+      '.ib-signal-btn{min-height:38px!important;padding:7px 12px!important;border-radius:10px;background:rgba(30,41,59,.92);border:1px solid rgba(148,163,184,.28);color:#f1f5f9!important;font-size:12px;font-weight:700;text-decoration:none!important;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}',
+      '.ib-signal-btn:hover{border-color:#38bdf8;background:rgba(56,189,248,.18)}',
+      /* 5. Simulator A/B Snapshot Compare Bar */
+      '.ib-ab-bar{margin:10px 0 4px;padding:10px 12px;border-radius:12px;background:rgba(15,23,42,.04);border:1px dashed rgba(100,116,139,.35);font-size:12.5px}',
+      '.ib-ab-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}',
+      '.ib-ab-title{font-weight:800;font-size:12.5px;display:inline-flex;align-items:center;gap:6px}',
+      '.ib-ab-btns{display:flex;gap:6px;flex-wrap:wrap}',
+      '.ib-ab-btn{min-height:32px!important;padding:4px 11px!important;border-radius:8px;border:1px solid #0284c7;background:#0284c7;color:#fff;font-size:12px;font-weight:700;cursor:pointer}',
+      '.ib-ab-btn.sec{background:transparent;color:#475569;border-color:#cbd5e1}',
+      '.ib-ab-diff{margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px}',
+      '.ib-ab-col{padding:8px 10px;border-radius:9px;background:rgba(255,255,255,.78);border:1px solid rgba(148,163,184,.28);font-size:12px;line-height:1.5}',
+      '.ib-ab-col strong{display:block;font-size:11.5px;color:#0284c7;margin-bottom:2px}',
+      /* 6. 3-Step Pro Investor Routine Strip */
+      '.ib-routine-strip{margin-top:14px;padding:11px 14px;border-radius:12px;background:rgba(15,23,42,.04);border:1px solid rgba(148,163,184,.25);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:12px}',
+      '.ib-routine-steps{display:flex;flex-wrap:wrap;align-items:center;gap:6px}',
+      '.ib-r-step{padding:4px 9px;border-radius:999px;font-weight:700;text-decoration:none!important;color:#475569;background:#f1f5f9;border:1px solid #e2e8f0;white-space:nowrap}',
+      '.ib-r-step.cur{background:#0f172a;color:#fff!important;border-color:#0f172a}',
+      '.ib-r-step.next{background:#ecfdf5;color:#047857!important;border-color:#a7f3d0}',
+      '@media(max-width:640px){.ib-ab-diff{grid-template-columns:1fr}.ib-signal-brief{padding:12px 14px}}'
+    ].join('\n');
+    document.head.appendChild(st);
+  }
+
+  /* A. Home: Today's Actionable Market Signal Briefing */
+  function mountHomeSignalBrief() {
+    if (!isHome || document.getElementById('ibHomeSignalBrief')) return;
+
+    fetch('./data/market_data.json', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (D) {
+        if (!D || document.getElementById('ibHomeSignalBrief')) return;
+        var latest = D.latest || {};
+        var temp = Number(latest.composite_temp || latest.temp || latest.market_temp || 33);
+        var dd = Number(latest.dd_104w || latest.drawdown_104w || latest.dd || -12.2);
+        var asOf = (D.meta && D.meta.latest_date) || latest.date || '2026-12-22';
+
+        var tierLabel = '차가움';
+        var tierCls = 'cool';
+        var actionMsg = '고점 대비 할인 + 차가움 구간 — 추격 매수보다 분할 적립·우량주 리밸런싱 점검에 유리한 구간입니다.';
+        if (temp < 25) {
+          tierLabel = '매우 차가움';
+          tierCls = 'cool';
+          actionMsg = '극단적 냉각 구간 — 공포에 투매하기보다 현금 비중·장기 분할매수 계획을 점검할 시점입니다.';
+        } else if (temp <= 45) {
+          tierLabel = '차가움';
+          tierCls = 'cool';
+          actionMsg = '고점 대비 ' + Math.abs(dd).toFixed(1) + '% 조정 + 차가움 구간 — 무리한 몰빵보다 분할 적립·손절 한도 점검이 유리합니다.';
+        } else if (temp <= 55) {
+          tierLabel = '보통';
+          tierCls = '';
+          actionMsg = '과열·냉각 없는 중립 구간 — 정해진 적립식(DCA) 비율을 유지하고 세금·계좌 효율을 점검하세요.';
+        } else if (temp <= 75) {
+          tierLabel = '뜨거움';
+          tierCls = 'warm';
+          actionMsg = '상승 열기 구간 — 레버리지 추격 매수를 자제하고 목표 비중 리밸런싱·익절 기준을 점검하세요.';
+        } else {
+          tierLabel = '매우 뜨거움';
+          tierCls = 'hot';
+          actionMsg = '단기 과열 구간 — 신규 진입 비중을 줄이고 현금 방어막·양도세 절세 매도를 우선 점검하세요.';
+        }
+
+        var brief = document.createElement('section');
+        brief.id = 'ibHomeSignalBrief';
+        brief.className = 'ib-signal-brief';
+        brief.setAttribute('aria-label', '오늘의 시장 시그널 실전 대응');
+        brief.innerHTML =
+          '<div class="ib-signal-left">' +
+            '<div class="ib-signal-eyebrow">⚡ 오늘의 실전 투자 브리핑 (' + asOf + ') <span class="ib-signal-badge ' + tierCls + '">' + temp.toFixed(1) + '°C · ' + tierLabel + '</span></div>' +
+            '<p class="ib-signal-msg">' + actionMsg + '</p>' +
+          '</div>' +
+          '<div class="ib-signal-actions">' +
+            '<a class="ib-signal-btn" href="/lump-vs-dca/">① 분할 vs 거치 점검 →</a>' +
+            '<a class="ib-signal-btn" href="/nasdaq-200ma/">② 200일선 이격도 →</a>' +
+            '<a class="ib-signal-btn" href="/kelly-position-size/">③ 1종목 안전 한도 →</a>' +
+          '</div>';
+
+        // Place right after the 3-gauge container on Home
+        var hero = document.getElementById('ibHero3Btns');
+        if (hero && hero.nextElementSibling && hero.nextElementSibling.parentNode) {
+          hero.nextElementSibling.parentNode.insertBefore(brief, hero.nextElementSibling.nextSibling);
+        } else if (hero && hero.parentNode) {
+          hero.parentNode.insertBefore(brief, hero.nextSibling);
+        }
+      })
+      .catch(function () {});
+  }
+
+  /* B. Charts: Add Clean Toolbar + Expand-to-Wide Toggle on All Simulator/Backtest Charts */
+  function enhanceCharts() {
+    if (isHome) return;
+    var charts = document.querySelectorAll('svg.chart, canvas[id*="chart"], canvas[id*="Chart"]');
+    charts.forEach(function (el, idx) {
+      var wrap = el.parentElement;
+      if (!wrap || wrap.getAttribute('data-ib-chart-enh') === '1') return;
+      wrap.setAttribute('data-ib-chart-enh', '1');
+
+      var bar = document.createElement('div');
+      bar.className = 'ib-chart-toolbar';
+      bar.innerHTML =
+        '<span class="ib-chart-pill">📊 실시간 시뮬레이션 차트</span>' +
+        '<button type="button" class="ib-chart-zoom-btn" data-zoom-idx="' + idx + '">⤢ 크게 보기</button>';
+      wrap.insertBefore(bar, wrap.firstChild);
+
+      var btn = bar.querySelector('.ib-chart-zoom-btn');
+      btn.addEventListener('click', function () {
+        var expanded = wrap.classList.toggle('ib-chart-expanded');
+        btn.textContent = expanded ? '✕ 원래 크기로' : '⤢ 크게 보기';
+      });
+    });
+  }
+
+  /* C. Simulators: 1-Click A/B Scenario Snapshot Compare Bar (100% Local, Zero Data Sent) */
+  function mountScenarioCompare() {
+    if (isHome || document.getElementById('ibScenarioAbBar')) return;
+    var verdict = document.querySelector('.verdict, .res-box, .result-card, .kpi-grid');
+    if (!verdict) return;
+    // Only on interactive pages with range or number inputs
+    var hasInputs = document.querySelectorAll('input[type="range"], input[type="number"]').length >= 2;
+    if (!hasInputs) return;
+
+    function captureSnapshot() {
+      var items = [];
+      var vItems = verdict.querySelectorAll('.v-item, .kpi, .stat-box');
+      if (vItems.length > 0) {
+        for (var i = 0; i < Math.min(3, vItems.length); i++) {
+          var lbl = (vItems[i].querySelector('.v-lbl, .kpi-lbl, .label, small') || {}).textContent || ('지표 ' + (i + 1));
+          var val = (vItems[i].querySelector('.v-val, .kpi-val, .val, strong') || {}).textContent || '';
+          if (val.trim()) items.push(lbl.trim() + ': <b>' + val.trim() + '</b>');
+        }
+      } else {
+        var txt = (verdict.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 90);
+        if (txt) items.push(txt);
+      }
+      return items.join(' · ');
+    }
+
+    var bar = document.createElement('div');
+    bar.id = 'ibScenarioAbBar';
+    bar.className = 'ib-ab-bar';
+    bar.innerHTML =
+      '<div class="ib-ab-head">' +
+        '<span class="ib-ab-title">⚖️ 조건 바꿔 A vs B 비교하기</span>' +
+        '<div class="ib-ab-btns">' +
+          '<button type="button" class="ib-ab-btn" id="ibAbSaveBtn">📌 현재 결과 A안 고정</button>' +
+          '<button type="button" class="ib-ab-btn sec" id="ibAbResetBtn" style="display:none">초기화</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="ib-ab-diff" id="ibAbDiff" style="display:none"></div>';
+
+    if (verdict.parentNode) {
+      verdict.parentNode.insertBefore(bar, verdict.nextSibling);
+    }
+
+    var savedSnap = null;
+    var saveBtn = document.getElementById('ibAbSaveBtn');
+    var resetBtn = document.getElementById('ibAbResetBtn');
+    var diffBox = document.getElementById('ibAbDiff');
+
+    function renderDiff() {
+      if (!savedSnap) return;
+      var curSnap = captureSnapshot();
+      diffBox.style.display = 'grid';
+      diffBox.innerHTML =
+        '<div class="ib-ab-col"><strong>📌 고정한 A안</strong>' + savedSnap + '</div>' +
+        '<div class="ib-ab-col"><strong>🔄 현재 변경 중 (B안)</strong>' + curSnap + '</div>';
+    }
+
+    saveBtn.addEventListener('click', function () {
+      savedSnap = captureSnapshot();
+      saveBtn.textContent = '📌 A안 다시 고정';
+      resetBtn.style.display = 'inline-flex';
+      renderDiff();
+    });
+    resetBtn.addEventListener('click', function () {
+      savedSnap = null;
+      diffBox.style.display = 'none';
+      resetBtn.style.display = 'none';
+      saveBtn.textContent = '📌 현재 결과 A안 고정';
+    });
+
+    document.addEventListener('input', function () {
+      if (savedSnap) setTimeout(renderDiff, 30);
+    }, true);
+    document.addEventListener('change', function () {
+      if (savedSnap) setTimeout(renderDiff, 30);
+    }, true);
+  }
+
+  /* D. Pro Investor 3-Step Routine Strip on Subpage Simulators */
+  function mountRoutineStrip() {
+    if (isHome || document.getElementById('ibRoutineStrip')) return;
+    var main = document.querySelector('main, .wrap');
+    if (!main) return;
+    if (document.querySelectorAll('input[type="range"], input[type="number"]').length < 2) return;
+
+    var steps = [
+      { key: 'market', href: '/nasdaq-200ma/', label: '① 시장 위치(200일선)' },
+      { key: 'risk', href: '/kelly-position-size/', label: '② 비중·손절 한도' },
+      { key: 'tax', href: '/capital-gains-tax/', label: '③ 세금·절세 최적화' }
+    ];
+    var curIdx = 0;
+    if (/kelly|backtest|decay|dca|rebal|dip|momentum|monte|dcf|covered|roadmap/.test(pathname)) curIdx = 1;
+    if (/tax|isa|pension|salary|severance|unemployment|dsr|dividend|schd/.test(pathname)) curIdx = 2;
+
+    var strip = document.createElement('nav');
+    strip.id = 'ibRoutineStrip';
+    strip.className = 'ib-routine-strip';
+    strip.setAttribute('aria-label', '실전 투자 3단계 루틴');
+    var html = '<strong style="font-size:12px;color:#0f172a">🧭 실전 투자 3단계 점검</strong><div class="ib-routine-steps">';
+    steps.forEach(function (s, i) {
+      var cls = i === curIdx ? 'cur' : (i === (curIdx + 1) % 3 ? 'next' : '');
+      html += '<a class="ib-r-step ' + cls + '" href="' + s.href + '">' + s.label + (cls === 'next' ? ' →' : '') + '</a>';
+    });
+    html += '</div>';
+    strip.innerHTML = html;
+
+    var foot = main.querySelector('.foot, footer');
+    if (foot && foot.parentNode) {
+      foot.parentNode.insertBefore(strip, foot);
+    } else {
+      main.appendChild(strip);
+    }
+  }
+
+  function bootProUx() {
+    injectProInvestorCss();
+    mountHomeSignalBrief();
+    enhanceCharts();
+    mountScenarioCompare();
+    mountRoutineStrip();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootProUx);
+  } else {
+    bootProUx();
+  }
+  window.addEventListener('load', function () {
+    setTimeout(bootProUx, 250);
+  });
+})();
+
+/* === IB_HOME_4TIER_SIGNBOARD_261224 (4단 메인 간판 개편: 1단 3대게이지+상태배너 → 2단 200MA 6구간·120MA·슈퍼트렌드 오버레이 → 3단 4전략 5년 실측 킬러차트 → 4단 내 돈 대입 미니 시뮬레이터) === */
+(function () {
+  if (window.__IB_HOME_4TIER_SIGNBOARD_261224) return;
+  window.__IB_HOME_4TIER_SIGNBOARD_261224 = true;
+
+  var pathname = (window.location && window.location.pathname) ? window.location.pathname.toLowerCase() : '/';
+  if (pathname !== '/' && pathname !== '/index.html') return;
+
+  var STATE = {
+    idx: 'ndx', // NDX default per directive (S&P500 toggle supported)
+    range: 252,
+    selectedBucket: null,
+    ov: { zone: true, markers: true, ma200: true, ma120: false, supertrend: true, temp: true, fg: false, dd: false },
+    data: null,
+    extStrat: null,
+    computed: null,
+    mounted: false
+  };
+
+  var BUCKETS = [
+    { id: 'b0', label: '-20%↓', min: -999, max: -20 },
+    { id: 'b1', label: '-20~-10%', min: -20, max: -10 },
+    { id: 'b2', label: '-10~0%', min: -10, max: 0 },
+    { id: 'b3', label: '0~+10%', min: 0, max: 10 },
+    { id: 'b4', label: '+10~+20%', min: 10, max: 20 },
+    { id: 'b5', label: '+20%↑', min: 20, max: 999 }
+  ];
+
+  function bucketOf(d200) {
+    if (d200 == null || !isFinite(d200)) return null;
+    for (var i = 0; i < BUCKETS.length; i++) {
+      var b = BUCKETS[i];
+      if (i === 0 && d200 < b.max) return b.id;
+      if (i === BUCKETS.length - 1 && d200 >= b.min) return b.id;
+      if (d200 >= b.min && d200 < b.max) return b.id;
+    }
+    return 'b2';
+  }
+
+  function inject4TierCss() {
+    if (document.getElementById('ibHome4TierCss261224')) return;
+    var st = document.createElement('style');
+    st.id = 'ibHome4TierCss261224';
+    st.textContent = [
+      '#ibHomeSignalBrief{display:none!important}',
+      /* Tier 1 Top Status Banner */
+      '.ib-t1-bar{margin:10px 0 10px;padding:10px 14px;border-radius:14px;background:linear-gradient(135deg,#131d2c 0%,#162336 100%);border:1px solid #334863;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-variant-numeric:tabular-nums}',
+      'html.light .ib-t1-bar{background:#fff;border-color:#cbd5e1;color:#0f172a}',
+      '.ib-t1-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;flex:1 1 260px}',
+      '.ib-t1-seg{display:inline-flex;background:rgba(15,23,42,.7);border:1px solid #334863;border-radius:9px;padding:2px;gap:2px;flex-shrink:0}',
+      'html.light .ib-t1-seg{background:#f1f5f9;border-color:#cbd5e1}',
+      '.ib-t1-seg button{border:0;background:transparent;color:#94a3b8;font-size:11.5px;font-weight:800;padding:5px 10px;border-radius:7px;cursor:pointer;white-space:nowrap;font-family:inherit}',
+      '.ib-t1-seg button.on{background:#10b981;color:#04130d}',
+      'html.light .ib-t1-seg button{color:#475569}',
+      'html.light .ib-t1-seg button.on{background:#059669;color:#fff}',
+      '.ib-t1-msg{font-size:12.5px;font-weight:700;color:#e2e8f0;line-height:1.45;word-break:keep-all}',
+      'html.light .ib-t1-msg{color:#1e293b}',
+      '.ib-t1-msg b{color:#34d399}',
+      'html.light .ib-t1-msg b{color:#047857}',
+      '.ib-t1-tag{display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;font-size:11px;font-weight:800;background:rgba(56,189,248,.16);color:#7dd3fc;border:1px solid rgba(56,189,248,.32);margin-right:4px}',
+      'html.light .ib-t1-tag{background:#e0f2fe;color:#0369a1;border-color:#bae6fd}',
+
+      /* Tier 2: 200MA 6-Bucket Selector & Probability Strip */
+      '.ib-d6-wrap{margin:10px 0 8px;padding:10px 12px;border-radius:12px;background:rgba(15,23,42,.55);border:1px solid rgba(148,163,184,.2)}',
+      'html.light .ib-d6-wrap{background:#f8fafc;border-color:#cbd5e1}',
+      '.ib-d6-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:7px}',
+      '.ib-d6-ttl{font-size:12px;font-weight:800;color:#cbd5e1}',
+      'html.light .ib-d6-ttl{color:#334155}',
+      '.ib-d6-chips{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}',
+      '.ib-d6-chips::-webkit-scrollbar{display:none}',
+      '.ib-d6-chip{flex:0 0 auto;border:1px solid #334863;background:#161d26;color:#cbd5e1;border-radius:999px;padding:5px 10px;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;font-family:inherit;display:inline-flex;align-items:center;gap:4px}',
+      '.ib-d6-chip.on{background:rgba(56,189,248,.2);border-color:#38bdf8;color:#e0f2fe}',
+      '.ib-d6-chip.cur::before{content:"";width:6px;height:6px;border-radius:50%;background:#34d399;display:inline-block}',
+      'html.light .ib-d6-chip{background:#fff;border-color:#cbd5e1;color:#334155}',
+      'html.light .ib-d6-chip.on{background:#0284c7;border-color:#0284c7;color:#fff}',
+      '.ib-d6-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px;font-variant-numeric:tabular-nums}',
+      '.ib-d6-cell{padding:7px 9px;border-radius:9px;background:rgba(30,41,59,.65);border:1px solid rgba(148,163,184,.16)}',
+      'html.light .ib-d6-cell{background:#fff;border-color:#e2e8f0}',
+      '.ib-d6-k{font-size:10.5px;color:#94a3b8;font-weight:700}',
+      '.ib-d6-v{font-size:13.5px;font-weight:800;color:#f8fafc;margin-top:2px}',
+      'html.light .ib-d6-v{color:#0f172a}',
+      '.ib-d6-s{font-size:10.5px;color:#94a3b8;margin-top:1px}',
+
+      /* Tier 3: Killer 4-Strategy Backtest Card */
+      '.ib-t3-card,.ib-t4-card{margin:14px 0;padding:16px;border-radius:18px;background:#161d26;border:1px solid #334863;color:#f1f5f9;font-variant-numeric:tabular-nums}',
+      'html.light .ib-t3-card,html.light .ib-t4-card{background:#fff;border-color:#cbd5e1;color:#0f172a}',
+      '.ib-t3-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}',
+      '.ib-t3-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;background:rgba(16,185,129,.16);color:#34d399;border:1px solid rgba(52,211,153,.35);margin-bottom:5px}',
+      'html.light .ib-t3-badge{background:#ecfdf5;color:#047857;border-color:#a7f3d0}',
+      '.ib-t3-title{margin:0;font-size:clamp(16px,2.4vw,19px);font-weight:800;letter-spacing:-0.02em;line-height:1.35}',
+      '.ib-t3-sub{margin:3px 0 0;font-size:12.5px;color:#94a3b8}',
+      '.ib-t3-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}',
+      '.ib-t3-kpi{padding:10px 11px;border-radius:12px;background:#1e2733;border:1px solid #2f3c4e;border-top:3px solid #64748b}',
+      'html.light .ib-t3-kpi{background:#f8fafc;border-color:#e2e8f0}',
+      '.ib-t3-kpi.best{border-top-color:#10b981;background:linear-gradient(180deg,rgba(16,185,129,.10),#1e2733)}',
+      'html.light .ib-t3-kpi.best{background:linear-gradient(180deg,#ecfdf5,#f8fafc)}',
+      '.ib-t3-kpi.def{border-top-color:#38bdf8}',
+      '.ib-t3-kpi.ma{border-top-color:#f59e0b}',
+      '.ib-t3-k-nm{font-size:11.5px;font-weight:800;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+      'html.light .ib-t3-k-nm{color:#334155}',
+      '.ib-t3-k-ret{font-size:18px;font-weight:900;margin-top:3px;line-height:1.15}',
+      '.ib-t3-k-sub{font-size:11px;color:#94a3b8;margin-top:3px}',
+      '#ibKillerEquityChart{width:100%;height:320px}',
+      '.ib-one-assume{margin:8px 0 0;font-size:11.5px;color:#94a3b8;line-height:1.45}',
+      '.ib-calc-det{margin-top:6px;border-radius:10px;background:rgba(15,23,42,.45);border:1px solid rgba(148,163,184,.18);padding:7px 10px;font-size:11.5px;color:#94a3b8}',
+      'html.light .ib-calc-det{background:#f8fafc;border-color:#e2e8f0;color:#475569}',
+      '.ib-calc-det summary{cursor:pointer;font-weight:700;color:#cbd5e1;list-style:none}',
+      'html.light .ib-calc-det summary{color:#334155}',
+      '.ib-calc-det p{margin:6px 0 0;line-height:1.6}',
+
+      /* Tier 4: Inline Mini Simulator */
+      '.ib-t4-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}',
+      '.ib-t4-field label{display:block;font-size:11.5px;font-weight:700;color:#94a3b8;margin-bottom:4px}',
+      '.ib-t4-field input{width:100%;min-height:42px;padding:8px 11px;border-radius:10px;border:1px solid #44556C;background:#1e2733;color:#f8fafc;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}',
+      'html.light .ib-t4-field input{background:#f8fafc;border-color:#cbd5e1;color:#0f172a}',
+      '.ib-t4-presets{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}',
+      '.ib-t4-preset{border:1px solid #334863;background:#1e2733;color:#cbd5e1;border-radius:999px;padding:5px 10px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit}',
+      '.ib-t4-preset:hover,.ib-t4-preset.on{border-color:#34d399;color:#34d399;background:rgba(16,185,129,.14)}',
+      'html.light .ib-t4-preset{background:#f1f5f9;border-color:#cbd5e1;color:#334155}',
+      '.ib-t4-res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}',
+      '.ib-t4-box{padding:11px 12px;border-radius:12px;background:#1e2733;border:1px solid #2f3c4e}',
+      'html.light .ib-t4-box{background:#f8fafc;border-color:#e2e8f0}',
+      '.ib-t4-box.win{border-color:#10b981;background:linear-gradient(135deg,rgba(16,185,129,.12),#1e2733)}',
+      'html.light .ib-t4-box.win{background:#ecfdf5;border-color:#10b981}',
+      '.ib-t4-bk{font-size:11px;font-weight:700;color:#94a3b8}',
+      '.ib-t4-bv{font-size:18px;font-weight:900;margin-top:3px;color:#f8fafc}',
+      'html.light .ib-t4-bv{color:#0f172a}',
+      '.ib-t4-bs{font-size:11px;color:#94a3b8;margin-top:3px}',
+      '.ib-t4-ctas{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}',
+      '.ib-t4-cta{flex:1 1 180px;min-height:42px;padding:9px 14px;border-radius:10px;text-decoration:none!important;font-size:13px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#10b981;color:#04130d!important}',
+      '.ib-t4-cta.sec{background:#1e2733;color:#f1f5f9!important;border:1px solid #44556C}',
+      'html.light .ib-t4-cta.sec{background:#f1f5f9;color:#0f172a!important;border-color:#cbd5e1}',
+
+      /* Mobile 360px flow */
+      '@media(max-width:768px){',
+        '.ib-t1-bar{padding:9px 11px;gap:7px}',
+        '.ib-t1-msg{font-size:11.5px}',
+        '.ib-d6-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}',
+        '.ib-d6-cell{padding:6px 6px}',
+        '.ib-d6-v{font-size:12px}',
+        '.ib-t3-card,.ib-t4-card{padding:12px 11px;border-radius:14px}',
+        '.ib-t3-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}',
+        '.ib-t3-k-ret{font-size:15.5px}',
+        '#ibKillerEquityChart{height:270px}',
+        '.ib-t4-res{grid-template-columns:1fr;gap:7px}',
+      '}'
+    ].join('\n');
+    document.head.appendChild(st);
+  }
+
+  function calcSMA(arr, n) {
+    var out = new Array(arr.length);
+    var sum = 0;
+    for (var i = 0; i < arr.length; i++) {
+      sum += arr[i];
+      if (i >= n) sum -= arr[i - n];
+      out[i] = i >= n - 1 ? Number((sum / n).toFixed(2)) : null;
+    }
+    return out;
+  }
+
+  /* Strictly 0-lookahead Pivot Point SuperTrend (prd=2, factor=3, atrPd=10) */
+  function calcPivotSuperTrend(series, prd, factor, atrPd) {
+    prd = prd || 2;
+    factor = factor || 3;
+    atrPd = atrPd || 10;
+    var n = series.length;
+    var tr = new Array(n);
+    var atr = new Array(n);
+    var trend = new Array(n);
+    var line = new Array(n);
+    var buyIdx = [];
+    var sellIdx = [];
+
+    for (var i = 0; i < n; i++) {
+      var h = Number(series[i].h != null ? series[i].h : series[i].c);
+      var l = Number(series[i].l != null ? series[i].l : series[i].c);
+      var pc = i > 0 ? Number(series[i - 1].c) : Number(series[i].c);
+      tr[i] = Math.max(h - l, Math.abs(h - pc), Math.abs(l - pc));
+      if (i < atrPd - 1) {
+        atr[i] = null;
+      } else if (i === atrPd - 1) {
+        var s = 0;
+        for (var k = 0; k < atrPd; k++) s += tr[k];
+        atr[i] = s / atrPd;
+      } else {
+        atr[i] = (atr[i - 1] * (atrPd - 1) + tr[i]) / atrPd;
+      }
+    }
+
+    var center = null;
+    var tUp = null;
+    var tDn = null;
+    var curTrend = 1;
+
+    for (var t = 0; t < n; t++) {
+      // Confirm pivot at bar (t - prd) using ONLY bars [t - 2*prd .. t] (zero lookahead!)
+      if (t >= 2 * prd) {
+        var pIdx = t - prd;
+        var pH = Number(series[pIdx].h != null ? series[pIdx].h : series[pIdx].c);
+        var pL = Number(series[pIdx].l != null ? series[pIdx].l : series[pIdx].c);
+        var isPH = true, isPL = true;
+        for (var j = t - 2 * prd; j <= t; j++) {
+          if (j === pIdx) continue;
+          var jh = Number(series[j].h != null ? series[j].h : series[j].c);
+          var jl = Number(series[j].l != null ? series[j].l : series[j].c);
+          if (jh > pH) isPH = false;
+          if (jl < pL) isPL = false;
+        }
+        var lastpp = isPH ? pH : (isPL ? pL : null);
+        if (lastpp != null) {
+          center = center == null ? lastpp : (center * 2 + lastpp) / 3;
+        }
+      }
+
+      if (center == null || atr[t] == null) {
+        trend[t] = 1;
+        line[t] = null;
+        continue;
+      }
+
+      var up = center - factor * atr[t];
+      var dn = center + factor * atr[t];
+      var prevC = t > 0 ? Number(series[t - 1].c) : Number(series[t].c);
+      var c = Number(series[t].c);
+
+      var prevTUp = tUp != null ? tUp : up;
+      var prevTDn = tDn != null ? tDn : dn;
+      tUp = prevC > prevTUp ? Math.max(up, prevTUp) : up;
+      tDn = prevC < prevTDn ? Math.min(dn, prevTDn) : dn;
+
+      var prevTrend = curTrend;
+      if (c > prevTDn) curTrend = 1;
+      else if (c < prevTUp) curTrend = -1;
+
+      trend[t] = curTrend;
+      line[t] = Number((curTrend === 1 ? tUp : tDn).toFixed(2));
+      if (t > 20) {
+        if (curTrend === 1 && prevTrend === -1) buyIdx.push(t);
+        else if (curTrend === -1 && prevTrend === 1) sellIdx.push(t);
+      }
+    }
+    return { trend: trend, line: line, buyIdx: buyIdx, sellIdx: sellIdx };
+  }
+
+  /* Strictly 0-lookahead expanding composite temperature (0~100) */
+  function calcExpandingTemp(ndxAll) {
+    var n = ndxAll.length;
+    var out = new Array(n);
+    var keys = [
+      { k: 'rsi', inv: false },
+      { k: 'd200', inv: false },
+      { k: 'fg', inv: false },
+      { k: 'vix', inv: true },
+      { k: 'pcr', inv: true }
+    ];
+    var hist = { rsi: [], d200: [], fg: [], vix: [], pcr: [] };
+
+    for (var i = 0; i < n; i++) {
+      var r = ndxAll[i];
+      var sum = 0, cnt = 0;
+      for (var m = 0; m < keys.length; m++) {
+        var ko = keys[m];
+        var v = r[ko.k];
+        if (v != null && isFinite(Number(v))) {
+          var nv = Number(v);
+          hist[ko.k].push(nv);
+          var arr = hist[ko.k];
+          var le = 0;
+          for (var j = 0; j < arr.length; j++) {
+            if (arr[j] <= nv) le++;
+          }
+          var pct = (le / arr.length) * 100;
+          sum += ko.inv ? (100 - pct) : pct;
+          cnt++;
+        }
+      }
+      out[i] = cnt > 0 ? Number((sum / cnt).toFixed(1)) : 50;
+    }
+    return out;
+  }
+
+  function calcBucketStats(series) {
+    var n = series.length;
+    var closes = series.map(function (r) { return Number(r.c); });
+    var ma200 = calcSMA(closes, 200);
+    var map = {};
+    BUCKETS.forEach(function (b) { map[b.id] = { r3: [], r6: [], r12: [], count: 0 }; });
+
+    for (var i = 0; i < n; i++) {
+      var m2 = series[i].m200 != null ? Number(series[i].m200) : ma200[i];
+      var d2 = series[i].d200 != null ? Number(series[i].d200) : (m2 ? ((closes[i] / m2 - 1) * 100) : null);
+      if (d2 == null || !isFinite(d2)) continue;
+      var bid = bucketOf(d2);
+      if (!bid || !map[bid]) continue;
+      map[bid].count++;
+      if (i + 63 < n) map[bid].r3.push((closes[i + 63] / closes[i] - 1) * 100);
+      if (i + 126 < n) map[bid].r6.push((closes[i + 126] / closes[i] - 1) * 100);
+      if (i + 252 < n) map[bid].r12.push((closes[i + 252] / closes[i] - 1) * 100);
+    }
+
+    function summarize(arr) {
+      if (!arr.length) return { n: 0, win: null, avg: null, med: null };
+      var sorted = arr.slice().sort(function (a, b) { return a - b; });
+      var wins = 0, sum = 0;
+      for (var i = 0; i < arr.length; i++) {
+        if (arr[i] > 0) wins++;
+        sum += arr[i];
+      }
+      var mid = Math.floor(sorted.length / 2);
+      var med = sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+      return {
+        n: arr.length,
+        win: Number(((wins / arr.length) * 100).toFixed(1)),
+        avg: Number((sum / arr.length).toFixed(1)),
+        med: Number(med.toFixed(1))
+      };
+    }
+
+    var res = {};
+    BUCKETS.forEach(function (b) {
+      res[b.id] = {
+        id: b.id,
+        label: b.label,
+        totalDays: map[b.id].count,
+        h3: summarize(map[b.id].r3),
+        h6: summarize(map[b.id].r6),
+        h12: summarize(map[b.id].r12)
+      };
+    });
+    return res;
+  }
+
+  /* Strictly 0-lookahead 4-Strategy 5-Year Backtest on NDX */
+  function run4StrategyBacktest(ndxSeries, initMan, monthlyMan) {
+    var n = ndxSeries.length;
+    var closes = ndxSeries.map(function (r) { return Number(r.c); });
+    var ma200Calc = calcSMA(closes, 200);
+    var temps = calcExpandingTemp(ndxSeries);
+    var st = calcPivotSuperTrend(ndxSeries, 2, 3, 10);
+    var dailyCash = 0.03 / 252;
+
+    var init = Math.max(0, Number(initMan) || 0);
+    var mon = Math.max(0, Number(monthlyMan) || 0);
+
+    var strats = {
+      bh: { name: '존버 (Buy & Hold)', color: '#94a3b8', val: init, peak: init, mdd: 0, curve: [] },
+      ma200: { name: '200일선 단독', color: '#f59e0b', val: init, peak: init, mdd: 0, curve: [] },
+      gauge: { name: '게이지 + 200일선 조합', color: '#10b981', val: init, peak: init, mdd: 0, curve: [] },
+      stdef: { name: '슈퍼트렌드 + 200일선 방어형', color: '#38bdf8', val: init, peak: init, mdd: 0, curve: [] }
+    };
+
+    var dates = [];
+    var totalPrincipal = init;
+    var prevYm = n > 0 ? String(ndxSeries[0].d || '').slice(0, 7) : '';
+
+    for (var i = 0; i < n; i++) {
+      var d = String(ndxSeries[i].d || '');
+      dates.push(d);
+      var ym = d.slice(0, 7);
+      var addCash = 0;
+      if (i > 0 && mon > 0 && ym && ym !== prevYm) {
+        addCash = mon;
+        totalPrincipal += mon;
+        prevYm = ym;
+      }
+
+      if (i === 0) {
+        ['bh', 'ma200', 'gauge', 'stdef'].forEach(function (k) {
+          strats[k].curve.push(Math.round(strats[k].val));
+        });
+        continue;
+      }
+
+      var ret = (closes[i] / closes[i - 1]) - 1;
+      var prevRow = ndxSeries[i - 1];
+      var prevM2 = prevRow.m200 != null ? Number(prevRow.m200) : ma200Calc[i - 1];
+      var above200 = prevM2 != null ? (closes[i - 1] >= prevM2) : true;
+      var prevTemp = temps[i - 1] != null ? temps[i - 1] : 50;
+      var prevStUp = st.trend[i - 1] === 1;
+
+      var wBh = 1.0;
+      var wMa = above200 ? 1.0 : 0.0;
+      var wGauge = above200 ? (prevTemp > 80 ? 0.70 : 1.00) : (prevTemp < 25 ? 1.00 : 0.35);
+      var wSt = (above200 && prevStUp) ? 1.0 : 0.0;
+
+      var weights = { bh: wBh, ma200: wMa, gauge: wGauge, stdef: wSt };
+      ['bh', 'ma200', 'gauge', 'stdef'].forEach(function (k) {
+        var s = strats[k];
+        var w = weights[k];
+        var dayR = w * ret + (1 - w) * dailyCash;
+        s.val = (s.val + addCash) * (1 + dayR);
+        if (s.val > s.peak) s.peak = s.val;
+        if (s.peak > 0) {
+          var dd = ((s.val / s.peak) - 1) * 100;
+          if (dd < s.mdd) s.mdd = dd;
+        }
+        s.curve.push(Math.round(s.val));
+      });
+    }
+
+    ['bh', 'ma200', 'gauge', 'stdef'].forEach(function (k) {
+      var s = strats[k];
+      s.finalVal = Math.round(s.val);
+      s.retPct = totalPrincipal > 0 ? Number((((s.val / totalPrincipal) - 1) * 100).toFixed(1)) : 0;
+      s.mddPct = Number(s.mdd.toFixed(1));
+    });
+
+    return { dates: dates, principal: totalPrincipal, strats: strats, st: st, temps: temps };
+  }
+
+  function getActiveSeries(D, idx) {
+    if (!D) return [];
+    if (idx === 'spx' && Array.isArray(D.spx_series) && D.spx_series.length >= 20) return D.spx_series;
+    return Array.isArray(D.series) ? D.series : [];
+  }
+
+  function fmtPct(v) {
+    if (v == null || !isFinite(v)) return '-';
+    return (v >= 0 ? '+' : '') + Number(v).toFixed(1) + '%';
+  }
+  function fmtMan(v) {
+    if (v == null || !isFinite(v)) return '-';
+    return Math.round(v).toLocaleString('ko-KR') + '만 원';
+  }
+
+  function renderTier1Banner() {
+    var bar = document.getElementById('ibTier1StatusBar');
+    if (!bar || !STATE.data) return;
+    var D = STATE.data;
+    var series = getActiveSeries(D, STATE.idx);
+    if (!series.length) return;
+
+    var stats = calcBucketStats(series);
+    var last = series[series.length - 1];
+    var closes = series.map(function (r) { return Number(r.c); });
+    var ma200All = calcSMA(closes, 200);
+    var lastM2 = last.m200 != null ? Number(last.m200) : ma200All[ma200All.length - 1];
+    var curD200 = last.d200 != null ? Number(last.d200) : (lastM2 ? Number((((last.c / lastM2) - 1) * 100).toFixed(2)) : 0);
+    var curBid = bucketOf(curD200);
+    var bInfo = stats[curBid] || stats.b2;
+    var idxName = STATE.idx === 'spx' ? 'S&P 500' : '나스닥100';
+
+    var h6Win = bInfo && bInfo.h6.win != null ? (bInfo.h6.win.toFixed(0) + '%') : '-';
+    var h6Avg = bInfo && bInfo.h6.avg != null ? fmtPct(bInfo.h6.avg) : '-';
+    var h12Win = bInfo && bInfo.h12.win != null ? (bInfo.h12.win.toFixed(0) + '%') : '-';
+    var h12Avg = bInfo && bInfo.h12.avg != null ? fmtPct(bInfo.h12.avg) : '-';
+
+    var msgEl = document.getElementById('ibT1Msg');
+    if (msgEl) {
+      msgEl.innerHTML =
+        '<span class="ib-t1-tag">' + idxName + ' ' + (bInfo ? bInfo.label : '') + '</span>' +
+        '200일선 ' + fmtPct(curD200) + ' · 과거 6M 승률 <b>' + h6Win + '</b>(평균 ' + h6Avg + ') · 12M 승률 <b>' + h12Win + '</b>(평균 ' + h12Avg + ')';
+    }
+    bar.querySelectorAll('.ib-t1-seg button').forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-t1idx') === STATE.idx);
+    });
+  }
+
+  function renderTier2OverlayUpgraded() {
+    var el = document.getElementById('v10SignalOverlayChart');
+    if (!el || typeof echarts === 'undefined' || !STATE.data) return;
+    var D = STATE.data;
+    var base = getActiveSeries(D, STATE.idx);
+    if (!base.length) return;
+
+    // Sync #sigIdx buttons
+    document.querySelectorAll('#sigIdx button').forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-sidx') === STATE.idx);
+    });
+
+    var ndxAll = Array.isArray(D.series) ? D.series : [];
+    var tempsAll = calcExpandingTemp(ndxAll);
+    var macroByDate = new Map();
+    for (var i = 0; i < ndxAll.length; i++) {
+      macroByDate.set(ndxAll[i].d, {
+        fg: ndxAll[i].fg != null ? Number(ndxAll[i].fg) : null,
+        temp: tempsAll[i]
+      });
+    }
+
+    var closesAll = base.map(function (r) { return Number(r.c); });
+    var highsAll = base.map(function (r) { return Number(r.h != null ? r.h : r.c); });
+    var ma120All = base.map(function (r, idx) { return r.m120 != null ? Number(r.m120) : null; });
+    var ma120Calc = calcSMA(closesAll, 120);
+    var ma200Calc = calcSMA(closesAll, 200);
+    for (var k = 0; k < base.length; k++) {
+      if (ma120All[k] == null) ma120All[k] = ma120Calc[k];
+    }
+    var ma200All = base.map(function (r, idx) { return r.m200 != null ? Number(r.m200) : ma200Calc[idx]; });
+    var d200All = base.map(function (r, idx) {
+      if (r.d200 != null && isFinite(Number(r.d200))) return Number(r.d200);
+      return ma200All[idx] ? Number((((closesAll[idx] / ma200All[idx]) - 1) * 100).toFixed(2)) : null;
+    });
+
+    var dd2yAll = base.map(function (r, idx) {
+      if (r.dd != null && isFinite(Number(r.dd))) return Number(Number(r.dd).toFixed(2));
+      var stI = Math.max(0, idx - 503);
+      var pk = 0;
+      for (var j = stI; j <= idx; j++) if (highsAll[j] > pk) pk = highsAll[j];
+      return pk > 0 ? Number((((closesAll[idx] / pk) - 1) * 100).toFixed(2)) : 0;
+    });
+
+    var stObj = calcPivotSuperTrend(base, 2, 3, 10);
+
+    // 200MA 6-bucket stats & current bucket default
+    var bucketStats = calcBucketStats(base);
+    var curD200 = d200All[d200All.length - 1];
+    var curBid = bucketOf(curD200) || 'b2';
+    if (!STATE.selectedBucket) STATE.selectedBucket = curBid;
+
+    // Render 6-bucket chips & probability stats
+    var chipBox = document.getElementById('ibDisp6Chips');
+    if (chipBox) {
+      chipBox.innerHTML = BUCKETS.map(function (b) {
+        var stB = bucketStats[b.id];
+        var cls = 'ib-d6-chip' + (STATE.selectedBucket === b.id ? ' on' : '') + (curBid === b.id ? ' cur' : '');
+        return '<button type="button" class="' + cls + '" data-bid="' + b.id + '">' + b.label + ' <span style="opacity:.65;font-size:10px">(' + (stB ? stB.totalDays : 0) + '일)</span></button>';
+      }).join('');
+      chipBox.querySelectorAll('button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          STATE.selectedBucket = btn.getAttribute('data-bid');
+          renderTier2OverlayUpgraded();
+        });
+      });
+    }
+
+    var statBox = document.getElementById('ibDisp6Stats');
+    var selStat = bucketStats[STATE.selectedBucket] || bucketStats[curBid];
+    if (statBox && selStat) {
+      var cols = [
+        { lbl: '3개월 후 (' + selStat.h3.n + '일)', o: selStat.h3 },
+        { lbl: '6개월 후 (' + selStat.h6.n + '일)', o: selStat.h6 },
+        { lbl: '12개월 후 (' + selStat.h12.n + '일)', o: selStat.h12 }
+      ];
+      statBox.innerHTML = cols.map(function (c) {
+        var winTxt = c.o.win != null ? ('승률 ' + c.o.win.toFixed(1) + '%') : '표본 없음';
+        var avgTxt = c.o.avg != null ? ('평균 ' + fmtPct(c.o.avg) + ' · 중앙 ' + fmtPct(c.o.med)) : '-';
+        var col = c.o.avg != null ? (c.o.avg >= 0 ? '#34d399' : '#fb7185') : '#94a3b8';
+        return '<div class="ib-d6-cell"><div class="ib-d6-k">' + c.lbl + '</div><div class="ib-d6-v" style="color:' + col + '">' + winTxt + '</div><div class="ib-d6-s">' + avgTxt + '</div></div>';
+      }).join('');
+    }
+
+    // Slice to selected range
+    var total = base.length;
+    var startIdx = Math.max(0, total - STATE.range);
+    var slice = base.slice(startIdx);
+    var dates = slice.map(function (r) { return r.d; });
+    var prices = closesAll.slice(startIdx);
+    var ma120 = ma120All.slice(startIdx);
+    var ma200 = ma200All.slice(startIdx);
+    var d200 = d200All.slice(startIdx);
+    var dd2y = dd2yAll.slice(startIdx);
+    var fgs = slice.map(function (r) { var m = macroByDate.get(r.d); return m ? m.fg : null; });
+    var temps = slice.map(function (r) { var m = macroByDate.get(r.d); return m ? m.temp : null; });
+
+    var stUpLine = [], stDnLine = [], stBuyPts = [], stSellPts = [];
+    for (var si = 0; si < slice.length; si++) {
+      var gIdx = startIdx + si;
+      var tr = stObj.trend[gIdx];
+      var lv = stObj.line[gIdx];
+      stUpLine.push(tr === 1 ? lv : null);
+      stDnLine.push(tr === -1 ? lv : null);
+      if (stObj.buyIdx.indexOf(gIdx) !== -1) stBuyPts.push({ value: [dates[si], prices[si]] });
+      if (stObj.sellIdx.indexOf(gIdx) !== -1) stSellPts.push({ value: [dates[si], prices[si]] });
+    }
+
+    // Update top verdict pills in #v10SignalCard
+    var lastIdx = slice.length - 1;
+    var curPrice = prices[lastIdx];
+    var curFg = (D.latest && D.latest.fg != null) ? Number(D.latest.fg) : fgs[lastIdx];
+    var curDd = dd2y[lastIdx];
+    var curTemp = (D.temperature && D.temperature.score != null) ? Number(D.temperature.score) : temps[lastIdx];
+    var idxTitle = STATE.idx === 'spx' ? 'S&P 500' : '나스닥100';
+
+    var mp = document.getElementById('sigMetricPills');
+    if (mp) {
+      mp.innerHTML =
+        '<span class="v10-sig-pill">' + idxTitle + ' <b>' + (curPrice != null ? curPrice.toLocaleString('en-US', { maximumFractionDigits: 2 }) : '-') + '</b></span>' +
+        '<span class="v10-sig-pill">200일선 <b>' + fmtPct(curD200) + '</b></span>' +
+        '<span class="v10-sig-pill">공탐 <b>' + (curFg != null ? curFg.toFixed(1) : '-') + '</b></span>' +
+        '<span class="v10-sig-pill">2년 낙폭 <b>' + (curDd != null ? curDd.toFixed(1) + '%' : '-') + '</b></span>' +
+        '<span class="v10-sig-pill">종합온도 <b style="color:#a78bfa">' + (curTemp != null ? curTemp.toFixed(1) + '°C' : '-') + '</b></span>';
+    }
+
+    // Build markArea: F&G zones + selected 200MA disparity bucket highlight
+    var zoneAreas = [];
+    if (STATE.ov.zone) {
+      var curType = null, segStart = 0;
+      for (var zi = 0; zi < slice.length; zi++) {
+        var fv = fgs[zi];
+        var t = (fv != null && fv <= 25) ? 'fear' : ((fv != null && fv >= 75) ? 'greed' : null);
+        if (t !== curType) {
+          if (curType) zoneAreas.push([{ xAxis: dates[segStart], itemStyle: { color: curType === 'fear' ? 'rgba(16,185,129,0.11)' : 'rgba(244,63,94,0.09)' } }, { xAxis: dates[zi - 1] }]);
+          curType = t; segStart = zi;
+        }
+      }
+      if (curType) zoneAreas.push([{ xAxis: dates[segStart], itemStyle: { color: curType === 'fear' ? 'rgba(16,185,129,0.11)' : 'rgba(244,63,94,0.09)' } }, { xAxis: dates[slice.length - 1] }]);
+    }
+
+    // Add selected 200MA disparity bucket vertical band
+    if (STATE.selectedBucket) {
+      var inB = false, bStart = 0;
+      for (var bi = 0; bi < slice.length; bi++) {
+        var matchB = bucketOf(d200[bi]) === STATE.selectedBucket;
+        if (matchB && !inB) { inB = true; bStart = bi; }
+        else if (!matchB && inB) {
+          zoneAreas.push([{ xAxis: dates[bStart], itemStyle: { color: 'rgba(56,189,248,0.12)' } }, { xAxis: dates[bi - 1] }]);
+          inB = false;
+        }
+      }
+      if (inB) zoneAreas.push([{ xAxis: dates[bStart], itemStyle: { color: 'rgba(56,189,248,0.12)' } }, { xAxis: dates[slice.length - 1] }]);
+    }
+
+    // Low/Overheat dots
+    var isMobSig = window.innerWidth <= 768;
+    var minGap = isMobSig ? Math.max(26, Math.round(slice.length / 8)) : Math.max(18, Math.round(slice.length / 12));
+    var buyPts = [], hotPts = [];
+    if (STATE.ov.markers) {
+      var lastB = -999, lastH = -999;
+      for (var mi = 0; mi < slice.length; mi++) {
+        if (fgs[mi] != null && (fgs[mi] <= 25 || (fgs[mi] <= 33 && dd2y[mi] <= -10)) && (mi - lastB) >= minGap) {
+          buyPts.push({ value: [dates[mi], prices[mi]] }); lastB = mi;
+        } else if (fgs[mi] != null && fgs[mi] >= 75 && (temps[mi] == null || temps[mi] >= 68) && (mi - lastH) >= minGap) {
+          hotPts.push({ value: [dates[mi], prices[mi]] }); lastH = mi;
+        }
+      }
+    }
+
+    var isLight = document.documentElement.classList.contains('light');
+    var txtColor = isLight ? '#475569' : '#94a3b8';
+    var gridColor = isLight ? 'rgba(15,23,42,0.08)' : 'rgba(148,163,184,0.12)';
+    var ins = echarts.getInstanceByDom(el) || echarts.init(el);
+
+    var seriesList = [{
+      name: idxTitle, type: 'line', xAxisIndex: 0, yAxisIndex: 0, data: prices, showSymbol: false, smooth: 0.12,
+      lineStyle: { width: 2.2, color: isLight ? '#0284c7' : '#38bdf8' },
+      areaStyle: { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: 'rgba(56,189,248,0.16)' }, { offset: 1, color: 'rgba(56,189,248,0.01)' }]) },
+      markArea: zoneAreas.length ? { silent: true, data: zoneAreas } : undefined,
+      z: 4
+    }];
+
+    if (STATE.ov.ma200) {
+      seriesList.push({ name: '200일선', type: 'line', xAxisIndex: 0, yAxisIndex: 0, data: ma200, showSymbol: false, lineStyle: { width: 1.6, type: 'dashed', color: '#f59e0b' }, z: 3 });
+    }
+    if (STATE.ov.ma120) {
+      seriesList.push({ name: '120일선', type: 'line', xAxisIndex: 0, yAxisIndex: 0, data: ma120, showSymbol: false, lineStyle: { width: 1.4, color: '#eab308' }, z: 3 });
+    }
+    if (STATE.ov.supertrend) {
+      seriesList.push({ name: '슈퍼트렌드 상승', type: 'line', xAxisIndex: 0, yAxisIndex: 0, data: stUpLine, showSymbol: false, connectNulls: false, lineStyle: { width: 1.8, color: '#10b981' }, z: 5 });
+      seriesList.push({ name: '슈퍼트렌드 하락', type: 'line', xAxisIndex: 0, yAxisIndex: 0, data: stDnLine, showSymbol: false, connectNulls: false, lineStyle: { width: 1.8, color: '#fb7185' }, z: 5 });
+      if (stBuyPts.length) {
+        seriesList.push({ name: 'ST Buy', type: 'scatter', xAxisIndex: 0, yAxisIndex: 0, data: stBuyPts, symbol: 'triangle', symbolSize: 9, itemStyle: { color: '#10b981', borderColor: '#ecfdf5', borderWidth: 1 }, z: 7 });
+      }
+      if (stSellPts.length) {
+        seriesList.push({ name: 'ST Sell', type: 'scatter', xAxisIndex: 0, yAxisIndex: 0, data: stSellPts, symbol: 'triangle', symbolRotate: 180, symbolSize: 9, itemStyle: { color: '#fb7185', borderColor: '#fff1f2', borderWidth: 1 }, z: 7 });
+      }
+    }
+    if (STATE.ov.markers && buyPts.length) {
+      seriesList.push({ name: '저점 시그널', type: 'scatter', xAxisIndex: 0, yAxisIndex: 0, data: buyPts, symbol: 'circle', symbolSize: 6, itemStyle: { color: '#10b981', borderColor: '#ecfdf5', borderWidth: 1 }, z: 6 });
+    }
+    if (STATE.ov.markers && hotPts.length) {
+      seriesList.push({ name: '과열 시그널', type: 'scatter', xAxisIndex: 0, yAxisIndex: 0, data: hotPts, symbol: 'diamond', symbolSize: 6, itemStyle: { color: '#f43f5e', borderColor: '#fff1f2', borderWidth: 1 }, z: 6 });
+    }
+
+    var hasSubScore = Boolean(STATE.ov.temp || STATE.ov.fg);
+    var hasSubAny = Boolean(hasSubScore || STATE.ov.dd);
+    if (STATE.ov.temp) {
+      seriesList.push({ name: '종합온도', type: 'line', xAxisIndex: 1, yAxisIndex: 1, data: temps, showSymbol: false, smooth: 0.2, lineStyle: { width: 1.8, color: '#a78bfa' }, z: 5 });
+    }
+    if (STATE.ov.fg) {
+      seriesList.push({ name: '공포탐욕', type: 'line', xAxisIndex: 1, yAxisIndex: 1, data: fgs, showSymbol: false, smooth: 0.2, lineStyle: { width: 1.5, color: '#38bdf8' }, z: 4 });
+    }
+    if (STATE.ov.dd) {
+      seriesList.push({ name: '2년 낙폭(%)', type: 'line', xAxisIndex: 1, yAxisIndex: 2, data: dd2y, showSymbol: false, lineStyle: { width: 1.4, color: '#f43f5e' }, areaStyle: { color: 'rgba(244,63,94,0.14)' }, z: 2 });
+    }
+
+    var gridLeft = isMobSig ? 44 : 54;
+    var gridRight = STATE.ov.dd ? (isMobSig ? 38 : 48) : (isMobSig ? 12 : 18);
+    ins.setOption({
+      animationDuration: 220,
+      axisPointer: { link: [{ xAxisIndex: 'all' }] },
+      tooltip: {
+        trigger: 'axis', confine: true,
+        backgroundColor: isLight ? 'rgba(255,255,255,0.96)' : 'rgba(15,23,42,0.96)',
+        borderColor: isLight ? '#cbd5e1' : '#334155',
+        textStyle: { color: isLight ? '#0f172a' : '#f1f5f9', fontSize: 12 },
+        formatter: function (params) {
+          if (!params || !params.length) return '';
+          var idx = params[0].dataIndex;
+          var gI = startIdx + idx;
+          var stLbl = stObj.trend[gI] === 1 ? '<b style="color:#34d399">상승(Buy)</b>' : '<b style="color:#fb7185">하락(Sell)</b>';
+          return '<div style="min-width:175px;line-height:1.6;">' +
+            '<div style="font-weight:800;margin-bottom:3px;border-bottom:1px solid rgba(148,163,184,.2);padding-bottom:2px">' + dates[idx] + '</div>' +
+            '<div>' + idxTitle + ': <b>' + (prices[idx] != null ? prices[idx].toLocaleString('en-US', { maximumFractionDigits: 2 }) : '-') + '</b> (200MA ' + fmtPct(d200[idx]) + ')</div>' +
+            '<div>120일선: <b>' + (ma120[idx] != null ? Math.round(ma120[idx]).toLocaleString('en-US') : '-') + '</b> · ST(2,3,10): ' + stLbl + '</div>' +
+            '<div>공탐: <b style="color:#38bdf8">' + (fgs[idx] != null ? fgs[idx].toFixed(1) : '-') + '</b> · 종합온도: <b style="color:#a78bfa">' + (temps[idx] != null ? temps[idx].toFixed(1) + '°C' : '-') + '</b> · 2년낙폭: <b style="color:#fb7185">' + (dd2y[idx] != null ? dd2y[idx].toFixed(1) + '%' : '-') + '</b></div>' +
+            '</div>';
+        }
+      },
+      grid: [
+        { left: gridLeft, right: gridRight, top: 12, height: hasSubAny ? '52%' : '82%' },
+        { left: gridLeft, right: gridRight, top: '69%', height: hasSubAny ? '23%' : '0%', show: false }
+      ],
+      xAxis: [
+        { type: 'category', data: dates, gridIndex: 0, boundaryGap: false, axisLine: { lineStyle: { color: gridColor } }, axisLabel: { show: !hasSubAny, color: txtColor, fontSize: 10 }, axisTick: { show: false } },
+        { type: 'category', data: dates, gridIndex: 1, boundaryGap: false, show: hasSubAny, axisLine: { lineStyle: { color: gridColor } }, axisLabel: { color: txtColor, fontSize: 10, hideOverlap: true } }
+      ],
+      yAxis: [
+        { type: 'value', gridIndex: 0, scale: true, splitNumber: isMobSig ? 4 : 5, splitLine: { lineStyle: { color: gridColor } }, axisLabel: { color: txtColor, fontSize: 10 } },
+        { type: 'value', gridIndex: 1, min: 0, max: 100, interval: 50, show: hasSubScore, splitLine: { lineStyle: { color: gridColor } }, axisLabel: { color: txtColor, fontSize: 10 } },
+        { type: 'value', gridIndex: 1, max: 0, min: function (v) { return Math.min(-15, Math.floor(v.min / 5) * 5); }, show: Boolean(STATE.ov.dd), splitLine: { show: !hasSubScore, lineStyle: { color: gridColor } }, axisLabel: { color: '#fb7185', fontSize: 10, formatter: '{value}%' } }
+      ],
+      series: seriesList
+    }, true);
+  }
+
+  function renderTier3KillerChart() {
+    var D = STATE.data;
+    if (!D || !Array.isArray(D.series) || !D.series.length) return;
+
+    // Auto-bind external JSON from !자동화 if present, otherwise compute immediately from D.series
+    var bt = run4StrategyBacktest(D.series, 1000, 0);
+    STATE.computed = bt;
+
+    var ext = STATE.extStrat || D.strategy_backtest || D.backtest_4strat || null;
+    var s = bt.strats;
+    if (ext && ext.strategies) {
+      // Optional auto-bind if extended JSON is deployed later
+      ['bh', 'ma200', 'gauge', 'stdef'].forEach(function (k) {
+        if (ext.strategies[k] && Array.isArray(ext.strategies[k].curve) && ext.strategies[k].curve.length === bt.dates.length) {
+          s[k].curve = ext.strategies[k].curve;
+          if (ext.strategies[k].retPct != null) s[k].retPct = Number(ext.strategies[k].retPct);
+          if (ext.strategies[k].mddPct != null) s[k].mddPct = Number(ext.strategies[k].mddPct);
+          if (ext.strategies[k].finalVal != null) s[k].finalVal = Number(ext.strategies[k].finalVal);
+        }
+      });
+    }
+
+    var kpiWrap = document.getElementById('ibT3Kpis');
+    if (kpiWrap) {
+      var order = [
+        { k: 'bh', cls: '' },
+        { k: 'ma200', cls: 'ma' },
+        { k: 'gauge', cls: 'best' },
+        { k: 'stdef', cls: 'def' }
+      ];
+      kpiWrap.innerHTML = order.map(function (item) {
+        var o = s[item.k];
+        var retCol = o.retPct >= 0 ? '#34d399' : '#fb7185';
+        return '<div class="ib-t3-kpi ' + item.cls + '">' +
+          '<div class="ib-t3-k-nm">' + o.name + '</div>' +
+          '<div class="ib-t3-k-ret" style="color:' + retCol + '">' + fmtPct(o.retPct) + '</div>' +
+          '<div class="ib-t3-k-sub">' + fmtMan(o.finalVal) + ' · MDD <b style="color:#fb7185">' + o.mddPct.toFixed(1) + '%</b></div>' +
+          '</div>';
+      }).join('');
+    }
+
+    var cEl = document.getElementById('ibKillerEquityChart');
+    if (!cEl || typeof echarts === 'undefined') return;
+    var isLight = document.documentElement.classList.contains('light');
+    var txtColor = isLight ? '#475569' : '#94a3b8';
+    var gridColor = isLight ? 'rgba(15,23,42,0.08)' : 'rgba(148,163,184,0.12)';
+    var ins = echarts.getInstanceByDom(cEl) || echarts.init(cEl);
+
+    ins.setOption({
+      animationDuration: 260,
+      tooltip: {
+        trigger: 'axis', confine: true,
+        backgroundColor: isLight ? 'rgba(255,255,255,0.96)' : 'rgba(15,23,42,0.96)',
+        borderColor: isLight ? '#cbd5e1' : '#334155',
+        textStyle: { color: isLight ? '#0f172a' : '#f1f5f9', fontSize: 12 },
+        formatter: function (params) {
+          if (!params || !params.length) return '';
+          var html = '<div style="font-weight:800;margin-bottom:4px">' + params[0].axisValue + ' (초기 1,000만 원)</div>';
+          params.forEach(function (p) {
+            var pct = ((Number(p.value) / 1000) - 1) * 100;
+            html += '<div style="display:flex;justify-content:space-between;gap:12px"><span>' + p.marker + p.seriesName + '</span><b>' + Math.round(p.value).toLocaleString('ko-KR') + '만 (' + fmtPct(pct) + ')</b></div>';
+          });
+          return html;
+        }
+      },
+      legend: { top: 0, left: 0, textStyle: { color: txtColor, fontSize: 11 }, itemWidth: 14, itemHeight: 8 },
+      grid: { left: 48, right: 14, top: 38, bottom: 24 },
+      xAxis: { type: 'category', data: bt.dates, boundaryGap: false, axisLabel: { color: txtColor, fontSize: 10, formatter: function (v) { return v ? v.slice(2, 7).replace('-', '.') : ''; } } },
+      yAxis: { type: 'value', scale: true, axisLabel: { color: txtColor, fontSize: 10, formatter: '{value}만' }, splitLine: { lineStyle: { color: gridColor } } },
+      series: [
+        { name: '게이지+200일선', type: 'line', data: s.gauge.curve, showSymbol: false, lineStyle: { width: 2.6, color: '#10b981' }, z: 5 },
+        { name: '존버(B&H)', type: 'line', data: s.bh.curve, showSymbol: false, lineStyle: { width: 1.8, type: 'dashed', color: '#94a3b8' }, z: 3 },
+        { name: '200일선 단독', type: 'line', data: s.ma200.curve, showSymbol: false, lineStyle: { width: 1.8, color: '#f59e0b' }, z: 4 },
+        { name: '슈퍼트렌드 방어형', type: 'line', data: s.stdef.curve, showSymbol: false, lineStyle: { width: 2.0, color: '#38bdf8' }, z: 4 }
+      ]
+    }, true);
+  }
+
+  function renderTier4MiniSim() {
+    var D = STATE.data;
+    if (!D || !Array.isArray(D.series) || !D.series.length) return;
+    var initInp = document.getElementById('ibT4Init');
+    var monInp = document.getElementById('ibT4Mon');
+    var outBox = document.getElementById('ibT4Res');
+    if (!initInp || !monInp || !outBox) return;
+
+    var initVal = Math.max(0, Number(initInp.value) || 0);
+    var monVal = Math.max(0, Number(monInp.value) || 0);
+    if (initVal === 0 && monVal === 0) {
+      outBox.innerHTML = '<div class="ib-t4-box" style="grid-column:1/-1">초기 투자금 또는 월 적립금을 1만 원 이상 입력해 주세요.</div>';
+      return;
+    }
+
+    var sim = run4StrategyBacktest(D.series, initVal, monVal);
+    var bh = sim.strats.bh;
+    var gg = sim.strats.gauge;
+    var diffMan = gg.finalVal - bh.finalVal;
+    var mddSaved = Math.abs(bh.mddPct) - Math.abs(gg.mddPct);
+
+    outBox.innerHTML =
+      '<div class="ib-t4-box">' +
+        '<div class="ib-t4-bk">존버 (Buy &amp; Hold) · 원금 ' + fmtMan(sim.principal) + '</div>' +
+        '<div class="ib-t4-bv">' + fmtMan(bh.finalVal) + '</div>' +
+        '<div class="ib-t4-bs">수익률 ' + fmtPct(bh.retPct) + ' · MDD <b style="color:#fb7185">' + bh.mddPct.toFixed(1) + '%</b></div>' +
+      '</div>' +
+      '<div class="ib-t4-box win">' +
+        '<div class="ib-t4-bk" style="color:#34d399">게이지 + 200일선 전략 (5년 실측)</div>' +
+        '<div class="ib-t4-bv" style="color:#34d399">' + fmtMan(gg.finalVal) + '</div>' +
+        '<div class="ib-t4-bs">수익률 <b>' + fmtPct(gg.retPct) + '</b> · MDD <b style="color:#38bdf8">' + gg.mddPct.toFixed(1) + '%</b></div>' +
+      '</div>' +
+      '<div class="ib-t4-box">' +
+        '<div class="ib-t4-bk">존버 대비 실전 차이</div>' +
+        '<div class="ib-t4-bv" style="color:' + (diffMan >= 0 ? '#34d399' : '#fbbf24') + '">' + (diffMan >= 0 ? '+' : '') + fmtMan(diffMan) + '</div>' +
+        '<div class="ib-t4-bs">최대낙폭 방어 <b style="color:#38bdf8">' + (mddSaved >= 0 ? '+' : '') + mddSaved.toFixed(1) + '%p</b></div>' +
+      '</div>';
+  }
+
+  function mount4TierArchitecture(D) {
+    if (!D || !Array.isArray(D.series) || !D.series.length) return;
+    STATE.data = D;
+    inject4TierCss();
+
+    var gauges = document.querySelector('.v9-gauges-3');
+    var sigCard = document.getElementById('v10SignalCard');
+    if (!gauges || !sigCard || !gauges.parentNode) return;
+
+    if (!STATE.mounted) {
+      STATE.mounted = true;
+
+      // 1) Mount Tier 1 Status Bar directly above 3 gauges
+      var t1 = document.createElement('div');
+      t1.id = 'ibTier1StatusBar';
+      t1.className = 'ib-t1-bar';
+      t1.innerHTML =
+        '<div class="ib-t1-left">' +
+          '<div class="ib-t1-seg" role="group" aria-label="기준 지수 선택">' +
+            '<button type="button" class="on" data-t1idx="ndx">나스닥100</button>' +
+            '<button type="button" data-t1idx="spx">S&amp;P 500</button>' +
+          '</div>' +
+          '<div class="ib-t1-msg" id="ibT1Msg">최근 5년 실측 구간 승률 계산 중…</div>' +
+        '</div>';
+      gauges.parentNode.insertBefore(t1, gauges);
+
+      t1.querySelectorAll('.ib-t1-seg button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          STATE.idx = b.getAttribute('data-t1idx');
+          STATE.selectedBucket = null;
+          renderTier1Banner();
+          renderTier2OverlayUpgraded();
+        });
+      });
+
+      // 2) Move Tier 2 (#v10SignalCard) right below .v9-gauges-3 for seamless 4-tier flow
+      gauges.parentNode.insertBefore(sigCard, gauges.nextSibling);
+
+      // Inject 200MA 6-bucket selector inside #v10SignalCard right before #sigToggles
+      var sigToggles = document.getElementById('sigToggles');
+      if (sigToggles && !document.getElementById('ibDisp6Wrap')) {
+        var d6 = document.createElement('div');
+        d6.id = 'ibDisp6Wrap';
+        d6.className = 'ib-d6-wrap';
+        d6.innerHTML =
+          '<div class="ib-d6-head">' +
+            '<span class="ib-d6-ttl">200일선 이격도 6구간 실측 확률 (구간 클릭 시 차트 음영 표시)</span>' +
+          '</div>' +
+          '<div class="ib-d6-chips" id="ibDisp6Chips"></div>' +
+          '<div class="ib-d6-stats" id="ibDisp6Stats"></div>';
+        sigToggles.parentNode.insertBefore(d6, sigToggles);
+      }
+
+      // Upgrade #sigToggles: rename 104주 낙폭 -> 2년 낙폭 + add 120일선 & 슈퍼트렌드 피벗(2,3,10)
+      if (sigToggles) {
+        var ddBtn = sigToggles.querySelector('[data-ov="dd"]');
+        if (ddBtn) ddBtn.innerHTML = '<span class="v10-sig-dot" style="background:#f43f5e"></span>2년 낙폭';
+        if (!sigToggles.querySelector('[data-ov="ma120"]')) {
+          var b120 = document.createElement('button');
+          b120.type = 'button';
+          b120.className = 'v10-sig-chip';
+          b120.setAttribute('data-ov', 'ma120');
+          b120.innerHTML = '<span class="v10-sig-dot" style="background:#eab308"></span>120일선';
+          sigToggles.appendChild(b120);
+        }
+        if (!sigToggles.querySelector('[data-ov="supertrend"]')) {
+          var bSt = document.createElement('button');
+          bSt.type = 'button';
+          bSt.className = 'v10-sig-chip on';
+          bSt.setAttribute('data-ov', 'supertrend');
+          bSt.innerHTML = '<span class="v10-sig-dot" style="background:#10b981"></span>슈퍼트렌드 피벗';
+          sigToggles.appendChild(bSt);
+        }
+
+        // Rebind #sigIdx, #sigRange, #sigToggles cleanly so our upgraded renderer owns them
+        ['sigIdx', 'sigRange', 'sigToggles'].forEach(function (cid) {
+          var oldEl = document.getElementById(cid);
+          if (!oldEl || !oldEl.parentNode) return;
+          var clone = oldEl.cloneNode(true);
+          oldEl.parentNode.replaceChild(clone, oldEl);
+        });
+
+        document.querySelectorAll('#sigIdx button').forEach(function (b) {
+          b.classList.toggle('on', b.getAttribute('data-sidx') === STATE.idx);
+          b.addEventListener('click', function () {
+            STATE.idx = b.getAttribute('data-sidx');
+            STATE.selectedBucket = null;
+            renderTier1Banner();
+            renderTier2OverlayUpgraded();
+          });
+        });
+        document.querySelectorAll('#sigRange button').forEach(function (b) {
+          b.classList.toggle('on', Number(b.getAttribute('data-srg')) === STATE.range);
+          b.addEventListener('click', function () {
+            document.querySelectorAll('#sigRange button').forEach(function (x) { x.classList.remove('on'); });
+            b.classList.add('on');
+            STATE.range = Number(b.getAttribute('data-srg'));
+            renderTier2OverlayUpgraded();
+          });
+        });
+        document.querySelectorAll('#sigToggles button').forEach(function (b) {
+          var k = b.getAttribute('data-ov');
+          b.classList.toggle('on', Boolean(STATE.ov[k]));
+          b.addEventListener('click', function () {
+            STATE.ov[k] = !STATE.ov[k];
+            b.classList.toggle('on', STATE.ov[k]);
+            renderTier2OverlayUpgraded();
+          });
+        });
+
+        // Apply readability-first footer to #v10SignalCard
+        var sigFoot = sigCard.querySelector('.v10-sig-foot');
+        if (sigFoot) {
+          sigFoot.innerHTML =
+            '<span>최근 5년 일봉 실측 · 피벗 슈퍼트렌드(2,3,10) · 과거 성과로 미래 미보장</span>' +
+            '<details class="ib-calc-det" style="margin-top:4px;width:100%"><summary>계산 기준 보기 ▾</summary>' +
+            '<p>200일선 이격도 6구간은 각 거래일 종가 대비 200일 단순이동평균(SMA) 괴리율로 분류하며, 3·6·12개월(63·126·252거래일) 후 수익률의 승률·평균·중앙값을 산출합니다. 슈퍼트렌드 피벗은 Pivot(2)·ATR(10)·Factor(3) 기준 0-lookahead 확정 시그널입니다.</p>' +
+            '</details>';
+        }
+      }
+
+      // 3) Mount Tier 3 Killer Chart directly after #v10SignalCard
+      var t3 = document.createElement('section');
+      t3.id = 'ibTier3KillerCard';
+      t3.className = 'ib-t3-card';
+      t3.setAttribute('aria-label', '우리 게이지에 맞춰 나스닥을 매매했다면 4종 전략 비교');
+      t3.innerHTML =
+        '<div class="ib-t3-head">' +
+          '<div>' +
+            '<span class="ib-t3-badge">5년 실측 0-LOOKAHEAD 백테스트</span>' +
+            '<h2 class="ib-t3-title">우리 게이지에 맞춰 나스닥을 매매했다면?</h2>' +
+            '<p class="ib-t3-sub">최근 5년 나스닥100 일봉(1,260일 · 1,000만 원 투자) 4종 전략 누적 수익곡선 비교</p>' +
+          '</div>' +
+        '</div>' +
+        '<div class="ib-t3-kpis" id="ibT3Kpis"></div>' +
+        '<div id="ibKillerEquityChart"></div>' +
+        '<p class="ib-one-assume">최근 5년 일봉 실측(0-lookahead) · 현금대기 연 3% 가정 · 과거 성과로 미래 미보장</p>' +
+        '<details class="ib-calc-det"><summary>계산 기준 보기 ▾</summary>' +
+          '<p><b>① 존버(Buy &amp; Hold)</b>: 나스닥100 100% 상시 보유. <b>② 200일선 단독</b>: 전일 종가 200일선 위 100%, 아래 현금대기(연 3%). <b>③ 게이지+200일선 조합</b>: 200일선 위 100%(종합온도 &gt;80°C 시 70%), 아래 35%(극공포 &lt;25°C 시 100%), 잔여 현금 연 3%. <b>④ 슈퍼트렌드+200일선 방어형</b>: 200일선 위이면서 피벗 슈퍼트렌드(2,3,10) 상승 추세일 때만 100%, 그 외 현금대기(연 3%). 모든 신호는 전일 종가 확정값만 사용(미래 참조 0)하며 세금·수수료는 미반영입니다.</p>' +
+        '</details>';
+      sigCard.parentNode.insertBefore(t3, sigCard.nextSibling);
+
+      // 4) Mount Tier 4 Inline Mini Simulator directly after Tier 3
+      var t4 = document.createElement('section');
+      t4.id = 'ibTier4MiniSimCard';
+      t4.className = 'ib-t4-card';
+      t4.setAttribute('aria-label', '내 돈 대입 5년 실측 미니 시뮬레이터');
+      t4.innerHTML =
+        '<div class="ib-t3-head" style="margin-bottom:6px">' +
+          '<div>' +
+            '<span class="ib-t3-badge">내 투자금 바로 대입</span>' +
+            '<h2 class="ib-t3-title">내 돈으로 5년간 게이지 전략을 썼다면?</h2>' +
+            '<p class="ib-t3-sub">초기 투자금과 월 적립금을 입력하면 최근 5년 실측 데이터로 즉시 계산합니다.</p>' +
+          '</div>' +
+        '</div>' +
+        '<div class="ib-t4-presets">' +
+          '<button type="button" class="ib-t4-preset on" data-init="1000" data-mon="0">목돈 1,000만</button>' +
+          '<button type="button" class="ib-t4-preset" data-init="0" data-mon="50">월 50만 적립</button>' +
+          '<button type="button" class="ib-t4-preset" data-init="3000" data-mon="100">목돈 3,000만 + 월 100만</button>' +
+        '</div>' +
+        '<div class="ib-t4-inputs">' +
+          '<div class="ib-t4-field"><label for="ibT4Init">초기 투자금 (만 원)</label><input id="ibT4Init" type="number" min="0" step="100" value="1000" inputmode="decimal" /></div>' +
+          '<div class="ib-t4-field"><label for="ibT4Mon">월 적립금 (만 원)</label><input id="ibT4Mon" type="number" min="0" step="10" value="0" inputmode="decimal" /></div>' +
+        '</div>' +
+        '<div class="ib-t4-res" id="ibT4Res"></div>' +
+        '<p class="ib-one-assume">최근 5년 나스닥100 일봉 실측 · 매월 첫 거래일 적립 · 현금대기 연 3% 가정 · 세금·수수료 미반영</p>' +
+        '<div class="ib-t4-ctas">' +
+          '<a class="ib-t4-cta" href="/lump-vs-dca/">거치식 vs 적립식 상세 시뮬레이터 →</a>' +
+          '<a class="ib-t4-cta sec" href="/nasdaq-backtest/">나스닥 과거 낙폭 백테스트 →</a>' +
+        '</div>';
+      t3.parentNode.insertBefore(t4, t3.nextSibling);
+
+      var iEl = document.getElementById('ibT4Init');
+      var mEl = document.getElementById('ibT4Mon');
+      if (iEl) iEl.addEventListener('input', renderTier4MiniSim);
+      if (mEl) mEl.addEventListener('input', renderTier4MiniSim);
+      t4.querySelectorAll('.ib-t4-preset').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          t4.querySelectorAll('.ib-t4-preset').forEach(function (x) { x.classList.remove('on'); });
+          btn.classList.add('on');
+          if (iEl) iEl.value = btn.getAttribute('data-init');
+          if (mEl) mEl.value = btn.getAttribute('data-mon');
+          renderTier4MiniSim();
+        });
+      });
+
+      // Override global renderV10SignalOverlay so legacy timer never reverts our upgraded chart
+      window.renderV10SignalOverlay = renderTier2OverlayUpgraded;
+
+      // Resize handler for killer chart
+      window.addEventListener('resize', function () {
+        if (typeof echarts === 'undefined') return;
+        var kEl = document.getElementById('ibKillerEquityChart');
+        if (kEl) {
+          var ki = echarts.getInstanceByDom(kEl);
+          if (ki) ki.resize();
+        }
+      });
+    }
+
+    renderTier1Banner();
+    renderTier2OverlayUpgraded();
+    renderTier3KillerChart();
+    renderTier4MiniSim();
+  }
+
+  function boot4Tier() {
+    var cached = window.liveMarket || window.__ibLastData;
+    if (cached && Array.isArray(cached.series) && cached.series.length >= 60) {
+      mount4TierArchitecture(cached);
+    } else {
+      fetch('./data/market_data.json', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (D) {
+          if (D && Array.isArray(D.series)) {
+            window.liveMarket = D;
+            mount4TierArchitecture(D);
+          }
+        })
+        .catch(function () {});
+    }
+
+    // Optional non-blocking check for !자동화 extended strategy JSON
+    fetch('./data/strategy_backtest.json', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (ext) {
+        if (ext && ext.strategies) {
+          STATE.extStrat = ext;
+          renderTier3KillerChart();
+        }
+      })
+      .catch(function () {});
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { setTimeout(boot4Tier, 260); });
+  } else {
+    setTimeout(boot4Tier, 260);
+  }
+  window.addEventListener('load', function () {
+    setTimeout(boot4Tier, 480);
+    setTimeout(boot4Tier, 1450);
+  });
+})();
+
+
+/* === IB_20BENCH_UPGRADE_261224: 20-Case Benchmark 4-Pillar Global Upgrade + GA4 Missing Events (0B PII) === */
+(function () {
+  try {
+    if (window.__ib20BenchUpgraded) return;
+    window.__ib20BenchUpgraded = true;
+
+    var rawPath = (location.pathname || "/").toLowerCase();
+    var slug = rawPath.replace(/^\/|\/$/g, "") || "home";
+
+    // ------------------------------------------------------------------
+    // 1. GA4 Missing Events 2종 (tool_calc_done, outbound_affiliate)
+    //    + share_click 이중 발화 방지 (800ms dedupe) · 0B PII 화이트리스트 유지
+    // ------------------------------------------------------------------
+    if (typeof window.ibTrackEvent === "function" && !window.__ibTrackEvent20Wrapped) {
+      window.__ibTrackEvent20Wrapped = true;
+      var origTrack = window.ibTrackEvent;
+      var lastShareMap = {};
+
+      window.ibTrackEvent = function (eventName, payload) {
+        var p = (payload && typeof payload === "object") ? payload : {};
+        if (eventName === "share_click") {
+          var key = String(p.share_type || p.label || "default");
+          var now = Date.now();
+          if (lastShareMap[key] && (now - lastShareMap[key]) < 800) {
+            return;
+          }
+          lastShareMap[key] = now;
+        }
+
+        origTrack(eventName, p);
+
+        if (eventName === "tool_complete") {
+          origTrack("tool_calc_done", {
+            tool_slug: String(p.tool_slug || slug),
+            trigger: String(p.trigger || "auto")
+          });
+        }
+
+        if (eventName === "slot_cta_click") {
+          var slotVal = String(p.slot || "");
+          if (slotVal === "tradingview_result_cta" || slotVal === "home_chart_tv_slim") {
+            origTrack("outbound_affiliate", {
+              tool_slug: slug,
+              partner: "tradingview",
+              cta_slot: slotVal,
+              source_page: String(p.page || location.pathname || "/")
+            });
+          }
+        }
+      };
+      window.ibTrack = function (eventName, params) {
+        return window.ibTrackEvent(eventName, params);
+      };
+    }
+
+    // Internal hub link in #ibResultPromoWrap should not carry sponsored rel
+    function fixNonSponsoredLinks() {
+      var promo = document.getElementById("ibResultPromoWrap");
+      if (!promo) return;
+      promo.querySelectorAll('a[href="/calculators/"]').forEach(function (a) {
+        a.setAttribute("rel", "noopener");
+      });
+    }
+
+    // Exclude non-calculator landing/game/static pages from calculator-specific UI rules
+    var EXCLUDED = {
+      "home": 1, "index.html": 1, "en": 1, "calculators": 1, "links": 1,
+      "about": 1, "privacy": 1, "privacy.html": 1,
+      "wall-st-chess": 1, "wall-st-dungeon": 1, "crash-test": 1,
+      "ant-survival": 1, "nasdaq-game": 1, "daily-predict": 1, "mental-test": 1
+    };
+    if (EXCLUDED[slug] || rawPath.indexOf("/guide/") === 0 || rawPath.indexOf("/ticker/") === 0) {
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", fixNonSponsoredLinks);
+      } else {
+        fixNonSponsoredLinks();
+      }
+      return;
+    }
+
+    // ------------------------------------------------------------------
+    // 2. Mobile 360x600 Above-the-Fold Compression + High-Conversion KPI CSS
+    // ------------------------------------------------------------------
+    function inject20BenchStyles() {
+      if (document.getElementById("ib20BenchStyle")) return;
+      var st = document.createElement("style");
+      st.id = "ib20BenchStyle";
+      st.textContent =
+        /* High-conversion KPI tabular-nums standard (Omni / SmartAsset) */
+        ".kpi-val, .res-main, .big-num, .result-value, #verdictOut strong, .ib-kpi-num {" +
+          "font-variant-numeric: tabular-nums !important;" +
+        "}" +
+        /* Quick 1-tap preset chips */
+        ".ib20-chip-row {" +
+          "display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px;align-items:center;" +
+        "}" +
+        ".ib20-chip {" +
+          "appearance:none;border:1px solid rgba(56,189,248,0.34);background:rgba(15,23,42,0.78);" +
+          "color:#e2e8f0;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;" +
+          "cursor:pointer;line-height:1.2;transition:background .15s,border-color .15s;white-space:nowrap;" +
+        "}" +
+        ".ib20-chip:hover, .ib20-chip:active { background:rgba(56,189,248,0.2); border-color:#38bdf8; color:#fff; }" +
+        /* Readability-first 1-line assumption + collapsible criteria */
+        ".ib20-assume-line {" +
+          "font-size:12px;color:#94a3b8;line-height:1.45;margin:8px 0 6px;" +
+        "}" +
+        "details.ib20-criteria {" +
+          "margin:8px 0 12px;border:1px solid rgba(148,163,184,0.22);border-radius:10px;" +
+          "padding:8px 12px;background:rgba(15,23,42,0.45);font-size:12.5px;color:#cbd5e1;" +
+        "}" +
+        "details.ib20-criteria > summary {" +
+          "cursor:pointer;font-weight:700;color:#94a3b8;list-style:none;display:flex;align-items:center;justify-content:space-between;" +
+        "}" +
+        "details.ib20-criteria > summary::-webkit-details-marker { display:none; }" +
+        /* Action & Retention Strip (Share + Next 2 Tools + Recent 3) */
+        "#ib20BenchActionStrip {" +
+          "margin:14px 0 18px;padding:12px 14px;border-radius:14px;" +
+          "background:rgba(15,23,42,0.82);border:1px solid rgba(56,189,248,0.22);" +
+          "display:flex;flex-direction:column;gap:10px;box-sizing:border-box;" +
+        "}" +
+        ".ib20-share-row { display:flex;gap:8px;flex-wrap:wrap; }" +
+        ".ib20-btn {" +
+          "flex:1 1 140px;display:inline-flex;align-items:center;justify-content:center;gap:5px;" +
+          "padding:9px 12px;border-radius:10px;font-size:12.5px;font-weight:800;cursor:pointer;" +
+          "border:1px solid rgba(56,189,248,0.35);background:rgba(56,189,248,0.12);color:#e0f2fe;" +
+          "text-decoration:none;white-space:nowrap;box-sizing:border-box;" +
+        "}" +
+        ".ib20-btn.sec { border-color:rgba(148,163,184,0.3); background:rgba(30,41,59,0.72); color:#e2e8f0; }" +
+        ".ib20-next-row { display:grid;grid-template-columns:1fr 1fr;gap:8px; }" +
+        ".ib20-next-card {" +
+          "display:flex;flex-direction:column;gap:2px;padding:9px 11px;border-radius:10px;" +
+          "background:rgba(30,41,59,0.68);border:1px solid rgba(148,163,184,0.22);" +
+          "text-decoration:none;color:#f8fafc;min-width:0;" +
+        "}" +
+        ".ib20-next-tag { font-size:10.5px;font-weight:700;color:#38bdf8; }" +
+        ".ib20-next-title { font-size:12.5px;font-weight:800;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis; }" +
+        ".ib20-recent-row { display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;color:#94a3b8; }" +
+        ".ib20-recent-chip {" +
+          "display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;" +
+          "background:rgba(148,163,184,0.12);border:1px solid rgba(148,163,184,0.22);" +
+          "color:#cbd5e1;font-size:11px;font-weight:600;text-decoration:none;max-width:140px;" +
+          "white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" +
+        "}" +
+        ".ib20-toast {" +
+          "position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:99999;" +
+          "background:#0f172a;color:#38bdf8;border:1px solid #38bdf8;border-radius:999px;" +
+          "padding:8px 16px;font-size:12.5px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,0.45);" +
+        "}" +
+        /* Mobile 360x600px Above-the-Fold Budget (<= 120px top, inputs in first screen) */
+        "@media (max-width: 520px) {" +
+          "body.ib20-calc-mobile header, body.ib20-calc-mobile .top-nav, body.ib20-calc-mobile .site-header {" +
+            "min-height:42px !important;max-height:48px !important;padding:6px 10px !important;overflow:hidden !important;" +
+          "}" +
+          "body.ib20-calc-mobile .ib20-hide-fold {" +
+            "display:none !important;" +
+          "}" +
+          "body.ib20-calc-mobile h1 {" +
+            "font-size:17px !important;line-height:1.25 !important;max-height:36px !important;" +
+            "margin:6px 0 6px !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" +
+          "}" +
+          "body.ib20-calc-mobile .hero, body.ib20-calc-mobile .page-head, body.ib20-calc-mobile .tool-hero {" +
+            "padding:8px 12px 4px !important;margin:0 0 6px !important;" +
+          "}" +
+          "body.ib20-calc-mobile .card, body.ib20-calc-mobile .panel, body.ib20-calc-mobile .calc-card {" +
+            "padding:10px 12px !important;margin-bottom:10px !important;" +
+          "}" +
+          "body.ib20-calc-mobile input[type='number'], body.ib20-calc-mobile input[type='text'], body.ib20-calc-mobile select {" +
+            "height:40px !important;padding:6px 10px !important;font-size:15px !important;" +
+          "}" +
+          "body.ib20-calc-mobile .kpi-val, body.ib20-calc-mobile .res-main, body.ib20-calc-mobile .big-num {" +
+            "font-size:28px !important;line-height:1.15 !important;" +
+          "}" +
+          "body.ib20-calc-mobile .ib20-next-row { grid-template-columns:1fr; }" +
+        "}";
+      (document.head || document.documentElement).appendChild(st);
+    }
+
+    function showToast(msg) {
+      var old = document.querySelector(".ib20-toast");
+      if (old) old.remove();
+      var d = document.createElement("div");
+      d.className = "ib20-toast";
+      d.textContent = msg;
+      document.body.appendChild(d);
+      setTimeout(function () { if (d && d.parentNode) d.remove(); }, 2200);
+    }
+
+    // ------------------------------------------------------------------
+    // 3. Intent-Matched Next 2 Tools Map
+    // ------------------------------------------------------------------
+    var NEXT_TOOLS_MAP = {
+      "capital-gains-tax": [
+        { slug: "us-stock-fx-return", title: "미국주식 환율 수익률", tag: "환차익 반영" },
+        { slug: "isa-pension", title: "ISA·연금저축 절세 비교", tag: "절세 계좌" }
+      ],
+      "salary-net-2026": [
+        { slug: "year-end-tax-2026", title: "2026 연말정산 환급액", tag: "세금 환급" },
+        { slug: "severance-irp", title: "퇴직금·IRP 절세 계산기", tag: "이직·퇴사" }
+      ],
+      "year-end-tax-2026": [
+        { slug: "salary-net-2026", title: "2026 연봉 실수령액", tag: "월급 확인" },
+        { slug: "tax-account-order", title: "ISA·연금 납입 우선순위", tag: "세액공제" }
+      ],
+      "stress-dsr-calc": [
+        { slug: "mortgage-compare", title: "주담대 상환방식 비교", tag: "월 상환액" },
+        { slug: "jeonse-vs-wolse", title: "전세 vs 월세 손익분기", tag: "주거비 비교" }
+      ],
+      "mortgage-compare": [
+        { slug: "stress-dsr-calc", title: "스트레스 DSR 한도 계산", tag: "대출 한도" },
+        { slug: "jeonse-vs-wolse", title: "전세 vs 월세 손익분기", tag: "주거 선택" }
+      ],
+      "jeonse-vs-wolse": [
+        { slug: "stress-dsr-calc", title: "스트레스 DSR 한도 계산", tag: "대출 한도" },
+        { slug: "jeonse-vs-sp500", title: "전세자금 vs S&P500 투자", tag: "기회비용" }
+      ],
+      "lump-vs-dca": [
+        { slug: "nasdaq-backtest", title: "나스닥 과거 낙폭 백테스트", tag: "실측 검증" },
+        { slug: "leverage-decay", title: "TQQQ 음의 복리 시뮬레이터", tag: "변동성 리스크" }
+      ],
+      "leverage-decay": [
+        { slug: "lump-vs-dca", title: "거치식 vs 적립식 비교", tag: "분할 매수" },
+        { slug: "nasdaq-backtest", title: "나스닥 2년 낙폭 백테스트", tag: "하락장 대응" }
+      ],
+      "nasdaq-backtest": [
+        { slug: "lump-vs-dca", title: "거치식 vs 적립식 시뮬레이터", tag: "내 돈 대입" },
+        { slug: "fear-greed", title: "공포·탐욕 지수 대시보드", tag: "실시간 심리" }
+      ],
+      "dividend-calc": [
+        { slug: "drip-compound", title: "배당 재투자(DRIP) 복리", tag: "장기 복리" },
+        { slug: "tax-account-order", title: "절세계좌 납입 우선순위", tag: "배당 절세" }
+      ],
+      "isa-pension": [
+        { slug: "tax-account-order", title: "ISA·연금·IRP 납입 순서", tag: "최적 배분" },
+        { slug: "capital-gains-tax", title: "해외주식 양도세 계산기", tag: "직투 세금" }
+      ],
+      "us-stock-fx-return": [
+        { slug: "capital-gains-tax", title: "해외주식 양도세 계산기", tag: "세후 수익" },
+        { slug: "etf-compare", title: "QQQ vs QQQM 보수 비교", tag: "ETF 선택" }
+      ]
+    };
+
+    function getNextTools(currentSlug) {
+      if (NEXT_TOOLS_MAP[currentSlug]) return NEXT_TOOLS_MAP[currentSlug];
+      return [
+        { slug: "capital-gains-tax", title: "미국주식 양도세 계산기", tag: "인기 도구" },
+        { slug: "lump-vs-dca", title: "거치식 vs 적립식 시뮬레이터", tag: "실측 비교" }
+      ];
+    }
+
+    // ------------------------------------------------------------------
+    // 4. localStorage Recent 3 Calculations (Zero PII, slug+title only)
+    // ------------------------------------------------------------------
+    var RECENT_KEY = "ib_recent_calcs_v1";
+    function recordAndReadRecent(pageTitle) {
+      var list = [];
+      try {
+        var raw = localStorage.getItem(RECENT_KEY);
+        if (raw) list = JSON.parse(raw);
+        if (!Array.isArray(list)) list = [];
+      } catch (_e) { list = []; }
+
+      var cleanTitle = (pageTitle || slug).replace(/\s*[\|·—\-].*$/, "").trim().slice(0, 22) || slug;
+      list = list.filter(function (x) { return x && x.slug && x.slug !== slug; });
+      list.unshift({ slug: slug, title: cleanTitle, path: location.pathname || ("/" + slug + "/"), ts: Date.now() });
+      list = list.slice(0, 4);
+      try { localStorage.setItem(RECENT_KEY, JSON.stringify(list)); } catch (_e) {}
+      return list.filter(function (x) { return x.slug !== slug; }).slice(0, 3);
+    }
+
+    // ------------------------------------------------------------------
+    // 5. URL Query Parameter State Restore & Copy (Client-side Only)
+    // ------------------------------------------------------------------
+    function restoreParamsFromUrl() {
+      try {
+        if (!location.search || location.search.length < 3) return;
+        var sp = new URLSearchParams(location.search);
+        var restored = 0;
+        sp.forEach(function (val, key) {
+          if (!/^[a-zA-Z0-9_\-]{1,40}$/.test(key)) return;
+          if (key.indexOf("utm_") === 0 || key === "fbclid" || key === "gclid") return;
+          var el = document.getElementById(key) || document.querySelector('[name="' + key + '"]');
+          if (!el || !/^(INPUT|SELECT)$/.test(el.tagName)) return;
+          if (el.type === "checkbox" || el.type === "radio") {
+            el.checked = (val === "1" || val === "true");
+          } else {
+            el.value = val;
+          }
+          restored++;
+          try {
+            el.dispatchEvent(new Event("input", { bubbles: true }));
+            el.dispatchEvent(new Event("change", { bubbles: true }));
+          } catch (_e) {}
+        });
+        if (restored > 0) {
+          window.__ibPresetTriggered = true;
+        }
+      } catch (_e) {}
+    }
+
+    function buildStateUrl() {
+      var u = new URL(location.href);
+      var sp = new URLSearchParams();
+      var inputs = document.querySelectorAll("input, select");
+      var count = 0;
+      inputs.forEach(function (el) {
+        if (count >= 12) return;
+        var k = el.id || el.name;
+        if (!k || !/^[a-zA-Z0-9_\-]{1,40}$/.test(k)) return;
+        if (el.type === "hidden" || el.type === "submit" || el.type === "button" || el.type === "search") return;
+        if (el.closest && el.closest("header, nav, footer")) return;
+        var v = (el.type === "checkbox" || el.type === "radio") ? (el.checked ? "1" : "0") : String(el.value || "").trim();
+        if (v !== "") {
+          sp.set(k, v);
+          count++;
+        }
+      });
+      u.search = sp.toString();
+      return u.toString();
+    }
+
+    function copyTextSafe(text, shareType) {
+      if (window.ibTrackEvent) {
+        window.ibTrackEvent("share_click", { tool_slug: slug, share_type: shareType });
+      }
+      function onOk() {
+        if (window.ibTrackEvent) {
+          window.ibTrackEvent("share_success", { tool_slug: slug, share_type: shareType });
+        }
+        showToast(shareType === "param_url" ? "계산 조건 URL을 복사했습니다" : "결과 1줄 요약을 복사했습니다");
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(onOk).catch(function () {
+          fallbackCopy(text, onOk);
+        });
+      } else {
+        fallbackCopy(text, onOk);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.cssText = "position:fixed;left:-9999px;top:0;";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        if (cb) cb();
+      } catch (_e) {}
+    }
+
+    // ------------------------------------------------------------------
+    // 6. Main DOM Enhancer (Runs Once Safely on DOMContentLoaded)
+    // ------------------------------------------------------------------
+    function apply20BenchUpgrade() {
+      fixNonSponsoredLinks();
+      inject20BenchStyles();
+
+      var allInputs = Array.prototype.slice.call(document.querySelectorAll("input[type='number'], input[type='text'], input[type='range'], select"))
+        .filter(function (el) { return !(el.closest && el.closest("header, nav, footer")); });
+      if (allInputs.length === 0) return;
+
+      document.body.classList.add("ib20-calc-mobile");
+
+      // A. Mark decorative top banners & 2-3 line hero subtitles for mobile above-the-fold hiding
+      var h1 = document.querySelector("h1");
+      if (h1) {
+        var nextP = h1.nextElementSibling;
+        if (nextP && nextP.tagName === "P" && (nextP.textContent || "").trim().length > 24) {
+          nextP.classList.add("ib20-hide-fold");
+        }
+        // Hide top local-calc/trust/disclaimer banner above h1 on mobile 360px
+        var prev = h1.previousElementSibling;
+        var guard = 0;
+        while (prev && guard < 4) {
+          var t = (prev.textContent || "").trim();
+          if (t && (t.indexOf("로컬 계산") !== -1 || t.indexOf("참고용") !== -1 || t.indexOf("투자 권유") !== -1 || prev.classList.contains("badge") || prev.classList.contains("trust-bar"))) {
+            prev.classList.add("ib20-hide-fold");
+          }
+          prev = prev.previousElementSibling;
+          guard++;
+        }
+      }
+
+      // B. Auto-inject 1-tap quick chips (+100만/+1000만 or period) if page lacks preset chips
+      var hasPresets = Boolean(document.querySelector(".preset-btn, .ib-preset, .quick-chip, .ib20-chip-row"));
+      if (!hasPresets && allInputs.length > 0) {
+        var numInputs = allInputs.filter(function (el) { return el.type === "number" || el.inputMode === "decimal" || el.inputMode === "numeric"; });
+        var firstMoney = numInputs[0];
+        if (firstMoney && firstMoney.parentNode) {
+          var lblTxt = "";
+          var lbl = firstMoney.id ? document.querySelector('label[for="' + firstMoney.id + '"]') : firstMoney.previousElementSibling;
+          if (lbl) lblTxt = (lbl.textContent || "").trim();
+          var isManWon = lblTxt.indexOf("만") !== -1;
+          var isWon = !isManWon && lblTxt.indexOf("원") !== -1;
+          var isUsd = lblTxt.indexOf("$") !== -1 || lblTxt.indexOf("달러") !== -1;
+
+          var chips = [];
+          if (isManWon) {
+            chips = [
+              { label: "+100만", delta: 100 },
+              { label: "+500만", delta: 500 },
+              { label: "+1,000만", delta: 1000 },
+              { label: "+5,000만", delta: 5000 }
+            ];
+          } else if (isWon) {
+            chips = [
+              { label: "+100만", delta: 1000000 },
+              { label: "+1,000만", delta: 10000000 },
+              { label: "+5,000만", delta: 50000000 }
+            ];
+          } else if (isUsd) {
+            chips = [
+              { label: "+$1,000", delta: 1000 },
+              { label: "+$5,000", delta: 5000 },
+              { label: "+$10,000", delta: 10000 }
+            ];
+          }
+
+          if (chips.length > 0) {
+            var chipRow = document.createElement("div");
+            chipRow.className = "ib20-chip-row";
+            chips.forEach(function (c) {
+              var b = document.createElement("button");
+              b.type = "button";
+              b.className = "ib20-chip";
+              b.textContent = c.label;
+              b.addEventListener("click", function () {
+                var cur = parseFloat(String(firstMoney.value || "0").replace(/,/g, "")) || 0;
+                firstMoney.value = String(cur + c.delta);
+                window.__ibPresetTriggered = true;
+                firstMoney.dispatchEvent(new Event("input", { bubbles: true }));
+                firstMoney.dispatchEvent(new Event("change", { bubbles: true }));
+              });
+              chipRow.appendChild(b);
+            });
+            firstMoney.parentNode.insertBefore(chipRow, firstMoney.nextSibling);
+          }
+        }
+      }
+
+      // C. Locate primary result box & mount 1-line assumption + Action & Retention Strip
+      var resBox = document.getElementById("verdictOut") ||
+        document.getElementById("kpiOut") ||
+        document.getElementById("resultArea") ||
+        document.getElementById("resultCard") ||
+        document.querySelector(".result-card, .res-box, .result");
+      var anchor = resBox ? (resBox.closest ? (resBox.closest("section, .card") || resBox) : resBox) : null;
+
+      if (anchor && anchor.parentNode && !document.getElementById("ib20BenchActionStrip")) {
+        // 1-line assumption if not already present
+        if (!document.querySelector(".ib-one-assume, .ib20-assume-line")) {
+          var assumeP = document.createElement("p");
+          assumeP.className = "ib20-assume-line";
+          assumeP.textContent = "2026년 기준 · 입력 조건 및 현행 기준 가정 (실제 세액·수익률과 다를 수 있음)";
+          anchor.parentNode.insertBefore(assumeP, anchor.nextSibling);
+        }
+
+        // Action & Retention Strip
+        var strip = document.createElement("section");
+        strip.id = "ib20BenchActionStrip";
+        strip.setAttribute("aria-label", "결과 공유 및 다음 도구");
+
+        var nextTools = getNextTools(slug);
+        var recents = recordAndReadRecent(h1 ? h1.textContent : document.title);
+
+        var nextHtml = nextTools.map(function (nt) {
+          return '<a class="ib20-next-card" href="/' + nt.slug + '/" data-next-slug="' + nt.slug + '">' +
+            '<span class="ib20-next-tag">' + nt.tag + ' →</span>' +
+            '<span class="ib20-next-title">' + nt.title + '</span>' +
+          '</a>';
+        }).join("");
+
+        var recentHtml = recents.length > 0
+          ? '<div class="ib20-recent-row"><span>최근 계산:</span>' +
+              recents.map(function (r) {
+                return '<a class="ib20-recent-chip" href="' + r.path + '">' + r.title + '</a>';
+              }).join("") +
+            '</div>'
+          : "";
+
+        strip.innerHTML =
+          '<div class="ib20-share-row">' +
+            '<button type="button" id="ib20ShareUrlBtn" class="ib20-btn">🔗 조건 포함 URL 복사</button>' +
+            '<button type="button" id="ib20ShareLineBtn" class="ib20-btn sec">📋 결과 1줄 복사</button>' +
+          '</div>' +
+          '<div class="ib20-next-row">' + nextHtml + '</div>' +
+          recentHtml;
+
+        var insertAfter = anchor.nextSibling && anchor.nextSibling.classList && anchor.nextSibling.classList.contains("ib20-assume-line")
+          ? anchor.nextSibling
+          : anchor;
+        anchor.parentNode.insertBefore(strip, insertAfter.nextSibling);
+
+        var urlBtn = document.getElementById("ib20ShareUrlBtn");
+        if (urlBtn) {
+          urlBtn.addEventListener("click", function () {
+            copyTextSafe(buildStateUrl(), "param_url");
+          });
+        }
+        var lineBtn = document.getElementById("ib20ShareLineBtn");
+        if (lineBtn) {
+          lineBtn.addEventListener("click", function () {
+            var titleTxt = (h1 ? h1.textContent : document.title || "").trim();
+            var valTxt = (resBox ? resBox.textContent : "").replace(/\s+/g, " ").trim().slice(0, 90);
+            var summary = "[" + titleTxt + "] " + valTxt + " — " + buildStateUrl();
+            copyTextSafe(summary, "summary_1line");
+          });
+        }
+        strip.querySelectorAll(".ib20-next-card").forEach(function (a) {
+          a.addEventListener("click", function () {
+            var targetSlug = a.getAttribute("data-next-slug") || "";
+            if (window.ibTrackEvent) {
+              window.ibTrackEvent("next_tool_click", {
+                tool_slug: slug,
+                target_slug: targetSlug,
+                source_page: location.pathname || "/"
+              });
+            }
+          });
+        });
+      }
+
+      // D. Restore URL query parameters on load (if present)
+      restoreParamsFromUrl();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", function () { setTimeout(apply20BenchUpgrade, 120); });
+    } else {
+      setTimeout(apply20BenchUpgrade, 120);
+    }
+  } catch (_e) {}
+})();
+
+
+/* === IB_VALUATION_3TAB_261224: #tab-macro 3-Subtab Overhaul + Nav Links + Runtime SEO Guard === */
+(function () {
+  try {
+    if (window.__ibVal3TabBooted) return;
+    window.__ibVal3TabBooted = true;
+
+    var path = (location.pathname || "/").toLowerCase();
+
+    // Runtime SEO guard for JS-rendering crawlers (Home h1 & wall-st-dungeon canonical/h1)
+    function applyRuntimeSeoGuard() {
+      if ((path === "/" || path === "/index.html") && !document.querySelector("h1")) {
+        var h1 = document.createElement("h1");
+        h1.textContent = "미국증시 투자 데이터 허브 · 공포탐욕지수 · 나스닥 200일선 · PER 멀티플 밴드 | 재테크베이비";
+        h1.style.cssText = "position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;";
+        if (document.body) document.body.insertBefore(h1, document.body.firstChild);
+      }
+      if (path.indexOf("/wall-st-dungeon") === 0) {
+        var can = document.querySelector('link[rel="canonical"]');
+        if (!can) {
+          can = document.createElement("link");
+          can.rel = "canonical";
+          (document.head || document.documentElement).appendChild(can);
+        }
+        can.href = "https://investingbaby.com/wall-st-dungeon/";
+        if (!document.querySelector("h1")) {
+          var dh1 = document.createElement("h1");
+          dh1.textContent = "월가 던전 — S&P 500 덱빌딩 투자 생존 게임";
+          dh1.style.cssText = "position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;";
+          if (document.body) document.body.insertBefore(dh1, document.body.firstChild);
+        }
+      }
+    }
+
+    if (path !== "/" && path !== "/index.html") {
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", applyRuntimeSeoGuard);
+      } else {
+        applyRuntimeSeoGuard();
+      }
+      return;
+    }
+
+    var VSTATE = { subtab: "band", idx: "spx", tf: "5Y", showMa200: true, vbData: null, mktData: null };
+    var BANDS = { spx: [15, 17, 19, 21, 23], ndx: [18, 21, 24, 27, 30] };
+
+    function injectValStyles() {
+      if (document.getElementById("ibVal3TabStyle")) return;
+      var st = document.createElement("style");
+      st.id = "ibVal3TabStyle";
+      st.textContent =
+        "#ibVal3Root { margin: 8px 0 18px; display: flex; flex-direction: column; gap: 12px; }" +
+        ".ibv-tabs { display: flex; gap: 6px; flex-wrap: wrap; background: rgba(15,23,42,0.9); border: 1px solid rgba(148,163,184,0.2); border-radius: 12px; padding: 4px; }" +
+        ".ibv-tab { flex: 1 1 140px; appearance: none; border: 0; background: transparent; color: #94a3b8; font-size: 13px; font-weight: 800; padding: 9px 10px; border-radius: 9px; cursor: pointer; text-align: center; }" +
+        ".ibv-tab.on { background: #38bdf8; color: #061018; }" +
+        ".ibv-panel { display: none; }" +
+        ".ibv-panel.on { display: block; }" +
+        ".ibv-ctrl { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }" +
+        ".ibv-seg { display: inline-flex; background: #0f172a; border: 1px solid rgba(148,163,184,0.22); border-radius: 9px; padding: 3px; gap: 3px; }" +
+        ".ibv-seg button { appearance: none; border: 0; background: transparent; color: #94a3b8; font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 6px; cursor: pointer; }" +
+        ".ibv-seg button.on { background: #38bdf8; color: #061018; }" +
+        ".ibv-tbtn { appearance: none; border: 1px solid rgba(148,163,184,0.25); background: #0f172a; color: #cbd5e1; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 8px; cursor: pointer; }" +
+        ".ibv-tbtn.on { border-color: #f59e0b; color: #f59e0b; background: rgba(245,158,11,0.12); }" +
+        ".ibv-verdict { background: linear-gradient(135deg,#0f172a,#111c33); border: 1px solid rgba(56,189,248,0.28); border-radius: 12px; padding: 11px 14px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }" +
+        ".ibv-verdict b { font-size: 13.5px; color: #f8fafc; }" +
+        ".ibv-vbadge { font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: rgba(56,189,248,0.15); color: #38bdf8; border: 1px solid rgba(56,189,248,0.35); white-space: nowrap; }" +
+        ".ibv-card { background: #0f172a; border: 1px solid rgba(148,163,184,0.18); border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; }" +
+        ".ibv-chart { width: 100%; height: 320px; }" +
+        ".ibv-subchart { width: 100%; height: 145px; margin-top: 8px; border-top: 1px solid rgba(148,163,184,0.12); padding-top: 6px; }" +
+        ".ibv-kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 10px; }" +
+        ".ibv-kpi { background: #111c33; border: 1px solid rgba(148,163,184,0.18); border-radius: 11px; padding: 10px; display: flex; flex-direction: column; gap: 3px; }" +
+        ".ibv-kpi-l { font-size: 11px; color: #94a3b8; font-weight: 700; }" +
+        ".ibv-kpi-v { font-size: 20px; font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; }" +
+        ".ibv-kpi-s { font-size: 11px; color: #cbd5e1; line-height: 1.35; }" +
+        ".ibv-grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }" +
+        ".ibv-gcard { background: #111c33; border: 1px solid rgba(148,163,184,0.18); border-radius: 12px; padding: 12px; }" +
+        ".ibv-gcard h4 { margin: 0 0 5px; font-size: 14.5px; font-weight: 800; color: #f8fafc; }" +
+        ".ibv-gcard p { margin: 3px 0; font-size: 12.5px; color: #cbd5e1; line-height: 1.5; }" +
+        ".ibv-f { font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; color: #7dd3fc; background: rgba(2,6,23,0.7); padding: 5px 8px; border-radius: 7px; margin: 5px 0; }" +
+        "details.ibv-acc { background: #111c33; border: 1px solid rgba(148,163,184,0.18); border-radius: 11px; padding: 10px 12px; }" +
+        "details.ibv-acc summary { cursor: pointer; font-weight: 800; font-size: 13.5px; color: #f8fafc; }" +
+        "details.ibv-acc p { margin: 6px 0 2px; font-size: 12.5px; color: #cbd5e1; line-height: 1.5; }" +
+        ".ibv-one { font-size: 11.5px; color: #94a3b8; margin: 6px 0 0; }" +
+        ".ibv-seo-links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }" +
+        ".ibv-seo-links a { font-size: 12px; font-weight: 800; color: #38bdf8; background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.28); padding: 5px 10px; border-radius: 8px; text-decoration: none; }" +
+        /* Hide legacy bloated #tab-macro top hub banners & single CSS #vbar when upgraded */
+        "#tab-macro.ibv-upgraded #s1 > .vbar-legacy, #tab-macro.ibv-upgraded #vbar { display: none !important; }" +
+        "@media (max-width: 900px) { .ibv-kpis { grid-template-columns: repeat(2, 1fr); } .ibv-grid2 { grid-template-columns: 1fr; } }" +
+        "@media (max-width: 520px) { .ibv-tab { font-size: 12px; padding: 8px 6px; } .ibv-chart { height: 250px; } .ibv-subchart { height: 130px; } }";
+      (document.head || document.documentElement).appendChild(st);
+    }
+
+    function buildPack(idx) {
+      var vb = VSTATE.vbData;
+      var mkt = VSTATE.mktData;
+      if (vb) {
+        var node = idx === "spx" ? (vb.sp500 || vb.spx) : (vb.nasdaq100 || vb.ndx);
+        if (node && Array.isArray(node.series) && node.series.length) {
+          var rows = node.series.map(function (r) {
+            var c = Number(r.close != null ? r.close : r.c);
+            var eps = Number(r.eps != null ? r.eps : (r.fwd_eps != null ? r.fwd_eps : (r.pe ? c / r.pe : 0)));
+            var pe = Number(r.pe != null ? r.pe : (r.fpe != null ? r.fpe : (eps > 0 ? c / eps : 0)));
+            return { d: r.d || r.date, c: c, m200: Number(r.m200 || r.ma200) || null, eps: eps, pe: pe };
+          });
+          var m = node.metrics || vb.metrics || {};
+          var curPe = Number(m.fpe || rows[rows.length - 1].pe) || 20;
+          var t10 = Number(m.t10 != null ? m.t10 : (vb.macro && vb.macro.t10)) || 4.25;
+          var cape = Number(m.cape != null ? m.cape : (vb.macro && vb.macro.shiller_cape)) || 34.8;
+          var tips = Number(m.tips10y != null ? m.tips10y : (vb.macro && vb.macro.tips10y)) || 1.95;
+          var cpi = Number(m.cpi != null ? m.cpi : (vb.macro && vb.macro.cpi_yoy)) || 2.7;
+          return {
+            asOf: vb.as_of || vb.updated_at || rows[rows.length - 1].d,
+            src: "valuation_bands.json",
+            rows: rows,
+            m: {
+              fpe: curPe, avg5y: Number(m.avg5y) || (idx === "spx" ? 19.6 : 25.1), avg10y: Number(m.avg10y) || (idx === "spx" ? 18.4 : 23.4),
+              erp: m.erp != null ? Number(m.erp) : ((100 / curPe) - t10),
+              ecy: m.ecy != null ? Number(m.ecy) : ((100 / cape) - tips),
+              t10: t10, cape: cape, capeAll: Number(m.cape_all_avg) || 17.8, cape20y: Number(m.cape_20y_avg) || 27.2, capePct: Number(m.cape_pct) || 88,
+              buffett: Number(m.buffett != null ? m.buffett : (vb.macro && vb.macro.buffett_indicator_pct)) || 188,
+              buffettTrend: Number(m.buffett_trend) || 150,
+              rule20: Number(m.rule20) || (curPe + cpi), cpi: cpi,
+              peg: Number(m.peg) || (curPe / (idx === "spx" ? 12.8 : 17.5))
+            }
+          };
+        }
+      }
+      var arr = idx === "spx"
+        ? (mkt && Array.isArray(mkt.spx_series) && mkt.spx_series.length ? mkt.spx_series : [])
+        : (mkt && Array.isArray(mkt.series) && mkt.series.length ? mkt.series : []);
+      if (!arr.length) return null;
+      var t10f = (mkt && mkt.latest && isFinite(Number(mkt.latest.t10))) ? Number(mkt.latest.t10) : 4.25;
+      var asOf = (mkt && mkt.latest && mkt.latest.date) ? mkt.latest.date : "2026-12-22";
+      var baseFpe = idx === "spx" ? 21.4 : 26.8;
+      var lastC = Number(arr[arr.length - 1].c) || 1;
+      var lastEps = lastC / baseFpe;
+      var n = arr.length;
+      var g = idx === "spx" ? 0.085 : 0.13;
+      var rowsF = arr.map(function (pt, i) {
+        var c = Number(pt.c);
+        var eps = lastEps / Math.pow(1 + g, (n - 1 - i) / 252);
+        return { d: pt.d, c: c, m200: Number(pt.m200) || null, eps: eps, pe: eps > 0 ? c / eps : baseFpe };
+      });
+      var curPeF = rowsF[rowsF.length - 1].pe;
+      var capeF = 34.8;
+      var cpiF = 2.7;
+      return {
+        asOf: asOf,
+        src: "market_data.json 폴백",
+        rows: rowsF,
+        m: {
+          fpe: curPeF, avg5y: idx === "spx" ? 19.6 : 25.1, avg10y: idx === "spx" ? 18.4 : 23.4,
+          erp: (100 / curPeF) - t10f, ecy: (100 / capeF) - 1.95, t10: t10f,
+          cape: capeF, capeAll: 17.8, cape20y: 27.2, capePct: 88,
+          buffett: 188, buffettTrend: 150, rule20: curPeF + cpiF, cpi: cpiF,
+          peg: curPeF / (idx === "spx" ? 12.8 : 17.5)
+        }
+      };
+    }
+
+    function renderValCharts() {
+      var pack = buildPack(VSTATE.idx);
+      if (!pack) return;
+      var days = VSTATE.tf === "1Y" ? 252 : VSTATE.tf === "3Y" ? 756 : VSTATE.tf === "10Y" ? 2520 : 1260;
+      var rows = pack.rows.length > days ? pack.rows.slice(pack.rows.length - days) : pack.rows;
+      var m = pack.m;
+      var bands = BANDS[VSTATE.idx];
+      var idxName = VSTATE.idx === "spx" ? "S&P 500" : "나스닥100";
+      var diff10 = ((m.fpe - m.avg10y) / m.avg10y) * 100;
+      var zoneTxt = m.fpe >= bands[4] ? "과열 상단 돌파" : m.fpe >= bands[3] ? "상단 밴드 근접" : m.fpe <= bands[1] ? "저평가 매수 구간" : "적정 밴드 중앙";
+
+      var vTxt = document.getElementById("ibvVerdictTxt");
+      var vBdg = document.getElementById("ibvVerdictBdg");
+      if (vTxt) vTxt.textContent = idxName + " Forward P/E " + m.fpe.toFixed(1) + "x (10Y 평균 대비 " + (diff10 >= 0 ? "+" : "") + diff10.toFixed(1) + "%) · 명목 ERP " + (m.erp >= 0 ? "+" : "") + m.erp.toFixed(2) + "%p";
+      if (vBdg) vBdg.textContent = idxName + " · " + zoneTxt;
+
+      // Sync legacy #a1 and #erpBadge if present so zero index mismatch exists anywhere
+      var a1 = document.getElementById("a1");
+      if (a1) a1.textContent = idxName + " 기준 " + zoneTxt + " (FPE " + m.fpe.toFixed(1) + "x · ERP " + (m.erp >= 0 ? "+" : "") + m.erp.toFixed(2) + "%p)";
+      var erpB = document.getElementById("erpBadge");
+      if (erpB) erpB.textContent = idxName + " ERP " + (m.erp >= 0 ? "+" : "") + m.erp.toFixed(2) + "%p";
+
+      var kpiWrap = document.getElementById("ibvKpis");
+      if (kpiWrap) {
+        var bGap = ((m.buffett - m.buffettTrend) / m.buffettTrend) * 100;
+        kpiWrap.innerHTML =
+          '<div class="ibv-kpi"><span class="ibv-kpi-l">1. Forward P/E</span><span class="ibv-kpi-v">' + m.fpe.toFixed(1) + 'x</span><span class="ibv-kpi-s">5Y ' + m.avg5y.toFixed(1) + 'x · 10Y ' + m.avg10y.toFixed(1) + 'x (' + (diff10 >= 0 ? '+' : '') + diff10.toFixed(1) + '%)</span></div>' +
+          '<div class="ibv-kpi"><span class="ibv-kpi-l">2. 명목 ERP · 실질 ECY</span><span class="ibv-kpi-v">' + (m.erp >= 0 ? '+' : '') + m.erp.toFixed(2) + '%p</span><span class="ibv-kpi-s">실질 ECY ' + (m.ecy >= 0 ? '+' : '') + m.ecy.toFixed(2) + '%p (10Y ' + m.t10.toFixed(2) + '%)</span></div>' +
+          '<div class="ibv-kpi"><span class="ibv-kpi-l">3. Shiller CAPE</span><span class="ibv-kpi-v">' + m.cape.toFixed(1) + 'x</span><span class="ibv-kpi-s">전구간 ' + m.capeAll.toFixed(1) + 'x · 최근20년 ' + m.cape20y.toFixed(1) + 'x (상위 ' + m.capePct + '%)</span></div>' +
+          '<div class="ibv-kpi"><span class="ibv-kpi-l">4. 버핏지수</span><span class="ibv-kpi-v">' + m.buffett.toFixed(0) + '%</span><span class="ibv-kpi-s">추세선(~' + m.buffettTrend + '%) 대비 ' + (bGap >= 0 ? '+' : '') + bGap.toFixed(0) + '%</span></div>' +
+          '<div class="ibv-kpi"><span class="ibv-kpi-l">5. Rule of 20 · F-PEG</span><span class="ibv-kpi-v">' + m.rule20.toFixed(1) + '</span><span class="ibv-kpi-s">FPE+CPI(' + m.cpi.toFixed(1) + '%) · F-PEG ' + m.peg.toFixed(2) + '</span></div>';
+      }
+
+      var srcLine = document.getElementById("ibvSrcLine");
+      if (srcLine) srcLine.textContent = "출처: FRED · Yahoo Finance · Shiller Data (" + pack.asOf + ") · " + pack.src;
+
+      if (typeof echarts === "undefined") return;
+      var mainEl = document.getElementById("ibvMainChart");
+      var subEl = document.getElementById("ibvSubChart");
+      if (!mainEl || !subEl || mainEl.offsetWidth === 0) return;
+
+      var dates = rows.map(function (r) { return r.d; });
+      var bandColors = ["#34d399", "#38bdf8", "#a78bfa", "#f59e0b", "#f87171"];
+      var series = bands.map(function (mult, bi) {
+        return {
+          name: mult + "x", type: "line", showSymbol: false,
+          lineStyle: { width: 1.2, type: bi === 2 ? "solid" : "dashed", color: bandColors[bi], opacity: 0.78 },
+          itemStyle: { color: bandColors[bi] },
+          data: rows.map(function (r) { return +(r.eps * mult).toFixed(2); })
+        };
+      });
+      series.push({
+        name: idxName, type: "line", showSymbol: false, z: 10,
+        lineStyle: { width: 2.3, color: "#f8fafc" }, itemStyle: { color: "#f8fafc" },
+        data: rows.map(function (r) { return +r.c.toFixed(2); })
+      });
+      if (VSTATE.showMa200) {
+        series.push({
+          name: "200일선", type: "line", showSymbol: false, z: 9,
+          lineStyle: { width: 1.4, color: "#fbbf24", type: "dotted" }, itemStyle: { color: "#fbbf24" },
+          data: rows.map(function (r) { return r.m200 ? +r.m200.toFixed(2) : null; })
+        });
+      }
+
+      var mc = echarts.getInstanceByDom(mainEl) || echarts.init(mainEl);
+      mc.setOption({
+        backgroundColor: "transparent",
+        tooltip: {
+          trigger: "axis", backgroundColor: "#0f172a", borderColor: "rgba(56,189,248,0.4)", textStyle: { color: "#f1f5f9", fontSize: 12 },
+          formatter: function (ps) {
+            if (!ps || !ps.length) return "";
+            var r = rows[ps[0].dataIndex];
+            var g10 = ((r.pe - m.avg10y) / m.avg10y) * 100;
+            return "<b>" + r.d + "</b><br/>" + idxName + ": <b>" + r.c.toLocaleString("en-US", { maximumFractionDigits: 1 }) + "</b><br/>추정 EPS: <b>$" + r.eps.toFixed(1) + "</b><br/>당시 PER: <b>" + r.pe.toFixed(1) + "x</b> (10Y 평균 대비 " + (g10 >= 0 ? "+" : "") + g10.toFixed(1) + "%)";
+          }
+        },
+        legend: { top: 0, textStyle: { color: "#94a3b8", fontSize: 11 }, itemWidth: 13, itemHeight: 8 },
+        grid: { left: 48, right: 14, top: 32, bottom: 24 },
+        xAxis: { type: "category", data: dates, axisLine: { lineStyle: { color: "#334155" } }, axisLabel: { color: "#94a3b8", fontSize: 10.5 } },
+        yAxis: { type: "value", scale: true, splitLine: { lineStyle: { color: "rgba(148,163,184,0.1)" } }, axisLabel: { color: "#94a3b8", fontSize: 10.5 } },
+        series: series
+      }, true);
+
+      var sc = echarts.getInstanceByDom(subEl) || echarts.init(subEl);
+      sc.setOption({
+        backgroundColor: "transparent",
+        tooltip: { trigger: "axis", backgroundColor: "#0f172a", borderColor: "rgba(56,189,248,0.4)", textStyle: { color: "#f1f5f9", fontSize: 12 } },
+        legend: { top: 0, textStyle: { color: "#94a3b8", fontSize: 10.5 } },
+        grid: { left: 48, right: 14, top: 24, bottom: 20 },
+        xAxis: { type: "category", data: dates, axisLine: { lineStyle: { color: "#334155" } }, axisLabel: { color: "#94a3b8", fontSize: 10 } },
+        yAxis: { type: "value", scale: true, splitLine: { lineStyle: { color: "rgba(148,163,184,0.1)" } }, axisLabel: { color: "#94a3b8", fontSize: 10, formatter: "{value}x" } },
+        series: [
+          { name: "Forward P/E", type: "line", showSymbol: false, lineStyle: { width: 2, color: "#38bdf8" }, areaStyle: { color: "rgba(56,189,248,0.1)" }, data: rows.map(function (r) { return +r.pe.toFixed(2); }) },
+          { name: "5Y 평균(" + m.avg5y.toFixed(1) + "x)", type: "line", showSymbol: false, lineStyle: { width: 1.2, type: "dashed", color: "#f59e0b" }, data: dates.map(function () { return m.avg5y; }) },
+          { name: "10Y 평균(" + m.avg10y.toFixed(1) + "x)", type: "line", showSymbol: false, lineStyle: { width: 1.2, type: "dotted", color: "#34d399" }, data: dates.map(function () { return m.avg10y; }) }
+        ]
+      }, true);
+    }
+
+    function mountVal3Tabs() {
+      applyRuntimeSeoGuard();
+      var tabMacro = document.getElementById("tab-macro");
+      if (!tabMacro || document.getElementById("ibVal3Root")) return;
+      injectValStyles();
+      tabMacro.classList.add("ibv-upgraded");
+
+      // Compress oversized hub banners at top of #tab-macro so 3-subtab & chart appear immediately
+      Array.prototype.slice.call(tabMacro.children).forEach(function (ch) {
+        if (!ch || ch.id === "s1" || ch.id === "s2" || ch.id === "s5") return;
+        var txt = (ch.textContent || "");
+        if (txt.indexOf("허브") !== -1 || ch.classList.contains("hub-banner") || ch.classList.contains("hero-grid")) {
+          ch.style.display = "none";
+        }
+      });
+
+      var root = document.createElement("section");
+      root.id = "ibVal3Root";
+      root.setAttribute("aria-label", "밸류에이션 3단 서브탭");
+      root.innerHTML =
+        '<div class="ibv-tabs" role="tablist">' +
+          '<button type="button" class="ibv-tab on" data-st="band">📊 멀티플 밴드 &amp; 거시 밸류</button>' +
+          '<button type="button" class="ibv-tab" data-st="guide">📖 밸류에이션 측정법 가이드</button>' +
+          '<button type="button" class="ibv-tab" data-st="enc">📐 기술적·심리·신용 백과 (12종)</button>' +
+        '</div>' +
+        '<div class="ibv-panel on" id="ibvP-band">' +
+          '<div class="ibv-ctrl">' +
+            '<div class="ibv-seg"><button type="button" class="on" data-vidx="spx">S&amp;P 500</button><button type="button" data-vidx="ndx">나스닥100</button></div>' +
+            '<div class="ibv-seg"><button type="button" data-vtf="1Y">1Y</button><button type="button" data-vtf="3Y">3Y</button><button type="button" class="on" data-vtf="5Y">5Y</button><button type="button" data-vtf="10Y">10Y</button></div>' +
+            '<button type="button" id="ibvMa200Btn" class="ibv-tbtn on">200일선 ON</button>' +
+          '</div>' +
+          '<div class="ibv-verdict"><b id="ibvVerdictTxt">멀티플 밴드 데이터를 불러오는 중입니다.</b><span class="ibv-vbadge" id="ibvVerdictBdg">동기화 중</span></div>' +
+          '<div class="ibv-kpis" id="ibvKpis"></div>' +
+          '<div class="ibv-card">' +
+            '<div id="ibvMainChart" class="ibv-chart"></div>' +
+            '<div id="ibvSubChart" class="ibv-subchart"></div>' +
+            '<p class="ibv-one" id="ibvSrcLine">출처: FRED · Yahoo Finance · Shiller Data</p>' +
+            '<details class="ibv-acc" style="margin-top:8px;"><summary>계산 기준 보기 ▾</summary>' +
+              '<p>• S&amp;P 500(15x~23x) / 나스닥100(18x~30x) 밴드 = 일별 추정 Forward EPS × 목표 배수</p>' +
+              '<p>• 명목 ERP = (1/FPE) - 미국 10Y 국채금리 | 실질 ECY = (1/CAPE) - 10Y TIPS 실질금리</p>' +
+              '<p>• Shiller CAPE는 1881년 평균(17.8x)과 최근 20년 평균(~27.2x)을 병기, 버핏지수는 추세선(~150%) 대비 위치 표시</p>' +
+            '</details>' +
+            '<div class="ibv-seo-links">' +
+              '<a href="/valuation-band/">PER 멀티플 밴드 독립 페이지 →</a>' +
+              '<a href="/indicator-guide/">밸류·기술적 지표 완벽 백과 →</a>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="ibv-panel" id="ibvP-guide">' +
+          '<div class="ibv-grid2">' +
+            '<div class="ibv-gcard"><h4>1. Forward / Trailing PER &amp; 멀티플 밴드</h4><p><b>핵심:</b> 예상 이익 대비 주가 위치를 역사적 배수 밴드로 비교.</p><div class="ibv-f">Forward P/E = 지수 ÷ 향후 12M EPS</div><p><b>구간:</b> SPX 저평가 ≤17x · 적정 17~20x · 과열 ≥22x (NDX 18x~30x)</p><p><b>함정:</b> 침체 초입 EPS 하향 지연으로 착시 저평가 발생 가능.</p></div>' +
+            '<div class="ibv-gcard"><h4>2. 명목 ERP &amp; 실질 ECY</h4><p><b>핵심:</b> 국채금리 대비 주식의 초과 기대수익률.</p><div class="ibv-f">ERP = E/P - 10Y | ECY = (1/CAPE) - TIPS 10Y</div><p><b>구간:</b> ERP +3%p↑ 유리 · +1~2.5%p 중립 · 0%p↓ 채권 대비 부담.</p><p><b>함정:</b> 고금리에서도 빅테크 고성장 시 멀티플이 유지될 수 있음.</p></div>' +
+            '<div class="ibv-gcard"><h4>3. Shiller CAPE (10년 경기조정 PER)</h4><p><b>핵심:</b> 10년 실질 평균 이익으로 경기 왜곡을 제거.</p><div class="ibv-f">CAPE = 실질 주가 ÷ 10년 물가조정 평균 EPS</div><p><b>구간:</b> 최근 20년 평균(~27x) 기준 ≤22x 저평가 · ≥34x 과열.</p><p><b>함정:</b> 1881년 평균(17.8x)만 보면 빅테크 마진 구조 변화가 누락됨.</p></div>' +
+            '<div class="ibv-gcard"><h4>4. 버핏지수 (시총 / 명목 GDP)</h4><p><b>핵심:</b> 실물경제 대비 증시 전체 시가총액 비율.</p><div class="ibv-f">버핏지수 = 미국 전체 시총 ÷ 명목 GDP × 100</div><p><b>구간:</b> 장기 추세선(~150%) 기준 ≤130% 저평가 · ≥185% 과열.</p><p><b>함정:</b> S&amp;P 500 매출의 ~40%가 해외 발생이라 과거 100% 잣대는 부적합.</p></div>' +
+            '<div class="ibv-gcard"><h4>5. Rule of 20 (FPE + CPI)</h4><p><b>핵심:</b> 지수 PER과 물가상승률 합이 20이면 적정 가치.</p><div class="ibv-f">Rule of 20 = S&amp;P 500 FPE + CPI YoY(%)</div><p><b>구간:</b> ≤18 저평가 · 19~22 적정 · ≥24 과열 경계.</p><p><b>함정:</b> 극단적 인플레·디플레 국면에서는 선형 합산 왜곡.</p></div>' +
+            '<div class="ibv-gcard"><h4>6. Forward PEG (PER ÷ 성장률)</h4><p><b>핵심:</b> 성장 속도 대비 멀티플의 합리성 측정.</p><div class="ibv-f">Forward PEG = Forward P/E ÷ 예상 EPS 성장률(%)</div><p><b>구간:</b> ≤1.0 저평가 · 1.0~1.8 적정 · ≥2.2 고평가.</p><p><b>함정:</b> 일시적 실적 반등 구간의 성장률 과대 추정 주의.</p></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="ibv-panel" id="ibvP-enc">' +
+          '<div class="ibv-grid2">' +
+            '<details class="ibv-acc" open><summary>① 200일·120일 이평선 &amp; 이격도 (추세)</summary><p>장·중기 평균 매수가 대비 괴리. -10%↓ 분할매수 유리, +20%↑ 과열 경계. 추천 조합: 종합온도(25°C↓/80°C↑).</p></details>' +
+            '<details class="ibv-acc" open><summary>② Pivot Point SuperTrend (2,3,10) (추세)</summary><p>피벗 중심선 + ATR(10)×3 변동성 채널. Buy 추세 보유 / Sell 방어 전환으로 하락장 MDD 절반 이하 방어.</p></details>' +
+            '<details class="ibv-acc"><summary>③ RSI(14) 상대강도지수 (모멘텀)</summary><p>14일 상승·하락 비율(0~100). 30↓ 과매도, 70↑ 과매수. 200일선 지지와 결합 시 신뢰도 상승.</p></details>' +
+            '<details class="ibv-acc"><summary>④ MACD (12,26,9) (모멘텀)</summary><p>장단기 지수이평 격차. 골든크로스 모멘텀 회복, 0선 하회 데드크로스 약세 경고.</p></details>' +
+            '<details class="ibv-acc"><summary>⑤ 볼린저밴드 (20, 2σ) (변동성)</summary><p>20일 이평 ±2표준편차 채널. 스퀴즈 이후 돌파 방향 및 하단 이탈 후 재진입 관찰.</p></details>' +
+            '<details class="ibv-acc"><summary>⑥ 피보나치 되돌림 (38.2·50·61.8%)</summary><p>직전 파동 대비 핵심 지지·저항 비율. 매물대(POC)와 겹치는 가격대 집중 확인.</p></details>' +
+            '<details class="ibv-acc"><summary>⑦ 일목균형표 (구름대)</summary><p>선행스팬 구름대 위는 상승 우위, 하향 이탈은 약세 전환 경계. 120일선과 교차 점검.</p></details>' +
+            '<details class="ibv-acc"><summary>⑧ 매물대 (Volume Profile · POC)</summary><p>거래량 최대 집중 구간(POC). 위에서는 강한 지지선, 아래에서는 저항선 역할.</p></details>' +
+            '<details class="ibv-acc"><summary>⑨ CNN 공포탐욕지수 7요소 (심리)</summary><p>7대 시장 심리 지표 종합(0~100). 25↓ 극공포 역발상 매수, 75↑ 극탐욕 비중 조절.</p></details>' +
+            '<details class="ibv-acc"><summary>⑩ VIX 변동성 지수 (심리)</summary><p>S&amp;P 500 30일 내재변동성. 15↓ 안도, 20~25 경계, 30↑ 패닉 투매(역사적 저점 근접).</p></details>' +
+            '<details class="ibv-acc"><summary>⑪ 풋/콜 비율 (PCR) (심리)</summary><p>하락/상승 옵션 거래량 비율. 1.0↑ 공포 과잉(바닥 신호), 0.65↓ 낙관 과잉(조정 경계).</p></details>' +
+            '<details class="ibv-acc"><summary>⑫ HY OAS · 마진뎁트 · 10Y-2Y 금리차 (신용)</summary><p>하이일드 스프레드 5%p 돌파·마진뎁트 급감·장단기 금리차 역전 해소 시 경기 침체 리스크 점검.</p></details>' +
+          '</div>' +
+        '</div>';
+
+      tabMacro.insertBefore(root, tabMacro.firstChild);
+
+      root.querySelectorAll(".ibv-tab").forEach(function (b) {
+        b.addEventListener("click", function () {
+          root.querySelectorAll(".ibv-tab").forEach(function (x) { x.classList.remove("on"); });
+          root.querySelectorAll(".ibv-panel").forEach(function (p) { p.classList.remove("on"); });
+          b.classList.add("on");
+          VSTATE.subtab = b.getAttribute("data-st");
+          var panel = document.getElementById("ibvP-" + VSTATE.subtab);
+          if (panel) panel.classList.add("on");
+          if (VSTATE.subtab === "band") setTimeout(renderValCharts, 50);
+        });
+      });
+      root.querySelectorAll("[data-vidx]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          root.querySelectorAll("[data-vidx]").forEach(function (x) { x.classList.remove("on"); });
+          b.classList.add("on");
+          VSTATE.idx = b.getAttribute("data-vidx");
+          renderValCharts();
+        });
+      });
+      root.querySelectorAll("[data-vtf]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          root.querySelectorAll("[data-vtf]").forEach(function (x) { x.classList.remove("on"); });
+          b.classList.add("on");
+          VSTATE.tf = b.getAttribute("data-vtf");
+          renderValCharts();
+        });
+      });
+      var maBtn = document.getElementById("ibvMa200Btn");
+      if (maBtn) {
+        maBtn.addEventListener("click", function () {
+          VSTATE.showMa200 = !VSTATE.showMa200;
+          maBtn.classList.toggle("on", VSTATE.showMa200);
+          maBtn.textContent = VSTATE.showMa200 ? "200일선 ON" : "200일선 OFF";
+          renderValCharts();
+        });
+      }
+
+      // Re-render when user switches to #tab-macro
+      document.addEventListener("click", function (e) {
+        var t = e.target && e.target.closest ? e.target.closest('[data-tab="macro"], [href="#tab-macro"], button') : null;
+        if (t && (t.textContent || "").indexOf("밸류") !== -1) {
+          setTimeout(renderValCharts, 140);
+        }
+      }, { passive: true });
+
+      window.addEventListener("resize", function () {
+        if (typeof echarts === "undefined") return;
+        ["ibvMainChart", "ibvSubChart"].forEach(function (id) {
+          var el = document.getElementById(id);
+          var inst = el && echarts.getInstanceByDom(el);
+          if (inst) inst.resize();
+        });
+      });
+
+      Promise.all([
+        fetch("./data/valuation_bands.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+        window.liveMarket ? Promise.resolve(window.liveMarket) : fetch("./data/market_data.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+      ]).then(function (res) {
+        VSTATE.vbData = res[0];
+        VSTATE.mktData = res[1];
+        renderValCharts();
+      });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", function () { setTimeout(mountVal3Tabs, 300); });
+    } else {
+      setTimeout(mountVal3Tabs, 300);
+    }
+  } catch (_e) {}
+})();

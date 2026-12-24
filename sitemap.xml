@@ -6,8 +6,23 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://investingbaby.com/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://investingbaby.com/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://investingbaby.com/" />
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
+  </url>
+  <url>
+    <loc>https://investingbaby.com/valuation-band/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+  </url>
+  <url>
+    <loc>https://investingbaby.com/indicator-guide/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://investingbaby.com/wall-st-chess/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://investingbaby.com/calculators/</loc>
@@ -146,7 +161,7 @@
   </url>
   <url>
     <loc>https://investingbaby.com/leverage-decay/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
@@ -156,7 +171,7 @@
   </url>
   <url>
     <loc>https://investingbaby.com/lump-vs-dca/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
@@ -206,7 +221,7 @@
   </url>
   <url>
     <loc>https://investingbaby.com/nasdaq-backtest/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
@@ -391,7 +406,7 @@
   </url>
   <url>
     <loc>https://investingbaby.com/wall-st-dungeon/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>

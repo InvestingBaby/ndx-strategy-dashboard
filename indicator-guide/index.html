@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>미국주식 밸류에이션 · 기술적 지표 완벽 가이드 (PER 밴드·ERP·200일선·SuperTrend·RSI·VIX) | 재테크베이비</title>
+  <meta name="description" content="미국주식 S&amp;P 500·나스닥100 투자를 위한 6대 매크로 밸류에이션 측정법(Forward P/E, ERP·ECY, Shiller CAPE, 버핏지수, Rule of 20, PEG)과 12종 기술적·심리·신용 지표 완벽 백과." />
+  <link rel="canonical" href="https://investingbaby.com/indicator-guide/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="재테크베이비" />
+  <meta property="og:title" content="미국주식 밸류에이션 · 기술적 지표 완벽 가이드 (PER 밴드·ERP·200일선·SuperTrend·RSI·VIX)" />
+  <meta property="og:description" content="6대 매크로 밸류에이션 공식·구간표·실전 함정과 12종 기술적·심리·신용 지표 활용법을 한 페이지에 정리했습니다." />
+  <meta property="og:url" content="https://investingbaby.com/indicator-guide/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LLL58NH3H5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LLL58NH3H5');
+  </script>
+  <script src="../monetize_config.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "미국주식 밸류에이션 · 기술적 지표 완벽 가이드 (PER 밴드·ERP·200일선·SuperTrend·RSI·VIX)",
+        "inLanguage": "ko",
+        "author": { "@type": "Organization", "name": "재테크베이비" },
+        "publisher": { "@type": "Organization", "name": "재테크베이비" },
+        "dateModified": "2026-12-24",
+        "mainEntityOfPage": "https://investingbaby.com/indicator-guide/"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://investingbaby.com/" },
+          { "@type": "ListItem", "position": 2, "name": "지표 완벽 가이드", "item": "https://investingbaby.com/indicator-guide/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "밸류에이션 지표와 기술적 지표를 함께 봐야 하는 이유는 무엇인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "PER 밴드·ERP·CAPE 같은 밸류에이션 지표는 시장이 비싼지 싼지(중장기 기대수익률)를 알려주고, 200일선·Pivot Point SuperTrend·RSI 같은 기술적 지표는 추세 전환과 진입·방어 타이밍을 잡아줍니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Pivot Point SuperTrend(2, 3, 10)는 어떤 지표인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "피벗 고점·저점 중심선에 ATR(10) 변동성 배수(3)를 더해 상승·하락 추세 전환 시점을 Buy/Sell 신호로 보여주는 추세 추종 지표입니다. 200일선과 결합하면 하락장 MDD를 크게 줄일 수 있습니다."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #070b14; --card: #0f172a; --card2: #111c33; --border: rgba(148,163,184,0.18);
+      --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; --green: #34d399;
+      --amber: #f59e0b; --red: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif; line-height: 1.6; }
+    a { color: var(--accent); text-decoration: none; }
+    .topbar { position: sticky; top: 0; z-index: 40; height: 48px; background: rgba(7,11,20,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 14px; }
+    .brand { font-size: 14px; font-weight: 800; color: #fff; }
+    .top-links { display: flex; gap: 10px; font-size: 12.5px; font-weight: 700; }
+    .top-links a { color: #cbd5e1; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 16px 12px 48px; }
+    h1 { margin: 0 0 8px; font-size: 22px; line-height: 1.3; font-weight: 900; }
+    .lead { margin: 0 0 14px; font-size: 13.5px; color: var(--muted); }
+    .cat-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+    .cat-btn { appearance: none; border: 1px solid var(--border); background: var(--card); color: #cbd5e1; font-size: 12px; font-weight: 800; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+    .cat-btn.on { background: var(--accent); color: #061018; border-color: var(--accent); }
+    h2 { font-size: 18px; margin: 22px 0 10px; font-weight: 900; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+    .card-tag { display: inline-block; font-size: 10.5px; font-weight: 800; color: var(--accent); background: rgba(56,189,248,0.12); padding: 2px 8px; border-radius: 999px; margin-bottom: 6px; }
+    .card h3 { margin: 0 0 6px; font-size: 15.5px; font-weight: 800; color: #fff; }
+    .card p { margin: 4px 0; font-size: 13px; color: #cbd5e1; }
+    .formula { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; background: rgba(2,6,23,0.7); border: 1px solid rgba(148,163,184,0.18); border-radius: 8px; padding: 6px 9px; color: #7dd3fc; margin: 6px 0; }
+    .zone-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; font-size: 11.5px; }
+    .z { padding: 2px 8px; border-radius: 6px; font-weight: 700; }
+    .z.g { background: rgba(52,211,153,0.14); color: var(--green); }
+    .z.m { background: rgba(56,189,248,0.14); color: var(--accent); }
+    .z.r { background: rgba(248,113,113,0.15); color: var(--red); }
+    .deep-link { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 800; color: var(--accent); }
+    details.acc { background: var(--card2); border: 1px solid var(--border); border-radius: 12px; padding: 11px 13px; }
+    details.acc summary { cursor: pointer; font-weight: 800; font-size: 14px; color: #f8fafc; }
+    details.acc p { margin: 7px 0 3px; font-size: 13px; color: #cbd5e1; }
+    footer { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 11.5px; color: var(--muted); text-align: center; }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } h1 { font-size: 18px; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">재테크베이비 투자허브</a>
+    <nav class="top-links" aria-label="주요 메뉴">
+      <a href="/">시장온도</a>
+      <a href="/valuation-band/">PER 밴드</a>
+      <a href="/calculators/">계산기</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <h1>미국주식 밸류에이션 · 기술적 지표 완벽 가이드</h1>
+    <p class="lead">S&amp;P 500·나스닥100 실전 분석에 쓰이는 6대 매크로 밸류에이션 측정법과 12종 기술적·심리·신용 지표를 공식·해석 기준·함정까지 한곳에 정리했습니다.</p>
+
+    <div class="cat-bar" role="group" aria-label="카테고리 필터">
+      <button type="button" class="cat-btn on" data-cat="all">전체 보기</button>
+      <button type="button" class="cat-btn" data-cat="val">밸류에이션 6종</button>
+      <button type="button" class="cat-btn" data-cat="trend">추세·모멘텀</button>
+      <button type="button" class="cat-btn" data-cat="sent">변동성·심리</button>
+      <button type="button" class="cat-btn" data-cat="credit">신용·매크로</button>
+    </div>
+
+    <section data-section="val">
+      <h2>1. 매크로 밸류에이션 6대 측정법</h2>
+      <div class="grid">
+        <article class="card">
+          <span class="card-tag">멀티플 핵심</span>
+          <h3>① Forward / Trailing PER &amp; 멀티플 밴드</h3>
+          <p><b>한 줄 핵심:</b> 향후 12개월 예상 순이익 대비 지수 가격 수준을 역사적 밴드로 비교합니다.</p>
+          <div class="formula">Forward P/E = 현재 지수 ÷ 향후 12개월 추정 EPS</div>
+          <div class="zone-row"><span class="z g">저평가: SPX ≤17x / NDX ≤21x</span><span class="z m">적정: 17~20x / 22~26x</span><span class="z r">과열: ≥22x / ≥29x</span></div>
+          <p><b>실전 함정:</b> 경기 침체 초입에는 애널리스트 EPS 하향이 늦어 Forward P/E가 착시 저평가로 보일 수 있습니다.</p>
+          <p><b>활용법:</b> 하단 밴드 접근 시 적립 비중 확대, 상단 밴드에서는 200일선 추세 이탈 여부를 함께 점검합니다.</p>
+          <a class="deep-link" href="/valuation-band/">실시간 PER 멀티플 밴드 보기 →</a>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">채권 대비 매력</span>
+          <h3>② 명목 ERP &amp; 실질 ECY</h3>
+          <p><b>한 줄 핵심:</b> 무위험 미국 국채금리 대비 주식이 얼마나 추가 수익률을 보상해 주는지 측정합니다.</p>
+          <div class="formula">명목 ERP = (1/Forward P/E) - 10Y 국채금리 | 실질 ECY = (1/CAPE) - TIPS 10Y</div>
+          <div class="zone-row"><span class="z g">유리: ERP ≥+3.0%p</span><span class="z m">중립: +1.0~2.5%p</span><span class="z r">부담: ≤0%p</span></div>
+          <p><b>실전 함정:</b> 고금리 국면에서는 명목 ERP가 0% 근처로 눌려도 빅테크 실적 성장률이 높으면 주가가 상승할 수 있습니다.</p>
+          <p><b>활용법:</b> 명목 ERP가 낮을 때는 실질 ECY와 이익 성장률(PEG)을 교차 확인합니다.</p>
+          <a class="deep-link" href="/valuation-band/">실시간 ERP·ECY 확인 →</a>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">10년 경기조정</span>
+          <h3>③ Shiller CAPE (경기조정 PER)</h3>
+          <p><b>한 줄 핵심:</b> 최근 10년 실질 평균 이익으로 경기 호황·불황의 일시적 왜곡을 제거한 장기 밸류입니다.</p>
+          <div class="formula">CAPE = 실질 지수 가격 ÷ 최근 10년 물가조정 평균 EPS</div>
+          <div class="zone-row"><span class="z g">저평가(20년 기준): ≤22x</span><span class="z m">적정: 23~30x</span><span class="z r">과열: ≥34x</span></div>
+          <p><b>실전 함정:</b> 1881년 전구간 평균(17.8배)만 적용하면 지난 25년간 거의 항상 고평가로 보이므로 최근 20년 평균(~27배)과 백분위를 병기해 봐야 합니다.</p>
+          <p><b>활용법:</b> 단기 매매보다 향후 10년 연평균 기대수익률 가늠자로 활용합니다.</p>
+          <a class="deep-link" href="/valuation-band/">CAPE 전구간 vs 20년 평균 보기 →</a>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">거시 시총 비율</span>
+          <h3>④ 버핏지수 (미국 시총 / GDP)</h3>
+          <p><b>한 줄 핵심:</b> 미국 주식시장 전체 시가총액이 실물경제(명목 GDP) 대비 얼마나 부풀어 있는지 측정합니다.</p>
+          <div class="formula">버핏지수(%) = 미국 전체 상장사 시가총액 ÷ 미국 명목 GDP × 100</div>
+          <div class="zone-row"><span class="z g">저평가: ≤130%</span><span class="z m">추세 적정: ~150%</span><span class="z r">과열: ≥185%</span></div>
+          <p><b>실전 함정:</b> S&amp;P 500 기업 매출의 약 40%가 해외에서 발생하므로 과거 100% 잣대 대신 장기 추세선(~150%) 대비 괴리를 봅니다.</p>
+          <p><b>활용법:</b> 추세선 +25% 이상 상회 시 레버리지 비중을 줄이고 현금 완충력을 확보합니다.</p>
+          <a class="deep-link" href="/valuation-band/">버핏지수 추세 위치 확인 →</a>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">인플레 반영</span>
+          <h3>⑤ Rule of 20 (FPE + CPI YoY)</h3>
+          <p><b>한 줄 핵심:</b> 지수 PER과 소비자물가 상승률(CPI)의 합이 20이면 적정 가치로 보는 직관적 공식입니다.</p>
+          <div class="formula">Rule of 20 = S&amp;P 500 Forward P/E + 미국 CPI YoY(%)</div>
+          <div class="zone-row"><span class="z g">저평가: ≤18</span><span class="z m">적정: 19~22</span><span class="z r">과열: ≥24</span></div>
+          <p><b>실전 함정:</b> 물가가 급등(5%+)하거나 급락(디플레이션)하는 극단기에는 선형 합산이 왜곡될 수 있습니다.</p>
+          <p><b>활용법:</b> 인플레이션 재반등 우려 시 적정 멀티플 상한선을 빠르게 가늠할 때 유용합니다.</p>
+          <a class="deep-link" href="/valuation-band/">Rule of 20 실시간 수치 →</a>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">성장성 보정</span>
+          <h3>⑥ Forward PEG (PER ÷ 성장률)</h3>
+          <p><b>한 줄 핵심:</b> 고PER 성장주가 이익 성장 속도 대비 실제로 비싼지 싼지 비교하는 지표입니다.</p>
+          <div class="formula">Forward PEG = Forward P/E ÷ 향후 예상 연간 EPS 성장률(%)</div>
+          <div class="zone-row"><span class="z g">저평가: ≤1.0</span><span class="z m">적정: 1.0~1.8</span><span class="z r">고평가: ≥2.2</span></div>
+          <p><b>실전 함정:</b> 경기 민감주나 일시적 실적 반등 구간에서는 성장률이 과대 추정돼 PEG가 비정상적으로 낮게 보입니다.</p>
+          <p><b>활용법:</b> 나스닥100이나 AI 빅테크 밸류에이션이 정당화되는지 점검할 때 핵심으로 씁니다.</p>
+          <a class="deep-link" href="/etf-compare/">QQQ vs VOO ETF 비교 →</a>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. 기술적 · 심리 · 신용 지표 백과 (12종)</h2>
+      <div class="grid">
+        <details class="acc" open data-cat="trend">
+          <summary>① 200일·120일 이동평균선 &amp; 이격도 (추세)</summary>
+          <p><b>의미:</b> 장기(200일) 및 중기(120일) 평균 매수가 대비 현재 주가의 위치입니다.</p>
+          <p><b>매수·경계 기준:</b> 200일선 이격도 -10% 이하는 중장기 분할매수 유리 구간, +20% 이상은 단기 과열 경계 구간입니다.</p>
+          <p><b>추천 조합:</b> 200일선 + 종합온도(25°C↓/80°C↑) 또는 200일선 + SuperTrend.</p>
+          <a class="deep-link" href="/nasdaq-200ma/">나스닥 200일선 이격도 보기 →</a>
+        </details>
+
+        <details class="acc" open data-cat="trend">
+          <summary>② Pivot Point SuperTrend (2, 3, 10) (추세)</summary>
+          <p><b>의미:</b> 피벗 고점·저점 중심선에 ATR(10)×3 변동성 폭을 적용한 추세 전환 신호입니다.</p>
+          <p><b>매수·경계 기준:</b> Buy 전환 시 상승 추세 진입, Sell 전환 시 방어(현금·채권 비중 확대)로 하락장 MDD를 절반 이하로 줄입니다.</p>
+          <p><b>추천 조합:</b> 200일선 위 Buy 신호 유지 시 100% 보유, 이탈 시 방어.</p>
+          <a class="deep-link" href="/">홈 3단 킬러차트 백테스트 보기 →</a>
+        </details>
+
+        <details class="acc" data-cat="trend">
+          <summary>③ RSI(14) 상대강도지수 (모멘텀)</summary>
+          <p><b>의미:</b> 최근 14거래일 상승폭과 하락폭의 비율로 과매수·과매도를 0~100으로 수치화합니다.</p>
+          <p><b>매수·경계 기준:</b> 30 이하 과매도(단기 반등 관찰), 70 이상 과매수(추격 매수 경계).</p>
+          <p><b>추천 조합:</b> 200일선 지지 + RSI 35 이하 다이버전스.</p>
+        </details>
+
+        <details class="acc" data-cat="trend">
+          <summary>④ MACD (12, 26, 9) (모멘텀)</summary>
+          <p><b>의미:</b> 단기(12일)와 장기(26일) 지수이동평균의 격차로 추세 가속·둔화를 포착합니다.</p>
+          <p><b>매수·경계 기준:</b> 시그널선 상향 돌파(골든크로스)는 모멘텀 회복, 0선 아래 데드크로스는 하락 지속 경고.</p>
+          <p><b>추천 조합:</b> SuperTrend 방향 일치 여부 교차 확인.</p>
+        </details>
+
+        <details class="acc" data-cat="trend">
+          <summary>⑤ 볼린저밴드 (20, 2σ) (변동성·추세)</summary>
+          <p><b>의미:</b> 20일 이동평균을 중심으로 표준편차 ±2배 폭의 가격 채널을 그립니다.</p>
+          <p><b>매수·경계 기준:</b> 밴드 폭 수축(스퀴즈) 이후 방향 돌파에 주목하며, 하단 이탈 후 재진입은 단기 반등 신호로 봅니다.</p>
+          <p><b>추천 조합:</b> RSI 과매도 + 볼린저 하단 터치.</p>
+        </details>
+
+        <details class="acc" data-cat="trend">
+          <summary>⑥ 피보나치 되돌림 (38.2% · 50% · 61.8%) (추세)</summary>
+          <p><b>의미:</b> 직전 상승·하락 파동 대비 조정이 멈추기 쉬운 핵심 비율 지지·저항선입니다.</p>
+          <p><b>매수·경계 기준:</b> 38.2%는 강한 추세의 얕은 눌림목, 61.8%는 마지막 추세 방어선으로 활용합니다.</p>
+          <p><b>추천 조합:</b> 매물대(POC)와 겹치는 가격대 집중 관찰.</p>
+        </details>
+
+        <details class="acc" data-cat="trend">
+          <summary>⑦ 일목균형표 (구름대 · 전환선 · 기준선) (추세)</summary>
+          <p><b>의미:</b> 시간 개념을 포함한 선행스팬 구름대로 중기 지지·저항과 추세 강도를 판별합니다.</p>
+          <p><b>매수·경계 기준:</b> 주가가 양운(구름대) 위에 있으면 상승 우위, 구름대 하향 이탈 시 약세장 전환 경계.</p>
+          <p><b>추천 조합:</b> 120일선과 구름대 하단 겹침 확인.</p>
+        </details>
+
+        <details class="acc" data-cat="trend">
+          <summary>⑧ 매물대 (Volume Profile · POC) (수급)</summary>
+          <p><b>의미:</b> 특정 가격대에 거래량이 가장 집중된 구간(POC)을 가로 막대로 보여줍니다.</p>
+          <p><b>매수·경계 기준:</b> 두꺼운 매물대 위에서는 강한 지지선, 아래에서는 저항선으로 작동합니다.</p>
+          <p><b>추천 조합:</b> 200일선 + POC 지지선 합치 구간.</p>
+        </details>
+
+        <details class="acc" data-cat="sent">
+          <summary>⑨ CNN 공포탐욕지수 7요소 (심리)</summary>
+          <p><b>의미:</b> 모멘텀·주가강도·폭·풋콜·정크본드·변동성·안전자산 수요 7개 지표로 시장 심리를 0~100으로 집계합니다.</p>
+          <p><b>매수·경계 기준:</b> 25 이하 극단적 공포(역발상 분할매수 기회), 75 이상 극단적 탐욕(비중 조절).</p>
+          <a class="deep-link" href="/fear-greed/">실시간 공포탐욕지수 보기 →</a>
+        </details>
+
+        <details class="acc" data-cat="sent">
+          <summary>⑩ VIX 변동성 지수 (공포지수) (변동성·심리)</summary>
+          <p><b>의미:</b> S&amp;P 500 옵션에 반영된 향후 30일 예상 변동성(연율)입니다.</p>
+          <p><b>매수·경계 기준:</b> 15 이하 안도·과열, 20~25 경계, 30 이상 패닉 투매(역사적 저점 근접 신호).</p>
+          <p><b>추천 조합:</b> VIX 30 돌파 + 2년 낙폭 -15% 이하 동시 확인.</p>
+        </details>
+
+        <details class="acc" data-cat="sent">
+          <summary>⑪ 풋/콜 비율 (Put/Call Ratio) (심리)</summary>
+          <p><b>의미:</b> 하락 베팅(풋옵션) 거래량을 상승 베팅(콜옵션) 거래량으로 나눈 비율입니다.</p>
+          <p><b>매수·경계 기준:</b> 1.0 이상은 헤지·공포 과잉(단기 바닥 신호), 0.65 이하는 과도한 낙관(조정 경계).</p>
+          <p><b>추천 조합:</b> 공포탐욕지수 + VIX와 3종 심리 교차 확인.</p>
+        </details>
+
+        <details class="acc" data-cat="credit">
+          <summary>⑫ 하이일드 스프레드(HY OAS) · FINRA 마진뎁트 · 장단기 금리차 (신용·매크로)</summary>
+          <p><b>의미:</b> 부도 위험 채권 가산금리(HY OAS), 신용융자 잔고(마진뎁트), 10년-2년 국채 금리차로 시스템 위기를 조기 감지합니다.</p>
+          <p><b>매수·경계 기준:</b> HY OAS 5%p 돌파·마진뎁트 급감은 유동성 경색 경고이며, 역전됐던 장단기 금리차가 정상화(플래트닝→스티프닝)될 때 경기 침체 리스크를 점검합니다.</p>
+          <a class="deep-link" href="/nasdaq-backtest/">나스닥 하락장 백테스트 →</a>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      출처: FRED · Yahoo Finance · CNN · FINRA · Shiller Data 기준 · 투자 판단과 책임은 본인에게 있습니다. · <a href="/">홈</a> · <a href="/valuation-band/">PER 밴드</a> · <a href="/privacy.html">개인정보처리방침</a>
+    </footer>
+  </main>
+
+  <script>
+  (function () {
+    document.querySelectorAll(".cat-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll(".cat-btn").forEach(function (b) { b.classList.remove("on"); });
+        btn.classList.add("on");
+        var cat = btn.getAttribute("data-cat");
+        var valSec = document.querySelector('[data-section="val"]');
+        if (valSec) valSec.style.display = (cat === "all" || cat === "val") ? "" : "none";
+        document.querySelectorAll("details.acc").forEach(function (el) {
+          var ec = el.getAttribute("data-cat");
+          el.style.display = (cat === "all" || cat === ec) ? "" : "none";
+          if (cat !== "all" && cat === ec) el.open = true;
+        });
+      });
+    });
+  })();
+  </script>
+</body>
+</html>

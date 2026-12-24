@@ -1441,12 +1441,61 @@ def collect_v10_extras(market: dict, existing: dict) -> None:
                     val_dict["spx_fpe_forward"] = r2(float(prev_fpe))
                     val_dict["spx_fpe_source"] = "cached_prev (stale)"
                     spx_fpe = val_dict["spx_fpe_forward"]
-        # [WO-AUTO-06] 월가 기관급 밸류에이션 파생지표 산출 + 기존/수동 원천 보존
+        # [WO-AUTO-06] 월가 기관급 밸류에이션 파생지표 산출 + valuation_bands.json 연동 + preserve-last-good 병합
         try:
             _ex_v = ((existing or {}).get("valuation") or {}) if isinstance(existing, dict) else {}
             _man_inst = ((load_manual() or {}).get("valuation_institutional") or {})
+            _vb_map = {}
+            _vb_path = DATA_DIR / "valuation_bands.json"
+            if _vb_path.is_file():
+                try:
+                    _vb = json.loads(_vb_path.read_text(encoding="utf-8"))
+                    _vb_spx = _vb.get("spx") or {}
+                    _vb_ndx = _vb.get("ndx") or {}
+                    _vb_mac = _vb.get("macro") or {}
+                    _vb_asof = _vb_mac.get("as_of") or {}
+                    _vb_map = {
+                        "pe_trailing": _vb_spx.get("trailing_pe"),
+                        "pe_trailing_source": "S&P 500 TTM P/E (GuruFocus/S&P DJI)",
+                        "pe_trailing_as_of": _vb_asof.get("spx_trailing_pe"),
+                        "spx_fpe_as_of": _vb_asof.get("spx_fpe") or L.get("date"),
+                        "spx_fpe_5y_avg": _vb_spx.get("pe_5y_avg"),
+                        "spx_fpe_10y_avg": _vb_spx.get("pe_10y_avg"),
+                        "spx_fpe_avg_source": "FactSet Earnings Insight",
+                        "spx_fpe_avg_as_of": _vb_asof.get("spx_fpe_avg"),
+                        "ndx_fpe_5y_avg": _vb_ndx.get("pe_5y_avg"),
+                        "ndx_fpe_10y_avg": _vb_ndx.get("pe_10y_avg"),
+                        "ndx_fpe_avg_source": "Nasdaq Index Research / MacroMicro",
+                        "ndx_fpe_avg_as_of": _vb_asof.get("ndx_fpe"),
+                        "shiller_cape": _vb_mac.get("shiller_cape"),
+                        "shiller_cape_hist_avg": _vb_mac.get("shiller_cape_hist_avg"),
+                        "shiller_cape_source": "Robert Shiller / Yale",
+                        "shiller_cape_as_of": _vb_asof.get("shiller_cape"),
+                        "buffett_indicator_pct": _vb_mac.get("buffett_indicator_pct"),
+                        "buffett_indicator_source": "Wilshire 5000 (^W5000) / FRED Nominal GDP",
+                        "buffett_indicator_as_of": _vb_asof.get("buffett"),
+                        "forward_eps_growth_pct": _vb_spx.get("eps_growth_pct"),
+                        "forward_eps_growth_scope": "S&P 500 CY 2027",
+                        "forward_eps_growth_source": "FactSet Earnings Insight",
+                        "forward_eps_growth_as_of": _vb_asof.get("spx_fpe_avg"),
+                    }
+                    # preserve-last-good: 실시간 선행 PER 누락 시 valuation_bands.json에서 복구
+                    if val_dict.get("spx_fpe_forward") is None and _vb_spx.get("forward_pe") is not None:
+                        val_dict["spx_fpe_forward"] = r2(float(_vb_spx["forward_pe"]))
+                        val_dict["spx_fpe_source"] = "valuation_bands.json (preserve-last-good)"
+                        spx_fpe = val_dict["spx_fpe_forward"]
+                    if val_dict.get("fpe_forward") is None and _vb_ndx.get("forward_pe") is not None:
+                        val_dict["fpe_forward"] = r2(float(_vb_ndx["forward_pe"]))
+                        val_dict["fpe_source"] = "valuation_bands.json (preserve-last-good)"
+                except Exception as _vbe:
+                    log(f"[WARN WO-AUTO-06] valuation_bands.json read skipped: {_vbe}")
             _t10_v = L.get("t10")
             _ndx_fpe = val_dict.get("fpe_forward")
+            if _ndx_fpe is None and _ex_v.get("fpe_forward") is not None:
+                val_dict["fpe_forward"] = _ex_v["fpe_forward"]
+                val_dict["fpe_source"] = _ex_v.get("fpe_source") or "cached_prev (preserve-last-good)"
+                val_dict["fpe_as_of"] = _ex_v.get("fpe_as_of") or ""
+                _ndx_fpe = val_dict["fpe_forward"]
             if _ndx_fpe is not None and float(_ndx_fpe) > 0:
                 val_dict["ndx_earnings_yield_pct"] = r2(100.0 / float(_ndx_fpe))
             if spx_fpe is not None and float(spx_fpe) > 0:
@@ -1470,8 +1519,11 @@ def collect_v10_extras(market: dict, existing: dict) -> None:
                 "buffett_indicator_pct", "buffett_indicator_source", "buffett_indicator_as_of",
                 "forward_eps_growth_pct", "forward_eps_growth_scope", "forward_eps_growth_source", "forward_eps_growth_as_of",
             ]
+            # 우선순위: 1) valuation_bands.json 실측값 -> 2) manual_inputs.json -> 3) 기존 market_data.json (preserve-last-good)
             for _ck in _carry_keys:
-                if _ck in _man_inst and _man_inst[_ck] is not None:
+                if _ck in _vb_map and _vb_map[_ck] is not None:
+                    val_dict[_ck] = _vb_map[_ck]
+                elif _ck in _man_inst and _man_inst[_ck] is not None:
                     val_dict[_ck] = _man_inst[_ck]
                 elif val_dict.get(_ck) is None and _ex_v.get(_ck) is not None:
                     val_dict[_ck] = _ex_v[_ck]
