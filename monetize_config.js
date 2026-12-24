@@ -8991,3 +8991,140 @@ window.ibTrack = function(eventName, params) {
     }
   } catch (_e) {}
 })();
+
+/* ============================================================================
+   IB_MOBILE_TOP8_GAUGE_FIX_261224
+   - Mobile (<=768px) Home UI Fix:
+     1) 1-row compact header (48px) + all 8 top tabs visible in crisp 4x2 grid
+     2) Relocate "재테크 시뮬레이터" h1 + 인기 3종 (#ibHero3Btns) below thermometers & signal chart
+     3) Force 1-column full-width radar dial cards (.v9-gauges-3) with zero overlap/clipping
+   ============================================================================ */
+(function () {
+  try {
+    var path = (window.location && window.location.pathname ? window.location.pathname : "/").replace(/\/+$/, "") || "/";
+    if (path !== "/" && path !== "/index.html") return;
+
+    var STYLE_ID = "ibMobTop8GaugeFixStyle";
+    var WRAP_ID = "ibMobPopular3Wrap";
+
+    function ensureStyleAtEnd() {
+      var head = document.head || document.getElementsByTagName("head")[0];
+      if (!head) return;
+      var st = document.getElementById(STYLE_ID);
+      if (!st) {
+        st = document.createElement("style");
+        st.id = STYLE_ID;
+        st.textContent = [
+          "@media (max-width: 768px) {",
+          "  html body header.hdr { padding: 0 !important; }",
+          "  html body header.hdr .hdr-top { display: flex !important; align-items: center !important; justify-content: space-between !important; flex-wrap: nowrap !important; height: 48px !important; min-height: 48px !important; padding: 0 10px !important; gap: 6px !important; }",
+          "  html body header.hdr .hdr-left, html body header.hdr .brand { min-width: 0 !important; flex: 0 1 auto !important; gap: 6px !important; }",
+          "  html body header.hdr .hdr-right { width: auto !important; margin-left: auto !important; flex: 0 0 auto !important; display: flex !important; align-items: center !important; flex-wrap: nowrap !important; gap: 5px !important; }",
+          "  html body header.hdr:not(.ib-mob-menu-open) .v9-nav-bar { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 4px !important; padding: 5px 8px 7px !important; margin: 0 !important; border-top: 1px solid rgba(148,163,184,0.16) !important; background: transparent !important; overflow: visible !important; max-height: none !important; position: static !important; opacity: 1 !important; visibility: visible !important; }",
+          "  html body header.hdr:not(.ib-mob-menu-open) .v9-nav-bar .v9-nav-item { display: flex !important; width: 100% !important; min-width: 0 !important; position: relative !important; }",
+          "  html body header.hdr:not(.ib-mob-menu-open) .v9-nav-bar .v9-nav-pill { display: inline-flex !important; align-items: center !important; justify-content: center !important; width: 100% !important; min-width: 0 !important; min-height: 31px !important; height: 31px !important; padding: 0 3px !important; font-size: 11px !important; font-weight: 700 !important; letter-spacing: -0.02em !important; border-radius: 8px !important; border: 1px solid rgba(148,163,184,0.22) !important; background: rgba(30,41,59,0.58) !important; color: #cbd5e1 !important; line-height: 1.1 !important; box-shadow: none !important; }",
+          "  html body header.hdr:not(.ib-mob-menu-open) .v9-nav-bar .v9-nav-pill.active { background: rgba(16,185,129,0.18) !important; color: #34d399 !important; border-color: rgba(52,211,153,0.48) !important; }",
+          "  html[data-theme='light'] body header.hdr:not(.ib-mob-menu-open) .v9-nav-bar .v9-nav-pill, body.light header.hdr:not(.ib-mob-menu-open) .v9-nav-bar .v9-nav-pill { background: #f1f5f9 !important; color: #334155 !important; border-color: #cbd5e1 !important; }",
+          "  html[data-theme='light'] body header.hdr:not(.ib-mob-menu-open) .v9-nav-bar .v9-nav-pill.active, body.light header.hdr:not(.ib-mob-menu-open) .v9-nav-bar .v9-nav-pill.active { background: rgba(16,185,129,0.14) !important; color: #059669 !important; border-color: rgba(16,185,129,0.45) !important; }",
+          "  html body header.hdr:not(.ib-mob-menu-open) .v9-nav-bar .v9-nav-pill span { display: inline !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }",
+          "  html body header.hdr:not(.ib-mob-menu-open) .v9-nav-bar .v9-nav-pill .ico, html body header.hdr:not(.ib-mob-menu-open) .v9-nav-bar .v9-nav-pill .caret, html body header.hdr:not(.ib-mob-menu-open) .v9-nav-bar .v9-dd-menu { display: none !important; }",
+          "  html body main.container { padding-top: 6px !important; }",
+          "  html body #ibTier1StatusBar { padding: 8px 10px !important; margin: 2px 0 8px !important; gap: 6px !important; }",
+          "  html body .v9-gauges-3 { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 10px !important; padding: 8px !important; margin-top: 4px !important; overflow: visible !important; width: 100% !important; box-sizing: border-box !important; }",
+          "  html body .v9-gauges-3 > .v9-card, html body .v9-gauges-3 > .ib-fg-d1-card { display: flex !important; flex-direction: column !important; width: 100% !important; min-width: 0 !important; max-width: 100% !important; padding: 12px 12px 10px !important; overflow: hidden !important; box-sizing: border-box !important; margin: 0 !important; }",
+          "  html body .v9-gauges-3 .ib-fg-d1-hud-top { display: flex !important; align-items: flex-start !important; justify-content: space-between !important; gap: 8px !important; padding-bottom: 7px !important; margin-bottom: 6px !important; flex-wrap: nowrap !important; }",
+          "  html body .v9-gauges-3 .ib-fg-d1-hud-top > div { min-width: 0 !important; }",
+          "  html body .v9-gauges-3 .ib-fg-d1-hud-k { font-size: 10px !important; letter-spacing: 0.04em !important; white-space: nowrap !important; }",
+          "  html body .v9-gauges-3 .v9-card-title { font-size: 13.5px !important; line-height: 1.25 !important; white-space: normal !important; word-break: keep-all !important; }",
+          "  html body .v9-gauges-3 .ib-fg-d1-hud-chg { font-size: 12.5px !important; white-space: nowrap !important; }",
+          "  html body .v9-gauges-3 .gauge-wrap { width: 100% !important; display: flex !important; flex-direction: column !important; align-items: center !important; overflow: visible !important; }",
+          "  html body .v9-gauges-3 .gauge, html body #gFg, html body #gDd, html body #gTemp { width: min(216px, 100%) !important; height: 110px !important; margin: 0 auto !important; }",
+          "  html body .v9-gauges-3 .gauge svg { width: 100% !important; height: 100% !important; display: block !important; }",
+          "  html body .v9-gauges-3 .gauge-scale { width: min(230px, 100%) !important; font-size: 10.5px !important; margin: 2px auto 0 !important; }",
+          "  html body .v9-gauges-3 .ib-fg-d1-readout { padding: 7px 12px !important; margin: 6px auto 8px !important; gap: 10px !important; max-width: 100% !important; }",
+          "  html body .v9-gauges-3 .gauge-val { font-size: 26px !important; line-height: 1.1 !important; }",
+          "  html body .v9-gauges-3 .ib-gauge-meaning { font-size: 11.5px !important; line-height: 1.4 !important; }",
+          "  html body .v9-gauges-3 .v9-card-foot { font-size: 10.5px !important; }",
+          "  html body #ibMobPopular3Wrap { margin: 12px 0 14px !important; padding: 12px !important; border-radius: 14px !important; border: 1px solid rgba(148,163,184,0.18) !important; background: rgba(15,23,42,0.45) !important; }",
+          "  html[data-theme='light'] body #ibMobPopular3Wrap, body.light #ibMobPopular3Wrap { background: #f8fafc !important; border-color: #e2e8f0 !important; }",
+          "  html body #ibMobPopular3Wrap > h1 { font-size: 16px !important; margin: 0 0 8px !important; line-height: 1.3 !important; }",
+          "  html body #ibMobPopular3Wrap #ibHero3Btns { margin: 0 !important; gap: 6px !important; }",
+          "  html body #ibMobPopular3Wrap #ibHero3Btns a { padding: 9px 12px !important; font-size: 13px !important; }",
+          "}"
+        ].join("\n");
+      }
+      head.appendChild(st);
+    }
+
+    function syncMobileTop8AndGauges() {
+      ensureStyleAtEnd();
+      var isMob = window.innerWidth <= 768;
+      var gauges = document.querySelector(".v9-gauges-3");
+      if (gauges) {
+        if (isMob) {
+          gauges.style.setProperty("display", "grid", "important");
+          gauges.style.setProperty("grid-template-columns", "minmax(0, 1fr)", "important");
+        } else {
+          gauges.style.removeProperty("display");
+          gauges.style.removeProperty("grid-template-columns");
+        }
+      }
+
+      var main = document.querySelector("main.container");
+      if (!main) return;
+      var heroBtns = document.getElementById("ibHero3Btns");
+      var wrap = document.getElementById(WRAP_ID);
+      var heroH1 = (wrap && wrap.querySelector("h1")) || main.querySelector(":scope > h1") || document.querySelector("main.container h1");
+
+      if (isMob) {
+        var anchor = document.getElementById("v10SignalCard") || gauges;
+        if (!anchor || (!heroBtns && !heroH1)) return;
+        if (!wrap) {
+          wrap = document.createElement("div");
+          wrap.id = WRAP_ID;
+        }
+        if (heroH1 && heroH1.parentNode !== wrap) {
+          wrap.appendChild(heroH1);
+        }
+        if (heroBtns && heroBtns.parentNode !== wrap) {
+          wrap.appendChild(heroBtns);
+        }
+        if (anchor.parentNode && anchor.nextSibling !== wrap) {
+          anchor.parentNode.insertBefore(wrap, anchor.nextSibling);
+        }
+      } else if (wrap) {
+        var tabTemp = document.getElementById("tab-temp");
+        var firstChild = tabTemp || main.firstChild;
+        if (heroH1) {
+          main.insertBefore(heroH1, firstChild);
+        }
+        if (heroBtns) {
+          main.insertBefore(heroBtns, firstChild);
+        }
+        if (wrap.parentNode) {
+          wrap.parentNode.removeChild(wrap);
+        }
+      }
+    }
+
+    function bootMobFix() {
+      syncMobileTop8AndGauges();
+      setTimeout(syncMobileTop8AndGauges, 300);
+      setTimeout(syncMobileTop8AndGauges, 1000);
+      setTimeout(syncMobileTop8AndGauges, 2200);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", bootMobFix);
+    } else {
+      bootMobFix();
+    }
+    window.addEventListener("load", bootMobFix);
+
+    var rTimer = null;
+    window.addEventListener("resize", function () {
+      if (rTimer) clearTimeout(rTimer);
+      rTimer = setTimeout(syncMobileTop8AndGauges, 120);
+    });
+  } catch (_e) {}
+})();
