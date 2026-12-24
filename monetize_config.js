@@ -892,6 +892,11 @@ window.ibTrack = function(eventName, params) {
       "parental-leave": { path: "/child-gift-compound/", title: "자녀 증여 비과세 복리 계산기", desc: "출산·육아 이후 자녀 비과세 증여 플랜을 함께 세워보세요." },
       "child-gift-compound": { path: "/gift-tax-planner/", title: "10년 주기 증여세 분할 계산기", desc: "가족 증여 한도와 분할 증여 절세 효과를 바로 확인하세요." },
       "gift-tax-planner": { path: "/child-gift-compound/", title: "자녀 증여 비과세 복리 계산기", desc: "비과세 한도를 장기 투자했을 때의 예상 자산을 계산하세요." },
+      "weekly-holiday-pay": { path: "/salary-net-2026/", title: "2026 연봉 실수령액 계산기", desc: "세전 월급에서 4대보험·세금을 뺀 실수령액을 확인하세요." },
+      "annual-leave-pay": { path: "/severance-irp/", title: "퇴직금 · 퇴직소득세 & IRP 비교", desc: "퇴직할 때 받을 퇴직금과 세금을 함께 점검하세요." },
+      "vat-calc": { path: "/freelancer-tax/", title: "종합소득세 · 프리랜서 3.3% 환급", desc: "부가세 신고 후 5월 종합소득세도 미리 계산하세요." },
+      "deposit-interest": { path: "/emergency-fund-cma/", title: "비상금 CMA·파킹통장 계산기", desc: "예·적금 외에 파킹통장·CMA의 세후 이자를 비교하세요." },
+      "loan-interest": { path: "/mortgage-compare/", title: "주담대 상환방식 3종 & 중도상환", desc: "중도상환으로 줄어드는 이자를 확인하세요." },
       "unemployment-benefit": { path: "/emergency-fund-cma/", title: "비상금 CMA·파킹통장 계산기", desc: "구직 기간 동안 필요한 비상금 규모를 점검하세요." },
       "lump-vs-dca": { path: "/drip-compound/", title: "배당 재투자(DRIP) 복리 계산기", desc: "적립식 투자에 배당 재투자를 결합한 장기 효과를 확인하세요." },
       "card-deduction-ratio": { path: "/year-end-tax-2026/", title: "2026 연말정산 절세액 계산기", desc: "카드 외 연금·월세·자녀 공제까지 통합 절세액을 계산하세요." },
@@ -1006,6 +1011,7 @@ window.ibTrack = function(eventName, params) {
 
       // 2) 계산 결과 하단 다음 추천 계산기 1개 주입
       var nextInfo = NEXT_TOOL_MAP[slug];
+      if (nextInfo && !nextInfo.path && nextInfo.slug) { nextInfo = { path: "/" + nextInfo.slug + "/", title: nextInfo.title, desc: nextInfo.reason || "" }; }
       if (nextInfo && !document.getElementById("ibNextToolCard")) {
         var anchor = document.getElementById("verdictOut") || document.getElementById("kpiOut") || document.querySelector("main") || document.body;
         var card = document.createElement("div");
@@ -3513,6 +3519,9 @@ window.ibTrack = function(eventName, params) {
         ['VIX', comp.vix],
         ['풋/콜 비율', comp.pcr]
       ];
+      var _dd = (typeof D !== 'undefined' && D) || window.__ibLastData || {};
+      var _v10 = (_dd.ssot_temperature && _dd.ssot_temperature.components) || (_dd.temperature_v10 && _dd.temperature_v10.components);
+      if (Array.isArray(_v10) && _v10.length) { rows = _v10.map(function (x) { return [x.label, { heat: x.score }]; }); }
       chipsEl.innerHTML = '<table class="ib-fg-d1-tbl"><tbody>' + rows.map(function (r) {
         var c = r[1];
         if (!c || !Number.isFinite(Number(c.heat))) return '<tr><td>' + r[0] + '</td><td>-</td><td style="color:#64748b">-</td></tr>';
@@ -3626,10 +3635,10 @@ window.ibTrack = function(eventName, params) {
       var footNodes = sigCard.querySelectorAll('.v10-sig-foot, .v10-sig-legend, small, div');
       for (var f = 0; f < footNodes.length; f++) {
         var fn = footNodes[f];
-        if (fn.innerHTML && fn.innerHTML.indexOf('공포탐욕 ≤ 25') !== -1 && fn.innerHTML.indexOf('종합온도 ≤ 25°C') === -1 && fn.children.length <= 4) {
+        if (fn.innerHTML && fn.innerHTML.indexOf('공포탐욕 ≤ 25') !== -1 && fn.innerHTML.indexOf('5지표 평균 ≤ 25°C') === -1 && fn.children.length <= 4) {
           fn.innerHTML = fn.innerHTML.replace(
             '차트를 터치·드래그하면 해당일 3대 지표 동시 표시',
-            '<span style="color:#10b981;font-weight:800;">BUY 배지: 종합온도 ≤ 25°C</span> · 차트를 터치·드래그하면 해당일 3대 지표 동시 표시'
+            '<span style="color:#10b981;font-weight:800;">BUY 점: 5지표 평균 ≤ 25°C</span> · 차트를 터치·드래그하면 해당일 3대 지표 동시 표시'
           );
           break;
         }
@@ -3717,7 +3726,7 @@ window.ibTrack = function(eventName, params) {
           shadowColor: 'rgba(16,185,129,0.55)'
         },
         label: {
-          show: true,
+          show: !isMob,
           formatter: 'BUY',
           position: 'top',
           distance: 6,
@@ -3746,7 +3755,7 @@ window.ibTrack = function(eventName, params) {
           if (params && params.length && params[0].dataIndex != null) {
             var tv = temps[params[0].dataIndex];
             if (tv != null && Number(tv) <= 25 && html.indexOf('BUY') === -1) {
-              html = html.replace('종합온도:', '<b style="color:#10b981">[BUY]</b> 종합온도:');
+              html = html.replace('5지표 평균:', '<b style="color:#10b981">[BUY]</b> 5지표 평균:');
             }
           }
         }
@@ -9127,4 +9136,773 @@ window.ibTrack = function(eventName, params) {
       rTimer = setTimeout(syncMobileTop8AndGauges, 120);
     });
   } catch (_e) {}
+})();
+
+/* ============================================================================
+   IB_MOBILE_TOP8_GAUGE_TUNE_261224B
+   - Fix 1: Restore exact desktop 8-tab colors (var(--pill-bg/bd/fg) & desktop active pill)
+   - Fix 2: Enlarge mobile radar dial thermometers (290x152, 38px score, crisp HUD)
+   ============================================================================ */
+(function () {
+  try {
+    var path = (window.location && window.location.pathname ? window.location.pathname : "/").replace(/\/+$/, "") || "/";
+    if (path !== "/" && path !== "/index.html") return;
+
+    var STYLE_ID = "ibMobTop8GaugeTuneB";
+
+    function applyTuneB() {
+      var head = document.head || document.getElementsByTagName("head")[0];
+      if (!head) return;
+      var st = document.getElementById(STYLE_ID);
+      if (!st) {
+        st = document.createElement("style");
+        st.id = STYLE_ID;
+        st.textContent = [
+          "@media (max-width: 768px) {",
+          "  /* Match exact desktop 8-tab soft-tint & active colors */",
+          "  html body header.hdr:not(.ib-mob-menu-open) .v9-nav-bar .v9-nav-pill {",
+          "    background: var(--pill-bg) !important;",
+          "    border: 1px solid var(--pill-bd) !important;",
+          "    color: var(--pill-fg) !important;",
+          "    font-size: 10.5px !important;",
+          "    padding: 0 2px !important;",
+          "  }",
+          "  html body header.hdr:not(.ib-mob-menu-open) .v9-nav-bar .v9-nav-pill.active {",
+          "    background: var(--text) !important;",
+          "    color: var(--bg) !important;",
+          "    border-color: var(--text) !important;",
+          "  }",
+          "  html.light body header.hdr:not(.ib-mob-menu-open) .v9-nav-bar .v9-nav-pill,",
+          "  html[data-theme='light'] body header.hdr:not(.ib-mob-menu-open) .v9-nav-bar .v9-nav-pill,",
+          "  body.light header.hdr:not(.ib-mob-menu-open) .v9-nav-bar .v9-nav-pill {",
+          "    background: var(--pill-bg) !important;",
+          "    border: 1px solid var(--pill-bd) !important;",
+          "    color: #334155 !important;",
+          "  }",
+          "  html.light body header.hdr:not(.ib-mob-menu-open) .v9-nav-bar .v9-nav-pill.active,",
+          "  html[data-theme='light'] body header.hdr:not(.ib-mob-menu-open) .v9-nav-bar .v9-nav-pill.active,",
+          "  body.light header.hdr:not(.ib-mob-menu-open) .v9-nav-bar .v9-nav-pill.active {",
+          "    background: #0f172a !important;",
+          "    color: #ffffff !important;",
+          "    border-color: #0f172a !important;",
+          "  }",
+          "  /* Enlarge mobile 3 thermometers to bold full-size dials */",
+          "  html body .v9-gauges-3 { gap: 12px !important; padding: 10px 8px !important; }",
+          "  html body .v9-gauges-3 > .v9-card, html body .v9-gauges-3 > .ib-fg-d1-card { padding: 16px 14px 14px !important; }",
+          "  html body .v9-gauges-3 .v9-card-title { font-size: 15px !important; }",
+          "  html body .v9-gauges-3 .ib-fg-d1-hud-k { font-size: 11px !important; }",
+          "  html body .v9-gauges-3 .ib-fg-d1-hud-chg { font-size: 14px !important; }",
+          "  html body .v9-gauges-3 .gauge, html body #gFg, html body #gDd, html body #gTemp {",
+          "    width: min(290px, 100%) !important;",
+          "    height: 152px !important;",
+          "    margin: 4px auto 0 !important;",
+          "  }",
+          "  html body .v9-gauges-3 .ib-fg-d1-readout {",
+          "    padding: 10px 16px !important;",
+          "    margin: 10px auto 12px !important;",
+          "    gap: 12px !important;",
+          "    max-width: 320px !important;",
+          "  }",
+          "  html body .v9-gauges-3 .gauge-val { font-size: 38px !important; line-height: 1 !important; }",
+          "  html body .v9-gauges-3 .gauge-lbl { font-size: 13px !important; }",
+          "  html body .v9-gauges-3 .ib-fg-d1-sub { font-size: 12px !important; }",
+          "  html body .v9-gauges-3 .ib-gauge-meaning { font-size: 12px !important; }",
+          "}"
+        ].join("\n");
+      }
+      head.appendChild(st);
+    }
+
+    function bootTuneB() {
+      applyTuneB();
+      setTimeout(applyTuneB, 350);
+      setTimeout(applyTuneB, 1100);
+      setTimeout(applyTuneB, 2400);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", bootTuneB);
+    } else {
+      bootTuneB();
+    }
+    window.addEventListener("load", bootTuneB);
+  } catch (_e) {}
+})();
+
+/* ============================================================================
+   IB_MOB_GAUGE_SVG_UNCLAMP_AND_CANDLE_261224
+   - Fix 1: Unclamp .v9-gauges-3 svg/canvas (removes legacy max-width:104px / max-height:58px)
+            so mobile thermometers render at full 290x152 size
+   - Fix 2: Upgrade #v10SignalOverlayChart to Korean red/blue candlesticks
+            (양봉 #ef4444 / 음봉 #3b82f6) + slimmer overlay line widths (1.0~1.15px)
+   ============================================================================ */
+(function () {
+  try {
+    var path = (window.location && window.location.pathname ? window.location.pathname : "/").replace(/\/+$/, "") || "/";
+    if (path !== "/" && path !== "/index.html") return;
+
+    var STYLE_ID = "ibMobGaugeSvgUnclampStyle";
+
+    function ensureSvgUnclampStyle() {
+      var head = document.head || document.getElementsByTagName("head")[0];
+      if (!head) return;
+      var st = document.getElementById(STYLE_ID);
+      if (!st) {
+        st = document.createElement("style");
+        st.id = STYLE_ID;
+        st.textContent = [
+          "@media (max-width: 768px) {",
+          "  html body .v9-gauges-3 svg,",
+          "  html body .v9-gauges-3 canvas,",
+          "  html body #gFg svg,",
+          "  html body #gDd svg,",
+          "  html body #gTemp svg {",
+          "    max-width: none !important;",
+          "    max-height: none !important;",
+          "    width: 100% !important;",
+          "    height: 100% !important;",
+          "  }",
+          "  html body .v9-gauges-3 .ib-fg-d1-hud-top,",
+          "  html body .v9-gauges-3 .ib-fg-d1-hud-k,",
+          "  html body .v9-gauges-3 .ib-fg-d1-hud-chg,",
+          "  html body .v9-gauges-3 .v9-card-foot {",
+          "    display: revert !important;",
+          "  }",
+          "  html body .v9-gauges-3 .ib-fg-d1-hud-top {",
+          "    display: flex !important;",
+          "  }",
+          "}"
+        ].join("\n");
+      }
+      head.appendChild(st);
+    }
+
+    function buildOhlcForDates(dates, fallbackCloses, seriesName) {
+      var D = window.liveMarket || window.__ibLastData || null;
+      var isSpx = String(seriesName || "").indexOf("S&P") !== -1;
+      var rawArr = D ? (isSpx && Array.isArray(D.spx_series) && D.spx_series.length ? D.spx_series : (Array.isArray(D.series) ? D.series : [])) : [];
+      var byDate = {};
+      for (var i = 0; i < rawArr.length; i++) {
+        if (rawArr[i] && rawArr[i].d) byDate[rawArr[i].d] = rawArr[i];
+      }
+      var out = [];
+      var prevC = null;
+      for (var k = 0; k < dates.length; k++) {
+        var d = dates[k];
+        var row = byDate[d];
+        var fc = fallbackCloses && fallbackCloses[k] != null ? Number(fallbackCloses[k]) : NaN;
+        var c = (row && row.c != null && isFinite(Number(row.c))) ? Number(row.c) : fc;
+        if (!isFinite(c)) {
+          out.push([null, null, null, null]);
+          continue;
+        }
+        var o = (row && row.o != null && isFinite(Number(row.o))) ? Number(row.o) : (prevC != null ? prevC : c);
+        var h = (row && row.h != null && isFinite(Number(row.h))) ? Number(row.h) : Math.max(o, c);
+        var l = (row && row.l != null && isFinite(Number(row.l))) ? Number(row.l) : Math.min(o, c);
+        if (h < Math.max(o, c)) h = Math.max(o, c);
+        if (l > Math.min(o, c)) l = Math.min(o, c);
+        out.push([Number(o.toFixed(2)), Number(c.toFixed(2)), Number(l.toFixed(2)), Number(h.toFixed(2))]);
+        prevC = c;
+      }
+      return out;
+    }
+
+    function transformSignalOption(opt) {
+      if (!opt || !Array.isArray(opt.series) || !opt.series.length) return opt;
+      var xAxes = Array.isArray(opt.xAxis) ? opt.xAxis : (opt.xAxis ? [opt.xAxis] : []);
+      var dates = xAxes.length && Array.isArray(xAxes[0].data) ? xAxes[0].data : null;
+
+      if (xAxes.length) {
+        for (var xi = 0; xi < xAxes.length; xi++) {
+          if (xAxes[xi]) xAxes[xi].boundaryGap = true;
+        }
+      }
+
+      for (var si = 0; si < opt.series.length; si++) {
+        var s = opt.series[si];
+        if (!s) continue;
+        if (si === 0 && dates && (s.type === "line" || s.type === "candlestick")) {
+          if (s.type === "line") {
+            var ohlc = buildOhlcForDates(dates, s.data, s.name);
+            s.type = "candlestick";
+            s.data = ohlc;
+            delete s.smooth;
+            delete s.showSymbol;
+            delete s.lineStyle;
+            delete s.areaStyle;
+          }
+          s.itemStyle = {
+            color: "#ef4444",
+            color0: "#3b82f6",
+            borderColor: "#ef4444",
+            borderColor0: "#3b82f6",
+            borderWidth: 1
+          };
+          s.barMaxWidth = 8;
+          s.barMinWidth = 1.5;
+        } else if (s.type === "line") {
+          s.lineStyle = s.lineStyle || {};
+          var w = Number(s.lineStyle.width || 1.5);
+          s.lineStyle.width = w >= 1.8 ? 1.15 : 1.0;
+        } else if (s.type === "scatter") {
+          if (typeof s.symbolSize === "number") {
+            s.symbolSize = s.symbolSize >= 8 ? 7 : 5;
+          }
+        }
+      }
+      return opt;
+    }
+
+    function patchChartInstance(inst) {
+      if (!inst || inst.__ibCandlePatched) return;
+      inst.__ibCandlePatched = true;
+      var origSetOption = inst.setOption;
+      inst.setOption = function (opt, notMerge, lazyUpdate) {
+        try {
+          transformSignalOption(opt);
+        } catch (_e) {}
+        return origSetOption.call(this, opt, notMerge, lazyUpdate);
+      };
+    }
+
+    function hookSignalChart() {
+      ensureSvgUnclampStyle();
+      if (typeof window.echarts === "undefined") return;
+      if (!window.echarts.__ibSignalInitWrapped) {
+        window.echarts.__ibSignalInitWrapped = true;
+        var origInit = window.echarts.init;
+        window.echarts.init = function (dom) {
+          var inst = origInit.apply(this, arguments);
+          if (dom && dom.id === "v10SignalOverlayChart") {
+            patchChartInstance(inst);
+          }
+          return inst;
+        };
+      }
+      var el = document.getElementById("v10SignalOverlayChart");
+      if (el) {
+        var existing = window.echarts.getInstanceByDom(el);
+        if (existing && !existing.__ibCandlePatched) {
+          patchChartInstance(existing);
+          if (typeof window.renderV10SignalOverlay === "function") {
+            try { window.renderV10SignalOverlay(); } catch (_e) {}
+          }
+        }
+      }
+    }
+
+    function bootAll() {
+      hookSignalChart();
+      setTimeout(hookSignalChart, 400);
+      setTimeout(hookSignalChart, 1200);
+      setTimeout(hookSignalChart, 2600);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", bootAll);
+    } else {
+      bootAll();
+    }
+    window.addEventListener("load", bootAll);
+  } catch (_e) {}
+})();
+
+/* ============================================================================
+   IB_HOME_CLEANUP_HIDE4_261224
+   - Hide 4 redundant blocks on Home (PC & Mobile):
+     1) 탐색·저장·체험 도구 (#ibCPlanUtilBar)
+     2) 투자 명언 바 (#ibQuoteGameBar)
+     3) 핵심 요약·오늘의 시장 판독 (#v9SummaryPanel)
+     4) M7 빅테크 바 (#v10M7Bar)
+   ============================================================================ */
+(function () {
+  try {
+    var path = (window.location && window.location.pathname ? window.location.pathname : "/").replace(/\/+$/, "") || "/";
+    if (path !== "/" && path !== "/index.html") return;
+
+    function injectHide4Style() {
+      var head = document.head || document.getElementsByTagName("head")[0];
+      if (!head) return;
+      var st = document.getElementById("ibHomeHide4Style261224");
+      if (!st) {
+        st = document.createElement("style");
+        st.id = "ibHomeHide4Style261224";
+        st.textContent = [
+          "html body #ibCPlanUtilBar,",
+          "html body .ib-cplan-util-bar,",
+          "html body #ibQuoteGameBar,",
+          "html body .ib-quote-game-bar,",
+          "html body #v9SummaryPanel,",
+          "html body .v9-summary-panel,",
+          "html body #v10M7Bar,",
+          "html body .v10-m7-bar {",
+          "  display: none !important;",
+          "}"
+        ].join("\n");
+      }
+      head.appendChild(st);
+    }
+
+    injectHide4Style();
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", injectHide4Style);
+    }
+    window.addEventListener("load", injectHide4Style);
+  } catch (_e) {}
+})();
+
+/* ============================================================================
+   IB_UNIFIED_TECH_CHART_STYLE_261224
+   - Global ECharts style unifier matching #techChart (TradingView/HTS style):
+     * Korean Rose-Red (#f43f5e) / Cobalt-Blue (#3b82f6) crisp candlesticks
+     * Right-aligned Y-axis (except right-endLabel charts like #ibvMainChart)
+     * Subtle horizontal gridlines (rgba(148,163,184,0.09)), compact YY-MM-DD x-axis
+     * Sleek line widths (1.15~1.5px; 200MA rose-pink dashed #f472b6)
+     * Unified glass slate tooltip & dashed crosshair
+   ============================================================================ */
+(function () {
+  try {
+    if (window.__ibUnifiedTechChartStyle) return;
+    window.__ibUnifiedTechChartStyle = true;
+
+    var SKIP_IDS = { techChart: 1, subOscChart: 1, vpChart: 1 };
+
+    function isCartesianTimeSeries(opt) {
+      if (!opt || !Array.isArray(opt.series) || !opt.series.length) return false;
+      var hasLineOrCandle = false;
+      for (var i = 0; i < opt.series.length; i++) {
+        var s = opt.series[i];
+        if (s && (s.type === "line" || s.type === "candlestick")) {
+          hasLineOrCandle = true;
+          break;
+        }
+      }
+      if (!hasLineOrCandle) return false;
+      var xs = Array.isArray(opt.xAxis) ? opt.xAxis : (opt.xAxis ? [opt.xAxis] : []);
+      var ys = Array.isArray(opt.yAxis) ? opt.yAxis : (opt.yAxis ? [opt.yAxis] : []);
+      if (!xs.length || !ys.length) return false;
+      var x0 = xs[0];
+      if (!x0 || (x0.type && x0.type !== "category" && x0.type !== "time")) return false;
+      return true;
+    }
+
+    function applyUnifiedTechStyle(opt, domId) {
+      if (!isCartesianTimeSeries(opt)) return opt;
+      var isLight = document.documentElement.classList.contains("light") || document.documentElement.getAttribute("data-theme") === "light";
+      var txtColor = isLight ? "#475569" : "#94a3b8";
+      var splitColor = isLight ? "rgba(15,23,42,0.07)" : "rgba(148,163,184,0.09)";
+      var axisLineColor = isLight ? "rgba(15,23,42,0.18)" : "rgba(148,163,184,0.22)";
+      var keepLeftY = (domId === "ibvMainChart");
+
+      opt.backgroundColor = "transparent";
+
+      // Tooltip styling
+      if (opt.tooltip && typeof opt.tooltip === "object") {
+        opt.tooltip.backgroundColor = isLight ? "rgba(255,255,255,0.96)" : "rgba(11,17,32,0.95)";
+        opt.tooltip.borderColor = isLight ? "#cbd5e1" : "rgba(148,163,184,0.24)";
+        opt.tooltip.borderWidth = 1;
+        opt.tooltip.textStyle = Object.assign({ fontSize: 12 }, opt.tooltip.textStyle || {}, {
+          color: isLight ? "#0f172a" : "#f1f5f9"
+        });
+        opt.tooltip.axisPointer = Object.assign({
+          type: "line",
+          lineStyle: { color: "rgba(148,163,184,0.35)", type: "dashed", width: 1 }
+        }, opt.tooltip.axisPointer || {});
+      }
+
+      // Legend styling
+      if (opt.legend && typeof opt.legend === "object" && !Array.isArray(opt.legend)) {
+        opt.legend.textStyle = Object.assign({}, opt.legend.textStyle || {}, {
+          color: txtColor,
+          fontSize: 11
+        });
+      }
+
+      // Grid adjustment for right-aligned Y-axis
+      if (!keepLeftY && opt.grid) {
+        var grids = Array.isArray(opt.grid) ? opt.grid : [opt.grid];
+        var isMob = window.innerWidth <= 768;
+        for (var gi = 0; gi < grids.length; gi++) {
+          var g = grids[gi];
+          if (!g) continue;
+          if (typeof g.left === "number" && g.left >= 36) g.left = isMob ? 10 : 14;
+          if (typeof g.right === "number" && g.right < 44) g.right = isMob ? 46 : 54;
+        }
+      }
+
+      // X-axis compact YY-MM-DD & subtle ticks
+      var xs = Array.isArray(opt.xAxis) ? opt.xAxis : [opt.xAxis];
+      for (var xi = 0; xi < xs.length; xi++) {
+        var xa = xs[xi];
+        if (!xa) continue;
+        xa.axisLine = Object.assign({}, xa.axisLine || {}, { show: true, lineStyle: { color: axisLineColor, width: 1 } });
+        xa.axisTick = Object.assign({}, xa.axisTick || {}, { show: true, length: 4, lineStyle: { color: axisLineColor } });
+        xa.axisLabel = Object.assign({}, xa.axisLabel || {}, { color: txtColor, fontSize: 10.5, hideOverlap: true });
+        if (!xa.axisLabel.formatter && Array.isArray(xa.data) && xa.data.length && /^\d{4}-\d{2}-\d{2}$/.test(String(xa.data[0]))) {
+          xa.axisLabel.formatter = function (v) {
+            var s = String(v || "");
+            return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s.slice(2) : s;
+          };
+        }
+      }
+
+      // Y-axis right-aligned + faint horizontal gridlines
+      var ys = Array.isArray(opt.yAxis) ? opt.yAxis : [opt.yAxis];
+      for (var yi = 0; yi < ys.length; yi++) {
+        var ya = ys[yi];
+        if (!ya) continue;
+        if (!keepLeftY && yi < 2) {
+          ya.position = "right";
+        }
+        ya.axisLine = { show: false };
+        ya.axisTick = { show: false };
+        ya.axisLabel = Object.assign({}, ya.axisLabel || {}, {
+          color: (yi === 2 && ya.axisLabel && ya.axisLabel.color) ? ya.axisLabel.color : txtColor,
+          fontSize: 10.5
+        });
+        ya.splitLine = Object.assign({}, ya.splitLine || {}, {
+          lineStyle: { color: splitColor, width: 1 }
+        });
+      }
+
+      // Series styling: rose-red/cobalt-blue candles & sleek lines
+      for (var si = 0; si < opt.series.length; si++) {
+        var sr = opt.series[si];
+        if (!sr) continue;
+        var nm = String(sr.name || "");
+        if (sr.type === "candlestick") {
+          sr.itemStyle = {
+            color: "#f43f5e",
+            color0: "#3b82f6",
+            borderColor: "#f43f5e",
+            borderColor0: "#3b82f6",
+            borderWidth: 1
+          };
+          sr.barMaxWidth = 6;
+          sr.barMinWidth = 1.5;
+        } else if (sr.type === "line") {
+          sr.lineStyle = sr.lineStyle || {};
+          if (nm.indexOf("200일선") !== -1 || nm.indexOf("200MA") !== -1) {
+            sr.lineStyle.color = "#f472b6";
+            sr.lineStyle.type = "dashed";
+            sr.lineStyle.width = 1.3;
+            sr.itemStyle = Object.assign({}, sr.itemStyle || {}, { color: "#f472b6" });
+          } else {
+            var curW = Number(sr.lineStyle.width || 1.4);
+            if (curW > 1.8) sr.lineStyle.width = 1.6;
+            else if (curW > 1.4) sr.lineStyle.width = 1.3;
+          }
+        }
+      }
+
+      return opt;
+    }
+
+    function wrapInstance(inst, dom) {
+      if (!inst || inst.__ibUnifiedStyled) return;
+      var domId = dom && dom.id ? dom.id : "";
+      if (SKIP_IDS[domId]) return;
+      inst.__ibUnifiedStyled = true;
+      var origSetOption = inst.setOption;
+      inst.setOption = function (opt, notMerge, lazyUpdate) {
+        try {
+          applyUnifiedTechStyle(opt, domId);
+        } catch (_e) {}
+        return origSetOption.call(this, opt, notMerge, lazyUpdate);
+      };
+    }
+
+    function installGlobalHook() {
+      if (typeof window.echarts === "undefined") return;
+      if (!window.echarts.__ibUnifiedInitWrapped) {
+        window.echarts.__ibUnifiedInitWrapped = true;
+        var origInit = window.echarts.init;
+        window.echarts.init = function (dom) {
+          var inst = origInit.apply(this, arguments);
+          wrapInstance(inst, dom);
+          return inst;
+        };
+      }
+      // Patch any already-mounted ECharts instances on the page
+      var nodes = document.querySelectorAll("[_echarts_instance_]");
+      for (var i = 0; i < nodes.length; i++) {
+        var el = nodes[i];
+        if (!el || SKIP_IDS[el.id]) continue;
+        var inst = window.echarts.getInstanceByDom(el);
+        if (inst && !inst.__ibUnifiedStyled) {
+          wrapInstance(inst, el);
+          try {
+            var curOpt = inst.getOption();
+            if (curOpt) inst.setOption(curOpt, true);
+          } catch (_e) {}
+        }
+      }
+    }
+
+    function bootUnified() {
+      installGlobalHook();
+      setTimeout(installGlobalHook, 450);
+      setTimeout(installGlobalHook, 1400);
+      setTimeout(installGlobalHook, 2800);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", bootUnified);
+    } else {
+      bootUnified();
+    }
+    window.addEventListener("load", bootUnified);
+  } catch (_e) {}
+})();
+
+// ================= IB_BLOG_EDITORIAL_POLISH_261224 =================
+// 1) 블로그 최신글 제목에서 '재테크베이비' 제거 + 네이버 블로그 썸네일 멀티 프록시(wsrv.nl -> weserv -> direct) 복구
+// 2) 하단 '미국증시 온도계 & 도구 허브 활용 해설' 텍스트 압축 + 핵심 볼드 강조로 가독성 개선
+// 3) 모바일(<640px) PER 밴드 차트 상단 범례·우측 라벨 겹침 미세 보정
+(function () {
+  'use strict';
+  if (window.__IB_BLOG_EDITORIAL_POLISH_261224) return;
+  window.__IB_BLOG_EDITORIAL_POLISH_261224 = true;
+
+  var p = (window.location && window.location.pathname ? window.location.pathname : '/').toLowerCase();
+  var isHome = (p === '/' || p === '/index.html' || p.endsWith('/index.html'));
+
+  function isNaverThumb(url) {
+    return /(?:pstatic\.net|blogfiles\.naver\.net|postfiles\.naver\.net)/i.test(String(url || ''));
+  }
+
+  function buildThumbCandidates(rawUrl) {
+    var u = String(rawUrl || '').trim();
+    if (!u) return [];
+    if (/^\/\//.test(u)) u = 'https:' + u;
+    else if (/^http:\/\//i.test(u)) u = u.replace(/^http:\/\//i, 'https://');
+
+    var list = [];
+    if (isNaverThumb(u)) {
+      var noQuery = u.split('?')[0];
+      var w800 = noQuery + '?type=w800';
+      // 1) Cloudflare wsrv.nl 프록시 (원본 URL — 네이버 리퍼러/핫링크 차단 우회)
+      list.push('https://wsrv.nl/?url=' + encodeURIComponent(u) + '&w=640&q=85&output=webp');
+      // 2) wsrv.nl + 고화질 w800 파라미터
+      if (w800 !== u) {
+        list.push('https://wsrv.nl/?url=' + encodeURIComponent(w800) + '&w=640&q=85&output=webp');
+      }
+      // 3) wsrv.nl + 쿼리 제거 원본
+      if (noQuery !== u) {
+        list.push('https://wsrv.nl/?url=' + encodeURIComponent(noQuery) + '&w=640&q=85&output=webp');
+      }
+      // 4) images.weserv.nl 백업
+      list.push('https://images.weserv.nl/?url=' + encodeURIComponent(u.replace(/^https?:\/\//i, '')) + '&w=640&output=webp');
+      // 5) 직접 로드 (no-referrer)
+      list.push(u);
+    } else {
+      list.push(u);
+    }
+    return list;
+  }
+
+  // 1) 전역 썸네일 URL 정규화 & 멀티 폴백 교체
+  window.__ibNormThumbUrl = function (rawUrl) {
+    var cands = buildThumbCandidates(rawUrl);
+    return cands.length ? cands[0] : '';
+  };
+
+  window.__ibThumbFallback = function (imgEl, cat, title, acc) {
+    try {
+      if (!imgEl || !imgEl.parentNode) return;
+      var orig = imgEl.getAttribute('data-orig-raw') || imgEl.getAttribute('data-orig-src') || imgEl.src || '';
+      // wsrv.nl로 이미 변환된 data-orig-src에서 원본 URL 추출
+      var m = orig.match(/[?&]url=([^&]+)/i);
+      if (m && m[1]) {
+        try { orig = decodeURIComponent(m[1]); } catch (_e) {}
+      }
+      var cands = buildThumbCandidates(orig);
+      var idx = parseInt(imgEl.getAttribute('data-ib-try') || '0', 10) + 1;
+      if (idx < cands.length) {
+        imgEl.setAttribute('data-ib-try', String(idx));
+        imgEl.setAttribute('referrerpolicy', 'no-referrer');
+        imgEl.src = cands[idx];
+        return;
+      }
+      // 모든 후보 실패 시에만 깔끔한 다크 카드 폴백
+      var a = acc || '#38bdf8';
+      var box = document.createElement('div');
+      box.style.cssText = 'height:100%;width:100%;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(circle at 85% 15%,' + a + '33,transparent 55%),linear-gradient(145deg,#131d31,#0a101d);box-sizing:border-box;';
+      box.innerHTML =
+        '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+          '<span style="font-size:10px;font-weight:800;color:' + a + ';background:' + a + '1f;border:1px solid ' + a + '44;padding:2px 7px;border-radius:999px;">' + (cat || '미국주식') + '</span>' +
+          '<span style="font-size:10px;font-weight:700;color:#64748b;">NAVER BLOG</span>' +
+        '</div>' +
+        '<div style="font-size:12.5px;font-weight:800;line-height:1.38;color:#e2e8f0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">' + (title || '') + '</div>';
+      imgEl.parentNode.replaceChild(box, imgEl);
+    } catch (_e) {}
+  };
+
+  function injectPolishCss() {
+    if (document.getElementById('IB_BLOG_EDITORIAL_POLISH_CSS_261224')) return;
+    var st = document.createElement('style');
+    st.id = 'IB_BLOG_EDITORIAL_POLISH_CSS_261224';
+    st.textContent = [
+      '#v9BlogGrid .v9-blog-thumb { position: relative; overflow: hidden; background: #0c1424; aspect-ratio: 16 / 9; }',
+      '#v9BlogGrid .v9-blog-thumb img { width: 100% !important; height: 100% !important; object-fit: cover !important; display: block !important; }',
+      '.ib-editorial-guide .ib-ed-list { list-style: none; padding: 0; margin: 0 0 14px; display: flex; flex-direction: column; gap: 10px; }',
+      '.ib-editorial-guide .ib-ed-list li { margin: 0; padding: 11px 13px; border-radius: 11px; background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(148, 163, 184, 0.16); color: #cbd5e1; font-size: 13.5px; line-height: 1.68; }',
+      '.ib-editorial-guide strong { color: #f8fafc; font-weight: 800; }',
+      '.ib-editorial-guide .ib-ed-note { margin: 0 0 14px; font-size: 12px; color: #94a3b8; line-height: 1.55; }',
+      'html.light .ib-editorial-guide .ib-ed-list li, html[data-theme="light"] .ib-editorial-guide .ib-ed-list li { background: rgba(241, 245, 249, 0.85); border-color: rgba(148, 163, 184, 0.28); color: #334155; }',
+      'html.light .ib-editorial-guide strong, html[data-theme="light"] .ib-editorial-guide strong { color: #0f172a; }'
+    ].join('\n');
+    (document.head || document.documentElement).appendChild(st);
+  }
+
+  function cleanBrandWords() {
+    try {
+      // 1) '재테크베이비 블로그 최신글' -> '블로그 최신글'
+      var titles = document.querySelectorAll('.v9-creator-grid .v9-feed-title span');
+      for (var i = 0; i < titles.length; i++) {
+        var txt = (titles[i].textContent || '').trim();
+        if (txt.indexOf('재테크베이비') !== -1) {
+          titles[i].textContent = txt.replace(/재테크베이비\s*/g, '').trim();
+        }
+      }
+      // 2) 쇼츠 폴백 배너 내 '재테크베이비 ' 제거
+      var shortsEl = document.getElementById('v9ShortsGrid');
+      if (shortsEl) {
+        var divs = shortsEl.querySelectorAll('div');
+        for (var j = 0; j < divs.length; j++) {
+          if (divs[j].children.length === 0 && (divs[j].textContent || '').indexOf('재테크베이비') !== -1) {
+            divs[j].textContent = divs[j].textContent.replace(/재테크베이비\s*/g, '').trim();
+          }
+        }
+      }
+    } catch (_e) {}
+  }
+
+  var _blogThumbPatched = false;
+  function upgradeBlogThumbsFromFeed() {
+    var bg = document.getElementById('v9BlogGrid');
+    if (!bg) return;
+    // 이미 정상 로드된 img가 1개 이상 있으면 패스
+    var okImgs = bg.querySelectorAll('img');
+    var allLoaded = okImgs.length > 0;
+    for (var k = 0; k < okImgs.length; k++) {
+      if (!okImgs[k].complete || okImgs[k].naturalWidth === 0) {
+        allLoaded = false;
+        break;
+      }
+    }
+    if (allLoaded && _blogThumbPatched) return;
+
+    fetch('./data/content_feed.json?t=' + Math.floor(Date.now() / 60000))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (feed) {
+        if (!feed || !Array.isArray(feed.blogs) || !feed.blogs.length) return;
+        var grid = document.getElementById('v9BlogGrid');
+        if (!grid) return;
+        var accents = ['#22c55e', '#60a5fa', '#a78bfa', '#f59e0b'];
+        _blogThumbPatched = true;
+        grid.innerHTML = feed.blogs.slice(0, 4).map(function (b, i) {
+          var acc = accents[i % 4];
+          var rawThumb = String(b.thumb || '').trim();
+          var cands = buildThumbCandidates(rawThumb);
+          var firstSrc = cands.length ? cands[0] : '';
+          var safeAlt = String(b.title || '').replace(/"/g, '&quot;');
+          var safeCat = String(b.cat || '미국주식').replace(/'/g, '');
+          var safeTtlJs = String(b.title || '').replace(/['"\\]/g, '');
+          var safeRawAttr = rawThumb.replace(/"/g, '&quot;');
+          var thumbHtml = firstSrc
+            ? '<img src="' + firstSrc + '" data-orig-raw="' + safeRawAttr + '" data-ib-try="0" alt="' + safeAlt + '" loading="lazy" referrerpolicy="no-referrer" onerror="window.__ibThumbFallback && window.__ibThumbFallback(this,\'' + safeCat + '\',\'' + safeTtlJs + '\',\'' + acc + '\')" />'
+            : '<div style="height:100%;width:100%;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(circle at 85% 15%,' + acc + '33,transparent 55%),linear-gradient(145deg,#131d31,#0a101d);box-sizing:border-box;"><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:10px;font-weight:800;color:' + acc + ';background:' + acc + '1f;border:1px solid ' + acc + '44;padding:2px 7px;border-radius:999px;">' + (b.cat || '미국주식') + '</span><span style="font-size:10px;font-weight:700;color:#64748b;">NAVER BLOG</span></div><div style="font-size:12.5px;font-weight:800;line-height:1.38;color:#e2e8f0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">' + (b.title || '') + '</div></div>';
+          return '<a class="v9-blog-card" href="' + b.url + '" target="_blank" rel="noopener">' +
+            '<div class="v9-blog-thumb">' + thumbHtml + '</div>' +
+            '<div class="v9-blog-body"><div class="v9-blog-meta"><span class="v9-blog-cat">' + (b.cat || '미국주식') + '</span><span>' + (b.date || '') + '</span></div><div class="v9-blog-ttl">' + (b.title || '') + '</div></div>' +
+          '</a>';
+        }).join('');
+      })
+      .catch(function () {});
+  }
+
+  function polishEditorialGuide() {
+    try {
+      var sec = document.querySelector('section.ib-editorial-guide');
+      if (!sec || sec.getAttribute('data-ib-polished') === '1') return;
+      sec.setAttribute('data-ib-polished', '1');
+
+      // 상단 배지 및 제목 유지·정돈
+      var h2 = sec.querySelector('h2');
+      if (h2 && h2.textContent.indexOf('미국증시 온도계') !== -1) {
+        h2.textContent = '미국증시 온도계 & 도구 허브 활용법';
+      }
+
+      // 긴 3개 문단(<p>)을 핵심 3줄 카드 + 볼드 강조로 압축 교체
+      var ps = sec.querySelectorAll(':scope > p');
+      if (ps.length >= 2) {
+        var ul = document.createElement('ul');
+        ul.className = 'ib-ed-list';
+        ul.innerHTML =
+          '<li><strong>1. 시장 위치 먼저 확인</strong> — 나스닥100·S&amp;P500의 <strong>200일선 이격도 · VIX · 공포탐욕지수</strong>를 한 화면에서 점검해, 뉴스나 감정 대신 <strong>객관적 수치</strong>로 과열·조정 구간을 판단합니다.</li>' +
+          '<li><strong>2. 내 계좌 숫자로 바로 시뮬레이션</strong> — 지수 확인 직후 <strong>환율 · 해외주식 양도세(250만 원 공제) · ISA/연금저축 · ETF 보수</strong> 계산기로 세후 실수령액을 비교할 수 있습니다.</li>' +
+          '<li><strong>3. 로그인 없음 · 100% 브라우저 계산</strong> — 입력한 금액과 수익 데이터는 <strong>외부 서버에 저장·전송되지 않으며</strong>, 모든 연산은 내 기기 브라우저 안에서만 실행됩니다.</li>';
+
+        var note = document.createElement('p');
+        note.className = 'ib-ed-note';
+        note.innerHTML = '※ 본 사이트의 지표와 계산 결과는 <strong>정보 제공·학습 목적</strong>이며 투자·세무 자문이 아닙니다. 실제 매매·신고 전 증권사 및 국세청 기준을 함께 확인하세요.';
+
+        ps[0].parentNode.insertBefore(ul, ps[0]);
+        ps[0].parentNode.insertBefore(note, ps[0]);
+        for (var i = 0; i < ps.length; i++) {
+          ps[i].remove();
+        }
+      }
+
+      // FAQ 답변도 간결하게 볼드 강조
+      var dets = sec.querySelectorAll('details');
+      if (dets.length >= 3) {
+        var d0 = dets[0].querySelector('div');
+        var d1 = dets[1].querySelector('div');
+        var d2 = dets[2].querySelector('div');
+        if (d0) d0.innerHTML = '나스닥100·S&amp;P500의 <strong>200일선 이격도</strong>, <strong>변동성(VIX)</strong>, <strong>공포·탐욕 지수</strong> 등 장기 추세와 단기 심리를 함께 보여주는 공개 시장 지표를 기준으로 산출합니다.';
+        if (d1) d1.innerHTML = '<strong>아니요.</strong> 모든 계산기는 <strong>사용자 브라우저 내부</strong>에서만 동작하며, 입력한 금액·수익·연봉은 외부 서버로 전송되거나 저장되지 않습니다.';
+        if (d2) d2.innerHTML = '홈에서 <strong>미국증시 온도·200일선 이격도</strong>를 확인한 뒤, <strong>환율 → 해외주식 양도세 → ETF 보수·배당</strong> 계산기 순으로 점검하는 것을 권장합니다.';
+      }
+    } catch (_e) {}
+  }
+
+  function fixMobileValBandSpacing() {
+    try {
+      if ((window.innerWidth || 1024) >= 640 || typeof window.echarts === 'undefined') return;
+      var mainEl = document.getElementById('ibvMainChart');
+      if (mainEl) {
+        var ins1 = window.echarts.getInstanceByDom(mainEl);
+        if (ins1) ins1.setOption({ grid: { top: 58, right: 44 } }, false);
+      }
+      var peEl = document.getElementById('ibvPeChart');
+      if (peEl) {
+        var ins2 = window.echarts.getInstanceByDom(peEl);
+        if (ins2) ins2.setOption({ grid: { top: 54, right: 56 } }, false);
+      }
+    } catch (_e) {}
+  }
+
+  function runAll() {
+    injectPolishCss();
+    if (isHome) {
+      cleanBrandWords();
+      polishEditorialGuide();
+      upgradeBlogThumbsFromFeed();
+      setTimeout(cleanBrandWords, 500);
+      setTimeout(upgradeBlogThumbsFromFeed, 1200);
+      setTimeout(fixMobileValBandSpacing, 800);
+      setTimeout(fixMobileValBandSpacing, 2000);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', runAll);
+  } else {
+    runAll();
+  }
+  window.addEventListener('load', function () {
+    setTimeout(runAll, 300);
+  });
 })();
