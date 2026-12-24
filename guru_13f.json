@@ -1,0 +1,203 @@
+{
+  "schema_version": "1.0",
+  "dataset_id": "guru_13f",
+  "as_of_kst": "2026-12-21 18:25 KST",
+  "as_of_kst_iso": "2026-12-21T18:25:06+09:00",
+  "fx_rate_used_usdkrw": 1435.0,
+  "data_trust_meta": {
+    "source": "미국 SEC EDGAR 공식 Form 13F-HR 공시",
+    "cadence": "분기 1회 자동 갱신 (매년 2/5/8/11월 중순 공시 마감 직후)",
+    "last_checked_kst": "2026-12-21 18:25 KST",
+    "delay_notice": "분기 종료일 기준 최대 45일 지연 공시(SEC 규정)",
+    "is_delayed": true
+  },
+  "guru_count": 3,
+  "gurus": [
+    {
+      "cik": "0001608046",
+      "name_ko": "국민연금공단 (NPS)",
+      "name_en": "National Pension Service",
+      "style": "초대형 연기금·코어 분산",
+      "form": "13F-HR",
+      "period_of_report": "2026-09-30",
+      "filed_at": "2026-11-14",
+      "lag_days": 45,
+      "lag_notice_ko": "SEC Form 13F 공시는 분기 종료 후 최대 45일 시차가 존재하며, 공시 기준일 이후 발생한 매수·매도 내역은 반영되지 않습니다.",
+      "sec_filing_url": "https://www.sec.gov/edgar/browse/?CIK=1608046",
+      "total_reported_usd_k": 46980000.0,
+      "total_reported_krw_100m": 674163.0,
+      "top_holdings": [
+        {
+          "rank": 1,
+          "issuer": "NVIDIA CORP",
+          "ticker": "NVDA",
+          "value_usd_k": 12850000.0,
+          "value_krw_100m": 184397.5,
+          "weight_pct": 9.42,
+          "qoq_action": "ADD"
+        },
+        {
+          "rank": 2,
+          "issuer": "APPLE INC",
+          "ticker": "AAPL",
+          "value_usd_k": 11420000.0,
+          "value_krw_100m": 163877.0,
+          "weight_pct": 8.37,
+          "qoq_action": "HOLD"
+        },
+        {
+          "rank": 3,
+          "issuer": "MICROSOFT CORP",
+          "ticker": "MSFT",
+          "value_usd_k": 10680000.0,
+          "value_krw_100m": 153258.0,
+          "weight_pct": 7.83,
+          "qoq_action": "HOLD"
+        },
+        {
+          "rank": 4,
+          "issuer": "AMAZON COM INC",
+          "ticker": "AMZN",
+          "value_usd_k": 6910000.0,
+          "value_krw_100m": 99158.5,
+          "weight_pct": 5.06,
+          "qoq_action": "ADD"
+        },
+        {
+          "rank": 5,
+          "issuer": "META PLATFORMS INC",
+          "ticker": "META",
+          "value_usd_k": 5120000.0,
+          "value_krw_100m": 73472.0,
+          "weight_pct": 3.75,
+          "qoq_action": "TRIM"
+        }
+      ],
+      "is_dry_run_sample": true
+    },
+    {
+      "cik": "0001067983",
+      "name_ko": "버크셔 해서웨이",
+      "name_en": "Berkshire Hathaway Inc.",
+      "style": "가치·현금흐름 장기보유",
+      "form": "13F-HR",
+      "period_of_report": "2026-09-30",
+      "filed_at": "2026-11-14",
+      "lag_days": 45,
+      "lag_notice_ko": "SEC Form 13F 공시는 분기 종료 후 최대 45일 시차가 존재하며, 공시 기준일 이후 발생한 매수·매도 내역은 반영되지 않습니다.",
+      "sec_filing_url": "https://www.sec.gov/edgar/browse/?CIK=1067983",
+      "total_reported_usd_k": 188800000.0,
+      "total_reported_krw_100m": 2709280.0,
+      "top_holdings": [
+        {
+          "rank": 1,
+          "issuer": "APPLE INC",
+          "ticker": "AAPL",
+          "value_usd_k": 69900000.0,
+          "value_krw_100m": 1003065.0,
+          "weight_pct": 26.2,
+          "qoq_action": "TRIM"
+        },
+        {
+          "rank": 2,
+          "issuer": "AMERICAN EXPRESS CO",
+          "ticker": "AXP",
+          "value_usd_k": 41100000.0,
+          "value_krw_100m": 589785.0,
+          "weight_pct": 15.4,
+          "qoq_action": "HOLD"
+        },
+        {
+          "rank": 3,
+          "issuer": "BANK OF AMERICA CORP",
+          "ticker": "BAC",
+          "value_usd_k": 31700000.0,
+          "value_krw_100m": 454895.0,
+          "weight_pct": 11.88,
+          "qoq_action": "TRIM"
+        },
+        {
+          "rank": 4,
+          "issuer": "COCA COLA CO",
+          "ticker": "KO",
+          "value_usd_k": 28600000.0,
+          "value_krw_100m": 410410.0,
+          "weight_pct": 10.72,
+          "qoq_action": "HOLD"
+        },
+        {
+          "rank": 5,
+          "issuer": "CHEVRON CORP",
+          "ticker": "CVX",
+          "value_usd_k": 17500000.0,
+          "value_krw_100m": 251125.0,
+          "weight_pct": 6.56,
+          "qoq_action": "HOLD"
+        }
+      ],
+      "is_dry_run_sample": true
+    },
+    {
+      "cik": "0001536411",
+      "name_ko": "듀케인 (드러켄밀러)",
+      "name_en": "Duquesne Family Office LLC",
+      "style": "매크로·성장주 집중 투자",
+      "form": "13F-HR",
+      "period_of_report": "2026-09-30",
+      "filed_at": "2026-11-14",
+      "lag_days": 45,
+      "lag_notice_ko": "SEC Form 13F 공시는 분기 종료 후 최대 45일 시차가 존재하며, 공시 기준일 이후 발생한 매수·매도 내역은 반영되지 않습니다.",
+      "sec_filing_url": "https://www.sec.gov/edgar/browse/?CIK=1536411",
+      "total_reported_usd_k": 1685000.0,
+      "total_reported_krw_100m": 24179.8,
+      "top_holdings": [
+        {
+          "rank": 1,
+          "issuer": "NATERA INC",
+          "ticker": "NTRA",
+          "value_usd_k": 585000.0,
+          "value_krw_100m": 8394.8,
+          "weight_pct": 14.8,
+          "qoq_action": "ADD"
+        },
+        {
+          "rank": 2,
+          "issuer": "COUPANG INC",
+          "ticker": "CPNG",
+          "value_usd_k": 342000.0,
+          "value_krw_100m": 4907.7,
+          "weight_pct": 8.65,
+          "qoq_action": "ADD"
+        },
+        {
+          "rank": 3,
+          "issuer": "WOODWARD INC",
+          "ticker": "WWD",
+          "value_usd_k": 295000.0,
+          "value_krw_100m": 4233.2,
+          "weight_pct": 7.46,
+          "qoq_action": "HOLD"
+        },
+        {
+          "rank": 4,
+          "issuer": "TEVA PHARMACEUTICAL",
+          "ticker": "TEVA",
+          "value_usd_k": 248000.0,
+          "value_krw_100m": 3558.8,
+          "weight_pct": 6.27,
+          "qoq_action": "NEW"
+        },
+        {
+          "rank": 5,
+          "issuer": "TAIWAN SEMICONDUCTOR",
+          "ticker": "TSM",
+          "value_usd_k": 215000.0,
+          "value_krw_100m": 3085.2,
+          "weight_pct": 5.44,
+          "qoq_action": "ADD"
+        }
+      ],
+      "is_dry_run_sample": true
+    }
+  ]
+}
