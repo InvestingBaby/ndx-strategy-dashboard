@@ -8274,3 +8274,187 @@ window.ibTrack = function(eventName, params) {
     }
   } catch (_e) {}
 })();
+
+
+/* === IB_MOBILE_HOME_FIRSTSCREEN_261224: Restore Mobile Top Nav Bar + First-Screen 3 Gauges & Chart === */
+(function () {
+  try {
+    if (window.__ibMobHomeFix261224) return;
+    window.__ibMobHomeFix261224 = true;
+
+    var p = (location.pathname || "/").toLowerCase();
+    if (p !== "/" && p !== "/index.html") return;
+
+    function injectMobHomeCss() {
+      if (document.getElementById("ibMobHomeCss261224")) return;
+      var st = document.createElement("style");
+      st.id = "ibMobHomeCss261224";
+      st.textContent =
+        "@media (max-width: 768px) {" +
+          /* 1) Single-row ultra-slim header (logo + icons on 1 row) */
+          ".ib-mob-hdr-1row {" +
+            "display:flex !important;flex-direction:row !important;flex-wrap:nowrap !important;" +
+            "align-items:center !important;justify-content:space-between !important;" +
+            "gap:6px !important;padding:6px 10px !important;min-height:44px !important;" +
+          "}" +
+          ".ib-mob-hdr-1row > * { margin:0 !important; }" +
+          /* 2) Restore visible horizontally scrollable Top Nav Bar on mobile */
+          ".ib-mob-nav-bar {" +
+            "display:flex !important;visibility:visible !important;opacity:1 !important;" +
+            "flex-direction:row !important;flex-wrap:nowrap !important;align-items:center !important;" +
+            "overflow-x:auto !important;-webkit-overflow-scrolling:touch;scrollbar-width:none;" +
+            "gap:6px !important;padding:6px 10px !important;margin:0 !important;" +
+            "border-bottom:1px solid rgba(148,163,184,0.16) !important;" +
+            "background:rgba(7,11,20,0.94) !important;position:sticky;top:0;z-index:35;" +
+          "}" +
+          ".ib-mob-nav-bar::-webkit-scrollbar { display:none; }" +
+          ".ib-mob-nav-bar > *, .ib-mob-nav-bar button, .ib-mob-nav-bar a {" +
+            "flex:0 0 auto !important;white-space:nowrap !important;" +
+            "font-size:12px !important;padding:5px 10px !important;min-height:30px !important;" +
+          "}" +
+          /* 3) Compact Tier 1 Status Bar above 3 gauges */
+          "#ibTier1Bar {" +
+            "padding:8px 10px !important;margin:6px 0 8px !important;gap:6px !important;" +
+          "}" +
+          "#ibTier1Bar .ib-t1-seg button { padding:5px 10px !important;font-size:12px !important; }" +
+          "#ibTier1Bar .ib-t1-msg { font-size:11.5px !important;line-height:1.35 !important; }" +
+          /* 4) 3 Gauges side-by-side in 1 compact row (온도계 3개 첫 화면 즉시 노출) */
+          ".v9-gauges-3 {" +
+            "display:grid !important;grid-template-columns:repeat(3, minmax(0, 1fr)) !important;" +
+            "gap:6px !important;margin:0 0 8px !important;" +
+          "}" +
+          ".v9-gauges-3 > * {" +
+            "padding:8px 6px !important;border-radius:12px !important;min-width:0 !important;" +
+            "display:flex !important;flex-direction:column !important;align-items:center !important;" +
+            "text-align:center !important;gap:3px !important;" +
+          "}" +
+          ".v9-gauges-3 .g-eyebrow, .v9-gauges-3 .g-meta, .v9-gauges-3 .g-chg," +
+          ".v9-gauges-3 .g-foot, .v9-gauges-3 .g-desc, .v9-gauges-3 .g-info-btn," +
+          ".v9-gauges-3 [class*='eyebrow'], .v9-gauges-3 [class*='change'], .v9-gauges-3 [class*='footnote'] {" +
+            "display:none !important;" +
+          "}" +
+          ".v9-gauges-3 h3, .v9-gauges-3 .g-title, .v9-gauges-3 [class*='title'] {" +
+            "font-size:11px !important;line-height:1.2 !important;margin:0 !important;" +
+            "white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important;max-width:100% !important;" +
+          "}" +
+          ".v9-gauges-3 svg, .v9-gauges-3 canvas {" +
+            "max-height:58px !important;width:100% !important;max-width:104px !important;margin:0 auto !important;" +
+          "}" +
+          ".v9-gauges-3 .g-val, .v9-gauges-3 .g-score, .v9-gauges-3 [class*='big'], .v9-gauges-3 [class*='score'] {" +
+            "font-size:16px !important;line-height:1.15 !important;font-variant-numeric:tabular-nums !important;" +
+          "}" +
+          ".v9-gauges-3 .ib-g-detail-hidden { display:none !important; }" +
+          ".v9-gauges-3.ib-g-expanded { grid-template-columns:1fr !important; }" +
+          ".v9-gauges-3.ib-g-expanded > * { align-items:stretch !important;text-align:left !important;padding:12px !important; }" +
+          ".v9-gauges-3.ib-g-expanded .ib-g-detail-hidden { display:block !important; }" +
+          ".v9-gauges-3.ib-g-expanded svg, .v9-gauges-3.ib-g-expanded canvas { max-height:120px !important;max-width:200px !important; }" +
+          "#ibMobGaugeExpandBtn {" +
+            "display:flex !important;align-items:center;justify-content:center;width:100%;" +
+            "margin:0 0 8px;padding:6px 10px;border-radius:9px;font-size:11.5px;font-weight:700;" +
+            "background:rgba(15,23,42,0.72);border:1px solid rgba(148,163,184,0.2);color:#94a3b8;cursor:pointer;" +
+          "}" +
+          /* 5) Compact main chart card so chart appears on screen 1 */
+          "#v10SignalCard { padding:10px 10px !important;margin-top:0 !important; }" +
+          "#v10SignalCard #v10SignalChart { height:245px !important;min-height:220px !important; }" +
+        "}" +
+        "@media (min-width: 769px) {" +
+          "#ibMobGaugeExpandBtn { display:none !important; }" +
+        "}";
+      (document.head || document.documentElement).appendChild(st);
+    }
+
+    function applyMobileFirstScreen() {
+      injectMobHomeCss();
+
+      // 1) Find & restore top navigation bar on mobile
+      var navCandidates = document.querySelectorAll("nav, .nav-bar, .v9-nav, .main-nav, .top-tabs, [role='navigation']");
+      var foundNav = null;
+      for (var i = 0; i < navCandidates.length; i++) {
+        var el = navCandidates[i];
+        var txt = (el.textContent || "");
+        if (txt.indexOf("시장 온도") !== -1 && (txt.indexOf("밸류") !== -1 || txt.indexOf("전략") !== -1 || txt.indexOf("게임") !== -1)) {
+          foundNav = el;
+          break;
+        }
+      }
+      if (foundNav) {
+        foundNav.classList.add("ib-mob-nav-bar");
+      }
+
+      // 2) Keep header brand + action icons on a single compact row on mobile
+      var hdr = document.querySelector("header, .top-bar, .hdr");
+      if (hdr) {
+        var firstRow = hdr.querySelector(".hdr-top, .top-row, .header-inner") || hdr;
+        if (firstRow && firstRow !== foundNav) {
+          firstRow.classList.add("ib-mob-hdr-1row");
+        }
+      }
+
+      // 3) Move '재테크 시뮬레이터' 3-button hub block BELOW the flagship charts so 3 gauges + chart lead Screen 1
+      var gauges = document.querySelector(".v9-gauges-3");
+      var sigCard = document.getElementById("v10SignalCard");
+      var tier4 = document.getElementById("ibTier4Wrap");
+      if (gauges) {
+        var headings = document.querySelectorAll("h2, h3, div");
+        var simBlock = null;
+        for (var j = 0; j < headings.length; j++) {
+          var h = headings[j];
+          if (h.children && h.children.length > 0 && h.tagName === "DIV") continue;
+          if ((h.textContent || "").trim() === "재테크 시뮬레이터") {
+            var box = h.closest("section, .card, .hub-wrap, .quick-hub") || h.parentElement;
+            if (box && box !== document.body && !box.contains(gauges)) {
+              simBlock = box;
+              break;
+            }
+          }
+        }
+        var targetAfter = tier4 || sigCard;
+        if (simBlock && targetAfter && targetAfter.parentNode && simBlock.compareDocumentPosition(gauges) & Node.DOCUMENT_POSITION_FOLLOWING) {
+          targetAfter.parentNode.insertBefore(simBlock, targetAfter.nextSibling);
+        }
+
+        // 4) Mark verbose sub-rows inside the 3 gauge cards as collapsible on mobile
+        Array.prototype.slice.call(gauges.children).forEach(function (card) {
+          Array.prototype.slice.call(card.children).forEach(function (ch) {
+            var t = (ch.textContent || "").trim();
+            if (ch.tagName === "TABLE" || ch.classList.contains("g-rows") || ch.classList.contains("g-table") || ch.classList.contains("g-sub-list") ||
+                t.indexOf("전일 (1D)") !== -1 || t.indexOf("104주 최고가") !== -1 || t.indexOf("2년 최고가") !== -1 || t.indexOf("RSI(14)") !== -1 || t.indexOf("공신력 5대") !== -1) {
+              ch.classList.add("ib-g-detail-hidden");
+            }
+          });
+        });
+
+        // Add mobile-only toggle button right below 3 gauges
+        if (!document.getElementById("ibMobGaugeExpandBtn") && gauges.parentNode) {
+          var btn = document.createElement("button");
+          btn.id = "ibMobGaugeExpandBtn";
+          btn.type = "button";
+          btn.textContent = "온도계 3종 상세 수치 펼치기 ▾";
+          btn.addEventListener("click", function () {
+            var exp = gauges.classList.toggle("ib-g-expanded");
+            btn.textContent = exp ? "온도계 3종 한눈에 접기 ▴" : "온도계 3종 상세 수치 펼치기 ▾";
+          });
+          gauges.parentNode.insertBefore(btn, gauges.nextSibling);
+        }
+      }
+
+      // Trigger ECharts resize after layout reorder
+      setTimeout(function () {
+        if (typeof echarts !== "undefined") {
+          var el = document.getElementById("v10SignalChart");
+          var inst = el && echarts.getInstanceByDom(el);
+          if (inst) inst.resize();
+        }
+      }, 180);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", function () { setTimeout(applyMobileFirstScreen, 360); });
+    } else {
+      setTimeout(applyMobileFirstScreen, 360);
+    }
+    window.addEventListener("load", function () {
+      setTimeout(applyMobileFirstScreen, 650);
+    });
+  } catch (_e) {}
+})();
