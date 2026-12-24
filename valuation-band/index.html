@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>2026 S&amp;P 500 · 나스닥100 PER 멀티플 밴드 &amp; 매크로 밸류에이션 | 재테크베이비</title>
-  <meta name="description" content="S&amp;P 500(15x~23x)과 나스닥100(18x~30x)의 역사적 PER 멀티플 밴드 차트, Forward P/E, 명목 ERP·실질 ECY, Shiller CAPE(최근 20년 평균 병기), 버핏지수, Rule of 20을 한눈에 확인하세요." />
+  <meta name="description" content="S&amp;P 500(15x~23x)과 나스닥100(18x~30x)의 역사적 PER 멀티플 밴드 차트, 향후 12개월 컨센서스 밴드, Forward P/E, 명목·실질 ERP, Shiller CAPE, 버핏지수, Rule of 20을 한눈에 확인하세요." />
   <link rel="canonical" href="https://investingbaby.com/valuation-band/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="재테크베이비" />
@@ -54,7 +54,7 @@
           },
           {
             "@type": "Question",
-            "name": "Shiller CAPE를 1881년 평균(17.8배)과 최근 20년 평균(~27배)으로 함께 보는 이유는 무엇인가요?",
+            "name": "Shiller CAPE를 1881년 평균(17.5배)과 최근 20년 평균(~26.6배)으로 함께 보는 이유는 무엇인가요?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "빅테크 중심의 높은 영업이익률, 자사주 매입 확대, 회계 기준 변화로 1990년대 이후 구조적 멀티플이 높아졌습니다. 1881년 장기 평균만 보면 항상 고평가로 왜곡될 수 있어 최근 20년 평균과 백분위를 함께 비교해야 실전 판단이 정확합니다."
@@ -101,8 +101,8 @@
     .verdict-main { font-size: 14px; font-weight: 800; color: #f8fafc; }
     .verdict-badge { font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: rgba(56,189,248,0.15); color: var(--accent); border: 1px solid rgba(56,189,248,0.35); white-space: nowrap; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 14px; }
-    .chart-box { width: 100%; height: 340px; }
-    .subchart-box { width: 100%; height: 155px; margin-top: 8px; border-top: 1px solid rgba(148,163,184,0.12); padding-top: 6px; }
+    .chart-box { width: 100%; height: 350px; }
+    .subchart-box { width: 100%; height: 165px; margin-top: 8px; border-top: 1px solid rgba(148,163,184,0.12); padding-top: 6px; }
     .one-assume { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
     .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 14px; }
     .kpi-card { background: var(--card2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 4px; }
@@ -129,8 +129,8 @@
     @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } .cta-grid { grid-template-columns: 1fr; } }
     @media (max-width: 520px) {
       h1 { font-size: 17px; }
-      .chart-box { height: 260px; }
-      .subchart-box { height: 135px; }
+      .chart-box { height: 270px; }
+      .subchart-box { height: 145px; }
       .kpi-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
       .kpi-val { font-size: 19px; }
     }
@@ -174,45 +174,45 @@
     <section class="card" aria-label="PER 멀티플 밴드 차트">
       <div id="vbMainChart" class="chart-box"></div>
       <div id="vbSubChart" class="subchart-box"></div>
-      <p class="one-assume" id="vbSourceLine">출처: FRED · Yahoo Finance · Shiller Data 기준 · Forward EPS 추정치 기반(실제 실적과 차이 가능)</p>
+      <p class="one-assume" id="vbSourceLine">출처: Yahoo Finance · FRED · Shiller · FactSet</p>
       <details class="fold">
         <summary>계산 기준 보기 ▾</summary>
-        <p style="margin:8px 0 4px;">• <b>PER 멀티플 밴드</b>: 지수 일별 추정 Forward EPS × 목표 배수(S&amp;P 500: 15x·17x·19x·21x·23x / 나스닥100: 18x·21x·24x·27x·30x).</p>
-        <p style="margin:4px 0;">• <b>명목 ERP / 실질 ECY</b>: ERP = (1 / Forward P/E) - 미국 10년물 국채금리, ECY = (1 / Shiller CAPE) - 10년물 TIPS 실질금리.</p>
-        <p style="margin:4px 0;">• <b>Shiller CAPE &amp; 버핏지수</b>: CAPE는 1881년 평균(17.8x)과 최근 20년 평균(~27.2x)을 병기하며, 버핏지수는 미국 시총/GDP 추세선(~150%) 대비 위치를 표시합니다.</p>
+        <p style="margin:8px 0 4px;">• <b>PER 멀티플 밴드</b>: 지수 주간 실측 Forward EPS × 목표 배수(S&amp;P 500: 15x·17x·19x·21x·23x / 나스닥100: 18x·21x·24x·27x·30x). 현재 이후 점선은 컨센서스 EPS 성장률 기반 12개월 추정 밴드입니다.</p>
+        <p style="margin:4px 0;">• <b>명목 ERP / 실질 ERP / ECY</b>: 명목 ERP = (1/FPE) - 미국 10Y 국채금리, 실질 ERP = (1/FPE) - 10Y TIPS, ECY = (1/CAPE) - 10Y TIPS.</p>
+        <p style="margin:4px 0;">• <b>Shiller CAPE &amp; 버핏지수</b>: CAPE는 1881년 평균(17.51x)과 최근 20년 평균(26.56x)을 병기하며, 버핏지수는 장기 로그 추세선(168.5%) 대비 위치를 표시합니다.</p>
       </details>
     </section>
 
     <section class="kpi-grid" aria-label="5대 매크로 밸류에이션 스코어보드">
       <div class="kpi-card">
         <span class="kpi-lbl">1. Forward P/E</span>
-        <span class="kpi-val" id="kFpe">21.4x</span>
-        <span class="kpi-sub" id="kFpeSub">5Y 19.8x · 10Y 18.5x 대비 +15.7%</span>
-        <span class="tag warm" id="kFpeTag">상단 근접</span>
+        <span class="kpi-val" id="kFpe">18.87x</span>
+        <span class="kpi-sub" id="kFpeSub">5Y 19.7x · 10Y 19.1x</span>
+        <span class="tag mid" id="kFpeTag">적정 밴드 중앙</span>
       </div>
       <div class="kpi-card">
-        <span class="kpi-lbl">2. 명목 ERP · 실질 ECY</span>
-        <span class="kpi-val" id="kErp">+0.45%p</span>
-        <span class="kpi-sub" id="kErpSub">실질 ECY +1.15%p (TIPS 반영)</span>
-        <span class="tag mid" id="kErpTag">금리 부담 구간</span>
+        <span class="kpi-lbl">2. 명목 ERP · 실질 ERP</span>
+        <span class="kpi-val" id="kErp">+0.28%p</span>
+        <span class="kpi-sub" id="kErpSub">실질 +2.44%p · ECY -0.22%p (10Y 5.02%)</span>
+        <span class="tag warm" id="kErpTag">채권 대비 부담</span>
       </div>
       <div class="kpi-card">
         <span class="kpi-lbl">3. Shiller CAPE</span>
-        <span class="kpi-val" id="kCape">34.8x</span>
-        <span class="kpi-sub" id="kCapeSub">전구간 17.8x · 최근20년 27.2x (상위 88%)</span>
+        <span class="kpi-val" id="kCape">37.88x</span>
+        <span class="kpi-sub" id="kCapeSub">전구간 17.51x · 최근20년 26.56x</span>
         <span class="tag warm" id="kCapeTag">역사적 고평가</span>
       </div>
       <div class="kpi-card">
         <span class="kpi-lbl">4. 버핏지수 (시총/GDP)</span>
-        <span class="kpi-val" id="kBuffett">188%</span>
-        <span class="kpi-sub" id="kBuffettSub">장기 추세선(~150%) 대비 +25% 상회</span>
+        <span class="kpi-val" id="kBuffett">221.95%</span>
+        <span class="kpi-sub" id="kBuffettSub">추세선(168.5%) 대비 +31.7%</span>
         <span class="tag warm" id="kBuffettTag">추세 상단</span>
       </div>
       <div class="kpi-card">
         <span class="kpi-lbl">5. Rule of 20 · F-PEG</span>
-        <span class="kpi-val" id="kRule20">24.1</span>
-        <span class="kpi-sub" id="kRule20Sub">FPE+CPI (20 기준) · Forward PEG 1.65</span>
-        <span class="tag mid" id="kRule20Tag">성장주 프리미엄</span>
+        <span class="kpi-val" id="kRule20">22.6</span>
+        <span class="kpi-sub" id="kRule20Sub">FPE+CPI(3.73%) · F-PEG 1.15</span>
+        <span class="tag mid" id="kRule20Tag">적정~완만 고평가</span>
       </div>
     </section>
 
@@ -227,7 +227,7 @@
           <tr><td><b>나스닥100 Forward P/E</b></td><td>18x ~ 21x 이하</td><td>22x ~ 26x</td><td>29x 이상</td></tr>
           <tr><td><b>명목 ERP (E/P - 10Y)</b></td><td>+3.0%p 이상</td><td>+1.0%p ~ +2.5%p</td><td>0%p 이하</td></tr>
           <tr><td><b>Shiller CAPE (최근 20년 기준)</b></td><td>22x 이하</td><td>23x ~ 30x</td><td>34x 이상</td></tr>
-          <tr><td><b>버핏지수 (추세선 ~150%)</b></td><td>130% 이하</td><td>135% ~ 165%</td><td>185% 이상</td></tr>
+          <tr><td><b>버핏지수 (추세선 ~168.5%)</b></td><td>140% 이하</td><td>145% ~ 185%</td><td>200% 이상</td></tr>
           <tr><td><b>Rule of 20 (FPE + CPI)</b></td><td>18 이하</td><td>19 ~ 22</td><td>24 이상</td></tr>
         </tbody>
       </table>
@@ -252,221 +252,405 @@
   <script>
   (function () {
     var STATE = { idx: "spx", tf: "5Y", showMa200: true, vbData: null, mktData: null };
-    var BANDS = {
-      spx: [15, 17, 19, 21, 23],
-      ndx: [18, 21, 24, 27, 30]
-    };
+    var DEF_BANDS = { spx: [15, 17, 19, 21, 23], ndx: [18, 21, 24, 27, 30] };
+
+    function fmtInt(n) {
+      return isFinite(n) ? Math.round(n).toLocaleString("en-US") : "-";
+    }
+
+    function addDaysIso(isoStr, days) {
+      var dt = new Date(isoStr + "T00:00:00Z");
+      if (isNaN(dt.getTime())) return isoStr;
+      dt.setUTCDate(dt.getUTCDate() + days);
+      return dt.toISOString().slice(0, 10);
+    }
+
+    function sliceTf(rows, tf) {
+      if (!rows || !rows.length) return [];
+      var yrs = tf === "1Y" ? 1 : tf === "3Y" ? 3 : tf === "10Y" ? 10 : 5;
+      var lastTs = Date.parse(rows[rows.length - 1].d);
+      if (!isFinite(lastTs)) return rows;
+      var cutTs = lastTs - yrs * 365.25 * 86400000;
+      var out = rows.filter(function (r) {
+        var t = Date.parse(r.d);
+        return !isFinite(t) || t >= cutTs;
+      });
+      return out.length >= 12 ? out : rows.slice(-Math.min(rows.length, 52));
+    }
+
+    function normalizeExt(idx, vb) {
+      if (!vb) return null;
+      var node = idx === "spx" ? (vb.spx || vb.sp500) : (vb.ndx || vb.nasdaq100);
+      if (!node || !Array.isArray(node.series) || !node.series.length) return null;
+      var bands = Array.isArray(node.bands) && node.bands.length === 5 ? node.bands.map(Number) : DEF_BANDS[idx];
+      var rows = node.series.map(function (r) {
+        var c = Number(r.c != null ? r.c : r.close);
+        var eps = Number(r.eps_fwd != null ? r.eps_fwd : (r.eps != null ? r.eps : (r.fwd_eps != null ? r.fwd_eps : 0)));
+        var pe = Number(r.pe_fwd != null ? r.pe_fwd : (r.pe != null ? r.pe : (r.fpe != null ? r.fpe : (eps > 0 ? c / eps : 0))));
+        var m200 = r.m200 != null ? Number(r.m200) : (r.ma200 != null ? Number(r.ma200) : null);
+        var bVals = bands.map(function (mult) {
+          var k = "b" + mult;
+          return r[k] != null && isFinite(Number(r[k])) ? Number(r[k]) : +(eps * mult).toFixed(2);
+        });
+        return { d: r.d || r.date, c: c, m200: isFinite(m200) ? m200 : null, eps: eps, pe: pe, bVals: bVals };
+      });
+      var mac = vb.macro || {};
+      var lastR = rows[rows.length - 1];
+      var fpe = isFinite(Number(node.forward_pe)) ? Number(node.forward_pe) : lastR.pe;
+      var avg5y = isFinite(Number(node.pe_5y_avg)) ? Number(node.pe_5y_avg) : (idx === "spx" ? 19.7 : 25.36);
+      var avg10y = isFinite(Number(node.pe_10y_avg)) ? Number(node.pe_10y_avg) : (idx === "spx" ? 19.1 : 24.0);
+      var pePct10y = isFinite(Number(node.pe_percentile_10y)) ? Number(node.pe_percentile_10y) : null;
+      var epsGrowth = isFinite(Number(node.eps_growth_pct)) ? Number(node.eps_growth_pct) : (idx === "spx" ? 16.4 : 16.3);
+      var t10 = isFinite(Number(mac.us10y_pct)) ? Number(mac.us10y_pct) : 5.02;
+      var tips = isFinite(Number(mac.tips10y_pct)) ? Number(mac.tips10y_pct) : 2.86;
+      var cpi = isFinite(Number(mac.cpi_yoy_pct)) ? Number(mac.cpi_yoy_pct) : 3.73;
+      var erp = isFinite(Number(node.erp_nominal_pct)) ? Number(node.erp_nominal_pct) : ((100 / fpe) - t10);
+      var erpReal = isFinite(Number(node.erp_real_tips_pct)) ? Number(node.erp_real_tips_pct) : ((100 / fpe) - tips);
+      var cape = isFinite(Number(mac.shiller_cape)) ? Number(mac.shiller_cape) : 37.88;
+      var cape20y = isFinite(Number(mac.shiller_cape_20y_avg)) ? Number(mac.shiller_cape_20y_avg) : 26.56;
+      var capeAll = isFinite(Number(mac.shiller_cape_hist_avg)) ? Number(mac.shiller_cape_hist_avg) : 17.51;
+      var ecy = isFinite(Number(mac.excess_cape_yield_pct)) ? Number(mac.excess_cape_yield_pct) : ((100 / cape) - tips);
+      var buffett = isFinite(Number(mac.buffett_indicator_pct)) ? Number(mac.buffett_indicator_pct) : 221.95;
+      var buffettTrend = isFinite(Number(mac.buffett_trend_pct)) ? Number(mac.buffett_trend_pct) : 168.53;
+      var rule20 = (idx === "spx" && isFinite(Number(mac.rule_of_20_spx))) ? Number(mac.rule_of_20_spx) : +(fpe + cpi).toFixed(2);
+      var peg = isFinite(Number(node.fwd_peg)) ? Number(node.fwd_peg) : (epsGrowth > 0 ? +(fpe / epsGrowth).toFixed(2) : 0);
+      var meta = vb.meta || {};
+      return {
+        asOf: meta.latest_date || lastR.d,
+        srcLabel: meta.source_label || ("출처: Yahoo Finance·FRED·Shiller·FactSet (" + lastR.d + ")"),
+        bands: bands,
+        rows: rows,
+        metrics: {
+          fpe: fpe, tpe: Number(node.trailing_pe) || null, impliedEps: Number(node.implied_fwd_eps) || lastR.eps,
+          epsGrowth: epsGrowth, avg5y: avg5y, avg10y: avg10y, pePct10y: pePct10y,
+          erp: erp, erpReal: erpReal, ecy: ecy, t10: t10, tips: tips,
+          cape: cape, capeAll: capeAll, cape20y: cape20y,
+          buffett: buffett, buffettTrend: buffettTrend,
+          rule20: rule20, cpi: cpi, peg: peg
+        }
+      };
+    }
 
     function pickFallback(idx, mkt) {
       var arr = idx === "spx"
         ? (mkt && Array.isArray(mkt.spx_series) && mkt.spx_series.length ? mkt.spx_series : [])
         : (mkt && Array.isArray(mkt.series) && mkt.series.length ? mkt.series : []);
-      var t10 = (mkt && mkt.latest && isFinite(Number(mkt.latest.t10))) ? Number(mkt.latest.t10) : 4.25;
-      var asOf = (mkt && mkt.latest && mkt.latest.date) ? mkt.latest.date : "2026-12-22";
       if (!arr.length) return null;
-
-      var baseFpe = idx === "spx" ? 21.4 : 26.8;
-      var avg5y = idx === "spx" ? 19.6 : 25.1;
-      var avg10y = idx === "spx" ? 18.4 : 23.4;
+      var bands = DEF_BANDS[idx];
+      var t10 = (mkt && mkt.latest && isFinite(Number(mkt.latest.t10))) ? Number(mkt.latest.t10) : 5.02;
+      var asOf = (mkt && mkt.latest && mkt.latest.date) ? mkt.latest.date : "2026-12-23";
+      var baseFpe = idx === "spx" ? 18.87 : 25.22;
       var lastC = Number(arr[arr.length - 1].c) || 1;
       var lastEps = lastC / baseFpe;
       var n = arr.length;
-
+      var g = idx === "spx" ? 0.095 : 0.14;
       var rows = arr.map(function (pt, i) {
         var c = Number(pt.c);
-        var m200 = Number(pt.m200) || null;
-        // Smooth historical EPS trajectory (~8.5% annual growth for SPX, ~13% for NDX)
-        var yrsBack = (n - 1 - i) / 252;
-        var g = idx === "spx" ? 0.085 : 0.13;
-        var eps = lastEps / Math.pow(1 + g, yrsBack);
+        var eps = lastEps / Math.pow(1 + g, (n - 1 - i) / 252);
         var pe = eps > 0 ? c / eps : baseFpe;
-        return { d: pt.d, c: c, m200: m200, eps: eps, pe: pe };
+        return {
+          d: pt.d, c: c, m200: Number(pt.m200) || null, eps: eps, pe: pe,
+          bVals: bands.map(function (mult) { return +(eps * mult).toFixed(2); })
+        };
       });
-
-      var cur = rows[rows.length - 1];
-      var ep = cur.pe > 0 ? (100 / cur.pe) : 0;
-      var erp = ep - t10;
-      var cape = 34.8;
-      var tips = 1.95;
-      var ecy = (100 / cape) - tips;
-      var cpi = 2.7;
-      var epsGr = idx === "spx" ? 12.8 : 17.5;
+      var cpi = 3.73;
       return {
         asOf: asOf,
-        source: "market_data.json 실측 지수 · 추정 EPS 폴백",
+        srcLabel: "출처: Yahoo Finance·FRED (" + asOf + ") · market_data.json 폴백",
+        bands: bands,
         rows: rows,
         metrics: {
-          fpe: cur.pe, avg5y: avg5y, avg10y: avg10y,
-          erp: erp, ecy: ecy, t10: t10, tips: tips,
-          cape: cape, capeAll: 17.8, cape20y: 27.2, capePct: 88,
-          buffett: 188, buffettTrend: 150,
-          rule20: cur.pe + cpi, cpi: cpi, peg: cur.pe / epsGr
+          fpe: baseFpe, tpe: null, impliedEps: lastEps, epsGrowth: idx === "spx" ? 16.4 : 16.3,
+          avg5y: idx === "spx" ? 19.7 : 25.36, avg10y: idx === "spx" ? 19.1 : 24.0, pePct10y: null,
+          erp: (100 / baseFpe) - t10, erpReal: (100 / baseFpe) - 2.86, ecy: -0.22, t10: t10, tips: 2.86,
+          cape: 37.88, capeAll: 17.51, cape20y: 26.56,
+          buffett: 221.95, buffettTrend: 168.53,
+          rule20: +(baseFpe + cpi).toFixed(1), cpi: cpi, peg: +(baseFpe / (idx === "spx" ? 16.4 : 16.3)).toFixed(2)
         }
       };
-    }
-
-    function normalizeExt(idx, vb) {
-      if (!vb) return null;
-      var node = idx === "spx" ? (vb.sp500 || vb.spx) : (vb.nasdaq100 || vb.ndx);
-      if (!node || !Array.isArray(node.series) || !node.series.length) return null;
-      var rows = node.series.map(function (r) {
-        var c = Number(r.close != null ? r.close : r.c);
-        var eps = Number(r.eps != null ? r.eps : (r.fwd_eps != null ? r.fwd_eps : (r.pe ? c / r.pe : 0)));
-        var pe = Number(r.pe != null ? r.pe : (r.fpe != null ? r.fpe : (eps > 0 ? c / eps : 0)));
-        return { d: r.d || r.date, c: c, m200: Number(r.m200 || r.ma200) || null, eps: eps, pe: pe };
-      });
-      var m = node.metrics || vb.metrics || {};
-      var curPe = Number(m.fpe || rows[rows.length - 1].pe) || 20;
-      var t10 = Number(m.t10 != null ? m.t10 : (vb.macro && vb.macro.t10)) || 4.25;
-      var cape = Number(m.cape != null ? m.cape : (vb.macro && vb.macro.shiller_cape)) || 34.8;
-      var tips = Number(m.tips10y != null ? m.tips10y : (vb.macro && vb.macro.tips10y)) || 1.95;
-      var cpi = Number(m.cpi != null ? m.cpi : (vb.macro && vb.macro.cpi_yoy)) || 2.7;
-      return {
-        asOf: vb.as_of || vb.updated_at || rows[rows.length - 1].d,
-        source: "valuation_bands.json 실측 연동",
-        rows: rows,
-        metrics: {
-          fpe: curPe,
-          avg5y: Number(m.avg5y) || (idx === "spx" ? 19.6 : 25.1),
-          avg10y: Number(m.avg10y) || (idx === "spx" ? 18.4 : 23.4),
-          erp: m.erp != null ? Number(m.erp) : ((100 / curPe) - t10),
-          ecy: m.ecy != null ? Number(m.ecy) : ((100 / cape) - tips),
-          t10: t10, tips: tips,
-          cape: cape,
-          capeAll: Number(m.cape_all_avg) || 17.8,
-          cape20y: Number(m.cape_20y_avg) || 27.2,
-          capePct: Number(m.cape_pct) || 88,
-          buffett: Number(m.buffett != null ? m.buffett : (vb.macro && vb.macro.buffett_indicator_pct)) || 188,
-          buffettTrend: Number(m.buffett_trend) || 150,
-          rule20: Number(m.rule20) || (curPe + cpi),
-          cpi: cpi,
-          peg: Number(m.peg) || (curPe / (idx === "spx" ? 12.8 : 17.5))
-        }
-      };
-    }
-
-    function sliceTf(rows, tf) {
-      var days = tf === "1Y" ? 252 : tf === "3Y" ? 756 : tf === "10Y" ? 2520 : 1260;
-      return rows.length > days ? rows.slice(rows.length - days) : rows;
     }
 
     function renderAll() {
       var pack = normalizeExt(STATE.idx, STATE.vbData) || pickFallback(STATE.idx, STATE.mktData);
       if (!pack) return;
       var rows = sliceTf(pack.rows, STATE.tf);
+      if (!rows.length) return;
       var m = pack.metrics;
-      var bands = BANDS[STATE.idx];
+      var bands = pack.bands;
       var idxName = STATE.idx === "spx" ? "S&P 500" : "나스닥100";
 
       var asOfEl = document.getElementById("vbAsOf");
       if (asOfEl) asOfEl.textContent = "기준일 " + pack.asOf;
       var srcEl = document.getElementById("vbSourceLine");
-      if (srcEl) srcEl.textContent = "출처: FRED · Yahoo Finance · Shiller Data (" + pack.asOf + ") · " + pack.source;
+      if (srcEl) srcEl.textContent = pack.srcLabel + " · 향후 12M 밴드는 컨센서스 EPS 성장률(+" + m.epsGrowth.toFixed(1) + "%) 선형 추정";
 
       var diff10 = ((m.fpe - m.avg10y) / m.avg10y) * 100;
       var zoneTxt = m.fpe >= bands[4] ? "과열 상단 돌파" : m.fpe >= bands[3] ? "상단 밴드 근접" : m.fpe <= bands[1] ? "저평가 매수 구간" : "적정 밴드 중앙";
       document.getElementById("vbVerdictText").textContent =
-        idxName + " 현재 Forward P/E " + m.fpe.toFixed(1) + "x (10년 평균 " + m.avg10y.toFixed(1) + "x 대비 " + (diff10 >= 0 ? "+" : "") + diff10.toFixed(1) + "%) · 명목 ERP " + (m.erp >= 0 ? "+" : "") + m.erp.toFixed(2) + "%p";
+        idxName + " Forward P/E " + m.fpe.toFixed(2) + "x (10Y 평균 " + m.avg10y.toFixed(1) + "x 대비 " + (diff10 >= 0 ? "+" : "") + diff10.toFixed(1) + "%) · 명목 ERP " + (m.erp >= 0 ? "+" : "") + m.erp.toFixed(2) + "%p";
       document.getElementById("vbVerdictBadge").textContent = idxName + " · " + zoneTxt;
 
-      document.getElementById("kFpe").textContent = m.fpe.toFixed(1) + "x";
-      document.getElementById("kFpeSub").textContent = "5Y " + m.avg5y.toFixed(1) + "x · 10Y " + m.avg10y.toFixed(1) + "x 대비 " + (diff10 >= 0 ? "+" : "") + diff10.toFixed(1) + "%";
+      var pctTxt = m.pePct10y != null ? " · 10Y " + m.pePct10y.toFixed(1) + "%ile" : "";
+      document.getElementById("kFpe").textContent = m.fpe.toFixed(2) + "x";
+      document.getElementById("kFpeSub").textContent = "5Y " + m.avg5y.toFixed(1) + "x · 10Y " + m.avg10y.toFixed(1) + "x" + pctTxt;
       var fTag = document.getElementById("kFpeTag");
       fTag.textContent = zoneTxt;
       fTag.className = "tag " + (m.fpe >= bands[4] ? "hot" : m.fpe >= bands[3] ? "warm" : m.fpe <= bands[1] ? "cool" : "mid");
 
       document.getElementById("kErp").textContent = (m.erp >= 0 ? "+" : "") + m.erp.toFixed(2) + "%p";
-      document.getElementById("kErpSub").textContent = "실질 ECY " + (m.ecy >= 0 ? "+" : "") + m.ecy.toFixed(2) + "%p (10Y " + m.t10.toFixed(2) + "%)";
+      document.getElementById("kErpSub").textContent = "실질 " + (m.erpReal >= 0 ? "+" : "") + m.erpReal.toFixed(2) + "%p · ECY " + (m.ecy >= 0 ? "+" : "") + m.ecy.toFixed(2) + "%p (10Y " + m.t10.toFixed(2) + "%)";
       var eTag = document.getElementById("kErpTag");
       eTag.textContent = m.erp >= 2.5 ? "주식 매력 우수" : m.erp >= 0.8 ? "중립 구간" : "채권 대비 부담";
       eTag.className = "tag " + (m.erp >= 2.5 ? "cool" : m.erp >= 0.8 ? "mid" : "warm");
 
-      document.getElementById("kCape").textContent = m.cape.toFixed(1) + "x";
-      document.getElementById("kCapeSub").textContent = "전구간 " + m.capeAll.toFixed(1) + "x · 최근20년 " + m.cape20y.toFixed(1) + "x (상위 " + m.capePct + "%)";
-      document.getElementById("kBuffett").textContent = m.buffett.toFixed(0) + "%";
+      document.getElementById("kCape").textContent = m.cape.toFixed(2) + "x";
+      document.getElementById("kCapeSub").textContent = "전구간 " + m.capeAll.toFixed(2) + "x · 최근20년 " + m.cape20y.toFixed(2) + "x";
+      document.getElementById("kBuffett").textContent = m.buffett.toFixed(2) + "%";
       var bGap = ((m.buffett - m.buffettTrend) / m.buffettTrend) * 100;
-      document.getElementById("kBuffettSub").textContent = "추세선(~" + m.buffettTrend + "%) 대비 " + (bGap >= 0 ? "+" : "") + bGap.toFixed(0) + "%";
+      document.getElementById("kBuffettSub").textContent = "추세선(" + m.buffettTrend.toFixed(1) + "%) 대비 " + (bGap >= 0 ? "+" : "") + bGap.toFixed(1) + "%";
       document.getElementById("kRule20").textContent = m.rule20.toFixed(1);
-      document.getElementById("kRule20Sub").textContent = "CPI " + m.cpi.toFixed(1) + "% 합산 · F-PEG " + m.peg.toFixed(2);
+      document.getElementById("kRule20Sub").textContent = "FPE+CPI(" + m.cpi.toFixed(2) + "%) · F-PEG " + m.peg.toFixed(2);
 
       if (typeof echarts === "undefined") return;
-      var dates = rows.map(function (r) { return r.d; });
-      var closes = rows.map(function (r) { return +r.c.toFixed(2); });
-      var ma200s = rows.map(function (r) { return r.m200 ? +r.m200.toFixed(2) : null; });
-      var pes = rows.map(function (r) { return +r.pe.toFixed(2); });
+      var isMob = (window.innerWidth || 1024) < 640;
+      var histLen = rows.length;
+      var lastR = rows[histLen - 1];
+      var lastDate = lastR.d;
+      var lastEps = m.impliedEps || lastR.eps;
+      var fwdWeeks = 52;
+
+      var allDates = rows.map(function (r) { return r.d; });
+      var fwdRows = [];
+      for (var w = 1; w <= fwdWeeks; w++) {
+        var fd = addDaysIso(lastDate, w * 7);
+        var fEps = lastEps * (1 + (m.epsGrowth / 100) * (w / 52));
+        var fBVals = bands.map(function (mult) { return +(fEps * mult).toFixed(2); });
+        allDates.push(fd);
+        fwdRows.push({ d: fd, eps: fEps, bVals: fBVals });
+      }
+      var totalLen = allDates.length;
+
+      var fullBands = bands.map(function (_mult, bi) {
+        var arrH = rows.map(function (r) { return +r.bVals[bi].toFixed(2); });
+        var arrF = fwdRows.map(function (fr) { return +fr.bVals[bi].toFixed(2); });
+        return arrH.concat(arrF);
+      });
+
+      var yMin = Infinity, yMax = -Infinity;
+      for (var bi0 = 0; bi0 < 5; bi0++) {
+        for (var k0 = 0; k0 < totalLen; k0++) {
+          var v0 = fullBands[bi0][k0];
+          if (v0 < yMin) yMin = v0;
+          if (v0 > yMax) yMax = v0;
+        }
+      }
+      rows.forEach(function (r) {
+        if (r.c < yMin) yMin = r.c;
+        if (r.c > yMax) yMax = r.c;
+        if (STATE.showMa200 && r.m200) {
+          if (r.m200 < yMin) yMin = r.m200;
+          if (r.m200 > yMax) yMax = r.m200;
+        }
+      });
+      var yPad = (yMax - yMin) * 0.05;
+      yMin = Math.max(0, Math.floor((yMin - yPad) / 50) * 50);
+      yMax = Math.ceil((yMax + yPad) / 50) * 50;
 
       var bandColors = ["#34d399", "#38bdf8", "#a78bfa", "#f59e0b", "#f87171"];
-      var series = bands.map(function (mult, bi) {
-        return {
-          name: mult + "x",
-          type: "line",
-          showSymbol: false,
-          lineStyle: { width: 1.2, type: bi === 2 ? "solid" : "dashed", color: bandColors[bi], opacity: 0.78 },
-          itemStyle: { color: bandColors[bi] },
-          data: rows.map(function (r) { return +(r.eps * mult).toFixed(2); })
-        };
-      });
+      var ribbonFills = [
+        "rgba(52,211,153,0.11)",
+        "rgba(56,189,248,0.07)",
+        "rgba(167,139,250,0.07)",
+        "rgba(248,113,113,0.12)"
+      ];
+
+      var series = [];
       series.push({
-        name: idxName,
-        type: "line",
-        showSymbol: false,
-        lineStyle: { width: 2.3, color: "#f8fafc" },
-        itemStyle: { color: "#f8fafc" },
-        z: 10,
-        data: closes
+        name: "_ribBase", type: "line", stack: "vbRib", silent: true, showSymbol: false, z: 1,
+        lineStyle: { width: 0, opacity: 0 }, areaStyle: { opacity: 0 },
+        tooltip: { show: false }, data: fullBands[0]
       });
-      if (STATE.showMa200) {
+      for (var ri = 0; ri < 4; ri++) {
+        var diffArr = [];
+        for (var di = 0; di < totalLen; di++) {
+          diffArr.push(+(fullBands[ri + 1][di] - fullBands[ri][di]).toFixed(2));
+        }
         series.push({
-          name: "200일선",
-          type: "line",
-          showSymbol: false,
-          lineStyle: { width: 1.5, color: "#fbbf24", type: "dotted" },
-          itemStyle: { color: "#fbbf24" },
-          z: 9,
-          data: ma200s
+          name: "_rib" + ri, type: "line", stack: "vbRib", silent: true, showSymbol: false, z: 1,
+          lineStyle: { width: 0, opacity: 0 },
+          areaStyle: { color: ribbonFills[ri] },
+          tooltip: { show: false }, data: diffArr
         });
       }
+
+      bands.forEach(function (mult, bi) {
+        var histData = rows.map(function (r) { return +r.bVals[bi].toFixed(2); });
+        for (var p = 0; p < fwdWeeks; p++) histData.push(null);
+
+        var fwdData = [];
+        for (var q = 0; q < histLen - 1; q++) fwdData.push(null);
+        fwdData.push(+lastR.bVals[bi].toFixed(2));
+        fwdRows.forEach(function (fr) { fwdData.push(+fr.bVals[bi].toFixed(2)); });
+
+        var curBandVal = lastR.bVals[bi];
+        var lblStr = isMob ? (mult + "x") : (mult + "x · " + fmtInt(curBandVal));
+
+        series.push({
+          name: mult + "x", type: "line", showSymbol: false, z: 4,
+          lineStyle: { width: bi === 2 ? 1.5 : 1.25, type: "solid", color: bandColors[bi], opacity: 0.85 },
+          itemStyle: { color: bandColors[bi] },
+          data: histData
+        });
+        series.push({
+          name: mult + "x_fwd", type: "line", showSymbol: false, z: 4,
+          lineStyle: { width: 1.25, type: "dashed", color: bandColors[bi], opacity: 0.72 },
+          itemStyle: { color: bandColors[bi] },
+          tooltip: { show: false },
+          endLabel: {
+            show: true,
+            formatter: function () { return lblStr; },
+            color: bandColors[bi],
+            fontSize: isMob ? 10 : 11,
+            fontWeight: 800,
+            distance: 5
+          },
+          data: fwdData
+        });
+      });
+
+      if (STATE.showMa200) {
+        var maData = rows.map(function (r) { return r.m200 ? +r.m200.toFixed(2) : null; });
+        for (var pm = 0; pm < fwdWeeks; pm++) maData.push(null);
+        series.push({
+          name: "200일선", type: "line", showSymbol: false, z: 9,
+          lineStyle: { width: 1.4, color: "#fbbf24", type: "dotted" },
+          itemStyle: { color: "#fbbf24" },
+          data: maData
+        });
+      }
+
+      var idxData = rows.map(function (r) { return +r.c.toFixed(2); });
+      for (var pi = 0; pi < fwdWeeks; pi++) idxData.push(null);
+      series.push({
+        name: idxName, type: "line", showSymbol: false, z: 12,
+        lineStyle: { width: 2.6, color: "#f8fafc" },
+        itemStyle: { color: "#f8fafc" },
+        markPoint: {
+          symbol: "circle", symbolSize: 8,
+          itemStyle: { color: "#38bdf8", borderColor: "#f8fafc", borderWidth: 2 },
+          label: {
+            show: true, position: "top", distance: 6,
+            formatter: fmtInt(lastR.c) + " · " + m.fpe.toFixed(1) + "x",
+            backgroundColor: "rgba(15,23,42,0.92)", borderColor: "#38bdf8", borderWidth: 1,
+            borderRadius: 5, padding: [3, 6], color: "#f8fafc", fontSize: isMob ? 10 : 11, fontWeight: 800
+          },
+          data: [{ coord: [histLen - 1, +lastR.c.toFixed(2)] }]
+        },
+        markLine: {
+          silent: true, symbol: ["none", "none"],
+          lineStyle: { color: "rgba(56,189,248,0.65)", width: 1.3, type: "dashed" },
+          label: {
+            show: true, position: "insideEndTop",
+            formatter: isMob ? "현재→12M" : "현재 (" + lastDate.slice(5) + ") · 12M Fwd 추정 →",
+            color: "#7dd3fc", fontSize: 10.5, fontWeight: 800,
+            backgroundColor: "rgba(15,23,42,0.85)", padding: [2, 5], borderRadius: 4
+          },
+          data: [{ xAxis: histLen - 1 }]
+        },
+        markArea: {
+          silent: true,
+          itemStyle: { color: "rgba(56,189,248,0.045)" },
+          data: [[{ xAxis: histLen - 1 }, { xAxis: totalLen - 1 }]]
+        },
+        data: idxData
+      });
+
+      var legendItems = [idxName].concat(STATE.showMa200 ? ["200일선"] : []).concat(bands.map(function (b) { return b + "x"; }));
 
       var mainEl = document.getElementById("vbMainChart");
       var mainChart = echarts.getInstanceByDom(mainEl) || echarts.init(mainEl);
       mainChart.setOption({
         backgroundColor: "transparent",
+        animationDuration: 350,
         tooltip: {
           trigger: "axis",
           backgroundColor: "#0f172a",
-          borderColor: "rgba(56,189,248,0.4)",
+          borderColor: "rgba(56,189,248,0.45)",
           textStyle: { color: "#f1f5f9", fontSize: 12 },
           formatter: function (params) {
             if (!params || !params.length) return "";
-            var idxPos = params[0].dataIndex;
-            var r = rows[idxPos];
-            var gap10 = ((r.pe - m.avg10y) / m.avg10y) * 100;
-            return "<b>" + r.d + "</b><br/>" +
-              idxName + ": <b>" + r.c.toLocaleString("en-US", { maximumFractionDigits: 1 }) + "</b><br/>" +
-              "추정 EPS: <b>$" + r.eps.toFixed(1) + "</b><br/>" +
-              "당시 PER: <b>" + r.pe.toFixed(1) + "x</b> (10Y 평균 대비 " + (gap10 >= 0 ? "+" : "") + gap10.toFixed(1) + "%)";
+            var ix = params[0].dataIndex;
+            if (ix < histLen) {
+              var r = rows[ix];
+              var gap10 = ((r.pe - m.avg10y) / m.avg10y) * 100;
+              return "<b>" + r.d + "</b><br/>" +
+                idxName + ": <b>" + r.c.toLocaleString("en-US", { maximumFractionDigits: 1 }) + "</b><br/>" +
+                "Forward EPS: <b>$" + r.eps.toFixed(2) + "</b><br/>" +
+                "Forward P/E: <b>" + r.pe.toFixed(2) + "x</b> (10Y 평균 대비 " + (gap10 >= 0 ? "+" : "") + gap10.toFixed(1) + "%)<br/>" +
+                "<span style='color:#94a3b8'>" + bands[0] + "x " + fmtInt(r.bVals[0]) + " ~ " + bands[4] + "x " + fmtInt(r.bVals[4]) + "</span>";
+            } else {
+              var fr = fwdRows[ix - histLen];
+              if (!fr) return "";
+              return "<b>" + fr.d + " (12M Fwd 추정)</b><br/>" +
+                "추정 EPS: <b>$" + fr.eps.toFixed(2) + "</b> (+" + m.epsGrowth.toFixed(1) + "%/yr)<br/>" +
+                bands.map(function (mult, bi) {
+                  return mult + "x: <b>" + fmtInt(fr.bVals[bi]) + "</b>";
+                }).join(" · ");
+            }
           }
         },
-        legend: { top: 0, textStyle: { color: "#94a3b8", fontSize: 11 }, itemWidth: 14, itemHeight: 8 },
-        grid: { left: 48, right: 16, top: 34, bottom: 26 },
-        xAxis: { type: "category", data: dates, axisLine: { lineStyle: { color: "#334155" } }, axisLabel: { color: "#94a3b8", fontSize: 10.5 } },
-        yAxis: { type: "value", scale: true, splitLine: { lineStyle: { color: "rgba(148,163,184,0.1)" } }, axisLabel: { color: "#94a3b8", fontSize: 10.5 } },
+        legend: { top: 0, data: legendItems, textStyle: { color: "#94a3b8", fontSize: isMob ? 10 : 11 }, itemWidth: 12, itemHeight: 7 },
+        grid: { left: isMob ? 44 : 54, right: isMob ? 36 : 92, top: 34, bottom: 26 },
+        xAxis: { type: "category", data: allDates, axisLine: { lineStyle: { color: "#334155" } }, axisLabel: { color: "#94a3b8", fontSize: 10.5 } },
+        yAxis: { type: "value", min: yMin, max: yMax, splitLine: { lineStyle: { color: "rgba(148,163,184,0.1)" } }, axisLabel: { color: "#94a3b8", fontSize: 10.5 } },
         series: series
       }, true);
+
+      var peDates = rows.map(function (r) { return r.d; });
+      var peVals = rows.map(function (r) { return +r.pe.toFixed(2); });
+      var peMean = peVals.reduce(function (a, b) { return a + b; }, 0) / peVals.length;
+      var peVar = peVals.reduce(function (a, b) { return a + Math.pow(b - peMean, 2); }, 0) / peVals.length;
+      var peStd = Math.sqrt(peVar);
+      var peLow1 = +(peMean - peStd).toFixed(2);
+      var peHigh1 = +(peMean + peStd).toFixed(2);
+      var peMin = Math.max(0, Math.floor(Math.min.apply(null, peVals.concat([m.avg5y, m.avg10y, peLow1])) - 1.5));
+      var peMax = Math.ceil(Math.max.apply(null, peVals.concat([m.avg5y, m.avg10y, peHigh1])) + 1.5);
 
       var subEl = document.getElementById("vbSubChart");
       var subChart = echarts.getInstanceByDom(subEl) || echarts.init(subEl);
       subChart.setOption({
         backgroundColor: "transparent",
-        tooltip: { trigger: "axis", backgroundColor: "#0f172a", borderColor: "rgba(56,189,248,0.4)", textStyle: { color: "#f1f5f9", fontSize: 12 } },
-        legend: { top: 0, textStyle: { color: "#94a3b8", fontSize: 10.5 } },
-        grid: { left: 48, right: 16, top: 26, bottom: 22 },
-        xAxis: { type: "category", data: dates, axisLine: { lineStyle: { color: "#334155" } }, axisLabel: { color: "#94a3b8", fontSize: 10 } },
-        yAxis: { type: "value", scale: true, splitLine: { lineStyle: { color: "rgba(148,163,184,0.1)" } }, axisLabel: { color: "#94a3b8", fontSize: 10, formatter: "{value}x" } },
+        animationDuration: 350,
+        tooltip: {
+          trigger: "axis", backgroundColor: "#0f172a", borderColor: "rgba(56,189,248,0.4)",
+          textStyle: { color: "#f1f5f9", fontSize: 12 },
+          valueFormatter: function (v) { return v != null ? Number(v).toFixed(2) + "x" : "-"; }
+        },
+        legend: { top: 0, textStyle: { color: "#94a3b8", fontSize: isMob ? 10 : 10.5 } },
+        grid: { left: isMob ? 44 : 54, right: isMob ? 36 : 92, top: 26, bottom: 22 },
+        xAxis: { type: "category", data: peDates, axisLine: { lineStyle: { color: "#334155" } }, axisLabel: { color: "#94a3b8", fontSize: 10 } },
+        yAxis: { type: "value", min: peMin, max: peMax, splitLine: { lineStyle: { color: "rgba(148,163,184,0.1)" } }, axisLabel: { color: "#94a3b8", fontSize: 10, formatter: "{value}x" } },
         series: [
-          { name: "Forward P/E", type: "line", showSymbol: false, lineStyle: { width: 2, color: "#38bdf8" }, areaStyle: { color: "rgba(56,189,248,0.1)" }, data: pes },
-          { name: "5년 평균(" + m.avg5y.toFixed(1) + "x)", type: "line", showSymbol: false, lineStyle: { width: 1.2, type: "dashed", color: "#f59e0b" }, data: dates.map(function () { return m.avg5y; }) },
-          { name: "10년 평균(" + m.avg10y.toFixed(1) + "x)", type: "line", showSymbol: false, lineStyle: { width: 1.2, type: "dotted", color: "#34d399" }, data: dates.map(function () { return m.avg10y; }) }
+          {
+            name: "Forward P/E", type: "line", showSymbol: false, z: 5,
+            lineStyle: { width: 2.1, color: "#38bdf8" }, itemStyle: { color: "#38bdf8" },
+            areaStyle: { color: "rgba(56,189,248,0.12)" },
+            markPoint: {
+              symbol: "circle", symbolSize: 7,
+              itemStyle: { color: "#38bdf8", borderColor: "#f8fafc", borderWidth: 1.5 },
+              label: { show: true, position: "right", distance: 6, formatter: m.fpe.toFixed(2) + "x", color: "#7dd3fc", fontSize: 10.5, fontWeight: 800 },
+              data: [{ coord: [peVals.length - 1, +m.fpe.toFixed(2)] }]
+            },
+            markArea: {
+              silent: true,
+              itemStyle: { color: "rgba(148,163,184,0.09)" },
+              label: { show: !isMob, position: "insideRight", formatter: "±1σ (" + peLow1.toFixed(1) + "~" + peHigh1.toFixed(1) + "x)", color: "#94a3b8", fontSize: 9.5 },
+              data: [[{ yAxis: peLow1 }, { yAxis: peHigh1 }]]
+            },
+            data: peVals
+          },
+          { name: "5년 평균(" + m.avg5y.toFixed(1) + "x)", type: "line", showSymbol: false, lineStyle: { width: 1.3, type: "dashed", color: "#f59e0b" }, itemStyle: { color: "#f59e0b" }, data: peDates.map(function () { return m.avg5y; }) },
+          { name: "10년 평균(" + m.avg10y.toFixed(1) + "x)", type: "line", showSymbol: false, lineStyle: { width: 1.3, type: "dotted", color: "#34d399" }, itemStyle: { color: "#34d399" }, data: peDates.map(function () { return m.avg10y; }) }
         ]
       }, true);
     }
@@ -498,12 +682,7 @@
         });
       }
       window.addEventListener("resize", function () {
-        if (typeof echarts === "undefined") return;
-        ["vbMainChart", "vbSubChart"].forEach(function (id) {
-          var el = document.getElementById(id);
-          var inst = el && echarts.getInstanceByDom(el);
-          if (inst) inst.resize();
-        });
+        renderAll();
       });
     }
 
