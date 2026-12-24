@@ -3,180 +3,197 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2026 VOO vs SPY vs SPLG 비교 계산기 · 보수 0.03% vs 0.0945% | 투자데이터허브</title>
-  <meta property="og:site_name" content="투자데이터허브" />
-  <meta name="description" content="2026년 미국 S&P 500 대표 ETF VOO(0.03%)·SPY(0.0945%)·SPLG(0.02%)의 10년·20년 장기 복리 수수료 차이와 기존 SPY 매도 시 22% 양도세 갈아타기 손익분기를 10초 만에 계산하세요." />
-  <link rel="canonical" href="https://investingbaby.com/etf-compare/voo-vs-spy/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="2026 VOO vs SPY vs SPLG 비교 계산기 · 보수 0.03% vs 0.0945% | 투자데이터허브" />
-  <meta property="og:description" content="2026년 미국 S&P 500 대표 ETF VOO(0.03%)·SPY(0.0945%)·SPLG(0.02%)의 10년·20년 장기 복리 수수료 차이와 기존 SPY 매도 시 22% 양도세 갈아타기 손익분기를 10초 만에 계산하세요." />
-  <meta property="og:url" content="https://investingbaby.com/etf-compare/voo-vs-spy/" />
+  <title>미국 ETF 중복도(Overlap) 체커 · SPY·QQQ·SCHD·SOXX 비교 | 재테크베이비</title>
+  <meta name="description" content="SPY, QQQ, QQQM, VOO, VTI, SCHD, SOXX, SMH 등 핵심 미국 ETF 2종의 구성종목 중복 비중(%)과 분산 효과를 즉시 계산하는 무료 ETF Overlap 체커." />
+  <link rel="canonical" href="https://investingbaby.com/etf-overlap/" />
+  <meta property="og:title" content="미국 ETF 중복도(Overlap) 체커 | 재테크베이비" />
+  <meta property="og:description" content="두 미국 ETF를 함께 담을 때 실제로 겹치는 비중(%)과 주요 중복 종목을 1초 만에 진단합니다." />
   <meta property="og:image" content="https://investingbaby.com/assets/brand-mark.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="2026 VOO vs SPY vs SPLG 비교 계산기 · 보수 0.03% vs 0.0945% | 투자데이터허브" />
-  <meta name="twitter:description" content="2026년 미국 S&P 500 대표 ETF VOO(0.03%)·SPY(0.0945%)·SPLG(0.02%)의 10년·20년 장기 복리 수수료 차이와 기존 SPY 매도 시 22% 양도세 갈아타기 손익분기를 10초 만에 계산하세요." />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"미국 ETF 중복도(Overlap) 체커","url":"https://investingbaby.com/etf-overlap/","applicationCategory":"FinanceApplication","operatingSystem":"All"}</script>
+  <script src="../monetize_config.js"></script>
+  <link rel="stylesheet" href="../assets/ib_subcalc_theme.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <script src="/monetize_config.js" defer></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "VOO vs SPY vs SPLG · S&P 500 3종 보수·갈아타기 비교 계산기", "url": "https://investingbaby.com/etf-compare/voo-vs-spy/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "2026년 미국 S&P 500 대표 ETF VOO(0.03%)·SPY(0.0945%)·SPLG(0.02%)의 10년·20년 장기 복리 수수료 차이와 기존 SPY 매도 시 22% 양도세 갈아타기 손익분기를 10초 만에 계산하세요."}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "재테크베이비 홈", "item": "https://investingbaby.com/"}, {"@type": "ListItem", "position": 2, "name": "ETF 비교 계산기", "item": "https://investingbaby.com/etf-compare/"}, {"@type": "ListItem", "position": 3, "name": "VOO vs SPY vs SPLG", "item": "https://investingbaby.com/etf-compare/voo-vs-spy/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "이미 보유 중인 SPY를 팔고 VOO나 SPLG로 갈아타는 게 유리할까요?", "acceptedAnswer": {"@type": "Answer", "text": "평가이익이 연 250만 원 기본공제를 크게 넘는다면 전량 매도 시 22% 해외주식 양도소득세가 즉시 발생해 연 0.0645%p 보수 절감 효과보다 세금 부담이 훨씬 클 수 있습니다. 기존 물량은 유지하고 신규 적립금만 VOO·SPLG로 모으거나 연 250만 원 비과세 한도 내에서 분할 교체하는 방식이 일반적입니다."}}, {"@type": "Question", "name": "SPY의 UIT 구조가 장기 수익률에 미치는 영향은 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "SPY는 1993년 설정된 단위투자신탁(UIT) 구조라 분기 배당을 지급하기 전까지 편입 기업에서 받은 배당금을 현금으로만 보유해야 합니다. 반면 VOO와 SPLG는 개방형 펀드(Open-End)로 배당금을 즉시 재투자하고 증권대여 수익도 활용할 수 있어 상승장에서 미세한 추적 성과 차이가 나타납니다."}}]}]}</script>
   <style>
-:root{--bg:#070a0f;--panel:#0d121a;--panel2:#111824;--line:rgba(148,163,184,0.16);--txt:#f1f5f9;--muted:#94a3b8;--acc:#38bdf8;--ok:#34d399;--warn:#f59e0b;--bad:#fb7185;}
-*{box-sizing:border-box;}
-html,body{margin:0;padding:0;max-width:100%;overflow-x:clip;background:var(--bg);color:var(--txt);font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;}
-.num,.k-val,input,select{font-variant-numeric:tabular-nums;}
-.top-hdr{position:sticky;top:0;z-index:40;background:rgba(7,10,15,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
-.top-hdr-in{max-width:960px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
-.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:#f8fafc;font-weight:800;font-size:15px;}
-.brand-dot{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#0284c7,#2563eb);display:grid;place-items:center;font-size:13px;color:#fff;}
-.nav-links{display:flex;gap:8px;flex-wrap:wrap;}
-.nav-btn{font-size:12.5px;font-weight:700;color:#cbd5e1;text-decoration:none;padding:6px 11px;border:1px solid var(--line);border-radius:9px;background:#0d121a;}
-.nav-btn:hover{border-color:var(--acc);color:#fff;}
-main{max-width:960px;margin:0 auto;padding:22px 16px 56px;}
-.bc{font-size:12px;color:#64748b;margin-bottom:10px;}
-.bc a{color:#94a3b8;text-decoration:none;}
-h1{font-size:24px;line-height:1.3;margin:0 0 8px;color:#f8fafc;font-weight:800;letter-spacing:-0.02em;}
-.lead{font-size:14.5px;color:var(--muted);margin:0 0 18px;}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;}
-.card h2{font-size:17px;margin:0 0 12px;color:#f8fafc;font-weight:800;}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px;}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
-@media(max-width:640px){.grid2,.grid3{grid-template-columns:1fr;}}
-label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--muted);font-weight:700;}
-input,select{background:#0b1120;border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:#f8fafc;font-size:16px;font-weight:700;width:100%;}
-.res-box{background:#0b1120;border:1px solid rgba(56,189,248,0.28);border-radius:14px;padding:16px;margin-top:8px;}
-.kpi{padding:12px;background:rgba(15,23,42,0.85);border-radius:11px;border:1px solid var(--line);}
-.k-lbl{font-size:12px;color:var(--muted);font-weight:600;}
-.k-val{font-size:20px;font-weight:800;margin-top:4px;color:#38bdf8;}
-.k-val.ok{color:var(--ok);}.k-val.warn{color:var(--warn);}.k-val.bad{color:var(--bad);}
-.k-sub{font-size:11.5px;color:#94a3b8;margin-top:3px;}
-.tbl-wrap{overflow-x:auto;}
-table{width:100%;border-collapse:collapse;font-size:13.5px;}
-th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;}
-th{background:#131f35;color:#f8fafc;font-weight:700;}
-details{background:#0b1120;border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin-bottom:8px;}
-summary{cursor:pointer;font-weight:800;font-size:14px;color:#f8fafc;}
-details p{margin:8px 0 0;font-size:13.5px;color:#cbd5e1;line-height:1.65;}
-.ib-crosslink-box{margin:18px 0;padding:16px 18px;border-radius:14px;background:rgba(15,23,42,0.72);border:1px solid var(--line);}
-.ib-crosslink-hdr{font-size:14px;font-weight:800;color:#f8fafc;margin:0 0 10px;}
-.ib-crosslink-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
-@media(max-width:640px){.ib-crosslink-grid{grid-template-columns:1fr;}}
-.ib-crosslink-card{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:11px;background:rgba(11,17,32,0.88);border:1px solid rgba(56,189,248,0.22);text-decoration:none;color:#f1f5f9;}
-.ib-crosslink-card:hover{border-color:#38bdf8;}
-.ib-crosslink-tag{display:inline-block;width:fit-content;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,0.14);color:#38bdf8;}
-.ib-crosslink-ttl{font-size:14px;font-weight:800;color:#f8fafc;}
-.ib-crosslink-sub{font-size:12px;color:#94a3b8;}
-.notice{font-size:12px;color:#94a3b8;background:rgba(148,163,184,0.08);border:1px solid var(--line);border-radius:10px;padding:10px 13px;margin-top:12px;}
-footer{max-width:960px;margin:0 auto 28px;padding:0 16px;text-align:center;font-size:12px;color:#64748b;}
-</style>
-  <meta name="apple-mobile-web-app-title" content="투자데이터허브" />
-  <meta name="application-name" content="투자데이터허브" />
-  <link rel="manifest" href="/site.webmanifest" />
-  <link rel="icon" href="/favicon.ico" sizes="48x48" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
-  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif; background:#070a0f; color:#f1f5f9; padding:18px 14px 48px; }
+    .wrap { max-width:920px; margin:0 auto; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:16px; }
+    .brand { color:#38bdf8; text-decoration:none; font-weight:800; font-size:13.5px; }
+    .nav-links { display:flex; gap:8px; flex-wrap:wrap; }
+    .nav-links a { font-size:12px; color:#cbd5e1; text-decoration:none; padding:6px 10px; border-radius:999px; border:1px solid #1e293b; background:#0d121a; }
+    .hero { background:linear-gradient(135deg,#0f172a,#0b1322); border:1px solid rgba(129,140,248,0.38); border-radius:20px; padding:22px 20px; margin-bottom:16px; }
+    .badge { display:inline-block; padding:3px 10px; border-radius:999px; font-size:11px; font-weight:800; background:rgba(129,140,248,0.18); color:#a5b4fc; margin-bottom:8px; }
+    h1 { margin:0 0 6px; font-size:24px; }
+    .lead { margin:0; font-size:13.5px; color:#94a3b8; line-height:1.5; }
+    .card { background:#0d121a; border:1px solid #1e293b; border-radius:18px; padding:18px 20px; margin-bottom:14px; }
+    .preset-row { display:flex; gap:7px; flex-wrap:wrap; margin-bottom:14px; }
+    .pbtn { padding:6px 11px; border-radius:999px; border:1px solid rgba(56,189,248,0.35); background:rgba(56,189,248,0.1); color:#7dd3fc; font-size:12px; font-weight:700; cursor:pointer; }
+    .pbtn:hover { background:rgba(56,189,248,0.2); }
+    .pick-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    label { display:block; font-size:12px; font-weight:700; color:#94a3b8; margin-bottom:6px; }
+    select { width:100%; padding:11px 12px; border-radius:12px; background:#070a0f; color:#f1f5f9; border:1px solid #334155; font-size:15px; font-weight:800; }
+    .result-box { display:grid; grid-template-columns:1.2fr 1fr 1fr; gap:12px; margin-top:16px; }
+    .kpi { background:#070a0f; border:1px solid #1e293b; border-radius:14px; padding:14px; }
+    .kpi .k { font-size:11.5px; color:#94a3b8; }
+    .kpi .v { font-size:28px; font-weight:900; font-variant-numeric:tabular-nums; margin-top:3px; color:#38bdf8; }
+    .kpi .s { font-size:12px; color:#94a3b8; margin-top:4px; }
+    .bar-wrap { margin-top:14px; }
+    .bar-bg { height:14px; border-radius:999px; background:#1e293b; overflow:hidden; }
+    .bar-fill { height:100%; border-radius:999px; background:linear-gradient(90deg,#10b981,#f59e0b,#ef4444); transition:width .3s ease; }
+    .verdict { margin-top:10px; font-size:13.5px; font-weight:700; line-height:1.5; color:#e2e8f0; }
+    .ib-tbl-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+    table { width:100%; border-collapse:collapse; min-width:460px; font-size:13px; }
+    th, td { padding:9px 10px; border-bottom:1px solid #1e293b; text-align:left; font-variant-numeric:tabular-nums; }
+    th { font-size:11.5px; color:#94a3b8; }
+    .meta-note { font-size:11.5px; color:#64748b; margin-top:10px; line-height:1.5; }
+    @media (max-width:640px){ .pick-grid, .result-box { grid-template-columns:1fr; } h1{ font-size:21px; } }
+    html[data-theme="light"] body { background:#f8fafc; color:#0f172a; }
+    html[data-theme="light"] .hero, html[data-theme="light"] .card { background:#fff; border-color:#cbd5e1; }
+    html[data-theme="light"] select, html[data-theme="light"] .kpi { background:#f8fafc; color:#0f172a; border-color:#cbd5e1; }
+    html[data-theme="light"] .verdict { color:#0f172a; }
+    html[data-theme="light"] .nav-links a { background:#fff; border-color:#cbd5e1; color:#334155; }
+    html[data-theme="light"] th, html[data-theme="light"] td { border-bottom-color:#e2e8f0; }
+  </style>
 </head>
 <body>
-  <header class="top-hdr">
-    <div class="top-hdr-in">
-      <a class="brand" href="/"><span class="brand-dot">📈</span><span>재테크베이비</span></a>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../">← 재테크베이비 미국증시 허브</a>
       <nav class="nav-links">
-        <a class="nav-btn" href="/">시장 온도</a>
-        <a class="nav-btn" href="/calculators/">전체 계산기</a>
-        <a class="nav-btn" href="/etf-compare/">ETF 비교</a>
+        <a href="../etf-compare/">ETF 보수 비교</a>
+        <a href="../seohak-temp/">서학개미 온도계</a>
+        <a href="../have-vs-need/">5모드 역산</a>
+        <a href="../calculators/">계산기 44종</a>
       </nav>
-    </div>
-  </header>
-  <main>
-    <nav class="bc" aria-label="breadcrumb">
-      <a href="/">홈</a> &rsaquo; <a href="/etf-compare/">ETF 비교 계산기</a> &rsaquo; <span>VOO vs SPY vs SPLG</span>
-    </nav>
-    <h1>VOO vs SPY vs SPLG · S&P 500 3종 보수·갈아타기 비교 계산기</h1>
-    <p class="lead">같은 S&P 500 지수를 추종하지만 운용보수(0.03% vs 0.0945% vs 0.02%)와 배당 재투자 구조(UIT vs Open-end)가 다릅니다. 내 투자금과 기간 기준으로 장기 차이를 바로 계산하세요.</p>
-    
-    <section class="card">
-      <h2>장기 보수 차이 &amp; 갈아타기 시뮬레이터</h2>
-      <div class="grid2">
-        <label>초기 투자금 (만 원)<input type="number" id="initAmt" inputmode="numeric" value="5000" min="0" step="100" /></label>
-        <label>월 적립액 (만 원)<input type="number" id="monthlyAmt" inputmode="numeric" value="100" min="0" step="10" /></label>
-        <label>투자 기간 (년)<input type="number" id="years" inputmode="numeric" value="15" min="1" max="40" /></label>
-        <label>연 기대수익률 (%)<input type="number" id="retRate" inputmode="decimal" value="9.0" min="0" max="25" step="0.5" /></label>
-      </div>
-      <div class="res-box">
-        <div class="grid3">
-          <div class="kpi"><div class="k-lbl">VOO 최종 평가액 (보수 0.03%)</div><div class="k-val ok" id="resVoo">-</div><div class="k-sub" id="subVoo">SPY 대비 절감액 계산 중</div></div>
-          <div class="kpi"><div class="k-lbl">SPY 최종 평가액 (보수 0.0945%)</div><div class="k-val" id="resSpy">-</div><div class="k-sub">연 0.0645%p 보수 격차</div></div>
-          <div class="kpi"><div class="k-lbl">SPLG 최종 평가액 (보수 0.02%)</div><div class="k-val ok" id="resSplg">-</div><div class="k-sub" id="subSplg">최저 보수 기준</div></div>
+    </header>
+    <main>
+      <section class="hero">
+        <span class="badge">WAVE 2-B · 비중 중복도 계산기</span>
+        <h1>🧩 미국 ETF 중복도(Overlap) 체커</h1>
+        <p class="lead">SPY·QQQ·QQQM·VOO·VTI·SCHD·SOXX·SMH 2종을 고르면 상위 핵심 보유종목 기준 가중 중복 비중(Weighted Overlap)과 분산 효과를 바로 진단합니다.</p>
+      </section>
+
+      <section class="card">
+        <div class="preset-row">
+          <button type="button" class="pbtn" data-a="SPY" data-b="QQQ">SPY × QQQ</button>
+          <button type="button" class="pbtn" data-a="QQQ" data-b="SCHD">QQQ × SCHD</button>
+          <button type="button" class="pbtn" data-a="VOO" data-b="VTI">VOO × VTI</button>
+          <button type="button" class="pbtn" data-a="QQQ" data-b="SOXX">QQQ × SOXX</button>
+          <button type="button" class="pbtn" data-a="SPY" data-b="SCHD">SPY × SCHD</button>
         </div>
-      </div>
-    </section>
-    <section class="card">
-      <h2>S&amp;P 500 3대 ETF 구조 핵심 비교</h2>
-      <div class="tbl-wrap">
-        <table>
-          <thead><tr><th>항목</th><th>VOO (Vanguard)</th><th>SPY (State Street)</th><th>SPLG (State Street)</th></tr></thead>
-          <tbody>
-            <tr><td>총보수 (ER)</td><td><b>0.03%</b></td><td>0.0945%</td><td><b>0.02%</b></td></tr>
-            <tr><td>펀드 구조</td><td>Open-End (배당 재투자 가능)</td><td>UIT (분배 전 배당 현금보유)</td><td>Open-End (배당 재투자 가능)</td></tr>
-            <tr><td>주력 용도</td><td>장기 적립·코어 보유</td><td>단기 트레이딩·옵션 유동성</td><td>소액 적립·초저보수 보유</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-    <section class="card" aria-label="자주 묻는 질문">
-      <h2>자주 묻는 질문 (FAQ)</h2>
-      <details><summary>이미 보유 중인 SPY를 팔고 VOO나 SPLG로 갈아타는 게 유리할까요?</summary><p>평가이익이 연 250만 원 기본공제를 크게 넘는다면 전량 매도 시 22% 해외주식 양도소득세가 즉시 발생해 연 0.0645%p 보수 절감 효과보다 세금 부담이 훨씬 클 수 있습니다. 기존 물량은 유지하고 신규 적립금만 VOO·SPLG로 모으거나 연 250만 원 비과세 한도 내에서 분할 교체하는 방식이 일반적입니다.</p></details>
-      <details><summary>SPY의 UIT 구조가 장기 수익률에 미치는 영향은 무엇인가요?</summary><p>SPY는 1993년 설정된 단위투자신탁(UIT) 구조라 분기 배당을 지급하기 전까지 편입 기업에서 받은 배당금을 현금으로만 보유해야 합니다. 반면 VOO와 SPLG는 개방형 펀드(Open-End)로 배당금을 즉시 재투자하고 증권대여 수익도 활용할 수 있어 상승장에서 미세한 추적 성과 차이가 나타납니다.</p></details>
-    </section>
-    <section class="ib-crosslink-box" aria-label="함께 확인하면 좋은 도구">
-      <h2 class="ib-crosslink-hdr">함께 확인하면 좋은 도구</h2>
-      <div class="ib-crosslink-grid">
-      <a class="ib-crosslink-card" href="/ticker/voo/"><span class="ib-crosslink-tag">티커</span><span class="ib-crosslink-ttl">VOO 티커 핵심 지표·배당 가이드 →</span><span class="ib-crosslink-sub">S&P 500 대표 저보수 ETF 상세 정보</span></a>
-      <a class="ib-crosslink-card" href="/ticker/spy/"><span class="ib-crosslink-tag">티커</span><span class="ib-crosslink-ttl">SPY 티커 상세 분석 →</span><span class="ib-crosslink-sub">최초 S&P 500 ETF 구조·유동성 비교</span></a>
-      <a class="ib-crosslink-card" href="/capital-gains-tax/"><span class="ib-crosslink-tag">계산기</span><span class="ib-crosslink-ttl">2026 미국주식 양도소득세 계산기 →</span><span class="ib-crosslink-sub">250만 원 공제·갈아타기 세액 계산</span></a>
-      <a class="ib-crosslink-card" href="/etf-compare/qqq-vs-qqqm/"><span class="ib-crosslink-tag">비교기</span><span class="ib-crosslink-ttl">QQQ vs QQQM 비교 계산기 →</span><span class="ib-crosslink-sub">나스닥100 보수·복리 차이 비교</span></a>
-      </div>
-    </section>
-    <p class="notice">본 페이지의 수치와 계산 결과는 공개된 ETF 보수·세율 기준의 단순 시뮬레이션 참고용이며, 특정 종목의 매수·매도를 권유하지 않습니다.</p>
-  </main>
-  <footer>© 2026 투자데이터허브 by InvestingBaby (investingbaby.com) · 투자 권유 아님 · 단순 시뮬레이션 참고용</footer>
+        <div class="pick-grid">
+          <div>
+            <label for="etfA">ETF A 선택</label>
+            <select id="etfA"></select>
+          </div>
+          <div>
+            <label for="etfB">ETF B 선택</label>
+            <select id="etfB"></select>
+          </div>
+        </div>
+
+        <div class="result-box">
+          <div class="kpi"><div class="k">상위 보유종목 가중 중복도</div><div class="v" id="ovPct">-</div><div class="s" id="ovGrade">-</div></div>
+          <div class="kpi"><div class="k">공통 상위 종목 수</div><div class="v" id="ovCount" style="color:#34d399;">-</div><div class="s">대표 상위 15종목 기준</div></div>
+          <div class="kpi"><div class="k">비중 합계 보수</div><div class="v" id="ovFee" style="color:#fbbf24;font-size:20px;">-</div><div class="s">연간 운용보수 비교</div></div>
+        </div>
+        <div class="bar-wrap">
+          <div class="bar-bg"><div class="bar-fill" id="ovBar" style="width:0%;"></div></div>
+          <div class="verdict" id="ovVerdict"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 style="margin:0 0 10px;font-size:16px;">공통 보유 종목 상세 (min 비중 = 중복 기여분)</h2>
+        <div class="ib-tbl-scroll">
+          <table>
+            <thead><tr><th>티커</th><th id="thA">ETF A</th><th id="thB">ETF B</th><th>중복 기여(%)</th></tr></thead>
+            <tbody id="ovTable"></tbody>
+          </table>
+        </div>
+        <p class="meta-note">※ 본 도구는 각 ETF 대표 상위 보유종목(공개 비중 기준 근사치)으로 산출한 시뮬레이션이며, 실제 전체 편입 종목 기준 수치와 약간의 차이가 있을 수 있습니다. 분기 리밸런싱 시점마다 실제 비중이 변동됩니다.</p>
+      </section>
+    </main>
+  </div>
   <script>
-(function(){
-  function fv(init, monthly, yrs, annRate, er){
-    var r = Math.max(-0.5, (annRate - er) / 100) / 12;
-    var n = Math.max(1, Math.round(yrs * 12));
-    var bal = init;
-    for (var i = 0; i < n; i++) bal = bal * (1 + r) + monthly;
-    return isFinite(bal) ? bal : 0;
-  }
-  function fmt(v){
-    if (!isFinite(v) || v < 0) return "0만 원";
-    if (v >= 10000) return (v / 10000).toFixed(2) + "억 원";
-    return Math.round(v).toLocaleString("ko-KR") + "만 원";
-  }
-  function calc(){
-    var init = Math.max(0, Number(document.getElementById("initAmt").value) || 0);
-    var mo = Math.max(0, Number(document.getElementById("monthlyAmt").value) || 0);
-    var yrs = Math.min(40, Math.max(1, Number(document.getElementById("years").value) || 1));
-    var ret = Math.min(25, Math.max(0, Number(document.getElementById("retRate").value) || 0));
-    var voo = fv(init, mo, yrs, ret, 0.03);
-    var spy = fv(init, mo, yrs, ret, 0.0945);
-    var splg = fv(init, mo, yrs, ret, 0.02);
-    document.getElementById("resVoo").textContent = fmt(voo);
-    document.getElementById("resSpy").textContent = fmt(spy);
-    document.getElementById("resSplg").textContent = fmt(splg);
-    document.getElementById("subVoo").textContent = "SPY 대비 +" + fmt(Math.max(0, voo - spy)) + " 우위";
-    document.getElementById("subSplg").textContent = "SPY 대비 +" + fmt(Math.max(0, splg - spy)) + " 우위";
-  }
-  ["initAmt","monthlyAmt","years","retRate"].forEach(function(id){
-    var el = document.getElementById(id);
-    if (el) el.addEventListener("input", calc);
-  });
-  calc();
-})();
+  (function(){
+    var ETFS = {
+      SPY:  { name:"SPDR S&P 500", fee:0.0945, h:{ AAPL:7.1, MSFT:6.5, NVDA:6.2, AMZN:3.9, META:2.6, GOOGL:2.1, BRKB:1.8, AVGO:1.8, GOOG:1.7, TSLA:1.7, LLY:1.3, JPM:1.3, UNH:1.1, XOM:1.0, V:1.0 } },
+      VOO:  { name:"Vanguard S&P 500", fee:0.03, h:{ AAPL:7.1, MSFT:6.5, NVDA:6.2, AMZN:3.9, META:2.6, GOOGL:2.1, BRKB:1.8, AVGO:1.8, GOOG:1.7, TSLA:1.7, LLY:1.3, JPM:1.3, UNH:1.1, XOM:1.0, V:1.0 } },
+      VTI:  { name:"Vanguard Total Stock", fee:0.03, h:{ AAPL:6.2, MSFT:5.7, NVDA:5.4, AMZN:3.4, META:2.3, GOOGL:1.8, BRKB:1.6, AVGO:1.6, GOOG:1.5, TSLA:1.5, LLY:1.1, JPM:1.1, UNH:1.0, XOM:0.9, V:0.9 } },
+      QQQ:  { name:"Invesco QQQ (Nasdaq-100)", fee:0.18, h:{ AAPL:9.1, MSFT:8.1, NVDA:7.9, AMZN:5.6, AVGO:4.9, META:4.8, TSLA:3.6, COST:2.7, GOOGL:2.6, GOOG:2.5, NFLX:2.2, AMD:1.7, PEP:1.4, ADBE:1.3, CSCO:1.3 } },
+      QQQM: { name:"Invesco Nasdaq 100", fee:0.15, h:{ AAPL:9.1, MSFT:8.1, NVDA:7.9, AMZN:5.6, AVGO:4.9, META:4.8, TSLA:3.6, COST:2.7, GOOGL:2.6, GOOG:2.5, NFLX:2.2, AMD:1.7, PEP:1.4, ADBE:1.3, CSCO:1.3 } },
+      SCHD: { name:"Schwab US Dividend Equity", fee:0.06, h:{ ABBV:4.5, HD:4.4, CSCO:4.3, BMY:4.2, CVX:4.2, KO:4.1, PEP:4.1, TXN:4.0, AMGN:3.9, VZ:3.9, LMT:3.8, PFE:3.7, BLK:3.7, MRK:3.6, UPS:3.5 } },
+      SOXX: { name:"iShares Semiconductor", fee:0.35, h:{ AVGO:8.5, NVDA:8.1, AMD:7.2, QCOM:6.4, TXN:5.8, MU:4.9, AMAT:4.6, LRCX:4.4, KLAC:4.2, MRVL:4.1, INTC:3.9, ADI:3.8, NXPI:3.6, MPWR:3.3, ON:2.8 } },
+      SMH:  { name:"VanEck Semiconductor", fee:0.35, h:{ NVDA:20.4, TSM:12.6, AVGO:7.8, AMD:4.9, ASML:4.8, TXN:4.7, QCOM:4.6, AMAT:4.4, LRCX:4.2, KLAC:4.1, MU:4.0, ADI:3.9, INTC:3.3, MRVL:3.2, SNPS:2.7 } }
+    };
+
+    var selA = document.getElementById("etfA"), selB = document.getElementById("etfB");
+    Object.keys(ETFS).forEach(function(k){
+      selA.add(new Option(k + " · " + ETFS[k].name, k));
+      selB.add(new Option(k + " · " + ETFS[k].name, k));
+    });
+    selA.value = "SPY"; selB.value = "QQQ";
+
+    function calc(){
+      var aKey = selA.value, bKey = selB.value;
+      var a = ETFS[aKey], b = ETFS[bKey];
+      var shared = [];
+      var sumOverlap = 0;
+      var maxPossible = Math.min(
+        Object.values(a.h).reduce(function(s,v){return s+v;},0),
+        Object.values(b.h).reduce(function(s,v){return s+v;},0)
+      );
+      Object.keys(a.h).forEach(function(sym){
+        if (b.h[sym] != null){
+          var wA = a.h[sym], wB = b.h[sym], ov = Math.min(wA, wB);
+          sumOverlap += ov;
+          shared.push({ sym:sym, wA:wA, wB:wB, ov:ov });
+        }
+      });
+      shared.sort(function(x,y){ return y.ov - x.ov; });
+      // Normalize against top-15 weight sum for intuitive 0-100% display when identical
+      var normPct = aKey === bKey ? 100.0 : Math.min(99.9, (sumOverlap / Math.max(1, maxPossible)) * 100);
+
+      document.getElementById("ovPct").textContent = normPct.toFixed(1) + "%";
+      document.getElementById("ovCount").textContent = shared.length + "개";
+      document.getElementById("ovFee").textContent = a.fee.toFixed(2) + "% / " + b.fee.toFixed(2) + "%";
+      document.getElementById("ovBar").style.width = Math.min(100, normPct) + "%";
+      document.getElementById("thA").textContent = aKey + " 비중(%)";
+      document.getElementById("thB").textContent = bKey + " 비중(%)";
+
+      var grade = normPct >= 65 ? "매우 높은 중복" : normPct >= 30 ? "중간 중복" : "분산 효과 우수";
+      var advice = normPct >= 65
+        ? "두 ETF의 핵심 종목이 크게 겹칩니다. 보수가 낮은 1개 상품으로 단일화하거나 배당·채권·가치 ETF를 섞는 것이 효율적입니다."
+        : normPct >= 30
+        ? "빅테크 핵심 비중이 일부 중복됩니다. 의도된 비중 확대인지 확인하고 전체 포트폴리오 내 단일 종목 쏠림을 점검하세요."
+        : "서로 겹치는 상위 종목이 거의 없어 성장·배당·섹터 간 분산 효과가 뛰어납니다.";
+      document.getElementById("ovGrade").textContent = grade + " (상위합계 중복 " + sumOverlap.toFixed(1) + "%p)";
+      document.getElementById("ovVerdict").textContent = aKey + " × " + bKey + " 진단: " + advice;
+
+      var tb = document.getElementById("ovTable");
+      if (!shared.length){
+        tb.innerHTML = '<tr><td colspan="4" style="color:#34d399;font-weight:700;">상위 15개 종목 기준 겹치는 종목이 없습니다 (분산 효과 매우 우수).</td></tr>';
+      } else {
+        tb.innerHTML = shared.map(function(r){
+          return '<tr><td><strong>' + r.sym + '</strong></td><td>' + r.wA.toFixed(1) + '%</td><td>' + r.wB.toFixed(1) + '%</td><td style="color:#38bdf8;font-weight:800;">' + r.ov.toFixed(1) + '%p</td></tr>';
+        }).join("");
+      }
+    }
+
+    selA.addEventListener("change", calc);
+    selB.addEventListener("change", calc);
+    document.querySelectorAll(".pbtn").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        selA.value = btn.getAttribute("data-a");
+        selB.value = btn.getAttribute("data-b");
+        calc();
+      });
+    });
+    calc();
+  })();
   </script>
+
+<p class="ib-legal-disclaimer" style="max-width:960px;margin:20px auto 16px;padding:10px 14px;border-radius:10px;font-size:11.5px;line-height:1.5;color:#64748b;text-align:center;">※ 본 페이지의 계산 결과·시뮬레이션 및 데이터는 투자 참고용이며 투자 권유가 아닙니다. 모든 투자 판단 및 금융·세무 의사결정의 책임은 본인에게 있습니다.</p>
 </body>
 </html>
