@@ -1,0 +1,136 @@
+{
+  "schema_version": "w2b-1.0",
+  "dataset_id": "etf_overlap_sample",
+  "as_of_kst": "2026-12-21 18:25 KST",
+  "sample_notice_ko": "본 파일은 Wave 2-B 대표 상위 10종목 비중 샘플입니다. 실서비스 반영 전 운용사 공식 Holdings CSV로 갱신하세요.",
+  "data_trust_meta": {
+    "source": "Invesco / Vanguard / State Street / Schwab 공식 팩트시트 구조",
+    "cadence": "monthly",
+    "last_checked_kst": "2026-12-21 18:25 KST",
+    "delay_notice": "상위 종목 비중 기준 중첩률 (운용사 월간 리밸런싱 기준)"
+  },
+  "etfs": {
+    "QQQ": {
+      "name_ko": "인베스코 QQQ 트러스트",
+      "expense_ratio_pct": 0.18,
+      "benchmark": "Nasdaq-100",
+      "top_holdings": {
+        "AAPL": 8.9,
+        "MSFT": 8.2,
+        "NVDA": 7.9,
+        "AMZN": 5.3,
+        "AVGO": 4.9,
+        "META": 4.8,
+        "GOOGL": 2.9,
+        "GOOG": 2.7,
+        "TSLA": 3.4,
+        "COST": 2.5
+      }
+    },
+    "QQQM": {
+      "name_ko": "인베스코 나스닥 100 ETF",
+      "expense_ratio_pct": 0.15,
+      "benchmark": "Nasdaq-100",
+      "top_holdings": {
+        "AAPL": 8.9,
+        "MSFT": 8.2,
+        "NVDA": 7.9,
+        "AMZN": 5.3,
+        "AVGO": 4.9,
+        "META": 4.8,
+        "GOOGL": 2.9,
+        "GOOG": 2.7,
+        "TSLA": 3.4,
+        "COST": 2.5
+      }
+    },
+    "VOO": {
+      "name_ko": "뱅가드 S&P 500 ETF",
+      "expense_ratio_pct": 0.03,
+      "benchmark": "S&P 500",
+      "top_holdings": {
+        "AAPL": 7.1,
+        "MSFT": 6.6,
+        "NVDA": 6.4,
+        "AMZN": 3.9,
+        "META": 2.6,
+        "AVGO": 1.9,
+        "GOOGL": 2.1,
+        "GOOG": 1.8,
+        "BRK.B": 1.7,
+        "TSLA": 1.6
+      }
+    },
+    "SPY": {
+      "name_ko": "SPDR S&P 500 ETF 트러스트",
+      "expense_ratio_pct": 0.0945,
+      "benchmark": "S&P 500",
+      "top_holdings": {
+        "AAPL": 7.1,
+        "MSFT": 6.6,
+        "NVDA": 6.4,
+        "AMZN": 3.9,
+        "META": 2.6,
+        "AVGO": 1.9,
+        "GOOGL": 2.1,
+        "GOOG": 1.8,
+        "BRK.B": 1.7,
+        "TSLA": 1.6
+      }
+    },
+    "SCHD": {
+      "name_ko": "슈왑 미국 배당주 ETF",
+      "expense_ratio_pct": 0.06,
+      "benchmark": "Dow Jones U.S. Dividend 100",
+      "top_holdings": {
+        "ABBV": 4.4,
+        "KO": 4.2,
+        "HD": 4.1,
+        "CVX": 4.0,
+        "MRK": 4.0,
+        "PEP": 3.9,
+        "BLK": 3.8,
+        "TXN": 3.7,
+        "VZ": 3.6,
+        "BMY": 3.5
+      }
+    }
+  },
+  "pairwise_overlap_pct_top10": {
+    "QQQ": {
+      "QQQ": 51.5,
+      "QQQM": 51.5,
+      "SCHD": 0,
+      "SPY": 34.0,
+      "VOO": 34.0
+    },
+    "QQQM": {
+      "QQQ": 51.5,
+      "QQQM": 51.5,
+      "SCHD": 0,
+      "SPY": 34.0,
+      "VOO": 34.0
+    },
+    "SCHD": {
+      "QQQ": 0,
+      "QQQM": 0,
+      "SCHD": 39.2,
+      "SPY": 0,
+      "VOO": 0
+    },
+    "SPY": {
+      "QQQ": 34.0,
+      "QQQM": 34.0,
+      "SCHD": 0,
+      "SPY": 35.7,
+      "VOO": 35.7
+    },
+    "VOO": {
+      "QQQ": 34.0,
+      "QQQM": 34.0,
+      "SCHD": 0,
+      "SPY": 35.7,
+      "VOO": 35.7
+    }
+  }
+}
