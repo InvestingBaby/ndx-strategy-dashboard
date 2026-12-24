@@ -1,0 +1,116 @@
+{
+  "schema_version": "w3a-1.0",
+  "dataset_id": "goal_solver_constants_w3a",
+  "as_of_kst": "2026-12-21 17:55 KST",
+  "data_trust_meta": {
+    "source": "대한민국 소득세법/조세특례제한법 일반 기준 + 투자 시뮬레이션 상수",
+    "cadence": "annual_or_law_change",
+    "last_checked_kst": "2026-12-21 17:55 KST",
+    "delay_notice": "세율·공제 한도는 세법 개정에 따라 변동될 수 있으며 교육·시뮬레이션 용도입니다."
+  },
+  "tax_constants": {
+    "overseas_stock_capital_gains_deduction_krw": 2500000,
+    "overseas_stock_capital_gains_tax_rate": 0.22,
+    "domestic_dividend_withholding_tax_rate": 0.154,
+    "us_dividend_withholding_tax_rate": 0.15,
+    "isa_general_tax_free_krw": 2000000,
+    "isa_low_income_tax_free_krw": 4000000,
+    "isa_excess_separate_tax_rate": 0.099,
+    "pension_annual_deduction_limit_krw": 6000000,
+    "irp_combined_deduction_limit_krw": 9000000
+  },
+  "macro_defaults": {
+    "default_inflation_pct": 2.5,
+    "default_usdkrw": 1435.0,
+    "default_annual_return_pct": 8.0,
+    "conservative_return_pct": 5.0,
+    "aggressive_return_pct": 11.0
+  },
+  "modes": {
+    "target_asset": {
+      "label_ko": "목표 자산 달성액 계산",
+      "solve_for": "future_value",
+      "required_inputs": [
+        "initial_krw",
+        "monthly_krw",
+        "annual_return_pct",
+        "years"
+      ],
+      "bounds": {
+        "annual_return_pct": [
+          -20,
+          40
+        ],
+        "years": [
+          1,
+          50
+        ]
+      }
+    },
+    "monthly_contribution": {
+      "label_ko": "월 필요 적립금 역산",
+      "solve_for": "pmt",
+      "required_inputs": [
+        "target_krw",
+        "initial_krw",
+        "annual_return_pct",
+        "years"
+      ],
+      "bounds": {
+        "annual_return_pct": [
+          0.1,
+          40
+        ],
+        "years": [
+          1,
+          50
+        ]
+      }
+    },
+    "required_return": {
+      "label_ko": "목표 달성 필요 수익률(CAGR) 역산",
+      "solve_for": "rate",
+      "required_inputs": [
+        "target_krw",
+        "initial_krw",
+        "monthly_krw",
+        "years"
+      ],
+      "bounds": {
+        "years": [
+          1,
+          50
+        ],
+        "solver_max_iter": 120
+      }
+    },
+    "time_to_goal": {
+      "label_ko": "목표 달성 소요 기간 역산",
+      "solve_for": "nper_months",
+      "required_inputs": [
+        "target_krw",
+        "initial_krw",
+        "monthly_krw",
+        "annual_return_pct"
+      ],
+      "bounds": {
+        "max_months": 720
+      }
+    },
+    "dividend_fire": {
+      "label_ko": "월 배당 FIRE 필요 원금 역산",
+      "solve_for": "fire_principal",
+      "required_inputs": [
+        "desired_monthly_dividend_krw",
+        "dividend_yield_pct",
+        "tax_rate"
+      ],
+      "bounds": {
+        "dividend_yield_pct": [
+          0.5,
+          15.0
+        ]
+      }
+    }
+  }
+}
