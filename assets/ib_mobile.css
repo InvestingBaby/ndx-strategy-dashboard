@@ -1,0 +1,125 @@
+/* ib_mobile.css v1 (2026-12-24) — 모바일(≤640px) 공통 보정. 홈·하위 전 페이지에서 마지막에 로드.
+   원칙: 한 화면에 한 열, 터치 영역 44px, 가로 넘침 0, 글자 늘리지 않기. */
+@media (max-width: 640px) {
+  html, body { max-width: 100%; overflow-x: clip; }
+  img, svg, video, canvas, iframe, select { max-width: 100%; }
+  input, select, textarea { font-size: 16px !important; }
+  input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea { min-height: 44px; }
+  button, .btn, [role="button"], summary, a.btn, .v9-ghost-btn, .ib-qg-next {
+    min-height: 44px;
+  }
+  /* 체크·라디오는 라벨 전체를 눌리게 */
+  label:has(> input[type=checkbox]), label:has(> input[type=radio]) { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; }
+  table { max-width: 100%; }
+  .table-wrap, .tbl-wrap, .v9-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  pre, code { white-space: pre-wrap; word-break: break-word; }
+  h1, h2, h3 { overflow-wrap: anywhere; }
+}
+
+/* ===== 홈(투자데이터허브) ===== */
+@media (max-width: 640px) {
+  /* 헤더 한 줄: 로고·이름 왼쪽, 아이콘 오른쪽 */
+  html body header.hdr .hdr-top { max-height: none !important; display: flex !important; flex-wrap: nowrap !important; align-items: center !important; padding: 6px 10px !important; gap: 8px !important; }
+  html body header.hdr .brand { flex: 1 1 auto !important; min-width: 0 !important; width: auto !important; }
+  html body header.hdr .brand-by { display: none !important; }
+  html body header.hdr .brand-main { white-space: nowrap; }
+  html body header.hdr .hdr-right { flex: 0 0 auto !important; margin-left: auto !important; width: auto !important; padding: 0 !important; overflow: visible !important; }
+  html body header.hdr .ib-mob-hdr-actions { display: inline-flex !important; gap: 4px; }
+  html body header.hdr .ib-mob-ico-btn, html body header.hdr .hdr-right > .btn { min-width: 44px !important; min-height: 44px !important; height: 44px !important; padding: 0 10px !important; }
+
+  /* 카드 겹침 줄이기: 바깥 탭 카드의 좌우 여백 제거, 안쪽 카드만 남김 */
+  html body main.container { padding-left: 8px !important; padding-right: 8px !important; }
+  html body section.tab-pane > .v9-card, html body section.tab-pane > div > .v9-card { padding: 12px 10px !important; }
+
+  /* 명언 + 게임 바: 세로 배치, 버튼은 2열 격자 */
+  html body .ib-quote-game-bar { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px; }
+  html body .ib-qg-left { flex: 1 1 auto; align-items: flex-start; }
+  html body .ib-qg-right { display: grid !important; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; flex: 1 1 auto; }
+  html body .ib-qg-next { grid-column: 1 / -1; justify-content: center; }
+  html body .ib-qg-cta { white-space: normal; text-align: center; justify-content: center; min-height: 44px; padding: 6px 8px; font-size: 12px; line-height: 1.3; }
+
+  /* 도구 버튼(요약 PNG·버티기 테스트·체험게임·링크 복사): 같은 폭 2열 */
+  html body .ib-cplan-util-bar .v9-head-actions { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+  html body .ib-cplan-util-bar .v9-head-actions > *, html body .ib-cplan-util-bar .ib-play-dd-wrap { width: 100%; }
+  html body .ib-cplan-util-bar .v9-head-actions .v9-ghost-btn { width: 100%; justify-content: center; white-space: nowrap; }
+  html body .ib-play-menu { left: 0; right: 0; width: auto; max-width: 100%; }
+
+  /* 월가체스 배너: 한 화면의 대부분을 차지하지 않게 압축 */
+  html body .ib-wsc-hero { padding: 12px !important; margin: 10px 0 !important; gap: 8px !important; }
+  html body .ib-wsc-hero .ib-wsc-desc, html body .ib-wsc-hero .ib-wsc-pill { display: none !important; }
+  html body .ib-wsc-hero .ib-wsc-title { font-size: 17px !important; line-height: 1.3 !important; margin: 4px 0 !important; }
+  html body .ib-wsc-hero .ib-wsc-cta { padding: 11px 14px !important; font-size: 15px !important; }
+  html body .ib-wsc-hero .ib-wsc-subnote { display: none; }
+
+  html body #gTempChips ~ .v9-card-foot { display: none; }
+
+  /* S&P 차트 카드 */
+  html body #v10SignalCard .v10-sig-toggles { flex-wrap: wrap !important; overflow: visible !important; }
+  html body #v10SignalCard .v10-sig-chip { min-height: 40px; }
+  html body #v10SignalOverlayChart { height: 380px !important; }
+  .ib-sig-readout { font-size: 12px; line-height: 1.5; padding: 6px 8px; margin: 0 0 4px; border-radius: 8px; background: rgba(148,163,184,.10); display: flex; flex-wrap: wrap; gap: 2px 10px; }
+  .ib-sig-readout .ro-buy { background: #10b981; color: #042f2e; border-radius: 4px; padding: 0 5px; font-size: 10.5px; }
+
+  html body .ib-w1-grid, html body .ib-fb-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  html body .ib-w1-grid > *, html body .ib-fb-grid > * { min-width: 0; }
+  html body .ib-cal-item { flex-wrap: wrap; }
+  html body .ib-cal-item .ib-ics-btn { min-height: 40px; }
+
+  /* 섹션 제목: 3줄로 늘어지지 않게 */
+  html body .v9-sec-title { font-size: 18px !important; line-height: 1.3 !important; gap: 8px; }
+  html body .v9-sec-title .v9-ico-box { width: 28px; height: 28px; flex: 0 0 auto; }
+  html body .v10-egg-btn { min-height: 44px; }
+  html body .v10-egg-btn .eb-top { flex-wrap: wrap; gap: 2px 8px; }
+  html body .v10-egg-btn .eb-top > span:last-child { white-space: nowrap; }
+  html body .v9-lc-head { gap: 6px; flex-wrap: wrap; }
+  html body .v9-live-grid { gap: 8px !important; }
+  html body .v9-live-card { padding: 10px !important; }
+
+  /* 맨 위로 버튼: 작게, 오른쪽 끝, 내용 가리지 않게 */
+  #ibScrollTopBtn { right: 8px !important; bottom: 12px !important; width: 40px !important; height: 40px !important; opacity: .75; }
+}
+
+/* ===== 하위 페이지 공통(헤더·푸터·칩) 터치 영역 ===== */
+@media (max-width: 640px) {
+  html body a.v9-brand, html body a.v9-home-link, html body a.v9-nav-pill, html body a.ib-brand, html body .ib-nav a, html body a.brand-link,
+  html body a.ib-all-tools-sticky, html body a.ib3-hub, html body .ib-fav-pin, html body .ib-qchip, html body .fbtn, html body .ib-chip, html body .ib-pill-btn {
+    display: inline-flex; align-items: center; min-height: 44px !important; box-sizing: border-box;
+  }
+  #ibBrandFooterBadge { flex-direction: column; align-items: flex-start !important; gap: 4px !important; }
+  #ibBrandFooterBadge > div:last-child { gap: 0 4px !important; }
+  #ibBrandFooterBadge > div:last-child a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; }
+  #ibBrandFooterBadge > div:last-child span { display: none; }
+  #ibAffiliateMicroNotice { font-size: 11.5px !important; color: #94a3b8 !important; opacity: .9; }
+  footer a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; }
+  input[type=range] { min-height: 44px; }
+  .ib-qchips { gap: 6px; }
+  html body .bc a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; }
+}
+
+/* 그리드 자식이 내용 폭 때문에 화면 밖으로 밀리는 문제(최소폭 auto) 방지 */
+@media (max-width: 640px) {
+  .grid > *, .grid-2 > *, .grid-3 > *, .cols > *, [class*="-grid"] > * { min-width: 0; }
+  .ib-ux-calc-card, .ib-ux-quickbar { min-width: 0; max-width: 100%; box-sizing: border-box; }
+  .ib-ux-qb-grid { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); }
+  .seg { flex-wrap: wrap; }
+  .seg .s-btn { flex: 1 1 auto; }
+}
+
+/* 하위 페이지 헤더: 두 줄 → 한 줄 (로고 + 전체 계산기), 설명 텍스트는 줄임 */
+@media (max-width: 640px) {
+  html body header.v9-hdr .v9-hdr-top { flex-wrap: nowrap !important; padding: 6px 10px !important; gap: 8px !important; }
+  html body .v9-brand-sep, html body .v9-brand-sub { display: none; }
+  html body header.v9-hdr .hdr-links { flex: 0 0 auto !important; width: auto !important; margin-left: auto; gap: 6px !important; }
+  html body header.v9-hdr .hdr-links .v9-home-link:not(.pri) { display: none !important; }
+  html body .v9-home-link { min-height: 44px; display: inline-flex; align-items: center; }
+  html body main { padding-left: 12px; padding-right: 12px; }
+  html body h1 { font-size: 21px; }
+}
+
+/* 읽기 최소 글자 크기 12px (본문 보조 문구) */
+@media (max-width: 640px) {
+  html body .kl, html body .ks, html body .foot-note, html body .ib-qchip, html body .ib-ux-pbtn-sub, html body .ib-krw-hint,
+  html body .ib-crosslink-tag, html body .ib-tool-desc, html body .ib-w1-badge, html body .v103-tool-tag, html body .v5-seo-pill,
+  html body .chip, html body .ib3-badge, html body .ib-ux-edit-pill, html body .v10-zoom-hint, html body .v9-dd-sub,
+  html body .hint, html body .ib-ux-qb-step, html body .ib-ux-qb-status { font-size: 12px !important; }
+}
