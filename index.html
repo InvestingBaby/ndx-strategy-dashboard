@@ -1,14 +1,199 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>SEC 13F 공시 시차 · 거장 포트폴리오 | 재테크베이비</title>
-  <link rel="canonical" href="https://investingbaby.com/guru-portfolio/">
-  <meta http-equiv="refresh" content="0; url=/guru-portfolio/">
-  <script>window.location.replace("/guru-portfolio/" + window.location.search + window.location.hash);</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>운영자 소개 · 데이터 출처 · 면책고지 | 재테크베이비 투자 허브</title>
+  <meta name="description" content="재테크베이비 투자 허브의 운영 목적, 데이터 출처, 계산 공식 원칙 및 비자문 면책고지를 안내합니다." />
+  <link rel="canonical" href="https://investingbaby.com/about/" />
+  <style>
+    :root { --bg:#070a0f; --panel:#0d121a; --panel2:#131b26; --line:#1e293b; --line2:#2b3a50; --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --ok:#22c55e; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:"Pretendard", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif; line-height:1.65; }
+    .v9-hdr { position:sticky; top:0; z-index:40; background:rgba(7,10,15,.92); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+    .v9-hdr-top { max-width:1120px; margin:0 auto; padding:12px 16px 8px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .v9-brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); }
+    .v9-brand-logo { width:28px; height:28px; border-radius:8px; background:linear-gradient(135deg,#0284c7,#2563eb); display:grid; place-items:center; flex-shrink:0; }
+    .v9-brand-txt { display:flex; align-items:center; gap:8px; font-size:15px; }
+    .v9-brand-main { font-weight:800; color:#f8fafc; letter-spacing:-.3px; }
+    .v9-brand-sep { color:#475569; font-weight:400; }
+    .v9-brand-sub { color:#94a3b8; font-weight:600; font-size:13.5px; }
+    .v9-home-link { font-size:12.5px; font-weight:700; color:#94a3b8; text-decoration:none; padding:6px 11px; border:1px solid var(--line2); border-radius:9px; transition:.15s; white-space:nowrap; }
+    .v9-home-link:hover { color:#f8fafc; border-color:#475569; background:#131b26; }
+    .v9-nav-bar { max-width:1120px; margin:0 auto; padding:4px 16px 10px; display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:6px; }
+    .v9-nav-item { position:relative; }
+    .v9-nav-pill { display:flex; align-items:center; justify-content:center; gap:5px; width:100%; padding:8px 6px; border-radius:10px; border:1px solid var(--line); background:#0d121a; color:#cbd5e1; text-decoration:none; font-size:12.5px; font-weight:700; white-space:nowrap; transition:.15s; }
+    .v9-nav-pill .ico { width:14px; height:14px; flex-shrink:0; opacity:.85; }
+    .v9-nav-pill .caret { width:12px; height:12px; opacity:.65; margin-left:-2px; }
+    .v9-nav-pill:hover { background:#131b26; border-color:#334155; color:#f8fafc; }
+    .v9-nav-pill.active { background:rgba(56,189,248,.14); border-color:rgba(56,189,248,.55); color:#f8fafc; }
+    .v9-nav-pill.active .ico { color:#38bdf8; opacity:1; }
+    .v9-dd-menu { display:none; position:absolute; top:calc(100% + 4px); left:0; min-width:210px; background:#0d121a; border:1px solid #2b3a50; border-radius:12px; padding:6px; box-shadow:0 16px 36px rgba(0,0,0,.55); z-index:60; }
+    .v9-nav-item.has-dd:hover .v9-dd-menu, .v9-nav-item.has-dd:focus-within .v9-dd-menu { display:block; }
+    .v9-dd-btn { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 10px; border-radius:8px; text-decoration:none; color:#e2e8f0; font-size:12.5px; font-weight:700; }
+    .v9-dd-btn:hover { background:#162030; color:#fff; }
+    .v9-dd-sub { font-size:11px; color:#64748b; font-weight:600; }
+    @media(max-width:980px){ .v9-nav-bar { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+    @media(max-width:560px){ .v9-nav-bar { grid-template-columns:repeat(2,minmax(0,1fr)); } .v9-brand-sub,.v9-brand-sep { display:none; } }
+    main { max-width:960px; margin:0 auto; padding:24px 16px 40px; }
+    .trust { font-size:12px; color:#94a3b8; background:rgba(34,197,94,.07); border:1px solid rgba(34,197,94,.22); padding:9px 13px; border-radius:10px; margin-bottom:16px; }
+    h1 { font-size:25px; margin:0 0 8px; letter-spacing:-.4px; color:#f8fafc; font-weight:800; }
+    .lead { color:#94a3b8; font-size:14.5px; margin:0 0 18px; }
+    .card { background:#0d121a; border:1px solid #1e293b; border-radius:14px; padding:20px; margin-bottom:16px; }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    @media(max-width:680px){ .grid2 { grid-template-columns:1fr; } }
+    label { display:block; font-size:12.5px; color:#94a3b8; margin-bottom:5px; font-weight:600; }
+    input, select { width:100%; padding:10px 12px; border-radius:10px; border:1px solid #2b3a50; background:#070a0f; color:#f1f5f9; font-size:15px; font-weight:700; }
+    input:focus, select:focus { outline:none; border-color:#38bdf8; }
+    .res-box { margin-top:16px; padding:16px; border-radius:12px; background:#111824; border:1px solid rgba(56,189,248,.45); }
+    .big { font-size:28px; font-weight:900; color:#38bdf8; }
+    .ad-slot { margin:24px 0; min-height:100px; border:1px dashed #2b3a50; border-radius:12px; display:none; align-items:center; justify-content:center; color:#64748b; font-size:12px; }
+    table { width:100%; border-collapse:collapse; font-size:13px; margin:10px 0; }
+    th, td { padding:9px 10px; border-bottom:1px solid #1e293b; text-align:left; }
+    th { color:#94a3b8; font-weight:700; }
+    h2 { font-size:17.5px; margin:18px 0 8px; color:#f8fafc; font-weight:800; }
+    .card h2:first-child { margin-top:0; }
+    a { color:#38bdf8; }
+    footer { max-width:960px; margin:0 auto; padding:20px 16px 38px; border-top:1px solid #1e293b; font-size:12px; color:#94a3b8; }
+    footer a { color:#38bdf8; text-decoration:none; }
+    footer a:hover { text-decoration:underline; }
+
+    .wrap { max-width:860px; margin:24px auto 40px; background:#0d121a; border:1px solid #1e293b; border-radius:14px; padding:28px; }
+    .meta { font-size:12.5px; color:#94a3b8; margin-bottom:20px; }
+    p, li { color:#cbd5e1; font-size:14.5px; }
+    .back { display:inline-block; margin-top:20px; padding:8px 14px; border:1px solid #2b3a50; border-radius:10px; font-weight:700; text-decoration:none; color:#f1f5f9; background:#131b26; }
+    .back:hover { border-color:#38bdf8; }
+
+    .v9-dd-menu::before { content:""; position:absolute; top:-14px; left:-8px; right:-8px; height:16px; }
+    .v9-nav-item.open .v9-dd-menu { display:block; }
+  
+    .num, .kpi .v, .kpi .kv, .k-val, input[type="number"] { font-variant-numeric: tabular-nums; }
+  </style>
+  <script src="../monetize_config.js"></script>
+<style id="v10-5-sub-mobile">
+html, body { max-width: 100%; overflow-x: clip; }
+@media (max-width: 768px) {
+  .v9-nav-bar { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 8px !important; padding: 8px 10px !important; }
+  .v9-nav-bar::-webkit-scrollbar { display: none; }
+  .v9-nav-item { flex: 0 0 auto !important; }
+  .v9-nav-pill { white-space: nowrap !important; padding: 7px 12px !important; font-size: 12.5px !important; }
+}
+</style>
+  <meta property="og:image" content="https://investingbaby.com/assets/brand-mark.png" />
+  <meta property="og:title" content="재테크베이비 소개 · 데이터 출처 및 운영 원칙" />
+  <meta property="og:description" content="재테크베이비 미국증시 투자 허브와 36종 무료 금융 계산기의 데이터 출처, 산식 공개 원칙 및 공식 채널 안내." />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "AboutPage", "name": "재테크베이비 소개", "url": "https://investingbaby.com/about/"}</script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 </head>
-<body style="font-family:system-ui,-apple-system,sans-serif;padding:40px;text-align:center;">
-  <p>공식 페이지로 이동 중입니다... <a href="/guru-portfolio/">바로 이동하기</a></p>
+<body>
+  <header class="v9-hdr">
+    <div class="v9-hdr-top">
+      <a class="v9-brand" href="../index.html">
+        <div class="v9-brand-logo" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+        </div>
+        <div class="v9-brand-txt">
+          <span class="v9-brand-main">미국증시 투자 허브</span>
+          <span class="v9-brand-sep">|</span>
+          <span class="v9-brand-sub">재테크베이비</span>
+        </div>
+      </a>
+      <a class="v9-home-link" href="../index.html">전체 대시보드 →</a>
+    </div>
+    <nav class="v9-nav-bar" aria-label="8대 카테고리 메뉴">
+      <div class="v9-nav-item">
+        <a class="v9-nav-pill c1 active" href="../"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="M2 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M12 12 16 8"/><path d="M5.6 18.4A9 9 0 1 1 18.4 18.4"/></svg><span>시장 온도</span></a>
+      </div>
+      <div class="v9-nav-item has-dd">
+        <a class="v9-nav-pill c2" href="../?tab=tab-macro"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>추세·밸류</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
+        <div class="v9-dd-menu">
+          <a class="v9-dd-btn" href="../?tab=tab-macro"><span>밸류에이션 · 심리 · 신용</span><span class="v9-dd-sub">PER·VIX·스프레드</span></a>
+          <a class="v9-dd-btn" href="../?tab=tab-chart"><span>나스닥·S&P 5년 추세 차트</span><span class="v9-dd-sub">200일선·피보나치</span></a>
+          <a class="v9-dd-btn" href="../fear-greed/"><span>오늘의 공포탐욕지수 가이드</span><span class="v9-dd-sub">독립 페이지</span></a>
+          <a class="v9-dd-btn" href="../nasdaq-200ma/"><span>나스닥 200일선 이격도</span><span class="v9-dd-sub">독립 페이지</span></a>
+        </div>
+      </div>
+      <div class="v9-nav-item has-dd">
+        <a class="v9-nav-pill c3" href="../?tab=tab-strategy"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/></svg><span>전략·ETF</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
+        <div class="v9-dd-menu">
+          <a class="v9-dd-btn" href="../?tab=tab-strategy"><span>8단계 분할매수 전략</span><span class="v9-dd-sub">구간별 비중</span></a>
+          <a class="v9-dd-btn" href="../?tab=tab-bt"><span>과거 백테스트 (지금 샀다면?)</span><span class="v9-dd-sub">역사적 수익률</span></a>
+          <a class="v9-dd-btn" href="../?tab=tab-etf"><span>한·미 ETF 심층 비교</span><span class="v9-dd-sub">최대 4종 비교</span></a>
+          <a class="v9-dd-btn" href="../?tab=tab-pf"><span>포트폴리오 · 리밸런싱</span><span class="v9-dd-sub">자산배분</span></a>
+          <a class="v9-dd-btn" href="../etf-compare/"><span>QQQ vs QQQM vs 국내 ETF</span><span class="v9-dd-sub">독립 페이지</span></a>
+        </div>
+      </div>
+      <div class="v9-nav-item has-dd">
+        <a class="v9-nav-pill c4" href="../?tab=tab-hub-us"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9a2.5 2.5 0 0 0-2.5-2h-1a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4h-1a2.5 2.5 0 0 1-2.5-2"/><path d="M12 5v2m0 10v2"/></svg><span>미국주식·배당</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
+        <div class="v9-dd-menu"><a class="v9-dd-btn" href="../?tab=tab-hub-us"><span>📊 미국주식·배당 7종 대시보드</span><span class="v9-dd-sub">한눈에 보기</span></a><a class="v9-dd-btn" href="../capital-gains-tax/"><span>미국주식 양도소득세 계산기</span><span class="v9-dd-sub">2026 세법</span></a><a class="v9-dd-btn" href="../dividend-calc/"><span>미국 고배당 · 월배당 계산기</span><span class="v9-dd-sub">인기 1위</span></a><a class="v9-dd-btn" href="../stock-averaging/"><span>미국주식 물타기 · 평단가 계산기</span><span class="v9-dd-sub">실전 필수</span></a><a class="v9-dd-btn" href="../leverage-decay/"><span>레버리지 ETF 음의복리 시뮬레이터</span><span class="v9-dd-sub">리스크</span></a><a class="v9-dd-btn" href="../drip-compound/"><span>배당 재투자(DRIP) 복리 계산기</span><span class="v9-dd-sub">장기 복리</span></a><a class="v9-dd-btn" href="../lump-vs-dca/"><span>거치식 vs 적립식 수익률 비교</span><span class="v9-dd-sub">전략 비교</span></a><a class="v9-dd-btn" href="../us-stock-fx-return/"><span>미국주식 환율·환차익 실질수익률</span><span class="v9-dd-sub">환율 반영</span></a></div>
+      </div>
+      <div class="v9-nav-item has-dd">
+        <a class="v9-nav-pill c5" href="../?tab=tab-hub-salary"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg><span>월급·퇴직</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
+        <div class="v9-dd-menu"><a class="v9-dd-btn" href="../?tab=tab-hub-salary"><span>📊 월급·퇴직 5종 대시보드</span><span class="v9-dd-sub">한눈에 보기</span></a><a class="v9-dd-btn" href="../salary-net-2026/"><span>2026 연봉 실수령액 계산기</span><span class="v9-dd-sub">2026 개정</span></a><a class="v9-dd-btn" href="../severance-irp/"><span>퇴직금 · IRP 퇴직소득세 절세 계산기</span><span class="v9-dd-sub">절세 핵심</span></a><a class="v9-dd-btn" href="../job-switch-offer/"><span>이직 연봉 인상률 · 실질 체감 계산기</span><span class="v9-dd-sub">이직 필수</span></a><a class="v9-dd-btn" href="../unemployment-benefit/"><span>실업급여 수급액 · 기간 계산기</span><span class="v9-dd-sub">2026 기준</span></a><a class="v9-dd-btn" href="../parental-leave/"><span>육아휴직 급여 · 6+6 부모육아 계산기</span><span class="v9-dd-sub">2026 개정</span></a></div>
+      </div>
+      <div class="v9-nav-item has-dd">
+        <a class="v9-nav-pill c6" href="../?tab=tab-hub-tax"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg><span>세금·연금</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
+        <div class="v9-dd-menu"><a class="v9-dd-btn" href="../?tab=tab-hub-tax"><span>📊 세금·연금 11종 대시보드</span><span class="v9-dd-sub">한눈에 보기</span></a><a class="v9-dd-btn" href="../year-end-tax-2026/"><span>2026 연말정산 환급액 시뮬레이터</span><span class="v9-dd-sub">2026 개정</span></a><a class="v9-dd-btn" href="../isa-pension/"><span>ISA · 연금저축 절세 비교 계산기</span><span class="v9-dd-sub">필수 절세</span></a><a class="v9-dd-btn" href="../financial-income-tax/"><span>금융소득종합과세 2,000만 원 계산기</span><span class="v9-dd-sub">고액 투자</span></a><a class="v9-dd-btn" href="../freelancer-tax/"><span>프리랜서 3.3% 종소세 환급 계산기</span><span class="v9-dd-sub">N잡·프리</span></a><a class="v9-dd-btn" href="../side-hustle-tax/"><span>직장인 부업 · 합산 종합소득세 계산기</span><span class="v9-dd-sub">부업 필수</span></a><a class="v9-dd-btn" href="../gift-tax-planner/"><span>증여세 10년 공제 플래너</span><span class="v9-dd-sub">자산 이전</span></a><a class="v9-dd-btn" href="../calculators/"><span>나머지 연금·절세 5종 더보기 →</span><span class="v9-dd-sub">전체 11종</span></a></div>
+      </div>
+      <div class="v9-nav-item has-dd">
+        <a class="v9-nav-pill c7" href="../?tab=tab-hub-loan"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/><path d="M9 22V12h6v10"/></svg><span>대출·부동산</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
+        <div class="v9-dd-menu"><a class="v9-dd-btn" href="../?tab=tab-hub-loan"><span>📊 대출·부동산 5종 대시보드</span><span class="v9-dd-sub">한눈에 보기</span></a><a class="v9-dd-btn" href="../stress-dsr-calc/"><span>스트레스 DSR 3단계 대출 한도 계산기</span><span class="v9-dd-sub">3단계 반영</span></a><a class="v9-dd-btn" href="../mortgage-compare/"><span>주담대 원리금 vs 원금균등 vs 체증식</span><span class="v9-dd-sub">이자 절감</span></a><a class="v9-dd-btn" href="../refinance-breakeven/"><span>대환대출 갈아타기 손익분기 계산기</span><span class="v9-dd-sub">금리 절약</span></a><a class="v9-dd-btn" href="../jeonse-vs-wolse/"><span>전세 vs 월세 기회비용 비교 계산기</span><span class="v9-dd-sub">주거 결정</span></a><a class="v9-dd-btn" href="../housing-cost-calc/"><span>내집마련 취득세 · 중개보수 부대비용</span><span class="v9-dd-sub">매수 필수</span></a></div>
+      </div>
+      <div class="v9-nav-item has-dd">
+        <a class="v9-nav-pill c8" href="../?tab=tab-hub-budget"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>가계·전체 36종</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
+        <div class="v9-dd-menu"><a class="v9-dd-btn" href="../?tab=tab-hub-budget"><span>📊 가계·전체 36종 대시보드</span><span class="v9-dd-sub">한눈에 보기</span></a><a class="v9-dd-btn" href="../card-deduction-ratio/"><span>신용·체크카드 소득공제 황금비율</span><span class="v9-dd-sub">연말정산</span></a><a class="v9-dd-btn" href="../budget-health-check/"><span>월급 가계부 건강진단 (50/30/20)</span><span class="v9-dd-sub">가계 관리</span></a><a class="v9-dd-btn" href="../car-buy-compare/"><span>자동차 현금 vs 할부 vs 리스·렌트</span><span class="v9-dd-sub">큰 지출</span></a><a class="v9-dd-btn" href="../emergency-fund-cma/"><span>비상금 목표액 · CMA/파킹통장 이자</span><span class="v9-dd-sub">현금 관리</span></a><a class="v9-dd-btn" href="../subscription-leak/"><span>고정비 · 구독료 누수 진단기</span><span class="v9-dd-sub">지출 절감</span></a><a class="v9-dd-btn" href="../calculators/"><span>🧭 전체 36종 계산기 디렉터리</span><span class="v9-dd-sub">검색·필터</span></a></div>
+      </div>
+    </nav>
+  </header>
+  <div class="wrap">
+    <h1>재테크베이비 투자 허브 소개</h1>
+    <div class="meta">최종 업데이트: 2026-12-20 · 운영: 재테크베이비 (<a href="https://blog.naver.com/investingbaby" target="_blank" rel="noopener">blog.naver.com/investingbaby</a>)</div>
+
+    <h2>1. 사이트 운영 목적</h2>
+    <p>재테크베이비 투자 허브는 직장인과 개인 투자자가 복잡한 시장 지표와 세금 계산을 감정이 아닌 <strong>객관적 수치와 공개 공식</strong>으로 확인할 수 있도록 만든 무료 웹 도구 모음입니다. 로그인 없이 누구나 이용할 수 있으며 입력한 금액은 외부 서버로 전송되지 않습니다.</p>
+
+    <h2>2. 데이터 출처 및 계산 기준</h2>
+    <ul>
+      <li><strong>시장 지수·차트 데이터</strong>: Yahoo Finance, FRED(미국 세인트루이스 연준), CNN Fear &amp; Greed Index 등 공개 시장 데이터 기반 일일 갱신</li>
+      <li><strong>세금·계좌 계산 공식</strong>: 국세청 해외주식 양도소득세 기준(기본공제 250만 원, 세율 22%), 조세특례제한법·소득세법상 ISA 및 연금저축 현행 기준 반영</li>
+      <li><strong>ETF 보수·비교 정보</strong>: 각 자산운용사 공개 상품 설명서 기준 참고용 정리</li>
+    </ul>
+
+    <h2>3. 법적 면책고지 (유사투자자문 비해당)</h2>
+    <p>본 사이트에서 제공하는 모든 지표, 시뮬레이션, 예시 표 및 블로그 링크는 <strong>교육 및 일반 정보 제공 목적의 참고 자료</strong>입니다. 특정 종목의 매수·매도 시점을 지시하거나 유료 리딩방을 운영하지 않습니다. 모든 투자 판단과 최종 결과에 대한 책임은 투자자 본인에게 있습니다.</p>
+
+    <h2>4. 공식 채널 연결</h2>
+    <ul>
+      <li>네이버 블로그: <a href="https://blog.naver.com/investingbaby" target="_blank" rel="noopener">blog.naver.com/investingbaby</a></li>
+      <li>유튜브 (쇼츠·롱폼): <a href="https://www.youtube.com/@Invest_ing_Baby" target="_blank" rel="noopener">youtube.com/@Invest_ing_Baby</a></li>
+      <li>네이버 클립: <a href="https://clip.naver.com/@investingbaby" target="_blank" rel="noopener">clip.naver.com/@investingbaby</a></li>
+      <li>X (트위터): <a href="https://x.com/investingbaby" target="_blank" rel="noopener">x.com/investingbaby</a></li>
+      <li>개인정보처리방침: <a href="../privacy.html">privacy.html</a></li>
+    </ul>
+
+    <a class="back" href="../">← 투자 허브 메인으로 돌아가기</a>
+  </div>
+
+  <script>
+  (function(){
+    document.querySelectorAll('.v9-nav-item.has-dd').forEach(function(item){
+      var link = item.querySelector('.v9-nav-pill');
+      if (!link) return;
+      link.addEventListener('click', function(e){
+        if (window.innerWidth <= 980 && !item.classList.contains('open')) {
+          e.preventDefault();
+          document.querySelectorAll('.v9-nav-item.open').forEach(function(el){ el.classList.remove('open'); });
+          item.classList.add('open');
+        }
+      });
+    });
+    document.addEventListener('click', function(e){
+      if (!e.target.closest('.v9-nav-item')) {
+        document.querySelectorAll('.v9-nav-item.open').forEach(function(el){ el.classList.remove('open'); });
+      }
+    });
+  })();
+  </script>
+
 </body>
 </html>
