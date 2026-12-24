@@ -129,8 +129,8 @@
     @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } .cta-grid { grid-template-columns: 1fr; } }
     @media (max-width: 520px) {
       h1 { font-size: 17px; }
-      .chart-box { height: 270px; }
-      .subchart-box { height: 145px; }
+      .chart-box { height: 295px; }
+      .subchart-box { height: 155px; }
       .kpi-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
       .kpi-val { font-size: 19px; }
     }
@@ -551,7 +551,7 @@
           silent: true, symbol: ["none", "none"],
           lineStyle: { color: "rgba(56,189,248,0.65)", width: 1.3, type: "dashed" },
           label: {
-            show: true, position: "insideEndTop",
+            show: true, position: isMob ? "insideStartBottom" : "insideEndTop", distance: 4,
             formatter: isMob ? "현재→12M" : "현재 (" + lastDate.slice(5) + ") · 12M Fwd 추정 →",
             color: "#7dd3fc", fontSize: 10.5, fontWeight: 800,
             backgroundColor: "rgba(15,23,42,0.85)", padding: [2, 5], borderRadius: 4
@@ -601,7 +601,7 @@
           }
         },
         legend: { top: 0, data: legendItems, textStyle: { color: "#94a3b8", fontSize: isMob ? 10 : 11 }, itemWidth: 12, itemHeight: 7 },
-        grid: { left: isMob ? 44 : 54, right: isMob ? 36 : 92, top: 34, bottom: 26 },
+        grid: { left: isMob ? 44 : 54, right: isMob ? 44 : 92, top: isMob ? 58 : 34, bottom: 26 },
         xAxis: { type: "category", data: allDates, axisLine: { lineStyle: { color: "#334155" } }, axisLabel: { color: "#94a3b8", fontSize: 10.5 } },
         yAxis: { type: "value", min: yMin, max: yMax, splitLine: { lineStyle: { color: "rgba(148,163,184,0.1)" } }, axisLabel: { color: "#94a3b8", fontSize: 10.5 } },
         series: series
@@ -628,7 +628,7 @@
           valueFormatter: function (v) { return v != null ? Number(v).toFixed(2) + "x" : "-"; }
         },
         legend: { top: 0, textStyle: { color: "#94a3b8", fontSize: isMob ? 10 : 10.5 } },
-        grid: { left: isMob ? 44 : 54, right: isMob ? 36 : 92, top: 26, bottom: 22 },
+        grid: { left: isMob ? 44 : 54, right: isMob ? 58 : 92, top: isMob ? 52 : 26, bottom: 22 },
         xAxis: { type: "category", data: peDates, axisLine: { lineStyle: { color: "#334155" } }, axisLabel: { color: "#94a3b8", fontSize: 10 } },
         yAxis: { type: "value", min: peMin, max: peMax, splitLine: { lineStyle: { color: "rgba(148,163,184,0.1)" } }, axisLabel: { color: "#94a3b8", fontSize: 10, formatter: "{value}x" } },
         series: [

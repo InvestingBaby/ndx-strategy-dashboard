@@ -892,11 +892,6 @@ window.ibTrack = function(eventName, params) {
       "parental-leave": { path: "/child-gift-compound/", title: "자녀 증여 비과세 복리 계산기", desc: "출산·육아 이후 자녀 비과세 증여 플랜을 함께 세워보세요." },
       "child-gift-compound": { path: "/gift-tax-planner/", title: "10년 주기 증여세 분할 계산기", desc: "가족 증여 한도와 분할 증여 절세 효과를 바로 확인하세요." },
       "gift-tax-planner": { path: "/child-gift-compound/", title: "자녀 증여 비과세 복리 계산기", desc: "비과세 한도를 장기 투자했을 때의 예상 자산을 계산하세요." },
-      "weekly-holiday-pay": { path: "/salary-net-2026/", title: "2026 연봉 실수령액 계산기", desc: "세전 월급에서 4대보험·세금을 뺀 실수령액을 확인하세요." },
-      "annual-leave-pay": { path: "/severance-irp/", title: "퇴직금 · 퇴직소득세 & IRP 비교", desc: "퇴직할 때 받을 퇴직금과 세금을 함께 점검하세요." },
-      "vat-calc": { path: "/freelancer-tax/", title: "종합소득세 · 프리랜서 3.3% 환급", desc: "부가세 신고 후 5월 종합소득세도 미리 계산하세요." },
-      "deposit-interest": { path: "/emergency-fund-cma/", title: "비상금 CMA·파킹통장 계산기", desc: "예·적금 외에 파킹통장·CMA의 세후 이자를 비교하세요." },
-      "loan-interest": { path: "/mortgage-compare/", title: "주담대 상환방식 3종 & 중도상환", desc: "중도상환으로 줄어드는 이자를 확인하세요." },
       "unemployment-benefit": { path: "/emergency-fund-cma/", title: "비상금 CMA·파킹통장 계산기", desc: "구직 기간 동안 필요한 비상금 규모를 점검하세요." },
       "lump-vs-dca": { path: "/drip-compound/", title: "배당 재투자(DRIP) 복리 계산기", desc: "적립식 투자에 배당 재투자를 결합한 장기 효과를 확인하세요." },
       "card-deduction-ratio": { path: "/year-end-tax-2026/", title: "2026 연말정산 절세액 계산기", desc: "카드 외 연금·월세·자녀 공제까지 통합 절세액을 계산하세요." },
@@ -1011,7 +1006,6 @@ window.ibTrack = function(eventName, params) {
 
       // 2) 계산 결과 하단 다음 추천 계산기 1개 주입
       var nextInfo = NEXT_TOOL_MAP[slug];
-      if (nextInfo && !nextInfo.path && nextInfo.slug) { nextInfo = { path: "/" + nextInfo.slug + "/", title: nextInfo.title, desc: nextInfo.reason || "" }; }
       if (nextInfo && !document.getElementById("ibNextToolCard")) {
         var anchor = document.getElementById("verdictOut") || document.getElementById("kpiOut") || document.querySelector("main") || document.body;
         var card = document.createElement("div");
@@ -3519,9 +3513,6 @@ window.ibTrack = function(eventName, params) {
         ['VIX', comp.vix],
         ['풋/콜 비율', comp.pcr]
       ];
-      var _dd = (typeof D !== 'undefined' && D) || window.__ibLastData || {};
-      var _v10 = (_dd.ssot_temperature && _dd.ssot_temperature.components) || (_dd.temperature_v10 && _dd.temperature_v10.components);
-      if (Array.isArray(_v10) && _v10.length) { rows = _v10.map(function (x) { return [x.label, { heat: x.score }]; }); }
       chipsEl.innerHTML = '<table class="ib-fg-d1-tbl"><tbody>' + rows.map(function (r) {
         var c = r[1];
         if (!c || !Number.isFinite(Number(c.heat))) return '<tr><td>' + r[0] + '</td><td>-</td><td style="color:#64748b">-</td></tr>';
@@ -3635,10 +3626,10 @@ window.ibTrack = function(eventName, params) {
       var footNodes = sigCard.querySelectorAll('.v10-sig-foot, .v10-sig-legend, small, div');
       for (var f = 0; f < footNodes.length; f++) {
         var fn = footNodes[f];
-        if (fn.innerHTML && fn.innerHTML.indexOf('공포탐욕 ≤ 25') !== -1 && fn.innerHTML.indexOf('5지표 평균 ≤ 25°C') === -1 && fn.children.length <= 4) {
+        if (fn.innerHTML && fn.innerHTML.indexOf('공포탐욕 ≤ 25') !== -1 && fn.innerHTML.indexOf('종합온도 ≤ 25°C') === -1 && fn.children.length <= 4) {
           fn.innerHTML = fn.innerHTML.replace(
             '차트를 터치·드래그하면 해당일 3대 지표 동시 표시',
-            '<span style="color:#10b981;font-weight:800;">BUY 점: 5지표 평균 ≤ 25°C</span> · 차트를 터치·드래그하면 해당일 3대 지표 동시 표시'
+            '<span style="color:#10b981;font-weight:800;">BUY 배지: 종합온도 ≤ 25°C</span> · 차트를 터치·드래그하면 해당일 3대 지표 동시 표시'
           );
           break;
         }
@@ -3726,7 +3717,7 @@ window.ibTrack = function(eventName, params) {
           shadowColor: 'rgba(16,185,129,0.55)'
         },
         label: {
-          show: !isMob,
+          show: true,
           formatter: 'BUY',
           position: 'top',
           distance: 6,
@@ -3755,7 +3746,7 @@ window.ibTrack = function(eventName, params) {
           if (params && params.length && params[0].dataIndex != null) {
             var tv = temps[params[0].dataIndex];
             if (tv != null && Number(tv) <= 25 && html.indexOf('BUY') === -1) {
-              html = html.replace('5지표 평균:', '<b style="color:#10b981">[BUY]</b> 5지표 평균:');
+              html = html.replace('종합온도:', '<b style="color:#10b981">[BUY]</b> 종합온도:');
             }
           }
         }
@@ -9904,5 +9895,246 @@ window.ibTrack = function(eventName, params) {
   }
   window.addEventListener('load', function () {
     setTimeout(runAll, 300);
+  });
+})();
+
+
+/* === IB_QA_P0P1_AND_MOB_VALBAND_FIX_261224 === */
+(function () {
+  if (window.__IB_QA_P0P1_FIX_261224__) return;
+  window.__IB_QA_P0P1_FIX_261224__ = true;
+
+  // 1) P1-3: 404 JSON fetch 경로 자동 교정 (/market_data.json -> /data/market_data.json, strategy_backtest.json -> gauge_backtest.json)
+  if (typeof window.fetch === "function" && !window.__IB_FETCH_404_GUARD_261224__) {
+    window.__IB_FETCH_404_GUARD_261224__ = true;
+    var _origFetch = window.fetch.bind(window);
+    window.fetch = function (input, init) {
+      try {
+        if (typeof input === "string") {
+          if (input === "/market_data.json" || input.indexOf("/market_data.json?") === 0) {
+            input = "/data" + input;
+          } else if (/^https?:\/\/[^/]+\/market_data\.json(\?|$)/.test(input)) {
+            input = input.replace(/\/market_data\.json(\?|$)/, "/data/market_data.json$1");
+          }
+          if (input.indexOf("strategy_backtest.json") !== -1) {
+            input = input.replace("strategy_backtest.json", "gauge_backtest.json");
+          }
+        } else if (input && typeof input.url === "string") {
+          var u = input.url;
+          var nu = u;
+          if (/^https?:\/\/[^/]+\/market_data\.json(\?|$)/.test(nu)) {
+            nu = nu.replace(/\/market_data\.json(\?|$)/, "/data/market_data.json$1");
+          }
+          if (nu.indexOf("strategy_backtest.json") !== -1) {
+            nu = nu.replace("strategy_backtest.json", "gauge_backtest.json");
+          }
+          if (nu !== u && typeof Request === "function") {
+            input = new Request(nu, input);
+          }
+        }
+      } catch (_e) {}
+      return _origFetch(input, init);
+    };
+  }
+
+  // 2) P1-1: renderRecentBar it.date 미존재 시 TypeError 방어 (동기 선행 정제)
+  (function sanitizeRecentToolsStorage() {
+    try {
+      var raw = localStorage.getItem("ib_recent_tools_v1");
+      if (!raw) return;
+      var arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return;
+      var changed = false;
+      var clean = [];
+      for (var i = 0; i < arr.length; i++) {
+        var it = arr[i];
+        if (!it || typeof it !== "object") {
+          changed = true;
+          continue;
+        }
+        if (typeof it.date !== "string") {
+          it.date = it.date ? String(it.date) : "";
+          changed = true;
+        }
+        clean.push(it);
+      }
+      if (changed) {
+        localStorage.setItem("ib_recent_tools_v1", JSON.stringify(clean));
+      }
+    } catch (_e) {}
+  })();
+
+  // 3) P0-2: NEXT_TOOL_MAP 6개 페이지(slug/reason 키 불일치) undefined & 404 href 교정
+  var FIX_NEXT_MAP = {
+    "portfolio-builder": {
+      path: "/tax-account-order/",
+      title: "계좌별 절세 배치 계산기",
+      desc: "만든 자산배분 조합을 연금·ISA·직투 중 어디에 담을지 바로 확인해 보세요."
+    },
+    "guru-portfolio": {
+      path: "/portfolio-backtest/",
+      title: "포트폴리오 A vs B 백테스트",
+      desc: "거장 모델과 내 조합의 수익률·MDD를 직접 대결시켜 보세요."
+    },
+    "crash-test": {
+      path: "/nasdaq-backtest/",
+      title: "나스닥 과거 백테스트",
+      desc: "실제 나스닥 하락장 분할매수 성과를 데이터로 검증해 보세요."
+    },
+    "dividend-calendar": {
+      path: "/dividend-calc/schd/",
+      title: "SCHD 10년 월배당 계산기",
+      desc: "대표 배당성장 ETF의 10년 뒤 복리 월배당 흐름도 확인해 보세요."
+    },
+    "net-worth-rank": {
+      path: "/retirement-drawdown/",
+      title: "은퇴 후 자산 인출 시뮬레이터",
+      desc: "FIRE 달성 이후 100세까지 자산이 고갈되지 않는지 점검해 보세요."
+    },
+    "if-bought-stock": {
+      path: "/subscription-leak/",
+      title: "구독료·고정비 누수 진단기",
+      desc: "매달 새는 고정비를 투자로 돌렸을 때 10년 뒤 자산 격차를 확인해 보세요."
+    }
+  };
+
+  function repairNextToolCard() {
+    try {
+      var card = document.getElementById("ibNextToolCard");
+      if (!card) return;
+      var slug = (location.pathname || "/").replace(/^\/+|\/+$/g, "");
+      var fix = FIX_NEXT_MAP[slug];
+      var link = document.getElementById("ibNextToolLink") || card.querySelector("a");
+      if (fix) {
+        if (link) {
+          var curHref = link.getAttribute("href") || "";
+          if (curHref === "undefined" || curHref === "" || curHref !== fix.path) {
+            link.setAttribute("href", fix.path);
+          }
+          if (!link.dataset.ibNextPatched) {
+            link.dataset.ibNextPatched = "1";
+            link.addEventListener("click", function () {
+              try {
+                if (typeof window.ibTrackEvent === "function") {
+                  window.ibTrackEvent("next_tool_click", {
+                    source_slug: "/" + slug + "/",
+                    target_slug: fix.path,
+                    target_title: fix.title
+                  });
+                }
+              } catch (_e) {}
+            }, true);
+          }
+        }
+        var nodes = card.querySelectorAll("div, p, span");
+        for (var i = 0; i < nodes.length; i++) {
+          var txt = (nodes[i].textContent || "").trim();
+          if (txt === "undefined" && nodes[i].children.length === 0) {
+            nodes[i].textContent = fix.desc;
+          }
+        }
+      } else {
+        if (link && (link.getAttribute("href") === "undefined" || link.getAttribute("href") === "/undefined")) {
+          link.setAttribute("href", "/");
+        }
+        var allNodes = card.querySelectorAll("div, p, span");
+        for (var j = 0; j < allNodes.length; j++) {
+          if ((allNodes[j].textContent || "").trim() === "undefined" && allNodes[j].children.length === 0) {
+            allNodes[j].textContent = "";
+          }
+        }
+      }
+    } catch (_e) {}
+  }
+
+  // 4) 모바일 PER 밴드 차트 3곳 미세 교정 (#ibvMainChart, #ibvSubChart)
+  function patchMobilePerBandCharts() {
+    try {
+      if ((window.innerWidth || 1024) >= 640 || typeof window.echarts === "undefined") return false;
+      var ok = false;
+      var mainEl = document.getElementById("ibvMainChart");
+      if (mainEl) {
+        var mChart = window.echarts.getInstanceByDom(mainEl);
+        if (mChart && typeof mChart.getOption === "function") {
+          var opt = mChart.getOption();
+          var patchObj = { grid: { top: 58, right: 44 } };
+          if (opt && Array.isArray(opt.series)) {
+            var sPatch = [];
+            for (var i = 0; i < opt.series.length; i++) {
+              var sr = opt.series[i];
+              if (sr && sr.markLine && sr.markLine.label) {
+                sPatch.push({
+                  name: sr.name,
+                  markLine: {
+                    label: {
+                      position: "insideStartBottom",
+                      distance: 4
+                    }
+                  }
+                });
+              }
+            }
+            if (sPatch.length) patchObj.series = sPatch;
+          }
+          mChart.setOption(patchObj, false);
+          ok = true;
+        }
+      }
+      var subEl = document.getElementById("ibvSubChart");
+      if (subEl) {
+        var sChart = window.echarts.getInstanceByDom(subEl);
+        if (sChart) {
+          sChart.setOption({ grid: { top: 52, right: 58 } }, false);
+          ok = true;
+        }
+      }
+      return ok;
+    } catch (_e) {
+      return false;
+    }
+  }
+
+  function schedulePerBandPatch() {
+    var tries = 0;
+    var timer = setInterval(function () {
+      tries++;
+      var done = patchMobilePerBandCharts();
+      if ((done && tries >= 3) || tries >= 20) {
+        clearInterval(timer);
+      }
+    }, 300);
+  }
+
+  function bootQaFix() {
+    repairNextToolCard();
+    setTimeout(repairNextToolCard, 150);
+    setTimeout(repairNextToolCard, 600);
+    schedulePerBandPatch();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bootQaFix);
+  } else {
+    bootQaFix();
+  }
+
+  window.addEventListener("load", function () {
+    repairNextToolCard();
+    setTimeout(patchMobilePerBandCharts, 250);
+    setTimeout(patchMobilePerBandCharts, 900);
+  });
+
+  window.addEventListener("resize", function () {
+    setTimeout(patchMobilePerBandCharts, 180);
+  });
+
+  document.addEventListener("click", function (ev) {
+    try {
+      var t = ev.target && ev.target.closest ? ev.target.closest("[data-vidx], [data-vtf], #ibvMa200Btn, [data-tab], .tab-btn") : null;
+      if (t) {
+        setTimeout(patchMobilePerBandCharts, 180);
+        setTimeout(patchMobilePerBandCharts, 550);
+      }
+    } catch (_e) {}
   });
 })();
