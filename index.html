@@ -1,247 +1,198 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en" class="dark" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>미국 증시 경제 캘린더 (KST) · FOMC·CPI·배당락·13F | 재테크베이비</title>
-  <meta name="description" content="한국 시간(KST) 기준 미국 CPI 발표, FOMC 금리 결정, QQQ·VOO·SCHD 배당락일, SEC 13F 공시 마감 일정을 한눈에 확인하세요." />
-  <link rel="canonical" href="https://investingbaby.com/econ-calendar/" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>InvestingBaby Investment Data Hub — US Stock Market Valuation, ETF Compare &amp; FIRE Simulators</title>
+  <meta name="description" content="Free US stock market temperature (Fear &amp; Greed, Nasdaq 100 200MA, Wall Street valuation), FIRE retirement &amp; tax simulators, 36+ financial calculators, ETF comparisons (VOO vs SPY, QQQ vs QQQM, SCHD vs JEPI), US stock ticker hubs, and Wall St. Dungeon pixel RPG." />
+  <link rel="canonical" href="https://investingbaby.com/en/" />
+  <link rel="alternate" hreflang="en" href="https://investingbaby.com/en/" />
+  <link rel="alternate" hreflang="ko" href="https://investingbaby.com/" />
+  <link rel="alternate" hreflang="x-default" href="https://investingbaby.com/" />
+  <meta property="og:site_name" content="InvestingBaby Investment Data Hub" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="미국 증시 경제 캘린더 (KST) | 재테크베이비" />
-  <meta property="og:description" content="FOMC·CPI·배당락·13F 마감 일정을 한국 시간(KST)으로 자동 정리합니다." />
-  <meta property="og:image" content="https://investingbaby.com/assets/brand-mark.png" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="ko_KR" />
+  <meta property="og:title" content="InvestingBaby Investment Data Hub — US Market Valuation, ETF Compare &amp; Simulators" />
+  <meta property="og:description" content="Track daily US stock market temperature, compare top ETFs (QQQ, VOO, SCHD, TQQQ), run FIRE &amp; tax simulators, and play Wall St. Dungeon RPG for free." />
+  <meta property="og:url" content="https://investingbaby.com/en/" />
+  <meta property="og:image" content="https://investingbaby.com/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://investingbaby.com/assets/brand-mark.png" />
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LLL58NH3H5"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-LLL58NH3H5',{anonymize_ip:true});</script>
+  <meta name="twitter:title" content="InvestingBaby Investment Data Hub — US Market Valuation &amp; Financial Simulators" />
+  <meta name="twitter:description" content="US Stock Valuation, ETF Comparisons, 36+ Calculators, Economic Calendar &amp; Wall St. Dungeon RPG." />
+  <meta name="twitter:image" content="https://investingbaby.com/og-image.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <script src="../monetize_config.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "InvestingBaby Investment Data Hub",
+    "alternateName": "투자데이터허브 by InvestingBaby",
+    "url": "https://investingbaby.com/en/",
+    "inLanguage": "en",
+    "description": "US stock market valuation dashboard, ETF comparison tools, FIRE & tax simulators, 36+ calculators, economic calendar, and investing games."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "InvestingBaby Core Tools & Simulators",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "US Market Valuation & Temperature Dashboard", "url": "https://investingbaby.com/"},
+      {"@type": "ListItem", "position": 2, "name": "FIRE Retirement Simulator", "url": "https://investingbaby.com/sim-fire-retirement/"},
+      {"@type": "ListItem", "position": 3, "name": "Home Buying & Mortgage Simulator", "url": "https://investingbaby.com/sim-home-buy/"},
+      {"@type": "ListItem", "position": 4, "name": "US Stock Tax & ISA Simulator", "url": "https://investingbaby.com/sim-us-tax-isa/"},
+      {"@type": "ListItem", "position": 5, "name": "36+ Financial & Tax Calculators Hub", "url": "https://investingbaby.com/calculators/"},
+      {"@type": "ListItem", "position": 6, "name": "ETF Comparison (VOO vs SPY, QQQ vs QQQM, SCHD vs JEPI)", "url": "https://investingbaby.com/etf-compare/"},
+      {"@type": "ListItem", "position": 7, "name": "Wall St. Dungeon Pixel RPG", "url": "https://investingbaby.com/wall-st-dungeon/"},
+      {"@type": "ListItem", "position": 8, "name": "US & Korea Economic Calendar", "url": "https://investingbaby.com/econ-calendar/"}
+    ]
+  }
+  </script>
   <style>
-:root{--bg:#070a0f;--panel:#0e1522;--panel2:#131c2e;--line:rgba(148,163,184,0.18);--txt:#f8fafc;--sub:#94a3b8;--acc:#38bdf8;--ok:#34d399;--warn:#f59e0b;--bad:#f43f5e;}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR",sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
-a{color:var(--acc);text-decoration:none}
-.ib-hdr{position:sticky;top:0;z-index:20;background:rgba(7,10,15,0.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.ib-brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;color:var(--txt);white-space:nowrap}
-.ib-brand img{width:24px;height:24px;border-radius:6px}
-.ib-nav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;align-items:center}
-.ib-nav a{font-size:12.5px;font-weight:700;color:#cbd5e1;padding:6px 10px;border-radius:8px;border:1px solid var(--line);white-space:nowrap}
-.ib-nav a:hover{border-color:var(--acc);color:#fff}
-.wrap{max-width:960px;margin:0 auto;padding:18px 16px 48px}
-.eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:var(--ok);background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);border-radius:999px;padding:4px 10px;margin-bottom:8px}
-h1{margin:0 0 6px;font-size:clamp(22px,4.5vw,30px);line-height:1.25}
-.lead{margin:0 0 14px;color:var(--sub);font-size:14px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
-.card h2{margin:0 0 10px;font-size:16px}
-.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:12px}
-.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:12px}
-.kl{font-size:11.5px;color:var(--sub);margin-bottom:4px}
-.kv{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
-.ks{font-size:11px;color:#cbd5e1;margin-top:3px}
-.inp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:12px}
-.fld label{display:block;font-size:12px;color:#cbd5e1;margin-bottom:5px;font-weight:700}
-.fld input,.fld select{width:100%;min-height:44px;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:#070a0f;color:#fff;font-size:16px;font-weight:700}
-.filter-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
-.fbtn{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:#cbd5e1;font-size:12.5px;font-weight:700;cursor:pointer;min-height:36px}
-.fbtn.active{background:var(--acc);color:#06121e;border-color:var(--acc)}
-.ev-list{display:flex;flex-direction:column;gap:10px}
-.ev-card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:13px;display:flex;flex-direction:column;gap:6px}
-.ev-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.ev-title{font-size:15px;font-weight:800}
-.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800}
-.b-high{background:rgba(244,63,94,0.16);color:#fda4af;border:1px solid rgba(244,63,94,0.4)}
-.b-med{background:rgba(245,158,11,0.16);color:#fcd34d;border:1px solid rgba(245,158,11,0.4)}
-.b-dday{background:rgba(56,189,248,0.16);color:#7dd3fc;border:1px solid rgba(56,189,248,0.4)}
-.cta-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.cta-btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:10px;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.4);color:#e0f2fe;font-size:13px;font-weight:800;min-height:44px}
-.cta-btn:hover{background:rgba(56,189,248,0.24)}
-.disclaimer{margin-top:18px;padding:12px 14px;border-radius:10px;background:rgba(15,23,42,0.8);border:1px solid var(--line);font-size:12px;color:var(--sub);line-height:1.6}
-.hl-list{margin:0;padding-left:18px;font-size:13.5px;color:#e2e8f0}
-</style>
-  <script src="../monetize_config.js" defer></script>
+    :root {
+      --bg:#0b1120; --panel:#131c2e; --panel2:#1a263c; --line:#23324d;
+      --text:#f1f5f9; --muted:#94a3b8; --accent:#22c55e; --sky:#38bdf8;
+    }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; background:var(--bg); color:var(--text);
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+      line-height:1.6;
+    }
+    .wrap { max-width:1120px; margin:0 auto; padding:20px 18px 64px; }
+    header {
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      padding:14px 0 20px; border-bottom:1px solid var(--line); flex-wrap:wrap;
+    }
+    .brand { display:flex; align-items:center; gap:10px; color:var(--text); text-decoration:none; font-weight:800; font-size:17px; }
+    .badge { font-size:12px; padding:4px 10px; border-radius:999px; background:rgba(34,197,94,.15); color:var(--accent); border:1px solid rgba(34,197,94,.35); font-weight:700; }
+    .lang-btn {
+      color:var(--text); text-decoration:none; font-size:13px; font-weight:700;
+      padding:8px 14px; border-radius:10px; border:1px solid var(--line); background:var(--panel);
+    }
+    .lang-btn:hover { border-color:var(--accent); color:var(--accent); }
+    .hero { padding:30px 0 18px; }
+    h1 { font-size:clamp(24px,4vw,36px); margin:0 0 10px; letter-spacing:-0.4px; }
+    .sub { color:var(--muted); max-width:780px; margin:0 0 18px; font-size:15px; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:10px; }
+    .cta {
+      display:inline-flex; align-items:center; gap:6px; padding:10px 16px; border-radius:10px;
+      text-decoration:none; font-weight:700; font-size:14px;
+      background:var(--accent); color:#052e16;
+    }
+    .cta.sec { background:var(--panel); color:var(--text); border:1px solid var(--line); }
+    .cta.sec:hover { border-color:var(--sky); color:var(--sky); }
+    h2 { font-size:18px; margin:30px 0 12px; border-left:3px solid var(--accent); padding-left:10px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:12px; }
+    .card {
+      display:block; text-decoration:none; color:var(--text);
+      background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:15px;
+      transition:border-color .15s ease, transform .15s ease;
+    }
+    .card:hover { border-color:var(--accent); transform:translateY(-2px); }
+    .card b { display:block; font-size:15px; margin-bottom:4px; }
+    .card span { display:block; color:var(--muted); font-size:13px; }
+    .pills { display:flex; flex-wrap:wrap; gap:8px; }
+    .pill {
+      text-decoration:none; color:var(--text); background:var(--panel2);
+      border:1px solid var(--line); border-radius:999px; padding:6px 13px; font-size:13px; font-weight:600;
+    }
+    .pill:hover { border-color:var(--sky); color:var(--sky); }
+    footer {
+      margin-top:42px; padding-top:18px; border-top:1px solid var(--line);
+      color:var(--muted); font-size:12.5px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    }
+    footer a { color:var(--muted); }
+  </style>
 </head>
 <body>
-  <header class="ib-hdr">
-    <a class="ib-brand" href="../"><img src="https://investingbaby.com/assets/brand-mark.png" alt="재테크베이비" /><span>재테크베이비</span></a>
-    <nav class="ib-nav" aria-label="주요 메뉴">
-      <a href="../">시장 온도</a>
-      <a href="../ticker/schd/">SCHD</a>
-      <a href="../ticker/qqq/">QQQ</a>
-      <a href="../#all-tools">전체 도구 44종 ↗</a>
-    </nav>
-  </header>
-  <main class="wrap">
-    <div class="eyebrow">✓ A18 KST 자동 캘린더 · <span id="calUpdated">기준 확인 중</span></div>
-    <h1>미국 증시 경제 캘린더 (한국 시간 KST)</h1>
-    <p class="lead">CPI 발표, FOMC 기준금리 결정, 주요 ETF 배당락일, 글로벌 거장 SEC 13F 공시 마감일을 한국 시간 기준으로 정리했습니다.</p>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/en/">
+        <span>InvestingBaby</span>
+        <span class="badge">Investment Data Hub</span>
+      </a>
+      <a class="lang-btn" href="/" hreflang="ko">🇰🇷 한국어 전체 대시보드 (Korean Full Version)</a>
+    </header>
 
-    <section class="card">
-      <h2>📌 핵심 일정 하이라이트</h2>
-      <ul class="hl-list" id="hlList"></ul>
-    </section>
-
-    <section class="card">
-      <div class="filter-row" id="catFilters">
-        <button type="button" class="fbtn active" data-cat="all">전체</button>
-        <button type="button" class="fbtn" data-cat="cpi">CPI</button>
-        <button type="button" class="fbtn" data-cat="fomc">FOMC</button>
-        <button type="button" class="fbtn" data-cat="dividend">배당락</button>
-        <button type="button" class="fbtn" data-cat="13f">13F 공시</button>
+    <section class="hero">
+      <h1>US Stock Market Valuation, ETF Compare &amp; Precision Simulators</h1>
+      <p class="sub">
+        Track daily Nasdaq 100 &amp; S&amp;P 500 valuation metrics, Fear &amp; Greed temperature, 200-day moving average spreads,
+        run FIRE retirement and tax simulators, compare major US ETFs, and play Wall St. Dungeon RPG — all 100% free with zero signup.
+      </p>
+      <div class="cta-row">
+        <a class="cta" href="/">Open Live US Market Dashboard →</a>
+        <a class="cta sec" href="/calculators/">Browse 36+ Calculators</a>
+        <a class="cta sec" href="/wall-st-dungeon/">Play Wall St. Dungeon RPG</a>
       </div>
-      <div class="ev-list" id="evList"></div>
     </section>
 
-    <div class="disclaimer">
-      ※ 본 일정표는 BLS·연준(Fed)·SEC·운용사 공식 발표 일정을 기반으로 한국 시간(KST)으로 변환한 참고용 정보이며, 실제 발표 시각은 서머타임·기관 사정에 따라 변동될 수 있습니다. 투자 자문이나 매매 권유 목적이 아닙니다.
+    <h2>Core Market Dashboards &amp; Precision Simulators</h2>
+    <div class="grid">
+      <a class="card" href="/"><b>US Stock Market Temperature</b><span>Fear &amp; Greed, Nasdaq 100 200MA, Forward P/E, VIX &amp; 10Y-2Y spread.</span></a>
+      <a class="card" href="/fear-greed/"><b>Fear &amp; Greed Index</b><span>Daily market sentiment meter with historical entry zones.</span></a>
+      <a class="card" href="/nasdaq-200ma/"><b>Nasdaq 100 200-Day MA</b><span>Trend distance and DCA buy-zone tracker.</span></a>
+      <a class="card" href="/sim-fire-retirement/"><b>FIRE Retirement Simulator</b><span>4% rule, inflation, pension &amp; portfolio drawdown modeling.</span></a>
+      <a class="card" href="/sim-home-buy/"><b>Home Buying Simulator</b><span>Mortgage, Stress DSR, down payment &amp; cashflow projection.</span></a>
+      <a class="card" href="/sim-us-tax-isa/"><b>US Stock Tax &amp; ISA Simulator</b><span>Compare direct US brokerage vs Korea ISA &amp; pension tax savings.</span></a>
+      <a class="card" href="/year-end-tax-2026/"><b>2026 Year-End Tax Simulator</b><span>Deductions, credits &amp; refund estimator for salaried workers.</span></a>
+      <a class="card" href="/econ-calendar/"><b>Economic Calendar</b><span>Verified US CPI, FOMC, 13F filings &amp; major ETF dividend dates.</span></a>
     </div>
-  </main>
-  <script>
-    const EMBED_CAL = {
-  "meta": {
-    "schema_version": "econ-cal-1.0",
-    "updated_at_kst": "2026-12-21 22:50 KST",
-    "next_update_kst": "2026-12-28 08:00 KST",
-    "next_update_iso": "2026-12-28T08:00:00+09:00",
-    "timezone": "Asia/Seoul",
-    "schedule_rule": "Weekly Mon 08:00 KST (UTC Sun 23:00)",
-    "sources": [
-      {
-        "name": "U.S. Bureau of Labor Statistics (CPI)",
-        "url": "https://www.bls.gov/schedule/news_release/cpi.htm"
-      },
-      {
-        "name": "Federal Reserve (FOMC Calendar)",
-        "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
-      },
-      {
-        "name": "U.S. SEC (Form 13F 45-Day Rule)",
-        "url": "https://www.sec.gov/divisions/investment/13ffaq"
-      },
-      {
-        "name": "Invesco / Vanguard / Schwab / JPMorgan ETF Distributions",
-        "url": "https://www.invesco.com/us/financial-products/etfs/"
-      }
-    ]
-  },
-  "weekly_highlight": [
-    "12/22(화) QQQ·VOO 4분기 배당락 구간 점검",
-    "1/13(수) 미국 12월 CPI 발표(22:30 KST)",
-    "2/16(화) 2026 Q4 글로벌 거장 SEC 13F 공시 마감"
-  ],
-  "events": [
-    {
-      "id": "div-2026-12-qqq",
-      "category": "dividend",
-      "importance": "medium",
-      "title_ko": "QQQ · QQQM 4분기 분배금 배당락일",
-      "date_kst": "2026-12-22",
-      "time_kst": "23:30 KST",
-      "datetime_iso": "2026-12-22T23:30:00+09:00",
-      "status": "confirmed",
-      "impact_note": "배당락일 전일 미국 정규장 마감 전 보유 시 분배금 수령 대상",
-      "source_name": "Invesco QQQ Official Schedule",
-      "source_url": "https://www.invesco.com/us/financial-products/etfs/",
-      "related_page": "/dividend-calc/"
-    },
-    {
-      "id": "cpi-2027-01",
-      "category": "cpi",
-      "importance": "high",
-      "title_ko": "미국 12월 소비자물가지수(CPI) 발표",
-      "date_kst": "2027-01-13",
-      "time_kst": "22:30 KST",
-      "datetime_iso": "2027-01-13T22:30:00+09:00",
-      "status": "confirmed",
-      "impact_note": "동절기 EST 08:30 발표 -> KST 22:30. 나스닥 100 및 미 10년물 국채금리 변동성 핵심 변수",
-      "source_name": "U.S. Bureau of Labor Statistics",
-      "source_url": "https://www.bls.gov/schedule/news_release/cpi.htm",
-      "related_page": "/nasdaq-200ma/"
-    },
-    {
-      "id": "fomc-2027-01",
-      "category": "fomc",
-      "importance": "high",
-      "title_ko": "2027년 1월 FOMC 기준금리 결정 & 기자회견",
-      "date_kst": "2027-01-28",
-      "time_kst": "04:00 KST",
-      "datetime_iso": "2027-01-28T04:00:00+09:00",
-      "status": "confirmed",
-      "impact_note": "동절기 EST 14:00 성명서 발표 -> KST 익일 04:00(기자회견 04:30)",
-      "source_name": "Board of Governors of the Federal Reserve System",
-      "source_url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-      "related_page": "/fear-greed/"
-    },
-    {
-      "id": "13f-2026-q4",
-      "category": "13f",
-      "importance": "high",
-      "title_ko": "2026년 4분기 글로벌 거장 SEC 13F 공시 마감 (45일 규정)",
-      "date_kst": "2027-02-16",
-      "time_kst": "07:30 KST",
-      "datetime_iso": "2027-02-16T07:30:00+09:00",
-      "status": "confirmed",
-      "impact_note": "국민연금·버크셔·듀케인 4분기 보유종목 공시 직후 /guru-portfolio/ 자동 갱신",
-      "source_name": "U.S. Securities and Exchange Commission",
-      "source_url": "https://www.sec.gov/divisions/investment/13ffaq",
-      "related_page": "/13f-deadlines/"
-    }
-  ]
-};
-    let calData = EMBED_CAL;
-    let activeCat = 'all';
 
-    function ddayLabel(iso) {
-      const ts = Date.parse(iso);
-      if (!Number.isFinite(ts)) return '일정 예정';
-      const diffDays = Math.ceil((ts - Date.now()) / 86400000);
-      if (diffDays > 0) return 'D-' + diffDays;
-      if (diffDays === 0) return 'D-DAY';
-      return '발표 완료';
-    }
-    function esc(s) {
-      return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-    }
-    function renderCal() {
-      const m = calData.meta || {};
-      document.getElementById('calUpdated').textContent = (m.updated_at_kst || '-') + ' 기준';
-      const hl = calData.weekly_highlight || [];
-      document.getElementById('hlList').innerHTML = hl.map(x => `<li>${esc(x)}</li>`).join('');
-      const events = (calData.events || []).filter(e => activeCat === 'all' || e.category === activeCat);
-      if (!events.length) {
-        document.getElementById('evList').innerHTML = '<div style="color:#94a3b8;font-size:13px;padding:12px;">선택한 분류의 예정 일정이 없습니다.</div>';
-        return;
-      }
-      document.getElementById('evList').innerHTML = events.map(e => {
-        const impCls = e.importance === 'high' ? 'b-high' : 'b-med';
-        const impTxt = e.importance === 'high' ? '중요도 상' : '중요도 중';
-        const rel = e.related_page ? `<a href="..${esc(e.related_page)}" onclick="window.ibTrackEvent && ibTrackEvent('related_tool_click',{target_slug:'${esc(e.related_page)}',source_page:'econ-calendar'})">관련 계산기 →</a>` : '';
-        const src = e.source_url ? `<a href="${esc(e.source_url)}" target="_blank" rel="noopener noreferrer">${esc(e.source_name || '공식 출처')} ↗</a>` : '';
-        return `<article class="ev-card">
-          <div class="ev-top">
-            <span class="ev-title">${esc(e.title_ko)}</span>
-            <div style="display:flex;gap:5px;flex-wrap:wrap;">
-              <span class="badge b-dday">${ddayLabel(e.datetime_iso)}</span>
-              <span class="badge ${impCls}">${impTxt}</span>
-            </div>
-          </div>
-          <div style="font-size:13px;color:#e2e8f0;font-weight:700;">${esc(e.date_kst)} · ${esc(e.time_kst)}</div>
-          <div style="font-size:12.5px;color:#94a3b8;">${esc(e.impact_note)}</div>
-          <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12px;margin-top:2px;">${src}${rel}</div>
-        </article>`;
-      }).join('');
-    }
+    <h2>ETF Comparisons &amp; Portfolio Analytics</h2>
+    <div class="grid">
+      <a class="card" href="/etf-compare/"><b>US &amp; Korea ETF Compare Hub</b><span>Compare expense ratios, dividends &amp; after-tax returns side by side.</span></a>
+      <a class="card" href="/etf-compare/voo-vs-spy/"><b>VOO vs SPY</b><span>S&amp;P 500 ETF fee, liquidity &amp; long-term return comparison.</span></a>
+      <a class="card" href="/etf-compare/qqq-vs-qqqm/"><b>QQQ vs QQQM</b><span>Nasdaq 100 ETF 0.18% vs 0.15% expense ratio &amp; compounding diff.</span></a>
+      <a class="card" href="/etf-compare/schd-vs-jepi/"><b>SCHD vs JEPI</b><span>Dividend growth vs covered-call monthly income analysis.</span></a>
+      <a class="card" href="/etf-compare/tqqq-vs-qld/"><b>TQQQ vs QLD</b><span>3x vs 2x leveraged Nasdaq 100 volatility decay simulator.</span></a>
+      <a class="card" href="/etf-overlap/"><b>ETF Holdings Overlap</b><span>Check overlapping stocks and concentration risk across ETFs.</span></a>
+      <a class="card" href="/portfolio-backtest/"><b>Portfolio Backtest</b><span>Historical risk, CAGR &amp; MDD analysis for custom allocations.</span></a>
+      <a class="card" href="/dividend-calc/"><b>US Dividend Tax Calculator</b><span>Monthly after-tax income (15% US withholding vs 15.4% KR).</span></a>
+    </div>
 
-    document.querySelectorAll('#catFilters .fbtn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#catFilters .fbtn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        activeCat = btn.dataset.cat;
-        renderCal();
-      });
-    });
+    <h2>US Stock &amp; ETF Ticker Hubs (12 Core Tickers)</h2>
+    <div class="pills">
+      <a class="pill" href="/ticker/nvda/">NVDA · NVIDIA</a>
+      <a class="pill" href="/ticker/aapl/">AAPL · Apple</a>
+      <a class="pill" href="/ticker/msft/">MSFT · Microsoft</a>
+      <a class="pill" href="/ticker/tsla/">TSLA · Tesla</a>
+      <a class="pill" href="/ticker/pltr/">PLTR · Palantir</a>
+      <a class="pill" href="/ticker/spy/">SPY · S&amp;P 500</a>
+      <a class="pill" href="/ticker/voo/">VOO · Vanguard S&amp;P 500</a>
+      <a class="pill" href="/ticker/qqq/">QQQ · Invesco QQQ</a>
+      <a class="pill" href="/ticker/qqqm/">QQQM · Nasdaq 100 Mini</a>
+      <a class="pill" href="/ticker/tqqq/">TQQQ · 3x Nasdaq</a>
+      <a class="pill" href="/ticker/schd/">SCHD · US Dividend</a>
+      <a class="pill" href="/ticker/sgov/">SGOV · 0-3M Treasury</a>
+    </div>
 
-    renderCal();
-    fetch('../data/econ_calendar.json').then(r => r.ok ? r.json() : null).then(j => {
-      if (j && Array.isArray(j.events)) { calData = j; renderCal(); }
-    }).catch(() => {});
-  </script>
+    <h2>Investing Games &amp; Interactive Tools</h2>
+    <div class="grid">
+      <a class="card" href="/wall-st-dungeon/"><b>Wall St. Dungeon (Pixel RPG)</b><span>Gilded Vault Exchange pixel-art roguelite RPG with 18 heroes.</span></a>
+      <a class="card" href="/ant-survival/"><b>Retail Investor Survival Game</b><span>Survive real market crashes, bubbles &amp; Fed rate cycles.</span></a>
+      <a class="card" href="/mental-test/"><b>Investor Psychology Test</b><span>Discover your investing bias &amp; risk profile.</span></a>
+      <a class="card" href="/what-if-timemachine/"><b>Stock Time Machine</b><span>What if you had invested in NVDA, AAPL, or QQQ years ago?</span></a>
+      <a class="card" href="/daily-predict/"><b>Daily Nasdaq Prediction</b><span>Test your short-term market reading skill.</span></a>
+      <a class="card" href="/calculators/"><b>All 36+ Calculators</b><span>Salary, capital gains tax, DRIP compound, DCA vs lump sum &amp; more.</span></a>
+    </div>
+
+    <footer>
+      <span>© 2026 InvestingBaby Investment Data Hub (투자데이터허브 by InvestingBaby). Informational purposes only; not investment advice.</span>
+      <span>
+        <a href="/">한국어 홈</a> · <a href="/about/">About</a> · <a href="/privacy.html">Privacy</a> · <a href="/sitemap.xml">Sitemap</a>
+      </span>
+    </footer>
+  </div>
 </body>
 </html>
