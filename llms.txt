@@ -21,9 +21,9 @@
 - [한·미 대표 ETF 심층 비교](https://investingbaby.com/etf-compare/)
 
 ## 한국 직장인·가계·투자자 확장 계산기 30종 (2026~2027 법정 요율 반영)
-- 월급·연봉·퇴직: `/salary-net-2026/`, `/severance-irp/`, `/job-switch-offer/`, `/unemployment-benefit/`, `/parental-leave/`
+- 월급·연봉·퇴직: `/salary-net-2026/`, `/severance-irp/`, `/job-switch-offer/`, `/unemployment-benefit/`, `/parental-leave/`, `/weekly-holiday-pay/`, `/annual-leave-pay/`, `/vat-calc/`
 - 세금·연말정산: `/year-end-tax-2026/`, `/financial-income-tax/`, `/freelancer-tax/`, `/side-hustle-tax/`, `/gift-tax-planner/`
-- 대출·부동산·DSR: `/stress-dsr-calc/`, `/mortgage-compare/`, `/refinance-breakeven/`, `/jeonse-vs-wolse/`, `/housing-cost-calc/`
+- 대출·부동산·DSR: `/stress-dsr-calc/`, `/mortgage-compare/`, `/refinance-breakeven/`, `/jeonse-vs-wolse/`, `/housing-cost-calc/`, `/loan-interest/`, `/deposit-interest/`
 - 가계부·재무진단: `/card-deduction-ratio/`, `/budget-health-check/`, `/car-buy-compare/`, `/emergency-fund-cma/`, `/subscription-leak/`
 - 미국주식·ETF: `/stock-averaging/`, `/leverage-decay/`, `/drip-compound/`, `/lump-vs-dca/`, `/us-stock-fx-return/`
 - 은퇴·연금·절세: `/tax-account-order/`, `/national-pension-bep/`, `/retirement-drawdown/`, `/child-gift-compound/`, `/dc-vs-db-pension/`
