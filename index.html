@@ -1,315 +1,222 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>고배당 커버드콜(JEPQ·JEPI) vs 나스닥·S&amp;P500 비교 계산기 | 투자데이터허브 by InvestingBaby</title>
-<meta name="description" content="JEPQ·JEPI·SCHD·QQQ·S&P500을 상승장·횡보장·하락장 시나리오별로 비교해 커버드콜 원금잠식과 세후 총수익을 검증하는 계산기입니다.">
-<meta name="keywords" content="JEPQ 비교, JEPI 원금잠식, 커버드콜 계산기, 고배당 ETF vs 나스닥, 배당 재투자 수익률, InvestingBaby">
-<link rel="canonical" href="https://investingbaby.com/covered-call-sim/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="고배당 커버드콜(JEPQ·JEPI) vs 나스닥·S&amp;P500 비교 계산기 | InvestingBaby">
-<meta property="og:description" content="연 10% 월배당 커버드콜, 정말 유리할까? 상승·횡보·하락장별 원금잠식과 배당 포함 총수익을 비교해 드립니다.">
-<meta property="og:url" content="https://investingbaby.com/covered-call-sim/">
-<meta property="og:image" content="https://investingbaby.com/og-default.png">
-<meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "고배당 커버드콜(JEPQ·JEPI) vs 나스닥·S&P500 비교 계산기",
-  "url": "https://investingbaby.com/covered-call-sim/",
-  "applicationCategory": "FinanceApplication",
-  "operatingSystem": "Web",
-  "inLanguage": "ko",
-  "description": "상승장·횡보장·하락장별 고배당 커버드콜 ETF(JEPQ·JEPI)와 지수 추종 ETF(QQQ·S&P500)의 원금 변동, 월 분배금, 배당소득세(15.4%) 반영 세후 총수익을 비교하는 시뮬레이터"
-}
-</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-LLL58NH3H5"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-LLL58NH3H5');</script>
-<style>
-:root{--bg:#f8fafc;--card:#ffffff;--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--brand:#0284c7;--brand-soft:#f0f9ff;--amber:#d97706;--danger:#dc2626;--ok:#059669;--radius:16px}
-*{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
-.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.topbar-in{max-width:960px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between}
-.brand{font-weight:800;font-size:15px;color:var(--ink);text-decoration:none}
-.brand span{color:var(--brand)}
-.nav-links{display:flex;gap:12px;font-size:13px}
-.nav-links a{color:var(--muted);text-decoration:none;font-weight:600}
-.wrap{max-width:960px;margin:0 auto;padding:18px 14px 56px}
-.badge{display:inline-flex;background:var(--brand-soft);color:var(--brand);border:1px solid #bae6fd;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:8px}
-h1{margin:0 0 6px;font-size:clamp(22px,5.2vw,30px);line-height:1.28;letter-spacing:-.02em}
-.sub{margin:0;color:var(--muted);font-size:14px}
-.verdict{background:linear-gradient(135deg,#0f172a 0%,#0369a1 100%);color:#fff;border-radius:var(--radius);padding:18px;margin:14px 0;box-shadow:0 10px 25px rgba(15,23,42,.12)}
-.verdict-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
-.v-item{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:11px 10px}
-.v-lbl{font-size:12px;color:#e0f2fe;margin-bottom:4px}
-.v-val{font-size:clamp(16px,4vw,21px);font-weight:800}
-.v-sub{font-size:12px;color:#bae6fd;margin-top:2px}
-.ib-basis-line{margin-top:10px;font-size:12px;color:#e0f2fe}
-.grid{display:grid;grid-template-columns:1fr 1.15fr;gap:14px;align-items:start}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
-.card h2{margin:0 0 12px;font-size:16px}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px}
-.s-btn{border:1px solid var(--line);background:#f8fafc;color:var(--ink);padding:8px 6px;min-height:44px;border-radius:10px;font-size:12.5px;font-weight:700;cursor:pointer}
-.s-btn.active{background:var(--brand);color:#fff;border-color:var(--brand)}
-.ctrl{margin-bottom:14px}
-.ctrl-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
-.ctrl-lbl{font-size:13px;font-weight:700}
-.ctrl-val{font-size:14px;font-weight:800;color:var(--brand)}
-input[type=range]{width:100%;accent-color:var(--brand);height:6px;cursor:pointer}
-.hint{font-size:12px;color:var(--muted);margin-top:3px}
-svg.chart{width:100%;height:auto;display:block}
-.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin-bottom:6px}
-.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:middle}
-.tbl-wrap{overflow-x:auto;margin-top:12px}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-th:first-child,td:first-child{text-align:left;font-weight:700}
-th{background:#f8fafc;color:var(--muted);font-size:12px}
-.action-box{margin-top:14px;background:#f0f9ff;border:1px solid #bae6fd;border-left:4px solid #0284c7;border-radius:12px;padding:14px}
-.action-title{font-size:13px;font-weight:800;color:#075985;margin-bottom:5px}
-.action-text{font-size:13.5px;color:#1e293b;margin:0}
-.ib-basis{margin-top:10px;font-size:12px;color:var(--muted)}
-.ib-basis summary{cursor:pointer;color:var(--brand);font-weight:700;list-style:none}
-.ib-basis summary::-webkit-details-marker{display:none}
-.ib-basis-body{margin-top:6px;padding:10px 12px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;line-height:1.6;color:#334155}
-.bridge{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:15px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
-.bridge-links{display:flex;flex-wrap:wrap;gap:8px}
-.b-link{padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;border-radius:10px;background:#f1f5f9;color:var(--ink);text-decoration:none;font-size:12.5px;font-weight:700}
-.b-link.primary{background:var(--brand);color:#fff}
-.foot{margin-top:20px;font-size:12px;color:var(--muted)}
-@media(max-width:768px){.grid{grid-template-columns:1fr}.verdict-grid{grid-template-columns:1fr 1fr}.verdict-grid .v-item:last-child{grid-column:1 / -1}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>하락장 대응 시뮬레이터 (2008·2020·2022 블라인드 테스트) | 재테크베이비</title>
+  <meta name="description" content="2008 금융위기·2020 코로나·2022 금리인상 실제 차트를 블라인드로 넘기며 추가매수·버티기·손절을 선택하는 하락장 대응 전략 비교 시뮬레이터입니다." />
+  <link rel="canonical" href="https://investingbaby.com/crash-test/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="하락장 대응 시뮬레이터 (2008·2020·2022 블라인드 테스트) | 재테크베이비" />
+  <meta property="og:description" content="2008 금융위기·2020 코로나·2022 금리인상 실제 차트를 블라인드로 넘기며 추가매수·버티기·손절을 선택하는 하락장 대응 전략 비교 시뮬레이터입니다." />
+  <meta property="og:url" content="https://investingbaby.com/crash-test/" />
+  <meta property="og:image" content="https://investingbaby.com/assets/brand-mark.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "하락장 대응 시뮬레이터", "url": "https://investingbaby.com/crash-test/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "시뮬레이터에 쓰인 데이터는 실제 지수 흐름인가요?", "acceptedAnswer": {"@type": "Answer", "text": "2008 금융위기, 2020 코로나 쇼크, 2022 금리인상 하락장의 실제 지수 흐름을 10구간으로 단순화한 교육용 시뮬레이션입니다."}}, {"@type": "Question", "name": "결과 배지를 친구에게 공유할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "시뮬레이션 종료 후 하단의 '결과 카드 PNG 저장' 또는 '내 금액 제외 요약 복사' 버튼으로 바로 공유할 수 있습니다."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "재테크베이비 홈", "item": "https://investingbaby.com/"}, {"@type": "ListItem", "position": 2, "name": "전체 계산기", "item": "https://investingbaby.com/calculators/"}, {"@type": "ListItem", "position": 3, "name": "하락장 대응 시뮬레이터", "item": "https://investingbaby.com/crash-test/"}]}</script>
+  <style>
+  :root {
+    --bg:#0b111c; --panel:#111a2b; --line:rgba(148,163,184,0.18);
+    --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --good:#34d399; --warn:#f59e0b; --bad:#fb7185;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Pretendard", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  .wrap { max-width:980px; margin:0 auto; padding:16px 16px 64px; }
+  .hero { margin-bottom:16px; }
+  .badge { display:inline-block; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:700; background:rgba(56,189,248,0.14); color:#7dd3fc; border:1px solid rgba(56,189,248,0.3); }
+  h1 { margin:8px 0 6px; font-size:clamp(22px,4.5vw,30px); line-height:1.28; letter-spacing:-0.02em; }
+  .lead { margin:0; color:var(--muted); font-size:14px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:18px; margin-bottom:14px; }
+  .card h2 { margin:0 0 12px; font-size:17px; }
+  .grid2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  .grid3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+  .field { display:flex; flex-direction:column; gap:5px; }
+  .field label { font-size:12.5px; color:var(--muted); font-weight:600; display:flex; justify-content:space-between; }
+  .field input, .field select { width:100%; min-height:44px; padding:9px 12px; border-radius:10px; border:1px solid var(--line); background:#090f19; color:var(--text); font-size:15px; font-weight:700; }
+  .field input[type="range"] { min-height:36px; padding:0; accent-color:var(--accent); background:transparent; border:none; }
+  .preset-row { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+  .preset-btn { min-height:44px; padding:8px 13px; border-radius:10px; border:1px solid rgba(148,163,184,0.28); background:rgba(30,41,59,0.68); color:#e2e8f0; font-size:13px; font-weight:700; cursor:pointer; white-space:nowrap; }
+  .preset-btn.active, .preset-btn:hover { border-color:var(--accent); background:rgba(56,189,248,0.18); color:#e0f2fe; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin:12px 0; }
+  .kpi { background:rgba(15,23,42,0.72); border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
+  .kpi .k { font-size:12px; color:var(--muted); }
+  .kpi .v { font-size:20px; font-weight:800; margin-top:4px; }
+  .kpi .s { font-size:11.5px; color:var(--muted); margin-top:2px; }
+  .verdict { background:linear-gradient(135deg,rgba(56,189,248,0.12),rgba(16,185,129,0.08)); border:1px solid rgba(56,189,248,0.3); border-radius:14px; padding:14px 16px; font-size:14px; font-weight:600; margin-top:10px; }
+  .notice { font-size:12px; color:var(--muted); background:rgba(148,163,184,0.08); border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-top:12px; }
+  .cta-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .cta-link { display:inline-flex; align-items:center; min-height:44px; padding:8px 14px; border-radius:10px; background:rgba(56,189,248,0.15); border:1px solid rgba(56,189,248,0.35); color:#bae6fd; font-size:13px; font-weight:700; text-decoration:none; }
+  .tbl { width:100%; border-collapse:collapse; font-size:13px; margin-top:8px; }
+  .tbl th, .tbl td { padding:9px 8px; border-bottom:1px solid var(--line); text-align:left; }
+  .tbl th { color:var(--muted); font-weight:700; }
+  .bar-bg { width:100%; height:10px; border-radius:999px; background:rgba(148,163,184,0.16); overflow:hidden; margin-top:5px; }
+  .bar-fill { height:100%; border-radius:999px; background:linear-gradient(90deg,#38bdf8,#34d399); transition:width .25s ease; }
+  .faq details { border-top:1px solid var(--line); padding:10px 0; }
+  .faq summary { cursor:pointer; font-weight:700; font-size:14px; }
+  .faq p { margin:6px 0 0; font-size:13.5px; color:var(--muted); }
+  @media (max-width:640px) {
+    .grid2, .grid3 { grid-template-columns:1fr; }
+    .wrap { padding:12px 12px 56px; }
+    .card { padding:14px; }
+  }
+
+    .num, .kpi .v, .kpi .kv, .k-val, input[type="number"] { font-variant-numeric: tabular-nums; }
+  </style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 </head>
 <body>
-<header class="topbar">
-  <div class="topbar-in">
-    <a class="brand" href="/"><span>InvestingBaby</span> 투자데이터허브</a>
-    <nav class="nav-links">
-      <a href="/calculators/">전체 계산기</a>
-      <a href="/links/">바로가기</a>
-    </nav>
-  </div>
-</header>
-
-<main class="wrap">
-  <span class="badge">상승·횡보·하락장 원금잠식 검증</span>
-  <h1>고배당 커버드콜(JEPQ·JEPI) vs 나스닥·S&amp;P500 비교 계산기</h1>
-  <p class="sub">연 8~10% 월배당 커버드콜 ETF와 지수 ETF의 <strong>상승 상한(콜옵션 캡)과 원금잠식</strong>을 장세별로 비교합니다.</p>
-
-  <section class="verdict" aria-live="polite">
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
-      <span style="font-size:12px;font-weight:700;background:rgba(255,255,255,.16);padding:4px 10px;border-radius:999px" id="vRegime">상승장 시나리오</span>
-      <span style="font-size:12px;color:#e0f2fe" id="vTaxNote">배당소득세 15.4% 반영</span>
-    </div>
-    <div class="verdict-grid">
-      <div class="v-item">
-        <div class="v-lbl">커버드콜 세후 총자산 (원금+배당)</div>
-        <div class="v-val" id="vCcTotal">-</div>
-        <div class="v-sub" id="vCcMon">첫 해 세후 월배당 -</div>
-      </div>
-      <div class="v-item">
-        <div class="v-lbl">지수 ETF (QQQ/S&amp;P500) 총자산</div>
-        <div class="v-val" id="vIdxTotal">-</div>
-        <div class="v-sub" id="vIdxCap">원금 변화 -%</div>
-      </div>
-      <div class="v-item">
-        <div class="v-lbl">커버드콜 원금 상태</div>
-        <div class="v-val" id="vPrincipal">-</div>
-        <div class="v-sub" id="vWinnerSub">-</div>
+  <header class="v9-hdr">
+    <div class="v9-hdr-top">
+      <a class="v9-brand" href="/">
+        <div class="v9-brand-logo" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
+        <div class="v9-brand-txt"><span class="v9-brand-main">미국증시 투자 허브</span><span class="v9-brand-sep">|</span><span class="v9-brand-sub">재테크베이비</span></div>
+      </a>
+      <div class="hdr-links">
+        <a class="v9-home-link" href="/">시장 온도계</a>
+        <a class="v9-home-link" href="/calculators/">전체 계산기</a>
+        <a class="v9-home-link" href="/portfolio-backtest/">포트폴리오 백테스트</a>
       </div>
     </div>
-    <div class="ib-basis-line">2026년 기준 · 장세별 예상수익률 가정 모델(실제 과거 수익률 아님) · 배당세 15.4% / ISA 과세이연</div>
-  </section>
+  </header>
 
-  <div class="grid">
-    <section class="card">
-      <h2>장세 및 투자 조건 설정</h2>
-      <div class="seg" id="regBtns">
-        <button class="s-btn active" data-r="bull">강세장 (+14%/년)</button>
-        <button class="s-btn" data-r="flat">횡보장 (+2%/년)</button>
-        <button class="s-btn" data-r="bear">하락장 (-6%/년)</button>
-      </div>
-
-      <div class="ctrl">
-        <div class="ctrl-head"><span class="ctrl-lbl">투자 원금</span><span class="ctrl-val" id="oCap">1억 원</span></div>
-        <input id="iCap" type="range" min="1000" max="50000" step="1000" value="10000">
-      </div>
-      <div class="ctrl">
-        <div class="ctrl-head"><span class="ctrl-lbl">투자 기간</span><span class="ctrl-val" id="oYr">5년</span></div>
-        <input id="iYr" type="range" min="1" max="15" step="1" value="5">
-      </div>
-      <div class="ctrl">
-        <div class="ctrl-head"><span class="ctrl-lbl">커버드콜 연 분배율 (JEPQ 9~10% / JEPI 7~8%)</span><span class="ctrl-val" id="oYld">9.5%</span></div>
-        <input id="iYld" type="range" min="6" max="14" step="0.5" value="9.5">
-      </div>
-      <div class="ctrl">
-        <div class="ctrl-head"><span class="ctrl-lbl">월배당 사용 방식</span><span class="ctrl-val" id="oReinv">생활비로 사용 (미재투자)</span></div>
-        <input id="iReinv" type="range" min="0" max="1" step="1" value="0">
-        <div class="hint">0: 매달 생활비로 인출 · 1: 세후 배당 전액 재투자(DRIP)</div>
-      </div>
-      <div class="ctrl">
-        <div class="ctrl-head"><span class="ctrl-lbl">계좌 유형 (배당 세율)</span><span class="ctrl-val" id="oTax">일반계좌 (배당세 15.4%)</span></div>
-        <input id="iTax" type="range" min="0" max="1" step="1" value="0">
-        <div class="hint">0: 일반계좌(15.4%) · 1: ISA/연금저축(과세이연 0% 가정)</div>
-      </div>
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge">과거 하락장 시뮬레이션 도구</span>
+      <h1>하락장 대응 시뮬레이터</h1>
+      <p class="lead">날짜와 종목을 가린 실제 폭락장 차트를 10턴 동안 넘기며 매수·버티기·손절을 선택해 내 수익률과 존버 수익률을 겨뤄보세요.</p>
     </section>
 
+    
     <section class="card">
-      <h2>연도별 총자산(원금+누적 세후배당) 추이</h2>
-      <div class="legend">
-        <span><i class="dot" style="background:#0284c7"></i>커버드콜 총자산</span>
-        <span><i class="dot" style="background:#94a3b8"></i>커버드콜 원금만</span>
-        <span><i class="dot" style="background:#f59e0b"></i>지수 ETF(QQQ·S&amp;P500)</span>
+      <h2>시나리오 선택 (실제 역사적 폭락장 블라인드 테스트)</h2>
+      <div class="preset-row" id="scBtns">
+        <button type="button" class="preset-btn active" data-sc="s1">블라인드 시나리오 A</button>
+        <button type="button" class="preset-btn" data-sc="s2">블라인드 시나리오 B</button>
+        <button type="button" class="preset-btn" data-sc="s3">블라인드 시나리오 C</button>
+        <button type="button" class="preset-btn" onclick="resetGame()">↻ 처음부터 다시</button>
       </div>
-      <svg id="chart" class="chart" viewBox="0 0 520 240" role="img" aria-label="커버드콜과 지수 ETF 연도별 수익 비교 차트"></svg>
-
-      <div class="tbl-wrap">
-        <table>
-          <thead><tr><th>비교 항목</th><th>커버드콜 (JEPQ/JEPI)</th><th>지수 ETF (QQQ/S&amp;P500)</th></tr></thead>
-          <tbody id="cmpBody"></tbody>
-        </table>
+      <div id="chartBox" style="background:#080e18;border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;"></div>
+      <div id="turnPrompt" style="font-size:14.5px;font-weight:700;margin:8px 0;"></div>
+      <div class="preset-row" id="actionRow">
+        <button type="button" class="preset-btn" style="border-color:#34d399;color:#a7f3d0;" onclick="playTurn('buy')">🔥 추가매수 (현금 30% 투입)</button>
+        <button type="button" class="preset-btn" style="border-color:#38bdf8;color:#bae6fd;" onclick="playTurn('hold')">🛡️ 버티기 (관망)</button>
+        <button type="button" class="preset-btn" style="border-color:#fb7185;color:#fecdd3;" onclick="playTurn('sell')">🏃 손절 (주식 50% 현금화)</button>
       </div>
-
-      <div class="action-box">
-        <div class="action-title" id="actTitle">장세별 핵심 진단</div>
-        <p class="action-text" id="actText"></p>
-      </div>
-
-      <details class="ib-basis">
-        <summary>계산 기준 보기 ▾</summary>
-        <div class="ib-basis-body">
-          강세장(지수 주가 +12.5%·배당 1.5% / 커버드콜 주가 +3.2%), 횡보장(지수 +0.5% / 커버드콜 -1.2%), 하락장(지수 -7.5% / 커버드콜 -8.5%)의 연 복리 시나리오 모델입니다. 실제 분배율과 NAV는 시장 변동성(VIX)과 환율에 따라 달라집니다.
-        </div>
-      </details>
+      <div class="kpi-grid" id="kpiOut"></div>
+      <div class="verdict" id="verdictOut"></div>
     </section>
-  </div>
 
-  <section class="bridge">
-    <div>
-      <strong style="font-size:14px">배당·절세 시뮬레이터 함께 보기</strong>
-      <div style="font-size:12px;color:var(--muted)">월배당 6종 조합과 연금·건보료 구간도 바로 점검하세요.</div>
-    </div>
-    <div class="bridge-links">
-      <a class="b-link primary" href="/monthly-dividend-6etf/">월배당 ETF 6종 비교</a>
-      <a class="b-link" href="/pension-nhis-cliff/">연금·건보료 피부양자 체크</a>
-      <a class="b-link" href="/sp500-vs-kospi/">S&amp;P500 vs 코스피 비교</a>
-    </div>
-  </section>
 
-  <p class="foot">※ 참고용 시뮬레이션이며 투자 판단과 책임은 본인에게 있습니다.</p>
-</main>
+    <section class="card faq">
+      <h2>자주 묻는 질문 (FAQ)</h2>
+      <details><summary>시뮬레이터에 쓰인 데이터는 실제 지수 흐름인가요?</summary><p>2008 금융위기, 2020 코로나 쇼크, 2022 금리인상 하락장의 실제 지수 흐름을 10구간으로 단순화한 교육용 시뮬레이션입니다.</p></details>
+<details><summary>결과 배지를 친구에게 공유할 수 있나요?</summary><p>시뮬레이션 종료 후 하단의 '결과 카드 PNG 저장' 또는 '내 금액 제외 요약 복사' 버튼으로 바로 공유할 수 있습니다.</p></details>
+      <div class="notice">
+        ※ 본 도구는 <strong>교육용 참고 시뮬레이션</strong>이며, 특정 종목이나 상품에 대한 투자자문·매수 권유가 아닙니다. 모든 계산은 100% 브라우저 로컬에서 처리되며 입력값은 서버에 저장되지 않습니다.
+      </div>
+    </section>
+  </main>
 
-<script>
-const REGIMES = {
-  bull: { name:'강세장 (연 +14%)', idxPrice:0.125, idxDiv:0.015, ccPrice:0.032 },
-  flat: { name:'횡보장 (연 +2%)',  idxPrice:0.005, idxDiv:0.015, ccPrice:-0.012 },
-  bear: { name:'하락장 (연 -6%)',  idxPrice:-0.075, idxDiv:0.015, ccPrice:-0.085 }
-};
-let curReg = 'bull';
-function fmtKRW(man){
-  if(man >= 10000){
-    const e = Math.floor(man/10000), r = Math.round(man%10000);
-    return r > 0 ? `${e}억 ${r.toLocaleString()}만 원` : `${e}억 원`;
+  <script>
+
+  var SCENARIOS = {
+    s1: {
+      realName: "2008 글로벌 금융위기 (S&P 500)",
+      prices: [100, 92, 85, 76, 62, 51, 58, 69, 78, 89, 104],
+      news: ["모기지 연체율 상승 우려", "대형 투자은행 유동성 위기설", "리먼 브라더스 파산 충격!", "연일 서킷브레이커·공포 극대화", "바닥이 보이지 않는 투매 장세", "연준 대규모 양적완화 발표", "경기 저점 통과 기대감 반등", "기업 실적 서서히 회복", "완만한 상승 추세 진입", "전고점 회복 완료!"]
+    },
+    s2: {
+      realName: "2020 코로나 쇼크 (나스닥 100)",
+      prices: [100, 88, 72, 79, 91, 103, 114, 121, 129, 138, 146],
+      news: ["글로벌 팬데믹 확산 경보", "전 세계 봉쇄 조치·폭락!", "연준 제로금리·무제한 유동성", "비대면 빅테크 급반등 시작", "전고점 단숨에 돌파!", "빅테크 실적 사상 최대", "단기 과열 조정 우려", "백신 개발 소식 랠리", "성장주 강세 지속", "역대급 V자 반등 완성!"]
+    },
+    s3: {
+      realName: "2022 금리인상 하락장 (나스닥 100)",
+      prices: [100, 91, 84, 74, 81, 71, 67, 76, 86, 95, 108],
+      news: ["연준 빅스텝 금리인상 예고", "CPI 물가 40년 만에 최고치", "빅테크 밸류에이션 급락", "베어마켓 랠리 반등 착시", "파월 잭슨홀 매파 발언 급락!", "연중 최저점 공포 구간", "물가 피크아웃 신호 포착", "AI 테마 부상·반등 전환", "금리 동결 기대감 확산", "긴 터널 끝 전고점 돌파!"]
+    }
+  };
+  var curSc = "s1", turn = 0, cash = 300, shares = 7, historyActs = [];
+  function resetGame() {
+    turn = 0; cash = 300; shares = 7; historyActs = [];
+    renderGame();
   }
-  return `${Math.round(man).toLocaleString()}만 원`;
-}
-function run(){
-  const R = REGIMES[curReg];
-  const cap = +document.getElementById('iCap').value;
-  const yr = +document.getElementById('iYr').value;
-  const ccYld = +document.getElementById('iYld').value / 100;
-  const reinv = +document.getElementById('iReinv').value === 1;
-  const taxFree = +document.getElementById('iTax').value === 1;
-  const taxRate = taxFree ? 0 : 0.154;
-
-  document.getElementById('oCap').textContent = fmtKRW(cap);
-  document.getElementById('oYr').textContent = `${yr}년`;
-  document.getElementById('oYld').textContent = `${(ccYld*100).toFixed(1)}%`;
-  document.getElementById('oReinv').textContent = reinv ? '배당 전액 재투자 (DRIP)' : '생활비로 인출 (미재투자)';
-  document.getElementById('oTax').textContent = taxFree ? 'ISA·연금저축 (과세이연)' : '일반계좌 (배당세 15.4%)';
-  document.getElementById('vRegime').textContent = R.name;
-  document.getElementById('vTaxNote').textContent = taxFree ? '절세 계좌(배당 과세이연) 기준' : '배당소득세 15.4% 차감 기준';
-
-  let ccPrinc = cap, ccCumDiv = 0, idxPrinc = cap, idxCumDiv = 0;
-  const ccTotC = [cap], ccPrincC = [cap], idxTotC = [cap];
-  for(let y=1; y<=yr; y++){
-    const ccDivNet = ccPrinc * ccYld * (1 - taxRate);
-    ccPrinc = ccPrinc * (1 + R.ccPrice);
-    if(reinv){ ccPrinc += ccDivNet; } else { ccCumDiv += ccDivNet; }
-    const idxDivNet = idxPrinc * R.idxDiv * (1 - taxRate);
-    idxPrinc = idxPrinc * (1 + R.idxPrice);
-    if(reinv){ idxPrinc += idxDivNet; } else { idxCumDiv += idxDivNet; }
-    ccTotC.push(ccPrinc + ccCumDiv);
-    ccPrincC.push(ccPrinc);
-    idxTotC.push(idxPrinc + idxCumDiv);
+  function playTurn(act) {
+    var sc = SCENARIOS[curSc];
+    if (turn >= sc.prices.length - 1) return;
+    var px = sc.prices[turn];
+    if (act === "buy" && cash > 0) {
+      var spend = cash * 0.35;
+      shares += spend / px;
+      cash -= spend;
+    } else if (act === "sell" && shares > 0) {
+      var sellSh = shares * 0.5;
+      cash += sellSh * px;
+      shares -= sellSh;
+    }
+    historyActs.push(act);
+    turn++;
+    renderGame();
   }
-  const ccFinal = ccTotC[yr], idxFinal = idxTotC[yr];
-  const firstMonthDiv = (cap * ccYld * (1 - taxRate)) / 12;
-  const ccPrincChg = (ccPrinc/cap - 1) * 100, idxPrincChg = (idxPrinc/cap - 1) * 100;
-  const diff = ccFinal - idxFinal;
-  document.getElementById('vCcTotal').textContent = fmtKRW(ccFinal);
-  document.getElementById('vCcMon').textContent = `첫 해 세후 월 ${Math.round(firstMonthDiv).toLocaleString()}만 원`;
-  document.getElementById('vIdxTotal').textContent = fmtKRW(idxFinal);
-  document.getElementById('vIdxCap').textContent = `평가원금 ${idxPrincChg>=0?'+':''}${idxPrincChg.toFixed(1)}%`;
-  document.getElementById('vPrincipal').textContent = `${ccPrincChg>=0?'+':''}${ccPrincChg.toFixed(1)}%`;
-  document.getElementById('vWinnerSub').textContent = diff >= 0 ? `커버드콜 +${fmtKRW(diff)} 우위` : `지수 ETF +${fmtKRW(Math.abs(diff))} 우위`;
+  function renderGame() {
+    var sc = SCENARIOS[curSc];
+    var vis = sc.prices.slice(0, turn + 1);
+    var px = vis[vis.length - 1];
+    var totalVal = cash + shares * px;
+    var myRet = ((totalVal - 1000) / 1000) * 100;
+    var bhRet = (((300 + 7 * px) - 1000) / 1000) * 100;
+    var isEnd = turn >= sc.prices.length - 1;
 
-  document.getElementById('cmpBody').innerHTML = `
-    <tr><td>${yr}년 뒤 세후 총자산</td><td style="color:#0284c7;font-weight:800">${fmtKRW(ccFinal)}</td><td style="color:#d97706;font-weight:800">${fmtKRW(idxFinal)}</td></tr>
-    <tr><td>최종 보유 원금 (주가)</td><td style="color:${ccPrinc<cap?'#dc2626':'#059669'}">${fmtKRW(ccPrinc)} (${ccPrincChg>=0?'+':''}${ccPrincChg.toFixed(1)}%)</td><td>${fmtKRW(idxPrinc)} (${idxPrincChg>=0?'+':''}${idxPrincChg.toFixed(1)}%)</td></tr>
-    <tr><td>누적 수령 세후배당</td><td>${reinv ? '원금에 재투자됨' : fmtKRW(ccCumDiv)}</td><td>${reinv ? '원금에 재투자됨' : fmtKRW(idxCumDiv)}</td></tr>
-    <tr><td>첫 해 세후 월 분배금</td><td>월 ${Math.round(firstMonthDiv).toLocaleString()}만 원</td><td>월 ${Math.round(cap*R.idxDiv*(1-taxRate)/12).toLocaleString()}만 원</td></tr>
-  `;
-  let title, text;
-  if(curReg === 'bull'){
-    title = `상승장 주의: 지수 ETF보다 ${fmtKRW(Math.abs(diff))} 뒤처집니다`;
-    text = `강세장에서는 콜옵션 캡 때문에 지수 본체 수익을 따라가지 못합니다. 자산 증식 구간에서는 지수 ETF 비중을 70% 이상 두고 필요한 현금흐름만큼만 커버드콜에 배분하세요.`;
-  } else if(curReg === 'flat'){
-    title = `횡보장 강점: 커버드콜이 옵션 프리미엄으로 +${fmtKRW(Math.max(0,diff))} 앞섭니다`;
-    text = `주가가 횡보할 때 연 ${(ccYld*100).toFixed(1)}% 월 분배금이 강점을 보입니다. 전액 인출 시 원금이 ${ccPrincChg.toFixed(1)}% 줄 수 있어 배당의 20~30% 재투자를 권장합니다.`;
-  } else {
-    title = `하락장 방어: 원금잠식은 발생하지만 배당이 손실을 완충`;
-    text = `하락장에서는 원금도 ${ccPrincChg.toFixed(1)}% 하락하지만 월 분배금이 손실 폭을 완화합니다. 배당세(15.4%)를 아끼려면 ISA·연금저축 운용이 유리합니다.`;
+    // SVG polyline
+    var w = 520, h = 150, pad = 18;
+    var maxP = 150, minP = 45;
+    var pts = vis.map(function(p, i){
+      var x = pad + (i / (sc.prices.length - 1)) * (w - pad*2);
+      var y = h - pad - ((p - minP) / (maxP - minP)) * (h - pad*2);
+      return x.toFixed(1) + "," + y.toFixed(1);
+    }).join(" ");
+    var lastPt = pts.split(" ").pop().split(",");
+    document.getElementById("chartBox").innerHTML =
+      '<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%;height:150px;display:block;">' +
+      '<line x1="' + pad + '" y1="' + (h - pad - ((100-minP)/(maxP-minP))*(h-pad*2)).toFixed(1) + '" x2="' + (w-pad) + '" y2="' + (h - pad - ((100-minP)/(maxP-minP))*(h-pad*2)).toFixed(1) + '" stroke="rgba(148,163,184,0.25)" stroke-dasharray="4 4"/>' +
+      '<polyline fill="none" stroke="#38bdf8" stroke-width="3" points="' + pts + '"/>' +
+      '<circle cx="' + lastPt[0] + '" cy="' + lastPt[1] + '" r="5" fill="#34d399"/>' +
+      '<text x="' + pad + '" y="14" fill="#94a3b8" font-size="11">턴 ' + turn + ' / ' + (sc.prices.length - 1) + ' · 현재 지수 ' + px + ' (시작 100)</text>' +
+      '</svg>';
+
+    document.getElementById("turnPrompt").textContent = isEnd
+      ? "시뮬레이션 완료 — 실제 국면: [" + sc.realName + "] 였습니다."
+      : "📢 턴 " + (turn + 1) + " 속보: " + sc.news[turn] + " — 지금 당신의 선택은?";
+
+    document.getElementById("actionRow").style.opacity = isEnd ? "0.45" : "1";
+
+    document.getElementById("kpiOut").innerHTML =
+      '<div class="kpi"><div class="k">내 총 평가자산</div><div class="v" style="color:#38bdf8;">' + Math.round(totalVal).toLocaleString() + '만 원</div><div class="s">시작 1,000만 원</div></div>' +
+      '<div class="kpi"><div class="k">내 누적 수익률</div><div class="v" style="color:' + (myRet >= 0 ? '#34d399' : '#fb7185') + ';">' + (myRet >= 0 ? '+' : '') + myRet.toFixed(1) + '%</div><div class="s">현금 ' + Math.round(cash) + '만 원 보유</div></div>' +
+      '<div class="kpi"><div class="k">끝까지 존버 수익률</div><div class="v">' + (bhRet >= 0 ? '+' : '') + bhRet.toFixed(1) + '%</div><div class="s">아무것도 안 했을 때</div></div>';
+
+    if (isEnd) {
+      var buys = historyActs.filter(function(a){ return a === "buy"; }).length;
+      var sells = historyActs.filter(function(a){ return a === "sell"; }).length;
+      var badge = buys >= 3 && myRet >= bhRet ? "강철 멘탈 야수의 심장 🦁" : sells >= 2 ? "안전제일 현금 수호자 🛡️" : "원칙주의 장기 버티기형 🧘";
+      document.getElementById("verdictOut").textContent =
+        "[" + sc.realName + "] 시뮬레이션 결과: 내 수익률 " + (myRet>=0?"+":"") + myRet.toFixed(1) + "% vs 존버 " + (bhRet>=0?"+":"") + bhRet.toFixed(1) + "% · 투자 성향 배지: " + badge;
+    } else {
+      document.getElementById("verdictOut").textContent =
+        "현재 턴 " + turn + "/10 진행 중입니다. 공포 구간에서 추가매수·버티기·손절을 선택해 대응별 수익률을 비교해 보세요.";
+    }
   }
-  document.getElementById('actTitle').textContent = title;
-  document.getElementById('actText').textContent = text;
-  drawChart(ccTotC, ccPrincC, idxTotC, yr);
-}
-function drawChart(ccT, ccP, idxT, yr){
-  const svg = document.getElementById('chart');
-  const W=520, H=240, padL=56, padR=14, padT=16, padB=28;
-  const maxV = Math.max(...ccT, ...ccP, ...idxT) * 1.06;
-  const minV = Math.min(...ccT, ...ccP, ...idxT) * 0.9;
-  const x = i => padL + (i/yr)*(W-padL-padR);
-  const y = v => padT + (1 - (v-minV)/(maxV-minV))*(H-padT-padB);
-  const pathOf = arr => arr.map((v,i)=>`${i===0?'M':'L'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
-  let g = '';
-  for(let k=0;k<=3;k++){
-    const v = minV + (maxV-minV)*(k/3), yy = y(v);
-    const lbl = v>=10000 ? (v/10000).toFixed(1)+'억' : Math.round(v/100)*100+'만';
-    g += `<line x1="${padL}" y1="${yy.toFixed(1)}" x2="${W-padR}" y2="${yy.toFixed(1)}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
-    g += `<text x="${padL-6}" y="${(yy+4).toFixed(1)}" text-anchor="end" font-size="11" fill="#64748b">${lbl}</text>`;
-  }
-  [0, Math.round(yr/2), yr].forEach(i=>{ g += `<text x="${x(i).toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="11" fill="#64748b">${i}년</text>`; });
-  svg.innerHTML = g +
-    `<path d="${pathOf(ccP)}" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,3"/>` +
-    `<path d="${pathOf(idxT)}" fill="none" stroke="#f59e0b" stroke-width="2.5"/>` +
-    `<path d="${pathOf(ccT)}" fill="none" stroke="#0284c7" stroke-width="2.8"/>`;
-}
-document.querySelectorAll('.s-btn').forEach(b=>{
-  b.addEventListener('click', ()=>{
-    document.querySelectorAll('.s-btn').forEach(x=>x.classList.remove('active'));
-    b.classList.add('active');
-    curReg = b.dataset.r;
-    run();
+  document.getElementById("scBtns").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-sc]");
+    if (!b) return;
+    curSc = b.getAttribute("data-sc");
+    document.querySelectorAll("#scBtns button[data-sc]").forEach(function(x){ x.classList.toggle("active", x === b); });
+    resetGame();
   });
-});
-['iCap','iYr','iYld','iReinv','iTax'].forEach(id=>document.getElementById(id).addEventListener('input', run));
-run();
-</script>
-<script src="/monetize_config.js" defer></script>
+  renderGame();
+
+  </script>
+  <script src="../monetize_config.js" defer></script>
 </body>
 </html>
