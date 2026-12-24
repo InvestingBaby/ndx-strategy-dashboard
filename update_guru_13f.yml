@@ -1,0 +1,70 @@
+# ==============================================================================
+# [LIVE] InvestingBaby Wave 3-B 분기 글로벌 3대 구루 SEC 13F + 종목 교차 인덱스 갱신
+# 실행 주기: 매년 2/5/8/11월 16일·20일 01:00 UTC (10:00 KST) + 수동 실행
+# ==============================================================================
+name: Update Global Guru SEC 13F & Cross Index (Quarterly LIVE)
+
+on:
+  schedule:
+    - cron: "0 1 16,20 2,5,8,11 *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "드라이런 모드(커밋·푸시 생략)"
+        required: false
+        default: "false"
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-guru-13f-live
+  cancel-in-progress: false
+
+jobs:
+  update-guru-13f:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Resolve latest USD/KRW rate from market_data.json
+        id: fx
+        run: |
+          FX=$(python3 -c 'import json, pathlib; p=pathlib.Path("data/market_data.json"); d=json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}; print((d.get("latest") or {}).get("usdkrw") or 1435.0)')
+          echo "usdkrw=${FX}" >> "$GITHUB_OUTPUT"
+          echo "[INFO] Resolved USD/KRW=${FX}"
+
+      - name: Run SEC EDGAR 13F & Cross-Index collector (NPS / Berkshire / Duquesne)
+        run: |
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            python3 scripts/update_guru_13f.py --dry-run --usdkrw "${{ steps.fx.outputs.usdkrw }}" --out /tmp/guru_13f_dryrun.json
+          else
+            python3 scripts/update_guru_13f.py --usdkrw "${{ steps.fx.outputs.usdkrw }}" --out data/guru_13f.json
+          fi
+
+      - name: Pre-Deploy Verification Gate (Wave 2~3 + 45-day lag check)
+        if: github.event.inputs.dry_run != 'true'
+        run: |
+          python3 scripts/pre_deploy_check_w2.py . --require-stage3
+          python3 scripts/pre_deploy_check_w23.py --data-dir data
+
+      - name: Commit and push updated guru_13f.json & cross index
+        if: github.event.inputs.dry_run != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/guru_13f.json data/guru_ticker_cross_index_w3b.json
+          if git diff --cached --quiet; then
+            echo "[INFO] guru_13f 변경 없음 — 커밋 생략"
+          else
+            git commit -m "chore(data): update quarterly guru_13f & cross index [automated]"
+            git push
+          fi
