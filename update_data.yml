@@ -1,0 +1,76 @@
+# ==============================================================================
+# [LIVE] InvestingBaby 일일 시장데이터 SSOT + A17 카드 + Wave 2~3 사전 차단 게이트
+# 실행 주기: 평일(화~토) 22:30 UTC (07:30 KST, 미국 정규장 마감 직후) + 수동 실행
+# ==============================================================================
+name: Update Market Data SSOT & A17 Cards (Daily LIVE)
+
+on:
+  schedule:
+    - cron: "30 22 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "드라이런 모드(커밋·푸시 생략)"
+        required: false
+        default: "false"
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-market-data-ssot-live
+  cancel-in-progress: false
+
+jobs:
+  update-market-data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python dependencies & Korean CJK font
+        run: |
+          pip install --no-cache-dir requests pillow
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
+
+      - name: Run Market Data SSOT collector
+        run: |
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            python3 scripts/update_data.py --dry-run --out /tmp/market_data_dryrun.json
+          else
+            python3 scripts/update_data.py
+          fi
+
+      - name: Generate A17 Daily Thermometer Cards (800x800 + 960x540 PNG)
+        run: |
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            python3 scripts/generate_daily_card_a17.py --input /tmp/market_data_dryrun.json --out-dir /tmp/a17_cards
+          else
+            python3 scripts/generate_daily_card_a17.py --input data/market_data.json --out-dir data/cards
+          fi
+
+      - name: Pre-Deploy Verification Gate (Wave 2~3 Fail-Closed)
+        if: github.event.inputs.dry_run != 'true'
+        run: |
+          python3 scripts/pre_deploy_check_w2.py .
+          python3 scripts/pre_deploy_check_w23.py --data-dir data
+
+      - name: Commit and push updated data & cards
+        if: github.event.inputs.dry_run != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/market_data.json data/backtest.json data/content_feed.json data/cards/
+          if git diff --cached --quiet; then
+            echo "[INFO] 변경 없음 — 커밋 생략"
+          else
+            git commit -m "chore(data): update daily market_data SSOT & A17 cards [automated]"
+            git push
+          fi
