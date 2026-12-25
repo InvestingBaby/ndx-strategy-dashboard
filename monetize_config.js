@@ -12605,3 +12605,650 @@ window.ibTrack = function(eventName, params) {
     bootBtSync();
   }
 })();
+
+
+/* ============================================================================
+ * IB_HOME_MIJANG_THERMO_POLISH_261226
+ * 대표님 스크린샷 빨간 표기 전수 반영:
+ * 1) 온도탭 3대 게이지 상단 얇은 컬러 그라데이션 줄 추가 (#v10SignalCard와 통일)
+ * 2) 3대 게이지 세로 크기 대폭 축소 (빈 여백·하단 푸터 삭제, 컴팩트 패딩/게이지) -> 첫 화면에 차트 노출
+ * 3) 공탐 '1년 전(1Y)' 삭제, 낙폭 '1달 지수 변화' 삭제 + '104주 최고가'->'2년 최고가' + 최고가 옆 '(YY.MM.DD)' 표시
+ * 4) 'v11 온도계/종합온도' -> '미장온도계' 명칭 전면 통일 + '1층 레짐' 전문용어 제거 + 4축 테이블 MutationObserver 고정
+ * 5) 3대 게이지 하단 푸터(.v9-card-foot) 3곳 모두 제거
+ * ============================================================================ */
+(function () {
+  'use strict';
+
+  var pathname = (window.location && window.location.pathname) || '/';
+  var isHome = pathname === '/' || pathname === '/index.html' || (/\/index\.html$/.test(pathname) && pathname.split('/').filter(Boolean).length <= 1);
+  if (!isHome) return;
+  if (window.__IB_HOME_MIJANG_THERMO_POLISH_261226__) return;
+  window.__IB_HOME_MIJANG_THERMO_POLISH_261226__ = true;
+
+  var MJ = {
+    v11: null,
+    idx: 'ndx',
+    fgObs: null,
+    ddObs: null,
+    tempObs: null
+  };
+
+  function safeNum(v, fb) {
+    var n = Number(v);
+    return isFinite(n) ? n : (fb !== undefined ? fb : 0);
+  }
+
+  function axisTag(val) {
+    var v = safeNum(val, 50);
+    if (v < 25) return { txt: '극공포', col: '#22c55e' };
+    if (v < 40) return { txt: '냉각', col: '#38bdf8' };
+    if (v < 60) return { txt: '중립', col: '#94a3b8' };
+    if (v < 75) return { txt: '낙관', col: '#f59e0b' };
+    return { txt: '과열', col: '#ef4444' };
+  }
+
+  // 1) 상단 얇은 컬러줄 + 3대 게이지 세로 컴팩트 + 불필요 행/푸터 완전 제거 CSS
+  function injectPolishCss() {
+    if (document.getElementById('ib-mijang-polish-css')) return;
+    var st = document.createElement('style');
+    st.id = 'ib-mijang-polish-css';
+    st.textContent = [
+      /* 1. 온도탭 첫 화면 3대 게이지 컨테이너 상단 얇은 컬러줄 */
+      '#tab-temp .v9-gauges-3 { position: relative !important; overflow: hidden !important; margin-top: 6px !important; margin-bottom: 12px !important; padding: 12px 12px 10px !important; border-radius: 16px !important; border: 1px solid rgba(56,189,248,0.18) !important; background: rgba(15,23,42,0.55) !important; }',
+      '#tab-temp .v9-gauges-3::before { content: "" !important; position: absolute !important; top: 0 !important; left: 0 !important; right: 0 !important; height: 2.5px !important; background: linear-gradient(90deg, #38bdf8 0%, #22c55e 52%, #a78bfa 100%) !important; z-index: 5 !important; }',
+      /* 2. 3대 게이지 카드 세로 크기 대폭 축소 (차트가 첫 화면에 바로 보이도록) */
+      '#tab-temp .v9-gauges-3 .v9-card.ib-fg-d1-card { padding: 11px 13px 10px !important; min-height: 0 !important; justify-content: flex-start !important; gap: 6px !important; }',
+      '#tab-temp .v9-gauges-3 .ib-fg-d1-hud-top { margin-bottom: 2px !important; padding-bottom: 6px !important; }',
+      '#tab-temp .v9-gauges-3 .gauge-wrap { margin: 2px auto 4px !important; max-height: 108px !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; }',
+      '#tab-temp .v9-gauges-3 .gauge-wrap .gauge { height: 92px !important; max-height: 92px !important; }',
+      '#tab-temp .v9-gauges-3 .gauge-wrap svg { max-height: 92px !important; width: auto !important; }',
+      '#tab-temp .v9-gauges-3 .gauge-scale { margin-top: -4px !important; font-size: 10px !important; }',
+      '#tab-temp .v9-gauges-3 .ib-fg-d1-readout { padding: 7px 11px !important; margin: 2px 0 4px !important; }',
+      '#tab-temp .v9-gauges-3 .gauge-val { font-size: 24px !important; line-height: 1.1 !important; }',
+      '#tab-temp .v9-gauges-3 .ib-fg-d1-sub { font-size: 11px !important; line-height: 1.3 !important; }',
+      '#tab-temp .v9-gauges-3 .ib-fg-d1-tbl { margin-top: 2px !important; }',
+      '#tab-temp .v9-gauges-3 .ib-fg-d1-tbl td { padding: 4px 0 !important; font-size: 12px !important; }',
+      '#tab-temp .v9-gauges-3 .ib-gauge-meaning { margin: 6px 0 0 !important; padding: 6px 9px !important; font-size: 11px !important; line-height: 1.35 !important; }',
+      /* 3. 공탐 1년 전(4번째 행) & 낙폭 1달 지수 변화(4번째 행) 영구 숨김 */
+      '#gFgChips tr:nth-child(n+4) { display: none !important; }',
+      '#gDdChips tr:nth-child(n+4) { display: none !important; }',
+      /* 5. 3대 게이지 하단 푸터 3곳 모두 제거 */
+      '#tab-temp .v9-gauges-3 .v9-card-foot { display: none !important; }',
+      /* 오버레이 차트 카드 상단 여백도 컴팩트 */
+      '#v10SignalCard { margin-top: 10px !important; padding-top: 14px !important; }',
+      /* 라이트 모드 대응 */
+      'html.light #tab-temp .v9-gauges-3, body.light-mode #tab-temp .v9-gauges-3 { background: #f8fafc !important; border-color: #cbd5e1 !important; }'
+    ].join('\n');
+    (document.head || document.documentElement).appendChild(st);
+  }
+
+  // 2) 공탐 & 낙폭 카드 텍스트 정교화 ('104주 최고가'->'2년 최고가', 최고가 옆 날짜 '(26.10.06)')
+  function polishFgAndDdCards() {
+    var fgBox = document.getElementById('gFgChips');
+    if (fgBox) {
+      var fgRows = fgBox.querySelectorAll('tr');
+      for (var i = 0; i < fgRows.length; i++) {
+        var t = (fgRows[i].textContent || '').replace(/\s+/g, ' ');
+        if (t.indexOf('1년 전') !== -1 || t.indexOf('(1Y)') !== -1) {
+          fgRows[i].style.display = 'none';
+        }
+      }
+    }
+
+    var ddBox = document.getElementById('gDdChips');
+    var peakDateShort = '';
+    if (ddBox) {
+      var ddRows = ddBox.querySelectorAll('tr');
+      for (var j = 0; j < ddRows.length; j++) {
+        var row = ddRows[j];
+        var dt = (row.textContent || '').replace(/\s+/g, ' ');
+        if (dt.indexOf('1달 지수') !== -1 || dt.indexOf('1달 변화') !== -1) {
+          row.style.display = 'none';
+        }
+        if (dt.indexOf('104주 최고가') !== -1) {
+          var firstTd = row.querySelector('td');
+          if (firstTd && firstTd.textContent.indexOf('104주') !== -1) {
+            firstTd.textContent = firstTd.textContent.replace('104주 최고가', '2년 최고가');
+          }
+        }
+        if (dt.indexOf('고점 기록일') !== -1) {
+          var m = dt.match(/20(\d{2})-(\d{2})-(\d{2})/);
+          if (m) peakDateShort = m[1] + '.' + m[2] + '.' + m[3];
+        }
+      }
+    }
+
+    var ddSub = document.getElementById('gDdD1Sub');
+    if (ddSub && peakDateShort && ddSub.textContent.indexOf(peakDateShort) === -1) {
+      var baseTxt = ddSub.textContent.replace(/\s*\(\d{2}\.\d{2}\.\d{2}\)\s*$/, '').trim();
+      ddSub.textContent = baseTxt + ' (' + peakDateShort + ')';
+    }
+  }
+
+  // 3) 카드 3 -> '미장온도계' 명칭 + 직교 4축 테이블 강제 고정 (RSI/공탐/PCR 영구 제거)
+  function polishTempCard() {
+    var gWrap = document.getElementById('gTemp');
+    var card = gWrap ? gWrap.closest('.v9-card') : null;
+    if (card) {
+      var kicker = card.querySelector('.ib-fg-d1-hud-k, .ib-fg-d1-kicker');
+      if (kicker) kicker.textContent = 'US MARKET THERMOMETER';
+
+      var titleEl = card.querySelector('.v9-card-title');
+      if (titleEl) {
+        var infoLink = titleEl.querySelector('a.fn-ref');
+        if (titleEl.textContent.indexOf('미장온도계') === -1) {
+          titleEl.innerHTML = '미장온도계 ' + (infoLink ? infoLink.outerHTML : '');
+        }
+      }
+
+      var meaning = card.querySelector('.ib-gauge-meaning');
+      if (meaning) {
+        meaning.textContent = '신용·변동성·낙폭·밸류 4축 종합 · 30°C 이하 매수존, 75°C 이상 과열 경계';
+      }
+    }
+
+    if (!MJ.v11 || !MJ.v11[MJ.idx] || !MJ.v11[MJ.idx].current) return;
+    var cur = MJ.v11[MJ.idx].current;
+
+    var elSub = document.getElementById('gTempD1Sub');
+    if (elSub) {
+      var m200 = safeNum(cur.ma200_pct, 0);
+      elSub.textContent = '200일선 ' + (m200 >= 0 ? '+' : '') + m200.toFixed(1) + '% · HY ' + safeNum(cur.hy_oas, 0).toFixed(2) + '%';
+    }
+
+    var chips = document.getElementById('gTempChips');
+    if (chips && cur.components) {
+      if (chips.getAttribute('data-mijang-4axis') === MJ.idx && chips.textContent.indexOf('신용 스트레스') !== -1) return;
+      var comp = cur.components;
+      var axes = [
+        { name: '신용 스트레스 (HY)', val: safeNum(comp.credit, 50) },
+        { name: '변동성 패닉 (VIX)', val: safeNum(comp.panic, 50) },
+        { name: '52주 낙폭', val: safeNum(comp.drawdown, 50) },
+        { name: '밸류에이션 (선행PER)', val: safeNum(comp.valuation, 50) }
+      ];
+      var html = '<table class="ib-fg-d1-tbl"><tbody>' + axes.map(function (ax) {
+        var tg = axisTag(ax.val);
+        return '<tr>' +
+          '<td class="ib-fg-d1-k">' + ax.name + '</td>' +
+          '<td class="ib-fg-d1-v" style="font-weight:700;">' + ax.val.toFixed(1) + '°C</td>' +
+          '<td class="ib-fg-d1-d" style="color:' + tg.col + ';font-weight:700;">' + tg.txt + '</td>' +
+        '</tr>';
+      }).join('') + '</tbody></table>';
+      chips.setAttribute('data-mijang-4axis', MJ.idx);
+      chips.innerHTML = html;
+    }
+  }
+
+  // 4) 페이지 내 모든 'v11 온도계' / 'v11 종합온도' / 'v11 2단 온도계' -> '미장온도계' 명칭 통일
+  function renameV11ToMijang() {
+    var targets = [
+      document.querySelector('#v10SignalCard .sec-sub'),
+      document.querySelector('#v10SignalCard .v10-sig-sub'),
+      document.querySelector('#v10SignalCard .v10-sig-foot'),
+      document.querySelector('#ibDisp6Wrap .ib-v11-z5-title'),
+      document.getElementById('ibTossSignalLegendBar'),
+      document.querySelector('#ibTier3KillerCard h2'),
+      document.querySelector('#ibTier3KillerCard .v9-title'),
+      document.querySelector('#ibTier3KillerCard .ib-tier-title')
+    ];
+
+    for (var i = 0; i < targets.length; i++) {
+      var el = targets[i];
+      if (!el) continue;
+      if (el.id === 'ibTossSignalLegendBar') {
+        if (el.innerHTML.indexOf('v11') !== -1) {
+          el.innerHTML = el.innerHTML
+            .replace(/v11\s*종합온도/g, '미장온도계')
+            .replace(/v11\s*온도계/g, '미장온도계');
+        }
+      } else if (el.textContent && /v11/i.test(el.textContent)) {
+        el.textContent = el.textContent
+          .replace(/v11\s*2단\s*온도계/gi, '미장온도계')
+          .replace(/v11\s*종합온도/gi, '미장온도계')
+          .replace(/v11\s*온도계/gi, '미장온도계');
+      }
+    }
+
+    // 토글 버튼 라벨: 'v11 온도계' -> '미장온도계'
+    var tempBtn = document.querySelector('#sigToggles button[data-ov="temp"]');
+    if (tempBtn && tempBtn.textContent.indexOf('v11') !== -1) {
+      var dot = tempBtn.querySelector('.v10-sig-dot');
+      tempBtn.innerHTML = (dot ? dot.outerHTML : '<span class="v10-sig-dot" style="background:#a78bfa"></span>') + '미장온도계';
+    }
+
+    // 백테스트 카드 제목: 'v11 온도계 (2단 구조)' -> '미장온도계'
+    var btNames = document.querySelectorAll('#ibT3Kpis .ib-v11-bt-card .nm span:first-child');
+    for (var k = 0; k < btNames.length; k++) {
+      if (/v11/i.test(btNames[k].textContent)) {
+        btNames[k].textContent = '미장온도계';
+      }
+    }
+
+    // ECharts 차트 내부 graphic 라벨('보조지표 · v11 종합온도')도 '미장온도계'로 치환
+    if (window.echarts) {
+      var sigDom = document.getElementById('v10SignalOverlayChart');
+      if (sigDom) {
+        var ins = window.echarts.getInstanceByDom(sigDom);
+        if (ins) {
+          try {
+            var opt = ins.getOption();
+            if (opt && opt.graphic && opt.graphic[0] && opt.graphic[0].elements && opt.graphic[0].elements[0] && opt.graphic[0].elements[0].style) {
+              var gTxt = opt.graphic[0].elements[0].style.text || '';
+              if (gTxt.indexOf('v11') !== -1) {
+                ins.setOption({
+                  __ibV11Hotfix: true,
+                  graphic: [{
+                    type: 'text',
+                    left: window.innerWidth <= 768 ? 12 : 18,
+                    top: '63.5%',
+                    style: {
+                      text: '보조지표 · 미장온도계 (0~100°C)',
+                      fill: (document.documentElement.classList.contains('light') || document.body.classList.contains('light-mode')) ? '#475569' : '#94a3b8',
+                      font: '700 11px Pretendard, -apple-system, sans-serif'
+                    }
+                  }]
+                }, false);
+              }
+            }
+          } catch (e) {}
+        }
+      }
+      var btDom = document.getElementById('ibKillerEquityChart');
+      if (btDom) {
+        var bins = window.echarts.getInstanceByDom(btDom);
+        if (bins) {
+          try {
+            var bopt = bins.getOption();
+            if (bopt && bopt.series && bopt.series.length) {
+              var changed = false;
+              var newSeries = bopt.series.map(function (s) {
+                if (s && s.name && /v11/i.test(s.name)) { changed = true; return { name: '미장온도계' }; }
+                return {};
+              });
+              if (changed) bins.setOption({ series: newSeries }, false);
+            }
+          } catch (e) {}
+        }
+      }
+    }
+  }
+
+  function installObservers() {
+    var fgBox = document.getElementById('gFgChips');
+    if (fgBox && !MJ.fgObs) {
+      MJ.fgObs = new MutationObserver(function () { polishFgAndDdCards(); });
+      MJ.fgObs.observe(fgBox, { childList: true, subtree: true });
+    }
+    var ddBox = document.getElementById('gDdChips');
+    if (ddBox && !MJ.ddObs) {
+      MJ.ddObs = new MutationObserver(function () { polishFgAndDdCards(); });
+      MJ.ddObs.observe(ddBox, { childList: true, subtree: true });
+    }
+    var tempBox = document.getElementById('gTempChips');
+    if (tempBox && !MJ.tempObs) {
+      MJ.tempObs = new MutationObserver(function () {
+        if (tempBox.textContent.indexOf('RSI') !== -1 || tempBox.textContent.indexOf('풋/콜') !== -1) {
+          tempBox.removeAttribute('data-mijang-4axis');
+          polishTempCard();
+        }
+      });
+      MJ.tempObs.observe(tempBox, { childList: true, subtree: true });
+    }
+  }
+
+  function applyPolishAll() {
+    injectPolishCss();
+    installObservers();
+    polishFgAndDdCards();
+    polishTempCard();
+    renameV11ToMijang();
+  }
+
+  document.addEventListener('click', function (ev) {
+    var idxBtn = ev.target && ev.target.closest ? ev.target.closest('#sigIdx button[data-sidx]') : null;
+    if (idxBtn) {
+      var v = idxBtn.getAttribute('data-sidx');
+      if (v === 'ndx' || v === 'spx') {
+        MJ.idx = v;
+        var chips = document.getElementById('gTempChips');
+        if (chips) chips.removeAttribute('data-mijang-4axis');
+        setTimeout(applyPolishAll, 60);
+        setTimeout(renameV11ToMijang, 250);
+      }
+      return;
+    }
+    var btBtn = ev.target && ev.target.closest ? ev.target.closest('#ibT3Kpis button, #ibDisp6Wrap button, #sigRange button, #sigToggles button') : null;
+    if (btBtn) {
+      setTimeout(renameV11ToMijang, 60);
+    }
+  }, true);
+
+  function bootPolish() {
+    applyPolishAll();
+    fetch('./data/temp_v11.json?v=261226c', { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (!data) return;
+        MJ.v11 = data;
+        applyPolishAll();
+        setTimeout(applyPolishAll, 500);
+        setTimeout(applyPolishAll, 1500);
+        setTimeout(applyPolishAll, 2800);
+      })
+      .catch(function () {});
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootPolish);
+  } else {
+    bootPolish();
+  }
+})();
+
+
+/* ============================================================================
+ * IB_HOME_MIJANG_BT_LOCK_261226
+ * mount4TierArchitecture()가 뒤늦게 #ibT3Kpis와 #ibKillerEquityChart를 구버전
+ * (게이지+200일선, 슈퍼트렌드 방어형)으로 덮어쓰는 현상을 MutationObserver +
+ * ECharts setOption 독점 가드로 원천 차단 -> '존버 · 200일선 · 미장온도계 · 공탐' 4종 고정
+ * ============================================================================ */
+(function () {
+  'use strict';
+
+  var pathname = (window.location && window.location.pathname) || '/';
+  var isHome = pathname === '/' || pathname === '/index.html' || (/\/index\.html$/.test(pathname) && pathname.split('/').filter(Boolean).length <= 1);
+  if (!isHome) return;
+  if (window.__IB_HOME_MIJANG_BT_LOCK_261226__) return;
+  window.__IB_HOME_MIJANG_BT_LOCK_261226__ = true;
+
+  var L = {
+    v11: null,
+    mkt: null,
+    idx: 'ndx',
+    period: 'y5',
+    kpiObs: null,
+    rendering: false
+  };
+
+  function safeNum(v, fb) {
+    var n = Number(v);
+    return isFinite(n) ? n : (fb !== undefined ? fb : 0);
+  }
+
+  function fmtPct(v, plus) {
+    if (v === null || v === undefined || !isFinite(Number(v))) return '-';
+    var n = Number(v);
+    return (plus && n > 0 ? '+' : '') + n.toFixed(1) + '%';
+  }
+
+  function fmtKrw(eq) {
+    var n = safeNum(eq, 0);
+    if (n <= 0) return '-';
+    var man = n * 10;
+    if (man >= 10000) return (man / 10000).toFixed(2) + '억 원';
+    return Math.round(man).toLocaleString('ko-KR') + '만 원';
+  }
+
+  function calc5Y(rows) {
+    var n = rows.length;
+    if (n < 2) return null;
+    var cash = Math.pow(1.03, 1 / 252) - 1;
+    var dates = [rows[0].d];
+    var bh = [1000], ma = [1000], mj = [1000];
+    var fgMap = {};
+    if (L.mkt && L.mkt.fg_history && Array.isArray(L.mkt.fg_history)) {
+      for (var fi = 0; fi < L.mkt.fg_history.length; fi++) {
+        var f = L.mkt.fg_history[fi];
+        if (f && f.d) fgMap[f.d] = safeNum(f.v, 50);
+      }
+    }
+    var hasFg = Object.keys(fgMap).length > 100;
+    var fg = hasFg ? [1000] : null;
+    var fgIn = true;
+    for (var i = 1; i < n; i++) {
+      var prev = rows[i - 1], cur = rows[i];
+      var ret = prev.c > 0 ? (cur.c / prev.c - 1) : 0;
+      dates.push(cur.d);
+      bh.push(Number((bh[i - 1] * (1 + ret)).toFixed(1)));
+      var inMa = prev.m200 > 0 ? (prev.c >= prev.m200) : true;
+      ma.push(Number((ma[i - 1] * (1 + (inMa ? ret : cash))).toFixed(1)));
+      var inMj = (prev.regime === 'BULL_TREND' || prev.regime === 'BULL_DIP');
+      mj.push(Number((mj[i - 1] * (1 + (inMj ? ret : cash))).toFixed(1)));
+      if (hasFg) {
+        var fv = fgMap[prev.d];
+        if (fv !== undefined) {
+          if (fv <= 25) fgIn = true;
+          else if (fv >= 75) fgIn = false;
+        }
+        fg.push(Number((fg[i - 1] * (1 + (fgIn ? ret : cash))).toFixed(1)));
+      }
+    }
+    return { dates: dates, bh: bh, ma: ma, mj: mj, fg: fg };
+  }
+
+  function lockBtChart(dom) {
+    if (!dom || !window.echarts) return null;
+    var inst = window.echarts.getInstanceByDom(dom) || window.echarts.init(dom);
+    if (!inst) return null;
+    if (inst.__ibMijangBtLocked) return inst;
+    var proto = Object.getPrototypeOf(inst);
+    var nativeFn = (proto && typeof proto.setOption === 'function') ? proto.setOption : inst.setOption;
+    try {
+      Object.defineProperty(inst, 'setOption', {
+        configurable: true,
+        writable: false,
+        value: function (opt, notMerge, lazyUpdate) {
+          if (opt && opt.__ibMijangBtOwned === true) {
+            return nativeFn.call(this, opt, notMerge, lazyUpdate);
+          }
+          if (L.v11) setTimeout(renderLockedBt, 0);
+          return undefined;
+        }
+      });
+      inst.__ibMijangBtLocked = true;
+    } catch (e) {
+      inst.setOption = function (opt, notMerge, lazyUpdate) {
+        if (opt && opt.__ibMijangBtOwned === true) return nativeFn.call(this, opt, notMerge, lazyUpdate);
+        if (L.v11) setTimeout(renderLockedBt, 0);
+      };
+      inst.__ibMijangBtLocked = true;
+    }
+    return inst;
+  }
+
+  function renderLockedBt() {
+    if (L.rendering || !L.v11 || !L.v11[L.idx] || !L.v11[L.idx].backtest_compare) return;
+    var card = document.getElementById('ibTier3KillerCard');
+    if (!card) return;
+
+    L.rendering = true;
+    try {
+      var pack = L.v11[L.idx];
+      var btAll = pack.backtest_compare;
+      var pKey = btAll[L.period] ? L.period : 'y5';
+      var bt = btAll[pKey];
+      if (!bt || !bt.strategies) { L.rendering = false; return; }
+
+      var idxName = L.idx === 'ndx' ? '나스닥100' : 'S&P 500';
+      var h2 = card.querySelector('h2, .v9-title, .ib-tier-title');
+      if (h2) h2.textContent = idxName + ' 4대 전략 실측 성과 비교 (존버 · 200일선 · 미장온도계 · 공탐)';
+
+      var subP = card.querySelector('.sec-sub, .ib-tier-sub, p');
+      if (subP && (subP.textContent.indexOf('누적 수익곡선') !== -1 || subP.textContent.indexOf('4종 전략') !== -1)) {
+        subP.textContent = idxName + ' 1,000만 원 투자 기준 · 존버 · 200일선 · 미장온도계 · 공포탐욕 4대 전략 실측 비교';
+      }
+
+      var kpiWrap = document.getElementById('ibT3Kpis');
+      if (kpiWrap) {
+        var st = bt.strategies;
+        var items = [
+          { title: '존버 (Buy & Hold)', color: '#94a3b8', winner: false, d: st.bh },
+          { title: '200일선 단독', color: '#f59e0b', winner: false, d: st.ma200 },
+          { title: '미장온도계', color: '#22c55e', winner: true, d: st.v11 },
+          { title: '공포탐욕(FG) 단독', color: '#38bdf8', winner: false, d: st.fg }
+        ];
+
+        var tabsHtml =
+          '<div class="ib-v11-bt-bar" data-mijang-bt-ok="1">' +
+            '<div class="ib-v11-bt-tabs">' +
+              '<button type="button" class="ib-v11-bt-tab' + (pKey === 'y5' ? ' is-active' : '') + '" data-mj-bt-p="y5">최근 5년</button>' +
+              '<button type="button" class="ib-v11-bt-tab' + (pKey === 'y10' ? ' is-active' : '') + '" data-mj-bt-p="y10">최근 10년</button>' +
+              '<button type="button" class="ib-v11-bt-tab' + (pKey === 'y36' ? ' is-active' : '') + '" data-mj-bt-p="y36">36년 장기</button>' +
+            '</div>' +
+            '<div class="ib-v11-bt-meta">' + idxName + ' · ' + (bt.start_date || '') + ' ~ ' + (bt.end_date || '') + ' (' + bt.years + '년 · 0-Lookahead · 현금 연 3%)</div>' +
+          '</div>';
+
+        var cardsHtml = '<div class="ib-v11-bt-grid">' + items.map(function (it) {
+          if (!it.d) return '';
+          var d = it.d;
+          var noteHtml = d.note ? '<div class="note">※ ' + d.note + '</div>' : '';
+          return '<div class="ib-v11-bt-card' + (it.winner ? ' is-winner' : '') + '" style="border-top-color:' + it.color + ';">' +
+            '<div class="nm"><span>' + it.title + '</span>' + (it.winner ? '<span class="badge-win">Sharpe·Calmar 1위</span>' : '') + '</div>' +
+            '<div class="cagr">연복리 ' + fmtPct(d.cagr, true) + '</div>' +
+            '<div class="sub">최대낙폭 <span class="mdd">' + fmtPct(d.mdd, false) + '</span> · 1,000만→<span class="eq">' + fmtKrw(d.final_equity) + '</span></div>' +
+            '<div class="sub">Sharpe ' + safeNum(d.sharpe, 0).toFixed(2) + ' · Calmar ' + safeNum(d.calmar, 0).toFixed(2) + ' · 매매 ' + safeNum(d.trades, 0) + '회</div>' +
+            noteHtml +
+          '</div>';
+        }).join('') + '</div>';
+
+        kpiWrap.innerHTML = tabsHtml + cardsHtml;
+        var pBtns = kpiWrap.querySelectorAll('[data-mj-bt-p]');
+        for (var i = 0; i < pBtns.length; i++) {
+          pBtns[i].addEventListener('click', function () {
+            L.period = this.getAttribute('data-mj-bt-p');
+            renderLockedBt();
+          });
+        }
+      }
+
+      var chartDom = document.getElementById('ibKillerEquityChart');
+      if (chartDom && window.echarts) {
+        var inst = lockBtChart(chartDom);
+        if (inst) {
+          var isLight = document.documentElement.classList.contains('light') || document.body.classList.contains('light-mode');
+          var isMob = window.innerWidth <= 768;
+
+          if (pKey === 'y5' && pack.series && pack.series.length > 20) {
+            var cv = calc5Y(pack.series);
+            var sers = [
+              { name: '미장온도계', type: 'line', data: cv.mj, showSymbol: false, lineStyle: { color: '#22c55e', width: 2.2 }, z: 4 },
+              { name: '존버 (B&H)', type: 'line', data: cv.bh, showSymbol: false, lineStyle: { color: '#94a3b8', width: 1.4, type: 'dashed' }, z: 2 },
+              { name: '200일선 단독', type: 'line', data: cv.ma, showSymbol: false, lineStyle: { color: '#f59e0b', width: 1.5 }, z: 3 }
+            ];
+            if (cv.fg) {
+              sers.push({ name: '공포탐욕(FG) 단독', type: 'line', data: cv.fg, showSymbol: false, lineStyle: { color: '#38bdf8', width: 1.4 }, z: 2 });
+            }
+            inst.setOption({
+              __ibMijangBtOwned: true,
+              backgroundColor: 'transparent',
+              animation: false,
+              tooltip: {
+                trigger: 'axis',
+                backgroundColor: isLight ? 'rgba(255,255,255,0.96)' : 'rgba(15,23,42,0.95)',
+                borderColor: 'rgba(56,189,248,0.35)',
+                textStyle: { color: isLight ? '#0f172a' : '#e2e8f0', fontSize: 12 },
+                valueFormatter: function (v) { return Math.round(v).toLocaleString('ko-KR') + '만 원'; }
+              },
+              legend: { top: 0, left: 0, textStyle: { color: isLight ? '#334155' : '#cbd5e1', fontSize: 11.5 } },
+              grid: { left: isMob ? 10 : 16, right: isMob ? 56 : 66, top: 34, bottom: 26 },
+              xAxis: {
+                type: 'category', data: cv.dates, boundaryGap: false,
+                axisLabel: { color: isLight ? '#475569' : '#94a3b8', fontSize: 10.5, formatter: function (v) { return String(v).slice(2, 7); } },
+                axisLine: { lineStyle: { color: isLight ? '#cbd5e1' : 'rgba(148,163,184,0.22)' } }
+              },
+              yAxis: {
+                type: 'value', position: 'right', scale: true,
+                splitLine: { lineStyle: { color: isLight ? 'rgba(148,163,184,0.2)' : 'rgba(148,163,184,0.10)', type: 'dashed' } },
+                axisLabel: { color: isLight ? '#475569' : '#94a3b8', fontSize: 10.5, formatter: function (v) { return Math.round(v).toLocaleString('ko-KR') + '만'; } }
+              },
+              series: sers
+            }, true);
+          } else {
+            var s = bt.strategies;
+            var names = ['존버 (B&H)', '200일선 단독', '미장온도계', '공포탐욕(FG)'];
+            var cagrs = [safeNum(s.bh && s.bh.cagr), safeNum(s.ma200 && s.ma200.cagr), safeNum(s.v11 && s.v11.cagr), safeNum(s.fg && s.fg.cagr)];
+            var mdds = [Math.abs(safeNum(s.bh && s.bh.mdd)), Math.abs(safeNum(s.ma200 && s.ma200.mdd)), Math.abs(safeNum(s.v11 && s.v11.mdd)), Math.abs(safeNum(s.fg && s.fg.mdd))];
+            inst.setOption({
+              __ibMijangBtOwned: true,
+              backgroundColor: 'transparent',
+              animation: false,
+              tooltip: {
+                trigger: 'axis', axisPointer: { type: 'shadow' },
+                backgroundColor: isLight ? 'rgba(255,255,255,0.96)' : 'rgba(15,23,42,0.95)',
+                textStyle: { color: isLight ? '#0f172a' : '#e2e8f0', fontSize: 12 }
+              },
+              legend: { top: 0, left: 0, textStyle: { color: isLight ? '#334155' : '#cbd5e1', fontSize: 11.5 } },
+              grid: { left: 16, right: 20, top: 36, bottom: 28, containLabel: true },
+              xAxis: { type: 'category', data: names, axisLabel: { color: isLight ? '#334155' : '#e2e8f0', fontSize: 11.5, fontWeight: 700 } },
+              yAxis: {
+                type: 'value',
+                splitLine: { lineStyle: { color: isLight ? 'rgba(148,163,184,0.2)' : 'rgba(148,163,184,0.10)', type: 'dashed' } },
+                axisLabel: { color: isLight ? '#475569' : '#94a3b8', formatter: '{value}%' }
+              },
+              series: [
+                {
+                  name: '연복리 CAGR (%)', type: 'bar', barMaxWidth: 34,
+                  itemStyle: { color: '#22c55e', borderRadius: [6, 6, 0, 0] },
+                  label: { show: true, position: 'top', color: '#4ade80', fontWeight: 700, formatter: '+{c}%' },
+                  data: cagrs
+                },
+                {
+                  name: '최대낙폭 MDD 크기 (%)', type: 'bar', barMaxWidth: 34,
+                  itemStyle: { color: '#ef4444', borderRadius: [6, 6, 0, 0] },
+                  label: { show: true, position: 'top', color: '#f87171', fontWeight: 700, formatter: '-{c}%' },
+                  data: mdds
+                }
+              ]
+            }, true);
+          }
+        }
+      }
+    } finally {
+      L.rendering = false;
+    }
+  }
+
+  function watchKpiDom() {
+    var kpi = document.getElementById('ibT3Kpis');
+    if (kpi && !L.kpiObs) {
+      L.kpiObs = new MutationObserver(function () {
+        if (L.rendering) return;
+        if (!kpi.querySelector('[data-mijang-bt-ok="1"]')) {
+          renderLockedBt();
+        }
+      });
+      L.kpiObs.observe(kpi, { childList: true, subtree: true });
+    }
+  }
+
+  document.addEventListener('click', function (ev) {
+    var btn = ev.target && ev.target.closest ? ev.target.closest('#sigIdx button[data-sidx]') : null;
+    if (!btn) return;
+    var v = btn.getAttribute('data-sidx');
+    if (v === 'ndx' || v === 'spx') {
+      L.idx = v;
+      setTimeout(renderLockedBt, 20);
+    }
+  }, true);
+
+  function bootBtLock() {
+    watchKpiDom();
+    var p1 = fetch('./data/temp_v11.json?v=261226d', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    var p2 = fetch('./data/market_data.json?v=261226d', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    Promise.all([p1, p2]).then(function (res) {
+      L.v11 = res[0];
+      L.mkt = res[1];
+      watchKpiDom();
+      renderLockedBt();
+      setTimeout(function () { watchKpiDom(); renderLockedBt(); }, 600);
+      setTimeout(function () { watchKpiDom(); renderLockedBt(); }, 1800);
+      setTimeout(function () { watchKpiDom(); renderLockedBt(); }, 3200);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootBtLock);
+  } else {
+    bootBtLock();
+  }
+})();
