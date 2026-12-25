@@ -1881,6 +1881,23 @@ def main() -> int:
             atomic_write(CONTENT_FEED_PATH, feed)
     except Exception as exc:  # noqa: BLE001
         log(f"[WARN v10] content_feed write skipped: {exc}")
+    try:
+        import importlib.util
+        _v11_script = Path(__file__).resolve().parent / "build_temp_v11.py"
+        if _v11_script.is_file():
+            _spec = importlib.util.spec_from_file_location("build_temp_v11", str(_v11_script))
+            if _spec and _spec.loader:
+                _mod = importlib.util.module_from_spec(_spec)
+                _spec.loader.exec_module(_mod)
+                _vb_path = DATA_DIR / "valuation_bands.json"
+                _v11_out = DATA_DIR / "temp_v11.json"
+                _mod.build_temp_v11(
+                    valuation_bands_path=_vb_path if _vb_path.is_file() else None,
+                    output_path=_v11_out,
+                )
+                log(f"[OK v11] temp_v11.json updated -> {_v11_out}")
+    except Exception as exc:  # noqa: BLE001
+        log(f"[WARN v11] temp_v11.json build skipped (non-blocking): {exc}")
     l, p, t = market["latest"], market["peak_info"], market["ssot_temperature"]
     size_kb = OUTPUT_PATH.stat().st_size // 1024
     print(

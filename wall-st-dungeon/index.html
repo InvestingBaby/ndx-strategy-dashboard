@@ -95,7 +95,7 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>월가 던전 v6.1 | 주식 종목으로 하는 로그라이트 RPG - 재테크베이비</title>
+<title>월가 던전 v6.2 | 주식 종목으로 하는 로그라이트 RPG - 재테크베이비</title>
 <meta name="description" content="미국 대표 종목으로 6인 파티를 꾸려 15층 월가 금고를 돌파하는 무료 웹 RPG. 현금 비중, 금리와 채권, 레버리지의 위험을 게임으로 익혀요.">
 <link rel="canonical" href="https://investingbaby.com/wall-st-dungeon/">
 <meta property="og:type" content="website"><meta property="og:title" content="월가 던전 | 주식 종목 로그라이트 RPG"><meta property="og:description" content="장세 예보를 보고 파티와 투자를 바꿔 15층을 돌파해 보세요. 설치 없이 바로 시작해요.">
@@ -2602,6 +2602,10 @@ body.lobby-mode #titleOverlay{visibility:hidden}
 .ace60{display:flex;align-items:center;gap:12px;margin:10px 0;padding:9px;background:#141d34;border-radius:10px}.ace60 canvas{width:76px;height:76px;border-radius:8px;flex:none}.ace60 small{display:block;font-size:13.5px;color:#aab3c5}.ace60 b{font-size:19px;color:#fbf4e4}
 .gain60{margin:0 0 10px;padding:9px;border:1px solid rgba(217,187,130,.45);border-radius:10px;text-align:center}.gain60 b{display:block;font-size:19px;color:#f3d48a}.gain60 span{font-size:14px;color:#cfd6e6}
 #flowPanel{word-break:keep-all}.svc52[data-up]{margin:0 0 10px}@keyframes can60{50%{box-shadow:0 0 14px 1px #d9bb8277}}.svc52 .can60{border-color:#d9bb82!important;animation:can60 1.8s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.svc52 .can60{animation:none}}
+.g62-n{display:flex;align-items:center;gap:14px;margin-bottom:12px}.g62-n canvas{width:84px;height:84px;border-radius:12px;border:2px solid #d9bb82}.g62-n b{display:block;font-size:20px;color:#fbf4e4}.g62-n span{font-size:15px;color:#cfd6e6}
+.g62-l{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.g62-l button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;min-height:112px;border-radius:12px;border:1.5px solid #33415f;background:#101829;color:#eef2fb;font-family:inherit;cursor:pointer}.g62-l canvas{width:62px;height:62px;border-radius:10px}.g62-l b{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.g62-l i{font-style:normal;color:#ffd76a;font-size:13px}
+.g62-l .sure{border-color:#ffd76a;background:#2a2412}.g62-l .sure::after{content:'한 번 더 누르면 교체';position:absolute;left:4px;right:4px;bottom:4px;padding:5px 2px;border-radius:8px;background:#ffd76a;color:#1a1206;font-size:12.5px;font-weight:800}
+.g62-p{font-size:14px;color:#aab3c5;margin:10px 0;text-align:center;word-break:keep-all}.g62-u,.g62-x{width:100%;min-height:48px;margin-top:6px;font-size:16px!important}
 </style>
 </head>
 <body>
@@ -3797,6 +3801,24 @@ function recalcHeroStats(h){
   h.goldWin = dGold;
 }
 
+function forge62(h){ var n=0, k; for(k=1;k<(h.pLv||1);k++) n+=(k===1?1:2); for(k=1;k<(h.sLv||1);k++) n+=(k===1?1:2); return n; }
+// done(글): 합류·진화·교체가 끝남. cancel(): 아무것도 바뀌지 않음. alt: 포기할 때 대신 받는 돈(주사위처럼 되돌아갈 화면이 없을 때)
+function gain62(d, done, cancel, alt){
+  var own=RUN.party.some(function(h){ return h.id===d.id && h.star<3; });
+  if (own || RUN.party.length<RUN.partyCap){ var r=addHeroToParty(RUN,d.id,100); done(r.merged?(d.name+' ★'+r.star+' 진화!'):(d.name+' 영입')); return; }
+  var cap=RUN.partyCap, uc=cap<6?slotUnlockCost(cap):0, x=document.getElementById('mClose'), ox=x.onclick;
+  function end(){ x.onclick=ox; document.body.classList.remove('gain62'); closeModal(); renderLeftRail(); updateHud(); }
+  function no(){ end(); cancel(); }
+  openModal('자리가 없어요','<div class="g62-n"><canvas width="152" height="152"></canvas><div><b>'+d.name+'</b><span>누구와 바꿀까요?</span></div></div><div class="g62-l">'+RUN.party.map(function(h,i){ return '<button type="button" data-i="'+i+'"><canvas width="152" height="152"></canvas><b>'+h.name+'</b><i>'+'★'.repeat(h.star)+'</i></button>'; }).join('')+'</div><p class="g62-p">바꾸면 장비는 가방으로, 쓴 강화석은 그대로 돌려받아요</p>'+
+    (cap<6?'<button type="button" class="btn-brass g62-u" '+(RUN.gold<uc?'disabled':'')+'>자리 하나 늘리기 · '+uc+'G'+(RUN.gold<uc?' (지금 '+RUN.gold+'G)':'')+'</button>':'')+'<button type="button" class="btn-ghost g62-x">'+(alt?'포기하고 '+alt+'G 받기':'취소')+'</button>');
+  document.body.classList.add('gain62');
+  var B=document.getElementById('mBody'); drawPortrait(B.querySelector('.g62-n canvas'),d);
+  B.querySelectorAll('.g62-l button').forEach(function(b){ var i=+b.dataset.i, h=RUN.party[i]; drawPortrait(b.querySelector('canvas'),getHeroDef(h.id));
+    b.onclick=function(){ if(!b.classList.contains('sure')){ B.querySelectorAll('.g62-l .sure').forEach(function(q){ q.classList.remove('sure'); }); b.classList.add('sure'); return; }
+      (h.items||[]).forEach(function(q){ RUN.bag.push(q); }); RUN.stones=(RUN.stones||0)+forge62(h); var nh=createHeroInstance(d.id,100,RUN.meta); nh.lane=h.lane; RUN.party[i]=nh; end(); done(d.name+' 영입 · '+h.name+' 내보냄'); }; });
+  var u=B.querySelector('.g62-u'); if(u) u.onclick=function(){ if(RUN.gold<uc) return; RUN.gold-=uc; RUN.partyCap++; end(); addHeroToParty(RUN,d.id,100); done(d.name+' 영입 · 자리 '+RUN.partyCap+'칸'); };
+  B.querySelector('.g62-x').onclick=no; x.onclick=no;
+}
 function addHeroToParty(run, defId, startPrice){
   var existing = run.party.find(function(h){ return h.id===defId && h.star<3; });
   if (existing){
@@ -4686,7 +4708,7 @@ function tickUlt53(run, b, dt, visual){
   tick54(b, dt, run, visual);
   sweep53(run, b, visual);
 }
-var AUTO53 = false; try { AUTO53 = localStorage.getItem('ib_wsd_auto53')==='1'; } catch(e){}
+var AUTO53 = true; try { AUTO53 = localStorage.getItem('ib_wsd_auto62')!=='0'; } catch(e){}
 
 /* ---- 컷인: 초상화가 전장 한쪽을 스치고 지나간다. 화면은 어두워지지 않는다 ---- */
 var cut53Tm = 0;
@@ -4776,7 +4798,7 @@ document.addEventListener('keydown', function(e){
   function pc(){ cy.innerHTML='<b>'+N[STANCE][0]+'</b><span>'+N[STANCE][1]+'</span>'; cy.dataset.s=STANCE; }
   cy.onclick=function(){ var nx=seq[(seq.indexOf(STANCE)+1)%3]; document.querySelector('[data-stance="'+nx+'"]').click(); pc(); };
   function pa(){ au.classList.toggle('on',AUTO53); au.innerHTML='<b>필살기</b><span>'+(AUTO53?'자동':'직접')+'</span>'; }
-  au.onclick=function(){ AUTO53=!AUTO53; try{ localStorage.setItem('ib_wsd_auto53',AUTO53?'1':'0'); }catch(e){} playSfx('coin'); pa(); };
+  au.onclick=function(){ AUTO53=!AUTO53; try{ localStorage.setItem('ib_wsd_auto62',AUTO53?'1':'0'); }catch(e){} playSfx('coin'); pa(); };
   pc(); pa(); window.__st53=pc;
 })();
 
@@ -7011,11 +7033,9 @@ function renderBossChest(baseG){
         else if (win.kind==='item' || win.kind==='craft'){ RUN.bag.push(win.itemId); }
         else if (win.kind==='stones'){ RUN.stones = (RUN.stones||0) + 3; }
         else if (win.kind==='gold'){ RUN.gold += win.val; }
-        else if (win.kind==='hero'){ addHeroToParty(RUN, win.hero.id, 100); }
-        triggerLootJuice(win.rar, '주사위 당첨! ' + win.name);
-        btnRoll.textContent = '당첨: ' + win.name;
-        document.getElementById('btnNextAct').disabled = false;
-        renderLeftRail(); updateHud();
+                btnRoll.textContent = '당첨: ' + win.name;
+        var fin62=function(m){ triggerLootJuice(win.rar, m||('당첨! ' + win.name)); if(m) showToast(m); document.getElementById('btnNextAct').disabled = false; renderLeftRail(); updateHud(); };
+        if (win.kind==='hero') setTimeout(function(){ gain62(win.hero, fin62, function(){ RUN.gold+=25; fin62('25G를 받았어요'); }, 25); },500); else fin62();
       }
     }
     tick();
@@ -7064,7 +7084,7 @@ function renderRewardChoices(goldWon){
     var b = document.createElement('button'); b.className = 'tft-card r-' + c.rar.key;
     if (c.kind==='hero'){
       var owned = RUN.party.find(function(x){ return x.id===c.hero.id; });
-      var tagTxt = owned&&owned.star<3 ? '★'+(owned.star+1)+' 진화' : (RUN.party.length<RUN.partyCap?'영입':(RUN.partyCap<6?'슬롯잠김(+14G)':'만석 +8%'));
+      var tagTxt = owned&&owned.star<3 ? '★'+(owned.star+1)+' 진화' : (RUN.party.length<RUN.partyCap?'영입':'교체');
       b.innerHTML = buildTftCardHtml({
         isHero:true, rar:c.rar, traits:[c.hero.cls].concat(getHeroTraitLabels(c.hero)), costTxt:tagTxt,
         badgeCol:c.hero.primary, badgeTxt:c.hero.ticker.slice(0,4),
@@ -7086,7 +7106,7 @@ function renderRewardChoices(goldWon){
       b.setAttribute('data-tip-body', c.desc);
     }
     b.onclick = function(){
-      if (c.kind==='hero'){ var r=addHeroToParty(RUN,c.hero.id,100); if (r.locked){ RUN.gold+=14; showToast('슬롯 잠김: 영웅 대신 +14G 보상 지급!'); } else { var _rm=r.merged?(c.hero.name+' ★'+r.star+' 진화!'):(r.full?'만석 보너스! 공+8% & 12G':(c.hero.name+' 영입')); triggerLootJuice(c.rar, _rm); showToast(_rm); } }
+      if (c.kind==='hero'){ gain62(c.hero,function(m){ triggerLootJuice(c.rar,m); showToast(m); RUN.stage++; renderMapChoice(); },function(){}); return; }
       else if (c.kind==='item'){ RUN.bag.push(c.itemId); triggerLootJuice(c.rar, itDef.name+' 획득'); showToast(itDef.name+' 획득'); }
       else { RUN.relics.push(c.relic.id); triggerLootJuice(c.rar, c.relic.name+' 장착'); showToast(c.relic.name+' 장착'); }
       RUN.stage++; renderMapChoice();
@@ -7166,11 +7186,11 @@ function renderShop(){
       var _sOwned = RUN.party.find(function(x){ return x.id===it.hero.id && x.star<3; });
       var _sLocked = !_sOwned && RUN.party.length>=RUN.partyCap && RUN.partyCap<6;
       var _sFull6 = !_sOwned && RUN.party.length>=RUN.partyCap && RUN.partyCap>=6;
-      var _sCostTxt = _sLocked ? '잠김·확장필요' : (_sFull6 ? '만석(+8%)' : it.cost+'G');
+      var _sCostTxt = it.cost+'G';
       b.innerHTML = buildTftCardHtml({
         isHero:true, rar:it.rar, traits:getHeroTraitLabels(it.hero), costTxt:_sCostTxt,
         badgeCol:it.hero.primary, badgeTxt:it.hero.ticker.slice(0,4),
-        title:it.hero.name, sub:(_sLocked ? '빈 자리가 없어요 · 파티에서 확장' : (it.hero.ticker+' · '+it.hero.cls+' · '+it.rar.label)), eff:shortDesc(it.hero.sDesc,1)
+        title:it.hero.name, sub:((_sLocked||_sFull6) ? '자리가 없어 바꿔야 해요' : (it.hero.ticker+' · '+it.hero.cls+' · '+it.rar.label)), eff:shortDesc(it.hero.sDesc,1)
       });
       drawPortrait(b.querySelector('canvas'), it.hero);
       b.setAttribute('data-tip-tag', it.rar.label+' · '+it.hero.cls);
@@ -7187,29 +7207,12 @@ function renderShop(){
       b.setAttribute('data-tip-body', sid.desc);
     }
     b.onclick=function(){
-      if (it.kind==='hero'){
-        var canMerge = RUN.party.some(function(x){ return x.id===it.hero.id && x.star<3; });
-        if (!canMerge && RUN.party.length>=RUN.partyCap && RUN.partyCap<6){
-          playSfx('warn');
-          showToast('빈 자리가 없어요. 파티 탭에서 자리를 늘려 주세요.');
-          return;
-        }
-      }
       if (RUN.gold<it.cost){ showToast('골드 부족'); return; }
-      RUN.gold-=it.cost;
-      if (it.kind==='hero'){
-        var r=addHeroToParty(RUN,it.hero.id,100);
-        if (r.locked){
-          RUN.gold += it.cost;
-          playSfx('warn');
-          showToast('슬롯이 잠겨 있어 골드를 환불했습니다');
-          return;
-        }
-        var msg = r.merged?(it.hero.name+' ★'+r.star+' 진화!'):(r.full?'만석 보너스! 전 파티 공+8% & 12G':(it.hero.name+' 영입'));
-        triggerLootJuice(it.rar, msg); showToast(msg);
-      }
-      else { RUN.bag.push(it.iid); triggerLootJuice(it.rar, sid.name+' 구매'); showToast(sid.name+' 구매'); }
-      b.disabled=true; renderLeftRail(); updateHud(); bindSvc(); var _gt=elFlow.querySelector('.gold52'); if(_gt) _gt.textContent='보유 '+RUN.gold+'G';
+      var fin62=function(){ b.disabled=true; renderLeftRail(); updateHud(); bindSvc(); var _gt=elFlow.querySelector('.gold52'); if(_gt) _gt.textContent='보유 '+RUN.gold+'G'; };
+      RUN.gold-=it.cost; // 먼저 내고, 취소하면 그대로 돌려준다(자리 늘리기 값과 겹쳐 모자라지 않게)
+      if (it.kind==='hero'){ gain62(it.hero,function(m){ triggerLootJuice(it.rar,m); showToast(m); fin62(); },function(){ RUN.gold+=it.cost; updateHud(); renderLeftRail(); }); return; }
+      { RUN.bag.push(it.iid); triggerLootJuice(it.rar, sid.name+' 구매'); showToast(sid.name+' 구매'); }
+      fin62();
     };
     g.appendChild(b);
   });
@@ -8716,7 +8719,7 @@ title60();
     var chr = document.createElement('div');
     chr.className = 'chronicle-card';
     chr.innerHTML =
-      '<div class="chr-mast"><span>월가 던전 신문</span><span>' + getTodayKey() + ' · v6.1</span></div>' +
+      '<div class="chr-mast"><span>월가 던전 신문</span><span>' + getTodayKey() + ' · v6.2</span></div>' +
       '<div class="chr-headline">' + headline + '</div>' +
       '<div class="chr-sub">' + sub + '</div>' +
       '<div class="chr-reel">' +

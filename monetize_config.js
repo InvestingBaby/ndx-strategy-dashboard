@@ -10283,3 +10283,348 @@ window.ibTrack = function(eventName, params) {
     }
   });
 })();
+
+
+// ================= IB_TOSS_CLEAN_LINE_CHART_261225 =================
+// 토스 클린 라인 전역 스타일 (얇은 선 굵기 + 나스닥100/S&P500 주인공 라인 명확 강조)
+// - 메인 지수(나스닥100·S&P500): 얇고 선명한 스카이블루(#38bdf8) 1.45px 스무스 라인 + 은은한 그라데이션 에어리어 + 현재가 끝점 핀/배지
+// - 보조 오버레이(200일선·120일선·슈퍼트렌드): 0.9~1.0px 저채도 슬림 라인으로 배경화해 본선(나스닥) 가독성 극대화
+// - 하단 5지표 온도/공탐: 1.15px 클린 스카이 곡선 + 소프트 에어리어
+(function () {
+  'use strict';
+  if (window.__IB_TOSS_CLEAN_LINE_CHART_261225) return;
+  window.__IB_TOSS_CLEAN_LINE_CHART_261225 = true;
+
+  var SKIP_CANDLE_TO_LINE = { techChart: 1, subOscChart: 1, vpChart: 1 };
+
+  function injectTossChartCss() {
+    if (document.getElementById('IB_TOSS_CLEAN_LINE_CSS_261225')) return;
+    var st = document.createElement('style');
+    st.id = 'IB_TOSS_CLEAN_LINE_CSS_261225';
+    st.textContent = [
+      '.ib-toss-legend-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:2px 0 6px;padding:6px 10px;border-radius:10px;background:rgba(15,23,42,.55);border:1px solid rgba(56,189,248,.18);font-size:12px;font-variant-numeric:tabular-nums}',
+      'html.light .ib-toss-legend-bar,html[data-theme="light"] .ib-toss-legend-bar{background:#f8fafc;border-color:#cbd5e1}',
+      '.ib-toss-main-key{display:inline-flex;align-items:center;gap:7px;font-weight:800;color:#e0f2fe}',
+      'html.light .ib-toss-main-key,html[data-theme="light"] .ib-toss-main-key{color:#0369a1}',
+      '.ib-toss-main-line{width:18px;height:2.5px;border-radius:999px;background:#38bdf8;display:inline-block;box-shadow:0 0 8px rgba(56,189,248,.55)}',
+      'html.light .ib-toss-main-line,html[data-theme="light"] .ib-toss-main-line{background:#0284c7;box-shadow:none}',
+      '.ib-toss-sub-keys{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;color:#94a3b8;font-size:11.5px;font-weight:600}',
+      '.ib-toss-sub-item{display:inline-flex;align-items:center;gap:5px}',
+      '.ib-toss-dash{width:14px;height:0;border-top:1.5px dashed rgba(226,232,240,.55);display:inline-block}',
+      'html.light .ib-toss-dash,html[data-theme="light"] .ib-toss-dash{border-top-color:#64748b}',
+      '.ib-toss-thin-mint{width:14px;height:1.5px;background:rgba(52,211,153,.7);display:inline-block;border-radius:2px}',
+      '.ib-toss-thin-purple{width:14px;height:1.5px;background:rgba(96,165,250,.85);display:inline-block;border-radius:2px}'
+    ].join('\n');
+    (document.head || document.documentElement).appendChild(st);
+  }
+
+  function ensureSignalLegendBar(dom, indexName, lastVal) {
+    if (!dom || dom.id !== 'v10SignalOverlayChart' || !dom.parentNode) return;
+    var bar = document.getElementById('ibTossSignalLegendBar');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'ibTossSignalLegendBar';
+      bar.className = 'ib-toss-legend-bar';
+      dom.parentNode.insertBefore(bar, dom);
+    }
+    var valTxt = (lastVal != null && isFinite(lastVal)) ? (' ' + Number(lastVal).toLocaleString('ko-KR', { maximumFractionDigits: 2 })) : '';
+    bar.innerHTML =
+      '<span class="ib-toss-main-key"><span class="ib-toss-main-line"></span><span>' + indexName + ' (메인 지수' + valTxt + ')</span></span>' +
+      '<span class="ib-toss-sub-keys">' +
+        '<span class="ib-toss-sub-item"><span class="ib-toss-dash"></span>200일선</span>' +
+        '<span class="ib-toss-sub-item"><span class="ib-toss-thin-mint"></span>슈퍼트렌드</span>' +
+        '<span class="ib-toss-sub-item"><span class="ib-toss-thin-purple"></span>하단 5지표 온도</span>' +
+      '</span>';
+  }
+
+  function isCartesianTimeSeries(opt) {
+    if (!opt || !Array.isArray(opt.series) || !opt.series.length) return false;
+    var hasMain = false;
+    for (var i = 0; i < opt.series.length; i++) {
+      var s = opt.series[i];
+      if (s && (s.type === 'line' || s.type === 'candlestick')) {
+        hasMain = true;
+        break;
+      }
+    }
+    if (!hasMain) return false;
+    var xs = Array.isArray(opt.xAxis) ? opt.xAxis : (opt.xAxis ? [opt.xAxis] : []);
+    var ys = Array.isArray(opt.yAxis) ? opt.yAxis : (opt.yAxis ? [opt.yAxis] : []);
+    if (!xs.length || !ys.length) return false;
+    var x0 = xs[0];
+    if (!x0 || (x0.type && x0.type !== 'category' && x0.type !== 'time')) return false;
+    return true;
+  }
+
+  function extractCloseValue(pt) {
+    if (pt == null) return null;
+    if (Array.isArray(pt)) {
+      // ECharts candlestick [open, close, low, high] -> index 1 is close
+      var v = pt.length >= 2 ? Number(pt[1]) : Number(pt[0]);
+      return isFinite(v) ? v : null;
+    }
+    if (typeof pt === 'object' && pt.value != null) {
+      return extractCloseValue(pt.value);
+    }
+    var n = Number(pt);
+    return isFinite(n) ? n : null;
+  }
+
+  function applyTossCleanLine(opt, dom) {
+    if (!isCartesianTimeSeries(opt)) return opt;
+    var domId = dom && dom.id ? dom.id : '';
+    var isLight = document.documentElement.classList.contains('light') || document.documentElement.getAttribute('data-theme') === 'light';
+    var isMob = window.innerWidth <= 768;
+    var keepLeftY = (domId === 'ibvMainChart');
+
+    var txtColor = isLight ? '#475569' : '#94a3b8';
+    var splitColor = isLight ? 'rgba(15,23,42,0.06)' : 'rgba(148,163,184,0.07)';
+    var axisLineColor = isLight ? 'rgba(15,23,42,0.14)' : 'rgba(148,163,184,0.18)';
+    var mainColor = isLight ? '#0284c7' : '#38bdf8';
+    var areaTop = isLight ? 'rgba(2,132,199,0.16)' : 'rgba(56,189,248,0.20)';
+    var areaBot = isLight ? 'rgba(2,132,199,0.01)' : 'rgba(56,189,248,0.01)';
+    var ma200Color = isLight ? 'rgba(100,116,139,0.58)' : 'rgba(226,232,240,0.48)';
+
+    opt.backgroundColor = 'transparent';
+
+    if (opt.tooltip && typeof opt.tooltip === 'object') {
+      opt.tooltip.backgroundColor = isLight ? 'rgba(255,255,255,0.96)' : 'rgba(15,23,42,0.95)';
+      opt.tooltip.borderColor = isLight ? '#cbd5e1' : 'rgba(56,189,248,0.28)';
+      opt.tooltip.borderWidth = 1;
+      opt.tooltip.textStyle = Object.assign({ fontSize: 12 }, opt.tooltip.textStyle || {}, {
+        color: isLight ? '#0f172a' : '#f8fafc'
+      });
+      opt.tooltip.axisPointer = Object.assign({
+        type: 'line',
+        lineStyle: { color: isLight ? 'rgba(2,132,199,0.35)' : 'rgba(56,189,248,0.38)', type: 'dashed', width: 1 }
+      }, opt.tooltip.axisPointer || {});
+    }
+
+    if (!keepLeftY && opt.grid) {
+      var grids = Array.isArray(opt.grid) ? opt.grid : [opt.grid];
+      for (var gi = 0; gi < grids.length; gi++) {
+        var g = grids[gi];
+        if (!g) continue;
+        if (typeof g.left === 'number' && g.left >= 30) g.left = isMob ? 10 : 14;
+        if (typeof g.right === 'number' && g.right < 56) g.right = isMob ? 54 : 64;
+      }
+    }
+
+    var xs = Array.isArray(opt.xAxis) ? opt.xAxis : [opt.xAxis];
+    for (var xi = 0; xi < xs.length; xi++) {
+      var xa = xs[xi];
+      if (!xa) continue;
+      xa.boundaryGap = false;
+      xa.axisLine = Object.assign({}, xa.axisLine || {}, { show: true, lineStyle: { color: axisLineColor, width: 1 } });
+      xa.axisTick = Object.assign({}, xa.axisTick || {}, { show: false });
+      xa.axisLabel = Object.assign({}, xa.axisLabel || {}, { color: txtColor, fontSize: 10.5, hideOverlap: true });
+      if (!xa.axisLabel.formatter && Array.isArray(xa.data) && xa.data.length && /^\d{4}-\d{2}-\d{2}$/.test(String(xa.data[0]))) {
+        xa.axisLabel.formatter = function (v) {
+          var s = String(v || '');
+          return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s.slice(2) : s;
+        };
+      }
+    }
+
+    var ys = Array.isArray(opt.yAxis) ? opt.yAxis : [opt.yAxis];
+    for (var yi = 0; yi < ys.length; yi++) {
+      var ya = ys[yi];
+      if (!ya) continue;
+      if (!keepLeftY && yi < 2) ya.position = 'right';
+      ya.axisLine = { show: false };
+      ya.axisTick = { show: false };
+      ya.axisLabel = Object.assign({}, ya.axisLabel || {}, {
+        color: (yi === 2 && ya.axisLabel && ya.axisLabel.color) ? ya.axisLabel.color : txtColor,
+        fontSize: 10.5
+      });
+      ya.splitLine = Object.assign({}, ya.splitLine || {}, {
+        lineStyle: { color: splitColor, width: 1 }
+      });
+    }
+
+    var isSignalChart = (domId === 'v10SignalOverlayChart');
+    var detectedIndexName = '나스닥100';
+    var detectedLastVal = null;
+
+    for (var si = 0; si < opt.series.length; si++) {
+      var sr = opt.series[si];
+      if (!sr) continue;
+      var nm = String(sr.name || '');
+
+      // 1) Main price series (series[0] on signal chart or any candlestick unless skipped)
+      if (si === 0 && !SKIP_CANDLE_TO_LINE[domId] && (sr.type === 'candlestick' || (isSignalChart && sr.type === 'line'))) {
+        var closes = Array.isArray(sr.data) ? sr.data.map(extractCloseValue) : [];
+        if (nm.indexOf('S&P') !== -1 || nm.indexOf('SPX') !== -1) detectedIndexName = 'S&P 500';
+        else if (nm.indexOf('나스닥') !== -1 || nm.indexOf('NDX') !== -1) detectedIndexName = '나스닥100';
+
+        var lastIdx = -1;
+        for (var ci = closes.length - 1; ci >= 0; ci--) {
+          if (closes[ci] != null && isFinite(closes[ci])) {
+            lastIdx = ci;
+            detectedLastVal = closes[ci];
+            break;
+          }
+        }
+
+        sr.type = 'line';
+        sr.name = detectedIndexName;
+        sr.data = closes;
+        sr.smooth = 0.22;
+        sr.showSymbol = false;
+        sr.z = 6;
+        sr.itemStyle = { color: mainColor };
+        sr.lineStyle = {
+          color: mainColor,
+          width: isMob ? 1.35 : 1.5,
+          cap: 'round',
+          join: 'round'
+        };
+        sr.areaStyle = {
+          color: {
+            type: 'linear',
+            x: 0, y: 0, x2: 0, y2: 1,
+            colorStops: [
+              { offset: 0, color: areaTop },
+              { offset: 1, color: areaBot }
+            ]
+          }
+        };
+        delete sr.barMaxWidth;
+        delete sr.barMinWidth;
+
+        // Highlight latest Nasdaq/S&P point + subtle dashed current-price line
+        if (lastIdx >= 0 && detectedLastVal != null) {
+          var fmtLast = Number(detectedLastVal).toLocaleString('ko-KR', { maximumFractionDigits: 0 });
+          sr.markPoint = {
+            symbol: 'circle',
+            symbolSize: 8,
+            silent: true,
+            z: 10,
+            itemStyle: {
+              color: mainColor,
+              borderColor: isLight ? '#ffffff' : '#0f172a',
+              borderWidth: 2
+            },
+            label: {
+              show: true,
+              position: 'top',
+              distance: 8,
+              formatter: detectedIndexName + ' ' + fmtLast,
+              backgroundColor: isLight ? '#0284c7' : '#38bdf8',
+              color: isLight ? '#ffffff' : '#082f49',
+              fontSize: 10.5,
+              fontWeight: 800,
+              padding: [3, 7],
+              borderRadius: 999
+            },
+            data: [{ coord: [lastIdx, detectedLastVal] }]
+          };
+          sr.markLine = Object.assign({}, sr.markLine || {}, {
+            silent: true,
+            symbol: ['none', 'none'],
+            lineStyle: { color: isLight ? 'rgba(2,132,199,0.28)' : 'rgba(56,189,248,0.32)', type: 'dashed', width: 1 },
+            label: { show: false },
+            data: [{ yAxis: detectedLastVal }]
+          });
+        }
+        continue;
+      }
+
+      // 2) Secondary lines: ultra-thin & calm so main index line stands out unmistakably
+      if (sr.type === 'line') {
+        sr.lineStyle = sr.lineStyle || {};
+        if (nm.indexOf('200일선') !== -1 || nm.indexOf('200MA') !== -1) {
+          sr.lineStyle.color = ma200Color;
+          sr.lineStyle.type = 'dashed';
+          sr.lineStyle.width = 1.0;
+          sr.itemStyle = Object.assign({}, sr.itemStyle || {}, { color: ma200Color });
+          sr.z = 2;
+        } else if (nm.indexOf('120일선') !== -1 || nm.indexOf('120MA') !== -1 || nm.indexOf('50일선') !== -1) {
+          sr.lineStyle.width = 0.9;
+          sr.lineStyle.opacity = 0.6;
+          sr.z = 2;
+        } else if (nm.indexOf('슈퍼트렌드') !== -1 || nm.indexOf('SuperTrend') !== -1) {
+          sr.lineStyle.width = 0.95;
+          sr.lineStyle.opacity = 0.68;
+          sr.z = 2;
+        } else if (sr.yAxisIndex === 1 || nm.indexOf('온도') !== -1 || nm.indexOf('공탐') !== -1 || nm.indexOf('5지표') !== -1 || nm.indexOf('낙폭') !== -1) {
+          sr.smooth = 0.25;
+          sr.lineStyle.width = 1.15;
+          sr.lineStyle.color = sr.lineStyle.color || (isLight ? '#2563eb' : '#60a5fa');
+          if (!sr.areaStyle && (nm.indexOf('온도') !== -1 || nm.indexOf('5지표') !== -1)) {
+            sr.areaStyle = { color: isLight ? 'rgba(37,99,235,0.10)' : 'rgba(56,189,248,0.12)' };
+          }
+          sr.z = 3;
+        } else {
+          var w = Number(sr.lineStyle.width || 1.4);
+          sr.lineStyle.width = Math.min(w, 1.35);
+        }
+      } else if (sr.type === 'scatter') {
+        if (typeof sr.symbolSize === 'number') {
+          sr.symbolSize = Math.min(sr.symbolSize, 5.5);
+        }
+      }
+    }
+
+    if (isSignalChart) {
+      ensureSignalLegendBar(dom, detectedIndexName, detectedLastVal);
+    }
+
+    return opt;
+  }
+
+  function wrapTossInstance(inst, dom) {
+    if (!inst || inst.__ibTossCleanWrapped) return;
+    inst.__ibTossCleanWrapped = true;
+    var proto = Object.getPrototypeOf(inst);
+    var nativeSetOption = (proto && typeof proto.setOption === 'function') ? proto.setOption : inst.setOption;
+    inst.setOption = function (opt, notMerge, lazyUpdate) {
+      try {
+        applyTossCleanLine(opt, dom);
+      } catch (_e) {}
+      return nativeSetOption.call(this, opt, notMerge, lazyUpdate);
+    };
+  }
+
+  function installTossChartHook() {
+    injectTossChartCss();
+    if (typeof window.echarts === 'undefined') return;
+    if (!window.echarts.__ibTossInitWrapped) {
+      window.echarts.__ibTossInitWrapped = true;
+      var prevInit = window.echarts.init;
+      window.echarts.init = function (dom) {
+        var inst = prevInit.apply(this, arguments);
+        wrapTossInstance(inst, dom);
+        return inst;
+      };
+    }
+
+    var nodes = document.querySelectorAll('[_echarts_instance_]');
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (!el) continue;
+      var inst = window.echarts.getInstanceByDom(el);
+      if (inst && !inst.__ibTossCleanWrapped) {
+        wrapTossInstance(inst, el);
+        try {
+          var curOpt = inst.getOption();
+          if (curOpt) inst.setOption(curOpt, true);
+        } catch (_e) {}
+      }
+    }
+  }
+
+  function bootToss() {
+    installTossChartHook();
+    setTimeout(installTossChartHook, 350);
+    setTimeout(installTossChartHook, 1100);
+    setTimeout(installTossChartHook, 2400);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootToss);
+  } else {
+    bootToss();
+  }
+  window.addEventListener('load', bootToss);
+})();
