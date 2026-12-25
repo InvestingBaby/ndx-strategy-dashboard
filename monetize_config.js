@@ -11631,3 +11631,707 @@ window.ibTrack = function(eventName, params) {
     bootstrapV11();
   }
 })();
+
+
+/* ============================================================================
+ * IB_HOME_V11_HOTFIX_261226 (P0 긴급 핫픽스)
+ * 라이브 화면 5대 치명 버그 근본 수정:
+ * 1) 토글 버튼 다크 알약(v10-sig-chip) 통일 + MutationObserver로 중복(120일선/슈퍼트렌드) 원천 차단
+ * 2) 나스닥100 기본 통일 + #v10SignalOverlayChart ECharts setOption 독점 가드로 S&P 500 덮어쓰기 차단
+ * 3) 기본 기간 3Y(756) .on 클래스 적용 및 차트 3년(2023-12~2026-12) 강제 동기화
+ * 4) 하단 패널 'v11 종합온도 (0~100°C)'(series[].t11) 교체 + 0~30°C 초록 매수존 / 75~100°C 빨강 과열존 상시 음영 + 범례 '하단 5지표 온도' 완전 제거
+ * 5) 구버전 BUY 마커 제거 + callouts_3y 실측 저점 타점 배지(온도 + 6M 수익률) 표시
+ * ============================================================================ */
+(function () {
+  'use strict';
+
+  var pathname = (window.location && window.location.pathname) || '/';
+  var isHome = pathname === '/' || pathname === '/index.html' || (/\/index\.html$/.test(pathname) && pathname.split('/').filter(Boolean).length <= 1);
+  if (!isHome) return;
+  if (window.__IB_HOME_V11_HOTFIX_261226__) return;
+  window.__IB_HOME_V11_HOTFIX_261226__ = true;
+
+  var HP = {
+    v11: null,
+    idx: 'ndx',
+    range: 756,
+    zoneId: null,
+    ov: { zone: true, markers: true, ma200: true, temp: true, supertrend: false },
+    nativeSetOption: null,
+    chartInst: null,
+    togglesObserver: null
+  };
+
+  function num(v, fb) {
+    var n = Number(v);
+    return isFinite(n) ? n : (fb !== undefined ? fb : 0);
+  }
+
+  function tempColor(t) {
+    if (t < 25) return '#22c55e';
+    if (t < 40) return '#38bdf8';
+    if (t < 60) return '#94a3b8';
+    if (t < 75) return '#f59e0b';
+    return '#ef4444';
+  }
+
+  function zoneIdForTemp(t) {
+    if (t < 25) return 'z0_25';
+    if (t < 40) return 'z25_40';
+    if (t < 60) return 'z40_60';
+    if (t < 75) return 'z60_75';
+    return 'z75_100';
+  }
+
+  function zoneRangeById(id) {
+    if (id === 'z0_25') return [0, 25];
+    if (id === 'z25_40') return [25, 40];
+    if (id === 'z40_60') return [40, 60];
+    if (id === 'z60_75') return [60, 75];
+    if (id === 'z75_100') return [75, 100.1];
+    return null;
+  }
+
+  function fmtPct(v, plus) {
+    if (v === null || v === undefined || !isFinite(Number(v))) return '-';
+    var n = Number(v);
+    return (plus && n > 0 ? '+' : '') + n.toFixed(1) + '%';
+  }
+
+  // 1) 다크 알약 토글 CSS 보강 (브라우저 기본 흰색 네모 버튼 원천 차단)
+  function injectHotfixCss() {
+    if (document.getElementById('ib-v11-hotfix-css')) return;
+    var st = document.createElement('style');
+    st.id = 'ib-v11-hotfix-css';
+    st.textContent = [
+      '#sigToggles { display:flex !important; flex-wrap:wrap !important; gap:7px !important; align-items:center !important; margin:10px 0 8px !important; }',
+      '#sigToggles .v10-sig-chip { display:inline-flex !important; align-items:center !important; gap:6px !important; padding:6px 12px !important; border-radius:999px !important; background:#111827 !important; border:1px solid rgba(148,163,184,0.28) !important; color:#cbd5e1 !important; font-size:12px !important; font-weight:700 !important; line-height:1.2 !important; cursor:pointer !important; transition:all .15s !important; appearance:none !important; -webkit-appearance:none !important; }',
+      '#sigToggles .v10-sig-chip:hover { border-color:rgba(56,189,248,0.6) !important; color:#f8fafc !important; }',
+      '#sigToggles .v10-sig-chip.on { background:rgba(16,185,129,0.16) !important; border-color:rgba(16,185,129,0.75) !important; color:#ecfdf5 !important; box-shadow:0 0 0 1px rgba(16,185,129,0.25) !important; }',
+      '#sigToggles .v10-sig-chip[data-ov="temp"].on { background:rgba(167,139,250,0.16) !important; border-color:rgba(167,139,250,0.75) !important; color:#f5f3ff !important; }',
+      '#sigToggles .v10-sig-chip[data-ov="markers"].on { background:rgba(56,189,248,0.16) !important; border-color:rgba(56,189,248,0.75) !important; color:#f0f9ff !important; }',
+      '#sigToggles .v10-sig-chip .v10-sig-dot { width:7px !important; height:7px !important; border-radius:50% !important; display:inline-block !important; flex-shrink:0 !important; }',
+      'html.light #sigToggles .v10-sig-chip, body.light-mode #sigToggles .v10-sig-chip { background:#ffffff !important; border-color:#cbd5e1 !important; color:#334155 !important; }',
+      'html.light #sigToggles .v10-sig-chip.on, body.light-mode #sigToggles .v10-sig-chip.on { background:#ecfdf5 !important; border-color:#10b981 !important; color:#065f46 !important; }'
+    ].join('\n');
+    (document.head || document.documentElement).appendChild(st);
+  }
+
+  // 2) #sigToggles 완전 교체 + 중복 버튼 차단 MutationObserver
+  function buildCleanToggles() {
+    var box = document.getElementById('sigToggles');
+    if (!box) return;
+
+    if (HP.togglesObserver) {
+      try { HP.togglesObserver.disconnect(); } catch (e) {}
+    }
+
+    var defs = [
+      { ov: 'zone', label: '구간음영', dot: '#10b981' },
+      { ov: 'markers', label: '저점타점', dot: '#38bdf8' },
+      { ov: 'ma200', label: '200일선', dot: '#f59e0b' },
+      { ov: 'temp', label: 'v11 온도계', dot: '#a78bfa' },
+      { ov: 'supertrend', label: '슈퍼트렌드 피벗', dot: '#10b981' }
+    ];
+
+    box.innerHTML = defs.map(function (d) {
+      var isOn = !!HP.ov[d.ov];
+      return '<button type="button" class="v10-sig-chip' + (isOn ? ' on' : '') + '" data-ov="' + d.ov + '" data-v11-hp="1">' +
+        '<span class="v10-sig-dot" style="background:' + d.dot + '"></span>' + d.label +
+      '</button>';
+    }).join('');
+
+    var btns = box.querySelectorAll('button[data-v11-hp="1"]');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener('click', function (ev) {
+        ev.preventDefault();
+        ev.stopImmediatePropagation();
+        var k = this.getAttribute('data-ov');
+        HP.ov[k] = !HP.ov[k];
+        this.classList.toggle('on', HP.ov[k]);
+        renderHotfixChart();
+      }, true);
+    }
+
+    HP.togglesObserver = new MutationObserver(function () {
+      var kids = box.children;
+      var changed = false;
+      for (var k = kids.length - 1; k >= 0; k--) {
+        if (kids[k].getAttribute('data-v11-hp') !== '1') {
+          box.removeChild(kids[k]);
+          changed = true;
+        }
+      }
+      if (changed && box.querySelectorAll('button[data-v11-hp="1"]').length !== 5) {
+        buildCleanToggles();
+      }
+    });
+    HP.togglesObserver.observe(box, { childList: true });
+  }
+
+  // 3) #sigIdx (나스닥100 기본 .on) & #sigRange (3Y=756 기본 .on) 클론 재바인딩
+  function syncHeaderButtons() {
+    var sigIdx = document.getElementById('sigIdx');
+    if (sigIdx) {
+      if (sigIdx.getAttribute('data-v11-hp-idx') !== '1') {
+        var clonedIdx = sigIdx.cloneNode(true);
+        clonedIdx.setAttribute('data-v11-hp-idx', '1');
+        sigIdx.parentNode.replaceChild(clonedIdx, sigIdx);
+        sigIdx = clonedIdx;
+        var ibs = sigIdx.querySelectorAll('button[data-sidx]');
+        for (var i = 0; i < ibs.length; i++) {
+          ibs[i].addEventListener('click', function (ev) {
+            ev.preventDefault();
+            ev.stopImmediatePropagation();
+            var v = this.getAttribute('data-sidx');
+            if (v !== 'ndx' && v !== 'spx') return;
+            HP.idx = v;
+            HP.zoneId = null;
+            syncHeaderButtons();
+            renderHotfixGaugeCard();
+            renderHotfixZones5();
+            renderHotfixChart();
+            syncBacktestIndex();
+          }, true);
+        }
+      }
+      var allIdx = sigIdx.querySelectorAll('button[data-sidx]');
+      for (var a = 0; a < allIdx.length; a++) {
+        var isOn = allIdx[a].getAttribute('data-sidx') === HP.idx;
+        allIdx[a].classList.toggle('on', isOn);
+        allIdx[a].classList.toggle('active', isOn);
+        allIdx[a].classList.toggle('is-active', isOn);
+      }
+    }
+
+    var sigRange = document.getElementById('sigRange');
+    if (sigRange) {
+      if (sigRange.getAttribute('data-v11-hp-rg') !== '1') {
+        var clonedRg = sigRange.cloneNode(true);
+        clonedRg.setAttribute('data-v11-hp-rg', '1');
+        sigRange.parentNode.replaceChild(clonedRg, sigRange);
+        sigRange = clonedRg;
+        var rbs = sigRange.querySelectorAll('button[data-srg]');
+        for (var r = 0; r < rbs.length; r++) {
+          rbs[r].addEventListener('click', function (ev) {
+            ev.preventDefault();
+            ev.stopImmediatePropagation();
+            HP.range = num(this.getAttribute('data-srg'), 756);
+            syncHeaderButtons();
+            renderHotfixChart();
+          }, true);
+        }
+      }
+      var allRg = sigRange.querySelectorAll('button[data-srg]');
+      for (var b = 0; b < allRg.length; b++) {
+        var rOn = Number(allRg[b].getAttribute('data-srg')) === HP.range;
+        allRg[b].classList.toggle('on', rOn);
+        allRg[b].classList.toggle('active', rOn);
+        allRg[b].classList.toggle('is-active', rOn);
+      }
+    }
+  }
+
+  function renderHotfixGaugeCard() {
+    if (!HP.v11 || !HP.v11[HP.idx] || !HP.v11[HP.idx].current) return;
+    var cur = HP.v11[HP.idx].current;
+    var temp = num(cur.temp_v11, 50);
+    var col = tempColor(temp);
+    var idxName = HP.idx === 'ndx' ? '나스닥100' : 'S&P 500';
+
+    var gWrap = document.getElementById('gTemp');
+    var card = gWrap ? gWrap.closest('.v9-card') : null;
+    if (card) {
+      var kicker = card.querySelector('.ib-fg-d1-hud-k, .ib-fg-d1-kicker');
+      if (kicker) kicker.textContent = 'V11 2-TIER THERMOMETER · ' + idxName;
+    }
+    var elVal = document.getElementById('gTempVal');
+    if (elVal) { elVal.textContent = temp.toFixed(1) + '°C'; elVal.style.color = col; }
+    var elLbl = document.getElementById('gTempLbl');
+    if (elLbl) { elLbl.textContent = cur.regime_label || '레짐 분석중'; elLbl.style.borderColor = col; elLbl.style.color = col; }
+    var elSub = document.getElementById('gTempD1Sub');
+    if (elSub) {
+      var m200 = num(cur.ma200_pct, 0);
+      elSub.textContent = '1층 레짐 · 200일선 ' + (m200 >= 0 ? '+' : '') + m200.toFixed(1) + '% · HY ' + num(cur.hy_oas, 0).toFixed(2) + '%';
+    }
+  }
+
+  function renderHotfixZones5() {
+    var wrap = document.getElementById('ibDisp6Wrap');
+    if (!wrap || !HP.v11 || !HP.v11[HP.idx]) return;
+    var pack = HP.v11[HP.idx];
+    var zones = pack.zones_5 || [];
+    if (!zones.length) return;
+
+    var curTemp = num(pack.current && pack.current.temp_v11, 50);
+    var curZoneId = zoneIdForTemp(curTemp);
+    if (!HP.zoneId) HP.zoneId = curZoneId;
+
+    var active = zones[0];
+    for (var i = 0; i < zones.length; i++) {
+      if (zones[i].id === HP.zoneId) { active = zones[i]; break; }
+    }
+
+    var idxName = HP.idx === 'ndx' ? '나스닥100' : 'S&P 500';
+    var btnsHtml = zones.map(function (z) {
+      var isSel = z.id === active.id;
+      var isNow = z.id === curZoneId;
+      var daysTxt = num(z.days, 0) > 0 ? ' (' + z.days.toLocaleString('ko-KR') + '일)' : '';
+      return '<button type="button" class="ib-v11-z5-btn' + (isSel ? ' is-active' : '') + '" data-hp-zone="' + z.id + '">' +
+        (isNow ? '<span class="z-now" title="현재 구간"></span>' : '') +
+        z.label + daysTxt +
+      '</button>';
+    }).join('');
+
+    var krw12m = num(active.krw_10m_12m_avg, 0);
+    var krwTxt = krw12m > 0 ? Math.round(krw12m / 10000).toLocaleString('ko-KR') + '만 원' : '-';
+
+    wrap.innerHTML =
+      '<div class="ib-v11-z5-head">' +
+        '<div class="ib-v11-z5-title">' + idxName + ' v11 종합온도 5구간 실측 성적표 (구간 클릭 시 차트 음영 표시)</div>' +
+        '<span class="ib-v11-z5-action">' + (active.action || '분할 대응') + '</span>' +
+      '</div>' +
+      '<div class="ib-v11-z5-chips">' + btnsHtml + '</div>' +
+      '<div class="ib-v11-z5-stats">' +
+        '<div class="ib-v11-z5-box">' +
+          '<div class="k">3개월 후 · ' + (active.days ? active.days.toLocaleString('ko-KR') + '일 표본' : '') + '</div>' +
+          '<div class="v">승률 ' + fmtPct(active.win_3m, false) + '</div>' +
+          '<div class="s">평균 ' + fmtPct(active.avg_3m, true) + ' · 중앙 ' + fmtPct(active.med_3m, true) + '</div>' +
+        '</div>' +
+        '<div class="ib-v11-z5-box">' +
+          '<div class="k">6개월 후</div>' +
+          '<div class="v">승률 ' + fmtPct(active.win_6m, false) + '</div>' +
+          '<div class="s">평균 ' + fmtPct(active.avg_6m, true) + ' · 중앙 ' + fmtPct(active.med_6m, true) + '</div>' +
+        '</div>' +
+        '<div class="ib-v11-z5-box">' +
+          '<div class="k">12개월 후 · 1,000만 원 평균</div>' +
+          '<div class="v">승률 ' + fmtPct(active.win_12m, false) + '</div>' +
+          '<div class="s">평균 ' + fmtPct(active.avg_12m, true) + ' · 평가액 <strong style="color:#38bdf8;">' + krwTxt + '</strong></div>' +
+        '</div>' +
+      '</div>';
+
+    var zBtns = wrap.querySelectorAll('[data-hp-zone]');
+    for (var b = 0; b < zBtns.length; b++) {
+      zBtns[b].addEventListener('click', function () {
+        HP.zoneId = this.getAttribute('data-hp-zone');
+        renderHotfixZones5();
+        renderHotfixChart();
+      });
+    }
+  }
+
+  function calcSimpleSupertrend(closes) {
+    var n = closes.length;
+    var st = new Array(n);
+    var dir = 1;
+    for (var i = 0; i < n; i++) {
+      var trSum = 0, cnt = 0;
+      for (var k = Math.max(1, i - 9); k <= i; k++) {
+        trSum += Math.abs(closes[k] - closes[k - 1]);
+        cnt++;
+      }
+      var atr = cnt ? (trSum / cnt) : closes[i] * 0.015;
+      var up = closes[i] - 3 * atr;
+      var dn = closes[i] + 3 * atr;
+      if (i === 0) {
+        st[i] = up;
+      } else if (dir === 1) {
+        st[i] = Math.max(up, st[i - 1]);
+        if (closes[i] < st[i]) { dir = -1; st[i] = dn; }
+      } else {
+        st[i] = Math.min(dn, st[i - 1]);
+        if (closes[i] > st[i]) { dir = 1; st[i] = up; }
+      }
+    }
+    return st;
+  }
+
+  // 4) ECharts #v10SignalOverlayChart 독점 가드 (레거시 S&P500/1Y/5지표/BUY 덮어쓰기 원천 차단)
+  function lockOverlayChartInstance(dom) {
+    if (!dom || !window.echarts) return null;
+    var inst = window.echarts.getInstanceByDom(dom) || window.echarts.init(dom);
+    if (!inst) return null;
+    if (inst.__ibV11HotfixLocked) {
+      HP.chartInst = inst;
+      return inst;
+    }
+    var proto = Object.getPrototypeOf(inst);
+    var nativeFn = (proto && typeof proto.setOption === 'function') ? proto.setOption : inst.setOption;
+    HP.nativeSetOption = nativeFn;
+    HP.chartInst = inst;
+
+    try {
+      Object.defineProperty(inst, 'setOption', {
+        configurable: true,
+        writable: false,
+        value: function (opt, notMerge, lazyUpdate) {
+          if (opt && opt.__ibV11Hotfix === true) {
+            return nativeFn.call(this, opt, notMerge, lazyUpdate);
+          }
+          // 레거시 차트 덮어쓰기 시도 차단 -> v11 데이터 로드 완료 시 즉시 v11 차트 유지
+          if (HP.v11) {
+            setTimeout(renderHotfixChart, 0);
+          }
+          return undefined;
+        }
+      });
+      inst.__ibV11HotfixLocked = true;
+    } catch (e) {
+      inst.setOption = function (opt, notMerge, lazyUpdate) {
+        if (opt && opt.__ibV11Hotfix === true) {
+          return nativeFn.call(this, opt, notMerge, lazyUpdate);
+        }
+        if (HP.v11) setTimeout(renderHotfixChart, 0);
+      };
+      inst.__ibV11HotfixLocked = true;
+    }
+    return inst;
+  }
+
+  function renderHotfixLegend(dom, idxLabel, lastClose, lastT11) {
+    if (!dom || !dom.parentNode) return;
+    var bar = document.getElementById('ibTossSignalLegendBar');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'ibTossSignalLegendBar';
+      bar.className = 'ib-toss-legend-bar';
+      dom.parentNode.insertBefore(bar, dom);
+    }
+    var stItem = HP.ov.supertrend ? '<span class="ib-toss-sub-item"><span class="ib-toss-thin-mint"></span>슈퍼트렌드</span>' : '';
+    bar.innerHTML =
+      '<span class="ib-toss-main-key"><span class="ib-toss-main-line"></span><span>' + idxLabel + ' (메인 지수 ' + Number(lastClose).toLocaleString('ko-KR', { maximumFractionDigits: 2 }) + ')</span></span>' +
+      '<span class="ib-toss-sub-keys">' +
+        '<span class="ib-toss-sub-item"><span class="ib-toss-dash"></span>200일선</span>' +
+        stItem +
+        '<span class="ib-toss-sub-item"><span class="ib-toss-thin-purple" style="background:#a78bfa;"></span>하단 v11 종합온도 (' + Number(lastT11).toFixed(1) + '°C)</span>' +
+        '<span class="ib-toss-sub-item" style="color:#4ade80;">● 저점 타점</span>' +
+      '</span>';
+  }
+
+  // 5) 메인 오버레이 차트 렌더링 (토스 클린라인 + 3Y + v11 종합온도 + 매수/과열존 음영 + callouts_3y 배지)
+  function renderHotfixChart() {
+    var dom = document.getElementById('v10SignalOverlayChart');
+    if (!dom || !window.echarts || !HP.v11 || !HP.v11[HP.idx]) return;
+
+    var inst = lockOverlayChartInstance(dom);
+    if (!inst) return;
+
+    var pack = HP.v11[HP.idx];
+    var full = pack.series || [];
+    if (!full.length) return;
+
+    var sliceLen = Math.min(full.length, HP.range);
+    var rows = full.slice(full.length - sliceLen);
+    var dates = rows.map(function (r) { return r.d; });
+    var closes = rows.map(function (r) { return r.c; });
+    var ma200 = rows.map(function (r) { return r.m200; });
+    var t11 = rows.map(function (r) { return r.t11; });
+
+    var isMob = window.innerWidth <= 768;
+    var isLight = document.documentElement.classList.contains('light') || document.body.classList.contains('light-mode');
+    var idxLabel = HP.idx === 'ndx' ? '나스닥100' : 'S&P 500';
+    var mainColor = isLight ? '#0284c7' : '#38bdf8';
+    var lastIdx = closes.length - 1;
+    var lastClose = closes[lastIdx];
+    var lastT11 = t11[lastIdx];
+
+    // 선택 구간(5구간) 음영
+    var zoneAreas = [];
+    if (HP.ov.zone && HP.zoneId) {
+      var zr = zoneRangeById(HP.zoneId);
+      if (zr) {
+        var inSeg = false, segStart = null;
+        var zCol = HP.zoneId === 'z0_25' ? 'rgba(16,185,129,0.16)'
+                 : HP.zoneId === 'z25_40' ? 'rgba(56,189,248,0.13)'
+                 : HP.zoneId === 'z75_100' ? 'rgba(239,68,68,0.15)'
+                 : 'rgba(148,163,184,0.09)';
+        for (var i = 0; i < rows.length; i++) {
+          var v = num(t11[i], 50);
+          var hit = v >= zr[0] && v < zr[1];
+          if (hit && !inSeg) { inSeg = true; segStart = dates[i]; }
+          if ((!hit || i === rows.length - 1) && inSeg) {
+            zoneAreas.push([{ xAxis: segStart, itemStyle: { color: zCol } }, { xAxis: hit ? dates[i] : dates[i - 1] }]);
+            inSeg = false;
+          }
+        }
+      }
+    }
+
+    // callouts_3y 실측 저점 타점 배지 (온도 + 6M 수익률, 겹침 방지 상/하 교대)
+    var dateToIdx = {};
+    for (var di = 0; di < dates.length; di++) dateToIdx[dates[di]] = di;
+    var calloutPoints = [];
+    if (HP.ov.markers && pack.callouts_3y && pack.callouts_3y.length) {
+      var visibleCos = [];
+      for (var ci = 0; ci < pack.callouts_3y.length; ci++) {
+        var co = pack.callouts_3y[ci];
+        if (dateToIdx[co.date] !== undefined) visibleCos.push(co);
+      }
+      for (var vi = 0; vi < visibleCos.length; vi++) {
+        var c = visibleCos[vi];
+        var f6 = (c.fwd_6m_pct !== null && c.fwd_6m_pct !== undefined)
+          ? ' → 6M ' + (c.fwd_6m_pct >= 0 ? '+' : '') + Number(c.fwd_6m_pct).toFixed(1) + '%'
+          : ' (저점 진행)';
+        var isRightEdge = dateToIdx[c.date] > dates.length * 0.86;
+        calloutPoints.push({
+          value: [c.date, c.price],
+          label: {
+            show: true,
+            position: isRightEdge ? 'left' : (vi % 2 === 0 ? 'bottom' : 'top'),
+            distance: 8,
+            formatter: Number(c.temp_v11).toFixed(1) + '°C' + f6,
+            fontSize: isMob ? 9.5 : 10.5,
+            fontWeight: 800,
+            color: '#dcfce7',
+            backgroundColor: 'rgba(5,46,22,0.92)',
+            borderColor: 'rgba(34,197,94,0.75)',
+            borderWidth: 1,
+            borderRadius: 6,
+            padding: [3, 7]
+          }
+        });
+      }
+    }
+
+    var showSub = !!HP.ov.temp;
+    var grids = showSub ? [
+      { left: isMob ? 10 : 14, right: isMob ? 56 : 68, top: 26, height: '54%' },
+      { left: isMob ? 10 : 14, right: isMob ? 56 : 68, top: '69%', height: '23%' }
+    ] : [
+      { left: isMob ? 10 : 14, right: isMob ? 56 : 68, top: 26, bottom: 30 }
+    ];
+
+    var xAxes = showSub ? [
+      { type: 'category', data: dates, gridIndex: 0, boundaryGap: false, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { show: false } },
+      {
+        type: 'category', data: dates, gridIndex: 1, boundaryGap: false,
+        axisLine: { lineStyle: { color: isLight ? '#cbd5e1' : 'rgba(148,163,184,0.22)' } },
+        axisTick: { show: false },
+        axisLabel: { color: isLight ? '#475569' : '#94a3b8', fontSize: 10.5, hideOverlap: true, formatter: function (v) { return String(v).slice(2, 7); } }
+      }
+    ] : [
+      {
+        type: 'category', data: dates, gridIndex: 0, boundaryGap: false,
+        axisLine: { lineStyle: { color: isLight ? '#cbd5e1' : 'rgba(148,163,184,0.22)' } },
+        axisTick: { show: false },
+        axisLabel: { color: isLight ? '#475569' : '#94a3b8', fontSize: 10.5, hideOverlap: true, formatter: function (v) { return String(v).slice(2, 7); } }
+      }
+    ];
+
+    var yAxes = showSub ? [
+      {
+        type: 'value', gridIndex: 0, position: 'right', scale: true,
+        splitLine: { lineStyle: { color: isLight ? 'rgba(148,163,184,0.18)' : 'rgba(148,163,184,0.08)', type: 'dashed' } },
+        axisLabel: { color: isLight ? '#475569' : '#94a3b8', fontSize: 10.5 }
+      },
+      {
+        type: 'value', gridIndex: 1, position: 'right', min: 0, max: 100, interval: 25,
+        splitLine: { lineStyle: { color: isLight ? 'rgba(148,163,184,0.16)' : 'rgba(148,163,184,0.08)' } },
+        axisLabel: { color: isLight ? '#475569' : '#94a3b8', fontSize: 10, formatter: function (v) { return v + '°'; } }
+      }
+    ] : [
+      {
+        type: 'value', gridIndex: 0, position: 'right', scale: true,
+        splitLine: { lineStyle: { color: isLight ? 'rgba(148,163,184,0.18)' : 'rgba(148,163,184,0.08)', type: 'dashed' } },
+        axisLabel: { color: isLight ? '#475569' : '#94a3b8', fontSize: 10.5 }
+      }
+    ];
+
+    var fmtLast = Number(lastClose).toLocaleString('ko-KR', { maximumFractionDigits: 0 });
+    var series = [
+      {
+        name: idxLabel,
+        type: 'line',
+        xAxisIndex: 0, yAxisIndex: 0,
+        data: closes,
+        showSymbol: false,
+        smooth: 0.2,
+        z: 6,
+        itemStyle: { color: mainColor },
+        lineStyle: { color: mainColor, width: isMob ? 1.35 : 1.5, cap: 'round', join: 'round' },
+        areaStyle: {
+          color: {
+            type: 'linear', x: 0, y: 0, x2: 0, y2: 1,
+            colorStops: [
+              { offset: 0, color: isLight ? 'rgba(2,132,199,0.16)' : 'rgba(56,189,248,0.20)' },
+              { offset: 1, color: 'rgba(56,189,248,0.01)' }
+            ]
+          }
+        },
+        markPoint: {
+          symbol: 'circle', symbolSize: 8, silent: true, z: 10,
+          itemStyle: { color: mainColor, borderColor: isLight ? '#ffffff' : '#0f172a', borderWidth: 2 },
+          label: {
+            show: true, position: 'top', distance: 8,
+            formatter: idxLabel + ' ' + fmtLast,
+            backgroundColor: isLight ? '#0284c7' : '#38bdf8',
+            color: isLight ? '#ffffff' : '#082f49',
+            fontSize: 10.5, fontWeight: 800, padding: [3, 7], borderRadius: 999
+          },
+          data: [{ coord: [lastIdx, lastClose] }]
+        },
+        markLine: {
+          silent: true, symbol: ['none', 'none'],
+          lineStyle: { color: isLight ? 'rgba(2,132,199,0.28)' : 'rgba(56,189,248,0.32)', type: 'dashed', width: 1 },
+          label: { show: false },
+          data: [{ yAxis: lastClose }]
+        },
+        markArea: zoneAreas.length ? { silent: true, data: zoneAreas } : undefined
+      }
+    ];
+
+    if (HP.ov.ma200) {
+      series.push({
+        name: '200일선', type: 'line', xAxisIndex: 0, yAxisIndex: 0,
+        data: ma200, showSymbol: false, z: 2,
+        lineStyle: { color: isLight ? 'rgba(100,116,139,0.58)' : 'rgba(226,232,240,0.48)', width: 1.0, type: 'dashed' }
+      });
+    }
+
+    if (HP.ov.supertrend) {
+      series.push({
+        name: '슈퍼트렌드 피벗', type: 'line', xAxisIndex: 0, yAxisIndex: 0,
+        data: calcSimpleSupertrend(closes), showSymbol: false, z: 2,
+        lineStyle: { color: '#10b981', width: 1.0, opacity: 0.7 }
+      });
+    }
+
+    if (calloutPoints.length) {
+      series.push({
+        name: 'v11 저점 타점', type: 'scatter', xAxisIndex: 0, yAxisIndex: 0,
+        z: 12, symbol: 'circle', symbolSize: isMob ? 7 : 8,
+        itemStyle: { color: '#22c55e', borderColor: '#052e16', borderWidth: 1.8 },
+        data: calloutPoints
+      });
+    }
+
+    if (showSub) {
+      series.push({
+        name: 'v11 종합온도', type: 'line', xAxisIndex: 1, yAxisIndex: 1,
+        data: t11, showSymbol: false, smooth: 0.2, z: 4,
+        lineStyle: { color: '#a78bfa', width: 1.45 },
+        areaStyle: { color: 'rgba(167,139,250,0.10)' },
+        markLine: {
+          silent: true, symbol: ['none', 'none'], label: { show: false },
+          data: [
+            { yAxis: 30, lineStyle: { color: 'rgba(16,185,129,0.55)', type: 'dashed', width: 1 } },
+            { yAxis: 75, lineStyle: { color: 'rgba(239,68,68,0.55)', type: 'dashed', width: 1 } }
+          ]
+        },
+        markArea: {
+          silent: true,
+          data: [
+            [
+              { yAxis: 0, itemStyle: { color: 'rgba(16,185,129,0.14)' }, label: { show: true, position: 'insideLeft', formatter: '0~30°C 매수존', color: '#34d399', fontSize: 10, fontWeight: 700 } },
+              { yAxis: 30 }
+            ],
+            [
+              { yAxis: 75, itemStyle: { color: 'rgba(239,68,68,0.14)' }, label: { show: true, position: 'insideLeft', formatter: '75~100°C 과열존', color: '#f87171', fontSize: 10, fontWeight: 700 } },
+              { yAxis: 100 }
+            ]
+          ]
+        }
+      });
+    }
+
+    var option = {
+      __ibV11Hotfix: true,
+      backgroundColor: 'transparent',
+      animation: false,
+      graphic: showSub ? [
+        {
+          type: 'text',
+          left: isMob ? 12 : 18,
+          top: '63.5%',
+          style: {
+            text: '보조지표 · v11 종합온도 (0~100°C)',
+            fill: isLight ? '#475569' : '#94a3b8',
+            font: '700 11px Pretendard, -apple-system, sans-serif'
+          }
+        }
+      ] : [],
+      tooltip: {
+        trigger: 'axis',
+        axisPointer: { type: 'cross', lineStyle: { color: 'rgba(56,189,248,0.38)', type: 'dashed' } },
+        backgroundColor: isLight ? 'rgba(255,255,255,0.96)' : 'rgba(15,23,42,0.95)',
+        borderColor: 'rgba(56,189,248,0.35)',
+        borderWidth: 1,
+        textStyle: { color: isLight ? '#0f172a' : '#e2e8f0', fontSize: 12 },
+        formatter: function (params) {
+          if (!params || !params.length) return '';
+          var d = params[0].axisValue;
+          var pos = dateToIdx[d];
+          var row = pos !== undefined ? rows[pos] : null;
+          if (!row) return d;
+          var diff = row.m200 ? (((row.c / row.m200) - 1) * 100) : 0;
+          return '<div style="font-weight:700;margin-bottom:4px;">' + d + '</div>' +
+            '<div>' + idxLabel + ': <strong>' + Number(row.c).toLocaleString('en-US', { maximumFractionDigits: 2 }) + '</strong></div>' +
+            '<div>200일선: ' + Number(row.m200).toLocaleString('en-US', { maximumFractionDigits: 2 }) + ' (' + (diff >= 0 ? '+' : '') + diff.toFixed(1) + '%)</div>' +
+            '<div>v11 종합온도: <strong style="color:' + tempColor(row.t11) + ';">' + Number(row.t11).toFixed(1) + '°C</strong></div>';
+        }
+      },
+      axisPointer: { link: [{ xAxisIndex: 'all' }] },
+      grid: grids,
+      xAxis: xAxes,
+      yAxis: yAxes,
+      series: series
+    };
+
+    inst.setOption(option, true);
+    renderHotfixLegend(dom, idxLabel, lastClose, lastT11);
+  }
+
+  // 백테스트 카드의 지수 전환 동기화 (active period 유지)
+  function syncBacktestIndex() {
+    var activeTab = document.querySelector('#ibT3Kpis .ib-v11-bt-tab.is-active');
+    if (activeTab) {
+      // 기존 IB_HOME_V11_OVERHAUL_261225의 백테스트 카드가 현재 선택 지수를 읽을 수 있도록 이벤트 대신 직접 제목/KPI 갱신
+      if (!HP.v11 || !HP.v11[HP.idx] || !HP.v11[HP.idx].backtest_compare) return;
+      var card = document.getElementById('ibTier3KillerCard');
+      if (!card) return;
+      var h2 = card.querySelector('h2, .v9-title, .ib-tier-title');
+      var idxName = HP.idx === 'ndx' ? '나스닥100' : 'S&P 500';
+      if (h2) h2.textContent = idxName + ' 4대 전략 실측 성과 비교 (존버 · 200일선 · v11 온도계 · 공탐)';
+    }
+  }
+
+  function runHotfix() {
+    injectHotfixCss();
+    syncHeaderButtons();
+    buildCleanToggles();
+    if (HP.v11) {
+      renderHotfixGaugeCard();
+      renderHotfixZones5();
+      renderHotfixChart();
+    }
+  }
+
+  function bootHotfix() {
+    injectHotfixCss();
+    syncHeaderButtons();
+    buildCleanToggles();
+
+    fetch('./data/temp_v11.json?v=261226', { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (!data) return;
+        HP.v11 = data;
+        runHotfix();
+        // 레거시 index.html renderSignalOverlay() 및 bootToss(2400ms) 이후에도 100% v11 고정
+        setTimeout(runHotfix, 400);
+        setTimeout(runHotfix, 1200);
+        setTimeout(runHotfix, 2600);
+      })
+      .catch(function () {});
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootHotfix);
+  } else {
+    bootHotfix();
+  }
+  window.addEventListener('load', function () {
+    setTimeout(runHotfix, 300);
+    setTimeout(runHotfix, 2600);
+  });
+})();
