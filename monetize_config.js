@@ -10138,3 +10138,148 @@ window.ibTrack = function(eventName, params) {
     } catch (_e) {}
   });
 })();
+
+
+// ================= IB_GAME_TAB_POLISH_261225 =================
+// 투자 게임 탭·전체 대시보드·드롭다운에서 버전 표기 및 AAA 문구 제거 + 16:9 썸네일 적용 + 1줄 요약 적용
+(function () {
+  'use strict';
+  if (window.__IB_GAME_TAB_POLISH_261225) return;
+  window.__IB_GAME_TAB_POLISH_261225 = true;
+
+  var GAME_META = {
+    'wall-st-chess': {
+      thumb: './assets/thumb_wall_st_chess.png',
+      badge: '🔥 대표작 · 오토배틀러',
+      hot: true,
+      title: '월가 체스 (WALL ST. CHESS)',
+      desc: '빅테크를 진화시켜 금융위기 보스를 깨는 미국주식 오토배틀러',
+      cta: '▶ 월가 체스 바로 플레이 →'
+    },
+    'wall-st-dungeon': {
+      thumb: './assets/thumb_wall_st_dungeon.png',
+      badge: '🔥 신작 · 로그라이크 RPG',
+      hot: true,
+      title: '월가 던전 (WALL ST. DUNGEON)',
+      desc: '포트폴리오 덱빌딩·유물로 하락장을 돌파하는 투자 RPG',
+      cta: '▶ 월가 던전 바로 플레이 →'
+    },
+    'nasdaq-game': {
+      thumb: './assets/thumb_nasdaq_game.png',
+      badge: '미니게임 · 적중률',
+      hot: false,
+      title: '나스닥 예측 게임 & 멘탈 진단',
+      desc: '나스닥 방향 예측 투표와 60초 투자 멘탈 진단 미니게임',
+      cta: '▶ 미니게임 바로 시작 →'
+    }
+  };
+
+  function getGameKey(href) {
+    var h = String(href || '').toLowerCase();
+    if (h.indexOf('wall-st-chess') !== -1) return 'wall-st-chess';
+    if (h.indexOf('wall-st-dungeon') !== -1) return 'wall-st-dungeon';
+    if (h.indexOf('nasdaq-game') !== -1) return 'nasdaq-game';
+    return null;
+  }
+
+  function injectGamePolishCss() {
+    if (document.getElementById('IB_GAME_TAB_POLISH_CSS_261225')) return;
+    var st = document.createElement('style');
+    st.id = 'IB_GAME_TAB_POLISH_CSS_261225';
+    st.textContent = [
+      '#tab-hub-game .ib-game-card { padding: 0 !important; overflow: hidden !important; gap: 0 !important; }',
+      '#tab-hub-game .ib-game-thumb-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #0b121c; border-bottom: 1px solid rgba(75, 181, 168, 0.24); }',
+      '#tab-hub-game .ib-game-thumb-img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s ease; }',
+      '#tab-hub-game .ib-game-card:hover .ib-game-thumb-img { transform: scale(1.03); }',
+      '#tab-hub-game .ib-game-thumb-badge { position: absolute; top: 10px; left: 10px; z-index: 2; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800; background: rgba(11, 18, 28, 0.84); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border: 1px solid rgba(75, 181, 168, 0.45); color: #6ee7d8; }',
+      '#tab-hub-game .ib-game-thumb-badge.is-hot { border-color: rgba(232, 184, 109, 0.62); color: #f6d08a; }',
+      '#tab-hub-game .ib-game-card-body { padding: 14px 16px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; flex: 1; }',
+      '#tab-hub-game .ib-game-card .v103-tool-title { font-size: 17px !important; line-height: 1.3 !important; margin: 0 0 5px !important; }',
+      '#tab-hub-game .ib-game-card .v103-tool-desc { font-size: 13px !important; line-height: 1.4 !important; margin: 0 !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }',
+      'html.light #tab-hub-game .ib-game-thumb-wrap { border-bottom-color: rgba(30, 138, 125, 0.22); }',
+      '@media (max-width: 600px) { #tab-hub-game .ib-game-card-body { padding: 13px 14px 15px; } #tab-hub-game .ib-game-card .v103-tool-title { font-size: 16px !important; } }'
+    ].join('\n');
+    (document.head || document.documentElement).appendChild(st);
+  }
+
+  function polishGameTab() {
+    var pane = document.getElementById('tab-hub-game');
+    if (pane) {
+      var sub = pane.querySelector('.v103-hub-sub');
+      if (sub) {
+        sub.textContent = '설치·결제 없이 브라우저에서 바로 즐기는 미국주식 투자 게임 3종입니다.';
+      }
+      var cards = pane.querySelectorAll('a.ib-game-card');
+      for (var i = 0; i < cards.length; i++) {
+        var card = cards[i];
+        var key = getGameKey(card.getAttribute('href'));
+        if (!key || !GAME_META[key]) continue;
+        if (card.getAttribute('data-ib-game-thumb-v1') === '1') continue;
+        card.setAttribute('data-ib-game-thumb-v1', '1');
+        var m = GAME_META[key];
+        card.innerHTML =
+          '<div class="ib-game-thumb-wrap">' +
+            '<img class="ib-game-thumb-img" src="' + m.thumb + '" alt="' + m.title + '" loading="lazy" decoding="async" />' +
+            '<span class="ib-game-thumb-badge' + (m.hot ? ' is-hot' : '') + '">' + m.badge + '</span>' +
+          '</div>' +
+          '<div class="ib-game-card-body">' +
+            '<div>' +
+              '<h3 class="v103-tool-title">' + m.title + '</h3>' +
+              '<p class="v103-tool-desc" title="' + m.desc + '">' + m.desc + '</p>' +
+            '</div>' +
+            '<div class="ib-game-cta">' + m.cta + '</div>' +
+          '</div>';
+      }
+    }
+
+    // 전체 시뮬레이터 대시보드(#tab-hub-budget) 내 게임 카드도 버전/AAA 제거 + 1줄 요약 통일
+    var budgetCards = document.querySelectorAll('#tab-hub-budget a.v103-tool-card');
+    for (var j = 0; j < budgetCards.length; j++) {
+      var bc = budgetCards[j];
+      var bKey = getGameKey(bc.getAttribute('href'));
+      if (!bKey || !GAME_META[bKey]) continue;
+      var bm = GAME_META[bKey];
+      var bTag = bc.querySelector('.v103-tool-tag');
+      var bTitle = bc.querySelector('.v103-tool-title');
+      var bDesc = bc.querySelector('.v103-tool-desc');
+      if (bTag) bTag.textContent = bm.badge;
+      if (bTitle) bTitle.textContent = bm.title;
+      if (bDesc) bDesc.textContent = bm.desc;
+    }
+
+    // 상단 드롭다운 메뉴(.v9-dd-menu)에서도 v19 / v5.0 / AAA 제거
+    var ddLinks = document.querySelectorAll('.v9-dd-menu a[href*="wall-st-"]');
+    for (var k = 0; k < ddLinks.length; k++) {
+      var sp = ddLinks[k].querySelector('span');
+      if (!sp) continue;
+      var txt = sp.textContent || '';
+      if (/\bv\d+(?:\.\d+)*\b|AAA/i.test(txt)) {
+        sp.textContent = txt.replace(/\s*\bv\d+(?:\.\d+)*\b/gi, '').replace(/\s*\bAAA\b/gi, '').replace(/\s{2,}/g, ' ').trim();
+      }
+    }
+  }
+
+  function runGamePolish() {
+    try {
+      injectGamePolishCss();
+      polishGameTab();
+    } catch (_e) {}
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', runGamePolish);
+  } else {
+    runGamePolish();
+  }
+  window.addEventListener('load', function () {
+    runGamePolish();
+    setTimeout(runGamePolish, 250);
+    setTimeout(runGamePolish, 800);
+    setTimeout(runGamePolish, 1600);
+  });
+  document.addEventListener('click', function (e) {
+    if (e.target && e.target.closest && e.target.closest('[data-v9tab="tab-hub-game"]')) {
+      setTimeout(runGamePolish, 30);
+    }
+  });
+})();
