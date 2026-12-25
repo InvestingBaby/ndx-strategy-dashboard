@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>월가 머지 v0.7 | 주식 종목 합치기 게임 - 재테크베이비</title><link rel="canonical" href="https://investingbaby.com/wall-st-merge/">
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>월가 머지 v0.7.1 | 주식 종목 합치기 게임 - 재테크베이비</title><link rel="canonical" href="https://investingbaby.com/wall-st-merge/">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;background:#050912;color:#e5e7eb;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;overflow:hidden;touch-action:none;user-select:none}
 #app{height:100dvh;max-width:520px;margin:0 auto;display:flex;flex-direction:column}
@@ -482,7 +482,7 @@ function drop(){
 var LAD=[0,2,4,7,9,12,14,16,19,21,24];
 function ding(n){ var a=audio(); if(!a||a.muted)return; try{var c=a.ctx,t=c.currentTime,o=c.createOscillator(),gn=c.createGain(); o.type='triangle'; o.frequency.value=392*Math.pow(2,LAD[Math.min(n,10)]/12); gn.gain.setValueAtTime(0.0001,t); gn.gain.linearRampToValueAtTime(0.12,t+0.01); gn.gain.exponentialRampToValueAtTime(0.0001,t+0.22); o.connect(gn); gn.connect(a.out); o.start(t); o.stop(t+0.25);}catch(e){} }
 function mark(t,k){ try{IPDEX.mark(t,k);}catch(e){} }
-function goal(){ var m=+(localStorage.wsm_maxT||0); var t=Math.min(N-1,m+1); var e=document.getElementById('gl'); e.textContent=m>=N-1?'엔비디아'+(localStorage.wsm_fast?' '+localStorage.wsm_fast+'번':''):R[t].name; document.getElementById('goal').style.borderLeft='3px solid '+R[t].col; }
+function goal(){ var m=+(localStorage.wsm_maxT||0); var t=Math.min(N-1,m+1); var e=document.getElementById('gl'); e.textContent=m>=N-1?(localStorage.wsm_fast?'기록 '+localStorage.wsm_fast+'번':'엔비디아'):R[t].name; document.getElementById('goal').style.borderLeft='3px solid '+R[t].col; }
 function merge(a,c){
   var t=a.t+1,x=(a.x+c.x)/2,y=(a.y+c.y)/2; a.dead=c.dead=true;
   S.ct=1.0; S.combo++; var mult=Math.min(5,S.combo); ding(S.combo-1);
