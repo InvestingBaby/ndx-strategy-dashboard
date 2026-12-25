@@ -95,7 +95,7 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>월가 체스 v24.04 | S&P 500 종목으로 하는 오토배틀러 - 재테크베이비</title>
+<title>월가 체스 v24.05 | S&P 500 종목으로 하는 오토배틀러 - 재테크베이비</title>
 <meta name="description" content="S&P 500 기업으로 팀을 꾸려 9번의 시장 위기를 돌파하는 무료 웹 오토배틀러. 투자, 현금 비중, 분산과 쏠림을 게임으로 익혀요.">
 <link rel="canonical" href="https://investingbaby.com/wall-st-chess/">
 <meta property="og:type" content="website"><meta property="og:title" content="월가 체스 | S&P 500 오토배틀러"><meta property="og:description" content="9번의 시장 위기를 버텨 보세요. 설치 없이 바로 시작해요.">
@@ -5976,11 +5976,11 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
   /* === 4. 20 CORE S&P 500 UNITS (v5.0 Compressed Pool for Faster 2-Star!) === */
   const UNITS = [
     // === 1코스트 (7기 — 초반 모든 시너지·직군의 탄탄한 기둥 + 장기투자 복리 +9.1%/R) ===
-    { id:'KO',    name:'코카콜라',       cost:1, traits:['배당','소비'], cls:'tank',    hp:560, atk:38, spd:0.86, rng:1, color:'#dc2626', skill:{ name:'탄산 리프레시',       type:'heal_self',   desc:'체력 28% 회복 + 주변 적 1.6배 탄산 충격파' } },
-    { id:'WMT',   name:'월마트',         cost:1, traits:['소비','배당'],   cls:'warrior', hp:550, atk:44, spd:0.96, rng:1, color:'#0284c7', skill:{ name:'초저가 물량공세',     type:'quake',       desc:'주변 적 1.9배 광역 가격 붕괴 충격파' } },
+    { id:'KO',    name:'코카콜라',       cost:1, traits:['배당','소비'], cls:'tank',    hp:560, atk:38, spd:0.86, rng:1, color:'#dc2626', skill:{ name:'탄산 리프레시',       type:'heal_self',   desc:'체력 28% 회복 + 가까운 적에게 탄산 충격파' } },
+    { id:'WMT',   name:'월마트',         cost:1, traits:['소비','배당'],   cls:'warrior', hp:550, atk:44, spd:0.96, rng:1, color:'#0284c7', skill:{ name:'초저가 물량공세',     type:'quake',       desc:'가까운 적 3명에게 가격 붕괴 충격파' } },
     { id:'WDC',   name:'웨스턴디지털',   cost:1, traits:['메모리','배당'], cls:'tank',    hp:610, atk:36, spd:0.82, rng:1, color:'#6d28d9', skill:{ name:'백업 방벽',           type:'shield_team', desc:'아군 전체에 +15 보호막' } },
     { id:'CSCO',  name:'시스코',         cost:1, traits:['테크','보안'], cls:'archer',  hp:430, atk:47, spd:1.04, rng:3, color:'#0891b2', skill:{ name:'네트워크 패킷',       type:'chain',       desc:'적 2명에게 연쇄 전파 공격(1.8배)' } },
-    { id:'INTC',  name:'인텔',           cost:1, traits:['칩','테크'], cls:'mage', hp:450, atk:48, spd:0.98, rng:3, color:'#0369a1', skill:{ name:'파운드리 과전압',     type:'beam',        desc:'전방 직선 과전압 레이저(1.9배 광역 피해)' } },
+    { id:'INTC',  name:'인텔',           cost:1, traits:['칩','테크'], cls:'mage', hp:450, atk:48, spd:0.98, rng:3, color:'#0369a1', skill:{ name:'파운드리 과전압',     type:'beam',        desc:'적 3명에게 과전압 레이저' } },
     { id:'PANW',  name:'팔로알토',       cost:1, traits:['보안','테크'], cls:'warrior', hp:540, atk:43, spd:0.94, rng:1, color:'#ea580c', skill:{ name:'방화벽 강타',         type:'shield_self', desc:'본인 보호막(+26) + 전방 1.8배 강타' } },
     { id:'MRNA',  name:'모더나',         cost:1, traits:['헬스','소비'], cls:'mage',    hp:470, atk:42, spd:0.95, rng:3, color:'#e11d48', skill:{ name:'mRNA 처방',           type:'heal_ally',   desc:'체력이 가장 낮은 아군 2명 회복 + 보호막' } },
 
@@ -5988,19 +5988,19 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
     { id:'MSTR',  name:'스트래티지',     cost:2, traits:['코인','테크'], cls:'tank',    hp:790, atk:46, spd:0.85, rng:1, color:'#f97316', skill:{ name:'비트코인 금고',       type:'shield_self', desc:'본인 큰 보호막 + 전방 강타' } },
     { id:'COST',  name:'코스트코',       cost:2, traits:['소비','배당'],   cls:'warrior', hp:700, atk:58, spd:1.02, rng:1, color:'#be123c', skill:{ name:'회원권 리필',         type:'shield_self', desc:'본인 대형 보호막(+34) + 전방 2.2배 강타' } },
     { id:'MU',    name:'마이크론',       cost:2, traits:['칩','메모리'], cls:'archer', hp:520, atk:72, spd:1.14, rng:3, color:'#4f46e5', skill:{ name:'HBM 고속 연사',      type:'multishot',   desc:'적들에게 4발 연속 고속 메모리탄 발사' } },
-    { id:'STX',   name:'씨게이트',       cost:2, traits:['메모리','배당'], cls:'tank',    hp:900, atk:62, spd:0.86, rng:1, color:'#16a34a', skill:{ name:'하드디스크 낙하',     type:'meteor',      desc:'적 앞줄에 거대한 디스크 낙하(2.3배 광역)' } },
+    { id:'STX',   name:'씨게이트',       cost:2, traits:['메모리','배당'], cls:'tank',    hp:900, atk:62, spd:0.86, rng:1, color:'#16a34a', skill:{ name:'하드디스크 낙하',     type:'meteor',      desc:'가까운 적 3명에게 거대한 디스크 낙하' } },
     { id:'CRWD',  name:'크라우드스트라이크',cost:2, traits:['보안','AI'], cls:'assassin',hp:560, atk:74, spd:1.18, rng:1, color:'#dc2626', skill:{ name:'팰컨 급습',           type:'xslash',      desc:'적 맨 뒤로 파고들어 십자 베기' } },
     { id:'MRVL',  name:'마벨',           cost:2, traits:['칩','AI'],     cls:'mage',    hp:580, atk:64, spd:1.04, rng:3, color:'#0891b2', skill:{ name:'광신호 폭풍',         type:'nova',        desc:'전장에 빛 신호탄 4발' } },
     { id:'SCHD',  name:'배당 ETF',       cost:2, traits:['ETF','배당'],    cls:'tank',    hp:770, atk:47, spd:0.88, rng:1, color:'#b8860b', skill:{ name:'분기 배당 방벽',      type:'shield_team', desc:'아군 전체 +20 보호막' } },
-    { id:'LRCX',  name:'램리서치',       cost:2, traits:['칩','메모리'],   cls:'warrior', hp:760, atk:60, spd:0.98, rng:1, color:'#0d9488', skill:{ name:'플라즈마 식각',       type:'quake',       desc:'주변 적 모두 깎아내기 2.1배' } },
+    { id:'LRCX',  name:'램리서치',       cost:2, traits:['칩','메모리'],   cls:'warrior', hp:760, atk:60, spd:0.98, rng:1, color:'#0d9488', skill:{ name:'플라즈마 식각',       type:'quake',       desc:'가까운 적 3명을 깎아내기' } },
 
     // === 3코스트 (6기 — 중반 주력 캐리 & 시너지 핵심) ===
     { id:'JPM',   name:'JP모건',         cost:3, traits:['배당','보안'],   cls:'tank',    hp:920, atk:68, spd:0.92, rng:1, color:'#1e3a8a', skill:{ name:'월가 금고 봉쇄',      type:'shield_team', desc:'아군 전체 +26 보호막 + 전방 충격파' } },
     { id:'APP',   name:'앱러빈',         cost:3, traits:['AI','소비'],   cls:'archer',  hp:620, atk:82, spd:1.16, rng:3, color:'#db2777', skill:{ name:'광고 명중',           type:'gold_hit',    desc:'적 2.2배 강타 + 즉시 +1G' } },
-    { id:'AMD',   name:'AMD',            cost:3, traits:['칩','테크'], cls:'warrior',  hp:930, atk:86,spd:1.04, rng:1, color:'#dc2626', skill:{ name:'오버클럭 강타', type:'quake', desc:'주변 적 모두에게 2.1배 피해 + 1.3초 기절' } },
+    { id:'AMD',   name:'AMD',            cost:3, traits:['칩','테크'], cls:'warrior',  hp:930, atk:86,spd:1.04, rng:1, color:'#dc2626', skill:{ name:'오버클럭 강타', type:'quake', desc:'가까운 적 3명에게 큰 피해 + 1.3초 기절' } },
     { id:'META',  name:'메타',           cost:3, traits:['AI','테크'],   cls:'mage',    hp:640, atk:90, spd:1.16, rng:3, color:'#2563eb', skill:{ name:'알고리즘 폭주',       type:'buff_team',   desc:'아군 공속 급상승 + 적 2명 2.0배 타격' } },
     { id:'AMAT',  name:'어플라이드',     cost:3, traits:['칩','배당'],   cls:'tank',    hp:1000,atk:72, spd:0.92, rng:1, color:'#2563eb', skill:{ name:'증착 보호막',         type:'cover',       desc:'본인과 뒷줄 동료 보호막 + 대상 2.0배 강타' } },
-    { id:'LLY',   name:'일라이릴리',     cost:3, traits:['헬스','소비'], cls:'mage',  hp:660, atk:84, spd:1.10, rng:3, color:'#db2777', skill:{ name:'신약 시너지 파동',    type:'heal_ally',   desc:'아군 2명 대량 치유 + 적 전열 2.1배 광역 타격' } },
+    { id:'LLY',   name:'일라이릴리',     cost:3, traits:['헬스','소비'], cls:'mage',  hp:660, atk:84, spd:1.10, rng:3, color:'#db2777', skill:{ name:'신약 시너지 파동',    type:'heal_ally',   desc:'아군 2명 대량 치유 + 적 1명 타격' } },
     { id:'NFLX',  name:'넷플릭스',       cost:3, traits:['소비','테크'], cls:'assassin',hp:680, atk:92, spd:1.24, rng:1, color:'#b91c1c', skill:{ name:'정주행 베기',       type:'xslash',      desc:'맨 뒤 적에게 뛰어들어 크게 베기' } },
     { id:'QQQ',   name:'나스닥100 ETF',  cost:3, traits:['ETF','테크'],      cls:'archer',  hp:610, atk:88, spd:1.17, rng:3, color:'#0d9488', skill:{ name:'나스닥 일제사격',     type:'multishot',   desc:'가까운 적 3명에게 화살 4발' } },
     { id:'SNDK',  name:'샌디스크',       cost:3, traits:['메모리','칩'],   cls:'mage',    hp:650, atk:84, spd:1.10, rng:3, color:'#b91c1c', skill:{ name:'낸드 폭풍',           type:'nova',        desc:'전장에 메모리 카드 폭풍 4발' } },
@@ -6010,7 +6010,7 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
     { id:'GOOGL', name:'알파벳',         cost:4, traits:['테크','AI'], cls:'archer',    hp:730, atk:110,spd:1.22, rng:3, color:'#16a34a', skill:{ name:'제미나이 위성 처형',  type:'execute',     desc:'저체력 적 2기 위성 락온 처형 + 처치 시 마나 50% 리셋!' } },
     { id:'AMZN',  name:'아마존',         cost:4, traits:['테크','소비'],   cls:'mage',  hp:740, atk:106,spd:1.16, rng:3, color:'#d97706', skill:{ name:'프라임 메테오 3연 낙하',type:'meteor',     desc:'황금 프라임 메테오 3연 낙하 + 지면 균열 대충격파!' } },
     { id:'PLTR',  name:'팔란티어',       cost:4, traits:['AI','보안'], cls:'mage',    hp:730, atk:112,spd:1.18, rng:3, color:'#0e9fb3', skill:{ name:'전장 해석',         type:'execute',     desc:'가장 약한 적 둘을 찾아 저격' } },
-    { id:'AVGO',  name:'브로드컴',       cost:4, traits:['칩','배당'],cls:'mage',   hp:720, atk:116,spd:1.18, rng:3, color:'#b91c1c', skill:{ name:'ASIC 관통 레이저',    type:'beam',        desc:'직선 초대형 관통 빔 2.6배 광역 타격!' } },
+    { id:'AVGO',  name:'브로드컴',       cost:4, traits:['칩','배당'],cls:'mage',   hp:720, atk:116,spd:1.18, rng:3, color:'#b91c1c', skill:{ name:'ASIC 관통 레이저',    type:'beam',        desc:'체력이 가장 많은 적과 주변 2명을 관통' } },
     { id:'TSLA',  name:'테슬라',         cost:4, traits:['소비','AI'], cls:'assassin',hp:850, atk:136,spd:1.34, rng:1, color:'#dc2626', skill:{ name:'사이버 X-슬래시',type:'xslash',     desc:'적 맨 뒤로 도약 + 초대형 붉은 X자 참격 잔광!' } },
     { id:'ANT',   name:'앤트로픽',       cost:4, traits:['AI','테크'],   cls:'mage',    hp:730, atk:108,spd:1.16, rng:3, color:'#c2683f', skill:{ name:'긴 생각 끝의 한 수',  type:'buff_team',   desc:'아군 공속 급상승 + 적 2명 2.0배 타격' } },
     { id:'IBIT', lock:3, name:'비트코인 ETF', cost:4, traits:['ETF','코인'],      cls:'warrior', hp:980, atk:138,spd:1.16, rng:1, color:'#f97316', skill:{ name:'반감기 랠리',        type:'xslash',      desc:'한 명을 크게 베요. 변동성이 커서 위력이 0.6배에서 2.2배까지 매번 달라요' } },
@@ -6020,8 +6020,8 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
     { id:'AAPL',  name:'애플',           cost:5, traits:['테크','소비'],   cls:'tank',  hp:1560, atk:112,spd:0.98, rng:1, color:'#334155', skill:{ name:'티타늄 돔', type:'shield_team', desc:'아군 모두에게 체력 20% 보호막 + 5초 동안 공격속도 +60%' } },
     { id:'NVDA',  name:'엔비디아',       cost:5, traits:['칩','AI'], cls:'archer',    hp:980, atk:142,spd:1.18, rng:3, color:'#65a30d', skill:{ name:'CUDA 하이퍼 메가빔',  type:'beam',        desc:'체력이 가장 많은 적과 주변 2명을 관통하고 1.2초 기절' } },
     { id:'MSFT',  name:'마이크로소프트', cost:5, traits:['테크','AI'], cls:'mage',    hp:940, atk:138,spd:1.26, rng:3, color:'#0284c7', skill:{ name:'애저 오메가 궤도폭격',type:'mana_shield', desc:'아군 전원 보호막 + 체력 많은 적 3명에게 강한 폭격' } },
-    { id:'BRK.B', name:'버크셔해서웨이', cost:5, traits:['배당','소비'],cls:'tank',hp:1700,atk:136,spd:0.98, rng:1, color:'#92400e', skill:{ name:'오마하 황금 복리 대지진',type:'omaha_wall',desc:'전장 전체 황금 대지진 + 적 1.5초 기절 + 보유 골드 비례 고정피해!' } },
-    { id:'SPCX',  name:'스페이스X',      cost:5, traits:['테크','AI'],   cls:'warrior', hp:1240,atk:158,spd:1.10, rng:1, color:'#475569', skill:{ name:'로켓 착륙',           type:'meteor',      desc:'적 한가운데 로켓을 착륙시켜 큰 광역 피해' } },
+    { id:'BRK.B', name:'버크셔해서웨이', cost:5, traits:['배당','소비'],cls:'tank',hp:1700,atk:136,spd:0.98, rng:1, color:'#92400e', skill:{ name:'오마하 황금 복리 대지진',type:'omaha_wall',desc:'가까운 적 3명에게 황금 대지진 + 적 1.5초 기절 + 보유 골드 비례 고정피해!' } },
+    { id:'SPCX',  name:'스페이스X',      cost:5, traits:['테크','AI'],   cls:'warrior', hp:1240,atk:158,spd:1.10, rng:1, color:'#475569', skill:{ name:'로켓 착륙',           type:'meteor',      desc:'적 3명 위에 로켓을 착륙시켜 큰 피해' } },
   ];
   const UNIT_MAP = Object.fromEntries(UNITS.map(u => [u.id, u]));
 
@@ -6933,12 +6933,13 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
   function getEffectiveCost(unitId){ let base = UNIT_MAP[unitId].cost; if(base===5&&state&&!state.hqHalf&&est23('hq')>=3) base=3; return (state && state.fedCutRounds > 0) ? Math.max(1, base - 1) : base; }
   function countBoardUnits(){ let n=0; for(let r=0;r<3;r++) for(let c=0;c<7;c++) if(state.board[r][c]) n++; return n; }
   function getCostOdds(lvl){ return BALANCE.ODDS[Math.max(3,Math.min(9,lvl))]; }
+  const own3=id=>{ const f=u=>u&&u.id===id&&u.star>=3; return state.bench.some(f)||state.board.some(r=>r.some(f)); }, av24=id=>(state.pool[id]||0)>0&&!own3(id);
   function weightedPick(arr){ let tot=0; const own={}; getAllOwned().forEach(x=>{ if(x.u.star<3) own[x.u.id]=(own[x.u.id]||0)+(x.u.star===2?3:1); }); const wt=u=>state.pool[u.id]*(1+BALANCE.OWN*Math.min(3,own[u.id]||0)*BALANCE.OWNK); /* 모으는 종목은 장수만큼 더 자주 */ arr.forEach(u=>tot+=wt(u)); let r=rng()*tot; for(const u of arr){ r-=wt(u); if(r<=0) return u; } return arr[arr.length-1]; }
   function synHelp22(odds){
     const syn=getActiveSynergies(); if(syn.some(x=>x.tier>0)) return;
     const own=new Set(getAllOwned().map(x=>x.u.id)), two=syn.filter(x=>x.tiers[0]===2).map(x=>x.name), cnt={};
     own.forEach(id=>UNIT_MAP[id].traits.forEach(t=>cnt[t]=(cnt[t]||0)+1));
-    const ok=u=>!own.has(u.id)&&(state.pool[u.id]||0)>0&&u.cost<=3&&odds[u.cost-1]>0, need=t=>syn.find(x=>x.name===t).tiers[0]-(cnt[t]||0);
+    const ok=u=>!own.has(u.id)&&av24(u.id)&&u.cost<=3&&odds[u.cost-1]>0, need=t=>syn.find(x=>x.name===t).tiers[0]-(cnt[t]||0);
     const near=UNITS.filter(u=>ok(u)&&u.cost<=Math.max(2,state.gold)&&u.traits.some(t=>need(t)===1)), has=state.shop.some(x=>near.some(u=>u.id===x.unitId));
     const slot=()=>{ const L=[4,3,2,1].filter(i=>!own.has(state.shop[i].unitId)&&!state.shop[i].h22); return L.length?L[0]:4; };
     if(near.length){ if(!has){ const i=slot(); state.shop[i].unitId=weightedPick(near).id; state.shop[i].h22=1; } return; }
@@ -6966,14 +6967,14 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
     for(let i=0;i<SHOP_SIZE;i++){
       let roll = rng(), acc = 0, cost = 1;
       for(let k=0;k<5;k++){ acc += odds[k]; if(roll <= acc){ cost = k+1; break; } }
-      let pool = UNITS.filter(u => u.cost === cost && (state.pool[u.id]||0) > 0);
-      if(!pool.length) pool = UNITS.filter(u => (state.pool[u.id]||0) > 0);
+      let pool = UNITS.filter(u => u.cost === cost && av24(u.id));
+      for(let q=1;q<5&&!pool.length;q++) pool = UNITS.filter(u => Math.abs(u.cost-cost)===q && av24(u.id));
       const pick = pool.length ? weightedPick(pool) : UNITS[0];
       state.shop.push({ unitId:pick.id, sold:false });
     }
     if(state.wave<=3) synHelp22(odds);
-    if(state.wave>1||countBoardUnits()){ const c1={}; getAllOwned().forEach(x=>{ if(x.u.star===1) c1[x.u.id]=(c1[x.u.id]||0)+1; }); const put=(n,p)=>{ const L=Object.keys(c1).filter(id=>c1[id]===n&&(state.pool[id]||0)>0&&odds[UNIT_MAP[id].cost-1]>0); if(!L.length||L.some(id=>state.shop.some(x=>x.unitId===id))||rng()>=p) return; const i=[5,4,3,2,1,0].find(i=>!state.shop[i].h22); if(i==null) return; state.shop[i].unitId=L[Math.floor(rng()*L.length)]; state.shop[i].h22=1; }; put(2,BALANCE.PAIR); put(1,BALANCE.SOLO); }
-    if(free){ const L=est23('hq'), put=(c,k)=>{ if(state[k]) return; state[k]=1; if(state.shop.some(x=>UNIT_MAP[x.unitId].cost===c)) return; const P=UNITS.filter(u=>u.cost===c&&(state.pool[u.id]||0)>0); if(P.length) state.shop[2].unitId=weightedPick(P).id; }; if(state.wave===5&&L>=1) put(4,'hq5'); if(state.wave===7&&L>=2) put(5,'hq7'); }
+    if(state.wave>1||countBoardUnits()){ const c1={}; getAllOwned().forEach(x=>{ if(x.u.star===1) c1[x.u.id]=(c1[x.u.id]||0)+1; }); const put=(n,p)=>{ const L=Object.keys(c1).filter(id=>c1[id]===n&&av24(id)&&odds[UNIT_MAP[id].cost-1]>0); if(!L.length||L.some(id=>state.shop.some(x=>x.unitId===id))||rng()>=p) return; const i=[5,4,3,2,1,0].find(i=>!state.shop[i].h22); if(i==null) return; state.shop[i].unitId=L[Math.floor(rng()*L.length)]; state.shop[i].h22=1; }; put(2,BALANCE.PAIR); put(1,BALANCE.SOLO); }
+    if(free){ const L=est23('hq'), put=(c,k)=>{ if(state[k]) return; state[k]=1; if(state.shop.some(x=>UNIT_MAP[x.unitId].cost===c)) return; const P=UNITS.filter(u=>u.cost===c&&av24(u.id)); if(P.length) state.shop[2].unitId=weightedPick(P).id; }; if(state.wave===5&&L>=1) put(4,'hq5'); if(state.wave===7&&L>=2) put(5,'hq7'); }
     if(free&&state.wave===1&&!state.combatTime&&!countBoardUnits()){
       if(!state.shop.some(x=>UNIT_MAP[x.unitId].cls==='tank'))state.shop[0].unitId='WDC';
       if(!state.shop.some(x=>UNIT_MAP[x.unitId].rng>1))state.shop[5].unitId='MU';
@@ -7046,7 +7047,7 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
           ? `👑 ★★★ ${UNIT_MAP[unitId].name}(${unitId}) 3성 초월 각성!!`
           : `${UNIT_MAP[unitId].name} 2성! 체력·공격력이 크게 올라요`;
         setToast(msg);
-        if(is3) star3Show22(unitId);
+        if(is3){ star3Show22(unitId); (state.shop||[]).forEach(q=>{ if(q.unitId!==unitId||q.sold) return; const c=UNIT_MAP[unitId].cost; let P=[]; for(let d=0;d<5&&!P.length;d++) P=UNITS.filter(u=>Math.abs(u.cost-c)===d&&av24(u.id)&&!state.shop.some(z=>z.unitId===u.id)); if(P.length){ q.unitId=weightedPick(P).id; q.h22=0; } else q.sold=true; }); if(!__simMode) setTimeout(()=>{ if(state?.phase==='prep') renderShop(); },0); }
       }
     }
   }
@@ -7087,7 +7088,7 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
       state.bench.push(newInst); checkAutoMerge(def.id); if(!state.bench.at(-1))state.bench.pop();
     }
     playSfx('buy', same1);
-    checkAutoMerge(def.id); if(aug22('bogo22')&&state.bogoW!==state.wave&&(state.pool[def.id]||0)>0){ state.bogoW=state.wave; join22(def.id,1); setToast(`1+1! ${def.name} 한 장 더`); }
+    checkAutoMerge(def.id); if(aug22('bogo22')&&state.bogoW!==state.wave&&av24(def.id)){ state.bogoW=state.wave; join22(def.id,1); setToast(`1+1! ${def.name} 한 장 더`); }
     inspectUnit(newInst);
     updateHUD(); renderItemBag(); renderBench(); renderShop(); renderSynergies();
   }
@@ -7728,9 +7729,11 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
     JPM:{m:'slam',e:'🏦',p:'drop'},V:{m:'dash',e:'💳',p:'line'},AMD:{m:'slam',e:'🔥',p:'drop'},META:{m:'roar',e:'👍',p:'ally'},LMT:{m:'aim',e:'🚀',p:'throw'},LLY:{m:'toss',e:'💊',p:'throw'},
     GOOGL:{m:'raise',e:'🛰️',p:'drop'},AMZN:{m:'toss',e:'📦',p:'drop'},AVGO:{m:'aim',e:'🔌',p:'line'},TSLA:{m:'spin',e:'🚗',p:'line'},UNH:{m:'roar',e:'💚',p:'ally'},
     AAPL:{m:'roar',e:'🍎',p:'ally'},O:{e:'🏠',p:'ally'},GLD:{e:'🧈',p:'ally'},IBIT:{e:'🪙',p:'line'},SCHD:{e:'💰',p:'ally'},QQQ:{e:'📈',p:'throw'},TLT:{e:'📜',p:'ally'},SOXL:{e:'🔺',p:'line'},NVDA:{m:'aim',e:'🎮',p:'line'},MSFT:{m:'raise',e:'☁️',p:'drop'},'BRK.B':{m:'slam',e:'🐂',p:'line'} }, CAST22=.62;
-  function castTg22(u,near,allies,enemies){ const t=u.skill.type, F=enemies.filter(e=>e.alive), A=allies.filter(e=>e.alive); let L=[near];
-    if(t==='xslash') L=[F.slice().sort((a,b)=>a.y-b.y)[0]]; else if(t==='execute') L=F.slice().sort((a,b)=>a.hp-b.hp).slice(0,2); else if(t==='beam') L=[F.slice().sort((a,b)=>b.hp-a.hp)[0]];
-    else if(['nova','multishot','chain'].includes(t)) L=t==='chain'?F.slice(0,3):near22t(F,near,3); else if(t==='meteor') L=F.slice(0,u.id==='AMZN'?3:1); else if(t==='mana_shield') L=F.slice().sort((a,b)=>b.hp-a.hp).slice(0,3); else if(t==='omaha_wall') L=near22t(F,near,2); else if(t==='quake') L=F.filter(f=>Math.hypot(f.x-u.x,f.y-u.y)<200);
+  function pick3(c,near,F){ F=F.filter(f=>f.alive); if(F.length<=3) return F; const t=c.skill.type, by=k=>F.slice().sort(k); const m=t==='xslash'?by((a,b)=>a.y-b.y)[0]:t==='beam'?by((a,b)=>b.hp-a.hp)[0]:null;
+    if(t==='execute') return by((a,b)=>a.hp-b.hp).slice(0,3); if(t==='mana_shield') return by((a,b)=>b.hp-a.hp).slice(0,3); if(t==='quake'||t==='omaha_wall') return near22t(F,c,3); return near22t(F,m||(near&&near.alive?near:c),3); }
+  function castTg22(u,near,allies,enemies){ const t=u.skill.type, F=pick3(u,near,enemies), A=allies.filter(e=>e.alive); let L=[near];
+    if(t==='xslash') L=F.slice().sort((a,b)=>a.y-b.y); else if(t==='execute') L=F.slice().sort((a,b)=>a.hp-b.hp).slice(0,2); else if(t==='beam') L=[F.slice().sort((a,b)=>b.hp-a.hp)[0]];
+    else if(['nova','multishot','chain'].includes(t)) L=t==='chain'?F.slice(0,3):near22t(F,near,3); else if(t==='meteor') L=F.slice(0,u.id==='AMZN'?3:1); else if(t==='mana_shield') L=F.slice().sort((a,b)=>b.hp-a.hp).slice(0,3); else if(t==='omaha_wall') L=F; else if(t==='quake') L=F.filter(f=>Math.hypot(f.x-u.x,f.y-u.y)<200);
     if(SK22[u.id]?.p==='ally') L=A.slice().sort((a,b)=>a.hp/a.maxHp-b.hp/b.maxHp).slice(0,3); return L.filter(Boolean).length?L.filter(Boolean):[near]; }
   function cut23(u){ if(__simMode||reducedMotion||u.team!=='ally') return; const k=FXK22(u), big=u.cost>=5||u.star===3; const D=SKCUT.has(k)?SKCUT.start(k,{D:big?.8:.56,s:big?1:.66,col:(SKFX.ELEM?.[SKFX.TAB?.[FXK22(u)]?.[1]]?.c||u.color),name:CUTN23[u.id]||u.skill.name,y:.36}):0; if(D){ hitStop=D; duckBgm(D+1.1,.22); aNoise(D*.9,.13,0,'bandpass',300,3800,1.2); aTone(110,D*.9,'sawtooth',.06,0,330); aNoise(.09,.2,.04,'highpass',3000,7000); if(big) [392,587,784].forEach((f,i)=>aTone(f,.7,'sawtooth',.035,.1+i*.05)); } else playSfx('heavy'); }
   function startCast22(u,near,allies,enemies){ if(!__simMode&&(u.cost>=4||u.star===3)&&!u.heroUsed&&state.combatTime-(state.heroT??-9)>5){ u.heroUsed=1; u.heroNow=1; state.heroT=state.combatTime; cut23(u); } u.cast22={t:0,near,tg:__simMode?null:castTg22(u,near,allies,enemies)}; if(!__simMode) playSfx('wood'); }
@@ -7775,7 +7778,7 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
     c.castN=++castN22; c.capDone=0; castSrc22=c; castSig0(c,t,al,en); castSrc22=null;
     vfxList.forEach(v=>{ if(V.has(v)&&BIGV22.has(v.kind)) v.life=Math.min(v.life,.16); }); let big=0,ring=0,bolt=0; const chain=c.skill.type==='chain';
     if((c.team==='ally'&&SK22[c.id])||c.boss) vfxList=vfxList.filter(v=>V.has(v)||!(BIGV22.has(v.kind)||v.kind==='ring'||v.kind==='lightning'));
-    if(c.boss&&!reducedMotion){ const H=Math.min(Math.max(geom.h*.097,42),84)*1.4, m=o=>({x:o.x,y:o.y-H*.32}); SKFX.boss(window.__bossKey(c),m(c),(c.team==='enemy'?al:en).filter(o=>o.alive).slice(0,4).map(m),{u:H,col:'#FF6B7A'}); }
+    if(c.boss&&!reducedMotion){ const H=Math.min(Math.max(geom.h*.097,42),84)*1.4, m=o=>({x:o.x,y:o.y-H*.32}); SKFX.boss(window.__bossKey(c),m(c),(c.team==='enemy'?al:en).filter(o=>o.alive).slice(0,3).map(m),{u:H,col:'#FF6B7A'}); }
     vfxList=vfxList.flatMap(v=>{ if(V.has(v)) return [v]; const hit=(x,y)=>[{kind:'hit22',x,y:y-16,color:col,life:.32,maxLife:.32}]; if(v.color) v.color=col;
       if(v.kind==='ring'){ if(ring++) return []; v.maxR=Math.min(v.maxR,64); v.life=v.maxLife=.45; return [v]; }
       if(v.kind==='lightning'){ if(!chain||bolt++>2) return hit(v.x2,v.y2); v.life=v.maxLife=.4; return [v]; }
@@ -7785,7 +7788,7 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
   const near22t=(L,p,n)=>L.slice().sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y)).slice(0,n);
   function castSig0(caster, primaryTarget, allies, enemies){
     const sk = caster.skill;
-    const foes = caster.team === 'ally' ? enemies : allies;
+    const foes = caster.team === 'ally' ? pick3(caster,primaryTarget,enemies) : allies;
     const friends = caster.team === 'ally' ? allies : enemies;
     const hasAug = id => state.augments.some(a => a.id === id);
     const transcend = (caster.team === 'ally' && caster.star === 3) ? 1.45 : 1;
@@ -7868,7 +7871,8 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
           vfxList.push({ kind:'fissure', x:tgt.x, y:tgt.y, color:'#fbbf24', life:1.55, maxLife:1.55 });
         }
         const dmg = Math.round(caster.atk * (caster.id==='AMZN'?2.25:(caster.boss?2.4:2.8)) * dmgScale);
-        foes.forEach(f => {
+        if(count===3&&caster.team==='ally') applyDamage(caster,tgt,Math.round(dmg*(1+.74*(foes.length-1))*1.15),true,true);
+        else foes.forEach(f => {
           if(Math.hypot(f.x-tgt.x, f.y-tgt.y) < (caster.star===3?240:175) || f === tgt){
             applyDamage(caster, f, Math.round(dmg * (f===tgt?1:0.74)), f===tgt, true);
           }
@@ -7888,7 +7892,7 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
       if(caster.id==='SOXL'){ const self=Math.min(caster.hp-1,Math.round(caster.maxHp*.15)); caster.hp-=self; if(!__simMode) floatTexts.push({x:caster.x,y:caster.y-44,txt:'레버리지 비용 -'+self,color:'#FCA5A5',life:1.1,maxLife:1.1,size:12,vy:12,keep:1}); }
       foes.filter(f => f !== strikeTgt).slice(0, caster.star===3?5:3).forEach(f => {
         vfxList.push({ kind:'lightning', x1:strikeTgt.x, y1:strikeTgt.y, x2:f.x, y2:f.y, color:'#fb7185', life:1.03, maxLife:1.03 });
-        applyDamage(caster, f, Math.round(caster.atk * 1.95 * dmgScale), false, true);
+        applyDamage(caster, f, Math.round(caster.atk * (caster.team==='ally'?2.5:1.95) * dmgScale), false, true);
       });
     } else if(t === 'nova'){
       // AAPL 5-cost signature: 8 Golden Piercing Supernova Barrage + All Allies 5s +60% Attack Speed Frenzy!
@@ -7940,7 +7944,7 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
       vfxList.push({ kind:'ring', x:caster.x, y:caster.y, maxR:115, color:'#fde047', life:0.82, maxLife:0.82 });
       foes.forEach(f => {
         if(Math.hypot(f.x-caster.x, f.y-caster.y) < (caster.star===3?300:200) || f === primaryTarget){
-          applyDamage(caster, f, Math.round(caster.atk * 2.15 * dmgScale), true, true);
+          applyDamage(caster, f, Math.round(caster.atk * (caster.team==='ally'?2.6:2.15) * dmgScale), true, true);
           f.stun = Math.max(f.stun, 1.3);
         }
       });
@@ -7948,7 +7952,7 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
       let px = caster.x, py = caster.y;
       foes.slice(0, caster.star===3?5:3).forEach(f => {
         vfxList.push({ kind:'lightning', x1:px, y1:py, x2:f.x, y2:f.y, color:'#38bdf8', life:0.97, maxLife:0.97 });
-        applyDamage(caster, f, Math.round(caster.atk * 2.1 * dmgScale), true, true);
+        applyDamage(caster, f, Math.round(caster.atk * (caster.team==='ally'&&caster.star===3?3:2.1) * dmgScale), true, true);
         px = f.x; py = f.y;
       });
       if(caster.id==='MA' && caster.team==='ally'){ state.gold++; updateHUD(); floatTexts.push({x:caster.x,y:caster.y-20,txt:'+1G',color:'#fde047',life:0.9,size:13}); }
@@ -8005,7 +8009,7 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
         });
         foes.forEach(f => {
           vfxList.push({ kind:'fissure', x:f.x, y:f.y, color:'#f59e0b', life:1.4, maxLife:1.4 });
-          applyDamage(caster, f, Math.round(caster.atk * 2.35 * dmgScale) + goldBonus, true, true);
+          applyDamage(caster, f, Math.round(caster.atk * (caster.team==='ally'?3.5:2.35) * dmgScale) + goldBonus, true, true);
           f.stun = Math.max(f.stun, 1.5);
         });
         if(goldBonus > 0){
@@ -8651,7 +8655,7 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
     state.phase = 'draft';
     const GS=st23?[1,1,1]:grades22(4); // v22.01: 초밥집은 라운드에 맞는 종목만
     const picks = [];
-    for(let i=0;i<GS.length;i++){ const G=GS[i], tier22 = st23?[st23,st23]: G===3&&state.wave>=6?[4,4]:state.wave<=3?[2,3]:(state.wave<=5?[3,4]:[4,5]); const highPool = UNITS.filter(u => u.cost>=tier22[0] && u.cost<=tier22[1] && (u.lock||0)<=UN22);
+    for(let i=0;i<GS.length;i++){ const G=GS[i], tier22 = st23?[st23,st23]: G===3&&state.wave>=6?[4,4]:state.wave<=3?[2,3]:(state.wave<=5?[3,4]:[4,5]); const highPool = UNITS.filter(u => u.cost>=tier22[0] && u.cost<=tier22[1] && (u.lock||0)<=UN22 && !own3(u.id));
       const remaining=highPool.filter(u=>!picks.some(p=>p.u===u));
       const tk=remaining.some(u=>u.cls==='tank'); const pool=i===0&&tk&&!st23?remaining.filter(u=>u.cls==='tank'):remaining;
       const u=pool[Math.floor(rng()*pool.length)];
@@ -8878,7 +8882,7 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
 
     // 9 On-Arena Carved Stone Bench Circles right along the bottom stone bench ledge!
     geom.benchSlots = [];
-    const benchY = (isMob && geom.w/geom.h < 1.5) ? geom.h*0.945 : ay + ah * 0.79;
+    const benchY = (isMob && geom.w/geom.h < 1.5) ? Math.min(geom.h*0.945, geom.h-26) : ay + ah * 0.79;
     const benchLeft = ax + aw * 0.228;
     const benchRight = ax + aw * 0.772;
     const bSpan = (benchRight - benchLeft) / 6;
@@ -9903,7 +9907,7 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
         if(waveDef){
           ctx.save(); ctx.globalAlpha = 1;
           const revP = (state.prepRevealT > 0) ? (state.prepRevealT / 0.65) : 0;
-          waveDef.enemies.forEach((e, eIdx) => {
+          [...waveDef.enemies].sort((a,b)=>(a.boss?1:0)-(b.boss?1:0)||a.row-b.row).forEach((e, eIdx) => {
             const pt = tileCenter(e.row, e.col);
             const drop = revP > 0 ? Math.pow(revP, 2) * (58 + eIdx * 10) : 0;
             ctx.globalAlpha = revP > 0 ? Math.max(0.15, 1 - revP * 0.85) : 1;
@@ -11298,13 +11302,13 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
     {id:'stim', g:1, i:'🏛', name:'정부 부양책', desc:'내 체력 +24', fn:()=>{ state.hp=Math.min(MAX_HP,state.hp+24); }},
     {id:'gift1', g:1, i:'🎁', name:'주주 선물', desc:'레어 장비 1개', fn:()=>gear22(1)},
     {id:'surp', g:2, i:'💹', name:'어닝 서프라이즈', desc:'지금 +11G', fn:()=>{ state.gold+=11; }},
-    {id:'dup', g:2, i:'🧬', name:'무상증자', desc:'가장 많이 모은 1성 종목을 한 장 더', fn:()=>{ const o=getAllOwned().filter(x=>x.u.star===1), n={}; o.forEach(x=>n[x.u.id]=(n[x.u.id]||0)+1); const id=Object.keys(n).sort((a,b)=>n[b]-n[a]||UNIT_MAP[b].cost-UNIT_MAP[a].cost)[0]; if(!id){ state.gold+=4; return; } const e=state.bench.findIndex(x=>!x), c={uid:uidCounter++,id,star:1,items:[],born:performance.now()}; if(e>=0) state.bench[e]=c; else if(n[id]>=2) state.bench.push(c); else { state.gold+=4; return; } state.pool[id]=Math.max(0,(state.pool[id]||0)-1); checkAutoMerge(id); while(state.bench.length>7&&!state.bench.at(-1)) state.bench.pop(); renderBench(); renderSynergies(); }},
+    {id:'dup', g:2, i:'🧬', name:'무상증자', desc:'가장 많이 모은 1성 종목을 한 장 더', fn:()=>{ const o=getAllOwned().filter(x=>x.u.star===1&&!own3(x.u.id)), n={}; o.forEach(x=>n[x.u.id]=(n[x.u.id]||0)+1); const id=Object.keys(n).sort((a,b)=>n[b]-n[a]||UNIT_MAP[b].cost-UNIT_MAP[a].cost)[0]; if(!id){ state.gold+=4; return; } const e=state.bench.findIndex(x=>!x), c={uid:uidCounter++,id,star:1,items:[],born:performance.now()}; if(e>=0) state.bench[e]=c; else if(n[id]>=2) state.bench.push(c); else { state.gold+=4; return; } state.pool[id]=Math.max(0,(state.pool[id]||0)-1); checkAutoMerge(id); while(state.bench.length>7&&!state.bench.at(-1)) state.bench.pop(); renderBench(); renderSynergies(); }},
     {id:'lvl', g:2, i:'🎓', name:'투자 세미나', desc:'레벨 +1 (최대 9)', fn:()=>{ if(state.level<BALANCE.MAX_LEVEL) state.level++; else state.gold+=8; }},
     {id:'gift2', g:2, i:'🎁', name:'주총 기념품', desc:'에픽 장비 1개', fn:()=>gear22(2)},
     {id:'jack', g:3, i:'🚀', name:'상한가!', desc:'지금 +20G', fn:()=>{ state.gold+=20; }},
     {id:'gift3', g:3, i:'👑', name:'창업주의 유산', desc:'유니크 장비 1개', fn:()=>gear22(3)},
-    {id:'mna', g:3, i:'🤝', name:'인수합병', desc:'가장 많이 모은 1성 종목이 바로 2성', fn:()=>{ const o=getAllOwned().filter(x=>x.u.star===1), n={}; o.forEach(x=>n[x.u.id]=(n[x.u.id]||0)+1); const id=Object.keys(n).sort((a,b)=>n[b]-n[a]||UNIT_MAP[b].cost-UNIT_MAP[a].cost)[0]; if(!id){ state.gold+=12; return; } const u=o.find(x=>x.u.id===id).u; u.star=2; u.eqAt=performance.now(); checkAutoMerge(id); renderBench(); renderSynergies(); }},
-    {id:'ipo', g:3, i:'🔔', name:'공모주 당첨', desc:'5코스트 종목 1장', fn:()=>{ const L=UNITS.filter(u=>u.cost===5&&(u.lock||0)<=UN22&&(state.pool[u.id]||0)>0); join22(L[Math.floor(rng()*L.length)].id,1); }}
+    {id:'mna', g:3, i:'🤝', name:'인수합병', desc:'가장 많이 모은 1성 종목이 바로 2성', fn:()=>{ const o=getAllOwned().filter(x=>x.u.star===1&&!own3(x.u.id)), n={}; o.forEach(x=>n[x.u.id]=(n[x.u.id]||0)+1); const id=Object.keys(n).sort((a,b)=>n[b]-n[a]||UNIT_MAP[b].cost-UNIT_MAP[a].cost)[0]; if(!id){ state.gold+=12; return; } const u=o.find(x=>x.u.id===id).u; u.star=2; u.eqAt=performance.now(); checkAutoMerge(id); renderBench(); renderSynergies(); }},
+    {id:'ipo', g:3, i:'🔔', name:'공모주 당첨', desc:'5코스트 종목 1장', fn:()=>{ const L=UNITS.filter(u=>u.cost===5&&(u.lock||0)<=UN22&&av24(u.id)); if(!L.length){ state.gold+=8; return; } join22(L[Math.floor(rng()*L.length)].id,1); }}
   ];
   function openEventPicker(){ unpeek22('augmentModal');
     state.phase='event';
