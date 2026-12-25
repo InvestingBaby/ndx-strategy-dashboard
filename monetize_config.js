@@ -8036,7 +8036,7 @@ window.ibTrack = function(eventName, params) {
       var bands = BANDS[VSTATE.idx];
       var idxName = VSTATE.idx === "spx" ? "S&P 500" : "나스닥100";
       var diff10 = ((m.fpe - m.avg10y) / m.avg10y) * 100;
-      var zoneTxt = m.fpe >= bands[4] ? "과열 상단 돌파" : m.fpe >= bands[3] ? "상단 밴드 근접" : m.fpe <= bands[1] ? "저평가 매수 구간" : "적정 밴드 중앙";
+      var zoneTxt = m.fpe >= bands[4] ? "과거보다 많이 높음" : m.fpe >= bands[3] ? "과거보다 높음" : m.fpe <= bands[1] ? "과거보다 낮음" : "평균 근처";
 
       var vTxt = document.getElementById("ibvVerdictTxt");
       var vBdg = document.getElementById("ibvVerdictBdg");
@@ -8044,7 +8044,7 @@ window.ibTrack = function(eventName, params) {
       if (vBdg) vBdg.textContent = idxName + " · " + zoneTxt;
 
       // Sync legacy #a1 and #erpBadge if present so zero index mismatch exists anywhere
-      var a1 = document.getElementById("a1");
+      var a1 = document.getElementById("ibHome") ? null : document.getElementById("a1"); // 홈 v3: index.html이 쓴 값을 그대로 둔다
       if (a1) a1.textContent = idxName + " 기준 " + zoneTxt + " (FPE " + m.fpe.toFixed(1) + "x · ERP " + (m.erp >= 0 ? "+" : "") + m.erp.toFixed(2) + "%p)";
       var erpB = document.getElementById("erpBadge");
       if (erpB) erpB.textContent = idxName + " ERP " + (m.erp >= 0 ? "+" : "") + m.erp.toFixed(2) + "%p";
@@ -8598,14 +8598,14 @@ window.ibTrack = function(eventName, params) {
       var bands = pack.bands;
       var idxName = V2.idx === "spx" ? "S&P 500" : "나스닥100";
       var diff10 = ((m.fpe - m.avg10y) / m.avg10y) * 100;
-      var zoneTxt = m.fpe >= bands[4] ? "과열 상단 돌파" : m.fpe >= bands[3] ? "상단 밴드 근접" : m.fpe <= bands[1] ? "저평가 매수 구간" : "적정 밴드 중앙";
+      var zoneTxt = m.fpe >= bands[4] ? "과거보다 많이 높음" : m.fpe >= bands[3] ? "과거보다 높음" : m.fpe <= bands[1] ? "과거보다 낮음" : "평균 근처";
 
       var vTxt = document.getElementById("ibvVerdictTxt");
       var vBdg = document.getElementById("ibvVerdictBdg");
       if (vTxt) vTxt.textContent = idxName + " Forward P/E " + m.fpe.toFixed(2) + "x (10Y 평균 " + m.avg10y.toFixed(1) + "x 대비 " + (diff10 >= 0 ? "+" : "") + diff10.toFixed(1) + "%) · 명목 ERP " + (m.erp >= 0 ? "+" : "") + m.erp.toFixed(2) + "%p";
       if (vBdg) vBdg.textContent = idxName + " · " + zoneTxt;
 
-      var a1 = document.getElementById("a1");
+      var a1 = document.getElementById("ibHome") ? null : document.getElementById("a1"); // 홈 v3: index.html이 쓴 값을 그대로 둔다
       if (a1) a1.textContent = idxName + " 기준 " + zoneTxt + " (FPE " + m.fpe.toFixed(2) + "x · ERP " + (m.erp >= 0 ? "+" : "") + m.erp.toFixed(2) + "%p)";
       var erpB = document.getElementById("erpBadge");
       if (erpB) erpB.textContent = idxName + " ERP " + (m.erp >= 0 ? "+" : "") + m.erp.toFixed(2) + "%p";
