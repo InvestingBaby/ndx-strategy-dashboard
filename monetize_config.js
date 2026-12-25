@@ -13252,3 +13252,61 @@ window.ibTrack = function(eventName, params) {
     bootBtLock();
   }
 })();
+
+
+/* ============================================================================
+ * IB_HOME_BT_KPI_GRID_FIX_261226
+ * #ibT3Kpis 자체에 걸려 있던 4열 CSS grid를 block으로 해제하여
+ * 탭 바(.ib-v11-bt-bar)와 4대 전략 카드(.ib-v11-bt-grid)가 100% 전체 너비로
+ * 정상 가로 4열 배치되도록 즉시 수정 (세로 찌그러짐 버그 원천 차단)
+ * ============================================================================ */
+(function () {
+  'use strict';
+  if (window.__IB_HOME_BT_KPI_GRID_FIX_261226__) return;
+  window.__IB_HOME_BT_KPI_GRID_FIX_261226__ = true;
+
+  function applyBtGridFix() {
+    if (!document.getElementById('ib-bt-kpi-grid-fix-css')) {
+      var st = document.createElement('style');
+      st.id = 'ib-bt-kpi-grid-fix-css';
+      st.textContent = [
+        '#ibT3Kpis { display: block !important; grid-template-columns: none !important; width: 100% !important; max-width: 100% !important; }',
+        '#ibT3Kpis .ib-v11-bt-bar { display: flex !important; flex-wrap: wrap !important; align-items: center !important; justify-content: space-between !important; gap: 10px !important; width: 100% !important; margin: 0 0 12px 0 !important; }',
+        '#ibT3Kpis .ib-v11-bt-tabs { display: inline-flex !important; flex-wrap: nowrap !important; align-items: center !important; gap: 4px !important; padding: 4px !important; border-radius: 10px !important; background: rgba(15,23,42,0.75) !important; border: 1px solid rgba(148,163,184,0.22) !important; }',
+        '#ibT3Kpis .ib-v11-bt-tab { white-space: nowrap !important; padding: 6px 13px !important; border-radius: 7px !important; border: none !important; background: transparent !important; color: #94a3b8 !important; font-size: 12.5px !important; font-weight: 700 !important; cursor: pointer !important; }',
+        '#ibT3Kpis .ib-v11-bt-tab.is-active { background: #0284c7 !important; color: #ffffff !important; }',
+        '#ibT3Kpis .ib-v11-bt-meta { font-size: 12px !important; color: #94a3b8 !important; line-height: 1.4 !important; }',
+        '#ibT3Kpis .ib-v11-bt-grid { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 12px !important; width: 100% !important; }',
+        '#ibT3Kpis .ib-v11-bt-card { min-width: 0 !important; box-sizing: border-box !important; padding: 14px 16px !important; border-radius: 12px !important; background: rgba(15,23,42,0.72) !important; border: 1px solid rgba(148,163,184,0.18) !important; border-top-width: 3px !important; }',
+        '#ibT3Kpis .ib-v11-bt-card.is-winner { border-color: rgba(34,197,94,0.48) !important; background: rgba(20,83,45,0.20) !important; }',
+        '#ibT3Kpis .ib-v11-bt-card .nm { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 6px !important; font-size: 13.5px !important; font-weight: 700 !important; color: #f1f5f9 !important; margin-bottom: 6px !important; }',
+        '#ibT3Kpis .ib-v11-bt-card .nm > span:first-child { white-space: nowrap !important; }',
+        '#ibT3Kpis .ib-v11-bt-card .badge-win { font-size: 10.5px !important; font-weight: 800 !important; padding: 2px 8px !important; border-radius: 999px !important; background: #22c55e !important; color: #052e16 !important; white-space: nowrap !important; flex-shrink: 0 !important; }',
+        '#ibT3Kpis .ib-v11-bt-card .cagr { font-size: 21px !important; font-weight: 800 !important; color: #f8fafc !important; margin-bottom: 6px !important; white-space: nowrap !important; }',
+        '#ibT3Kpis .ib-v11-bt-card.is-winner .cagr { color: #4ade80 !important; }',
+        '#ibT3Kpis .ib-v11-bt-card .sub { font-size: 12px !important; color: #94a3b8 !important; line-height: 1.5 !important; }',
+        '#ibT3Kpis .ib-v11-bt-card .mdd { color: #f87171 !important; font-weight: 700 !important; }',
+        '#ibT3Kpis .ib-v11-bt-card .eq { color: #38bdf8 !important; font-weight: 700 !important; }',
+        '#ibT3Kpis .ib-v11-bt-card .note { margin-top: 4px !important; font-size: 11px !important; color: #64748b !important; }',
+        'html.light #ibT3Kpis .ib-v11-bt-card, body.light-mode #ibT3Kpis .ib-v11-bt-card { background: #ffffff !important; border-color: #cbd5e1 !important; }',
+        'html.light #ibT3Kpis .ib-v11-bt-card .nm, body.light-mode #ibT3Kpis .ib-v11-bt-card .nm, html.light #ibT3Kpis .ib-v11-bt-card .cagr, body.light-mode #ibT3Kpis .ib-v11-bt-card .cagr { color: #0f172a !important; }',
+        '@media (max-width: 960px) { #ibT3Kpis .ib-v11-bt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }',
+        '@media (max-width: 560px) { #ibT3Kpis .ib-v11-bt-grid { grid-template-columns: 1fr !important; } }'
+      ].join('\n');
+      (document.head || document.documentElement).appendChild(st);
+    }
+    var kpi = document.getElementById('ibT3Kpis');
+    if (kpi) {
+      kpi.style.setProperty('display', 'block', 'important');
+      kpi.style.setProperty('grid-template-columns', 'none', 'important');
+      kpi.style.setProperty('width', '100%', 'important');
+    }
+  }
+
+  applyBtGridFix();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', applyBtGridFix);
+  }
+  setTimeout(applyBtGridFix, 300);
+  setTimeout(applyBtGridFix, 1200);
+})();
