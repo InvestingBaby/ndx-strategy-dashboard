@@ -95,7 +95,7 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>월가 체스 v24.06 | S&P 500 종목으로 하는 오토배틀러 - 재테크베이비</title>
+<title>월가 체스 v24.07 | S&P 500 종목으로 하는 오토배틀러 - 재테크베이비</title>
 <meta name="description" content="S&P 500 기업으로 팀을 꾸려 9번의 시장 위기를 돌파하는 무료 웹 오토배틀러. 투자, 현금 비중, 분산과 쏠림을 게임으로 익혀요.">
 <link rel="canonical" href="https://investingbaby.com/wall-st-chess/">
 <meta property="og:type" content="website"><meta property="og:title" content="월가 체스 | S&P 500 오토배틀러"><meta property="og:description" content="9번의 시장 위기를 버텨 보세요. 설치 없이 바로 시작해요.">
@@ -7426,6 +7426,7 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
       playSfx('bossIntro'); duckBgm(1.1, 0.45);
     }
     setRaid22();
+    state.combatUnits.forEach(u=>{ if(u.hr==null) hxSet(u,u.x,u.y); u.mt=0; });
     // Assassin Stealth Backstab Leap with Afterimage!
     state.combatUnits.filter(u => u.assassin).forEach(u => {
       const foes = state.combatUnits.filter(f => f.team !== u.team);
@@ -7442,6 +7443,7 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
 
   // v22.01: 도적은 순간이동하지 않고 포물선으로 뛰어 적진을 넘는다. 위치는 화면 비율로 저장해 회전해도 맞다
   function startLeap(u,tx,ty,dur,big){ const b=geom.boardMeta, m=b.botW*0.03; tx=Math.max(b.cx-b.topW*.47,Math.min(b.cx+b.topW*.47,tx)); ty=Math.max(b.topY+m,Math.min(b.botY-m,ty));
+    { const t=hxFree(tx,ty,u); if(t){ u.hr=t.r; u.hc=t.c; u.mt=0; tx=t.cx; ty=t.cy; } }
     u.leap={ x0:u.x/geom.w, y0:u.y/geom.h, x1:tx/geom.w, y1:ty/geom.h, t:0, dur, h:(big?.24:.10), big }; }
   function stepLeap(u,sdt){ const L=u.leap; L.t=Math.min(1,L.t+sdt/L.dur); const p=L.t, e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
     u.x=(L.x0+(L.x1-L.x0)*e)*geom.w; u.y=(L.y0+(L.y1-L.y0)*e)*geom.h; u.hop=0;
@@ -8086,7 +8088,7 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
   const isFinal22=()=>!!state&&state.wave===NORMAL_MAX_WAVE;
   function raidTg22(){ const P=prepParty22(); if(!P.length) return null; const N=P.filter(o=>o.cls!=='tank'), m=(N.length?N:P).sort((a,b)=>b.pw-a.pw)[0], g=guard22(P,m); return {m,g}; }
   function setRaid22(){ const T=raidTg22(); state.raid22=null; if(!isFinal22()||!T) return; const f=o=>o&&state.combatUnits.find(u=>u.team==='ally'&&u.r0===o.r&&u.c0===o.c), b=state.combatUnits.find(u=>u.team==='enemy'&&u.boss), t=f(T.g)||f(T.m); if(!b||!t) return; state.raid22={t:0,b,tg:t,g:!!T.g,x:b.x/geom.w,y:b.y/geom.h}; if(__simMode) hitRaid22(); }
-  function hitRaid22(){ const Q=state.raid22, u=Q.tg, k=(Q.g?.25:.5)*({easy:.6,normal:.9,hard:1,hell:1.1}[state.diff]||1), d=Math.min(u.hp-1,Math.round(u.maxHp*k)); Q.done=1; u.hp-=d; u.stun=Math.max(u.stun,.6); recordMetric(u,'tank',d);
+  function hitRaid22(){ const Q=state.raid22, u=Q.tg, k=(Q.g?.25:.5)*({easy:.6,normal:.9,hard:1,hell:1.1}[state.diff]||1), d=Math.min(u.hp-1,Math.round(u.maxHp*k)); Q.done=1; if(!Q.g) u.hr=null; u.hp-=d; u.stun=Math.max(u.stun,.6); recordMetric(u,'tank',d);
     const B=geom.boardMeta, x1=Math.max(B.cx-B.botW*.42,Math.min(B.cx+B.botW*.42,u.x+(u.x-geom.w/2)*.15)), y1=B.botY-B.botW*.035; if(Q.g||__simMode){ if(__simMode&&!Q.g){ u.x=x1; u.y=y1; } } else Q.push={x0:u.x/geom.w,y0:u.y/geom.h,x1:x1/geom.w,y1:y1/geom.h,t:0};
     if(__simMode) return; vfxList.push({kind:'mega_xslash',x:u.x,y:u.y,color:'#FF3B4E',life:.8,maxLife:.8},{kind:'ring',x:u.x,y:u.y,maxR:150,color:'#FF3B4E',life:.6,maxLife:.6}); u.hitFlash=.9; impactFrame=.09; addTrauma(1,0,1); zoomP=Math.max(zoomP,.09*fxS()); playSfx('heavy'); playSfx('ultra');
     floatTexts.push({x:u.x,y:u.y-geom.h*.1,txt:Q.g?`${u.name} 방어! -${NS22(d)}`:`-${NS22(d)}`,color:Q.g?'#7DD3FC':'#FF6B7A',life:1.6,maxLife:1.6,size:ph22()?24:44,isCrit:true,vy:8,_v20Scaled:1,keep:1}); }
@@ -8306,6 +8308,7 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
         continue;
       }
       if(u.leap){ stepLeap(u, sdt); continue; }
+      if(hxSlide(u,sdt)) continue;
       if(u.cast22 && stepCast22(u, sdt, allies, enemies)) continue;
       if(u.stun > 0){ u.stun = Math.max(0, u.stun - sdt); continue; }
       if(u.regenPct > 0 && u.hp < u.maxHp){
@@ -8323,26 +8326,15 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
 
       const targets = (u.team==='ally'?enemies:allies).filter(t=>t.alive);
       // Tank Taunt Priority (frontline tanks draw aggro first if within close range)
-      let nearest = null, bestScore = 1e9;
-      for(const t of targets){
-        const d = Math.hypot(t.x - u.x, t.y - u.y);
-        const score = d - (t.cls === 'tank' ? 95*(geom.boardMeta?geom.boardMeta.botW/620:1) : 0);
-        if(score < bestScore){ bestScore = score; nearest = t; }
-      }
+      let nearest = null, bestScore = 1e9; const R24=hxReach(u);
+      const inR=u.tg24&&u.tg24.alive&&u.tg24.hr!=null&&u.tg24.team!==u.team&&hxD(u.hr,u.hc,u.tg24.hr,u.tg24.hc)<=R24;
+      for(const t of targets){ if(t.hr==null) hxSet(t,t.x,t.y);
+        const h=hxD(u.hr,u.hc,t.hr,t.hc), score=h-(t.cls==='tank'?1.15:0)+(h<=R24?0:50)-(inR&&t===u.tg24?1.1:0)+Math.hypot(t.x-u.x,t.y-u.y)/9999;
+        if(score < bestScore){ bestScore = score; nearest = t; } }
       if(!nearest) continue;
       const bScale = geom.boardMeta ? (geom.boardMeta.botW / 620) : 1;
-      const reach = (u.rng === 1 ? 96 : 268) * bScale * (1+(u.ext24||0));
-      if(Math.hypot(nearest.x-u.x,nearest.y-u.y)>reach-(nearest.boss?0:0)){ let bd=1e9; for(const t of targets){ const d=Math.hypot(t.x-u.x,t.y-u.y); if(d<=reach&&d<bd){ bd=d; nearest=t; } } }
-      const dist = Math.hypot(nearest.x - u.x, nearest.y - u.y);
-
-      if(dist > reach){
-        const moveSpd = 104 * bScale * sdt, ux=(nearest.x-u.x)/dist, uy=(nearest.y-u.y)/dist;
-        if(u.pd24!=null&&u.pt24===nearest.uid&&u.pd24-dist<moveSpd*.35) u.st24=(u.st24||0)+sdt; else u.st24=Math.max(0,(u.st24||0)-sdt*2); u.pd24=dist; u.pt24=nearest.uid;
-        if(u.st24>.12){ u.ext24=Math.min(1.1,(u.ext24||0)+sdt*1.5); if(!u.sd24) u.sd24=(u.uid||0)%2?1:-1; } // 막힘: 사거리가 조금씩 늘고 옆으로 돈다
-        const side=u.st24>.12?.85*u.sd24:0;
-        u.x += (ux - uy*side) * moveSpd;
-        u.y += (uy + ux*side) * moveSpd;
-        u.hop = 0;
+      if(bestScore>=40){ u.hop=0;
+        if(hxStep(u,targets,nearest)){ u.wait24=0; u.far24=0; } else { u.wait24=(u.wait24||0)+sdt; if(u.wait24>.35) u.far24=1; } // 자리가 없으면 잠깐 뒤 한 칸 더 멀리 때린다
       } else {
         u.hop = 0;
         const berserk = 1;
@@ -8350,7 +8342,7 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
         u.cd -= sdt * berserk * otSpd;
         if(u.cd <= 0){
           u.cd = 1 / (u.spd * (u.hasteTimer > 0 ? 1.6 : 1));
-          u.lunge = 1; u.atkAnim = 1.0; u.st24=0;
+          u.lunge = 1; u.atkAnim = 1.0; u.tg24=nearest;
           const adx = nearest.x - u.x, ady = nearest.y - u.y, alen = Math.hypot(adx, ady) || 1;
           u.lungeDx = adx / alen; u.lungeDy = ady / alen;
           u.hitCount++;
@@ -8387,7 +8379,7 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
               const ang = Math.atan2(nearest.y - u.y, nearest.x - u.x);
               vfxList.push({ kind:'slash_arc', x:(u.x+nearest.x)*0.5, y:(u.y+nearest.y)*0.5, ang, color:isCrit?'#FDE047':(unitElem(u)==='fire'?'#FF6B00':u.team==='ally'?'#7DD3FC':'#FB7185'), life:0.18, maxLife:0.18, big:false });
               applyDamage(u, nearest, dmg, isCrit, false);
-              if(u.cls==='warrior') targets.forEach(f=>{ if(f!==nearest&&f.alive&&Math.hypot(f.x-nearest.x,f.y-nearest.y)<96*bScale) applyDamage(u,f,Math.round(dmg*BALANCE.CLEAVE),false,false); });
+              if(u.cls==='warrior') targets.forEach(f=>{ if(f!==nearest&&f.alive&&hxD(f.hr,f.hc,nearest.hr,nearest.hc)<=1) applyDamage(u,f,Math.round(dmg*BALANCE.CLEAVE),false,false); });
             }
           }
         }
@@ -8395,42 +8387,6 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
     }
 
     
-    // === v8.0 SOLID UNIT-TO-UNIT COLLISION SEPARATION SOLVER ===
-    {
-      const living = state.combatUnits.filter(u => u.alive && !u.leap);
-      const bScale = geom.boardMeta ? (geom.boardMeta.botW / 680) : 1;
-      const baseSep = 73 * bScale; // v22.01: 말끼리 겹치지 않는 간격
-      for(let iter=0; iter<3; iter++){
-        for(let i=0; i<living.length; i++){
-          for(let j=i+1; j<living.length; j++){
-            const a = living[i], b = living[j];
-            let dx = b.x - a.x, dy = b.y - a.y;
-            let d = Math.hypot(dx, dy);
-            const minSep = baseSep * ((a.boss ? 1.24 : 1.0) + (b.boss ? 1.24 : 1.0)) * 0.50;
-            if(d < minSep){
-              if(d < 0.5){ dx = ((i+j)%2===0 ? 1 : -1); dy = 0.25; d = Math.hypot(dx, dy); }
-              const push = (minSep - d) * 0.52;
-              const nx = dx / d, ny = dy / d;
-              const wa = a.boss ? 0.25 : 1.0, wb = b.boss ? 0.25 : 1.0;
-              const ws = wa + wb;
-              a.x -= nx * push * (2 * wa / ws);
-              a.y -= ny * push * (2 * wa / ws);
-              b.x += nx * push * (2 * wb / ws);
-              b.y += ny * push * (2 * wb / ws);
-            }
-          }
-        }
-        if(geom.boardMeta){
-          const { cx, topW, botW, topY, botY } = geom.boardMeta;
-          for(const u of living){
-            u.y = Math.max(topY + 14, Math.min(botY - 14, u.y));
-            const ty = (u.y - topY) / Math.max(1, botY - topY);
-            const halfW = (topW + (botW - topW) * ty) * 0.455;
-            u.x = Math.max(cx - halfW, Math.min(cx + halfW, u.x));
-          }
-        }
-      }
-    }
     for(let i=projectiles.length-1; i>=0; i--){
       const p = projectiles[i];
       p.t += sdt * 2.55;
@@ -8939,6 +8895,22 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
       });
     }
   }
+  /* ==== 헥사 칸: r 0~5(위가 적), c 0~6, 홀수 줄은 반 칸 오른쪽 ==== */
+  const HX_STEP=.30, hxK=(r,c)=>r*7+c, hxD=(a,b,r,c)=>{ const q1=b-(a-(a&1))/2, q2=c-(r-(r&1))/2, dq=q1-q2, dr=a-r; return Math.max(Math.abs(dq),Math.abs(dr),Math.abs(dq+dr)); };
+  const hxN=[]; for(let r=0;r<6;r++) for(let c=0;c<7;c++) hxN.push([[0,-1],[0,1],[-1,r&1?0:-1],[-1,r&1?1:0],[1,r&1?0:-1],[1,r&1?1:0]].map(d=>[r+d[0],c+d[1]]).filter(q=>q[0]>=0&&q[0]<6&&q[1]>=0&&q[1]<7).map(q=>hxK(q[0],q[1])));
+  function hxOcc(me){ const o=new Array(42).fill(0); for(const u of state.combatUnits) if(u.alive&&u!==me&&u.hr!=null) o[hxK(u.hr,u.hc)]=1; return o; }
+  function hxFree(x,y,me){ const o=hxOcc(me); let b=null,m=1e9; for(const t of geom.tiles){ if(o[hxK(t.r,t.c)]) continue; const d=Math.hypot(t.cx-x,t.cy-y); if(d<m){ m=d; b=t; } } return b; }
+  function hxSet(u,x,y){ const t=hxFree(x,y,u); if(!t) return; u.hr=t.r; u.hc=t.c; u.fx=x/geom.w; u.fy=y/geom.h; u.mt=Math.hypot(t.cx-x,t.cy-y)<2?0:1; }
+  const hxReach=u=>(u.rng<=1?1:u.cls==='archer'?4:3)+(u.far24?1:0);
+  /* 칸 사이를 미끄러지는 동안이면 true */
+  function hxSlide(u,dt){ if(u.hr==null) hxSet(u,u.x,u.y); const t=geom.tiles[hxK(u.hr,u.hc)]; if(!t) return false; if(u.mt>0){ u.mt=Math.max(0,u.mt-dt/HX_STEP); const k=1-u.mt, e=k*k*(3-2*k); u.x=u.fx*geom.w+(t.cx-u.fx*geom.w)*e; u.y=u.fy*geom.h+(t.cy-u.fy*geom.h)*e; return u.mt>0; } u.x=t.cx; u.y=t.cy; return false; }
+  /* 가장 적게 걸어서 누군가를 때릴 수 있는 칸을 찾아 한 칸만 간다 */
+  function hxStep(u,targets,near){ const o=hxOcc(u), R=hxReach(u), s=hxK(u.hr,u.hc), from=new Array(42).fill(-1), Q=[s]; from[s]=s; let best=-1,lv=new Array(42).fill(0),bl=1e9,bd=1e9;
+    for(let i=0;i<Q.length;i++){ const k=Q[i]; if(lv[k]>bl) break; const r=Math.floor(k/7), c=k%7; if(k!==s){ let m=1e9; for(const t of targets){ const d=hxD(r,c,t.hr,t.hc); if(d<=R){ const g=Math.hypot(geom.tiles[k].cx-near.x,geom.tiles[k].cy-near.y)+(t===near?0:40); if(g<m) m=g; } } if(m<bd){ bd=m; bl=lv[k]; best=k; } }
+      for(const n of hxN[k]) if(from[n]<0&&!o[n]){ from[n]=k; lv[n]=lv[k]+1; Q.push(n); } }
+    if(best<0){ /* 길이 막히면 가까워지는 빈 칸으로만 */ let d0=hxD(u.hr,u.hc,near.hr,near.hc), g0=1e9; for(const n of hxN[s]) if(!o[n]){ const d=hxD(Math.floor(n/7),n%7,near.hr,near.hc), g=Math.hypot(geom.tiles[n].cx-near.x,geom.tiles[n].cy-near.y); if(d<d0&&g<g0){ g0=g; best=n; } } if(best<0) return false; }
+    else while(from[best]!==s) best=from[best];
+    u.fx=u.x/geom.w; u.fy=u.y/geom.h; u.hr=Math.floor(best/7); u.hc=best%7; u.mt=1; u.steps24=(u.steps24||0)+1; return true; }
   function tileCenter(r, c){ const t = geom.tiles.find(x => x.r===r && x.c===c); return t ? {x:t.cx,y:t.cy} : {x:geom.w/2,y:geom.h/2}; }
 
   function drawBrandLogoCanvas(ctx, id, x, y, r){
@@ -9943,6 +9915,7 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
     if(state){
       if(state.phase === 'combat'){
         drawUltFloor22(tSec);
+        ctx.save(); ctx.lineWidth=geom.w<520?1.4:2; for(const u of state.combatUnits){ if(!u.alive||u.hr==null||u.leap) continue; const t=geom.tiles[hxK(u.hr,u.hc)]; if(!t) continue; const A=u.team==='ally', f=1-(u.mt||0)*.6; ctx.beginPath(); t.hexPts.forEach((p,i)=>{ const x=t.cx+(p.x-t.cx)*.93, y=t.cy+(p.y-t.cy)*.93; i?ctx.lineTo(x,y):ctx.moveTo(x,y); }); ctx.closePath(); ctx.fillStyle=A?`rgba(56,170,248,${.20*f})`:`rgba(239,68,68,${.20*f})`; ctx.strokeStyle=A?`rgba(125,211,252,${.60*f})`:`rgba(252,130,130,${.55*f})`; ctx.fill(); ctx.stroke(); } ctx.restore();
         [...state.combatUnits].filter(u => u.alive).sort((a,b)=>(a.leap?1:0)-(b.leap?1:0)||a.y-b.y).forEach(u => drawChessToken(u, tSec));
       } else {
         if(state.phase==='prep') drawCount22(tSec);

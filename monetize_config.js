@@ -13310,3 +13310,70 @@ window.ibTrack = function(eventName, params) {
   setTimeout(applyBtGridFix, 300);
   setTimeout(applyBtGridFix, 1200);
 })();
+
+
+/* ============================================================================
+ * IB_HOME_BT_SPAN_ALL_261226
+ * 상위 어떤 CSS 규칙이 #ibT3Kpis를 grid로 강제하더라도 탭 바(.ib-v11-bt-bar)와
+ * 4대 전략 카드(.ib-v11-bt-grid)가 반드시 전체 너비(grid-column: 1 / -1)를
+ * 차지하도록 인라인 스타일 + 고특이도 CSS로 이중 잠금
+ * ============================================================================ */
+(function () {
+  'use strict';
+  if (window.__IB_HOME_BT_SPAN_ALL_261226__) return;
+  window.__IB_HOME_BT_SPAN_ALL_261226__ = true;
+
+  function enforceFullWidth() {
+    if (!document.getElementById('ib-bt-span-all-css')) {
+      var st = document.createElement('style');
+      st.id = 'ib-bt-span-all-css';
+      st.textContent = [
+        '#ibTier3KillerCard #ibT3Kpis, #ibT3Kpis { display: block !important; grid-template-columns: none !important; width: 100% !important; max-width: 100% !important; }',
+        '#ibTier3KillerCard #ibT3Kpis .ib-v11-bt-bar, #ibT3Kpis .ib-v11-bt-bar { grid-column: 1 / -1 !important; display: flex !important; width: 100% !important; flex-wrap: wrap !important; align-items: center !important; justify-content: space-between !important; gap: 10px !important; margin: 0 0 12px 0 !important; }',
+        '#ibTier3KillerCard #ibT3Kpis .ib-v11-bt-grid, #ibT3Kpis .ib-v11-bt-grid { grid-column: 1 / -1 !important; display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 12px !important; width: 100% !important; }',
+        '@media (max-width: 960px) { #ibTier3KillerCard #ibT3Kpis .ib-v11-bt-grid, #ibT3Kpis .ib-v11-bt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }',
+        '@media (max-width: 560px) { #ibTier3KillerCard #ibT3Kpis .ib-v11-bt-grid, #ibT3Kpis .ib-v11-bt-grid { grid-template-columns: 1fr !important; } }'
+      ].join('\n');
+      (document.head || document.documentElement).appendChild(st);
+    }
+
+    var kpi = document.getElementById('ibT3Kpis');
+    if (!kpi) return;
+    kpi.style.setProperty('display', 'block', 'important');
+    kpi.style.setProperty('grid-template-columns', 'none', 'important');
+    kpi.style.setProperty('width', '100%', 'important');
+    kpi.style.setProperty('max-width', '100%', 'important');
+
+    var bar = kpi.querySelector('.ib-v11-bt-bar');
+    if (bar) {
+      bar.style.setProperty('grid-column', '1 / -1', 'important');
+      bar.style.setProperty('display', 'flex', 'important');
+      bar.style.setProperty('width', '100%', 'important');
+    }
+    var grid = kpi.querySelector('.ib-v11-bt-grid');
+    if (grid) {
+      grid.style.setProperty('grid-column', '1 / -1', 'important');
+      grid.style.setProperty('display', 'grid', 'important');
+      grid.style.setProperty('width', '100%', 'important');
+      var w = window.innerWidth || 1200;
+      var cols = w <= 560 ? '1fr' : (w <= 960 ? 'repeat(2, minmax(0, 1fr))' : 'repeat(4, minmax(0, 1fr))');
+      grid.style.setProperty('grid-template-columns', cols, 'important');
+    }
+  }
+
+  function startWatch() {
+    enforceFullWidth();
+    var kpi = document.getElementById('ibT3Kpis');
+    if (kpi && !window.__ibBtSpanObs) {
+      window.__ibBtSpanObs = new MutationObserver(function () { enforceFullWidth(); });
+      window.__ibBtSpanObs.observe(kpi, { childList: true });
+    }
+    window.addEventListener('resize', enforceFullWidth);
+  }
+
+  startWatch();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startWatch);
+  setTimeout(startWatch, 400);
+  setTimeout(startWatch, 1500);
+  setTimeout(startWatch, 3000);
+})();
