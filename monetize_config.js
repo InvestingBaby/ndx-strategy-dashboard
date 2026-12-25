@@ -33,7 +33,7 @@ window.IB_MONETIZE = {
     },
     "salary-net-2026": {
       badge: "연봉·실수령 1:1 심화 해설",
-      title: "2026 연봉 실수령액 · 4대보험·비과세 식대 절세 포인트 정리",
+      title: "2027 연봉 실수령액 · 4대보험·비과세 식대 절세 포인트 정리",
       blogLabel: "블로그 연봉 실수령 글 보기",
       blogUrl: "https://blog.naver.com/PostSearchList.naver?blogId=investingbaby&SearchText=2026%20%EC%97%B0%EB%B4%89%20%EC%8B%A4%EC%88%98%EB%A0%B9%EC%95%A1",
       ytLabel: "유튜브 30초 월급 쇼츠",
@@ -880,7 +880,7 @@ window.ibTrack = function(eventName, params) {
       "retirement-drawdown": { path: "/national-pension-bep/", title: "국민연금 조기·정상·연기 손익분기", desc: "은퇴 후 국민연금 수령 시기에 따른 누적 수령액을 비교하세요." },
       "national-pension-bep": { path: "/severance-irp/", title: "퇴직금 일시금 vs IRP 연금 비교", desc: "퇴직소득세 30~40% 감면 효과를 함께 점검하세요." },
       "severance-irp": { path: "/dc-vs-db-pension/", title: "퇴직연금 DB형 vs DC형 비교", desc: "임금상승률과 운용수익률 기준 유리한 제도를 확인하세요." },
-      "job-switch-offer": { path: "/salary-net-2026/", title: "2026 연봉 실수령액 계산기", desc: "이직 후 세후 월 실수령액 변화를 정확히 계산하세요." },
+      "job-switch-offer": { path: "/salary-net-2026/", title: "2027 연봉 실수령액 계산기", desc: "이직 후 세후 월 실수령액 변화를 정확히 계산하세요." },
       "car-buy-compare": { path: "/budget-health-check/", title: "월급 가계부 재무건강 진단기", desc: "차량 월 유지비가 전체 가계 저축률에 미치는 영향을 확인하세요." },
       "subscription-leak": { path: "/lump-vs-dca/", title: "목돈 거치식 vs 분할매수 비교", desc: "아낀 구독료를 ETF에 꾸준히 적립할 때의 성과를 확인하세요." },
       "stock-averaging": { path: "/leverage-decay/", title: "레버리지 ETF 변동성 끌림 계산기", desc: "물타기 전 2배·3배 레버리지의 횡보장 손실 구조를 점검하세요." },
@@ -1261,7 +1261,7 @@ window.ibTrack = function(eventName, params) {
           var tb = document.createElement("div");
           tb.id = "ibTrustBadge2026";
           tb.className = "ib-trust-2026";
-          tb.innerHTML = '<span style="color:#34d399;font-weight:800;">✓ 2026 기준 반영</span><span>· 100% 브라우저 로컬 계산(입력값 미저장) · 참고용 시뮬레이션</span>';
+          tb.innerHTML = '<span style="color:#34d399;font-weight:800;">✓ 입력값은 저장하지 않아요</span><span>· 참고용 계산</span>';
           lead.parentNode.insertBefore(tb, lead.nextSibling);
         }
       }
@@ -1373,7 +1373,7 @@ window.ibTrack = function(eventName, params) {
         var SAFE_SHARE_TEXT = {
           "capital-gains-tax": "[해외주식 양도세 점검 완료] 올해 250만 원 공제·손익통산 기준을 확인했어요. 연말 T+1 결제일 전에 내 계좌도 10초 만에 체크해 보세요 👉 https://investingbaby.com/capital-gains-tax/",
           "us-stock-fx-return": "[미국주식 환율 실수령 체크] 달러 수익률과 환율·수수료 반영 원화 실수령률 차이를 확인했어요! 환전 전·후 비교해 보기 👉 https://investingbaby.com/us-stock-fx-return/",
-          "salary-net-2026": "[2026 연봉 실수령 체감 체크] 4대보험 인상 요율(국민연금 4.75%·건보 3.595%) 반영 시 세후 공제율과 인상 유지율을 확인했어요 👉 https://investingbaby.com/salary-net-2026/",
+          "salary-net-2026": "[연봉 실수령 체크] 4대보험과 세금을 뺀 월급을 확인했어요 👉 https://investingbaby.com/salary-net-2026/",
           "year-end-tax-2026": "[2027 연말정산(2026 귀속) 사전 점검] 연금·월세·카드 공제 한도 달성 여부를 미리 체크했어요! 로그인 없이 10초 시뮬레이션 👉 https://investingbaby.com/year-end-tax-2026/",
           "dividend-calc/schd": "[SCHD 배당성장 시뮬레이션] 분기 실분배와 미국 15% 원천징수 반영 세후 현금흐름·배당 재투자(DRIP) 효과를 확인했어요 👉 https://investingbaby.com/dividend-calc/schd/",
           "etf-compare/qqq-vs-qqqm": "[QQQ vs QQQM 비교 완료] QQQ 보수 0.18% vs QQQM 0.15%(0.03%p 차이)와 기존 보유자 양도세 갈아타기 손익을 비교해 봤어요 👉 https://investingbaby.com/etf-compare/qqq-vs-qqqm/"
@@ -4174,7 +4174,7 @@ window.ibTrack = function(eventName, params) {
         '<button class="v9-dd-btn" type="button" onclick="v9Jump(\'tab-hub-tax\')"><span>📊 월급·세금·연금 통합 대시보드</span><span class="v9-dd-sub">전체 보기</span></button>' +
         '<a class="v9-dd-btn" href="./productive-isa/"><span>🔥 2027 생산적금융 ISA 절세 계산기</span><span class="v9-dd-sub">인기</span></a>' +
         '<a class="v9-dd-btn" href="./pension-nhis-cliff/"><span>🔥 건보료 2,000만 × 국민연금 절벽</span><span class="v9-dd-sub">인기</span></a>' +
-        '<a class="v9-dd-btn" href="./salary-net-2026/"><span>2026 연봉 실수령액 계산기</span><span class="v9-dd-sub">월급</span></a>' +
+        '<a class="v9-dd-btn" href="./salary-net-2026/"><span>2027 연봉 실수령액 계산기</span><span class="v9-dd-sub">월급</span></a>' +
         '<a class="v9-dd-btn" href="./year-end-tax-2026/"><span>2026 연말정산 환급액 시뮬레이터</span><span class="v9-dd-sub">세금</span></a>' +
         '<a class="v9-dd-btn" href="./severance-irp/"><span>퇴직금 · IRP 퇴직소득세 절세</span><span class="v9-dd-sub">퇴직</span></a>' +
         '<a class="v9-dd-btn" href="./isa-pension/"><span>ISA · 연금저축 절세 비교</span><span class="v9-dd-sub">절세</span></a>';
@@ -4663,7 +4663,7 @@ window.ibTrack = function(eventName, params) {
     if (dd5) {
       dd5.innerHTML =
         '<a class="v9-dd-btn" href="../?tab=tab-hub-tax"><span>📊 월급·세금·연금 전체 대시보드</span><span class="v9-dd-sub">통합 허브</span></a>' +
-        '<a class="v9-dd-btn" href="../salary-net-2026/"><span>2026 연봉 실수령액 계산기</span><span class="v9-dd-sub">인기</span></a>' +
+        '<a class="v9-dd-btn" href="../salary-net-2026/"><span>2027 연봉 실수령액 계산기</span><span class="v9-dd-sub">인기</span></a>' +
         '<a class="v9-dd-btn" href="../year-end-tax-2026/"><span>2026 연말정산 환급액 시뮬레이터</span><span class="v9-dd-sub">2026 개정</span></a>' +
         '<a class="v9-dd-btn" href="../productive-isa/"><span>🔥 생산적금융 ISA 절세 계산기</span><span class="v9-dd-sub">신규</span></a>' +
         '<a class="v9-dd-btn" href="../pension-nhis-cliff/"><span>연금·배당 건보료 절벽 진단기</span><span class="v9-dd-sub">절벽 진단</span></a>' +
@@ -5522,7 +5522,7 @@ window.ibTrack = function(eventName, params) {
       hero.className = 'ib-hero-3btns';
       hero.innerHTML =
         '<a href="/capital-gains-tax/">해외주식 양도세 계산기 →</a>' +
-        '<a href="/salary-net-2026/">2026 연봉 실수령액 →</a>' +
+        '<a href="/salary-net-2026/">2027 연봉 실수령액 →</a>' +
         '<a href="/leverage-decay/">TQQQ 음의 복리 계산기 →</a>';
       var h1El = document.querySelector('h1');
       if (h1El && h1El.parentNode) {
@@ -5567,7 +5567,7 @@ window.ibTrack = function(eventName, params) {
       ]
     },
     '/salary-net-2026/': {
-      title: '2026 연봉 실수령액 자주 묻는 질문',
+      title: '2027 연봉 실수령액 자주 묻는 질문',
       links: [
         { href: '/stress-dsr-income-limit/', txt: '연봉별 스트레스 DSR 대출한도 →' },
         { href: '/year-end-tax-2026/', txt: '2026 연말정산 환급 계산기 →' }
@@ -5617,7 +5617,7 @@ window.ibTrack = function(eventName, params) {
         { href: '/ticker/qqqm/', txt: 'QQQM 상세 분석 →' }
       ],
       faqs: [
-        ['QQQ와 QQQM의 가장 큰 차이는 무엇인가요?', '둘 다 나스닥100 지수를 추종하지만 QQQM의 총보수(0.15%)가 QQQ(0.20%)보다 연 0.05%p 낮아 장기 적립식 투자에 유리합니다.'],
+        ['QQQ와 QQQM의 가장 큰 차이는 무엇인가요?', '둘 다 나스닥100 지수를 추종하지만 QQQM의 총보수(0.15%)가 QQQ(0.18%)보다 연 0.03%p 낮아 장기 적립식 투자에 유리합니다.'],
         ['단기 매매나 옵션 거래에는 어떤 ETF가 맞나요?', '거래량과 호가 스프레드 유동성이 압도적인 QQQ가 단기 트레이딩과 옵션 활용에 적합합니다.']
       ]
     }
@@ -5807,7 +5807,7 @@ window.ibTrack = function(eventName, params) {
 
       hero.innerHTML =
         '<a href="/capital-gains-tax/">' + svgTax + '<span class="ib-hero-lbl">해외주식 양도세 계산기 →</span></a>' +
-        '<a href="/salary-net-2026/">' + svgSalary + '<span class="ib-hero-lbl">2026 연봉 실수령액 →</span></a>' +
+        '<a href="/salary-net-2026/">' + svgSalary + '<span class="ib-hero-lbl">2027 연봉 실수령액 →</span></a>' +
         '<a href="/leverage-decay/">' + svgDecay + '<span class="ib-hero-lbl">TQQQ 음의 복리 계산기 →</span></a>';
     }
   }
@@ -7531,7 +7531,7 @@ window.ibTrack = function(eventName, params) {
         { slug: "severance-irp", title: "퇴직금·IRP 절세 계산기", tag: "이직·퇴사" }
       ],
       "year-end-tax-2026": [
-        { slug: "salary-net-2026", title: "2026 연봉 실수령액", tag: "월급 확인" },
+        { slug: "salary-net-2026", title: "2027 연봉 실수령액", tag: "월급 확인" },
         { slug: "tax-account-order", title: "ISA·연금 납입 우선순위", tag: "세액공제" }
       ],
       "stress-dsr-calc": [
@@ -9058,6 +9058,7 @@ window.ibTrack = function(eventName, params) {
 
     function syncMobileTop8AndGauges() {
       ensureStyleAtEnd();
+      if (document.getElementById("ibHome")) return; // 홈 v3: 제목은 assets/ib_home.js 화면 안에 둔다
       var isMob = window.innerWidth <= 768;
       var gauges = document.querySelector(".v9-gauges-3");
       if (gauges) {

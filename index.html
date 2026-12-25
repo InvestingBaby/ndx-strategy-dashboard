@@ -17,7 +17,10 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+  <!-- 홈 v3(2026-12-26): 홈 온도 화면은 assets/ib_home.js 하나로 그립니다. 아래 스위치는 겹쳐 있던 옛 홈 스크립트를 끕니다. 되돌리려면 이 줄과 #ibHome을 지우세요. -->
+  <script>["__IB_HOME_GAUGE_OVERLAY_PATCH_261223__", "__IB_HOME_POLISH_261224", "__IB_GAUGE_CARDS_POLISH_261224", "__IB_PRO_INVESTOR_UX_261224", "__IB_HOME_4TIER_SIGNBOARD_261224", "__ibMobHomeFix261224", "__IB_TOSS_CLEAN_LINE_CHART_261225", "__IB_HOME_V11_OVERHAUL_261225__", "__IB_HOME_V11_HOTFIX_261226__", "__IB_HOME_V11_BT_SYNC_AND_CLEAN_261226__", "__IB_HOME_MIJANG_THERMO_POLISH_261226__", "__IB_HOME_MIJANG_BT_LOCK_261226__", "__IB_HOME_BT_KPI_GRID_FIX_261226__", "__IB_HOME_BT_SPAN_ALL_261226__"].forEach(function(k){window[k]=true});</script>
+  <link rel="preload" href="/data/temp_v11.json" as="fetch" crossorigin="anonymous">
   <script src="./monetize_config.js"></script>
   <meta name="google-adsense-account" content="ca-pub-4059561725095326" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4059561725095326" crossorigin="anonymous"></script>
@@ -2190,7 +2193,7 @@ table, th, td, .kpi-val, .score-num, .v9-score-num, .num, [id$="Val"], [id$="Sco
 .ib-vs-sub { font-size: 11px; color: var(--faint); margin-top: 4px; line-height: 1.4; }
 
 </style>
-  <meta name="description" content="투자데이터허브 by InvestingBaby — 오늘의 미국증시온도(공포탐욕·200일선 이격도·월가 밸류에이션), 파이어·내집마련·미국주식 절세 시뮬레이터, 36종 금융계산기, 한·미 ETF 비교, 종목 분석, 월가 던전 게임을 무료 제공합니다." />
+  <meta name="description" content="오늘 미국증시가 싼지 비싼지 한 문장으로 봅니다. 미장온도계·공포탐욕지수·200일선과 과거 신호의 성적(틀린 기록 포함), 내 금액으로 본 결과, 해외주식 양도세·ISA·연봉 계산기까지 무료입니다." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="투자데이터허브 — 미국증시 밸류에이션·자산 시뮬레이터" />
   <meta property="og:description" content="오늘의 미국증시온도(공포탐욕·200일선 이격도)와 미국주식 양도세·월배당·ISA 절세 계산기를 무료로 제공하는 재테크베이비 투자 허브입니다." />
@@ -2229,7 +2232,7 @@ table, th, td, .kpi-val, .score-num, .v9-score-num, .num, [id$="Val"], [id$="Sco
       "name": "미국증시 온도계는 어떤 지표를 기준으로 보여주나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "나스닥100 및 S&P500의 200일 이동평균선 대비 이격도, 시장 변동성(VIX), 공포·탐욕 심리 지표 등 장기 추세와 단기 심리를 함께 점검할 수 있는 공개 시장 지표를 기준으로 정리합니다."
+        "text": "회사채 금리차(신용), VIX(불안), 52주 최고가 대비 낙폭을 각각 지난 3년과 비교해 0~100으로 바꾼 뒤 평균 낸 점수입니다. 낮을수록 식은 시장, 높을수록 달아오른 시장입니다. 그날까지의 값만 씁니다."
       }
     },
     {
@@ -4064,6 +4067,7 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
 </style>
 
 <link rel="stylesheet" href="/assets/ib_mobile.css?v=20261224">
+<link rel="stylesheet" href="/assets/ib_home.css?v=20261226a">
 </head>
 <body>
   <header class="hdr">
@@ -4182,6 +4186,60 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
   <main class="container" id="main">
     <!-- GROUP 1: 시장 온도 (v9 Redesign) -->
     <section class="tab-pane active" id="tab-temp">
+      <div class="ibh" id="ibHome">
+        <div class="ibh-stale" id="ibhStale" role="status"></div>
+        <section class="ibh-c ibh-say" aria-labelledby="ibhH">
+          <div class="ibh-top">
+            <h1 id="ibhH">오늘의 미국증시 <span id="ibhDate"></span></h1>
+            <div class="ibh-seg" role="group" aria-label="지수 고르기"><button type="button" data-ix="ndx" aria-pressed="true">나스닥100</button><button type="button" data-ix="spx" aria-pressed="false">S&amp;P 500</button></div>
+          </div>
+          <p id="ibhSay">오늘 시장 값을 읽고 있어요</p>
+          <ul class="ibh-why" id="ibhWhy"><li>200일선과 미장온도계로 지금 위치를 봅니다.</li><li>과거 같은 자리의 결과를 함께 보여 줍니다.</li></ul>
+          <p class="ibh-past" id="ibhPast"></p>
+          <p class="ibh-new num" id="ibhNew"></p>
+        </section>
+
+        <div class="ibh-c ibh-g" id="ibhG" aria-label="시장 지표 3개"></div>
+
+        <section class="ibh-c" aria-labelledby="ibhH2">
+          <div class="ibh-chd">
+            <h2 id="ibhH2">신호가 나온 날, 그 뒤엔 어땠나</h2>
+            <div class="ibh-seg" role="group" aria-label="기간 고르기"><button type="button" data-rg="252">1년</button><button type="button" data-rg="756">3년</button><button type="button" data-rg="1260">5년</button></div>
+          </div>
+          <div class="ibh-read num" id="ibhRead" aria-live="off"></div>
+          <div class="ibh-chart" id="ibhChart"></div>
+          <div class="ibh-lg"><span><i style="border-color:var(--price)"></i>지수</span><span><i style="border-color:var(--ma);border-top-style:dashed"></i>200일선</span><span><i class="d" style="background:var(--up)"></i>온도 25도 아래로 처음 내려온 날</span></div>
+          <a class="ibh-more" href="/signal-record/">틀린 신호까지 전부 보기 →</a>
+        </section>
+
+        <section class="ibh-c" aria-labelledby="ibhH3">
+          <h2 id="ibhH3">내 돈이라면 어땠을까</h2>
+          <p class="ibh-sub">1990년 이후 아무 날에나 시작했을 때, 세 가지 방법의 1년 뒤 결과예요.</p>
+          <div class="ibh-in"><label for="ibhAmt">넣을 돈</label><span class="ibh-box"><input id="ibhAmt" inputmode="numeric" autocomplete="off" value="300"><span>만 원</span></span><button type="button" class="ibh-chip" data-am="300">300만</button><button type="button" class="ibh-chip" data-am="1000">1,000만</button><button type="button" class="ibh-chip" data-am="5000">5,000만</button></div>
+          <div class="ibh-opt" id="ibhOpt"></div>
+          <p class="ibh-note">지수 기준, 환율·세금 전. 남는 현금은 연 3% 이자로 계산. 과거 결과이며 앞날을 보장하지 않아요.</p>
+          <a class="ibh-more" href="/lump-vs-dca/">매달 나눠 넣는 경우 계산하기 →</a>
+        </section>
+
+        <section class="ibh-c" aria-labelledby="ibhH4">
+          <h2 id="ibhH4">온도계대로 샀다면 그냥 들고 있는 것보다 나았을까</h2>
+          <p class="ibh-sub" id="ibhStratSay"></p>
+          <div id="ibhStrat"></div>
+          <p class="ibh-note" id="ibhStratNote"></p>
+        </section>
+
+        <nav class="ibh-go" aria-label="이어서 볼 화면">
+          <a href="/valuation-band/">지금 비싼가 <span>PER로 본 위치</span></a>
+          <a href="/nasdaq-200ma/">추세는 어떤가 <span>200일선 거리</span></a>
+          <a href="/capital-gains-tax/">팔면 세금은 <span>양도세 계산</span></a>
+          <a href="/stock-averaging/">물렸다면 <span>평단 낮추기 계산</span></a>
+        </nav>
+        <p class="ibh-note">출처: Yahoo Finance, FRED, CNN · 실시간 차트는 <a href="https://www.tradingview.com/?aff_id=1178037&amp;source=investingbaby" target="_blank" rel="noopener sponsored nofollow" style="color:var(--ac)">TradingView</a>(제휴 링크)</p>
+      </div>
+      <script async src="/assets/ib_home.js?v=20261226a"></script>
+
+      <!-- 옛 홈 화면: 다른 탭과 함께 쓰는 스크립트가 값을 적는 자리라 숨겨 둡니다 -->
+      <div id="ibHomeLegacy" hidden aria-hidden="true"><div id="ibHero3Btns"></div>
       <!-- Hidden safe hooks for legacy scripts -->
       <div style="display:none" aria-hidden="true">
         <span id="v5BriefDate"></span><ul id="v5BriefList"></ul>
@@ -4398,8 +4456,8 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
             <div class="ib-play-dd-wrap" id="ibPlayMenuWrap">
               <button type="button" class="v9-ghost-btn ib-play-btn" id="btnPlayMenu" aria-expanded="false" aria-haspopup="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4"/><path d="M8 10v4"/><circle cx="15" cy="11" r="1"/><circle cx="17" cy="13" r="1"/></svg><span>체험·게임 ▾</span></button>
               <div class="ib-play-menu" id="ibPlayMenu" role="menu">
-                <a class="ib-play-item" href="/wall-st-chess/" role="menuitem"><span>♟️ WALL ST. CHESS</span><small>FLAGSHIP v5.1</small></a>
-                <a class="ib-play-item" href="/wall-st-dungeon/" role="menuitem"><span>⚔️ 월가 던전 RPG</span><small>NEW v3.7</small></a>
+                <a class="ib-play-item" href="/wall-st-chess/" role="menuitem"><span>♟️ WALL ST. CHESS</span></a>
+                <a class="ib-play-item" href="/wall-st-dungeon/" role="menuitem"><span>⚔️ 월가 던전 RPG</span></a>
                 <a class="ib-play-item" href="/ant-survival/" role="menuitem"><span>🚽 화장실 개미 생존기</span><small>병맛 NEW</small></a>
                 <a class="ib-play-item" href="/nasdaq-game/" role="menuitem"><span>🎮 나스닥 60초 생존 게임</span><small>실전 매매</small></a>
                 <a class="ib-play-item" href="/mental-test/" role="menuitem"><span>🧠 투자 멘탈 60초 진단</span><small>성향 테스트</small></a>
@@ -4412,171 +4470,13 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
       </div>
 
       <!-- Random Investing Quote + Quick Game Entry Strip -->
-      <div class="ib-quote-game-bar" id="ibQuoteGameBar" aria-label="오늘의 투자 명언 및 미니게임 바로가기">
-        <div class="ib-qg-left">
-          <span class="ib-qg-tag">투자 명언</span>
-          <span class="ib-qg-text"><span id="ibQuoteBody">남들이 탐욕스러울 때 두려워하고, 남들이 두려워할 때 탐욕스러워라.</span><span class="ib-qg-author" id="ibQuoteAuthor">— 워런 버핏</span></span>
-        </div>
-        <div class="ib-qg-right">
-          <button type="button" class="ib-qg-next" id="btnNextQuote" title="다른 명언 보기">↻ 다른 명언</button>
-          <a class="ib-qg-cta" href="/wall-st-chess/" style="background:linear-gradient(135deg,#059669,#d97706);box-shadow:0 4px 14px rgba(16,185,129,0.28);">♟️ 주식으로 하는 롤체! 월가체스 →</a>
-          <a class="ib-qg-cta" href="/wall-st-dungeon/" style="background:linear-gradient(135deg,#b45309,#7c3aed);box-shadow:0 4px 14px rgba(180,83,9,0.28);">⚔️ 월가 던전 RPG v3.7 →</a>
-          <a class="ib-qg-cta" href="/ant-survival/" style="background:linear-gradient(135deg,#ec4899,#6366f1);">🚽 화장실 개미 생존기 →</a>
-          <a class="ib-qg-cta" href="/nasdaq-game/">🎮 나스닥 60초 게임 →</a>
-        </div>
-      </div>
+      
 
       <!-- FLAGSHIP GAME BANNER: WALL ST. CHESS v5.1 (Below Temperature Gauges) -->
-      <section class="ib-wsc-hero" aria-label="WALL ST. CHESS v5.1 플래그십 웹게임">
-        <style>
-          .ib-wsc-hero{
-            margin:14px 0 18px;
-            padding:22px 26px;
-            border-radius:18px;
-            background:
-              radial-gradient(circle at 82% 28%, rgba(233,196,119,0.20) 0%, rgba(22,60,51,0.0) 48%),
-              linear-gradient(135deg, #0B1211 0%, #122923 52%, #193B33 100%);
-            border:1.5px solid rgba(233,196,119,0.55);
-            box-shadow:0 14px 36px rgba(0,0,0,0.42), inset 0 1px 0 rgba(248,226,158,0.28);
-            display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;
-            position:relative;overflow:hidden;
-          }
-          .ib-wsc-hero::before{
-            content:'♟';position:absolute;right:24px;bottom:-26px;
-            font-size:150px;line-height:1;color:rgba(233,196,119,0.08);
-            pointer-events:none;user-select:none;
-          }
-          .ib-wsc-left{flex:1;min-width:250px;position:relative;z-index:1}
-          .ib-wsc-badge-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
-          .ib-wsc-badge{
-            display:inline-flex;align-items:center;gap:5px;
-            padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:900;letter-spacing:0.04em;
-            background:linear-gradient(90deg, rgba(233,196,119,0.26), rgba(255,215,106,0.16));
-            border:1px solid rgba(233,196,119,0.7);color:#FFE29A;
-          }
-          .ib-wsc-pill{
-            padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;
-            background:rgba(255,255,255,0.08);color:#D1E3DD;border:1px solid rgba(255,255,255,0.14);
-          }
-          .ib-wsc-title{
-            margin:0 0 6px;font-size:clamp(24px, 3.2vw, 34px);font-weight:900;line-height:1.15;letter-spacing:-0.02em;
-            background:linear-gradient(180deg, #FFF8E1 0%, #E9C477 65%, #C5963E 100%);
-            -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-          }
-          .ib-wsc-desc{
-            margin:0;font-size:14.5px;line-height:1.55;color:#DCEAE5;font-weight:500;max-width:620px;
-          }
-          .ib-wsc-cta-wrap{display:flex;flex-direction:column;align-items:stretch;gap:7px;position:relative;z-index:1;min-width:210px}
-          .ib-wsc-cta{
-            display:inline-flex;align-items:center;justify-content:center;gap:8px;
-            padding:15px 28px;border-radius:12px;text-decoration:none;
-            font-size:17px;font-weight:900;color:#140E06;
-            background:linear-gradient(180deg, #F6DD94 0%, #E9C477 52%, #C5963E 100%);
-            box-shadow:0 6px 20px rgba(233,196,119,0.35), inset 0 1px 0 rgba(255,255,255,0.65);
-            transition:transform .14s ease, box-shadow .14s ease;
-          }
-          .ib-wsc-cta:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(233,196,119,0.48)}
-          .ib-wsc-subnote{text-align:center;font-size:11.5px;color:#9FC0B6;font-weight:600}
-          @media (max-width:680px){
-            .ib-wsc-hero{padding:18px 18px;gap:14px}
-            .ib-wsc-cta-wrap{width:100%;min-width:0}
-            .ib-wsc-cta{width:100%;padding:14px 18px;font-size:16px}
-          }
-        
-/* === IB SIGNAL OVERLAY CHART VISIBILITY UPGRADE (WO-CHART-VIS) === */
-@media (max-width: 768px) {
-  #v10SignalCard .v10-sig-toggles {
-    flex-wrap: nowrap !important;
-    overflow-x: auto !important;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    gap: 6px !important;
-    padding-bottom: 4px;
-    margin-bottom: 6px;
-  }
-  #v10SignalCard .v10-sig-toggles::-webkit-scrollbar { display: none; }
-  #v10SignalCard .v10-sig-chip {
-    flex: 0 0 auto !important;
-    white-space: nowrap !important;
-    padding: 6px 10px !important;
-    font-size: 11.5px !important;
-  }
-  #v10SignalOverlayChart {
-    height: 410px !important;
-  }
-  #v10SignalCard .v10-sig-foot {
-    font-size: 11px !important;
-    line-height: 1.5 !important;
-    padding-bottom: 4px;
-  }
-}
-
-</style>
-        <div class="ib-wsc-left">
-          <div class="ib-wsc-badge-row">
-            <span class="ib-wsc-badge">♟ FLAGSHIP GAME · v5.1 Night Session</span>
-            <span class="ib-wsc-pill">무료 웹게임 · 로그인 없음</span>
-            <span class="ib-wsc-pill">6 빅테크 히든 보스</span>
-          </div>
-          <h2 class="ib-wsc-title">WALL ST. CHESS — 나만의 미국주식 오토배틀러</h2>
-          <p class="ib-wsc-desc">엔비디아·애플·버크셔를 모아 ★★/★★★ 진화시키고 금융위기 보스를 격파하세요! 기본적으로 롤체와 같은 규칙으로 PC·모바일에서 바로 플레이할 수 있습니다.</p>
-        </div>
-        <div class="ib-wsc-cta-wrap">
-          <a class="ib-wsc-cta" href="/wall-st-chess/">▶ 지금 바로 플레이하기 →</a>
-          <span class="ib-wsc-subnote">클릭 즉시 실행 · 설치/결제 없음</span>
-        </div>
-      </section>
+      
 
       <!-- 2.5 HERO SIGNAL OVERLAY: S&P 500 / NDX × 공포탐욕 · 104주 낙폭 · 종합온도 통합 판독 차트 -->
-      <div class="v10-sig-card" id="v10SignalCard">
-        <div class="v10-sig-head">
-          <div>
-            <h2 class="v9-sec-title">
-              <span class="v9-ico-box sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
-              <span>지금 사도 될까? · 지수 × 공탐·낙폭·온도 오버레이</span>
-            </h2>
-            <p class="sec-sub" style="margin-top:3px;"><span id="sigSpxBadge" style="display:none"></span>위 3대 게이지(공포탐욕 · 104주 낙폭 · 종합온도)를 주가 차트에 겹쳐 과거 저점·과열 구간과 지금 위치를 바로 비교합니다.</p>
-          </div>
-          <div class="v10-chart-controls">
-            <div class="v10-seg" id="sigIdx">
-              <button type="button" class="on" data-sidx="spx">S&amp;P 500</button>
-              <button type="button" data-sidx="ndx">나스닥100</button>
-            </div>
-            <div class="v10-seg" id="sigRange">
-              <button type="button" data-srg="126">6M</button>
-              <button type="button" class="on" data-srg="252">1Y</button>
-              <button type="button" data-srg="756">3Y</button>
-              <button type="button" data-srg="1260">5Y</button>
-            </div>
-            <a class="ib-tv-hdr-btn" href="https://www.tradingview.com/?aff_id=1178037&source=investingbaby" target="_blank" rel="noopener sponsored nofollow" onclick="try{if(typeof gtag==='function')gtag('event','affiliate_click',{partner:'tradingview',slot:'home_signal_overlay_header'});}catch(e){}" title="TradingView 공식 파트너 링크 (첫 결제 $15 할인 · 제휴 링크)"><svg width="15" height="10" viewBox="0 0 36 28" fill="currentColor" aria-hidden="true" style="flex-shrink:0"><path d="M14 22H7V11H0V4h14v18zM28 22h-8l7.5-18h8L28 22z"/><circle cx="20" cy="8" r="4"/></svg><span>TradingView</span><span class="tv-disc">$15 할인 ↗</span><span class="tv-ad">제휴</span></a>
-          </div>
-        </div>
-
-        <div class="v10-sig-verdict" id="v10SigVerdict">
-          <div class="v10-sig-verdict-left">
-            <span class="v10-sig-light neutral" id="sigLightBadge"><i></i>판독 계산 중</span>
-            <span class="v10-sig-headline" id="sigHeadline">3대 지표를 주가 흐름과 결합해 현재 구간을 분석하고 있습니다.</span>
-          </div>
-          <div class="v10-sig-pills num" id="sigMetricPills"></div>
-        </div>
-
-        <div class="v10-sig-toggles" id="sigToggles">
-          <button type="button" class="v10-sig-chip on" data-ov="zone"><span class="v10-sig-dot" style="background:#10b981"></span>배경음영</button>
-          <button type="button" class="v10-sig-chip on" data-ov="markers"><span class="v10-sig-dot" style="background:#38bdf8"></span>저점·과열점</button>
-          <button type="button" class="v10-sig-chip on" data-ov="ma200"><span class="v10-sig-dot" style="background:#f59e0b"></span>200일선</button>
-          <button type="button" class="v10-sig-chip on" data-ov="temp"><span class="v10-sig-dot" style="background:#a78bfa"></span>5지표 평균</button>
-          <button type="button" class="v10-sig-chip" data-ov="fg"><span class="v10-sig-dot" style="background:#38bdf8"></span>공포탐욕</button>
-          <button type="button" class="v10-sig-chip" data-ov="dd"><span class="v10-sig-dot" style="background:#f43f5e"></span>104주 낙폭</button>
-        </div>
-
-        <div id="sigReadout" class="ib-sig-readout" aria-live="polite"></div>
-        <div id="v10SignalOverlayChart" class="chart-box" style="height:375px;"></div>
-
-        <div class="v10-sig-foot">
-          <span>🟢 초록 음영: 공포탐욕 ≤ 25(극공포·저점 검토) · 🔴 붉은 음영: 공포탐욕 ≥ 75(극탐욕·과열 주의) · 차트를 터치·드래그하면 해당일 3대 지표 동시 표시</span>
-          <span>과거 실제 데이터 기반 구간 판독이며, 최종 투자 판단과 책임은 본인에게 있습니다.</span>
-        </div>
-      </div>
+      
 
       <!-- 3. BELOW GAUGES: Redesigned Executive Summary (4-Zone Visual Dashboard Card) -->
       <div class="v9-summary-panel" id="v9SummaryPanel">
@@ -4624,112 +4524,13 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
       <div class="v9-live-grid" id="v9LiveGrid"></div>
 
       <!-- 5. v10.0 Upgraded Trend Chart (S&P 500 default / NDX, 1D/1W/1M, 5Y, MA, BB, Fib/Elliott, RSI/MACD) -->
-      <div class="v9-chart-card">
-        <div class="v9-chart-head" style="align-items:flex-start;">
-          <div>
-            <h2 class="v9-sec-title"><span class="v9-ico-box sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><span>미국 증시 추세 · 기술적 분석 &amp; 매물대 <a class="fn-ref" href="#fn-poc" title="지표 산출 기준 보기" aria-label="지표 산출 기준 보기">ⓘ</a></span></h2>
-            <p class="sec-sub" style="margin-top:3px;"><span id="vpModeBadge" style="display:none"></span>S&amp;P 500 / 나스닥100 전환 · 일/주/월봉 · 최대 5년 · 피보나치·엘리엇·볼린저·RSI/MACD</p>
-          </div>
-          <div class="v10-chart-controls">
-            <div class="v10-seg" id="segIdx">
-              <button type="button" class="on" data-idx="spx">S&amp;P 500</button>
-              <button type="button" data-idx="ndx">나스닥100</button>
-            </div>
-            <div class="v10-seg" id="segTf">
-              <button type="button" class="on" data-tf="D">일봉</button>
-              <button type="button" data-tf="W">주봉</button>
-              <button type="button" data-tf="M">월봉</button>
-            </div>
-            <div class="v10-seg" id="segRange">
-              <button type="button" data-rg="63">3M</button>
-              <button type="button" class="on" data-rg="140">6M</button>
-              <button type="button" data-rg="252">1Y</button>
-              <button type="button" data-rg="756">3Y</button>
-              <button type="button" data-rg="1260">5Y</button>
-            </div>
       
-            <a class="ib-tv-hdr-btn" id="v10TvHdrBtn" href="https://www.tradingview.com/?aff_id=1178037&source=investingbaby" target="_blank" rel="noopener sponsored nofollow" onclick="try{if(typeof gtag==='function')gtag('event','affiliate_click',{partner:'tradingview',slot:'home_tech_chart_header'});}catch(e){}" title="TradingView 공식 파트너 링크 (첫 결제 $15 할인 · 제휴 링크)"><svg width="16" height="11" viewBox="0 0 36 28" fill="currentColor" aria-hidden="true" style="flex-shrink:0"><path d="M14 22H7V11H0V4h14v18zM28 22h-8l7.5-18h8L28 22z"/><circle cx="20" cy="8" r="4"/></svg><span>TradingView</span><span class="tv-disc">$15 할인 ↗</span><span class="tv-ad">제휴</span></a>
-          </div>
-        </div>
-        <div class="toggle-row" style="margin-bottom:10px;">
-          <label class="tog"><input type="checkbox" id="chkCandle" checked /> 캔들</label>
-          <label class="tog"><input type="checkbox" id="chkMaAll" checked /> 이동평균선(50·120·200)</label>
-          <label class="tog"><input type="checkbox" id="chkBb" /> 볼린저밴드(20,2σ)</label>
-          <label class="tog"><input type="checkbox" id="chkFib" /> 피보나치·엘리엇 가이드</label>
-          <label class="tog"><input type="checkbox" id="chkCloud" /> 일목구름</label>
-          <label class="tog"><input type="checkbox" id="chkVp" checked /> 매물대(POC)</label>
-          <div class="v10-seg" id="segOsc" style="margin-left:auto;">
-            <button type="button" class="on" data-osc="rsi">RSI(14)</button>
-            <button type="button" data-osc="macd">MACD</button>
-            <button type="button" data-osc="off">숨김</button>
-          </div>
-        </div>
-        <div class="g2 v10-tech-layout">
-          <div>
-            <div id="techChart" class="chart-box" style="height:330px;"></div>
-            <div id="subOscChart" class="chart-box" style="height:125px;margin-top:8px;"></div>
-          </div>
-          <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;padding:12px;background:var(--panel2);">
-            <div>
-              <div style="font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:6px;">가격대별 변동폭 집중도 (POC · 고저폭 가중)</div>
-              <div id="vpChart" style="width:100%;height:350px;"></div>
-            </div>
-            <div style="font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px;" id="vpSummary">
-              최대 매물대(POC): <b class="num" style="color:var(--watch)">-</b>
-            </div>
-          </div>
-        </div>
-        <div class="ib-tv-chart-foot" id="v10TechTvFooter">
-          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
-            <span style="display:inline-flex;align-items:center;color:#38bdf8;"><svg width="16" height="11" viewBox="0 0 36 28" fill="currentColor" aria-hidden="true" style="flex-shrink:0"><path d="M14 22H7V11H0V4h14v18zM28 22h-8l7.5-18h8L28 22z"/><circle cx="20" cy="8" r="4"/></svg></span>
-            <span>실시간 분봉·200일선 알림·매물대 세부 작도는 <b style="color:var(--text);">TradingView</b>에서 확인하세요</span>
-            <span style="font-size:10.5px;opacity:.75;">(공식 파트너 제휴 링크 · 첫 결제 $15 할인)</span>
-          </div>
-          <a href="https://www.tradingview.com/?aff_id=1178037&source=investingbaby" target="_blank" rel="noopener sponsored nofollow" onclick="try{if(typeof gtag==='function')gtag('event','affiliate_click',{partner:'tradingview',slot:'home_tech_chart_footer'});}catch(e){}">TradingView $15 할인 열기 ↗</a>
-        </div>
-      </div>
 
       <!-- 5B. v10.0 Yield Spread (10Y-2Y) & Fed Rate + 11 S&P 500 Sectors Mini Heatmap -->
-      <div class="v10-macro-grid">
-        <div class="v10-panel">
-          <div class="v9-feed-head" style="margin-bottom:6px;">
-            <div class="v9-feed-title"><span class="v9-ico-box sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M3 21h18"/></svg></span><span>장단기 금리차 (10Y-2Y) &amp; 연준 금리</span></div>
-            <span style="font-size:11px;color:var(--faint);white-space:nowrap;flex-shrink:0;" id="v10YcBadge">경기 침체 선행지표</span>
-          </div>
-          <div class="v10-yc-row">
-            <div class="v10-yc-box"><div class="v10-yc-k">미국 10년물</div><div class="v10-yc-v" id="v10T10">-</div></div>
-            <div class="v10-yc-box"><div class="v10-yc-k">미국 2년물</div><div class="v10-yc-v" id="v10T2">-</div></div>
-            <div class="v10-yc-box"><div class="v10-yc-k">10Y - 2Y 스프레드</div><div class="v10-yc-v" id="v10Spread">-</div></div>
-          </div>
-          <div style="font-size:12px;color:#94a3b8;line-height:1.55;margin-top:6px;" id="v10FedNote">
-            장단기 금리차(10Y-2Y) 실데이터 수신 상태를 확인 중입니다.
-          </div>
-        </div>
-        <div class="v10-panel">
-          <div class="v9-feed-head" style="margin-bottom:4px;">
-            <div class="v9-feed-title"><span class="v9-ico-box sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span><span>S&amp;P 500 11개 섹터 미니 히트맵</span></div>
-            <span style="font-size:11px;color:var(--faint);white-space:nowrap;flex-shrink:0;">대표 섹터 ETF 전일 등락</span>
-          </div>
-          <div class="v10-sector-grid" id="v10SectorGrid"></div>
-        </div>
-      </div>
+      
 
       <!-- 5C. v10.0 Interactive Kostolany Egg Model (Replaces Old Regime Matrix) -->
-      <div class="v10-egg-card" id="v10KostolanyCard">
-        <div class="v9-feed-head" style="margin-bottom:4px;">
-          <div class="v9-feed-title"><span class="v9-ico-box sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C7.5 2 5 8 5 13a7 7 0 0 0 14 0c0-5-2.5-11-7-11Z"/></svg></span><span>코스톨라니 달걀 모형 (금리·심리 6단계 사이클)</span></div>
-          <span style="font-size:11.5px;color:#7aa2d8;font-weight:700;" id="v10EggCurrentLbl">현재 추정 국면: 분석 중</span>
-        </div>
-        <div class="v10-egg-grid">
-          <div id="v10EggSvgWrap" style="display:flex;justify-content:center;"></div>
-          <div>
-            <div class="v10-egg-stage-list" id="v10EggStages"></div>
-            <div style="margin-top:10px;padding:10px 12px;border-radius:10px;background:#111824;border:1px solid rgba(255,255,255,0.07);font-size:12px;color:#cbd5e1;line-height:1.55;" id="v10EggDetail">
-              단계를 클릭하면 각 국면의 금리·거래량·투자자 심리 특징을 확인할 수 있습니다. (참고용 교육 모델 · 투자 권유 아님)
-            </div>
-          </div>
-        </div>
-      </div>
+      
 
       <!-- 6. Latest Naver Blog & YouTube Shorts WITH VISIBLE THUMBNAILS -->
       <div class="v9-creator-grid">
@@ -4752,78 +4553,19 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
 
       
       <!-- Wave 1 TOP 5 ④ & ⑤: KST Big-Event Countdown Calendar (.ics) + Backtest Small Sample & 3M MDD -->
-      <div class="ib-w1-grid" id="ibWave1KstBtGrid">
-        <div class="ib-w1-card" id="ibKstCalendarCard" aria-label="KST 기준 미국 증시 빅이벤트 캘린더">
-          <div class="ib-w1-head">
-            <h2 class="ib-w1-title">미국 증시 빅이벤트 캘린더 (KST)</h2>
-            <div style="display:flex;align-items:center;gap:6px;">
-              <span class="ib-w1-badge">한국시간 자동 기준</span>
-              <button type="button" class="ib-ics-btn" id="btnDownloadAllIcs">전체 .ics 받기</button>
-            </div>
-          </div>
-          <div class="ib-cal-list" id="ibKstCalList"></div>
-          <p style="font-size:11.5px;color:#94a3b8;margin:8px 0 0;">※ 미국 동부시간(ET)을 한국시간(KST)으로 환산해 표시합니다. 버튼 클릭 시 구글·애플 캘린더용 `.ics` 파일이 즉시 저장됩니다.</p>
-        </div>
-
-        <div class="ib-w1-card" id="ibWave1BacktestCard" aria-label="현재 온도 유사 국면 백테스트 및 3M MDD">
-          <div class="ib-w1-head">
-            <h2 class="ib-w1-title">과거 유사 국면 · 3개월 최대낙폭(3M MDD)</h2>
-            <span class="ib-w1-badge warn" id="ibBtSampleBadge" style="display:none;">Small sample (표본 부족 주의)</span>
-          </div>
-          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-            <div class="ib-bt-seg" id="ibBtRangeSeg" role="group" aria-label="백테스트 기간 필터">
-              <button type="button" class="on" data-yr="all">전체(2011~)</button>
-              <button type="button" data-yr="5">최근 5년</button>
-              <button type="button" data-yr="3">최근 3년</button>
-              <button type="button" data-yr="1">최근 1년</button>
-            </div>
-            <span style="font-size:11.5px;color:#94a3b8;" id="ibBtSummaryMeta">현재 공포탐욕 40.4 · 유사 국면 분석</span>
-          </div>
-          <div class="ib-tbl-wrap">
-            <table class="ib-w1-tbl" id="ibBtAnalogTbl">
-              <thead><tr><th>진입일 · 사건명</th><th>당시 공탐</th><th>3M MDD</th><th>3M 수익률</th><th>1Y 수익률</th></tr></thead>
-              <tbody id="ibBtAnalogBody"><tr><td colspan="5" style="color:#94a3b8;">백테스트 데이터 불러오는 중…</td></tr></tbody>
-            </table>
-          </div>
-          <p style="font-size:11.5px;color:#94a3b8;margin:8px 0 0;">※ 과거 유사 국면 통계이며 미래 수익을 보장하지 않습니다. 표본 15건 미만 또는 단기 구간은 Small sample 주의 배지가 자동 표시됩니다.</p>
-        </div>
-      </div>
+      
 
       <!-- Wave 1 TOP 5 ③: 2026 Numeric SEO FAQ + Related ETF & Calculator Cross-Link Table -->
-      <div class="ib-w1-card" id="ibWave1SeoEtfCard" style="margin:16px 0;" aria-label="2026 수치 연동 FAQ 및 연관 ETF 비교">
-        <div class="ib-w1-head">
-          <h2 class="ib-w1-title">관련 미국·국내 ETF 핵심 비교 &amp; 2026 자주 묻는 질문</h2>
-          <span class="ib-w1-badge" id="ibSeoDateBadge">2026-12-18 종가 기준</span>
-        </div>
-        <div class="ib-tbl-wrap">
-          <table class="ib-w1-tbl">
-            <thead><tr><th>ETF / 구분</th><th>추종 지수</th><th>총보수(연)</th><th>핵심 특징</th><th>바로 계산</th></tr></thead>
-            <tbody>
-              <tr><td><strong>QQQ</strong> (Invesco)</td><td>NASDAQ-100</td><td>0.18%</td><td>미국 대표 거래량 1위 · Open-End 전환</td><td><a href="./etf-compare/" style="color:#7dd3fc;">보수·세금 비교 →</a></td></tr>
-              <tr><td><strong>QQQM</strong> (Invesco)</td><td>NASDAQ-100</td><td>0.15%</td><td>장기 적립식 저보수 직투형</td><td><a href="./etf-compare/" style="color:#7dd3fc;">QQQ vs QQQM →</a></td></tr>
-              <tr><td><strong>TIGER 미국나스닥100</strong></td><td>NASDAQ-100</td><td>0.0068%</td><td>ISA·연금저축 과세이연 활용</td><td><a href="./tax-account-order/" style="color:#7dd3fc;">절세 계좌 순서 →</a></td></tr>
-              <tr><td><strong>VOO</strong> (Vanguard)</td><td>S&amp;P 500</td><td>0.03%</td><td>미국 대형주 500개 분산 핵심</td><td><a href="./portfolio-backtest/" style="color:#7dd3fc;">포트폴리오 비교 →</a></td></tr>
-              <tr><td><strong>SCHD</strong> (Schwab)</td><td>Dow Jones Dividend 100</td><td>0.06%</td><td>배당성장 복리 · 현금흐름 방어</td><td><a href="./drip-compound/" style="color:#7dd3fc;">DRIP 월배당 →</a></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="ib-faq-list" id="ibWave1FaqList">
-          <details class="ib-faq-det" open><summary>Q1. 오늘 미국 증시 종합 온도는 몇 점이며 어떻게 계산되나요?</summary><p id="ibFaqA1">2026-12-18 종가 기준 종합 시장 온도는 40.9점(보통)입니다. RSI(14), 나스닥 200일선 이격도(-1.46%), 공포탐욕지수(40.4), VIX(17.39), 풋/콜 비율(0.837) 등 5대 지표의 최근 5년 백분위를 동일 가중 평균해 산출합니다.</p></details>
-          <details class="ib-faq-det"><summary>Q2. 나스닥100이 200일 이동평균선 아래일 때 분할매수 전략은 어떻게 보나요?</summary><p id="ibFaqA2">2026-12-18 기준 나스닥100 200일선 이격도는 -1.46%, 52주 고점 대비 낙폭은 -11.27%입니다. 일시 몰빵 대신 8단계 분할매수 구간과 3개월 최대낙폭(3M MDD)을 함께 점검하는 것이 안전합니다.</p></details>
-          <details class="ib-faq-det"><summary>Q3. QQQ(0.18%)와 QQQM(0.15%), 국내상장 TIGER 미국나스닥100(0.0068%) 중 무엇이 유리한가요?</summary><p>단기 매매·유동성은 QQQ, 일반 직투 장기 적립은 QQQM(연 0.15%), 연금저축·ISA 세액공제 및 과세이연은 국내상장 ETF(연 0.0068%)가 세후 실질수익률에서 유리한 경우가 많습니다.</p></details>
-          <details class="ib-faq-det"><summary>Q4. 미국주식 양도소득세 250만 원 공제는 어떻게 적용되나요?</summary><p>매년 1월 1일~12월 31일 결제 기준으로 해외주식 전체 실현손익을 합산(손익통산)한 뒤 250만 원을 공제하고 초과분에 22%(지방소득세 포함)가 부과됩니다.</p></details>
-          <details class="ib-faq-det"><summary>Q5. 원/달러 환율 변동이 미국주식 수익률에 미치는 영향은?</summary><p id="ibFaqA5">2026-12-18 기준 원/달러 환율은 1,341.58원입니다. 달러 자산은 주가 등락과 환율 변동이 곱해져 원화 수익률이 결정되므로, 환율·환차익 실질수익률 계산기에서 시나리오별로 점검할 수 있습니다.</p></details>
-          <details class="ib-faq-det"><summary>Q6. 입력한 연봉·자산 금액이나 계산 기록이 외부 서버로 전송되나요?</summary><p>아니요. 재테크베이비의 모든 계산기와 목표자산 트래커는 100% 브라우저 로컬에서만 동작하며, 공유 링크에도 개인 금융 입력값을 포함하지 않습니다.</p></details>
-        </div>
-      </div>
+      
 
       <div id="matrix" style="display:none"></div>
 
       <div id="affSlotTemp" style="display:none"></div>
       <div class="aff-slot" data-aff="tradingView" style="display:none"></div>
+    </div>
     </section>
 
-    <section class="tab-pane" id="tab-macro">
+    <section class="tab-pane" id="tab-macro"><a class="ib-valgo" href="/valuation-band/"><b>지금 비싼 편일까</b><span>PER·CAPE로 본 위치와 10년 뒤 기대수익 →</span></a>
       <div class="v103-hub-hero" style="--hero-accent:#818cf8;border-top:3px solid #818cf8;">
         <div class="v103-hub-badge" style="color:#818cf8;background:#818cf818;border-color:#818cf840;">추세 · 밸류 · 거시지표 · 6종</div>
         <h2 class="v103-hub-h2">추세 · 밸류 · 거시지표 분석 대시보드</h2>
@@ -4948,6 +4690,144 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
         <div class="learn" id="l5"><b>마진 뎁트</b>는 미국 증권사 신용융자 잔고로, 빚을 내 주식을 산 규모입니다. 전년 대비 급증은 과열, 급감은 디레버리징(빚 축소) 신호로 봅니다. <b>하이일드 스프레드</b>는 신용이 낮은 회사채 금리에서 국채 금리를 뺀 값으로, 벌어질수록 신용시장이 불안하다는 뜻입니다. 주가보다 먼저 움직이는 경우가 많아 경고등으로 씁니다.</div>
       </section>
       </div>
+    <div class="v9-chart-card">
+        <div class="v9-chart-head" style="align-items:flex-start;">
+          <div>
+            <h2 class="v9-sec-title"><span class="v9-ico-box sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><span>미국 증시 추세 · 기술적 분석 &amp; 매물대 <a class="fn-ref" href="#fn-poc" title="지표 산출 기준 보기" aria-label="지표 산출 기준 보기">ⓘ</a></span></h2>
+            <p class="sec-sub" style="margin-top:3px;"><span id="vpModeBadge" style="display:none"></span>S&amp;P 500 / 나스닥100 전환 · 일/주/월봉 · 최대 5년 · 피보나치·엘리엇·볼린저·RSI/MACD</p>
+          </div>
+          <div class="v10-chart-controls">
+            <div class="v10-seg" id="segIdx">
+              <button type="button" class="on" data-idx="spx">S&amp;P 500</button>
+              <button type="button" data-idx="ndx">나스닥100</button>
+            </div>
+            <div class="v10-seg" id="segTf">
+              <button type="button" class="on" data-tf="D">일봉</button>
+              <button type="button" data-tf="W">주봉</button>
+              <button type="button" data-tf="M">월봉</button>
+            </div>
+            <div class="v10-seg" id="segRange">
+              <button type="button" data-rg="63">3M</button>
+              <button type="button" class="on" data-rg="140">6M</button>
+              <button type="button" data-rg="252">1Y</button>
+              <button type="button" data-rg="756">3Y</button>
+              <button type="button" data-rg="1260">5Y</button>
+            </div>
+      
+            <a class="ib-tv-hdr-btn" id="v10TvHdrBtn" href="https://www.tradingview.com/?aff_id=1178037&source=investingbaby" target="_blank" rel="noopener sponsored nofollow" onclick="try{if(typeof gtag==='function')gtag('event','affiliate_click',{partner:'tradingview',slot:'home_tech_chart_header'});}catch(e){}" title="TradingView 공식 파트너 링크 (첫 결제 $15 할인 · 제휴 링크)"><svg width="16" height="11" viewBox="0 0 36 28" fill="currentColor" aria-hidden="true" style="flex-shrink:0"><path d="M14 22H7V11H0V4h14v18zM28 22h-8l7.5-18h8L28 22z"/><circle cx="20" cy="8" r="4"/></svg><span>TradingView</span><span class="tv-disc">$15 할인 ↗</span><span class="tv-ad">제휴</span></a>
+          </div>
+        </div>
+        <div class="toggle-row" style="margin-bottom:10px;">
+          <label class="tog"><input type="checkbox" id="chkCandle" checked /> 캔들</label>
+          <label class="tog"><input type="checkbox" id="chkMaAll" checked /> 이동평균선(50·120·200)</label>
+          <label class="tog"><input type="checkbox" id="chkBb" /> 볼린저밴드(20,2σ)</label>
+          <label class="tog"><input type="checkbox" id="chkFib" /> 피보나치·엘리엇 가이드</label>
+          <label class="tog"><input type="checkbox" id="chkCloud" /> 일목구름</label>
+          <label class="tog"><input type="checkbox" id="chkVp" checked /> 매물대(POC)</label>
+          <div class="v10-seg" id="segOsc" style="margin-left:auto;">
+            <button type="button" class="on" data-osc="rsi">RSI(14)</button>
+            <button type="button" data-osc="macd">MACD</button>
+            <button type="button" data-osc="off">숨김</button>
+          </div>
+        </div>
+        <div class="g2 v10-tech-layout">
+          <div>
+            <div id="techChart" class="chart-box" style="height:330px;"></div>
+            <div id="subOscChart" class="chart-box" style="height:125px;margin-top:8px;"></div>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;padding:12px;background:var(--panel2);">
+            <div>
+              <div style="font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:6px;">가격대별 변동폭 집중도 (POC · 고저폭 가중)</div>
+              <div id="vpChart" style="width:100%;height:350px;"></div>
+            </div>
+            <div style="font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px;" id="vpSummary">
+              최대 매물대(POC): <b class="num" style="color:var(--watch)">-</b>
+            </div>
+          </div>
+        </div>
+        <div class="ib-tv-chart-foot" id="v10TechTvFooter">
+          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+            <span style="display:inline-flex;align-items:center;color:#38bdf8;"><svg width="16" height="11" viewBox="0 0 36 28" fill="currentColor" aria-hidden="true" style="flex-shrink:0"><path d="M14 22H7V11H0V4h14v18zM28 22h-8l7.5-18h8L28 22z"/><circle cx="20" cy="8" r="4"/></svg></span>
+            <span>실시간 분봉·200일선 알림·매물대 세부 작도는 <b style="color:var(--text);">TradingView</b>에서 확인하세요</span>
+            <span style="font-size:10.5px;opacity:.75;">(공식 파트너 제휴 링크 · 첫 결제 $15 할인)</span>
+          </div>
+          <a href="https://www.tradingview.com/?aff_id=1178037&source=investingbaby" target="_blank" rel="noopener sponsored nofollow" onclick="try{if(typeof gtag==='function')gtag('event','affiliate_click',{partner:'tradingview',slot:'home_tech_chart_footer'});}catch(e){}">TradingView $15 할인 열기 ↗</a>
+        </div>
+      </div>
+<div class="v10-macro-grid">
+        <div class="v10-panel">
+          <div class="v9-feed-head" style="margin-bottom:6px;">
+            <div class="v9-feed-title"><span class="v9-ico-box sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M3 21h18"/></svg></span><span>장단기 금리차 (10Y-2Y) &amp; 연준 금리</span></div>
+            <span style="font-size:11px;color:var(--faint);white-space:nowrap;flex-shrink:0;" id="v10YcBadge">경기 침체 선행지표</span>
+          </div>
+          <div class="v10-yc-row">
+            <div class="v10-yc-box"><div class="v10-yc-k">미국 10년물</div><div class="v10-yc-v" id="v10T10">-</div></div>
+            <div class="v10-yc-box"><div class="v10-yc-k">미국 2년물</div><div class="v10-yc-v" id="v10T2">-</div></div>
+            <div class="v10-yc-box"><div class="v10-yc-k">10Y - 2Y 스프레드</div><div class="v10-yc-v" id="v10Spread">-</div></div>
+          </div>
+          <div style="font-size:12px;color:#94a3b8;line-height:1.55;margin-top:6px;" id="v10FedNote">
+            장단기 금리차(10Y-2Y) 실데이터 수신 상태를 확인 중입니다.
+          </div>
+        </div>
+        <div class="v10-panel">
+          <div class="v9-feed-head" style="margin-bottom:4px;">
+            <div class="v9-feed-title"><span class="v9-ico-box sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span><span>S&amp;P 500 11개 섹터 미니 히트맵</span></div>
+            <span style="font-size:11px;color:var(--faint);white-space:nowrap;flex-shrink:0;">대표 섹터 ETF 전일 등락</span>
+          </div>
+          <div class="v10-sector-grid" id="v10SectorGrid"></div>
+        </div>
+      </div>
+<div class="v10-egg-card" id="v10KostolanyCard">
+        <div class="v9-feed-head" style="margin-bottom:4px;">
+          <div class="v9-feed-title"><span class="v9-ico-box sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C7.5 2 5 8 5 13a7 7 0 0 0 14 0c0-5-2.5-11-7-11Z"/></svg></span><span>코스톨라니 달걀 모형 (금리·심리 6단계 사이클)</span></div>
+          <span style="font-size:11.5px;color:#7aa2d8;font-weight:700;" id="v10EggCurrentLbl">현재 추정 국면: 분석 중</span>
+        </div>
+        <div class="v10-egg-grid">
+          <div id="v10EggSvgWrap" style="display:flex;justify-content:center;"></div>
+          <div>
+            <div class="v10-egg-stage-list" id="v10EggStages"></div>
+            <div style="margin-top:10px;padding:10px 12px;border-radius:10px;background:#111824;border:1px solid rgba(255,255,255,0.07);font-size:12px;color:#cbd5e1;line-height:1.55;" id="v10EggDetail">
+              단계를 클릭하면 각 국면의 금리·거래량·투자자 심리 특징을 확인할 수 있습니다. (참고용 교육 모델 · 투자 권유 아님)
+            </div>
+          </div>
+        </div>
+      </div>
+<div class="ib-w1-grid" id="ibWave1KstBtGrid">
+        <div class="ib-w1-card" id="ibKstCalendarCard" aria-label="KST 기준 미국 증시 빅이벤트 캘린더">
+          <div class="ib-w1-head">
+            <h2 class="ib-w1-title">미국 증시 빅이벤트 캘린더 (KST)</h2>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span class="ib-w1-badge">한국시간 자동 기준</span>
+              <button type="button" class="ib-ics-btn" id="btnDownloadAllIcs">전체 .ics 받기</button>
+            </div>
+          </div>
+          <div class="ib-cal-list" id="ibKstCalList"></div>
+          <p style="font-size:11.5px;color:#94a3b8;margin:8px 0 0;">※ 미국 동부시간(ET)을 한국시간(KST)으로 환산해 표시합니다. 버튼 클릭 시 구글·애플 캘린더용 `.ics` 파일이 즉시 저장됩니다.</p>
+        </div>
+
+        <div class="ib-w1-card" id="ibWave1BacktestCard" aria-label="현재 온도 유사 국면 백테스트 및 3M MDD">
+          <div class="ib-w1-head">
+            <h2 class="ib-w1-title">과거 유사 국면 · 3개월 최대낙폭(3M MDD)</h2>
+            <span class="ib-w1-badge warn" id="ibBtSampleBadge" style="display:none;">Small sample (표본 부족 주의)</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <div class="ib-bt-seg" id="ibBtRangeSeg" role="group" aria-label="백테스트 기간 필터">
+              <button type="button" class="on" data-yr="all">전체(2011~)</button>
+              <button type="button" data-yr="5">최근 5년</button>
+              <button type="button" data-yr="3">최근 3년</button>
+              <button type="button" data-yr="1">최근 1년</button>
+            </div>
+            <span style="font-size:11.5px;color:#94a3b8;" id="ibBtSummaryMeta">현재 공포탐욕 40.4 · 유사 국면 분석</span>
+          </div>
+          <div class="ib-tbl-wrap">
+            <table class="ib-w1-tbl" id="ibBtAnalogTbl">
+              <thead><tr><th>진입일 · 사건명</th><th>당시 공탐</th><th>3M MDD</th><th>3M 수익률</th><th>1Y 수익률</th></tr></thead>
+              <tbody id="ibBtAnalogBody"><tr><td colspan="5" style="color:#94a3b8;">백테스트 데이터 불러오는 중…</td></tr></tbody>
+            </table>
+          </div>
+          <p style="font-size:11.5px;color:#94a3b8;margin:8px 0 0;">※ 과거 유사 국면 통계이며 미래 수익을 보장하지 않습니다. 표본 15건 미만 또는 단기 구간은 Small sample 주의 배지가 자동 표시됩니다.</p>
+        </div>
+      </div>
     </section>
 
     <section class="tab-pane" id="tab-chart">
@@ -5013,9 +4893,9 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
       <div class="v103-hub-hero" style="--hero-accent:#10b981;border-top:3px solid #10b981;">
         <div class="v103-hub-badge" style="color:#2dd4bf;background:#2dd4bf18;border-color:#2dd4bf40;">전략 · ETF · 시뮬레이션 · 8종</div>
         <h2 class="v103-hub-h2">전략 · ETF · 시뮬레이션 도구 대시보드</h2>
-        <p class="v103-hub-sub">8단계 분할매수·과거 백테스트부터 하락장 대응 시뮬레이터, 투자거장 13F 포트폴리오, 자산배분·은퇴 점검까지 한곳에 모았습니다.</p>
+        <p class="v103-hub-sub">과거 백테스트부터 하락장 대응 시뮬레이터, 투자거장 13F 포트폴리오, 자산배분·은퇴 점검까지 한곳에 모았습니다.</p>
         <div class="v103-quick-row">
-          <button type="button" class="v103-quick-btn" onclick="document.getElementById('ibStratCalcAnchor')?.scrollIntoView({behavior:'smooth'})">⚡ 내장 8단계 분할매수</button>
+          
           <button type="button" class="v103-quick-btn" onclick="v9Jump('tab-bt')">⚡ 과거 백테스트</button>
           <button type="button" class="v103-quick-btn" onclick="v9Jump('tab-etf')">⚡ 한·미 ETF 심층 비교</button>
           <button type="button" class="v103-quick-btn" onclick="v9Jump('tab-pf')">⚡ 포트폴리오·리밸런싱</button>
@@ -5151,11 +5031,11 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
 
       <div id="ibStratCalcAnchor" class="ib-strat-sec-lbl">
         <span>내장 전략 시뮬레이터</span>
-        <span class="sub">아래에서 8단계 분할매수·양도세 계산기를 바로 실행할 수 있습니다.</span>
+        <span class="sub">양도세를 바로 계산할 수 있습니다.</span>
       </div>
       <div class="g2">
         <!-- 적립식 vs 8단계 분할매수 -->
-        <div class="sec-card">
+        <div class="sec-card" hidden>
           <h2 class="sec-title">📊 05-1. 적립식(DCA) vs 8단계 분할매수</h2>
           <p class="sec-sub" style="margin-bottom:14px;">매달 고정 금액 적립과 하락장 가중(공포 시 비중 확대) 8단계 전략의 누적 자산 차이입니다.</p>
           <div class="g2" style="margin-bottom:10px;">
@@ -5191,7 +5071,7 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
       <div class="ad-wrap ad-empty" id="adSlotInContent"><div class="ad-lbl">SPONSORED</div></div>
       <div id="affSlotTax"></div>
       <div class="legacy-wrap">
-        <section class="sec" id="s6" aria-labelledby="h-s6">
+        <details class="ib-fold"><summary>8단계 비중표 · 검증 결과 권하지 않아요</summary><p class="ib-foldnote">1991년부터 이 표대로 비중을 옮겼다면 나스닥100 최대 낙폭이 −92%였어요. 절반만 주식으로 들고 있는 것(−47%)보다도 나빴어요. 종목별 비중 계산만 쓰세요.</p><section class="sec" id="s6" aria-labelledby="h-s6">
         <div class="sec-h"><span class="idx">6</span><h2 id="h-s6">8단계 매수전략</h2>
           <div class="sec-tools"><button class="btn ghost learn-btn" data-learn="l6" type="button">알아보기</button></div></div>
         <p class="q">6.1 그래서 내 계좌는 지금 몇 단계인가?</p>
@@ -5216,9 +5096,35 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
         <div class="muted" style="font-size:13px;margin-bottom:8px" id="scenSub"></div>
         <div class="grid g3" id="scenGrid"></div>
         <div class="learn" id="l6"><b>8단계 매수전략</b>은 104주 최고가 대비 하락률에 따라 주식·채권·2배 레버리지 비중을 미리 정해 둔 운영자 개인의 규칙표입니다. <b>전고점 산식</b>은 최근 730일 중 기준 낙폭(기본 12%) 이상 하락이 처음 시작된 고점을 찾는 Google Sheets LET 수식을 그대로 옮겼습니다. 리밸런싱 계산기는 단계 비중을 같은 그룹 종목에 균등 배분해 목표 금액과 차이를 보여 줍니다. 투자 권유가 아닌 계산 도구입니다.</div>
-      </section>
+      </section></details>
       </div>
       
+    <div class="ib-w1-card" id="ibWave1SeoEtfCard" style="margin:16px 0;" aria-label="2026 수치 연동 FAQ 및 연관 ETF 비교">
+        <div class="ib-w1-head">
+          <h2 class="ib-w1-title">관련 미국·국내 ETF 핵심 비교 &amp; 2026 자주 묻는 질문</h2>
+          <span class="ib-w1-badge" id="ibSeoDateBadge">2026-12-18 종가 기준</span>
+        </div>
+        <div class="ib-tbl-wrap">
+          <table class="ib-w1-tbl">
+            <thead><tr><th>ETF / 구분</th><th>추종 지수</th><th>총보수(연)</th><th>핵심 특징</th><th>바로 계산</th></tr></thead>
+            <tbody>
+              <tr><td><strong>QQQ</strong> (Invesco)</td><td>NASDAQ-100</td><td>0.18%</td><td>미국 대표 거래량 1위 · Open-End 전환</td><td><a href="./etf-compare/" style="color:#7dd3fc;">보수·세금 비교 →</a></td></tr>
+              <tr><td><strong>QQQM</strong> (Invesco)</td><td>NASDAQ-100</td><td>0.15%</td><td>장기 적립식 저보수 직투형</td><td><a href="./etf-compare/" style="color:#7dd3fc;">QQQ vs QQQM →</a></td></tr>
+              <tr><td><strong>TIGER 미국나스닥100</strong></td><td>NASDAQ-100</td><td>0.0068%</td><td>ISA·연금저축 과세이연 활용</td><td><a href="./tax-account-order/" style="color:#7dd3fc;">절세 계좌 순서 →</a></td></tr>
+              <tr><td><strong>VOO</strong> (Vanguard)</td><td>S&amp;P 500</td><td>0.03%</td><td>미국 대형주 500개 분산 핵심</td><td><a href="./portfolio-backtest/" style="color:#7dd3fc;">포트폴리오 비교 →</a></td></tr>
+              <tr><td><strong>SCHD</strong> (Schwab)</td><td>Dow Jones Dividend 100</td><td>0.06%</td><td>배당성장 복리 · 현금흐름 방어</td><td><a href="./drip-compound/" style="color:#7dd3fc;">DRIP 월배당 →</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="ib-faq-list" id="ibWave1FaqList">
+          <details class="ib-faq-det" open><summary>Q1. 오늘 미국 증시 종합 온도는 몇 점이며 어떻게 계산되나요?</summary><p id="ibFaqA1">회사채 금리차(신용), VIX(불안), 52주 최고가 대비 낙폭을 각각 지난 3년과 비교해 0~100으로 바꾼 뒤 평균 낸 점수입니다. 낮을수록 식은 시장, 높을수록 달아오른 시장입니다. 그날까지의 값만 씁니다.</p></details>
+          <details class="ib-faq-det"><summary>Q2. 나스닥100이 200일 이동평균선 아래일 때 분할매수 전략은 어떻게 보나요?</summary><p id="ibFaqA2">1986년 이후 200일선 아래로 내려간 42번 중 1년 뒤 오른 경우는 88%였습니다. 다만 큰 하락은 이 선 아래에서 깊어졌습니다. 오늘 위치는 200일선 화면에서 확인하세요.</p></details>
+          <details class="ib-faq-det"><summary>Q3. QQQ(0.18%)와 QQQM(0.15%), 국내상장 TIGER 미국나스닥100(0.0068%) 중 무엇이 유리한가요?</summary><p>단기 매매·유동성은 QQQ, 일반 직투 장기 적립은 QQQM(연 0.15%), 연금저축·ISA 세액공제 및 과세이연은 국내상장 ETF(연 0.0068%)가 세후 실질수익률에서 유리한 경우가 많습니다.</p></details>
+          <details class="ib-faq-det"><summary>Q4. 미국주식 양도소득세 250만 원 공제는 어떻게 적용되나요?</summary><p>매년 1월 1일~12월 31일 결제 기준으로 해외주식 전체 실현손익을 합산(손익통산)한 뒤 250만 원을 공제하고 초과분에 22%(지방소득세 포함)가 부과됩니다.</p></details>
+          <details class="ib-faq-det"><summary>Q5. 원/달러 환율 변동이 미국주식 수익률에 미치는 영향은?</summary><p id="ibFaqA5">2026-12-18 기준 원/달러 환율은 1,341.58원입니다. 달러 자산은 주가 등락과 환율 변동이 곱해져 원화 수익률이 결정되므로, 환율·환차익 실질수익률 계산기에서 시나리오별로 점검할 수 있습니다.</p></details>
+          <details class="ib-faq-det"><summary>Q6. 입력한 연봉·자산 금액이나 계산 기록이 외부 서버로 전송되나요?</summary><p>아니요. 재테크베이비의 모든 계산기와 목표자산 트래커는 100% 브라우저 로컬에서만 동작하며, 공유 링크에도 개인 금융 입력값을 포함하지 않습니다.</p></details>
+        </div>
+      </div>
     </section>
 
     <section class="tab-pane" id="tab-pf">
@@ -5993,11 +5899,11 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
     </div>
   
 <!-- IB_EDITORIAL_GUIDE_FAQ_START -->
-<section class="ib-editorial-guide" style="margin:24px auto;max-width:1040px;padding:22px 20px;border-radius:16px;background:rgba(15,23,42,0.72);border:1px solid rgba(148,163,184,0.2);"><div style="font-size:11.5px;font-weight:700;color:#38bdf8;letter-spacing:0.04em;margin-bottom:6px;">2026 공식 기준 · 오리지널 해설 가이드</div><h2 style="margin:0 0 14px;font-size:19px;font-weight:800;color:#f8fafc;line-height:1.4;">미국증시 온도계 & 도구 허브 활용 해설</h2><p style="margin:0 0 12px;color:#cbd5e1;font-size:14px;line-height:1.8;">재테크베이비 미국증시 투자 허브는 나스닥100(NDX)과 S&P500의 장기 추세, 200일 이동평균선 이격도, 변동성 지수(VIX), 공포·탐욕 지수 등 핵심 시장 지표를 한 화면에서 점검하고, 곧바로 실전 계산기로 이어서 의사결정을 시뮬레이션할 수 있도록 설계된 무료 웹 도구 모음입니다.</p>
+<details class="ib-fold"><summary>온도계 읽는 법과 자주 묻는 질문</summary><section class="ib-editorial-guide" style="margin:24px auto;max-width:1040px;padding:22px 20px;border-radius:16px;background:rgba(15,23,42,0.72);border:1px solid rgba(148,163,184,0.2);"><div style="font-size:11.5px;font-weight:700;color:#38bdf8;letter-spacing:0.04em;margin-bottom:6px;">2026 공식 기준 · 오리지널 해설 가이드</div><h2 style="margin:0 0 14px;font-size:19px;font-weight:800;color:#f8fafc;line-height:1.4;">미국증시 온도계 & 도구 허브 활용 해설</h2><p style="margin:0 0 12px;color:#cbd5e1;font-size:14px;line-height:1.8;">재테크베이비 미국증시 투자 허브는 나스닥100(NDX)과 S&P500의 장기 추세, 200일 이동평균선 이격도, 변동성 지수(VIX), 공포·탐욕 지수 등 핵심 시장 지표를 한 화면에서 점검하고, 곧바로 실전 계산기로 이어서 의사결정을 시뮬레이션할 수 있도록 설계된 무료 웹 도구 모음입니다.</p>
 <p style="margin:0 0 12px;color:#cbd5e1;font-size:14px;line-height:1.8;">개인 투자자가 미국주식 시장에서 가장 자주 겪는 어려움은 '시장 분위기(뉴스·SNS)'와 '객관적 수치(추세·세금·환율)'를 분리하지 못해 감정적인 매매를 반복하는 데 있습니다. 예를 들어 나스닥 지수가 단기 급락할 때 단순히 공포심에 매도하거나, 반대로 과열 구간에서 무리하게 추격 매수하는 실수가 잦습니다. 미국증시 온도계는 지수의 현재 위치를 200일 이동평균선 대비 이격도와 주요 매크로 지표 기준으로 시각화해, 지금이 장기 평균 대비 과열 구간인지 조정 구간인지를 차분하게 확인하는 출발점 역할을 합니다.</p>
 <p style="margin:0 0 12px;color:#cbd5e1;font-size:14px;line-height:1.8;">시장 온도를 확인한 뒤에는 실제 내 계좌의 숫자로 넘어가는 과정이 중요합니다. 같은 지수에 투자하더라도 환전 수수료와 환율 변동, 해외주식 양도소득세 250만 원 공제 활용 여부, ISA·연금저축 계좌의 과세 이연 효과, ETF 총보수 차이에 따라 세후 실수령액은 크게 달라집니다. 재테크베이비 허브의 모든 계산기는 회원가입이나 로그인 없이 브라우저 안에서만 계산이 이루어지며, 사용자가 입력한 금액이나 수익 데이터는 외부 서버로 저장·전송되지 않습니다. 단, 본 사이트의 지표와 시뮬레이션 결과는 정보 제공 및 개인 학습 목적이며, 투자·세무 자문에 해당하지 않으므로 실제 매매와 세금 신고 전에는 증권사 및 국세청 기준을 함께 확인하시기 바랍니다.</p><h3 style="margin:18px 0 10px;font-size:16px;font-weight:800;color:#f8fafc;">자주 묻는 질문 (FAQ)</h3><details style="background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.18);border-radius:10px;padding:12px 14px;margin-bottom:8px;"><summary style="cursor:pointer;font-weight:700;color:#f1f5f9;font-size:14px;line-height:1.5;">Q1. 미국증시 온도계는 어떤 지표를 기준으로 보여주나요?</summary><div style="margin-top:8px;color:#cbd5e1;font-size:13.5px;line-height:1.7;">나스닥100 및 S&P500의 200일 이동평균선 대비 이격도, 시장 변동성(VIX), 공포·탐욕 심리 지표 등 장기 추세와 단기 심리를 함께 점검할 수 있는 공개 시장 지표를 기준으로 정리합니다.</div></details>
 <details style="background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.18);border-radius:10px;padding:12px 14px;margin-bottom:8px;"><summary style="cursor:pointer;font-weight:700;color:#f1f5f9;font-size:14px;line-height:1.5;">Q2. 계산기에 입력한 내 투자금이나 연봉이 서버에 저장되나요?</summary><div style="margin-top:8px;color:#cbd5e1;font-size:13.5px;line-height:1.7;">아니요. 재테크베이비의 모든 계산기는 사용자 브라우저 내부에서만 동작하며, 입력한 금액·수익·연봉 정보는 서버에 저장되거나 분석 도구로 전송되지 않습니다.</div></details>
-<details style="background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.18);border-radius:10px;padding:12px 14px;margin-bottom:8px;"><summary style="cursor:pointer;font-weight:700;color:#f1f5f9;font-size:14px;line-height:1.5;">Q3. 초보 투자자는 어떤 순서로 도구를 쓰면 좋나요?</summary><div style="margin-top:8px;color:#cbd5e1;font-size:13.5px;line-height:1.7;">홈에서 미국증시 추세와 200일선 이격도를 먼저 확인한 뒤, 환율 실수령 계산기, 해외주식 양도세 계산기, ETF 보수·배당 계산기 순서로 본인 계좌에 맞는 도구를 점검하는 것을 권장합니다.</div></details></section>
+<details style="background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.18);border-radius:10px;padding:12px 14px;margin-bottom:8px;"><summary style="cursor:pointer;font-weight:700;color:#f1f5f9;font-size:14px;line-height:1.5;">Q3. 초보 투자자는 어떤 순서로 도구를 쓰면 좋나요?</summary><div style="margin-top:8px;color:#cbd5e1;font-size:13.5px;line-height:1.7;">홈에서 미국증시 추세와 200일선 이격도를 먼저 확인한 뒤, 환율 실수령 계산기, 해외주식 양도세 계산기, ETF 보수·배당 계산기 순서로 본인 계좌에 맞는 도구를 점검하는 것을 권장합니다.</div></details></section></details>
 <!-- IB_EDITORIAL_GUIDE_FAQ_END -->
 </main>
 
@@ -6028,7 +5934,7 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
   <div class="ad-slot" id="adSlotFooter" style="display:none;"></div>
 
   
-    <section class="v10-panel" style="margin:18px auto 0;max-width:1240px;" id="v10All36Hub">
+    <details class="ib-fold"><summary>계산기 전체 보기</summary><section class="v10-panel" style="margin:18px auto 0;max-width:1240px;" id="v10All36Hub">
       <div class="v9-feed-head" style="margin-bottom:10px;">
         <div class="v9-feed-title"><span class="v9-ico-box sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8"/><path d="M8 11h2"/><path d="M14 11h2"/><path d="M8 15h2"/><path d="M14 15h2"/></svg></span><span>2026 금융 · 세금 · 월급 · 미국주식 계산기 44종 전체 바로가기</span></div>
         <a class="v9-feed-more" href="./calculators/">44종 전체 허브 열기 →</a>
@@ -6036,9 +5942,9 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
       <div style="display:flex;flex-wrap:wrap;gap:6px;">
         <a class="v5-seo-pill" style="text-decoration:none;" href="./fear-greed/">오늘의 공포탐욕지수 가이드</a><a class="v5-seo-pill" style="text-decoration:none;" href="./nasdaq-200ma/">나스닥100 200일선 이격도</a><a class="v5-seo-pill" style="text-decoration:none;" href="./capital-gains-tax/">2026 미국주식 양도세 계산기</a><a class="v5-seo-pill" style="text-decoration:none;" href="./dividend-calc/">2026 미국 월배당 계산기</a><a class="v5-seo-pill" style="text-decoration:none;" href="./isa-pension/">2026 ISA·연금저축 절세 비교</a><a class="v5-seo-pill" style="text-decoration:none;" href="./etf-compare/">QQQ vs QQQM vs 국내 ETF 비교</a><a class="v5-seo-pill" style="text-decoration:none;" href="./salary-net-2026/">2026 연봉 실수령액 & 인상 체감 계산기</a><a class="v5-seo-pill" style="text-decoration:none;" href="./severance-irp/">퇴직금 · 퇴직소득세 & IRP 연금 수령 절세 비교기</a><a class="v5-seo-pill" style="text-decoration:none;" href="./job-switch-offer/">이직 연봉 협상 실질 가치 & 손익분기점 계산기</a><a class="v5-seo-pill" style="text-decoration:none;" href="./unemployment-benefit/">2026 실업급여(구직급여) 수령액 · 지급기간 계산기</a><a class="v5-seo-pill" style="text-decoration:none;" href="./parental-leave/">2026 육아휴직 급여 & 맞벌이 6+6 부모육아휴직 계산기</a><a class="v5-seo-pill" style="text-decoration:none;" href="./year-end-tax-2026/">2027 연말정산(2026 귀속) 환급 시뮬레이터</a><a class="v5-seo-pill" style="text-decoration:none;" href="./sim-fire-retirement/">🔥 파이어·은퇴 초정밀 시뮬레이터</a><a class="v5-seo-pill" style="text-decoration:none;" href="./sim-home-buy/">🏠 내집마련·DSR 3단계 시뮬레이터</a><a class="v5-seo-pill" style="text-decoration:none;" href="./sim-us-tax-isa/">🇺🇸 미국주식 양도세·ISA 시뮬레이터</a><a class="v5-seo-pill" style="text-decoration:none;" href="./financial-income-tax/">금융소득종합과세 & 건보료 피부양자 탈락 판정기</a><a class="v5-seo-pill" style="text-decoration:none;" href="./freelancer-tax/">종합소득세 · 프리랜서 3.3% 환급 계산기</a><a class="v5-seo-pill" style="text-decoration:none;" href="./side-hustle-tax/">직장인 부업 · N잡 합산 세금 & 보수외 건보료 계산기</a><a class="v5-seo-pill" style="text-decoration:none;" href="./gift-tax-planner/">증여세 & 가족 10년 분할 증여 절세 플래너</a><a class="v5-seo-pill" style="text-decoration:none;" href="./stress-dsr-calc/">2026 스트레스 DSR 3단계 대출 한도 계산기</a><a class="v5-seo-pill" style="text-decoration:none;" href="./mortgage-compare/">주담대 상환방식 3종 & 중도상환 이자 절감 시뮬레이터</a><a class="v5-seo-pill" style="text-decoration:none;" href="./jeonse-vs-wolse/">전세 vs 월세 기회비용 & 전월세 전환율 비교기</a><a class="v5-seo-pill" style="text-decoration:none;" href="./stock-averaging/">주식 물타기 평단가 & 본전 회복률 계산기</a><a class="v5-seo-pill" style="text-decoration:none;" href="./leverage-decay/">레버리지 ETF (TQQQ · SOXL) 음의 복리 시뮬레이터</a><a class="v5-seo-pill" style="text-decoration:none;" href="./drip-compound/">미국주식 배당 재투자(DRIP) 복리 성장 시뮬레이터</a><a class="v5-seo-pill" style="text-decoration:none;" href="./lump-vs-dca/">거치식(목돈 일시투자) vs 적립식(분할매수) 비교기</a><a class="v5-seo-pill" style="text-decoration:none;" href="./us-stock-fx-return/">서학개미 원/달러 환율 손익 & 환전 수수료 계산기</a><a class="v5-seo-pill" style="text-decoration:none;" href="./tax-account-order/">ISA · 연금저축 · IRP 최적 납입 순서 계산기</a><a class="v5-seo-pill" style="text-decoration:none;" href="./national-pension-bep/">국민연금 조기수령 vs 정상 vs 연기연금 손익분기 나이 계산기</a><a class="v5-seo-pill" style="text-decoration:none;" href="./retirement-drawdown/">은퇴자금 4% 룰 & 자산 고갈 나이 시뮬레이터</a><a class="v5-seo-pill" style="text-decoration:none;" href="./child-gift-compound/">미성년 자녀 2,000만 원 증여 20년 복리 플랜 계산기</a><a class="v5-seo-pill" style="text-decoration:none;" href="./dc-vs-db-pension/">퇴직연금 DC형 vs DB형 수익률 격차 계산기</a>
       </div>
-    </section>
+    </section></details>
 
-<section class="v9-glossary" id="glossarySection" aria-label="지표 및 용어 주석">
+<details class="ib-fold"><summary>용어 풀이</summary><section class="v9-glossary" id="glossarySection" aria-label="지표 및 용어 주석">
     <div class="v9-gloss-card">
       <div class="v9-gloss-head">
         <div class="v9-feed-title"><span class="v9-ico-box sm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span><span>용어 · 지표 주석 (처음 보시는 분들을 위한 안내)</span></div>
@@ -6050,12 +5956,12 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
           <dd>CNN이 주가 모멘텀·정크본드 수요·옵션 풋/콜·변동성 등 7개 지표를 0~100점으로 합산한 투자심리 지표입니다. 25 이하는 극단적 공포, 75 이상은 극단적 탐욕 구간으로 봅니다.</dd>
         </div>
         <div class="v9-gloss-item" id="fn-dd">
-          <dt><span class="v9-gloss-num">[2]</span> 104주 고점 대비 낙폭 (Drawdown) &amp; 8단계 전략</dt>
+          <dt><span class="v9-gloss-num">[2]</span> 2년 최고가 대비 낙폭</dt>
           <dd>최근 2년(104주) 최고가 대비 현재 주가가 몇 % 떨어져 있는지 보여줍니다. -8%(-1단계), -12%(-2단계), -20%(-3단계), -30%(-4단계) 기준으로 비중을 나누는 참고 규칙입니다.</dd>
         </div>
         <div class="v9-gloss-item" id="fn-temp">
-          <dt><span class="v9-gloss-num">[3]</span> 미국 증시 종합 온도 (Market Temp)</dt>
-          <dd>RSI·200일선 이격도·공포탐욕·VIX(역방향)·풋/콜(역방향) 5개 지표의 최근 5년 백분위를 평균 낸 0~100 점수입니다. 낮을수록 시장이 차갑게 식은(냉각) 구간입니다.</dd>
+          <dt><span class="v9-gloss-num">[3]</span> 미장온도계</dt>
+          <dd>회사채 금리차(신용), VIX(불안), 52주 최고가 대비 낙폭을 각각 지난 3년과 비교해 0~100으로 바꾼 뒤 평균 낸 점수입니다. 낮을수록 식은 시장, 높을수록 달아오른 시장입니다. 그날까지의 값만 씁니다.</dd>
         </div>
         <div class="v9-gloss-item" id="fn-ma200">
           <dt><span class="v9-gloss-num">[4]</span> 200일 이동평균선 &amp; 이격도 (200MA)</dt>
@@ -6079,7 +5985,7 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
         </div>
       </dl>
     </div>
-  </section>
+  </section></details>
 
   <footer class="hub-footer">
     <div id="srcList" style="max-width:1260px;margin:0 auto 16px;"></div>
@@ -6105,7 +6011,7 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
       <div class="ib-ftr-col">
         <h4>시장 진단</h4>
         <a href="javascript:void(0)" onclick="switchTab('tab-temp');return false;">공포탐욕지수</a>
-        <a href="javascript:void(0)" onclick="switchTab('tab-temp');return false;">104주 고점 낙폭</a>
+        <a href="javascript:void(0)" onclick="switchTab('tab-temp');return false;">2년 최고가 대비 낙폭</a>
         <a href="javascript:void(0)" onclick="switchTab('tab-macro');return false;">매크로·금리·환율</a>
         <a href="javascript:void(0)" onclick="switchTab('tab-chart');return false;">200일선 추세 차트</a>
       </div>
@@ -6133,7 +6039,7 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
     </div>
     
     <!-- IB_SEO_FULL_DIRECTORY_261222: 100% Sitemap Crawlability & EN Hub Switcher -->
-    <div id="ibSeoFullDir" style="max-width:1280px;margin:14px auto 10px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:rgba(15,23,42,.35);font-size:12px;line-height:1.8;">
+    <details class="ib-fold"><summary>종목·ETF 페이지 전체 보기</summary><div id="ibSeoFullDir" style="max-width:1280px;margin:14px auto 10px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:rgba(15,23,42,.35);font-size:12px;line-height:1.8;">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
         <strong style="color:var(--text);font-size:12.5px;">전체 기능 · 종목 · ETF · 다국어 바로가기 (71 URL)</strong>
         <a href="/en/" hreflang="en" style="color:var(--accent);font-weight:700;text-decoration:none;border:1px solid var(--line2);padding:2px 10px;border-radius:999px;">🌐 English Hub (/en/)</a>
@@ -6165,7 +6071,7 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
         <a href="/ticker/schd/" style="color:inherit;">SCHD</a>
         <a href="/ticker/sgov/" style="color:inherit;">SGOV</a>
       </div>
-    </div>
+    </div></details>
 
     <div class="ib-ftr-bottom">
       <span>© 2026 투자데이터허브 by InvestingBaby · 본 대시보드는 정보 제공 목적이며 투자 권유가 아닙니다. <a href="./privacy.html#disclaimer" style="color:inherit;text-decoration:underline;">면책고지</a></span>
@@ -6620,7 +6526,7 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
       ? sb('수집 대기', 'b-muted')
       : erpPrimary < 0 ? sb('ERP 음수 · 금리 대비 고평가 부담', 'b-alert')
       : erpPrimary < 1.5 ? sb('ERP 축소 · 적정~다소 부담', 'b-watch')
-      : sb('ERP 양호 · 주식 매력 우위', 'b-ok');
+      : sb('ERP 양호 · 채권보다 높음 우위', 'b-ok');
 
     if (isNum(ndxFpe)) {
       const disc10 = (ndxFpe / ndx10y - 1) * 100;
@@ -6693,11 +6599,11 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
 
     // 1.3 순수 밸류에이션 지표별 스코어보드 (펀더멘털 전용)
     const valRows = [
-      ['장기 밸류', 'S&P 500 선행 PER', isNum(spxFpe) ? `${fmt(spxFpe,2)}배` : '수집 대기', `≤ ${fmt(spx10y,1)}배 (10년 평균)`, `≥ ${fmt(spx5y*1.12,1)}배 고평가`, !isNum(spxFpe) ? sb('수집 대기','b-muted') : spxFpe <= spx10y ? sb('저평가권','b-ok') : spxFpe >= spx5y*1.12 ? sb('고평가 부담','b-alert') : sb('적정~다소 높음','b-watch')],
-      ['장기 밸류', '나스닥 100 선행 PER', isNum(ndxFpe) ? `${fmt(ndxFpe,2)}배` : '수집 대기', `≤ ${fmt(ndx10y,1)}배 (10년 평균)`, `≥ ${fmt(ndx5y*1.12,1)}배 고평가`, !isNum(ndxFpe) ? sb('수집 대기','b-muted') : ndxFpe <= ndx10y ? sb('저평가권','b-ok') : ndxFpe >= ndx5y*1.12 ? sb('고평가 부담','b-alert') : sb('적정~다소 높음','b-watch')],
-      ['금리 대비', 'S&P 500 ERP (E/P − 10Y)', isNum(spxErp) ? `${spxErp>=0?'+':''}${fmt(spxErp,2)}%p` : '수집 대기', '≥ +1.5%p 주식 매력', '< 0%p 금리 대비 부담', !isNum(spxErp) ? sb('수집 대기','b-muted') : spxErp < 0 ? sb('고평가 부담','b-alert') : spxErp >= 1.5 ? sb('매력 구간','b-ok') : sb('중립','b-watch')],
-      ['금리 대비', '나스닥 100 ERP (E/P − 10Y)', isNum(ndxErp) ? `${ndxErp>=0?'+':''}${fmt(ndxErp,2)}%p` : '수집 대기', '≥ +0.5%p 주식 매력', '< 0%p 금리 대비 부담', !isNum(ndxErp) ? sb('수집 대기','b-muted') : ndxErp < 0 ? sb('고평가 부담','b-alert') : ndxErp >= 0.5 ? sb('매력 구간','b-ok') : sb('중립','b-watch')],
-      ['상대 밸류', '나스닥 / S&P 프리미엄 배수', isNum(relPrem) ? `${fmt(relPrem,2)}x` : '수집 대기', '≤ 1.20x 저프리미엄', '≥ 1.45x 프리미엄 과다', !isNum(relPrem) ? sb('수집 대기','b-muted') : relPrem <= 1.2 ? sb('할인 매력','b-ok') : relPrem >= 1.45 ? sb('프리미엄 과다','b-alert') : sb('정상 범위','b-muted')],
+      ['장기 밸류', 'S&P 500 선행 PER', isNum(spxFpe) ? `${fmt(spxFpe,2)}배` : '수집 대기', `≤ ${fmt(spx10y,1)}배 (10년 평균)`, `≥ ${fmt(spx5y*1.12,1)}배 고평가`, !isNum(spxFpe) ? sb('수집 대기','b-muted') : spxFpe <= spx10y ? sb('평균보다 낮음','b-ok') : spxFpe >= spx5y*1.12 ? sb('평균보다 높음','b-alert') : sb('적정~다소 높음','b-watch')],
+      ['장기 밸류', '나스닥 100 선행 PER', isNum(ndxFpe) ? `${fmt(ndxFpe,2)}배` : '수집 대기', `≤ ${fmt(ndx10y,1)}배 (10년 평균)`, `≥ ${fmt(ndx5y*1.12,1)}배 고평가`, !isNum(ndxFpe) ? sb('수집 대기','b-muted') : ndxFpe <= ndx10y ? sb('평균보다 낮음','b-ok') : ndxFpe >= ndx5y*1.12 ? sb('평균보다 높음','b-alert') : sb('적정~다소 높음','b-watch')],
+      ['금리 대비', 'S&P 500 ERP (E/P − 10Y)', isNum(spxErp) ? `${spxErp>=0?'+':''}${fmt(spxErp,2)}%p` : '수집 대기', '≥ +1.5%p 채권보다 높음', '< 0%p 금리 대비 부담', !isNum(spxErp) ? sb('수집 대기','b-muted') : spxErp < 0 ? sb('평균보다 높음','b-alert') : spxErp >= 1.5 ? sb('채권보다 높음','b-ok') : sb('중립','b-watch')],
+      ['금리 대비', '나스닥 100 ERP (E/P − 10Y)', isNum(ndxErp) ? `${ndxErp>=0?'+':''}${fmt(ndxErp,2)}%p` : '수집 대기', '≥ +0.5%p 채권보다 높음', '< 0%p 금리 대비 부담', !isNum(ndxErp) ? sb('수집 대기','b-muted') : ndxErp < 0 ? sb('평균보다 높음','b-alert') : ndxErp >= 0.5 ? sb('채권보다 높음','b-ok') : sb('중립','b-watch')],
+      ['상대 밸류', '나스닥 / S&P 프리미엄 배수', isNum(relPrem) ? `${fmt(relPrem,2)}x` : '수집 대기', '≤ 1.20x 저프리미엄', '≥ 1.45x 프리미엄 과다', !isNum(relPrem) ? sb('수집 대기','b-muted') : relPrem <= 1.2 ? sb('차이 작음','b-ok') : relPrem >= 1.45 ? sb('프리미엄 과다','b-alert') : sb('정상 범위','b-muted')],
       ['초장기', 'Shiller CAPE (경기조정 PER)', isNum(cape) ? `${fmt(cape,1)}배` : '수집 대기', '≤ 22배 저평가', '≥ 33배 역사적 고점', !isNum(cape) ? sb('수집 대기','b-muted') : cape <= 22 ? sb('저평가','b-ok') : cape >= 33 ? sb('과열 경계','b-alert') : sb('중립','b-watch')],
       ['거시 밸류', '버핏지수 (시총 / GDP)', isNum(buffett) ? `${fmt(buffett,1)}%` : '수집 대기', '≤ 120% 적정', '≥ 180% 과열 경계', !isNum(buffett) ? sb('수집 대기','b-muted') : buffett <= 120 ? sb('적정','b-ok') : buffett >= 180 ? sb('과열 경계','b-alert') : sb('높음','b-watch')]
     ];
@@ -11023,8 +10929,7 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
     // Sync FAQ numeric answers
     var a1 = document.getElementById('ibFaqA1');
     if (a1 && L.fg != null) {
-      a1.textContent = (M.latest_date || L.date) + ' 종가 기준 종합 시장 온도는 ' + score + '점(' + label + ')입니다. ' +
-        '공포탐욕(' + Number(L.fg).toFixed(1) + '), 나스닥 200일선 이격도(' + (d200 >= 0 ? '+' : '') + d200 + '%), VIX(' + Number(L.vix || 0).toFixed(2) + ') 등 5대 지표의 최근 5년 백분위를 동일 가중 평균해 산출합니다.';
+      /* 답은 HTML에 고정 문구로 둔다 */
     }
     var a5 = document.getElementById('ibFaqA5');
     if (a5 && L.usdkrw != null) {

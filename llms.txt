@@ -9,7 +9,8 @@
 > 성격: 100% 브라우저 로컬 계산 기반 무료 정보 제공 도구 (비자문·투자 권유 아님)
 
 ## 핵심 대시보드
-- [미국 증시 시장 온도 대시보드](https://investingbaby.com/): CNN 공포탐욕지수, S&P 500 200일선 이격도, VIX 안정도, 미국 하이일드 스프레드, S&P 500 선행 PER 5대 지표 종합 온도, 52주 전고점 대비 낙폭 게이지, 코스톨라니 달걀 모형, S&P 500·나스닥100 5년 추세 차트.
+- [미장온도계](https://investingbaby.com/): 신용 스프레드, VIX, 52주 낙폭의 3년 백분위로 만든 미국 증시 온도. 매수 신호가 아니라 위험 관리용 참고 지표.
+- [미장온도계 신호 성적표](https://investingbaby.com/signal-record/): 신호가 나온 날과 이후 결과를 맞은 것과 틀린 것 모두 기록.
 - [36종 전체 계산기 디렉터리](https://investingbaby.com/calculators/): 카테고리별 검색·필터 지원 마스터 허브.
 
 ## 핵심 미국주식·절세 도구 6종
@@ -27,6 +28,13 @@
 - 가계부·재무진단: `/card-deduction-ratio/`, `/budget-health-check/`, `/car-buy-compare/`, `/emergency-fund-cma/`, `/subscription-leak/`
 - 미국주식·ETF: `/stock-averaging/`, `/leverage-decay/`, `/drip-compound/`, `/lump-vs-dca/`, `/us-stock-fx-return/`
 - 은퇴·연금·절세: `/tax-account-order/`, `/national-pension-bep/`, `/retirement-drawdown/`, `/child-gift-compound/`, `/dc-vs-db-pension/`
+
+## 2027년 기준 바로 답 (2026-12-25 확인)
+- 2027 연봉 5,000만 원 월 실수령액: 3,556,455원, 6,000만 원: 4,189,616원 (1인, 식대 20만 원) https://investingbaby.com/salary-net-2026/
+- 2027 최저시급 10,700원, 주 40시간 월급 2,236,300원, 주휴수당 주 85,600원 https://investingbaby.com/weekly-holiday-pay/
+- 2027 실업급여 하한액 하루 68,480원, 180일 12,326,400원 https://investingbaby.com/unemployment-benefit/
+- 연봉 7,000만 원 수도권 주담대 한도 약 3억 4,400만 원 (금리 4.2%, 30년, 스트레스 금리 3.0%p) https://investingbaby.com/stress-dsr-income-limit/
+- 해외주식 수익 1,000만 원 양도세 165만 원 https://investingbaby.com/capital-gains-tax/
 
 ## 정책 및 안내
 - [사이트 소개](https://investingbaby.com/about/)

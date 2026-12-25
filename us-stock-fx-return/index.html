@@ -102,7 +102,7 @@ html, body { max-width: 100%; overflow-x: clip; }
 .ib-crosslink-sub{font-size:12px;color:#94a3b8;line-height:1.45;}
 
 </style>
-  <meta property="og:image" content="https://investingbaby.com/assets/brand-mark.png" />
+  <meta property="og:image" content="https://investingbaby.com/assets/og-calc-us-stock-fx-return.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="미국주식 환율·수수료 반영 원화 실수령 계산기" />
   <meta name="twitter:description" content="달러 수익률과 원화 실수령액 차이를 환전 우대율까지 반영해 계산합니다." />
@@ -176,8 +176,8 @@ html, body { max-width: 100%; overflow-x: clip; }
 <div class="fld"><label for="inp_stkR">달러 기준 주가 수익률 (%)</label><input id="inp_stkR" inputmode="decimal" type="number" value="15" step="1" oninput="runCalc()" /></div>
 <div class="fld"><label for="inp_fxBuy">매수 시 환율 (원)</label><input id="inp_fxBuy" inputmode="numeric" type="number" value="1430" step="10" oninput="runCalc()" /></div>
 <div class="fld"><label for="inp_fxSell">매도 시 예상 환율 (원)</label><input id="inp_fxSell" inputmode="numeric" type="number" value="1350" step="10" oninput="runCalc()" /></div></div>
-      <div class="kpi-grid" id="kpiOut"></div>
-      <div class="verdict" id="verdictOut"></div>
+      <div class="kpi-grid" id="kpiOut"><div class="kpi"><div class="kl">원화 최종 수익률 (수수료 전)</div><div class="kv" style="color:#5eead4">+8.57%</div><div class="ks">환전비 차감 후 +8.47% · 평가액 2,171만 원</div></div><div class="kpi"><div class="kl">환율 변동 영향 (환차손익)</div><div class="kv" style="color:#e05263">-129만 원</div><div class="ks">환율 1430원 → 1350원 (-5.59%)</div></div><div class="kpi"><div class="kl">원화 순손익 (수수료 전)</div><div class="kv" style="color:#f8fafc">+171만 원</div><div class="ks">비용 차감 후 +1,693,287원 · 주가 수익만 300만 원</div></div><div class="kpi"><div class="kl">왕복 환전비용 (95% 우대)</div><div class="kv" style="color:#f8fafc">20,000원</div><div class="ks">우대 미적용(1%) 시 400,000원</div></div></div>
+      <div class="verdict" id="verdictOut">달러 기준 주가 수익률 15%에 환율이 1430원에서 1350원으로 -5.6% 변동하면 수수료 전 원화 수익률은 8.57%이며, 95% 우대 왕복 환전비용(20,000원) 차감 후 순손익은 +1,693,287원(+8.47%)입니다.</div>
     </section>
 
     <section class="card">
@@ -300,5 +300,6 @@ html, body { max-width: 100%; overflow-x: clip; }
     }
     runCalc();
   </script>
+<script src="/assets/ib_calc_link.js?v=20261226" defer></script>
 </body>
 </html>

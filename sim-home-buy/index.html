@@ -222,18 +222,19 @@
               <div>
                 <label class="block text-xs font-bold mb-1.5">스트레스 DSR 3단계 유형</label>
                 <select id="dsrType" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs font-semibold">
-                  <option value="1.5">수도권 변동/혼합 (+1.5%p)</option>
-                  <option value="0.9">수도권 주기형 (+0.9%p)</option>
-                  <option value="0.75">비수도권 변동 (+0.75%p)</option>
+                  <option value="3">수도권·규제지역 변동형 (+3.0%p)</option>
+                  <option value="2.4">수도권·규제지역 혼합형 (+2.4%p)</option>
+                  <option value="1.2">수도권·규제지역 주기형 (+1.2%p)</option>
+                  <option value="0.75">지방 변동형 (+0.75%p)</option>
                   <option value="0">정책대출·특례 (가산 0%p)</option>
                 </select>
               </div>
               <div>
                 <label class="block text-xs font-bold mb-1.5">주택 보유 / 생애최초 여부</label>
                 <select id="ltvType" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs font-semibold">
-                  <option value="first">생애최초 무주택 (LTV 80%, 취득세 200만 감면)</option>
-                  <option value="none" selected>일반 무주택/1주택 처분 (LTV 70%)</option>
-                  <option value="reg">규제지역(강남3구·용산) 무주택 (LTV 50%)</option>
+                  <option value="first">생애최초 (LTV 수도권 70%·지방 80%, 취득세 200만 감면)</option>
+                  <option value="none" selected>규제지역 아님 (LTV 70%)</option>
+                  <option value="reg">규제지역(서울 전역·경기 일부) 무주택 (LTV 40%)</option>
                 </select>
               </div>
             </div>
@@ -349,10 +350,10 @@
       const numIds = ['price','equity','income','otherDebt','rate','term'];
       const presets = {
         newlywed: { price:60000, equity:20000, income:9500, otherDebt:0, rate:3.9, term:30, dsrType:'0', ltvType:'first' },
-        metro9:   { price:90000, equity:35000, income:11000, otherDebt:0, rate:4.2, term:30, dsrType:'1.5', ltvType:'none' },
-        seoul12:  { price:120000, equity:55000, income:15000, otherDebt:0, rate:4.3, term:30, dsrType:'1.5', ltvType:'none' },
-        single45: { price:45000, equity:15000, income:6500, otherDebt:0, rate:4.1, term:30, dsrType:'1.5', ltvType:'first' },
-        high18:   { price:180000, equity:90000, income:22000, otherDebt:600, rate:4.3, term:30, dsrType:'1.5', ltvType:'reg' }
+        metro9:   { price:90000, equity:35000, income:11000, otherDebt:0, rate:4.2, term:30, dsrType:'3', ltvType:'none' },
+        seoul12:  { price:120000, equity:75000, income:15000, otherDebt:0, rate:4.3, term:30, dsrType:'3', ltvType:'reg' },
+        single45: { price:45000, equity:15000, income:6500, otherDebt:0, rate:4.1, term:30, dsrType:'3', ltvType:'first' },
+        high18:   { price:180000, equity:90000, income:22000, otherDebt:600, rate:4.3, term:30, dsrType:'3', ltvType:'reg' }
       };
 
       function fmtKRW(man) {
@@ -494,18 +495,22 @@
         const income = parseFloat(document.getElementById('incomeNum').value) || 0;
         const otherDebt = parseFloat(document.getElementById('otherDebtNum').value) || 0;
         const rate = parseFloat(document.getElementById('rateNum').value) || 4.0;
-        const term = parseFloat(document.getElementById('termNum').value) || 30;
         const stressAdd = parseFloat(document.getElementById('dsrType').value) || 0;
+        const metro = stressAdd > 1; // 수도권·규제지역: 만기 30년 이내, 집값별 한도 6억/4억/2억
+        const term = Math.min(metro ? 30 : 40, parseFloat(document.getElementById('termNum').value) || 30);
         const ltvType = document.getElementById('ltvType').value;
 
         const isFirst = ltvType === 'first';
-        const ltvRatio = ltvType === 'first' ? 0.80 : (ltvType === 'reg' ? 0.50 : 0.70);
+        const ltvRatio = ltvType === 'first' ? (metro ? 0.70 : 0.80) : (ltvType === 'reg' ? 0.40 : 0.70);
         let ltvCap = price * ltvRatio;
-        if (isFirst) ltvCap = Math.min(ltvCap, 60000); // 생애최초 최대 6억 한도
+        const priceCap = price > 250000 ? 20000 : (price > 150000 ? 40000 : 60000);
+        const byPrice = metro && priceCap < ltvCap;
+        if (metro) ltvCap = Math.min(ltvCap, priceCap);
+        else if (isFirst) ltvCap = Math.min(ltvCap, 60000);
 
         const dsrCap = maxLoanByDSR(income, otherDebt, rate + stressAdd, term);
         const maxLoan = Math.max(0, Math.round(Math.min(ltvCap, dsrCap)));
-        const cappedBy = dsrCap < ltvCap ? '스트레스 DSR 40% 제한' : 'LTV 한도 제한';
+        const cappedBy = dsrCap < ltvCap ? '스트레스 DSR 40% 제한' : (byPrice ? '집값별 한도 ' + priceCap / 10000 + '억 제한' : 'LTV 한도 제한');
 
         const acqTax = calcAcqTax(price, isFirst);
         const brokerFee = calcBrokerFee(price);
@@ -565,7 +570,7 @@
         const dsr40yr = maxLoanByDSR(income, otherDebt, rate + stressAdd, 40);
         const tips = [
           `현재 대출 한도는 <strong>${cappedBy}</strong>에 걸려 있습니다 (LTV 한도 ${fmtKRW(ltvCap)} vs DSR 3단계 한도 ${fmtKRW(dsrCap)}).`,
-          term < 40 ? `만기를 <strong>40년</strong>으로 늘리면 DSR 3단계 한도가 약 <strong>+${fmtKRW(Math.max(0, dsr40yr - dsrCap))}</strong> 확대됩니다.` : `최대 40년 만기를 적용 중입니다. 주기형(5년 고정) 선택 시 스트레스 가산금리가 낮아져 한도가 유리합니다.`,
+          !metro && term < 40 ? `만기를 <strong>40년</strong>으로 늘리면 DSR 3단계 한도가 약 <strong>+${fmtKRW(Math.max(0, dsr40yr - dsrCap))}</strong> 확대됩니다.` : (metro ? `수도권·규제지역 주담대는 만기가 30년 이내입니다. 주기형을 고르면 심사 때 더하는 금리가 3.0%p에서 1.2%p로 줄어 한도가 늘어납니다.` : `최대 40년 만기를 적용 중입니다. 주기형(5년 고정) 선택 시 스트레스 가산금리가 낮아져 한도가 유리합니다.`),
           ratio > 35 ? `월 실수령 대비 원리금 비중이 <strong>${ratio}%</strong>로 다소 높습니다(권장 30% 이내). 현금 버퍼 6개월치를 별도 확보하세요.` : `월 원리금 비중이 <strong>${ratio}%</strong>로 안정적 범위입니다.`
         ];
         document.getElementById('tipsList').innerHTML = tips.map(t => `<li>• ${t}</li>`).join('');

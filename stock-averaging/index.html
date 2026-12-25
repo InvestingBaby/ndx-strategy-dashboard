@@ -90,7 +90,7 @@ html, body { max-width: 100%; overflow-x: clip; }
   .v9-nav-pill { white-space: nowrap !important; padding: 7px 12px !important; font-size: 12.5px !important; }
 }
 </style>
-  <meta property="og:image" content="https://investingbaby.com/assets/brand-mark.png" />
+  <meta property="og:image" content="https://investingbaby.com/assets/og-calc-stock-averaging.png" />
 <link rel="stylesheet" href="/assets/ib_mobile.css?v=20261224">
 </head>
 <body>
@@ -161,8 +161,8 @@ html, body { max-width: 100%; overflow-x: clip; }
 <div class="fld"><label for="inp_qty">현재 보유 수량 (주)</label><input id="inp_qty" type="number" value="100" step="10" oninput="runCalc()" /></div>
 <div class="fld"><label for="inp_curP">현재 주가 ($ 또는 원)</label><input id="inp_curP" type="number" value="105" step="5" oninput="runCalc()" /></div>
 <div class="fld"><label for="inp_addQty">추가 매수 수량 (주)</label><input id="inp_addQty" type="number" value="100" step="10" oninput="runCalc()" /></div></div>
-      <div class="kpi-grid" id="kpiOut"></div>
-      <div class="verdict" id="verdictOut"></div>
+      <div class="kpi-grid" id="kpiOut"><div class="kpi"><div class="kl">물타기 후 새 평단가</div><div class="kv" style="color:#5eead4">127.5</div><div class="ks">기존 150 → -22.50 하향</div></div><div class="kpi"><div class="kl">현재 손실률 변화</div><div class="kv" style="color:#7aa2d8">-17.6%</div><div class="ks">기존 -30.0% → 개선</div></div><div class="kpi"><div class="kl">본전 필요 상승률</div><div class="kv" style="color:#f59e0b">+21.4%</div><div class="ks">기존 +42.9%에서 축소</div></div><div class="kpi"><div class="kl">총 투자원금 (합산)</div><div class="kv" style="color:#f8fafc">25,500</div><div class="ks">총 200주 보유</div></div></div>
+      <div class="verdict" id="verdictOut">현재가 105에서 100주를 추가 매수하면 평단가가 127.50로 낮아져, 본전 회복에 필요한 상승률이 +42.9%에서 +21.4%로 줄어듭니다.</div>
     </section>
 
     <section class="card">
@@ -225,5 +225,6 @@ html, body { max-width: 100%; overflow-x: clip; }
     }
     runCalc();
   </script>
+<script src="/assets/ib_calc_link.js?v=20261226" defer></script>
 </body>
 </html>

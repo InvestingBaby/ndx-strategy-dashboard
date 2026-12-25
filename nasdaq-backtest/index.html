@@ -1,345 +1,48 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>나스닥100 과거 백테스트 · 지금 사면 1년·2년 뒤 수익률은? | 재테크베이비</title>
-  <meta name="description" content="현재 나스닥100(NDX)의 2년 고점 대비 낙폭·200일선 이격도 구간과 유사했던 과거 시점에 투자했을 때 3개월·6개월·1년·2년 후 평균 수익률과 승률을 실데이터 차트로 확인합니다." />
-  <link rel="canonical" href="https://investingbaby.com/nasdaq-backtest/" />
-  <meta property="og:title" content="나스닥100 과거 백테스트 · 지금 사면 1년·2년 뒤 수익률은? | 재테크베이비" />
-  <meta property="og:description" content="나스닥100 현재 낙폭·200일선 구간별 과거 3M·6M·1Y·2Y 평균 수익률과 승률, 2년 낙폭 Underwater 차트를 실데이터로 조회합니다." />
-  <meta property="og:url" content="https://investingbaby.com/nasdaq-backtest/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://investingbaby.com/assets/brand-mark.png" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"나스닥100 과거 백테스트","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko","url":"https://investingbaby.com/nasdaq-backtest/","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"나스닥100 지수의 현재 낙폭·200일 이동평균선 이격도 기준 과거 이후 수익률과 승률을 분석하는 무료 백테스트 페이지입니다."}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://investingbaby.com/"},{"@type":"ListItem","position":2,"name":"계산기 허브","item":"https://investingbaby.com/calculators/"},{"@type":"ListItem","position":3,"name":"나스닥100 과거 백테스트","item":"https://investingbaby.com/nasdaq-backtest/"}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"나스닥100이 전고점 대비 -10% 이상 조정받을 때 매수하면 과거 승률은 어땠나요?","acceptedAnswer":{"@type":"Answer","text":"역사적으로 나스닥100이 전고점 대비 -10% ~ -20% 조정 구간에 진입했을 때 1년~2년 장기 보유 시 평균 수익률과 플러스 승률이 전고점 추격 매수 구간보다 높게 나타나는 경향이 있습니다."}},{"@type":"Question","name":"과거 백테스트 결과를 투자 판단에 어떻게 활용해야 하나요?","acceptedAnswer":{"@type":"Answer","text":"과거 수익률은 미래 성과를 보장하지 않으므로 단기 타이밍 예측이 아닌 '현재 시장 위치에서 분할 매수 비중을 조절하는 참고 지표'로 활용하는 것이 안전합니다."}}]}</script>
-  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
-  <style>
-    :root { --bg:#070a0f; --card:#0d1422; --line:rgba(148,163,184,0.18); --txt:#f8fafc; --muted:#94a3b8; --acc:#38bdf8; --ok:#34d399; --bad:#fb7185; --warn:#fbbf24; }
-    * { box-sizing:border-box; }
-    html, body { margin:0; padding:0; max-width:100%; overflow-x:clip; background:var(--bg); color:var(--txt); font-family:"Pretendard", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif; line-height:1.6; }
-    .wrap { max-width:960px; margin:0 auto; padding:20px 16px 48px; }
-    h1 { font-size:clamp(22px,4.5vw,27px); line-height:1.3; margin:0 0 8px; }
-    .lead { font-size:14px; color:var(--muted); margin:0 0 16px; }
-    .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; margin-bottom:16px; }
-    .card h2 { font-size:16px; margin:0 0 12px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; }
-    .card p { font-size:14px; color:#cbd5e1; margin:0 0 10px; line-height:1.72; }
-    .meta-bar { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:12px; font-size:12px; color:var(--muted); }
-    .badge { padding:3px 9px; border-radius:999px; background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.3); color:#7dd3fc; font-weight:700; font-size:12px; }
-    .badge.warn { background:rgba(251,191,36,0.14); border-color:rgba(251,191,36,0.4); color:#fbbf24; }
-    .kpi-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:10px; margin-bottom:14px; }
-    .kpi { background:#09101d; border:1px solid var(--line); border-radius:11px; padding:10px 12px; }
-    .kl { font-size:12px; color:var(--muted); }
-    .kv { font-size:19px; font-weight:800; margin-top:4px; font-variant-numeric:tabular-nums; }
-    .ks { font-size:12px; color:#94a3b8; margin-top:2px; }
-    .seg { display:inline-flex; background:#09101d; border:1px solid var(--line); border-radius:9px; padding:2px; gap:2px; }
-    .seg button { background:transparent; border:0; color:var(--muted); font-size:12px; font-weight:700; padding:5px 10px; border-radius:7px; cursor:pointer; }
-    .seg button.on { background:rgba(56,189,248,0.2); color:#e0f2fe; }
-    #uwChart { width:100%; height:360px; }
-    #barChart { width:100%; height:260px; margin-bottom:14px; }
-    @media (max-width:640px) { #uwChart { height:310px; } #barChart { height:240px; } }
-    .tbl-wrap { overflow-x:auto; }
-    table { width:100%; border-collapse:collapse; font-size:13px; min-width:520px; font-variant-numeric:tabular-nums; }
-    th, td { padding:10px 8px; border-bottom:1px solid var(--line); text-align:center; }
-    th { background:#111c30; color:#e2e8f0; font-weight:700; }
-    tr.active-row { background:rgba(56,189,248,0.12); font-weight:700; }
-    .verdict { background:#09101d; border:1px solid rgba(56,189,248,0.28); border-radius:12px; padding:13px 14px; font-size:13.5px; color:#e2e8f0; line-height:1.65; margin-top:12px; }
-    .ib-basis-line { margin-top:10px; font-size:12px; color:var(--muted); }
-    .ib-basis { margin-top:6px; font-size:12px; color:var(--muted); }
-    .ib-basis summary { cursor:pointer; color:#7dd3fc; font-weight:600; list-style:none; }
-    .ib-basis summary::-webkit-details-marker { display:none; }
-    .ib-basis-body { margin-top:6px; padding:10px 12px; background:#09101d; border:1px solid var(--line); border-radius:9px; line-height:1.6; color:#cbd5e1; }
-    .rel-links { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; margin-top:10px; }
-    .rel-links a { display:block; padding:12px; border-radius:12px; background:#09101d; border:1px solid var(--line); color:#e2e8f0; text-decoration:none; font-size:13px; font-weight:700; }
-    .rel-links a small { display:block; color:var(--muted); font-weight:500; margin-top:3px; font-size:12px; }
-    footer { text-align:center; font-size:12px; color:var(--muted); margin-top:20px; }
-    @media (max-width: 640px) { .kpi-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
-    .num { font-variant-numeric: tabular-nums; }
-  </style>
-  <script src="/monetize_config.js" defer></script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-<link rel="stylesheet" href="/assets/ib_mobile.css?v=20261224">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나스닥 하락 폭과 회복 기간 · 10%·20%·30% 빠졌을 때 샀다면 | 재테크베이비</title>
+<meta name="description" content="나스닥100·S&amp;P 500이 2년 최고가에서 몇 % 내려왔는지, 과거 같은 하락에서 산 뒤 1년 결과와 본전까지 걸린 기간을 봅니다. 가장 나빴던 때도 그대로 보여 줍니다.">
+<link rel="canonical" href="https://investingbaby.com/nasdaq-backtest/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="재테크베이비">
+<meta property="og:url" content="https://investingbaby.com/nasdaq-backtest/">
+<meta property="og:title" content="나스닥 하락 폭과 회복 기간 · 10%·20%·30% 빠졌을 때 샀다면">
+<meta property="og:description" content="나스닥100·S&amp;P 500이 2년 최고가에서 몇 % 내려왔는지, 과거 같은 하락에서 산 뒤 1년 결과와 본전까지 걸린 기간을 봅니다. 가장 나빴던 때도 그대로 보여 줍니다.">
+<meta property="og:image" content="https://investingbaby.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>try{if(localStorage.getItem('ndx_theme_v2')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
+<link rel="preload" href="/data/market_data.json" as="fetch" crossorigin="anonymous">
+<link rel="stylesheet" href="/assets/ib_home.css?v=20261226a">
+<link rel="stylesheet" href="/assets/ib_page.css?v=20261226a">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LLL58NH3H5"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-LLL58NH3H5');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4059561725095326" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "재테크베이비", "item": "https://investingbaby.com/"}, {"@type": "ListItem", "position": 2, "name": "나스닥 하락 폭과 회복 기간", "item": "https://investingbaby.com/nasdaq-backtest/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "나스닥이 20% 빠지면 회복에 얼마나 걸렸나요?", "acceptedAnswer": {"@type": "Answer", "text": "1986년 이후 8번 있었고 중간값은 5개월이었어요. 다만 2000년에 시작된 하락은 최고가를 되찾는 데 15년이 넘게 걸렸어요."}}, {"@type": "Question", "name": "많이 빠졌을 때 사면 항상 유리한가요?", "acceptedAnswer": {"@type": "Answer", "text": "아니에요. 30% 넘게 빠졌을 때 산 6번 중 2번은 1년 뒤에도 손해였고, 가장 나빴던 때는 -57.6%였어요."}}, {"@type": "Question", "name": "왜 2년 최고가를 쓰나요?", "acceptedAnswer": {"@type": "Answer", "text": "긴 하락장에서도 기준이 너무 오래된 최고가에 묶이지 않게 최근 504거래일의 최고가를 써요."}}]}</script>
 </head>
-<body>
-  <main class="wrap">
-    <header class="v9-hdr">
-      <div class="v9-hdr-top">
-        <a class="v9-brand" href="/">
-          <div class="v9-brand-logo" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
-          <div class="v9-brand-txt"><span class="v9-brand-main">투자데이터허브</span><span class="v9-brand-sep">|</span><span class="v9-brand-sub">재테크베이비</span></div>
-        </a>
-        <div class="hdr-links">
-          <a class="v9-home-link" href="/">시장 온도계</a>
-          <a class="v9-home-link" href="/calculators/">전체 계산기</a>
-          <a class="v9-home-link" href="/nasdaq-200ma/">200일선 이격도</a>
-        </div>
-      </div>
-    </header>
-    <h1>나스닥100 과거 백테스트 · 지금 사면 1년·2년 뒤 수익률은?</h1>
-    <p class="lead">나스닥100(^NDX) 실제 종가와 <strong>2년 고점 대비 낙폭(Underwater)</strong> 시계열을 분석해, 현재와 같은 조정 구간에서 매수했을 때 3개월~2년 뒤 실제 수익률과 승률을 보여줍니다.</p>
-
-    <section class="card">
-      <div class="meta-bar">
-        <span class="badge" id="btDateBadge">기준일 확인 중</span>
-        <span class="badge warn" id="btStaleBadge" style="display:none;"></span>
-      </div>
-      <div class="kpi-grid" id="kpiOut">
-        <div class="kpi"><div class="kl">나스닥100 종가</div><div class="kv" id="btClose">-</div><div class="ks">실데이터 연동</div></div>
-        <div class="kpi"><div class="kl">2년 고점 대비 낙폭</div><div class="kv" id="btDd">-</div><div class="ks">현재 위치</div></div>
-        <div class="kpi"><div class="kl">200일선 이격도</div><div class="kv" id="btDisp">-</div><div class="ks">추세 강도</div></div>
-        <div class="kpi"><div class="kl">현재 구간 판정</div><div class="kv" id="btBucket">-</div><div class="ks">과거 유사 표본 대조</div></div>
-      </div>
-
-      <h2>
-        <span>📉 나스닥100 종가 × 2년 고점 낙폭(Underwater) 실데이터 차트</span>
-        <div class="seg" id="uwRange">
-          <button type="button" data-d="252">1Y</button>
-          <button type="button" class="on" data-d="756">3Y</button>
-          <button type="button" data-d="9999">전체</button>
-        </div>
-      </h2>
-      <div id="uwChart" role="img" aria-label="나스닥100 종가 및 2년 고점 대비 낙폭 차트"></div>
-    </section>
-
-    <section class="card">
-      <h2>📊 낙폭 구간별 과거 이후 평균 수익률 비교 (3M · 6M · 1Y · 2Y)</h2>
-      <div id="barChart" role="img" aria-label="낙폭 구간별 3개월, 6개월, 1년, 2년 평균 수익률 막대 차트"></div>
-      <div class="tbl-wrap">
-        <table>
-          <thead>
-            <tr><th>2년 고점 낙폭 구간</th><th>표본(거래일)</th><th>3개월 후 평균(승률)</th><th>6개월 후 평균(승률)</th><th>1년 후 평균(승률)</th><th>2년 후 평균(승률)</th></tr>
-          </thead>
-          <tbody id="btTableBody">
-            <tr><td colspan="6" style="color:#94a3b8;padding:18px;">실데이터(market_data.json)를 불러오는 중입니다...</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="verdict" id="verdictOut">실데이터 로드 후 현재 구간 해석이 표시됩니다.</div>
-      <div class="ib-basis-line" id="btBasisLine">나스닥100 일별 종가 실데이터 집계 · 과거 통계이며 미래 수익 보장 아님</div>
-      <details class="ib-basis">
-        <summary>계산 기준 보기 ▾</summary>
-        <div class="ib-basis-body">
-          market_data.json의 NDX 일별 종가(`c`)와 2년(104주) 고점 대비 낙폭(`dd`)을 기준으로 거래일 63일(3개월)·126일(6개월)·252일(1년)·504일(2년) 후 수익률과 플러스 승률을 집계합니다. 출처: Yahoo Finance(^NDX) 일봉 시계열.
-        </div>
-      </details>
-    </section>
-
-    <article class="card">
-      <h2>나스닥100 백테스트 해석 가이드 &amp; 3각 지표 연계 전략</h2>
-      <p><b>1. 단일 지표보다 3각 교차 확인:</b> 과거 낙폭 백테스트는 <a href="/nasdaq-200ma/" style="color:#38bdf8;">나스닥 200일선 이격도</a>와 <a href="/fear-greed/" style="color:#38bdf8;">CNN 공포탐욕지수</a>를 함께 볼 때 신호 신뢰도가 높아집니다.</p>
-      <p><b>2. 하락장 리스크 대비:</b> 과거 평균 승률이 높더라도 단기 추가 낙폭(-20%~-35%)을 버틸 현금 비중과 분할 매수 원칙이 필요합니다.</p>
-      <div class="rel-links">
-        <a href="/nasdaq-200ma/">나스닥100 200일선 이격도 →<small>현재 지수와 200일 이동평균선 간격 실시간 확인</small></a>
-        <a href="/dip-buying-backtest/">폭락장 물타기 vs 매달 적립식 →<small>조정 대기 vs 기계적 적립식 기회비용 비교</small></a>
-        <a href="/kelly-position-size/">1종목 적정 매수금액·손절 한도 →<small>월가 하프 켈리 안전 비중 계산</small></a>
-      </div>
-    </article>
-  </main>
-  <footer>
-    <p>※ 참고용 과거 실데이터 집계이며 투자 판단과 책임은 본인에게 있습니다.</p>
-  </footer>
-  <script>
-    (function() {
-      var BUCKETS = [
-        { id: 'b0', label: '0% ~ -5% (고점 부근)', short: '0~-5%', min: -5, max: 999 },
-        { id: 'b1', label: '-5% ~ -10% (초기 눌림)', short: '-5~-10%', min: -10, max: -5 },
-        { id: 'b2', label: '-10% ~ -20% (조정 구간)', short: '-10~-20%', min: -20, max: -10 },
-        { id: 'b3', label: '-20% 이하 (약세·침체)', short: '-20% 이하', min: -999, max: -20 }
-      ];
-      var fullSeries = [];
-      var uwChart = null, barChart = null;
-      var activeDays = 756;
-
-      function getClose(row) { return row ? Number(row.c != null ? row.c : row.close) : NaN; }
-      function getDd(row) { return row ? Number(row.dd != null ? row.dd : row.dd104) : NaN; }
-      function avgOf(arr) { return arr.length ? arr.reduce(function(a,b){return a+b;},0) / arr.length : null; }
-      function bizDaysSince(dateStr) {
-        var d = new Date(dateStr + 'T00:00:00Z');
-        if (isNaN(d.getTime())) return 0;
-        var now = new Date(), cur = new Date(d.getTime()), cnt = 0;
-        while (cur < now && cnt < 30) {
-          cur.setUTCDate(cur.getUTCDate() + 1);
-          var day = cur.getUTCDay();
-          if (day !== 0 && day !== 6) cnt++;
-        }
-        return cnt;
-      }
-      function fmtCell(arr) {
-        if (!arr.length) return '<span style="color:#64748b;">표본 없음</span>';
-        var avg = avgOf(arr);
-        var win = (arr.filter(function(v){ return v > 0; }).length / arr.length) * 100;
-        var col = avg >= 0 ? '#34d399' : '#fb7185';
-        return '<span style="color:' + col + ';font-weight:700;">' + (avg >= 0 ? '+' : '') + avg.toFixed(1) + '%</span><br><span style="font-size:12px;color:#94a3b8;">승률 ' + win.toFixed(0) + '%</span>';
-      }
-      function renderErr(msg) {
-        document.getElementById('btDateBadge').textContent = '기준일 미확인';
-        document.getElementById('btTableBody').innerHTML = '<tr><td colspan="6" style="color:#fbbf24;padding:18px;">' + msg + '</td></tr>';
-        document.getElementById('verdictOut').textContent = msg;
-      }
-
-      function renderUwChart() {
-        if (typeof echarts === 'undefined' || !fullSeries.length) return;
-        var dom = document.getElementById('uwChart');
-        if (!uwChart) {
-          uwChart = echarts.init(dom, null, { renderer: 'canvas' });
-          window.addEventListener('resize', function(){ if (uwChart) uwChart.resize(); });
-        }
-        var slice = activeDays >= fullSeries.length ? fullSeries : fullSeries.slice(-activeDays);
-        var offset = fullSeries.length - slice.length;
-        var dates = slice.map(function(r){ return r.d || r.date || ''; });
-        var closes = slice.map(getClose);
-        var dds = slice.map(getDd);
-
-        uwChart.setOption({
-          backgroundColor: 'transparent',
-          tooltip: {
-            trigger: 'axis',
-            axisPointer: { type: 'cross', link: [{ xAxisIndex: 'all' }] },
-            backgroundColor: 'rgba(9,14,24,0.96)',
-            borderColor: '#334155',
-            textStyle: { color: '#f1f5f9', fontSize: 12.5 },
-            formatter: function(params) {
-              if (!params || !params.length) return '';
-              var idx = params[0].dataIndex;
-              var gIdx = offset + idx;
-              var c0 = getClose(fullSeries[gIdx]);
-              var dd = getDd(fullSeries[gIdx]);
-              var c1y = getClose(fullSeries[gIdx + 252]);
-              var fwd = (Number.isFinite(c1y) && c0 > 0) ? ((c1y / c0 - 1) * 100) : null;
-              return '<div style="font-weight:800;margin-bottom:4px;">' + dates[idx] + '</div>' +
-                '<div>종가: <b>' + Math.round(c0).toLocaleString('ko-KR') + '</b></div>' +
-                '<div>2년 고점 대비 낙폭: <b style="color:' + (dd <= -10 ? '#fb7185' : '#38bdf8') + '">' + dd.toFixed(2) + '%</b></div>' +
-                (fwd !== null ? '<div style="margin-top:4px;padding-top:4px;border-top:1px solid #1e293b;">이날 매수 시 1년 뒤: <b style="color:' + (fwd >= 0 ? '#34d399' : '#fb7185') + '">' + (fwd >= 0 ? '+' : '') + fwd.toFixed(1) + '%</b></div>' : '<div style="color:#94a3b8;font-size:11px;">1년 경과 전 구간</div>');
-            }
-          },
-          axisPointer: { link: [{ xAxisIndex: 'all' }] },
-          grid: [
-            { left: 56, right: 16, top: 14, height: '50%' },
-            { left: 56, right: 16, top: '68%', height: '24%' }
-          ],
-          xAxis: [
-            { type: 'category', gridIndex: 0, data: dates, axisLabel: { show: false }, axisLine: { lineStyle: { color: '#1e293b' } } },
-            { type: 'category', gridIndex: 1, data: dates, axisLabel: { color: '#94a3b8', fontSize: 11 }, axisLine: { lineStyle: { color: '#1e293b' } } }
-          ],
-          yAxis: [
-            { type: 'value', gridIndex: 0, scale: true, splitLine: { lineStyle: { color: '#1e293b' } }, axisLabel: { color: '#94a3b8', fontSize: 11 } },
-            { type: 'value', gridIndex: 1, max: 0, splitLine: { lineStyle: { color: '#1e293b' } }, axisLabel: { color: '#94a3b8', fontSize: 11, formatter: '{value}%' } }
-          ],
-          series: [
-            {
-              name: '나스닥100 종가', type: 'line', xAxisIndex: 0, yAxisIndex: 0, data: closes, showSymbol: false,
-              lineStyle: { color: '#38bdf8', width: 2 },
-              areaStyle: { color: new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'rgba(56,189,248,0.22)'},{offset:1,color:'rgba(56,189,248,0.01)'}]) }
-            },
-            {
-              name: '2년 고점 대비 낙폭(%)', type: 'line', xAxisIndex: 1, yAxisIndex: 1, data: dds, showSymbol: false,
-              lineStyle: { color: '#fb7185', width: 1.6 },
-              areaStyle: { color: 'rgba(251,113,133,0.22)' },
-              markLine: { silent: true, symbol: 'none', data: [{ yAxis: -10, lineStyle: { color: '#fbbf24', type: 'dashed' }, label: { formatter: '-10% 조정', color: '#fbbf24', fontSize: 10, position: 'insideEndTop' } }] }
-            }
-          ]
-        });
-      }
-
-      function renderBarChart(stats, curId) {
-        if (typeof echarts === 'undefined') return;
-        var dom = document.getElementById('barChart');
-        if (!barChart) {
-          barChart = echarts.init(dom, null, { renderer: 'canvas' });
-          window.addEventListener('resize', function(){ if (barChart) barChart.resize(); });
-        }
-        var cats = stats.map(function(s){ return s.short + (s.id === curId ? ' ★현재' : ''); });
-        function sVals(key) { return stats.map(function(s){ var v = avgOf(s[key]); return v !== null ? Number(v.toFixed(1)) : 0; }); }
-        barChart.setOption({
-          backgroundColor: 'transparent',
-          tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, backgroundColor: 'rgba(9,14,24,0.96)', borderColor: '#334155', textStyle: { color: '#f1f5f9', fontSize: 12 } },
-          legend: { top: 0, textStyle: { color: '#cbd5e1', fontSize: 12 } },
-          grid: { left: 48, right: 14, top: 34, bottom: 26 },
-          xAxis: { type: 'category', data: cats, axisLabel: { color: '#cbd5e1', fontSize: 11.5 }, axisLine: { lineStyle: { color: '#1e293b' } } },
-          yAxis: { type: 'value', axisLabel: { color: '#94a3b8', fontSize: 11, formatter: '{value}%' }, splitLine: { lineStyle: { color: '#1e293b' } } },
-          series: [
-            { name: '3개월 후', type: 'bar', data: sVals('m3'), itemStyle: { color: '#64748b', borderRadius: [4,4,0,0] } },
-            { name: '6개월 후', type: 'bar', data: sVals('m6'), itemStyle: { color: '#38bdf8', borderRadius: [4,4,0,0] } },
-            { name: '1년 후', type: 'bar', data: sVals('y1'), itemStyle: { color: '#34d399', borderRadius: [4,4,0,0] } },
-            { name: '2년 후', type: 'bar', data: sVals('y2'), itemStyle: { color: '#a78bfa', borderRadius: [4,4,0,0] } }
-          ]
-        });
-      }
-
-      document.getElementById('uwRange').addEventListener('click', function(e){
-        var b = e.target.closest('button[data-d]');
-        if (!b) return;
-        document.querySelectorAll('#uwRange button').forEach(function(x){ x.classList.remove('on'); });
-        b.classList.add('on');
-        activeDays = Number(b.dataset.d);
-        renderUwChart();
-      });
-
-      if (typeof fetch !== 'function') { renderErr('실데이터(market_data.json) 수집 대기 중입니다.'); return; }
-      fetch('../data/market_data.json', { cache: 'no-store' })
-        .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-        .then(function(D){
-          var S = (D && Array.isArray(D.series)) ? D.series : [];
-          var L = (D && D.latest) ? D.latest : null;
-          if (!S.length || !L) { renderErr('실데이터(market_data.json)가 비어 있어 백테스트를 계산할 수 없습니다.'); return; }
-          fullSeries = S;
-          var lastRow = S[S.length - 1] || {};
-          var dtStr = String(L.date || lastRow.d || lastRow.date || '');
-          document.getElementById('btDateBadge').textContent = '기준일 ' + (dtStr || '미확인');
-          document.getElementById('btBasisLine').textContent = '기준일 ' + (dtStr || '확인 중') + ' · 나스닥100 일별 종가 실데이터 집계, 미래 수익 보장 아님';
-          if (dtStr) {
-            var bdays = bizDaysSince(dtStr);
-            if (bdays > 2) {
-              var sb = document.getElementById('btStaleBadge');
-              sb.textContent = '지연 (' + bdays + '영업일 경과)';
-              sb.style.display = 'inline-block';
-            }
-          }
-          var closeV = Number(L.close != null ? L.close : getClose(lastRow));
-          var ddV = Number(L.dd104 != null ? L.dd104 : (D.peak_info && D.peak_info.drawdown_104w_pct != null ? D.peak_info.drawdown_104w_pct : getDd(lastRow)));
-          var dispV = Number(L.disp200);
-          document.getElementById('btClose').textContent = Number.isFinite(closeV) ? Math.round(closeV).toLocaleString('ko-KR') : '미확인';
-          document.getElementById('btDd').textContent = Number.isFinite(ddV) ? ddV.toFixed(2) + '%' : '미확인';
-          document.getElementById('btDisp').textContent = Number.isFinite(dispV) ? (dispV >= 0 ? '+' : '') + dispV.toFixed(2) + '%' : '미확인';
-          var curB = Number.isFinite(ddV) ? (BUCKETS.find(function(b){ return ddV > b.min && ddV <= b.max; }) || BUCKETS[BUCKETS.length - 1]) : null;
-          document.getElementById('btBucket').textContent = curB ? curB.short : '미확인';
-
-          var stats = BUCKETS.map(function(b){ return { id:b.id, label:b.label, short:b.short, min:b.min, max:b.max, n:0, m3:[], m6:[], y1:[], y2:[] }; });
-          for (var i = 0; i < S.length; i++) {
-            var c0 = getClose(S[i]), dd = getDd(S[i]);
-            if (!Number.isFinite(c0) || c0 <= 0 || !Number.isFinite(dd)) continue;
-            var st = stats.find(function(b){ return dd > b.min && dd <= b.max; }) || stats[stats.length - 1];
-            st.n++;
-            var c3 = getClose(S[i + 63]), c6 = getClose(S[i + 126]), c12 = getClose(S[i + 252]), c24 = getClose(S[i + 504]);
-            if (Number.isFinite(c3) && c3 > 0) st.m3.push((c3 / c0 - 1) * 100);
-            if (Number.isFinite(c6) && c6 > 0) st.m6.push((c6 / c0 - 1) * 100);
-            if (Number.isFinite(c12) && c12 > 0) st.y1.push((c12 / c0 - 1) * 100);
-            if (Number.isFinite(c24) && c24 > 0) st.y2.push((c24 / c0 - 1) * 100);
-          }
-
-          renderUwChart();
-          renderBarChart(stats, curB ? curB.id : '');
-
-          document.getElementById('btTableBody').innerHTML = stats.map(function(st){
-            return '<tr class="' + (curB && curB.id === st.id ? 'active-row' : '') + '">' +
-              '<td style="text-align:left;">' + st.label + (curB && curB.id === st.id ? ' <span class="badge">현재</span>' : '') + '</td>' +
-              '<td class="num">' + st.n.toLocaleString('ko-KR') + '일</td>' +
-              '<td>' + fmtCell(st.m3) + '</td><td>' + fmtCell(st.m6) + '</td><td>' + fmtCell(st.y1) + '</td><td>' + fmtCell(st.y2) + '</td></tr>';
-          }).join('');
-
-          var curSt = curB ? stats.find(function(s){ return s.id === curB.id; }) : null;
-          if (curSt && curSt.y1.length) {
-            var avg1y = avgOf(curSt.y1);
-            var win1y = (curSt.y1.filter(function(v){ return v > 0; }).length / curSt.y1.length) * 100;
-            document.getElementById('verdictOut').textContent =
-              '현재 나스닥100은 "' + curSt.label + '" 구간(2년 고점 대비 ' + ddV.toFixed(2) + '%)입니다. 보유 시계열(' + S.length + '거래일) 내 동일 구간 표본(' + curSt.n + '일)의 1년 후 평균 수익률은 ' + (avg1y >= 0 ? '+' : '') + avg1y.toFixed(1) + '%(승률 ' + win1y.toFixed(0) + '%)였습니다.';
-          } else {
-            document.getElementById('verdictOut').textContent = '현재 나스닥100 낙폭은 ' + (Number.isFinite(ddV) ? ddV.toFixed(2) + '%' : '미확인') + '이며, 해당 구간의 1년 이상 경과 표본이 충분하지 않습니다.';
-          }
-        })
-        .catch(function(){ renderErr('실데이터(market_data.json)를 불러오지 못해 백테스트 표를 표시할 수 없습니다.'); });
-    })();
-  </script>
+<body class="ibp" data-view="dd">
+<header class="ibp-h"><div><a class="b" href="/"><img src="/favicon.svg" width="24" height="24" alt="">재테크베이비</a><nav aria-label="지표"><a href="/">홈</a><a href="/valuation-band/">지금 비싼가</a><a href="/nasdaq-200ma/">추세</a><a href="/fear-greed/">심리</a><a href="/nasdaq-backtest/" aria-current="page">하락 폭</a><a href="/signal-record/">신호 성적표</a></nav></div></header>
+<main><div class="ibh">
+<div class="ibh-stale" id="ibhStale" role="status"></div>
+<section class="ibh-c">
+<div class="ibh-top"><h1>고점에서 얼마나 <span id="vDate"></span></h1><div class="ibh-seg" role="group" aria-label="지수 고르기"><button type="button" data-ix="ndx" aria-pressed="true">나스닥100</button><button type="button" data-ix="spx" aria-pressed="false">S&amp;P 500</button></div></div>
+<p class="big" id="vSay">최고가에서 얼마나 내려왔는지 확인해요</p>
+<ul class="ibh-why" id="vWhy"></ul>
+<p class="ibh-past" id="vPast"></p>
+</section>
+<section class="ibh-c"><div class="ibh-chd"><h2>물렸다면, 되찾는 데 얼마나 걸렸나</h2></div><div class="ibh-in"><span>최고가에서</span><div class="ibh-seg" role="group" aria-label="하락 폭"><button type="button" data-loss="10">10%</button><button type="button" data-loss="20">20%</button><button type="button" data-loss="30">30%</button><button type="button" data-loss="40">40%</button></div><span>넘게 빠졌을 때</span><input type="hidden" id="vLoss" value="20"></div><div id="vRec"></div></section>
+<section class="ibh-c"><div class="ibh-chd"><h2>이만큼 빠졌을 때 샀다면, 1년 뒤</h2></div><div id="vTbl"></div></section>
+<section class="ibh-c"><div class="ibh-chd"><h2>지수와 하락 폭</h2><div class="ibh-seg" role="group" aria-label="기간 고르기"><button type="button" data-rg="252">1년</button><button type="button" data-rg="756">3년</button><button type="button" data-rg="1260">5년</button></div></div><div class="ibh-read num" id="vCR"></div><div class="ibh-chart" id="vC" data-alt="지수와 2년 최고가 대비 하락 폭 차트"></div><div class="ibh-lg"><span><i style="border-color:var(--price)"></i>지수</span><span><i style="border-color:var(--dn)"></i>하락 폭</span></div></section>
+<nav class="ibh-go" aria-label="이어서 볼 화면"><a href="/stock-averaging/">평단 낮추기 <span>물타기 계산</span></a><a href="/leverage-decay/">2배·3배라면 <span>회복에 필요한 상승</span></a><a href="/signal-record/">신호 성적표 <span>틀린 기록까지</span></a></nav>
+<section class="ibh-c ibp-faq"><h2>자주 묻는 질문</h2><details><summary>나스닥이 20% 빠지면 회복에 얼마나 걸렸나요?</summary><p>1986년 이후 8번 있었고 중간값은 5개월이었어요. 다만 2000년에 시작된 하락은 최고가를 되찾는 데 15년이 넘게 걸렸어요.</p></details><details><summary>많이 빠졌을 때 사면 항상 유리한가요?</summary><p>아니에요. 30% 넘게 빠졌을 때 산 6번 중 2번은 1년 뒤에도 손해였고, 가장 나빴던 때는 -57.6%였어요.</p></details><details><summary>왜 2년 최고가를 쓰나요?</summary><p>긴 하락장에서도 기준이 너무 오래된 최고가에 묶이지 않게 최근 504거래일의 최고가를 써요.</p></details></section>
+<footer class="ibp-f">출처: Yahoo Finance(나스닥100 1985년~, S&amp;P 500 1950년~). 배당·환율 제외. 과거 결과이며 앞으로의 수익을 보장하지 않아요. 투자 권유가 아니에요.<br><a href="/privacy.html">개인정보처리방침</a> · <a href="/about/">소개</a></footer>
+</div></main>
+<script src="/assets/ib_view.js?v=20261226a" defer></script>
 </body>
 </html>
