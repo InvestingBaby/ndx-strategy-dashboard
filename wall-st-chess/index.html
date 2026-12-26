@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<script>window.MOF24={};window.MOFADD=function(k,d){MOF24[k]={st:d.stand,w:d.w,h:d.h,f:d.f.map(function(u){var i=new Image();i.src=u;return i;})};};window.addEventListener("load",function(){var q=["NVDA", "TSLA", "AAPL", "COST", "WMT", "PANW", "AMD", "SPCX", "CRWD", "LRCX", "IBIT", "WDC", "NFLX", "KO", "MSTR", "JPM", "AMAT", "UNH", "CRWV", "AVGO", "LLY", "META", "MSFT", "MU", "QQQ", "CSCO", "STX", "MRVL", "APP", "AMZN", "BRK.B", "GOOGL", "INTC", "SCHD", "MRNA", "SNDK", "PLTR", "ANT"];function n(){var k=q.shift();if(!k)return;var e=document.createElement("script");e.src="mo/"+k+".js?v=24.26";e.onload=e.onerror=n;document.head.appendChild(e);}setTimeout(function(){n();n();},300);});</script>
+<script>window.MOF24={};window.MOFADD=function(k,d){MOF24[k]={st:d.stand,w:d.w,h:d.h,f:d.f.map(function(u){var i=new Image();i.src=u;return i;})};};window.addEventListener("load",function(){var q=["NVDA", "TSLA", "AAPL", "COST", "WMT", "PANW", "AMD", "SPCX", "CRWD", "LRCX", "IBIT", "WDC", "NFLX", "KO", "MSTR", "JPM", "AMAT", "UNH", "CRWV", "AVGO", "LLY", "META", "MSFT", "MU", "QQQ", "CSCO", "STX", "MRVL", "APP", "AMZN", "BRK.B", "GOOGL", "INTC", "SCHD", "MRNA", "SNDK", "PLTR", "ANT", "BOSS_BEAR", "BOSS_BUBL", "BOSS_CPI", "BOSS_CRD", "BOSS_DARK", "BOSS_FED", "BOSS_JPY", "BOSS_OMEGA", "BOSS_PANIC", "BOSS_SHORT", "BOSS_STAG", "BOSS_SWAN", "BOSS_TRADE"];function n(){var k=q.shift();if(!k)return;var e=document.createElement("script");e.src="mo/"+k+".js?v=24.27";e.onload=e.onerror=n;document.head.appendChild(e);}setTimeout(function(){n();n();},300);});</script>
 <script>/* MO v1 — 한 장짜리 그림을 부드럽게 움직이는 공용 모듈 (체스·던전). 캔버스 전용, 외부 의존은 SKFX.pose/atkPose뿐.
    MO.draw(ctx, unit, {t,x,y,im,w,h,foot,dir, ...}) 를 매 프레임 한 번 부른다. unit마다 자세를 기억해 사이를 잇는다.
      t    화면 시계(초, 멈춤 연출 때는 같은 값)      x,y  발 위치      w,h  그릴 크기      foot 발끝 여백(px)
@@ -141,7 +141,7 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>월가 체스 v24.26 | S&P 500 종목으로 하는 오토배틀러 - 재테크베이비</title>
+<title>월가 체스 v24.27 | S&P 500 종목으로 하는 오토배틀러 - 재테크베이비</title>
 <meta name="description" content="S&P 500 기업으로 팀을 꾸려 9번의 시장 위기를 돌파하는 무료 웹 오토배틀러. 투자, 현금 비중, 분산과 쏠림을 게임으로 익혀요.">
 <link rel="canonical" href="https://investingbaby.com/wall-st-chess/">
 <meta property="og:type" content="website"><meta property="og:title" content="월가 체스 | S&P 500 오토배틀러"><meta property="og:description" content="9번의 시장 위기를 버텨 보세요. 설치 없이 바로 시작해요.">
@@ -9532,7 +9532,7 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
       if(c){ const p=Math.min(1,c.t/CAST22), H4=u.cost>=4?.1:.07, q=c.t>CAST22+H4?Math.min(1,(c.t-CAST22-H4)/(.22-H4)):0, tg=(c.tg&&c.tg[0])||u; sk={p,q,big:u.cost>=4?1.35:1,reach:Math.abs(tg.x-u.x)}; }
       const im=(u.team==='ally'&&!inFight?0:inFight&&u.maxHp&&u.hp>0&&u.hp<u.maxHp*.3)?halo24(stand,red22(stand),geom.w<520?1.6:2.6,.6):(u.team==='ally'&&u.star>=2?halo24(stand,glow24(stand,u.star),(small?1.5:2.4)*(u.star===3?1.35:1),.72):stand);
       const k=spW/stand.width, pad=im.pad24||0; ctx.translate(spW*(.5-stand.fx),0);
-      const FR=c&&u.team==='ally'&&window.MOF24&&MOF24[u.id], ok=FR&&FR.f.every(i=>i.complete&&i.naturalWidth), fk=ok?spH*(.96-stand.top)/FR.st:0;
+      const mk=u.team==='enemy'?(u.boss&&!u.trick?'BOSS_'+window.__bossKey(u):null):(c?u.id:null), FR=mk&&window.MOF24&&MOF24[mk], ok=FR&&FR.f.every(i=>i.complete&&i.naturalWidth), fk=ok?spH*(.96-stand.top)/FR.st:0;
       MO.draw(ctx,u,{t:tSec,x:0,y:0,im:ok?FR.f[5]:im,frames:ok?FR.f:null,w:ok?FR.w*fk:im.width*k,h:ok?FR.h*fk:im.height*k,foot:ok?4*fk+spH*.04:spH*.04+pad*k,dir:1,cls:u.cls,idle:(u.uid||0)%7,atk:at,sk,flash:u.hitFlash>.4?u.hitFlash-.3:0,wx:u.x||0});
       ctx.translate(-spW*(.5-stand.fx),0);
       if(inFight&&(u.gl24>0||(c&&u.team==='ally'&&u.rng<=1))) SKFX.weaponGlow(ctx,{x:MO.pos(u).dx,y:-spH*.42},1,u.cls,spH*.8,SKFX.ELEM?.[SKFX.TAB?.[FXK22(u)]?.[1]]?.c||u.color,c?1:.6+.2*Math.sin(tSec*8));
