@@ -104,8 +104,8 @@
 
   var css = document.createElement('style');
   css.textContent = 'nav.v9-nav-bar,.ibp-h nav,#ibMobMenuBtn{display:none!important}' +
-    '.ibn{--t:#f1f5f9;--m:#b3c0d3;--l:#26344f;--a:#7aa2ff;--b:#0b1120;--p:#141d30;--o:#1b2a50;--s:#8fa0b8;display:block;width:100%;background:var(--b);border-bottom:1px solid var(--l);color:var(--t);font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.03em;box-sizing:border-box;margin:0;padding:0;line-height:1.2;text-align:left;clear:both;flex:none;position:relative;z-index:60}' +
-    '.ibn.w{--t:#14181f;--m:#3f4a5a;--l:#dbe3ee;--a:#1f4fd8;--b:#fff;--p:#f4f6fa;--o:#e8eefc;--s:#66717f}' +
+    '.ibn{--t:#f1f5f9;--m:#b3c0d3;--l:#26344f;--a:#f2c65c;--b:#0b1120;--p:#141d30;--o:#2a2719;--s:#8fa0b8;display:block;width:100%;background:var(--b);border-bottom:1px solid var(--l);color:var(--t);font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.03em;box-sizing:border-box;margin:0;padding:0;line-height:1.2;text-align:left;clear:both;flex:none;position:relative;z-index:60}' +
+    '.ibn.w{--t:#14181f;--m:#3f4a5a;--l:#dbe3ee;--a:#865a00;--b:#fff;--p:#f4f6fa;--o:#fdf4dd;--s:#66717f}' +
     '.ibn *{box-sizing:border-box}.ibn-i{max-width:1280px;margin:0 auto;padding:8px 20px 9px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}' +
     '.ibn-g{position:relative;min-width:0}.ibn a{color:var(--m)!important;text-decoration:none!important;-webkit-tap-highlight-color:transparent}' +
     '.ibn-g>a{display:flex;align-items:center;justify-content:center;gap:6px;height:42px;border-radius:10px;border:1px solid transparent;font-size:15px;font-weight:600;white-space:nowrap;background:none}' +

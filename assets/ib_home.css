@@ -7,8 +7,8 @@ html.light .ibh{--p:#fff;--p2:#f4f7fb;--ln:#dbe3ee;--tx:#0f172a;--mu:#475569;--f
 .ibh *{box-sizing:border-box}
 .ibh .num{font-variant-numeric:tabular-nums}
 .ibh-c{background:var(--p);border:1px solid var(--ln);border-radius:16px;padding:18px 20px;margin:0 0 12px}
-:is(#tab-temp,.ibp) .ibh .ibh-c h2{font-size:18px!important;line-height:1.35!important;margin:0 0 4px!important;padding:0!important;border:0!important;font-weight:800!important;letter-spacing:-.02em!important;color:var(--tx)!important}
-:is(#tab-temp,.ibp) .ibh .ibh-c h2:before,:is(#tab-temp,.ibp) .ibh .ibh-c h2:after{content:none!important}
+:is(#tab-temp,.ibp,.tab-pane) .ibh .ibh-c h2{font-size:18px!important;line-height:1.35!important;margin:0 0 4px!important;padding:0!important;border:0!important;font-weight:800!important;letter-spacing:-.02em!important;color:var(--tx)!important}
+:is(#tab-temp,.ibp,.tab-pane) .ibh .ibh-c h2:before,:is(#tab-temp,.ibp,.tab-pane) .ibh .ibh-c h2:after{content:none!important}
 #tab-temp:before,#tab-temp:after{content:none!important}
 .ibh-sub{color:var(--mu);font-size:13.5px;margin:0 0 12px}
 .ibh-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
@@ -18,7 +18,7 @@ html.light .ibh{--p:#fff;--p2:#f4f7fb;--ln:#dbe3ee;--tx:#0f172a;--mu:#475569;--f
 .ibh-seg button[aria-pressed=true]{background:var(--ac);color:#062033;font-weight:800}
 html.light .ibh-seg button[aria-pressed=true]{color:#fff}
 .ibh button:focus-visible,.ibh a:focus-visible,.ibh input:focus-visible,.ibh summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-:is(#tab-temp,.ibp) .ibh h1{display:block!important;border:0!important;padding:0!important;font-size:14px!important;font-weight:700!important;color:var(--mu)!important;margin:0!important;letter-spacing:-.01em!important;line-height:1.4!important}
+:is(#tab-temp,.ibp,.tab-pane) .ibh h1{display:block!important;border:0!important;padding:0!important;font-size:14px!important;font-weight:700!important;color:var(--mu)!important;margin:0!important;letter-spacing:-.01em!important;line-height:1.4!important}
 .ibh h1 span{font-weight:500;color:var(--fa)}
 #ibhSay{font-size:26px;line-height:1.32;margin:0 0 10px;font-weight:800;letter-spacing:-.03em;color:var(--tx);text-wrap:balance}
 .ibh-why{list-style:none;margin:0;padding:0;display:grid;gap:4px;color:var(--mu);font-size:15px}
@@ -57,7 +57,7 @@ html.light .ibh-seg button[aria-pressed=true]{color:#fff}
 .ibh-chip{appearance:none;background:transparent;border:1px solid var(--ln);color:var(--mu);border-radius:10px;min-height:44px;padding:0 12px;font:600 13.5px inherit;font-family:inherit;cursor:pointer}
 .ibh-opt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .ibh-opt>div{background:var(--p2);border-radius:12px;padding:14px}
-:is(#tab-temp,.ibp) .ibh .ibh-opt h3{font-size:15.5px!important;margin:0 0 6px!important;padding:0!important;font-weight:800;color:var(--tx)}
+:is(#tab-temp,.ibp,.tab-pane) .ibh .ibh-opt h3{font-size:15.5px!important;margin:0 0 6px!important;padding:0!important;font-weight:800;color:var(--tx)}
 .ibh-r{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mu);padding:3px 0}
 .ibh-r b{color:var(--tx);white-space:nowrap}
 .ibh-r b.bad{color:var(--dn)}
@@ -108,5 +108,9 @@ body.ib-home-v3 #ibMarketFreshnessBadge,body.ib-home-v3 #ibGlobalAsOfPill,body.i
 .ib-foldnote{margin:12px 16px;font-size:14.5px;line-height:1.6}
 .ibh-off .ibh-g,.ibh-off section:has(#ibhChart),.ibh-off .ibh-past,.ibh-off .ibh-new{display:none}
 html.light #ibHome,html.light #tab-temp{background:transparent!important}
-:is(#tab-temp,.ibp) .ibh .ibh-opt h3{color:var(--tx)!important}
+:is(#tab-temp,.ibp,.tab-pane) .ibh .ibh-opt h3{color:var(--tx)!important}
 html body #tab-temp #ibHome{background:none!important;border:0!important;box-shadow:none!important}
+
+.ibh-mv{max-width:1240px!important;margin:16px auto 8px!important}
+#tab-temp .ibh .ibh-seg button[aria-pressed=true],.ibh .ibh-seg button[aria-pressed=true]{background:#e9eef6;color:#111827}html.light .ibh .ibh-seg button[aria-pressed=true]{background:#1a2230;color:#fff}
+html.light body .ibh .ibh-seg button[aria-pressed=true]{background:#1a2230!important;color:#fff!important}

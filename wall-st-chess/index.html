@@ -95,7 +95,7 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>월가 체스 v24.15 | S&P 500 종목으로 하는 오토배틀러 - 재테크베이비</title>
+<title>월가 체스 v24.16 | S&P 500 종목으로 하는 오토배틀러 - 재테크베이비</title>
 <meta name="description" content="S&P 500 기업으로 팀을 꾸려 9번의 시장 위기를 돌파하는 무료 웹 오토배틀러. 투자, 현금 비중, 분산과 쏠림을 게임으로 익혀요.">
 <link rel="canonical" href="https://investingbaby.com/wall-st-chess/">
 <meta property="og:type" content="website"><meta property="og:title" content="월가 체스 | S&P 500 오토배틀러"><meta property="og:description" content="9번의 시장 위기를 버텨 보세요. 설치 없이 바로 시작해요.">
@@ -5494,6 +5494,11 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
 #draftModal .gn24{background:rgba(5,8,16,.85)!important;color:#fbf4e4!important;border:1px solid rgba(251,244,228,.45)}
 #draftModal .gn24::after{content:' ◆';color:#fbf4e4;letter-spacing:1px}#draftModal .gn24.g2::after{content:' ◆◆'}#draftModal .gn24.g3::after{content:' ◆◆◆'}
 #draftModal .fg24 .f24.dr24:not(.dn){border:4px solid var(--co)!important;box-shadow:0 0 0 1px #070a12,0 0 18px color-mix(in srgb,var(--co) 55%,transparent)!important}
+#dup24{height:40px;padding:0 10px;margin:0 4px 0 0;border-radius:8px;border:1px solid #67e8f9;background:#0e3a4a;color:#e6fbff;font:700 13px/1 Pretendard,'Noto Sans KR',sans-serif;cursor:pointer;animation:dupg 1.2s ease-in-out infinite alternate}@keyframes dupg{to{box-shadow:0 0 14px #67e8f9}}
+#dupBox24{position:fixed;inset:0;z-index:120;display:none;place-items:center;background:rgba(3,5,10,.6)}#dupBox24.on{display:grid}#dupBox24>div{width:min(330px,92vw);max-height:80vh;overflow:auto;background:#0b101d;border:1px solid #d9bb82;border-radius:16px;padding:14px;text-align:center;color:#fbf4e4}#dupBox24 h3{margin:0 0 4px;font-size:20px}#dupBox24 p{margin:0 0 10px;font-size:13px}
+#dupBox24 .g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#dupBox24 .g button{background:#121a2c;border:3px solid #C9D2DE;border-radius:12px;padding:4px;color:#fbf4e4}#dupBox24 .g button.c2{border-color:#2FD07F}#dupBox24 img{width:100%;aspect-ratio:1;object-fit:cover;object-position:top;border-radius:8px}#dupBox24 b{display:block;font-size:13px}#dupBox24 small{color:#ffd25e}#dupBox24 .x{margin-top:10px;padding:8px 26px;border-radius:999px;border:1px solid #d9bb82;background:none;color:#fbf4e4}
+@media(max-width:640px){.eq-head53:has(#dup24)>b,.eq-head53:has(#dup24)>em{display:none!important}.eq-head53:has(#dup24){padding:0!important;display:flex!important;align-items:center}}
+.ibhub.cn{z-index:9}
 </style>
 </head>
 <body>
@@ -5930,7 +5935,7 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
     EHP:1, EHP_WAVE:0, EATK:0.90, CTR:1.3, CLEAVE:.65, FAR:640,
     WAVE_MUL:[.7,1,1.1,1.26,1.4,1.42,1.36,1.3,1.22,.98,1.1],
     WAVE_ATK:[.6,1,1,1.03,1.05,1.05,1.05,1.03,1,.92,1],
-    LEVEL_COST:{3:10, 4:22, 5:38, 6:56, 7:72, 8:86}, STAR2:2.75, STAR3:3.5, PAIR:.6, SOLO:.5, ULT:1, OWN:2, OWNK:.75,
+    SYN2:1, OMG:1, DUP:1, LEVEL_COST:{3:10, 4:22, 5:38, 6:56, 7:72, 8:86}, STAR2:2.75, STAR3:3.5, PAIR:.6, SOLO:.5, ULT:1, OWN:2, OWNK:.75,
     ODDS:{
       3:[0.65, 0.30, 0.05, 0.00, 0.00],
       4:[0.50, 0.35, 0.15, 0.00, 0.00],
@@ -5958,16 +5963,16 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
   // v23: 모두 짝수에서 켜진다(2·4·6). 2명이면 바로 하나가 켜지게
   { const P=CanvasRenderingContext2D.prototype, e0=P.ellipse, a0=P.arc; P.ellipse=function(x,y,a,b,...r){ return e0.call(this,x,y,Math.max(0,a),Math.max(0,b),...r); }; P.arc=function(x,y,r,...q){ return a0.call(this,x,y,Math.max(0,r),...q); }; }
   const SYNERGIES = {
-    '칩':    { code:'AI', color:'#ffe94d', tiers:[2,4,6], tierDesc:['(2) 칩 치명타 +36%','(4) 칩 치명타 +58%','(6) 치명타 +82% · 치명타마다 마나 +6 ★고유'] },
-    '메모리':  { code:'RS', color:'#a9dcff', tiers:[2,4], tierDesc:['(2) 모두 마나가 1초에 5씩 차요','(4) 모두 마나가 1초에 10씩 차요 ★고유'] },
-    '보안':  { code:'DF', color:'#5a6dff', tiers:[2,4], tierDesc:['(2) 받는 피해 -17%','(4) 받는 피해 -38% · 체력이 반 아래면 3초 무적 ★고유'] },
-    '코인':  { code:'FN', color:'#ff7a1a', tiers:[2,4], tierDesc:['(2) 모두 보호막 +24','(4) 보호막 +56 · 첫 아군이 쓰러지면 모두 보호막 +22 ★고유'] },
-    'ETF':   { code:'ETF', color:'#e6ecf5', tiers:[2,3], tierDesc:['(2) 켜진 시너지마다 공격력·체력 +4%','(3) 시너지마다 +7% · 처음 쓰러진 1명 부활 ★고유'] },
-    '헬스':  { code:'HC', color:'#ff9ad2', tiers:[2,3], tierDesc:['(2) 모두 체력 +11%','(3) 체력 +22% · 4초마다 모두 14% 회복 ★고유'] },
-    '테크':  { code:'BT', color:'#18d9c4', tiers:[3,5,7], tierDesc:['(3) 테크 공격속도 +34%','(5) 테크 공격속도 +66% · 시작 마나 +40','(7) 공격속도 +115% · 스킬을 쓰면 옆 아군 마나 +15 ★고유'] },
-    '소비':  { code:'CS', color:'#ff3b4d', tiers:[3,5,7], tierDesc:['(3) 모두 공격력 +18%','(5) 공격력 +42% · 리롤 두 번에 한 번 공짜','(7) 공격력 +80% ★고유'] },
+    '칩':    { code:'AI', color:'#ffe94d', tiers:[2,4,6], tierDesc:['(2) 칩 치명타 +36% · 나머지 +18%','(4) 칩 +58% · 나머지 +29%','(6) 칩 +82% · 나머지 +41% · 칩 치명타마다 마나 +6 ★고유'] },
+    '메모리':  { code:'RS', color:'#a9dcff', tiers:[2,4], tierDesc:['(2) 메모리 마나 1초 7 · 나머지 3.5','(4) 메모리 1초 13 · 나머지 6.5 ★고유'] },
+    '보안':  { code:'DF', color:'#5a6dff', tiers:[2,4], tierDesc:['(2) 보안 받는 피해 -25% · 나머지 -12%','(4) 보안 -45% · 나머지 -22% · 보안은 반 피에서 3초 무적 ★고유'] },
+    '코인':  { code:'FN', color:'#ff7a1a', tiers:[2,4], tierDesc:['(2) 코인 보호막 +320 · 나머지 +160','(4) 코인 +720 · 나머지 +360 · 첫 아군이 쓰러지면 모두 보호막 ★고유'] },
+    'ETF':   { code:'ETF', color:'#e6ecf5', tiers:[2,3], tierDesc:['(2) 시너지마다 ETF +5.5% · 나머지 +3%','(3) 시너지마다 ETF +9% · 나머지 +5% · 처음 1명 부활 ★고유'] },
+    '헬스':  { code:'HC', color:'#ff9ad2', tiers:[2,3], tierDesc:['(2) 헬스 체력 +15% · 나머지 +7%','(3) 헬스 +40% · 나머지 +20% · 4초마다 회복 16% · 나머지 8% ★고유'] },
+    '테크':  { code:'BT', color:'#18d9c4', tiers:[3,5,7], tierDesc:['(3) 테크 공속 +34% · 나머지 +17%','(5) 테크 +66% · 나머지 +33% · 시작 마나 40 / 20','(7) 테크 +115% · 나머지 +57% · 스킬 쓰면 옆 아군 마나 +15 ★고유'] },
+    '소비':  { code:'CS', color:'#ff3b4d', tiers:[3,5,7], tierDesc:['(3) 소비 공격력 +24% · 나머지 +12%','(5) 소비 +55% · 나머지 +27% · 리롤 두 번에 한 번 공짜','(7) 소비 +105% · 나머지 +52% ★고유'] },
     '배당':  { code:'DV', color:'#7bdc4a', tiers:[3,5,7], tierDesc:['(3) 라운드마다 +4골드','(5) 라운드마다 +6골드','(7) 라운드마다 +9골드 · 이기면 +4골드 더 ★고유'] },
-    'AI':    { code:'AX', color:'#b266ff', tiers:[3,5,7], tierDesc:['(3) 모두 스킬 피해 +30% · 보스 피해 +18%','(5) 스킬 피해 +55% · 보스 피해 +35%','(7) 스킬 피해 +90% · 보스 피해 +55% · 시작 마나 +20 ★고유'] },
+    'AI':    { code:'AX', color:'#b266ff', tiers:[3,5,7], tierDesc:['(3) AI 스킬 피해 +40% · 나머지 +20%','(5) AI +72% · 나머지 +36%','(7) AI +115% · 나머지 +57% · 시작 마나 20 / 10 ★고유'] },
   };
 
 
@@ -7340,6 +7345,7 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
     state.synHCTier = hcTier; state.hcHealTick = 0;
     const hpMult = (hasAug('div_re') ? 1.08 : 1) * hcHpBonus;
     const dmgRedSyn = [0,0.17,0.38][syns['보안']||0];
+    const S2=(nm,arr,tr)=>{ const i=syns[nm]||0; return arr[i]*(tr.includes(nm)?1:.5); };
     const regenSyn = 0, etfMul = 1 + [0,.04,.07][syns['ETF']||0]*Object.entries(syns).filter(([k,v])=>v>0&&k!=='ETF').length;
     state.synBT = (syns['테크']||0)>=3; state.synAI = (syns['칩']||0)>=3; state.synFN = (syns['코인']||0)>=3;
     state.synDF = (syns['보안']||0)>=2; state.synAW = (syns['ETF']||0)>=2; state.fnUsed=false; state.awUsed=false;
@@ -7389,22 +7395,33 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
         const regEff = state.regime?.effect || {};
         const regHpMult = (regEff.allHp || 1) * ((regEff.defHp && (traits.includes('보안') || traits.includes('배당'))) ? regEff.defHp : 1);
         const regAtkMult = regEff.allAtk || 1;
-        const maxHp = Math.round((def.hp * starMult + iHp) * hpMult * regHpMult * etfMul);
-        const atk = Math.round((def.atk * starMult + iAtk) * atkMult * regAtkMult * etfMul);
+        const on=BALANCE.SYN2, nEt=Object.entries(syns).filter(([k,v])=>v>0&&k!=='ETF').length;
+        const etfU=on?1+S2('ETF',[0,.055,.095],traits)*nEt:etfMul;
+        const hpU=on?hpMult/hcHpBonus*(1+S2('헬스',[0,.15,.20,.40],traits)):hpMult;
+        const atkU=on?atkMult/[1,1.18,1.42,1.80][syns['소비']||0]*(1+S2('소비',[0,.24,.55,1.05],traits)):atkMult;
+        const drU=on?S2('보안',[0,.25,.45],traits):dmgRedSyn;
+        const spdU=on?1+S2('테크',[0,.34,.66,1.15],traits):(traits.includes('테크')?[1,1.34,1.66,2.15][syns['테크']||0]:1);
+        const critU=on?((syns['칩']||0)?0.06+S2('칩',[0,.36,.58,.82],traits):0.08):(traits.includes('칩')?[0.06,0.42,0.64,0.88][syns['칩']||0]:0.08);
+        const coinU=on?S2('코인',[0,320,430,720],traits):shieldBase;
+        const apU=on?S2('AI',[0,.40,.72,1.15],traits):idApBonus, bossU=on?S2('AI',[0,.24,.45,.72],traits):idBossBonus;
+        const smU=on?S2('AI',[0,0,0,20],traits)+((syns['테크']||0)>=2?(traits.includes('테크')?40:20):0):idStartMana+((traits.includes('테크')&&(syns['테크']||0)>=2)?40:0);
+        const rsU=on?S2('메모리',[0,7,13],traits):(state.synRS||0);
+        const maxHp = Math.round((def.hp * starMult + iHp) * hpU * regHpMult * etfU);
+        const atk = Math.round((def.atk * starMult + iAtk) * atkU * regAtkMult * etfU);
         const legCashShield = getActiveLegendaryCombos().find(x=>x.id==='cash_is_king'&&x.on) ? Math.min(480, state.gold * 12) : 0;
-        const spd = def.spd * (traits.includes('테크') ? [1,1.34,1.66,2.15][syns['테크']||0] : 1) * (hasAug('ai_allin') ? 1.18 : 1) * (1 + iSpd + ab.spd);
-        const crit = (traits.includes('칩') ? [0.06,0.42,0.64,0.88][syns['칩']||0] : 0.08) + iCrit + (def.cls==='assassin'?0.2:0);
-        const shield = shieldBase + cashShield() + iShield + ab.shield + legCashShield + (hasAug('rebal') ? Math.round(maxHp*0.15) : 0);
-        const dmgRed = Math.min(0.72, dmgRedSyn + iDr + (def.cls==='tank'?0.2:def.cls==='warrior'?0.1:0));
+        const spd = def.spd * spdU * (hasAug('ai_allin') ? 1.18 : 1) * (1 + iSpd + ab.spd);
+        const crit = critU + iCrit + (def.cls==='assassin'?0.2:0);
+        const shield = coinU + cashShield() + iShield + ab.shield + legCashShield + (hasAug('rebal') ? Math.round(maxHp*0.15) : 0);
+        const dmgRed = Math.min(0.72, drU + iDr + (def.cls==='tank'?0.2:def.cls==='warrior'?0.1:0));
         const pt = tileCenter(r+3, c);
 
         const cu = {
           uid:inst.uid, team:'ally', id:def.id, label:def.id, name:def.name, star:inst.star, cost:def.cost,
           traits, color:def.color, cls:def.cls, rng:def.rng + iRng, skill:def.skill,
           items:[...(inst.items||[])], assassin:def.cls==='assassin', firstHit:true, hitCount:0,
-          x:pt.x, y:pt.y, hp:maxHp, maxHp, shield, atk, spd, crit, ap:1+iAp+idApBonus+(lowCost3Awaken?0.35:0), heldRounds:inst.heldRounds||0, vamp:iVamp, bossDmg:iBossDmg+idBossBonus,
+          x:pt.x, y:pt.y, hp:maxHp, maxHp, shield, atk, spd, crit, ap:1+iAp+apU+(lowCost3Awaken?0.35:0), heldRounds:inst.heldRounds||0, vamp:iVamp, bossDmg:iBossDmg+bossU, rs24:rsU,
           manaHit:iManaHit + (def.cls==='mage'?10:0), manaRef:iManaRef, rampSpd:iRamp, chain3:iChain3, teamHeal:iTeamHeal, healTimer:4,
-          dmgRed, regenPct:regenSyn + iRegen, mana:Math.min(95, (def.cost>=3?45:30) + iMana + ab.mana + ((traits.includes('테크') && (syns['테크']||0)>=2)?40:0)),
+          dmgRed, regenPct:regenSyn + iRegen, mana:Math.min(95, (def.cost>=3?45:30) + iMana + ab.mana + smU),
           cd:0.2 + rng()*0.25, stun:0, hitFlash:0, wobble:0, lunge:0, hop:0, alive:true, r0:r, c0:c
         };
         if(springs22().has(r+'_'+c)){ cu.spring=true; cu.mana=Math.min(95,cu.mana+35); if(!__simMode) floatTexts.push({x:pt.x,y:pt.y-46,txt:'마나샘 +35',color:'#7DD3FC',life:1.8,maxLife:1.8,size:15,vy:10}); }
@@ -8330,7 +8347,7 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
     if(state.hits24&&state.hits24.length){ const L=state.hits24; state.hits24=[]; for(const h of L){ h.t-=sdt; if(h.t>0) state.hits24.push(h); else if(h.tg.alive){ applyDamage(h.u,h.tg,h.dmg,h.isCrit,false); h.tg.wobble=1; h.tg.hitFlash=Math.max(h.tg.hitFlash||0,.7); playSfx(h.u.boss?'heavy':'hit'); } } }
     const allies = state.combatUnits.filter(u => u.team==='ally' && u.alive);
     const enemies = state.combatUnits.filter(u => u.team==='enemy' && u.alive);
-    if(state.synRS) allies.forEach(u=>{ if(!u.cast22) u.mana=Math.min(99,u.mana+state.synRS*dt); });
+    if(state.synRS) allies.forEach(u=>{ if(!u.cast22) u.mana=Math.min(99,u.mana+(u.rs24??state.synRS)*dt); });
     if(state.wave===1&&enemies.length&&state.combatTime>16) enemies.forEach(e=>{ e.shield=0; e.hp=Math.min(e.hp,e.maxHp*Math.max(.02,1-(state.combatTime-16)/14)); });
     if(state.combatTime>=55&&enemies.length&&state.wave>1){
       if(__simMode || reducedMotion){ endCombat(false); return; }
@@ -8363,7 +8380,7 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
         state.hcHealTick -= 4.0;
         if(state.synHCTier >= 3){
           allies.forEach(a => {
-            const h = Math.round(a.maxHp * 0.14);
+            const h = Math.round(a.maxHp * (BALANCE.SYN2?((a.traits||[]).includes('헬스')?.16:.08):.14));
             a.hp = Math.min(a.maxHp, a.hp + h);
             if(!__simMode) floatTexts.push({x:a.x,y:a.y-24,txt:`+${h} ✚`,color:'#F472B6',life:1.0,maxLife:1.0,size:12});
           });
@@ -8666,7 +8683,7 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
         state.hiddenCleared = true;
         state.phase = 'ended'; showResult(true, true); return;
       }
-      document.getElementById('bossBar')?.classList.remove('show'); const doneW = state.wave; state.wave++; { const m=state.wave>=8?6:state.wave>=6?5:state.wave>=4?4:3; if(state.level<m){ state.level=m; if(!__simMode){ state.free26=m; } } } state.phase = 'prep'; state.speed = 1;
+      document.getElementById('bossBar')?.classList.remove('show'); const doneW = state.wave; state.wave++; if(state.wave===3&&BALANCE.DUP){ state.dup24=1; if(!__simMode) setTimeout(()=>setToast('복제기를 받았어요! 장비함에서 눌러 쓰세요'),900); } { const m=state.wave>=8?6:state.wave>=6?5:state.wave>=4?4:3; if(state.level<m){ state.level=m; if(!__simMode){ state.free26=m; } } } state.phase = 'prep'; state.speed = 1;
       rollShop(true); updateHUD(); renderBench(); renderShop(); renderSynergies(); renderSidePanel();
       state.pend23={step:(doneW===2||doneW===6)?'aug':(doneW===4||doneW===8)?'draft':'',loot:lootOrbs.map(o=>({itemId:o.itemId,val:o.val}))}; if(!__simMode) save23(true);
       const nextStep = (doneW===2||doneW===6) ? openAugmentPicker : ((doneW===4||doneW===8) ? () => openDraftPicker(null) : null); // 증강·초밥집 번갈아
@@ -10467,8 +10484,8 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
     STAG:{n:'고물가 저성장',k:'lone',t:'혼자 떨어진 한 명을 노려요',tip:'서로 붙여 세우세요'},
     SWAN:{n:'검은 백조',k:'strong',t:'가장 센 한 명을 노려요',tip:'주력 옆에 탱커를 붙이세요'},
     DARK:{n:'블록딜 암습',k:'back',t:'맨 뒤에서 가장 센 한 명을 노려요',tip:'뒤쪽에도 탱커를 두세요'},
-    BEAR:{n:'하루 -22%',k:'strong',t:'가장 센 한 명씩 차례로 노려요',tip:'주력 옆에 탱커를 붙이세요'},
-    OMEGA:{n:'강제 청산',k:'strong',t:'가장 센 한 명씩 차례로 노려요',tip:'주력 옆에 탱커를 붙이세요'} };
+    BEAR:{n:'충격파',k:'strong',t:'다가와 주변 아군을 때리고 밀쳐내요 (체력 -25%)',tip:'주력은 뒤에 떨어뜨려 두세요' },
+    OMEGA:{n:'충격파',k:'strong',t:'다가와 주변 아군을 때리고 밀쳐내요 (체력 -25%)',tip:'주력은 뒤에 떨어뜨려 두세요' } };
   function near22(a,b){ if(a.r===b.r) return Math.abs(a.c-b.c)<=1; if(Math.abs(a.r-b.r)!==1) return false; const x=o=>o.c+((o.r+3)%2?0.5:0); return Math.abs(x(a)-x(b))<0.8; }
   // 한 명을 고른다. 표적 바로 앞이나 옆 칸의 탱커가 있으면 그 탱커가 대신 맞는다
   const guard22=(P,m)=>m.cls==='tank'?null:P.filter(o=>o!==m&&o.cls==='tank'&&o.r<=m.r&&near22(o,m)).sort((a,b)=>a.r-b.r||a.c-b.c)[0]||null;
@@ -10479,11 +10496,24 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
   const ultDef22=()=>{ const e=WAVES[state.wave-1]?.enemies.find(x=>x.boss&&ULT22[x.id]); return e?{e,...ULT22[e.id]}:null; };
   function prepParty22(){ const o=[]; for(let r=0;r<3;r++) for(let c=0;c<7;c++){ const i=state.board[r][c]; if(i){ const d=UNIT_MAP[i.id]; o.push({r,c,cls:d.cls,it:(i.items||[]).length,hp:d.hp*[1,1,2.5,5][i.star],pw:d.atk*[1,1,2.1,4][i.star]*d.spd*(1+.15*(i.items||[]).length)}); } } return o; }
   let _uc=null;
-  function prepUlt22(){ const d=ultDef22(); if(!d) return null; const p=prepParty22(), k=state.wave+JSON.stringify(p); if(!_uc||_uc.k!==k){ const t=ultPick22(d.k,p); _uc={k,t,v:new Set(t?[t.m.r+'_'+t.m.c]:[])}; } return _uc.v; }
+  function prepUlt22(){ const d=ultDef22(); if(!d||(BALANCE.OMG&&(d.e.id==='OMEGA'||d.e.id==='BEAR'))) return null; const p=prepParty22(), k=state.wave+JSON.stringify(p); if(!_uc||_uc.k!==k){ const t=ultPick22(d.k,p); _uc={k,t,v:new Set(t?[t.m.r+'_'+t.m.c]:[])}; } return _uc.v; }
   const ULT_PCT=[.50,.55,.60,.64,.68,.72,.76,.80,.84,.88,.92];
+  function shock24(U,b,sdt,allies){ const A=allies.filter(a=>a.alive&&a.hr!=null); if(U.sk===2||!A.length||b.hr==null) return;
+    const near=(r,c)=>A.filter(a=>hxD(r,c,a.hr,a.hc)<=1);
+    if(!U.sk){ if(state.combatTime<1.5) return; const o=hxOcc(b); let best=null,n=0,d=1e9; for(let k=0;k<42;k++){ if(o[k]) continue; const r=Math.floor(k/7),c=k%7,q=near(r,c).length,g=hxD(b.hr,b.hc,r,c); if(q>n||(q===n&&g<d)){ n=q; d=g; best=k; } }
+      if(!n&&state.combatTime<6) return; if(best!=null){ b.fx=b.x/geom.w; b.fy=b.y/geom.h; b.hr=Math.floor(best/7); b.hc=best%7; b.mt=1; }
+      U.sk=1; U.left=U.max=1; U.boss=b; U.name='충격파'; U.gd=false; U.tg=near(b.hr,b.hc); U.m=U.tg[0]; if(!__simMode){ playSfx('warn'); duckBgm(1.2,.35); } return; }
+    U.tg=near(b.hr,b.hc); U.left-=sdt; if(U.left>0) return; U.left=0; U.sk=2;
+    if(!U.cb&&aug22('cb22')){ U.cb=1; if(!__simMode){ floatTexts.push({x:geom.w/2,y:geom.h*.42,txt:'서킷브레이커! 필살기 정지',color:'#FDE047',life:1.6,maxLife:1.6,size:geom.w<520?16:28,isCrit:true,vy:6,keep:1}); } return; }
+    U.fx=1; U.hit=[]; U.tg.forEach(a=>{ U.hit.push({x:a.x/geom.w,y:a.y/geom.h,tank:a.cls==='tank'}); a.hp=Math.max(1,a.hp-Math.round(a.maxHp*.25)); a.stun=Math.max(a.stun,.6); a.hitFlash=.9;
+      const o=hxOcc(a); let to=null,m=hxD(a.hr,a.hc,b.hr,b.hc); for(const k of hxN[hxK(a.hr,a.hc)]){ const d=hxD(Math.floor(k/7),k%7,b.hr,b.hc); if(!o[k]&&d>m){ m=d; to=k; } }
+      if(!__simMode) floatTexts.push({x:a.x,y:a.y-geom.h*.15,txt:'-25%',color:'#FF8A94',life:1.3,maxLife:1.3,size:geom.w<520?16:24,isCrit:true,vy:9,keep:1});
+      if(to!=null){ a.fx=a.x/geom.w; a.fy=a.y/geom.h; a.hr=Math.floor(to/7); a.hc=to%7; a.mt=1; } });
+    if(!__simMode){ bossRing(b,'#22d3ee',170,.7); floatTexts.push({x:geom.w/2,y:geom.h*.4,txt:'충격파!',color:'#67e8f9',life:1.3,maxLife:1.3,size:geom.w<520?22:34,isCrit:true,vy:6,keep:1}); playSfx('heavy'); addTrauma(.85,0,1); } }
   function stepUlt22(sdt,allies,enemies){ const d=ultDef22(); if(!d) return; const b=enemies.find(u=>u.id===d.e.id&&u.boss);
     const U=state.ult22||(state.ult22={next:2.6,left:0,n:0,tg:[],fx:0}); if(U.fx>0) U.fx=Math.max(0,U.fx-sdt*1.6);
     if(!b){ U.left=0; U.tg=[]; return; }
+    if(BALANCE.OMG&&(b.id==='OMEGA'||b.id==='BEAR')){ shock24(U,b,sdt,allies); return; }
     if(U.left<=0){ if(state.combatTime<U.next) return; const us=allies.filter(a=>a.r0!=null&&a.alive).map(a=>({r:a.r0,c:a.c0,cls:a.cls,pw:a.atk*a.spd,hp:a.maxHp,it:(a.items||[]).length,u:a})); const T=ultPick22(d.k,us);
       U.next=state.combatTime+8.5; if(!T){ U.tg=[]; return; } U.m=T.m.u; U.tg=[(T.g||T.m).u]; U.gd=!!T.g; U.left=U.max=1.7; U.boss=b; U.name=d.n; U.n++; if(!__simMode){ playSfx('warn'); duckBgm(1.2,.35); } return; }
     if(U.gd&&!U.tg[0].alive){ U.gd=false; U.tg=[U.m]; } if(!U.tg[0]?.alive){ U.left=0; U.next=state.combatTime+1.2; return; }
@@ -10742,12 +10772,18 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
     b.textContent=lootOrbs.length?`${lootOrbs.length}개 모두 줍기`:'전리품 없음';
     b.classList.toggle('ready53',lootOrbs.length>0);
   }
-  function renderItemBag(){ document.getElementById('itemBag').classList.toggle('none2203',!state.items.length);
+  function dupList24(){ const O=getAllOwned().map(o=>o.u), seen={}; O.forEach(u=>{ const D=UNIT_MAP[u.id]; if(D.cost>2||O.some(x=>x.id===u.id&&x.star===3)) return; const n=O.filter(x=>x.id===u.id).reduce((a,x)=>a+[0,1,3,7][x.star],0); if(BALANCE.DUP===2&&n>=6) return; seen[u.id]={u,D,n,star:Math.max(u.star,seen[u.id]?.star||1)}; }); return Object.values(seen).sort((a,b)=>b.n-a.n); }
+  function useDup24(id){ if(!state.dup24||state.phase!=='prep'||!dupList24().some(x=>x.u.id===id)) return false; const u={uid:uidCounter++,id,star:1,items:[],born:performance.now(),paidCost:UNIT_MAP[id].cost};
+    let i=state.bench.findIndex(x=>!x); if(i<0){ if(getAllOwned().filter(o=>o.u.id===id&&o.u.star===1).length<2){ setToast('대기석을 한 칸 비우면 쓸 수 있어요'); return false; } i=state.bench.length; } state.bench[i]=u; state.dup24=0; checkAutoMerge(id); if(state.bench.length>8&&!state.bench[8]) state.bench.length=8;
+    playSfx('merge'); setToast(`${UNIT_MAP[id].name} 한 명 더!`); renderBench(); renderShop(); renderSynergies(); renderItemBag(); updateHUD(); save23(true); return true; }
+  function openDup24(){ let m=document.getElementById('dupBox24'); if(!m){ m=document.createElement('div'); m.id='dupBox24'; document.body.appendChild(m); m.onclick=e=>{ const b=e.target.closest('[data-id]'); if(b) useDup24(b.dataset.id); if(b||e.target===m||e.target.closest('.x')) m.classList.remove('on'); }; }
+    const L=dupList24(); m.innerHTML=`<div><h3>복제기</h3><p>${L.length?'한 명 더 만들 종목을 누르세요 (2코 이하)':'2코 이하 종목을 먼저 데려오세요'}</p><div class="g">${L.map(x=>`<button type="button" class="c${x.D.cost}" data-id="${x.u.id}"><img src="${getStockPortraitUri(x.D)}" alt=""><b>${x.D.name}</b><small>${'★'.repeat(x.star)}</small></button>`).join('')}</div><button type="button" class="x">닫기</button></div>`; m.classList.add('on'); }
+  function renderItemBag(){ document.getElementById('itemBag').classList.toggle('none2203',!state.items.length&&!state.dup24);
     const bag=document.getElementById('itemBag');
     const selected=state.selectedItemIdx, def=selected===null?null:getItemDef(state.items[selected]);
     const status=def?`${def.name} · ${def.desc} · 빛나는 종목을 누르면 끼워요`:
       lastLoot53?`${getItemDef(lastLoot53.id).name} 획득 완료 · 장비 선택 후 아군 터치`:(state.items.length?'안 끼운 장비가 있어요. 장비 → 종목 순서로 누르세요':'라운드마다 장비가 하나씩 나와요');
-    bag.innerHTML=`<div class="eq-head53"><b>장비함 <span>${state.items.length}</span></b>${state.items.length&&state.phase==='prep'?'<button type="button" id="autoEq23">자동<br>장착</button>':''}<em class="pity22 ${(state.gdry22||0)>=4?'on':''}">${(state.gdry22||0)>=4?(innerWidth<=960?'다음 유니크!':'다음 장비 유니크!'):innerWidth<=960?`유니크까지 ${5-(state.gdry22||0)}`:`${5-(state.gdry22||0)}라운드 안에 유니크`}</em><div class="eq-controls53"><button id="collect53" type="button">전리품 없음</button><button id="book53" type="button">도감</button></div></div>
+    bag.innerHTML=`<div class="eq-head53"><b>장비함 <span>${state.items.length}</span></b>${state.dup24&&state.phase==='prep'?'<button type="button" id="dup24">복제기</button>':''}${state.items.length&&state.phase==='prep'?'<button type="button" id="autoEq23">자동<br>장착</button>':''}<em class="pity22 ${(state.gdry22||0)>=4?'on':''}">${(state.gdry22||0)>=4?(innerWidth<=960?'다음 유니크!':'다음 장비 유니크!'):innerWidth<=960?`유니크까지 ${5-(state.gdry22||0)}`:`${5-(state.gdry22||0)}라운드 안에 유니크`}</em><div class="eq-controls53"><button id="collect53" type="button">전리품 없음</button><button id="book53" type="button">도감</button></div></div>
       <div class="eq-list53">${state.items.length?state.items.map((id,i)=>{
         const m=itemMark53(id),d=getItemDef(id);
         const fresh=lastLoot53?.index===i&&lastLoot53.id===id;
@@ -10756,7 +10792,7 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
       <div id="eqStatus53" class="eq-status53 ${def?'chosen53':''}" title="${status}">${status}</div>`;
     updateLoot53();
     document.getElementById('collect53').onclick=()=>{if(lootOrbs.length){collectAllLootOrbs();renderItemBag();}};
-    document.getElementById('book53').onclick=()=>openRecipe53(); { const b=document.getElementById('autoEq23'); if(b) b.onclick=e=>{ e.stopPropagation(); if(countBoardUnits()) autoEq23(); else setToast('전장에 먼저 올려 주세요'); }; }
+    document.getElementById('book53').onclick=()=>openRecipe53(); { const q=document.getElementById('dup24'); if(q) q.onclick=e=>{ e.stopPropagation(); openDup24(); }; } { const b=document.getElementById('autoEq23'); if(b) b.onclick=e=>{ e.stopPropagation(); if(countBoardUnits()) autoEq23(); else setToast('전장에 먼저 올려 주세요'); }; }
     bag.querySelectorAll('.eq-card53').forEach(el=>{
       el.onclick=()=>{
         if(state.phase!=='prep'){setToast('장비는 전투 준비 중에 장착할 수 있습니다.');return;}
@@ -11521,7 +11557,7 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
   /* 거래소: 첫 종목 고르기 */
   function start23(){ const lv=est23('ex'); if(!lv||!state||state.wave!==1||state.ex23) { coach23(); return; } state.ex23=1; openDraftPicker(null,lv); }
   /* ---------- 저장·이어하기 ---------- */
-  const SV_KEY='wsc_save_v23', SVK=['wave','hp','gold','level','board','bench','items','acct','acctMax','mkt','shop','shopLocked','pool','streak','maxStreak','rerollCost','freeRr','rrN','perm','kit','asc','daily','maxGold','waveLog','runStat','runDpsTotal','ledger','lost22','lootW','gdry22','g0','bogoW','fedCutUsed','fedCutRounds','leverageUsed','marginDebt','marginDebtReason','compoundStacks','ex23','hq5','hq7','hqHalf','augRr','pend23','lastAcct','mods','variants','est23','cut24'];
+  const SV_KEY='wsc_save_v23', SVK=['wave','hp','gold','level','board','bench','items','acct','acctMax','mkt','shop','shopLocked','pool','streak','maxStreak','rerollCost','freeRr','rrN','perm','kit','asc','daily','maxGold','waveLog','runStat','runDpsTotal','ledger','lost22','lootW','gdry22','g0','bogoW','fedCutUsed','fedCutRounds','leverageUsed','marginDebt','marginDebtReason','compoundStacks','ex23','hq5','hq7','hqHalf','augRr','pend23','dup24','lastAcct','mods','variants','est23','cut24'];
   let svT23=0, svNo23=false, live23=false;
   function save23(now){ if(__simMode||svNo23||!live23||!state||!DIFF_CONFIG[state.diff]) return; clearTimeout(svT23); const go=()=>{ if(__simMode||!state||state.phase==='ended'||!(state.phase==='prep'||state.pend23)) return; try{ const o={v:1,at:Date.now(),seed:state.seed,diff:state.diff,un:UN22,nw:NORMAL_MAX_WAVE,mh:MAX_HP,uid:uidCounter,aug:state.augments.map(a=>a.id)}; SVK.forEach(k=>o[k]=state[k]); localStorage.setItem(SV_KEY,JSON.stringify(o)); }catch(_){} }; if(now) go(); else svT23=setTimeout(go,350); }
   function clearSave23(){ clearTimeout(svT23); try{ localStorage.removeItem(SV_KEY); }catch(_){} }
@@ -11569,7 +11605,7 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
       h=`<div class="r4-h d"><small>${DIFF_CONFIG[state.diff].label}</small><h2>${state.wave}라운드에서 마감</h2></div><div class="r4-b">${bk&&window.__V19A.hdBoss[bk]?`<img src="${window.__V19A.hdBoss[bk]}" alt="">`:''}<div><q>${LQ[Math.floor(Math.random()*LQ.length)]}</q>${state.lastBossName?`<u><i style="width:${pct}%"></i></u><span>${state.lastBossName} 체력 ${pct}% 남음${near?', 거의 다 왔어요':''}</span>`:''}</div></div><p class="r4-w">${L[0][0]}</p><div class="r4-n"><small>다음엔 이렇게</small><b>${up?`${up.b.name}를 올리면<br>${up.b.d[up.lv+1]}`:L[0][1]}</b>${!up&&nx?`<span>지분 ${nx.c-EST.p} 더 모으면 ${nx.b.name} ${nx.lv+1}단계</span>`:''}</div>${g?`<div class="r4-g one"><div style="animation-delay:.6s"><svg viewBox="0 0 24 24"><path d="M12 3l2.600 5.600 6 .700-4.500 4.100 1.200 6L12 16.400 6.700 19.400l1.200-6L3.400 9.300l6-.700z"/></svg><b>지분 +${g}</b><span>져도 쌓여요</span></div></div>`:''}<div class="r4-m sm">${A}</div>`; if(g) setTimeout(()=>playSfx('coin'),620); }
     el.innerHTML=h+`<div class="r4-a"><button type="button" data-a="st" class="${!victory&&!up?'':'hi'}">${up&&!victory?`${up.b.name} 올리러 가기`:'거리로'}</button><button type="button" data-a="ag" class="${!victory&&!up?'hi':''}">한 판 더</button></div>`; el.parentElement.classList.toggle('lose24',!victory);
     el.querySelector('[data-a=st]').onclick=()=>{ playSfx('wood'); document.getElementById('btnRestart').onclick(); }; el.querySelector('[data-a=ag]').onclick=()=>{ document.getElementById('resultModal').classList.add('hidden'); launch23(); }; temp23(); }
-  let tmp23=null; function temp23(){ const a=document.getElementById('site23'); const show=()=>{ if(tmp23){ a.innerHTML=`오늘 진짜 시장 온도 <b>${tmp23.v}</b> · ${tmp23.l}`; a.classList.remove('hidden'); } }; if(tmp23) return show(); if(!/^https?:$/.test(location.protocol)) return; fetch('/data/market_data.json').then(r=>r.ok?r.json():null).then(d=>{ const x=d&&d.latest; if(x&&x.fg!=null&&x.fg_label){ tmp23={v:Math.round(x.fg),l:String(x.fg_label)}; show(); } }).catch(()=>{}); }
+  let tmp23=null; function temp23(){ const a=document.getElementById('site23'); a.href='https://investingbaby.com/?utm_source=game&utm_medium=win&utm_campaign=chess'; a.textContent='투자 데이터 허브 ›'; a.classList.remove('hidden'); return; const show=()=>{ if(tmp23){ a.innerHTML=`오늘 진짜 시장 온도 <b>${tmp23.v}</b> · ${tmp23.l}`; a.classList.remove('hidden'); } }; if(tmp23) return show(); if(!/^https?:$/.test(location.protocol)) return; fetch('/data/market_data.json').then(r=>r.ok?r.json():null).then(d=>{ const x=d&&d.latest; if(x&&x.fg!=null&&x.fg_label){ tmp23={v:Math.round(x.fg),l:String(x.fg_label)}; show(); } }).catch(()=>{}); }
   document.getElementById('site23').onclick=()=>trackGA('game_to_site',{from:'result'});
 
   /* === v6 클릭 드롭다운 설명(툴팁) — 시너지/스킬/국면/전설조합 === */
@@ -12782,5 +12818,15 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
   </div>
 </div>
 
-</body>
+<script>/* IBHUB — 게임 공용 '투자 데이터 허브' 링크 (던전·체스 같은 모양)
+   IBHUB.html('dungeon'|'chess','win')  결과 화면 맨 아래 한 줄
+   IBHUB.corner(부모, 게임)              첫 화면 왼쪽 위 작은 글자 (부모는 position이 있어야 함)
+   새 탭으로 열리고, 깜빡임·팝업·자동 이동 없음 */
+(function(g){
+  function url(m,p){ return 'https://investingbaby.com/?utm_source=game&utm_medium='+m+'&utm_campaign='+p; }
+  function a(m,p,c){ return '<a class="ibhub '+c+'" href="'+url(m,p).replace(/&/g,'&amp;')+'" target="_blank" rel="noopener">투자 데이터 허브 <span aria-hidden="true">›</span></a>'; }
+  function css(){ if(document.getElementById('ibhubcss')) return; var s=document.createElement('style'); s.id='ibhubcss'; s.textContent='.ibhub{color:#b9c2d8;text-decoration:none;font:500 12.5px/1 Pretendard,"Noto Sans KR",sans-serif;opacity:.8;-webkit-tap-highlight-color:transparent}.ibhub:hover,.ibhub:focus-visible{opacity:1;text-decoration:underline}.ibhub.cn{position:absolute;left:0;top:0;z-index:5;padding:9px 14px 12px 12px;text-shadow:0 1px 3px #000}.ibhub.ln{display:block;width:max-content;margin:14px auto 0;padding:10px 16px;font-size:13px}'; document.head.appendChild(s); }
+  g.IBHUB={html:function(m,p){ css(); return a(m,p||'win','ln'); },corner:function(el,m){ css(); if(!el||el.querySelector('.ibhub.cn')) return; el.insertAdjacentHTML('beforeend',a(m,'title','cn')); }};
+})(window);
+;IBHUB.corner(document.getElementById('welcomeModal'),'chess');</script></body>
 </html>

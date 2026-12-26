@@ -3,6 +3,7 @@
 
 결과: data/strategies_{ndx,spx}.json(첫 화면과 전략별 쪽), data/strategies_sim_{ndx,spx}.json(전략별 쪽의 계산기)
 규칙: 2026-12-26 확정. 증시온도계는 두 단계(100:0, 0:100), 나머지는 네 단계(100, 70, 40, 0).
+      낙폭, PER, 마진대출, RSI, VIX에는 하락 추세 안전장치(GUARDED)가 함께 걸립니다.
 체결: 신호 다음 거래일 종가, 비용 0.1%, 채권은 미국 3개월 국채 금리(SGOV 대용), 배당과 세금 제외.
 규칙을 바꿀 때: 증시온도계는 stage_temp()와 LEVELS['temp'], 증시신호등은 stage_vote()와 LEVELS['temp_b']를 고치면 됩니다.
 """
@@ -17,7 +18,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import requests
 
-VERSION = "2026-12-26"
+VERSION = "2026-12-26b"
 UA = {"User-Agent": "Mozilla/5.0 (compatible; site-data-bot)"}
 START = "1991-01-02"
 SINCE = "2011-01-10"
@@ -28,6 +29,8 @@ W2 = (1.0, 0.0)
 OURS = ("temp", "temp_b")
 SLOW = "나쁜 조건이 5거래일 이어질 때"
 FAST = "조건이 바뀌면 바로"
+FAST_G = "조건이 바뀌면 바로, 하락 추세는 5거래일 확인"
+GUARDED = ("dd", "pe", "aaii_md", "rsi", "vol")  # 하락 추세가 5거래일 이어지면 모두 채권으로 옮기는 전략
 
 # id: (이름, 한 줄 규칙, 단계별 조건, 줄이는 속도, 단계 비율)
 LEVELS: Dict[str, Tuple[str, str, Sequence[str], str, Sequence[float]]] = {
@@ -39,18 +42,18 @@ LEVELS: Dict[str, Tuple[str, str, Sequence[str], str, Sequence[float]]] = {
              ("평소 · 25 이하", "75 이상", "75 찍은 뒤 200일선 아래", "여기에 200일선도 하락"), SLOW, W4),
     "ma200": ("200일선", "200일선에서 멀어질수록 줄임",
               ("200일선 위", "200일선 아래", "아래 + 200일선 하락", "여기에 5% 넘게 이탈"), SLOW, W4),
-    "dd": ("낙폭", "−10%에 채우고 오른 만큼 덜어냄",
-           ("−10% 하락 뒤 계속 보유", "옛 고점 +20%", "옛 고점 +40%", "옛 고점 +60%"), FAST, W4),
-    "pe": ("PER 밴드", "비싸고 추세가 나쁠수록 줄임",
-           ("PER 상위 20% 아님", "PER 상위 20%", "여기에 200일선 아래", "여기에 200일선도 하락"), SLOW, W4),
-    "aaii_md": ("마진대출", "빚이 줄고 추세가 나쁠수록 줄임",
-                ("전년보다 증가", "전년보다 감소", "여기에 200일선 아래", "여기에 200일선도 하락"), FAST, W4),
+    "dd": ("낙폭", "−10%에 채우되 하락 추세면 채권",
+           ("−10% 하락 뒤 계속 보유", "옛 고점 +20%", "옛 고점 +40%", "옛 고점 +60% 또는 하락 추세"), FAST_G, W4),
+    "pe": ("PER 밴드", "비싸면 줄이고 하락 추세면 채권",
+           ("PER 상위 20% 아님", "PER 상위 20%", "여기에 200일선 아래", "하락 추세"), SLOW, W4),
+    "aaii_md": ("마진대출", "빚이 줄면 줄이고 하락 추세면 채권",
+                ("전년보다 증가", "전년보다 감소", "여기에 200일선 아래", "여기에 200일선도 하락 또는 하락 추세"), FAST_G, W4),
     "supertrend": ("슈퍼트렌드", "하락 신호 수만큼 주식을 줄임",
                    ("하락 신호 0개", "하락 신호 1개", "하락 신호 2개", "셋 다 하락"), SLOW, W4),
-    "rsi": ("RSI", "과열 뒤 추세가 꺾이면 단계로 줄임",
-            ("평소 · 30 이하", "70 이상", "70 찍은 뒤 200일선 아래", "여기에 200일선도 하락"), SLOW, W4),
-    "vol": ("VIX 조절", "하락 추세에서 VIX만큼 줄임",
-            ("200일선 위 · VIX 20 미만", "200일선 아래 · VIX 20~30", "200일선 아래 · VIX 30~40", "200일선 아래 · VIX 40 이상"), SLOW, W4),
+    "rsi": ("RSI", "과열이면 줄이고 하락 추세면 채권",
+            ("평소 · 30 이하", "70 이상", "70 찍은 뒤 200일선 아래", "하락 추세"), SLOW, W4),
+    "vol": ("VIX 조절", "VIX만큼 줄이고 하락 추세면 채권",
+            ("200일선 위 또는 VIX 20 미만", "200일선 아래 · VIX 20~30", "200일선 아래 · VIX 30~40", "200일선 아래 · VIX 40 이상 또는 하락 추세"), SLOW, W4),
 }
 
 Num = Optional[float]
@@ -440,6 +443,10 @@ def build_index(rows: List[Tuple[str, float, float, float]], raw: Dict[str, Any]
         "rsi": slow(stage_armed(rsi, 30, 70, below, fall)),
         "vol": slow([sum((v or 0) >= k for k in (20, 30, 40)) if b else 0 for b, v in zip(below, vix)]),
     }
+    # 안전장치: 200일선 아래이고 200일선도 내려가는 날이 5거래일 이어지면 주식 0. 하나라도 풀리면 그날 바로 원래 규칙으로.
+    guard = slow([3 if b and f else 0 for b, f in zip(below, fall)])
+    for sid in GUARDED:
+        stages[sid] = [max(a, g) for a, g in zip(stages[sid], guard)]
     one = [1.0] * n
     hold = performance(dates, c, cash, one, START)
     hold11 = performance(dates, c, cash, one, SINCE)
