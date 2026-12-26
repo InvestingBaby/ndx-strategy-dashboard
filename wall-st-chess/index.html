@@ -95,7 +95,7 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>월가 체스 v24.16 | S&P 500 종목으로 하는 오토배틀러 - 재테크베이비</title>
+<title>월가 체스 v24.17 | S&P 500 종목으로 하는 오토배틀러 - 재테크베이비</title>
 <meta name="description" content="S&P 500 기업으로 팀을 꾸려 9번의 시장 위기를 돌파하는 무료 웹 오토배틀러. 투자, 현금 비중, 분산과 쏠림을 게임으로 익혀요.">
 <link rel="canonical" href="https://investingbaby.com/wall-st-chess/">
 <meta property="og:type" content="website"><meta property="og:title" content="월가 체스 | S&P 500 오토배틀러"><meta property="og:description" content="9번의 시장 위기를 버텨 보세요. 설치 없이 바로 시작해요.">
@@ -10774,7 +10774,7 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
   }
   function dupList24(){ const O=getAllOwned().map(o=>o.u), seen={}; O.forEach(u=>{ const D=UNIT_MAP[u.id]; if(D.cost>2||O.some(x=>x.id===u.id&&x.star===3)) return; const n=O.filter(x=>x.id===u.id).reduce((a,x)=>a+[0,1,3,7][x.star],0); if(BALANCE.DUP===2&&n>=6) return; seen[u.id]={u,D,n,star:Math.max(u.star,seen[u.id]?.star||1)}; }); return Object.values(seen).sort((a,b)=>b.n-a.n); }
   function useDup24(id){ if(!state.dup24||state.phase!=='prep'||!dupList24().some(x=>x.u.id===id)) return false; const u={uid:uidCounter++,id,star:1,items:[],born:performance.now(),paidCost:UNIT_MAP[id].cost};
-    let i=state.bench.findIndex(x=>!x); if(i<0){ if(getAllOwned().filter(o=>o.u.id===id&&o.u.star===1).length<2){ setToast('대기석을 한 칸 비우면 쓸 수 있어요'); return false; } i=state.bench.length; } state.bench[i]=u; state.dup24=0; checkAutoMerge(id); if(state.bench.length>8&&!state.bench[8]) state.bench.length=8;
+    let i=state.bench.findIndex(x=>!x); if(i<0){ if(getAllOwned().filter(o=>o.u.id===id&&o.u.star===1).length<2){ setToast('대기석을 한 칸 비우면 쓸 수 있어요'); return false; } i=state.bench.length; } state.bench[i]=u; state.dup24=0; state.dupId=id; checkAutoMerge(id); if(state.bench.length>8&&!state.bench[8]) state.bench.length=8;
     playSfx('merge'); setToast(`${UNIT_MAP[id].name} 한 명 더!`); renderBench(); renderShop(); renderSynergies(); renderItemBag(); updateHUD(); save23(true); return true; }
   function openDup24(){ let m=document.getElementById('dupBox24'); if(!m){ m=document.createElement('div'); m.id='dupBox24'; document.body.appendChild(m); m.onclick=e=>{ const b=e.target.closest('[data-id]'); if(b) useDup24(b.dataset.id); if(b||e.target===m||e.target.closest('.x')) m.classList.remove('on'); }; }
     const L=dupList24(); m.innerHTML=`<div><h3>복제기</h3><p>${L.length?'한 명 더 만들 종목을 누르세요 (2코 이하)':'2코 이하 종목을 먼저 데려오세요'}</p><div class="g">${L.map(x=>`<button type="button" class="c${x.D.cost}" data-id="${x.u.id}"><img src="${getStockPortraitUri(x.D)}" alt=""><b>${x.D.name}</b><small>${'★'.repeat(x.star)}</small></button>`).join('')}</div><button type="button" class="x">닫기</button></div>`; m.classList.add('on'); }
@@ -11404,7 +11404,8 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
     ['full_items','풀옵션','한 종목에 장비 3개','uhp',1],['uni2_22','명품 수집가','유니크 장비 2개 갖기','uhp',1],['asc3','변동성 3','승천 3단계 클리어','uhp',1],
     ['gold30','현금도 종목','골드 30G 모으기','lim',5],['bt6','테크 제국','테크 7 달성','lim',5],['dv6','복리의 연금술사','배당 7 달성','lim',5],
     ['run10','단골 투자자','10판 플레이','eq',12],['lowhp_win','블랙스완 생존','내 체력 13 이하로 클리어','eq',12],['ai5','AI 특이점','칩 6 달성','eq',8],['fn4','월가의 큰손','코인 3 달성','eq',8],['df6','철벽 수비','보안 4 달성','eq',8],['cs4','소비의 왕','소비 5 달성','eq',8],['aw4','분산투자','ETF 3 달성','eq',8],
-    ['daily_done','오늘의 투자자','일일 도전 완료','rr',1]
+    ['daily_done','오늘의 투자자','일일 도전 완료','rr',1],
+    ['s4_26','시너지 4종','시너지 4종 동시에 켜기','eq',3],['s6_26','시너지 6종','시너지 6종 동시에 켜기','eq',3],['df2_26','문단속','보안 2명 모으기','eq',3],['hc2_26','건강검진','헬스 2명 모으기','eq',3],['rs4_26','용량 확장','메모리 4명 모으기','eq',3],['ai5_26','AI 연구실','AI 5명 모으기','eq',3],['cs3_26','장바구니','소비 3명 모으기','eq',3],['et2_26','바구니 투자','ETF 2명 모으기','eq',3],['fn2_26','코인 지갑','코인 2명 모으기','eq',3],['dv5_26','월급날','배당 5명 모으기','eq',3],['dup_26','복사 붙여넣기','복제기 쓰기','eq',3],['dup3_26','복제의 완성','복제한 종목을 3성 만들기','eq',3],['w6_26','중간 결산','6라운드까지 가기','eq',3],['two5_26','2성 군단','2성 5명 만들기','eq',3],['c5two_26','대형주 승급','5코 종목 2성 만들기','eq',3],['c1three_26','동전주의 반란','1코 종목 3성 만들기','eq',3],['it6_26','장비 부자','장비 6개 끼우기','eq',3],['small_26','소형주 신화','3코 이상 없이 클리어','eq',3],['tank3_26','방패 셋','탱커 3명 이상으로 클리어','eq',3],['seven_26','풀 포트폴리오','7명 이상 배치해 클리어','eq',3]
   ];
   const PERMT22={gold:v=>`시작 돈 +${v}G`,eq:v=>`영지 지분 +${v}`,lim:v=>`투자 한도 +${v}G`,atk:v=>`아군 공격력 +${v}%`,uhp:v=>`아군 체력 +${v}%`,rr:v=>`판마다 공짜 리롤 ${v}번`};
   const perm22=()=>{ const P={gold:0,lim:0,atk:0,uhp:0,rr:0}; ACHS.forEach(a=>{ if(a[3]!=='eq'&&(window.__perm==='all'||(window.__perm!=='none'&&META.ach[a[0]]))) P[a[3]]+=a[4]; }); return P; };
@@ -11447,13 +11448,17 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
   function openAch(){
     const g=document.getElementById('achList');
     const on=a=>META.ach[a[0]], P=permTxt22(perm22()), L=ACHS.slice().sort((a,b)=>!!on(b)-!!on(a));
-    g.innerHTML = `<div class="ach-sum22"><b>지금 받는 영구 보너스</b>${P.length?P.map(t=>`<span>${t}</span>`).join(''):'<em>업적을 깨면 다음 판부터 작은 보너스가 계속 붙어요</em>'}</div>`+L.map(a=>`<div class="ach22 ${on(a)?'on':''}"><i>${on(a)?'🏅':'🔒'}</i><div><b>${a[1]}</b><small>${a[2]}</small></div><u>${PERMT22[a[3]](a[4])}</u></div>`).join('');
+    g.innerHTML = `<div class="ach-sum22"><b>지금 받는 영구 보너스</b>${P.length?P.map(t=>`<span>${t}</span>`).join(''):'<em>업적을 깨면 보너스나 지분을 받아요</em>'}</div>`+L.map(a=>`<div class="ach22 ${on(a)?'on':''}"><i>${on(a)?'🏅':'🔒'}</i><div><b>${a[1]}</b><small>${a[2]}</small></div><u>${PERMT22[a[3]](a[4])}</u></div>`).join('');
     document.getElementById('achModal').classList.remove('hidden');
   }
   function evalRun(victory, hidden){
     const syn = Object.fromEntries(getActiveSynergies().map(s=>[s.name,s.cnt]));
     const owned = getAllOwned(); const got = [];
     const give = id => { if(!META.ach[id]){ META.ach[id]=Date.now(); const A=ACHS.find(a=>a[0]===id); if(A&&A[3]==='eq') EST.p+=A[4]; if(A) got.push(`${A[1]} <i>${PERMT22[A[3]](A[4])}</i>`); } };
+    { const B=state.board.flat().filter(Boolean), c=k=>syn[k]||0, on=getActiveSynergies().filter(s=>s.tier>0).length, D=u=>UNIT_MAP[u.id], u1=owned.map(o=>o.u);
+      [['s4_26',on>=4],['s6_26',on>=6],['df2_26',c('보안')>=2],['hc2_26',c('헬스')>=2],['rs4_26',c('메모리')>=4],['ai5_26',c('AI')>=5],['cs3_26',c('소비')>=3],['et2_26',c('ETF')>=2],['fn2_26',c('코인')>=2],['dv5_26',c('배당')>=5],
+       ['dup_26',!!state.dupId],['dup3_26',u1.some(u=>u.id===state.dupId&&u.star===3)],['w6_26',state.wave>=6],['two5_26',u1.filter(u=>u.star>=2).length>=5],['c5two_26',u1.some(u=>D(u).cost===5&&u.star>=2)],['c1three_26',u1.some(u=>D(u).cost===1&&u.star===3)],
+       ['it6_26',u1.reduce((a,u)=>a+(u.items||[]).length,0)>=6],['small_26',victory&&B.length&&B.every(u=>D(u).cost<=2)],['tank3_26',victory&&B.filter(u=>D(u).cls==='tank').length>=3],['seven_26',victory&&B.length>=7]].forEach(([k,ok])=>{ if(ok) give(k); }); }
     if(victory) give('first_win'); if(victory&&!state.lost22) give('noloss22'); if([...state.items,...owned.flatMap(o=>o.u.items||[])].filter(x=>/3$/.test(x)).length>=2) give('uni2_22'); if(victory && state.diff==='hell') give('hell_clear');
     if(syn['배당']>=7) give('dv6'); if(syn['테크']>=7) give('bt6'); if(syn['칩']>=6) give('ai5'); if(syn['코인']>=4) give('fn4');
     if(syn['보안']>=4) give('df6'); if(syn['소비']>=5) give('cs4'); if(syn['ETF']>=3) give('aw4');
@@ -11557,7 +11562,7 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
   /* 거래소: 첫 종목 고르기 */
   function start23(){ const lv=est23('ex'); if(!lv||!state||state.wave!==1||state.ex23) { coach23(); return; } state.ex23=1; openDraftPicker(null,lv); }
   /* ---------- 저장·이어하기 ---------- */
-  const SV_KEY='wsc_save_v23', SVK=['wave','hp','gold','level','board','bench','items','acct','acctMax','mkt','shop','shopLocked','pool','streak','maxStreak','rerollCost','freeRr','rrN','perm','kit','asc','daily','maxGold','waveLog','runStat','runDpsTotal','ledger','lost22','lootW','gdry22','g0','bogoW','fedCutUsed','fedCutRounds','leverageUsed','marginDebt','marginDebtReason','compoundStacks','ex23','hq5','hq7','hqHalf','augRr','pend23','dup24','lastAcct','mods','variants','est23','cut24'];
+  const SV_KEY='wsc_save_v23', SVK=['wave','hp','gold','level','board','bench','items','acct','acctMax','mkt','shop','shopLocked','pool','streak','maxStreak','rerollCost','freeRr','rrN','perm','kit','asc','daily','maxGold','waveLog','runStat','runDpsTotal','ledger','lost22','lootW','gdry22','g0','bogoW','fedCutUsed','fedCutRounds','leverageUsed','marginDebt','marginDebtReason','compoundStacks','ex23','hq5','hq7','hqHalf','augRr','pend23','dup24','dupId','lastAcct','mods','variants','est23','cut24'];
   let svT23=0, svNo23=false, live23=false;
   function save23(now){ if(__simMode||svNo23||!live23||!state||!DIFF_CONFIG[state.diff]) return; clearTimeout(svT23); const go=()=>{ if(__simMode||!state||state.phase==='ended'||!(state.phase==='prep'||state.pend23)) return; try{ const o={v:1,at:Date.now(),seed:state.seed,diff:state.diff,un:UN22,nw:NORMAL_MAX_WAVE,mh:MAX_HP,uid:uidCounter,aug:state.augments.map(a=>a.id)}; SVK.forEach(k=>o[k]=state[k]); localStorage.setItem(SV_KEY,JSON.stringify(o)); }catch(_){} }; if(now) go(); else svT23=setTimeout(go,350); }
   function clearSave23(){ clearTimeout(svT23); try{ localStorage.removeItem(SV_KEY); }catch(_){} }
