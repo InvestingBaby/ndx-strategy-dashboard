@@ -95,7 +95,7 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>월가 던전 v7.31 | 주식 종목으로 하는 로그라이트 RPG - 재테크베이비</title>
+<title>월가 던전 v7.32 | 주식 종목으로 하는 로그라이트 RPG - 재테크베이비</title>
 <meta name="description" content="미국 대표 종목으로 6인 파티를 꾸려 12층 월가 금고를 돌파하는 무료 웹 RPG. 현금 비중, 금리와 채권, 레버리지의 위험을 게임으로 익혀요.">
 <link rel="canonical" href="https://investingbaby.com/wall-st-dungeon/">
 <meta property="og:type" content="website"><meta property="og:title" content="월가 던전 | 주식 종목 로그라이트 RPG"><meta property="og:description" content="장세 예보를 보고 파티와 투자를 바꿔 12층을 돌파해 보세요. 설치 없이 바로 시작해요.">
@@ -2711,6 +2711,7 @@ body.ph-flow:not(.lobby-mode) :is(.brand,.st-chip.seed,#btnPause,#btnSpeed){disp
 .pay73{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;padding:2px 2px 6px}.pay73 span{display:flex;gap:6px;align-items:baseline}.pay73 small{font-size:13px;color:#aab4c9}.pay73 b{font-size:20px;color:#fde68a;font-variant-numeric:tabular-nums}.pay73 .s b{color:#d8b4fe}.pay73 .d b{color:#86baff}.pay73 .i b{font-size:15px;color:#fff}
 .inv-grid{grid-template-columns:1fr !important}.iv73{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px;border-radius:12px;background:#121c31;border:1px solid #2b3a5c;border-left:4px solid #6ee7b7}.iv73.mid{border-left-color:#fde68a}.iv73.high{border-left-color:#fb923c}.iv73 p{flex:1;margin:0}.iv73 p b{display:block;font-size:17px;color:#fff}.iv73 small{font-size:13px;color:#aab4c9}.iv73 strong{font-size:20px;text-align:right}.iv73 strong small{display:block}.iv73 .up,.iv73 .up small{color:#ff8095}.iv73 .dn,.iv73 .dn small{color:#86baff}.iv73 div{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;width:100%}.iv73 button{height:44px;border-radius:9px;border:1px solid #3f5078;background:#1b2744;color:#fff;font-size:14px;font-weight:700}.iv73 button.x{background:none}.iv73 button:disabled{opacity:.35}
 #hub73 footer .new{animation:nw73 1.1s ease-in-out infinite;border:2px solid #f3e8ff;background:#6d28d9}@keyframes nw73{50%{transform:scale(1.05);box-shadow:0 0 22px 5px rgba(192,132,252,.85)}}
+.ac74{display:grid;gap:6px}.ac74 p{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:15px;color:#cfd7e6}.ac74 p b{font-size:20px;color:#fde68a}.ac74 p i{flex:1;height:7px;border-radius:9px;background:#1b2744;overflow:hidden}.ac74 u{display:block;height:100%;background:#f0cc7f}.ac74 div{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;background:#141e34;border:1px solid #2b3a5c}.ac74 span{flex:1}.ac74 div b{display:block;font-size:15px;color:#fff}.ac74 small{font-size:13px;color:#aab4c9}.ac74 em{font-style:normal;font-size:13px;font-weight:700;color:#fde68a;white-space:nowrap}.ac74 .ok{background:#11281f;border-color:#2f6f5a}.ac74 .ok em{color:#7ef0b0}@media(min-width:900px){.ac74{grid-template-columns:1fr 1fr}.ac74 p{grid-column:1/-1}}
 .st7{text-align:right;font-size:14px;color:#c9c2b2;margin:-4px 0 8px}.st7 b{font-size:22px;color:#d8b4fe;margin-left:4px}
 .l7{display:flex;flex-direction:column;gap:6px;max-height:74vh;overflow:auto}
 .r7{display:grid;grid-template-columns:62px 1fr 1fr 1fr;gap:5px;padding:3px;border-radius:12px;background:#0d1424;border:1px solid #22304d}
@@ -3847,7 +3848,7 @@ function renderInvestModal(){
       RUN.gold -= amt;
       if (!RUN.investPos) RUN.investPos = {};
       if (!RUN.investPos[pid]) RUN.investPos[pid] = {cost:0, val:0, pct:0, lastChg:0};
-      RUN.investPos[pid].cost += amt;
+      RUN.investPos[pid].cost += amt; if (window.ach74) ach74('inv');
       RUN.investPos[pid].val += amt;
       RUN.investPos[pid].pct = Math.round((RUN.investPos[pid].val / RUN.investPos[pid].cost - 1) * 100);
       playSfx('coin');
@@ -7502,7 +7503,7 @@ function map73(run,act){ var M=run.map73=run.map73||{}; if (M[act]) return M[act
   return M[act]={L:L,E:[ed(L[0].length,3),ed(3,3),ed(3,1)]}; }
 /* 지금 층에서 갈 수 있는 칸 번호. 옛 저장처럼 지난 길을 모르면 전부 */
 function can73(mp,path,start,pos){ var all=mp.L[pos].map(function(_,i){return i;}); if (!pos) return all; var q=pos===1&&mp.L[0].length===1?0:mp.L[pos-1].indexOf(path[start+pos-1]); return q<0?all:mp.E[pos-1][q]; }
-function go73(t){ RUN.path73=RUN.path73||{}; RUN.path73[RUN.stage]=t; SEL73=-1; playSfx('coin');
+function go73(t){ var o74=document.querySelector('#hub73 [data-od="'+t+'"]'); RUN.od74=o74&&o74.classList.contains('o3')?1:0; RUN.path73=RUN.path73||{}; RUN.path73[RUN.stage]=t; SEL73=-1; playSfx('coin');
   if (t==='normal'||t==='elite'||t==='boss') startBattle(t); else if (t==='event') renderEvent(); else if (t==='shop') renderShop(); else if (t==='camp') renderCamp(); }
 var OD73={};
 function odds73(t,cb){ var key=t+RUN.stage+'|'+RUN.relics.length+'|'+RUN.party.map(function(h){ return [h.id,h.star,h.hp,h.maxHp,Math.round(h.atk*(1+h.bonusAtkPct)*10),h.sLv,h.pLv,h.lane,(h.items||[]).join('.')].join(','); }).join('|'); if (OD73.k!==RUN.stage) OD73={k:RUN.stage}; if (OD73[key]!=null) return cb(OD73[key]);
@@ -7539,7 +7540,7 @@ function hub73(plan,KIND,start,pos,act){
     '<div class="bg">'+(RUN.bag.length?'<span class="lb">'+(rec?'누구에게?':'장비')+'</span>'+RUN.bag.map(function(x,i){ var a=(window.__ART52||{})[x]; return '<button type="button" class="bi '+(i===SEL73?'on':'')+'" data-b="'+i+'" aria-label="'+getItemDef(x).name+'">'+(a?'<img src="'+a+'" alt="">':getItemDef(x).sym)+'</button>'; }).join('')+(rec?'<span class="ds">'+getItemDef(RUN.bag[SEL73]).desc+'</span>':''):'')+(RUN.relics.length?'<button type="button" class="rl" id="rl73">유물 '+RUN.relics.length+'</button>':'')+'</div>'+
     '<footer><button type="button" id="au73" class="'+(up72().length?'ok'+(SAVE.up73?'':' new'):'')+'" '+(up72().length?'':'disabled')+'><b>자동 강화</b><small>강화석 '+S+'개</small></button><button type="button" data-sv="stone" '+(RUN.gold>=svcCost(RUN,'stone')?'':'disabled')+'><b>강화석 +1</b><small>'+svcCost(RUN,'stone')+'G</small></button><button type="button" data-sv="buy" '+(RUN.gold>=svcCost(RUN,'buy')?'':'disabled')+'><b>전원 공격 +5%</b><small>'+svcCost(RUN,'buy')+'G</small></button></footer></div>';
   el.querySelectorAll('[data-od]').forEach(function(c){ odds73(c.getAttribute('data-od'),function(v){ if (!c.isConnected) return; c.className='od o'+(v>=.85?1:v>=.5?2:3); c.textContent=v>=.85?'할 만해요':v>=.5?'아슬아슬':'위험해요'; }); });
-  paintFoes53(el); el.querySelectorAll('.ph canvas').forEach(function(c,i){ drawPortrait(c,getHeroDef(P[i].id)); });
+  if (window.ach74) ach74(); paintFoes53(el); el.querySelectorAll('.ph canvas').forEach(function(c,i){ drawPortrait(c,getHeroDef(P[i].id)); });
   function re(){ renderLeftRail(); updateHud(); hub73(); if (typeof save60==='function') save60(); }
   function on(sel,f){ el.querySelectorAll(sel).forEach(function(b){ b.onclick=function(ev){ ev.stopPropagation(); f(b); }; }); }
   on('[data-go]',function(b){ go73(b.getAttribute('data-go')); }); on('[data-nd]',function(b){ go73(b.getAttribute('data-nd')); });
@@ -8224,25 +8225,61 @@ title60();
   /* 20 Achievements with micro-seed rewards */
   var ACH_DEFS = [
     { id:'first_blood', name:'월가 첫 개장', desc:'1층 전투 첫 승리', seed:5 },
-    { id:'act1_clear', name:'첫 보스 격파', desc:'1막 보스(5층) 격파', seed:8 },
-    { id:'act2_clear', name:'매파 FOMC 돌파', desc:'2막 보스(10층) 격파', seed:10 },
+    { id:'act1_clear', name:'첫 보스 격파', desc:'1막 보스(4층) 격파', seed:8 },
+    { id:'act2_clear', name:'매파 FOMC 돌파', desc:'2막 보스(8층) 격파', seed:10 },
     { id:'full_clear', name:'월가 금고 제패', desc:'12층 최종 보스 클리어', seed:15 },
     { id:'hell_clear', name:'지옥장 정복자', desc:'지옥 난이도 12층 클리어', seed:25 },
-    { id:'big_hit_500', name:'텐배거 일격', desc:'단일 타격 500+ 피해 달성', seed:8 },
-    { id:'big_hit_1200', name:'숏스퀴즈 원펀치', desc:'단일 타격 1,200+ 피해 달성', seed:12 },
-    { id:'interest_30', name:'복리의 마법', desc:'한 런에서 이자 배당 25G+ 누적', seed:8 },
-    { id:'rich_120', name:'월가 고래', desc:'보유 골드 120G 이상 도달', seed:8 },
-    { id:'streak_4', name:'불장 4연승', desc:'클린 승리 4연속 달성', seed:8 },
-    { id:'party_6', name:'풀 포트폴리오', desc:'6인 파티 슬롯 전부 편성', seed:10 },
-    { id:'mission_3', name:'완벽한 펀드매니저', desc:'한 런에서 마이크로 미션 3종 모두 달성', seed:10 },
-    { id:'trade_win', name:'단타의 신', desc:'골드 투자 수익 실현 +25G 이상', seed:8 },
-    { id:'diamond_hands', name:'다이아몬드 핸드', desc:'체력 25% 이하에서 다이아몬드 핸드 각성', seed:8 },
-    { id:'phase2_slayer', name:'패닉 돌파', desc:'보스 2페이즈 격노 후 처치', seed:10 },
-    { id:'daily_clear', name:'데일리 챌린저', desc:'오늘의 데일리 챌린지 클리어', seed:12 },
-    { id:'star3_hero', name:'초대형 우량주', desc:'영웅 3성 진화 달성', seed:10 },
-    { id:'sec_survivor', name:'감사 생존자', desc:'연계 이벤트 후속 결과까지 생존', seed:8 }
+    { id:'big_hit_500', name:'텐배거 일격', desc:'한 번에 '+n54(500)+' 넘게 때리기', seed:8 },
+    { id:'big_hit_1200', name:'숏스퀴즈 원펀치', desc:'한 번에 '+n54(1200)+' 넘게 때리기', seed:12 },
+    { id:'interest_30', name:'복리의 마법', desc:'한 판에서 이자 25G 받기', seed:8 },
+    { id:'rich_120', name:'월가 고래', desc:'골드 120G 모으기', seed:8 },
+    { id:'streak_4', name:'불장 4연승', desc:'체력 72% 넘게 남기고 4연승', seed:8 },
+    { id:'party_6', name:'풀 포트폴리오', desc:'동료 6명 채우기', seed:10 },
+    { id:'mission_3', name:'완벽한 펀드매니저', desc:'한 판에서 미션 3개 모두 하기', seed:10 },
+    { id:'trade_win', name:'단타의 신', desc:'투자로 25G 넘게 벌기', seed:8 },
+    { id:'diamond_hands', name:'다이아몬드 핸드', desc:'체력이 25% 밑으로 떨어져도 버티기', seed:8 },
+    { id:'phase2_slayer', name:'패닉 돌파', desc:'분노한 보스 이기기', seed:10 },
+    { id:'daily_clear', name:'데일리 챌린저', desc:'오늘의 도전 깨기', seed:12 },
+    { id:'star3_hero', name:'초대형 우량주', desc:'3성 동료 만들기', seed:10 },
+    { id:'sec_survivor', name:'감사 생존자', desc:'내부자 정보를 받고 10층 넘기', seed:8 },
+    { id:'elite1', name:"정예 사냥", desc:"정예 처음 이기기", seed:3 },
+    { id:'elite3', name:"정예 전문", desc:"한 판에서 정예 3번 이기기", seed:3 },
+    { id:'risky', name:"역전 매수", desc:"'위험해요' 전투 이기기", seed:3 },
+    { id:'last1', name:"마지막 한 명", desc:"한 명만 남기고 이기기", seed:3 },
+    { id:'safeboss', name:"무손절", desc:"아무도 쓰러지지 않고 보스 이기기", seed:3 },
+    { id:'fastboss', name:"속전속결", desc:"보스를 10초 안에 이기기", seed:3 },
+    { id:'item1', name:"첫 완성 장비", desc:"완성 장비 1개 끼우기", seed:3 },
+    { id:'item3', name:"장비 부자", desc:"완성 장비 3개 끼우기", seed:3 },
+    { id:'relic3', name:"유물 수집", desc:"한 판에서 유물 3개 모으기", seed:3 },
+    { id:'star2', name:"첫 2성", desc:"2성 동료 만들기", seed:3 },
+    { id:'star23', name:"2성 삼총사", desc:"2성 넘는 동료 3명", seed:3 },
+    { id:'skmax', name:"스킬 달인", desc:"스킬 끝까지 올리기", seed:3 },
+    { id:'powmax', name:"힘 끝까지", desc:"힘 끝까지 올리기", seed:3 },
+    { id:'inv1', name:"첫 투자", desc:"투자에 골드 넣기", seed:3 },
+    { id:'ret50', name:"수익률 +50%", desc:"동료 수익률 50% 넘기", seed:3 },
+    { id:'norm', name:"일반장 졸업", desc:"일반 난이도 12층 깨기", seed:3 },
+    { id:'hard', name:"하드장 졸업", desc:"하드 난이도 12층 깨기", seed:3 },
+    { id:'win50', name:"백전노장", desc:"전투 50번 이기기", seed:3 },
+    { id:'boss10', name:"보스 전문", desc:"보스 10번 이기기", seed:3 },
+    { id:'met20', name:"영업왕", desc:"동료 20종 데려오기", seed:3 }
   ];
+  /* 지금 파티 상태로 보는 업적과 여러 판에 걸쳐 세는 업적 */
+  var CN74={win50:50,boss10:10,met20:20};
+  function cnt74(k){ var c=META40.cnt||{}; return k==='met20'?Object.keys(c.met||{}).length:(c[k]||0); }
+  window.ach74=function(w){ if (!RUN||!RUN.party) return; var P=RUN.party, C=META40.cnt=META40.cnt||{}, m=C.met=C.met||{}, ch=0, full=0;
+    P.forEach(function(h){ if (!m[h.id]){ m[h.id]=1; ch=1; } (h.items||[]).forEach(function(x){ if (getItemDef(x).tier>1) full++; }); });
+    if (w==='inv') unlockAch('inv1');
+    if (w==='win'&&BATTLE){ ch=1; var R=RUN.a74=RUN.a74||{e:0}, al=BATTLE.heroes.filter(function(h){ return h.alive; }).length; C.win50=(C.win50||0)+1; if (C.win50>=50) unlockAch('win50');
+      if (BATTLE.roomType==='elite'){ R.e++; unlockAch('elite1'); if (R.e>=3) unlockAch('elite3'); }
+      if (RUN.od74) unlockAch('risky'); if (al===1&&BATTLE.heroes.length>1) unlockAch('last1');
+      if (RUN.stage%4===0){ C.boss10=(C.boss10||0)+1; if (C.boss10>=10) unlockAch('boss10'); if (al===BATTLE.heroes.length) unlockAch('safeboss'); if (BATTLE.time72<=10) unlockAch('fastboss'); }
+      if (RUN.stage>=RUN.maxStage){ if (RUN.diff===1) unlockAch('norm'); if (RUN.diff===2) unlockAch('hard'); } }
+    if (full>=1) unlockAch('item1'); if (full>=3) unlockAch('item3'); if (RUN.relics.length>=3) unlockAch('relic3');
+    var s2=P.filter(function(h){ return h.star>=2; }).length; if (s2>=1) unlockAch('star2'); if (s2>=3) unlockAch('star23');
+    if (P.some(function(h){ return h.sLv>=3; })) unlockAch('skmax'); if (P.some(function(h){ return (h.tLv||0)>=5; })) unlockAch('powmax'); if (P.some(function(h){ return h.price>=150; })) unlockAch('ret50');
+    if (cnt74('met20')>=20) unlockAch('met20'); if (ch) saveMeta40(); };
 
+  var Q74=[]; function k74(){ if (PHASE==='battle') return setTimeout(k74,700); var d=Q74[0]; if (!d) return; showToast('업적 달성 · '+d.name+' · 시드 +'+d.seed); setTimeout(function(){ Q74.shift(); if (Q74.length) k74(); },1900); }
   function unlockAch(id){
     if (META40.ach[id]) return;
     var def = ACH_DEFS.find(function(a){ return a.id === id; });
@@ -8252,7 +8289,7 @@ title60();
     writeSave(); saveMeta40();
     v40PlayCoinArp(4);
     v40Haptic([12, 24, 18]);
-    (function k60(){ if (PHASE==='battle') setTimeout(k60,700); else showToast('업적 달성 · ' + def.name + ' · 시드 +' + def.seed); })();
+    Q74.push(def); if (Q74.length===1) k74();
     if (typeof updateHud === 'function') updateHud();
   }
 
@@ -8938,7 +8975,7 @@ title60();
           h.crit = Math.min(0.95, (h.crit || 0.2) + 0.25);
           h.shield = (h.shield || 0) + Math.round(h.maxHp * 0.12);
           if (visual) trySpeak(h, '다이아몬드 핸드! 절대 안 판다!', 2.5, true);
-          unlockAch('diamond_hands');
+          if (visual) unlockAch('diamond_hands');
         }
       });
       (b.enemies || []).forEach(function(e){
@@ -8977,7 +9014,7 @@ title60();
     if (RUN) RUN.pay = [];
     var wasWon = BATTLE && BATTLE.won;
     var stageNow = RUN ? RUN.stage : 1;
-    var isBoss = (stageNow % 5 === 0);
+    var isBoss = (stageNow % 4 === 0);
     var avgHpPct = 1;
     if (wasWon && BATTLE && BATTLE.heroes && BATTLE.heroes.length){
       avgHpPct = BATTLE.heroes.reduce(function(s, h){ return s + (h.alive ? h.hp/h.maxHp : 0); }, 0) / BATTLE.heroes.length;
@@ -9014,9 +9051,9 @@ title60();
       }
       var _cg = 0; computeHiddenCombos(RUN.party).forEach(function(c){ _cg += c.bonus.gold||0; });
       if (_cg){ RUN.gold += _cg; RUN.pay.push({t:'종목 궁합 수입', v:_cg}); }
-      if (stageNow === 1) unlockAch('first_blood');
-      if (isBoss && stageNow === 5) unlockAch('act1_clear');
-      if (isBoss && stageNow === 10) unlockAch('act2_clear');
+      if (stageNow === 1) unlockAch('first_blood'); ach74('win');
+      if (isBoss && stageNow === 4) unlockAch('act1_clear');
+      if (isBoss && stageNow === 8) unlockAch('act2_clear');
       if (isBoss && RUN.v40.phase2Triggered[stageNow]) unlockAch('phase2_slayer');
       if (stageNow >= RUN.maxStage){
         unlockAch('full_clear');
@@ -9104,12 +9141,12 @@ title60();
     var locked = ACH_DEFS.find(function(a){ return !META40.ach[a.id]; });
     var teaseHtml = locked
       ? '<div class="tease-bar"><span>🎯 다음 목표 업적: <b>' + locked.name + '</b> (' + locked.desc + ')</span><span class="tag gold">+' + locked.seed + ' 시드</span></div>'
-      : '<div class="tease-bar"><span>👑 모든 20종 업적을 정복한 전설의 월가 마스터!</span></div>';
+      : '<div class="tease-bar"><span>👑 업적 '+ACH_DEFS.length+'종을 모두 이뤘어요!</span></div>';
 
     var chr = document.createElement('div');
     chr.className = 'chronicle-card';
     chr.innerHTML =
-      '<div class="chr-mast"><span>월가 던전 신문</span><span>' + getTodayKey() + ' · v7.31</span></div>' +
+      '<div class="chr-mast"><span>월가 던전 신문</span><span>' + getTodayKey() + ' · v7.32</span></div>' +
       '<div class="chr-headline">' + headline + '</div>' +
       '<div class="chr-sub">' + sub + '</div>' +
       '<div class="chr-reel">' +
@@ -9164,14 +9201,8 @@ title60();
   var btnTrophy = document.getElementById('btnTrophy');
   if (btnTrophy){
     btnTrophy.onclick = function(){
-      var doneCnt = Object.keys(META40.ach).length;
-      var comboCnt = Object.keys(META40.combosSeen).length;
-      var htmlAch = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:11.5px;color:#fde68a;">' +
-        '<b>업적 ' + doneCnt + '/' + ACH_DEFS.length + '</b></div>';
-      htmlAch += '<div class="trophy-grid">' + ACH_DEFS.map(function(a){
-        var ok = !!META40.ach[a.id];
-        return '<div class="tr-card '+(ok?'done':'')+'"><b><span>'+(ok?'🏆 ':'🔒 ')+a.name+'</span><span>+'+a.seed+'시드</span></b><span>'+a.desc+'</span></div>';
-      }).join('') + '</div>';
+      var L=ACH_DEFS.filter(function(a){ return !META40.ach[a.id]; }).concat(ACH_DEFS.filter(function(a){ return META40.ach[a.id]; })), n=ACH_DEFS.filter(function(a){ return META40.ach[a.id]; }).length;
+      var htmlAch='<div class="ac74"><p><b>'+n+'</b> / '+ACH_DEFS.length+'<i><u style="width:'+Math.round(n/ACH_DEFS.length*100)+'%"></u></i></p>'+L.map(function(a){ var ok=META40.ach[a.id], m=CN74[a.id]; return '<div class="'+(ok?'ok':'')+'"><span><b>'+a.name+'</b><small>'+a.desc+(m&&!ok?' ('+cnt74(a.id)+'/'+m+')':'')+'</small></span><em>'+(ok?'완료':'시드 '+a.seed)+'</em></div>'; }).join('')+'</div>';
       openModal('업적', htmlAch);
     };
   }
