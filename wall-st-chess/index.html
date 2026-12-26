@@ -95,7 +95,7 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>월가 체스 v24.13 | S&P 500 종목으로 하는 오토배틀러 - 재테크베이비</title>
+<title>월가 체스 v24.14 | S&P 500 종목으로 하는 오토배틀러 - 재테크베이비</title>
 <meta name="description" content="S&P 500 기업으로 팀을 꾸려 9번의 시장 위기를 돌파하는 무료 웹 오토배틀러. 투자, 현금 비중, 분산과 쏠림을 게임으로 익혀요.">
 <link rel="canonical" href="https://investingbaby.com/wall-st-chess/">
 <meta property="og:type" content="website"><meta property="og:title" content="월가 체스 | S&P 500 오토배틀러"><meta property="og:description" content="9번의 시장 위기를 버텨 보세요. 설치 없이 바로 시작해요.">
@@ -5480,6 +5480,20 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
 #receipt22 .why26{margin:2px 0 12px;padding:11px 12px;border-radius:10px;background:rgba(217,187,130,.13);border:1px solid rgba(217,187,130,.6);text-align:center}
 #receipt22 .why26 b{display:block;font-size:18px;font-weight:700;color:#fbf4e4;line-height:1.3}#receipt22 .why26 span{display:block;font-size:15px;color:#d9bb82;margin-top:3px}
 .fg24 .bk24 img{width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;padding:0!important}
+.cc1,.cost-1,.uc22.c1,.co26.c1{--co:#C9D2DE}.cc2,.cost-2,.uc22.c2,.co26.c2{--co:#2FD07F}.cc3,.cost-3,.uc22.c3,.co26.c3{--co:#3EA6FF}.cc4,.cost-4,.uc22.c4,.co26.c4{--co:#C478FF}.cc5,.cost-5,.uc22.c5,.co26.c5{--co:#FFB21E}
+.co26,.k24 .k-cost,.dr24 .c{display:inline-grid!important;place-items:center;box-sizing:border-box;border-radius:50%!important;padding:0!important;font-style:normal;font-weight:900!important;line-height:1!important;color:#08101c!important;background:var(--co)!important;border:2px solid #070a12!important;box-shadow:0 0 0 1.5px var(--co),0 2px 6px rgba(0,0,0,.6);text-shadow:none!important}
+.co26{width:21px;height:21px;font-size:13px;margin-left:4px;vertical-align:middle}
+.k24 .k-cost{width:27px;height:27px;font-size:16px!important;margin:1px 1px 0 0}
+.dr24 .c{width:32px;height:32px;font-size:19px!important}
+.dr24{border-color:var(--co)!important}
+.uc22{--u:var(--co,#C9D2DE)!important}
+#gameStage #shopCards .stock-card.k24{border:3px solid var(--co)!important}
+#gameStage #shopCards .stock-card.k24.own24{border:3px solid var(--co)!important;box-shadow:0 0 0 2px #fbf4e4,0 0 14px rgba(251,244,228,.6)!important}
+#gameStage #shopCards .stock-card.k24.scard22{border-width:3px!important;border-color:var(--co)!important}
+@media(max-width:700px){.k24 .k-cost{width:23px;height:23px;font-size:14px!important}}
+#draftModal .gn24{background:rgba(5,8,16,.85)!important;color:#fbf4e4!important;border:1px solid rgba(251,244,228,.45)}
+#draftModal .gn24::after{content:' ◆';color:#fbf4e4;letter-spacing:1px}#draftModal .gn24.g2::after{content:' ◆◆'}#draftModal .gn24.g3::after{content:' ◆◆◆'}
+#draftModal .fg24 .f24.dr24:not(.dn){border:4px solid var(--co)!important;box-shadow:0 0 0 1px #070a12,0 0 18px color-mix(in srgb,var(--co) 55%,transparent)!important}
 </style>
 </head>
 <body>
@@ -8764,7 +8778,7 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
     }
     const grid = document.getElementById('draftGrid');
     grid.innerHTML = picks.map((p,i) => `
-      <div class="pick-card dr24" data-di="${i}"><img class="a" src="${CARD24[p.u.id]||getStockPortraitUri(p.u)}" alt=""><b class="c">${p.u.cost}<small>G</small></b>${(o=>o?`<b class="o">${o.t.replace('사면','고르면')}</b>`:'')(own22(p.u.id))}
+      <div class="pick-card dr24 cc${p.u.cost}" data-di="${i}"><img class="a" src="${CARD24[p.u.id]||getStockPortraitUri(p.u)}" alt=""><b class="c">${p.u.cost}</b>${(o=>o?`<b class="o">${o.t.replace('사면','고르면')}</b>`:'')(own22(p.u.id))}
         <div class="t"><h4><i class="k-logo">${getLogoSvg(p.u.id)}</i>${p.u.name}${p.G===3?' <em>★★</em>':''}</h4><div class="s">${p.u.traits.map(t=>`<span class="${gain22(p.u.id).some(g=>g.fire&&g.t===t)?'on':''}" style="--c:${SYNERGIES[t].color}">${t}</span>`).join('')}</div>
         <p>${p.G===3?'2성으로 합류해요':p.gear?`<img src="${gearArt22(getItemDef(p.gear))}" alt="">${getItemDef(p.gear).name}도 함께 와요`:(t=>t.length<=24?t:p.u.skill.name)(p.u.skill.desc.replace(/<[^>]+>/g,'').split(/[.·]/)[0].trim())}</p></div>
       </div>`).join('');
@@ -9332,6 +9346,7 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
   const artCache22=new Map(); function artImg22(uri){ if(!uri) return null; let im=artCache22.get(uri); if(!im){ im=new Image(); im.src=uri; artCache22.set(uri,im); } return im.complete&&im.naturalWidth?im:null; }
   const STARC22=['','#E3AE80','#8FD6FF','#FFC21A'], starHtml22=n=>`<span class="st22" style="color:${STARC22[n]}">${'★'.repeat(n)}</span>`;
   const glw24=new WeakMap(); function glow24(im,st){ let m=glw24.get(im); if(!m) glw24.set(im,m={}); if(m[st]) return m[st]; const c=document.createElement('canvas'); c.width=im.width; c.height=im.height; const g=c.getContext('2d'); g.drawImage(im,0,0); g.globalCompositeOperation='source-in'; g.fillStyle=st===3?'#FFD54A':'#8FD6FF'; g.fillRect(0,0,c.width,c.height); c.top=im.top; c.hd=im.hd; return m[st]=c; }
+  const COST26={"1": "#C9D2DE", "2": "#2FD07F", "3": "#3EA6FF", "4": "#C478FF", "5": "#FFB21E"};
   function drawChessToken(u, tSec, opts={}){
     const isBench = !!opts.isBench;
     const starScale = u.team === 'ally' ? (u.star === 3 ? 1.24 : (u.star === 2 ? 1.13 : 1.0)) : 1.0;
@@ -9362,7 +9377,7 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
     const stH = isBench ? Math.min(Math.max(geom.h*0.098,40),74,colW*.94) : Math.min(Math.max(geom.h*0.097,42),84,colW*.92);
     const useStand = true;
     const stMul = u.boss ? 2.05 : (u.star === 3 ? 1.30 : (u.star === 2 ? 1.16 : 1))*(isBench?1:1.06)*(u.heroNow&&u.cast22?1.1:1)*(u.giant?1.32:1);
-    const frameC = u.boss ? '#F97316' : (u.star === 2 ? '#7DD3FC' : ({1:'#94A3B8',2:'#10B981',3:'#3B82F6',4:'#A855F7',5:'#F59E0B'}[u.cost] || '#94A3B8'));
+    const frameC = u.boss ? '#F97316' : (COST26[u.cost] || '#C9D2DE');
     const stand = useStand ? standeeFor(u, stH*stMul*.84, stH*stMul, frameC) : null;
     const spH = stand ? stH*stMul*(isBench?1.05:geom.w<520?(inFight?1.36:1.24):1.36) : Math.min(stH*1.02, baseH*1.25) * bossMul * (geom.w<520?.88:1);
     const spW = stand ? spH*stand.width/stand.height : ((sp && sp.naturalWidth && sp.naturalHeight) ? spH * (sp.naturalWidth / sp.naturalHeight) : spH);
@@ -9407,7 +9422,7 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
     // 2. Permanent 2★ Silver-Cyan / 3★ Golden / Boss Floor Halo (Instant Star Recognition!)
     if(isHi || (u.team==='ally' && u.star>=2) || u.boss){
       const aCol = isHi ? SYNERGIES[focusedSynergy].color
-        : (u.boss ? '#FB923C' : (u.star===3 ? '#FDE047' : '#38BDF8'));
+        : (u.boss ? '#FB923C' : (COST26[u.cost] || '#C9D2DE'));
       ctx.save();
       ctx.strokeStyle = aCol;
       ctx.lineWidth = u.star===3 || u.boss ? 2.6 : 2.0;
@@ -9431,8 +9446,8 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
     ctx.fillStyle = shG;
     ctx.beginPath(); ctx.ellipse(x, footY, rad*1.24, rad*0.46, 0, 0, Math.PI*2); ctx.fill(); ctx.save(); ctx.translate(x,footY); ctx.transform(1,0,-.9,.30,0,0); ctx.fillStyle='rgba(2,4,9,.30)'; ctx.beginPath(); ctx.ellipse(0,-spH*.42,rad*.62,spH*.46,0,0,7); ctx.fill(); ctx.restore();
 
-    const rimColors = {1:'#CBD5E1',2:'#34D399',3:'#60A5FA',4:'#C084FC',5:'#FBBF24'};
-    const rim = u.team === 'enemy' ? (u.boss ? '#F97316' : '#EF4444') : (u.star===3 ? '#FDE047' : (u.star===2 ? '#7DD3FC' : (rimColors[u.cost] || '#F59E0B')));
+    const rimColors = COST26;
+    const rim = u.team === 'enemy' ? (u.boss ? '#F97316' : '#EF4444') : (rimColors[u.cost] || '#C9D2DE');
     ctx.strokeStyle = u.stun > 0 ? '#38BDF8' : (rim + 'DD');
     ctx.lineWidth = (u.star >= 2 || u.boss) ? 2.4 : 1.5;
     ctx.beginPath(); ctx.ellipse(x, footY, rad*0.94, rad*0.34, 0, 0, Math.PI*2); ctx.stroke();
@@ -9554,11 +9569,12 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
     if(ally && !inFight){
       const ph=geom.w<520||(isBench&&geom.w/geom.h>=1.5&&geom.h<560), ts=(u.traits||getUnitTraits(u)||[]).slice(0,2), F='Pretendard,"Noto Sans KR",sans-serif', cC=CLASS_INFO[u.cls]||CLASS_INFO.warrior, tg=ph?11:18, boxH=ph?14:18; let lg=ph?0:15;
       ctx.font=`700 10px ${F}`; const nw=ph?[]:ts.map(t=>ctx.measureText(t).width+8), nW=nw.reduce((a,b)=>a+b,0)+(nw.length-1)*2; ctx.font=`${ph?700:800} ${ph?9.5:13}px ${F}`; const tw=ctx.measureText(kn24(u.id)).width, tcap=(M=>isBench&&geom.benchSlots?.[1]?geom.benchSlots[1].cx-geom.benchSlots[0].cx-1.5:!M?999:(M.topW+(M.botW-M.topW)*Math.max(0,Math.min(1,(footY-M.topY)/(M.botY-M.topY))))/7.5-2)(geom.boardMeta), lg24=(lg=tw+tg+lg+12>tcap?0:lg), boxW=Math.min(tcap,ph?Math.min(56,tw+tg+6):Math.max(tw+tg+lg+(lg?15:9),nW)), x0=x-boxW/2;
-      ctx.fillStyle='rgba(8,13,24,.9)'; ctx.strokeStyle=u.star===3?'#FDE047':(u.star===2?'#7DD3FC':rim+'AA'); ctx.lineWidth=u.star>=2?1.2:.9; ctx.beginPath(); ctx.roundRect(x0,py,boxW,boxH,4.5); ctx.fill(); ctx.stroke();
+      ctx.fillStyle='rgba(8,13,24,.9)'; ctx.strokeStyle=rim; ctx.lineWidth=1.8; ctx.beginPath(); ctx.roundRect(x0,py,boxW,boxH,4.5); ctx.fill(); ctx.stroke();
       ctx.fillStyle=cC.color; ctx.beginPath(); ctx.roundRect(x0,py,tg,boxH,[4.5,0,0,4.5]); ctx.fill(); ctx.save(); const k=(Math.min(tg,boxH)-3)/24; ctx.translate(x0+tg/2-12*k,py+boxH/2-12*k); ctx.scale(k,k); ctx.fillStyle='#0B1220'; ctx.fill(clsPath22(u.cls)); ctx.restore();
       if(lg){ ctx.fillStyle=u.color||'#334155'; ctx.beginPath(); ctx.roundRect(x0+tg+3,py+1.5,lg,lg,3.5); ctx.fill(); const L=logo22(u.id); if(L) ctx.drawImage(L,x0+tg+4.5,py+3,lg-3,lg-3); }
       ctx.textAlign='left'; ctx.fillStyle='#F8FAFC'; ctx.fillText(kn24(u.id),x0+tg+lg+(ph?2:lg?7:4),py+boxH/2+(ph?3.6:4.4),boxW-tg-lg-(ph?4:lg?9:8));
       const synOn22=synLit22(); let bx=ph?x0:x-nW/2; const by2=py+boxH+2; ctx.textAlign='center'; ts.forEach((t,q)=>{ const w=ph?(boxW-(ts.length-1)*2)/ts.length:nw[q], h=ph?(isBench?3.4:12):13, tx=!ph||!isBench, on=synOn22.has(t); ctx.fillStyle=SYNERGIES[t]?.color||'#475569'; ctx.strokeStyle='rgba(5,8,16,.9)'; ctx.lineWidth=.9; ctx.beginPath(); ctx.roundRect(bx,by2,w,h,ph?1.6:3.5); ctx.fill(); if(tx){ ctx.fillStyle=on?'rgba(5,8,16,0)':'rgba(5,8,16,.62)'; ctx.fill(); if(on) ctx.strokeStyle='#fff'; } ctx.stroke(); if(tx){ ctx.font=`800 ${ph?(t.length>2?7.6:9):10}px ${F}`; ctx.fillStyle=on?'#0a0e18':'#fff'; ctx.fillText(t,bx+w/2,by2+(ph?9.2:9.8),w-1); } bx+=w+2; });
+      { const R=ph?6.6:8.5; ctx.fillStyle=rim; ctx.strokeStyle='#070a12'; ctx.lineWidth=1.6; ctx.beginPath(); ctx.arc(x0+boxW-1,py-1,R,0,7); ctx.fill(); ctx.stroke(); ctx.fillStyle='#08101c'; ctx.font=`900 ${ph?9.5:12}px ${F}`; ctx.textAlign='center'; ctx.fillText(u.cost,x0+boxW-1,py-1+(ph?3.4:4.2)); }
     } else if(!ally && !inFight && !u.boss) { if(u.trick){ const z=small?8:11, X=x+rad*.95, Y=footY-spH*.62; ctx.fillStyle='#F59E0B'; ctx.strokeStyle='#1a1203'; ctx.lineWidth=1.4; ctx.beginPath(); ctx.arc(X,Y,z*.78,0,7); ctx.fill(); ctx.stroke(); ctx.fillStyle='#1a1203'; ctx.font=`800 ${z*1.2}px Pretendard,sans-serif`; ctx.textAlign='center'; ctx.fillText('!',X,Y+z*.44); }
     } else if(!ally && !inFight) {
       const rawLbl = (u.label || u.id).replace(/[👑💀🌌]/gu, '').trim();
@@ -10731,7 +10747,7 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
     const selected=state.selectedItemIdx, def=selected===null?null:getItemDef(state.items[selected]);
     const status=def?`${def.name} · ${def.desc} · 빛나는 종목을 누르면 끼워요`:
       lastLoot53?`${getItemDef(lastLoot53.id).name} 획득 완료 · 장비 선택 후 아군 터치`:(state.items.length?'안 끼운 장비가 있어요. 장비 → 종목 순서로 누르세요':'라운드마다 장비가 하나씩 나와요');
-    bag.innerHTML=`<div class="eq-head53"><b>장비함 <span>${state.items.length}</span></b>${state.items.length&&state.phase==='prep'?'<button type="button" id="autoEq23">한 번에<br>끼우기</button>':''}<em class="pity22 ${(state.gdry22||0)>=4?'on':''}">${(state.gdry22||0)>=4?(innerWidth<=960?'다음 유니크!':'다음 장비 유니크!'):innerWidth<=960?`유니크까지 ${5-(state.gdry22||0)}`:`${5-(state.gdry22||0)}라운드 안에 유니크`}</em><div class="eq-controls53"><button id="collect53" type="button">전리품 없음</button><button id="book53" type="button">도감</button></div></div>
+    bag.innerHTML=`<div class="eq-head53"><b>장비함 <span>${state.items.length}</span></b>${state.items.length&&state.phase==='prep'?'<button type="button" id="autoEq23">자동<br>장착</button>':''}<em class="pity22 ${(state.gdry22||0)>=4?'on':''}">${(state.gdry22||0)>=4?(innerWidth<=960?'다음 유니크!':'다음 장비 유니크!'):innerWidth<=960?`유니크까지 ${5-(state.gdry22||0)}`:`${5-(state.gdry22||0)}라운드 안에 유니크`}</em><div class="eq-controls53"><button id="collect53" type="button">전리품 없음</button><button id="book53" type="button">도감</button></div></div>
       <div class="eq-list53">${state.items.length?state.items.map((id,i)=>{
         const m=itemMark53(id),d=getItemDef(id);
         const fresh=lastLoot53?.index===i&&lastLoot53.id===id;
@@ -10774,7 +10790,7 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
   };
 
   function ucHTML22(id,star,inst){ const d=UNIT_MAP[id], c=CLASS_INFO[d.cls], syns=getActiveSynergies(), it=(inst?.items||[]).map(getItemDef), hold=inst&&d.cost<=2?Math.round((getCompoundMult(inst)-1)*100):0;
-    return `<div class="uc22 c${d.cost}"><div class="u-art"><img src="${getStockPortraitUri(d)}" alt=""><div class="u-nm"><small>${d.id} · ${d.cost}G</small><b>${d.name}</b>${starHtml22(star||1)}</div></div><div class="u-in"><div class="co24">${CO24[d.id]||''}</div><div class="u-cls">${clsChip(d.cls)}<span>${c.passive}<em class="bt22">▲ ${clsBeat22(d.cls)}</em></span></div>
+    return `<div class="uc22 c${d.cost}"><div class="u-art"><img src="${getStockPortraitUri(d)}" alt=""><div class="u-nm"><small>${d.id} <i class="co26 c${d.cost}">${d.cost}</i></small><b>${d.name}</b>${starHtml22(star||1)}</div></div><div class="u-in"><div class="co24">${CO24[d.id]||''}</div><div class="u-cls">${clsChip(d.cls)}<span>${c.passive}<em class="bt22">▲ ${clsBeat22(d.cls)}</em></span></div>
       <div class="u-tr">${d.traits.map(t=>{ const q=syns.find(x=>x.name===t); return `<span class="${q&&q.tier?'on':''}" style="--c:${SYNERGIES[t].color}">${getSynergySvg(t)}${t} <i>${q?q.cnt:0}/${(q&&q.tiers.find(n=>n>q.cnt))||SYNERGIES[t].tiers.at(-1)}</i></span>`; }).join('')}</div>
       <div class="u-sk"><b><small>스킬</small>${d.skill.name.replace(/^\[[^\]]*\]\s*/,'')}</b><p>${d.skill.desc}</p></div>${it.length?`<div class="u-it">${it.map(g=>`<span><img src="${gearArt22(g)}" alt="">${g.name}</span>`).join('')}</div>`:''}${hold>0?`<div class="u-hd">오래 들고 있어서 +${hold}% 강해졌어요</div>`:''}</div></div>`; }
   function showUc22(id,el){ const b=document.getElementById('ucard22'); if(!id){ b.className=''; return; } b.innerHTML=ucHTML22(id,1); b.className='show'; const r=el.getBoundingClientRect(), w=b.offsetWidth, h=b.offsetHeight; let x=r.right+12; if(x+w>innerWidth-6) x=Math.max(6,Math.min(innerWidth-w-6,r.left+r.width/2-w/2)); let y=x>r.right?r.top-40:r.top-h-10; if(y<6) y=Math.min(innerHeight-h-6,r.bottom+10); b.style.left=x+'px'; b.style.top=Math.max(6,Math.min(innerHeight-h-6,y))+'px'; }
@@ -10798,7 +10814,7 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
     const def = UNIT_MAP[inst.id];
     const cInfo = CLASS_INFO[def.cls];
     inspectedTarget = { uc:inst,
-      name:`${def.name} ${starHtml22(inst.star)} <small>${def.cost}G</small>`,
+      name:`${def.name} ${starHtml22(inst.star)} <i class="co26 c${def.cost}">${def.cost}</i>`,
       badges: getUnitTraits(inst).map(t => `<span class="trait-pill" data-tip="syn:${t}" style="background:${SYNERGIES[t].color}">${t}</span>`).join('')
             + clsChip(def.cls), art:(typeof getStockPortraitUri==='function')?getStockPortraitUri(def):'',
       skillName:`⚡ ${def.skill.name}`,
@@ -10902,7 +10918,7 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
       return `
         <div style="${_doDeal ? `animation-delay:${i*36}ms` : ''}" class="stock-card k24 ${_doDeal ? 'dealing' : ''} cost-${def.cost} ${item.sold?'sold':''} ${ribbon?'has-ribbon':''} ${merge?'pair-pulse':''} ${own24?'own24':''} ${fire22.length&&!merge&&!own24&&countBoardUnits()<state.level?'scard22':''} ${hi?'syn-highlight':''}" ${fire22.length&&!own24&&!merge?`data-c22="${SYNERGIES[fire22[0].t].color}"`:''} data-si="${i}">
           <img class="k-art" src="${CARD24[def.id]||artUri}" alt="${def.name}"><i class="k-shade"></i>${def.cost===5&&!item.sold&&!__simMode&&performance.now()-at5<1500?`<i class="holo22" style="--d:-${Math.round(performance.now()-at5)}ms"><u></u><u></u><u></u><u></u><u></u><u></u></i>`:''}
-          <div class="k-top">${merge?`<b class="k-merge">${ow.m}성 완성!</b>`:ow&&ow.s<3?`<b class="k-have">보유 <u>${ow.s===1?(/2\/3/.test(ow.t)?2:1)+'/3':(7-ow.k)+'/7'}</u></b>`:'<span></span>'}<b class="k-cost">${ec}<small>G</small></b></div>
+          <div class="k-top">${merge?`<b class="k-merge">${ow.m}성 완성!</b>`:ow&&ow.s<3?`<b class="k-have">보유 <u>${ow.s===1?(/2\/3/.test(ow.t)?2:1)+'/3':(7-ow.k)+'/7'}</u></b>`:'<span></span>'}<b class="k-cost">${ec}</b></div>
           <div class="k-syn">${def.traits.map(t=>{ const g=prog22.find(x=>x.t===t), f=g&&g.fire; return `<span class="${f?'on':''}" style="--c:${SYNERGIES[t].color}" data-tip="syn:${t}">${getSynergySvg(t)}${t}${f?`<b class="${g.pv?'up24':''}">${g.pv?g.pv+'→'+g.to:'켜짐'}</b>`:g&&g.nx&&g.from?`<small>${g.from}/${g.nx}</small>`:''}</span>`; }).join('')}</div>
           <div class="k-name"><i class="k-logo">${getLogoSvg(def.id)}</i><b>${innerWidth<960?kn24(def.id):def.name}</b>${def.id===def.name?'':`<small>${def.id}</small>`}</div>
           ${item.sold?'<div class="sold-tag">구매 완료</div>':''}
@@ -11526,7 +11542,7 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
   /* ---------- 놓을 자리가 남았으면 대기석에서 자동으로 ---------- */
   function spot23(cls){ const O=cls==='tank'?[0,1,2]:(cls==='warrior'||cls==='assassin')?[1,0,2]:[2,1,0]; for(const r of O){ const busy=c=>[r-1,r+1].reduce((a,q)=>a+(state.board[q]?.[c]?3:0)+(state.board[q]?.[c+(r%2?-1:1)]?3:0),0)+(state.board[r][c-1]?3:0)+(state.board[r][c+1]?3:0)+Math.abs(c-3)*.35; for(const c of [3,2,4,1,5,0,6].sort((a,b)=>busy(a)-busy(b))) if(!state.board[r][c]) return [r,c]; } return null; }
   function fill23(){ if(__simMode||state.phase!=='prep') return 0; let n=0; while(countBoardUnits()<state.level){ const on=new Set(state.board.flat().filter(Boolean).map(u=>u.id)), L=state.bench.map((u,i)=>({u,i})).filter(x=>x.u).sort((a,b)=>(on.has(a.u.id)-on.has(b.u.id))||UNIT_MAP[b.u.id].cost*b.u.star*b.u.star-UNIT_MAP[a.u.id].cost*a.u.star*a.u.star); if(!L.length) break; const x=L[0], p=spot23(UNIT_MAP[x.u.id].cls); if(!p) break; state.bench[x.i]=null; state.board[p[0]][p[1]]=x.u; x.u.born=performance.now(); n++; } if(n){ updateHUD(); renderBench(); renderSynergies(); renderShop(); } return n; }
-  function autoEq23(quiet){ let n=0; for(let g=0;g<24&&state.items.length&&state.phase==='prep';g++){ let hit=-1,u=null; for(let i=0;i<state.items.length;i++){ state.selectedItemIdx=i; const s0=rec22(); const id=s0&&[...s0][0]; u=id!=null&&getAllOwned().map(o=>o.u).find(q=>q.uid===id&&(q.items||[]).length<3); if(u){ hit=i; break; } } state.selectedItemIdx=null; if(hit<0) break; if(!equipItemOnUnit(hit,u)) break; n++; } renderItemBag(); if(n&&!quiet) setToast(`장비 ${n}개를 잘 맞는 종목에 끼웠어요`); return n; }
+  function autoEq23(quiet){ let n=0; for(let g=0;g<24&&state.items.length&&state.phase==='prep';g++){ let hit=-1,u=null; for(let i=0;i<state.items.length;i++){ state.selectedItemIdx=i; const s0=rec22(); const id=s0&&[...s0][0]; u=id!=null&&getAllOwned().map(o=>o.u).find(q=>q.uid===id&&(q.items||[]).length<3); if(u){ hit=i; break; } } state.selectedItemIdx=null; if(hit<0) break; if(!equipItemOnUnit(hit,u)) break; n++; } renderItemBag(); if(n&&!quiet) setToast(`장비 ${n}개를 자동장착했어요`); return n; }
   /* ---------- 하면서 배우기: 첫 두 라운드에 한 줄씩, 화면을 막지 않는다 ---------- */
   const CO23={buy:0,fight:0,eq:0,eq2:0,lvl:0,cash:0}; let coOn23=false, coK23='';
   function coach23(){ coOn23=!seen22()&&META.runs<2; }

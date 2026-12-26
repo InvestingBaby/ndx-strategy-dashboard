@@ -2193,7 +2193,7 @@ table, th, td, .kpi-val, .score-num, .v9-score-num, .num, [id$="Val"], [id$="Sco
 .ib-vs-sub { font-size: 11px; color: var(--faint); margin-top: 4px; line-height: 1.4; }
 
 </style>
-  <meta name="description" content="오늘 미국증시가 싼지 비싼지 한 문장으로 봅니다. 미장온도계·공포탐욕지수·200일선과 과거 신호의 성적(틀린 기록 포함), 내 금액으로 본 결과, 해외주식 양도세·ISA·연봉 계산기까지 무료입니다." />
+  <meta name="description" content="미국증시 투자전략 10개의 오늘 주식·채권 비율과 1991년부터의 연수익, 낙폭을 한 화면에서 비교합니다. 증시온도계·증시신호등·공포탐욕지수·200일선, 전략별 내 금액 계산, 해외주식 양도세·ISA·연봉 계산기까지 무료입니다." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="투자데이터허브 — 미국증시 밸류에이션·자산 시뮬레이터" />
   <meta property="og:description" content="오늘의 미국증시온도(공포탐욕·200일선 이격도)와 미국주식 양도세·월배당·ISA 절세 계산기를 무료로 제공하는 재테크베이비 투자 허브입니다." />
@@ -2219,7 +2219,7 @@ table, th, td, .kpi-val, .score-num, .v9-score-num, .num, [id$="Val"], [id$="Sco
     "operatingSystem": "Web",
     "inLanguage": "ko",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
-    "description": "나스닥100 시장 온도계, 공포탐욕지수, 과거 백테스트, 신호 성적표, 미국주식 양도세·월배당·ISA 절세 계산기"
+    "description": "미국증시 투자전략 10개 비교, 공포탐욕지수, 과거 백테스트, 신호 성적표, 미국주식 양도세·월배당·ISA 절세 계산기"
   }
   </script>
   <script type="application/ld+json">
@@ -2229,10 +2229,10 @@ table, th, td, .kpi-val, .score-num, .v9-score-num, .num, [id$="Val"], [id$="Sco
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "미국증시 온도계는 어떤 지표를 기준으로 보여주나요?",
+      "name": "증시온도계는 무엇을 보고 정하나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "회사채 금리차(신용), VIX(불안), 52주 최고가 대비 낙폭을 각각 지난 3년과 비교해 0~100으로 바꾼 뒤 평균 낸 점수입니다. 낮을수록 식은 시장, 높을수록 달아오른 시장입니다. 그날까지의 값만 씁니다."
+        "text": "증시온도계는 나스닥100의 200일선(추세와 방향)과 미국 회사채 금리차(신용) 세 가지를 봅니다. 셋이 모두 나쁠 때만 채권으로 옮기는 전략이고, 첫 화면에서 다른 아홉 전략과 함께 오늘의 주식:채권 비율을 보여 줍니다."
       }
     },
     {
@@ -4067,7 +4067,8 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
 </style>
 
 <link rel="stylesheet" href="/assets/ib_mobile.css?v=20261224">
-<link rel="stylesheet" href="/assets/ib_home.css?v=20261226a">
+<link rel="stylesheet" href="/assets/ib_home.css?v=20261226b">
+<link rel="stylesheet" href="/assets/ib_dash.css?v=20261226b">
 </head>
 <body>
   <header class="hdr">
@@ -4121,7 +4122,9 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
     </div>
 
     <!-- 8-Category Desaturated Soft-Tint Navigation with Vector Pictograms -->
-    <nav class="v9-nav-bar" aria-label="8대 카테고리 메뉴">
+    <script src="/assets/ib_nav.js?v=20261226b" data-ib-nav></script>
+    <!-- 옛 8칸 메뉴: 다른 스크립트가 참조해 숨겨만 둡니다 -->
+    <nav class="v9-nav-bar" aria-label="옛 메뉴" style="display:none!important">
       <div class="v9-nav-item">
         <button class="v9-nav-pill c1 active" data-v9tab="tab-temp" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="M2 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M12 12 16 8"/><path d="M5.6 18.4A9 9 0 1 1 18.4 18.4"/></svg><span>시장 온도</span></button>
       </div>
@@ -4187,30 +4190,10 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
     <!-- GROUP 1: 시장 온도 (v9 Redesign) -->
     <section class="tab-pane active" id="tab-temp">
       <div class="ibh" id="ibHome">
+        <div class="ibd" id="ibDash"><div class="ibd-top"><h1>미국증시 투자전략</h1></div><div class="ibd-q"></div></div>
         <div class="ibh-stale" id="ibhStale" role="status"></div>
-        <section class="ibh-c ibh-say" aria-labelledby="ibhH">
-          <div class="ibh-top">
-            <h1 id="ibhH">오늘의 미국증시 <span id="ibhDate"></span></h1>
-            <div class="ibh-seg" role="group" aria-label="지수 고르기"><button type="button" data-ix="ndx" aria-pressed="true">나스닥100</button><button type="button" data-ix="spx" aria-pressed="false">S&amp;P 500</button></div>
-          </div>
-          <p id="ibhSay">오늘 시장 값을 읽고 있어요</p>
-          <ul class="ibh-why" id="ibhWhy"><li>200일선과 미장온도계로 지금 위치를 봅니다.</li><li>과거 같은 자리의 결과를 함께 보여 줍니다.</li></ul>
-          <p class="ibh-past" id="ibhPast"></p>
-          <p class="ibh-new num" id="ibhNew"></p>
-        </section>
-
         <div class="ibh-c ibh-g" id="ibhG" aria-label="시장 지표 3개"></div>
-
-        <section class="ibh-c" aria-labelledby="ibhH2">
-          <div class="ibh-chd">
-            <h2 id="ibhH2">신호가 나온 날, 그 뒤엔 어땠나</h2>
-            <div class="ibh-seg" role="group" aria-label="기간 고르기"><button type="button" data-rg="252">1년</button><button type="button" data-rg="756">3년</button><button type="button" data-rg="1260">5년</button></div>
-          </div>
-          <div class="ibh-read num" id="ibhRead" aria-live="off"></div>
-          <div class="ibh-chart" id="ibhChart"></div>
-          <div class="ibh-lg"><span><i style="border-color:var(--price)"></i>지수</span><span><i style="border-color:var(--ma);border-top-style:dashed"></i>200일선</span><span><i class="d" style="background:var(--up)"></i>온도 25도 아래로 처음 내려온 날</span></div>
-          <a class="ibh-more" href="/signal-record/">틀린 신호까지 전부 보기 →</a>
-        </section>
+        <p class="ibh-new num" id="ibhNew"></p>
 
         <section class="ibh-c" aria-labelledby="ibhH3">
           <h2 id="ibhH3">내 돈이라면 어땠을까</h2>
@@ -4221,13 +4204,6 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
           <a class="ibh-more" href="/lump-vs-dca/">매달 나눠 넣는 경우 계산하기 →</a>
         </section>
 
-        <section class="ibh-c" aria-labelledby="ibhH4">
-          <h2 id="ibhH4">온도계대로 샀다면 그냥 들고 있는 것보다 나았을까</h2>
-          <p class="ibh-sub" id="ibhStratSay"></p>
-          <div id="ibhStrat"></div>
-          <p class="ibh-note" id="ibhStratNote"></p>
-        </section>
-
         <nav class="ibh-go" aria-label="이어서 볼 화면">
           <a href="/valuation-band/">지금 비싼가 <span>PER로 본 위치</span></a>
           <a href="/nasdaq-200ma/">추세는 어떤가 <span>200일선 거리</span></a>
@@ -4236,7 +4212,8 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
         </nav>
         <p class="ibh-note">출처: Yahoo Finance, FRED, CNN · 실시간 차트는 <a href="https://www.tradingview.com/?aff_id=1178037&amp;source=investingbaby" target="_blank" rel="noopener sponsored nofollow" style="color:var(--ac)">TradingView</a>(제휴 링크)</p>
       </div>
-      <script async src="/assets/ib_home.js?v=20261226a"></script>
+      <script async src="/assets/ib_dash.js?v=20261226b"></script>
+      <script async src="/assets/ib_home.js?v=20261226c"></script>
 
       <!-- 옛 홈 화면: 다른 탭과 함께 쓰는 스크립트가 값을 적는 자리라 숨겨 둡니다 -->
       <div id="ibHomeLegacy" hidden aria-hidden="true"><div id="ibHero3Btns"></div>
@@ -5899,9 +5876,9 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
     </div>
   
 <!-- IB_EDITORIAL_GUIDE_FAQ_START -->
-<details class="ib-fold"><summary>온도계 읽는 법과 자주 묻는 질문</summary><section class="ib-editorial-guide" style="margin:24px auto;max-width:1040px;padding:22px 20px;border-radius:16px;background:rgba(15,23,42,0.72);border:1px solid rgba(148,163,184,0.2);"><div style="font-size:11.5px;font-weight:700;color:#38bdf8;letter-spacing:0.04em;margin-bottom:6px;">2026 공식 기준 · 오리지널 해설 가이드</div><h2 style="margin:0 0 14px;font-size:19px;font-weight:800;color:#f8fafc;line-height:1.4;">미국증시 온도계 & 도구 허브 활용 해설</h2><p style="margin:0 0 12px;color:#cbd5e1;font-size:14px;line-height:1.8;">재테크베이비 미국증시 투자 허브는 나스닥100(NDX)과 S&P500의 장기 추세, 200일 이동평균선 이격도, 변동성 지수(VIX), 공포·탐욕 지수 등 핵심 시장 지표를 한 화면에서 점검하고, 곧바로 실전 계산기로 이어서 의사결정을 시뮬레이션할 수 있도록 설계된 무료 웹 도구 모음입니다.</p>
-<p style="margin:0 0 12px;color:#cbd5e1;font-size:14px;line-height:1.8;">개인 투자자가 미국주식 시장에서 가장 자주 겪는 어려움은 '시장 분위기(뉴스·SNS)'와 '객관적 수치(추세·세금·환율)'를 분리하지 못해 감정적인 매매를 반복하는 데 있습니다. 예를 들어 나스닥 지수가 단기 급락할 때 단순히 공포심에 매도하거나, 반대로 과열 구간에서 무리하게 추격 매수하는 실수가 잦습니다. 미국증시 온도계는 지수의 현재 위치를 200일 이동평균선 대비 이격도와 주요 매크로 지표 기준으로 시각화해, 지금이 장기 평균 대비 과열 구간인지 조정 구간인지를 차분하게 확인하는 출발점 역할을 합니다.</p>
-<p style="margin:0 0 12px;color:#cbd5e1;font-size:14px;line-height:1.8;">시장 온도를 확인한 뒤에는 실제 내 계좌의 숫자로 넘어가는 과정이 중요합니다. 같은 지수에 투자하더라도 환전 수수료와 환율 변동, 해외주식 양도소득세 250만 원 공제 활용 여부, ISA·연금저축 계좌의 과세 이연 효과, ETF 총보수 차이에 따라 세후 실수령액은 크게 달라집니다. 재테크베이비 허브의 모든 계산기는 회원가입이나 로그인 없이 브라우저 안에서만 계산이 이루어지며, 사용자가 입력한 금액이나 수익 데이터는 외부 서버로 저장·전송되지 않습니다. 단, 본 사이트의 지표와 시뮬레이션 결과는 정보 제공 및 개인 학습 목적이며, 투자·세무 자문에 해당하지 않으므로 실제 매매와 세금 신고 전에는 증권사 및 국세청 기준을 함께 확인하시기 바랍니다.</p><h3 style="margin:18px 0 10px;font-size:16px;font-weight:800;color:#f8fafc;">자주 묻는 질문 (FAQ)</h3><details style="background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.18);border-radius:10px;padding:12px 14px;margin-bottom:8px;"><summary style="cursor:pointer;font-weight:700;color:#f1f5f9;font-size:14px;line-height:1.5;">Q1. 미국증시 온도계는 어떤 지표를 기준으로 보여주나요?</summary><div style="margin-top:8px;color:#cbd5e1;font-size:13.5px;line-height:1.7;">나스닥100 및 S&P500의 200일 이동평균선 대비 이격도, 시장 변동성(VIX), 공포·탐욕 심리 지표 등 장기 추세와 단기 심리를 함께 점검할 수 있는 공개 시장 지표를 기준으로 정리합니다.</div></details>
+<details class="ib-fold"><summary>사이트 활용법과 자주 묻는 질문</summary><section class="ib-editorial-guide" style="margin:24px auto;max-width:1040px;padding:22px 20px;border-radius:16px;background:rgba(15,23,42,0.72);border:1px solid rgba(148,163,184,0.2);"><div style="font-size:11.5px;font-weight:700;color:#38bdf8;letter-spacing:0.04em;margin-bottom:6px;">2026 공식 기준 · 오리지널 해설 가이드</div><h2 style="margin:0 0 14px;font-size:19px;font-weight:800;color:#f8fafc;line-height:1.4;">투자전략 대시보드와 도구 활용 해설</h2><p style="margin:0 0 12px;color:#cbd5e1;font-size:14px;line-height:1.8;">재테크베이비 미국증시 투자 허브는 나스닥100(NDX)과 S&P500의 장기 추세, 200일 이동평균선 이격도, 변동성 지수(VIX), 공포·탐욕 지수 등 핵심 시장 지표를 한 화면에서 점검하고, 곧바로 실전 계산기로 이어서 의사결정을 시뮬레이션할 수 있도록 설계된 무료 웹 도구 모음입니다.</p>
+<p style="margin:0 0 12px;color:#cbd5e1;font-size:14px;line-height:1.8;">개인 투자자가 미국주식 시장에서 가장 자주 겪는 어려움은 '시장 분위기(뉴스·SNS)'와 '객관적 수치(추세·세금·환율)'를 분리하지 못해 감정적인 매매를 반복하는 데 있습니다. 예를 들어 나스닥 지수가 단기 급락할 때 단순히 공포심에 매도하거나, 반대로 과열 구간에서 무리하게 추격 매수하는 실수가 잦습니다. 첫 화면은 전략 열 개가 오늘 주식과 채권을 어떤 비율로 두는지 보여 주고, 칸을 누르면 규칙과 과거 성적, 못 피한 하락까지 볼 수 있습니다.</p>
+<p style="margin:0 0 12px;color:#cbd5e1;font-size:14px;line-height:1.8;">시장 온도를 확인한 뒤에는 실제 내 계좌의 숫자로 넘어가는 과정이 중요합니다. 같은 지수에 투자하더라도 환전 수수료와 환율 변동, 해외주식 양도소득세 250만 원 공제 활용 여부, ISA·연금저축 계좌의 과세 이연 효과, ETF 총보수 차이에 따라 세후 실수령액은 크게 달라집니다. 재테크베이비 허브의 모든 계산기는 회원가입이나 로그인 없이 브라우저 안에서만 계산이 이루어지며, 사용자가 입력한 금액이나 수익 데이터는 외부 서버로 저장·전송되지 않습니다. 단, 본 사이트의 지표와 시뮬레이션 결과는 정보 제공 및 개인 학습 목적이며, 투자·세무 자문에 해당하지 않으므로 실제 매매와 세금 신고 전에는 증권사 및 국세청 기준을 함께 확인하시기 바랍니다.</p><h3 style="margin:18px 0 10px;font-size:16px;font-weight:800;color:#f8fafc;">자주 묻는 질문 (FAQ)</h3><details style="background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.18);border-radius:10px;padding:12px 14px;margin-bottom:8px;"><summary style="cursor:pointer;font-weight:700;color:#f1f5f9;font-size:14px;line-height:1.5;">Q1. 증시온도계는 무엇을 보고 정하나요?</summary><div style="margin-top:8px;color:#cbd5e1;font-size:13.5px;line-height:1.7;">증시온도계는 나스닥100의 200일선(추세와 방향)과 미국 회사채 금리차(신용) 세 가지를 봅니다. 셋이 모두 나쁠 때만 채권으로 옮기는 전략이고, 첫 화면에서 다른 아홉 전략과 함께 오늘의 주식:채권 비율을 보여 줍니다.</div></details>
 <details style="background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.18);border-radius:10px;padding:12px 14px;margin-bottom:8px;"><summary style="cursor:pointer;font-weight:700;color:#f1f5f9;font-size:14px;line-height:1.5;">Q2. 계산기에 입력한 내 투자금이나 연봉이 서버에 저장되나요?</summary><div style="margin-top:8px;color:#cbd5e1;font-size:13.5px;line-height:1.7;">아니요. 재테크베이비의 모든 계산기는 사용자 브라우저 내부에서만 동작하며, 입력한 금액·수익·연봉 정보는 서버에 저장되거나 분석 도구로 전송되지 않습니다.</div></details>
 <details style="background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.18);border-radius:10px;padding:12px 14px;margin-bottom:8px;"><summary style="cursor:pointer;font-weight:700;color:#f1f5f9;font-size:14px;line-height:1.5;">Q3. 초보 투자자는 어떤 순서로 도구를 쓰면 좋나요?</summary><div style="margin-top:8px;color:#cbd5e1;font-size:13.5px;line-height:1.7;">홈에서 미국증시 추세와 200일선 이격도를 먼저 확인한 뒤, 환율 실수령 계산기, 해외주식 양도세 계산기, ETF 보수·배당 계산기 순서로 본인 계좌에 맞는 도구를 점검하는 것을 권장합니다.</div></details></section></details>
 <!-- IB_EDITORIAL_GUIDE_FAQ_END -->
@@ -5924,8 +5901,8 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
   <section class="seo-guide" aria-label="미국주식 투자 지표 및 계산기 활용 가이드">
     <h2>미국주식 투자 허브 활용 가이드</h2>
     <div class="seo-grid">
-      <article class="seo-card"><h3>시장 진단 · 온도계 · 국면 매트릭스</h3><p>나스닥100 200일선 이격도, CNN 공포탐욕 7대 지표, VIX, 하이일드 스프레드를 매일 종합해 과열·침체 국면을 판별합니다.</p></article>
-      <article class="seo-card"><h3>과거 백테스트와 신호 성적표</h3><p>현재와 비슷한 공포·이격도 조건의 과거 수익률을 비교하고, 온도계 신호가 틀린 기록까지 확인하세요.</p></article>
+      <article class="seo-card"><h3>시장 진단 · 투자전략</h3><p>나스닥100 200일선 이격도, CNN 공포탐욕 7대 지표, VIX, 하이일드 스프레드를 매일 종합해 과열·침체 국면을 판별합니다.</p></article>
+      <article class="seo-card"><h3>과거 백테스트와 신호 성적표</h3><p>현재와 비슷한 공포·이격도 조건의 과거 수익률을 비교하고, 신호가 틀린 기록까지 확인하세요.</p></article>
       <article class="seo-card"><h3>직장인 ISA·연금·FIRE·환율 계산기</h3><p>연봉별 3계좌 절세 비교, 4% 룰 기반 월급 대체 FIRE 달성 시점, 1,400원대 고환율 손익분기 환율과 환헤지 비교를 제공합니다.</p></article>
       <article class="seo-card"><h3>월배당 15%/15.4% · 양도세 손익통산</h3><p>미국 직투(15%)와 국내상장 ETF(15.4%) 세율별 1~12월 월배당 흐름과 해외주식 양도세 250만 공제·연말 손익통산 절세액을 점검하세요.</p></article>
     </div>
@@ -5960,8 +5937,8 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
           <dd>최근 2년(104주) 최고가 대비 현재 주가가 몇 % 떨어져 있는지 보여줍니다. -8%(-1단계), -12%(-2단계), -20%(-3단계), -30%(-4단계) 기준으로 비중을 나누는 참고 규칙입니다.</dd>
         </div>
         <div class="v9-gloss-item" id="fn-temp">
-          <dt><span class="v9-gloss-num">[3]</span> 미장온도계</dt>
-          <dd>회사채 금리차(신용), VIX(불안), 52주 최고가 대비 낙폭을 각각 지난 3년과 비교해 0~100으로 바꾼 뒤 평균 낸 점수입니다. 낮을수록 식은 시장, 높을수록 달아오른 시장입니다. 그날까지의 값만 씁니다.</dd>
+          <dt><span class="v9-gloss-num">[3]</span> 시장 심리 온도</dt>
+          <dd>회사채 금리차(신용), VIX(불안), 52주 최고가 대비 낙폭을 각각 지난 3년과 비교해 0~100으로 바꾼 뒤 평균 낸 점수입니다. 낮을수록 식은 시장, 높을수록 달아오른 시장입니다. 그날까지의 값만 씁니다. 첫 화면의 증시온도계 전략과는 다른 지표입니다.</dd>
         </div>
         <div class="v9-gloss-item" id="fn-ma200">
           <dt><span class="v9-gloss-num">[4]</span> 200일 이동평균선 &amp; 이격도 (200MA)</dt>
@@ -6006,7 +5983,7 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
           <strong>투자데이터허브</strong>
           <span>by InvestingBaby</span>
         </div>
-        <p class="ib-ftr-desc">미국증시 온도계·밸류에이션·절세·자산 시뮬레이션을 한곳에 모은 데이터 허브입니다. 모든 수치는 공식 출처와 종가 기준일을 함께 표기합니다.</p>
+        <p class="ib-ftr-desc">미국증시 투자전략·밸류에이션·절세·자산 시뮬레이션을 한곳에 모은 데이터 허브입니다. 모든 수치는 공식 출처와 종가 기준일을 함께 표기합니다.</p>
       </div>
       <div class="ib-ftr-col">
         <h4>시장 진단</h4>
@@ -7205,7 +7182,7 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
       'grp-market': {
         label: '시장 진단',
         items: [
-          { id: 'tab-temp', label: '🌡️ 오늘의 결론 · 온도계' },
+          { id: 'tab-temp', label: '투자전략 대시보드' },
           { id: 'tab-macro', label: '📊 밸류 · 심리 · 신용' },
           { id: 'tab-chart', label: '📈 추세 · 일목 · 매물대' }
         ]
@@ -12227,7 +12204,7 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
   var VALID_TABS = [
     'tab-temp','tab-macro','tab-chart','tab-bt','tab-strategy',
     'tab-pf','tab-worker','tab-div','tab-etf','tab-tax',
-    'tab-hub-us','tab-hub-salary','tab-hub-tax','tab-hub-loan','tab-hub-budget','tab-events'
+    'tab-hub-us','tab-hub-salary','tab-hub-tax','tab-hub-loan','tab-hub-budget','tab-events','tab-hub-game'
   ];
   function ensureDeepLink() {
     try {

@@ -1898,6 +1898,17 @@ def main() -> int:
                 log(f"[OK v11] temp_v11.json updated -> {_v11_out}")
     except Exception as exc:  # noqa: BLE001
         log(f"[WARN v11] temp_v11.json build skipped (non-blocking): {exc}")
+    # 첫 화면 투자전략 대시보드(data/strategies_ndx.json, strategies_spx.json)
+    try:
+        import importlib.util
+        _st_script = Path(__file__).resolve().parent / "build_strategies.py"
+        _spec = importlib.util.spec_from_file_location("build_strategies", str(_st_script))
+        _mod = importlib.util.module_from_spec(_spec)
+        _spec.loader.exec_module(_mod)
+        _mod.build_all(DATA_DIR)
+        log("[OK strategies] strategies_ndx.json, strategies_spx.json updated")
+    except Exception as exc:  # noqa: BLE001
+        log(f"[WARN strategies] build skipped (non-blocking): {exc}")
     l, p, t = market["latest"], market["peak_info"], market["ssot_temperature"]
     size_kb = OUTPUT_PATH.stat().st_size // 1024
     print(

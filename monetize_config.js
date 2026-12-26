@@ -12614,7 +12614,7 @@ window.ibTrack = function(eventName, params) {
  * 1) 온도탭 3대 게이지 상단 얇은 컬러 그라데이션 줄 추가 (#v10SignalCard와 통일)
  * 2) 3대 게이지 세로 크기 대폭 축소 (빈 여백·하단 푸터 삭제, 컴팩트 패딩/게이지) -> 첫 화면에 차트 노출
  * 3) 공탐 '1년 전(1Y)' 삭제, 낙폭 '1달 지수 변화' 삭제 + '104주 최고가'->'2년 최고가' + 최고가 옆 '(YY.MM.DD)' 표시
- * 4) 'v11 온도계/종합온도' -> '미장온도계' 명칭 전면 통일 + '1층 레짐' 전문용어 제거 + 4축 테이블 MutationObserver 고정
+ * 4) 'v11 온도계/종합온도' -> '시장 심리 온도' 명칭 전면 통일 + '1층 레짐' 전문용어 제거 + 4축 테이블 MutationObserver 고정
  * 5) 3대 게이지 하단 푸터(.v9-card-foot) 3곳 모두 제거
  * ============================================================================ */
 (function () {
@@ -12726,7 +12726,7 @@ window.ibTrack = function(eventName, params) {
     }
   }
 
-  // 3) 카드 3 -> '미장온도계' 명칭 + 직교 4축 테이블 강제 고정 (RSI/공탐/PCR 영구 제거)
+  // 3) 카드 3 -> '시장 심리 온도' 명칭 + 직교 4축 테이블 강제 고정 (RSI/공탐/PCR 영구 제거)
   function polishTempCard() {
     var gWrap = document.getElementById('gTemp');
     var card = gWrap ? gWrap.closest('.v9-card') : null;
@@ -12737,8 +12737,8 @@ window.ibTrack = function(eventName, params) {
       var titleEl = card.querySelector('.v9-card-title');
       if (titleEl) {
         var infoLink = titleEl.querySelector('a.fn-ref');
-        if (titleEl.textContent.indexOf('미장온도계') === -1) {
-          titleEl.innerHTML = '미장온도계 ' + (infoLink ? infoLink.outerHTML : '');
+        if (titleEl.textContent.indexOf('시장 심리 온도') === -1) {
+          titleEl.innerHTML = '시장 심리 온도 ' + (infoLink ? infoLink.outerHTML : '');
         }
       }
 
@@ -12780,7 +12780,7 @@ window.ibTrack = function(eventName, params) {
     }
   }
 
-  // 4) 페이지 내 모든 'v11 온도계' / 'v11 종합온도' / 'v11 2단 온도계' -> '미장온도계' 명칭 통일
+  // 4) 페이지 내 모든 'v11 온도계' / 'v11 종합온도' / 'v11 2단 온도계' -> '시장 심리 온도' 명칭 통일
   function renameV11ToMijang() {
     var targets = [
       document.querySelector('#v10SignalCard .sec-sub'),
@@ -12799,33 +12799,33 @@ window.ibTrack = function(eventName, params) {
       if (el.id === 'ibTossSignalLegendBar') {
         if (el.innerHTML.indexOf('v11') !== -1) {
           el.innerHTML = el.innerHTML
-            .replace(/v11\s*종합온도/g, '미장온도계')
-            .replace(/v11\s*온도계/g, '미장온도계');
+            .replace(/v11\s*종합온도/g, '시장 심리 온도')
+            .replace(/v11\s*온도계/g, '시장 심리 온도');
         }
       } else if (el.textContent && /v11/i.test(el.textContent)) {
         el.textContent = el.textContent
-          .replace(/v11\s*2단\s*온도계/gi, '미장온도계')
-          .replace(/v11\s*종합온도/gi, '미장온도계')
-          .replace(/v11\s*온도계/gi, '미장온도계');
+          .replace(/v11\s*2단\s*온도계/gi, '시장 심리 온도')
+          .replace(/v11\s*종합온도/gi, '시장 심리 온도')
+          .replace(/v11\s*온도계/gi, '시장 심리 온도');
       }
     }
 
-    // 토글 버튼 라벨: 'v11 온도계' -> '미장온도계'
+    // 토글 버튼 라벨: 'v11 온도계' -> '시장 심리 온도'
     var tempBtn = document.querySelector('#sigToggles button[data-ov="temp"]');
     if (tempBtn && tempBtn.textContent.indexOf('v11') !== -1) {
       var dot = tempBtn.querySelector('.v10-sig-dot');
-      tempBtn.innerHTML = (dot ? dot.outerHTML : '<span class="v10-sig-dot" style="background:#a78bfa"></span>') + '미장온도계';
+      tempBtn.innerHTML = (dot ? dot.outerHTML : '<span class="v10-sig-dot" style="background:#a78bfa"></span>') + '시장 심리 온도';
     }
 
-    // 백테스트 카드 제목: 'v11 온도계 (2단 구조)' -> '미장온도계'
+    // 백테스트 카드 제목: 'v11 온도계 (2단 구조)' -> '시장 심리 온도'
     var btNames = document.querySelectorAll('#ibT3Kpis .ib-v11-bt-card .nm span:first-child');
     for (var k = 0; k < btNames.length; k++) {
       if (/v11/i.test(btNames[k].textContent)) {
-        btNames[k].textContent = '미장온도계';
+        btNames[k].textContent = '시장 심리 온도';
       }
     }
 
-    // ECharts 차트 내부 graphic 라벨('보조지표 · v11 종합온도')도 '미장온도계'로 치환
+    // ECharts 차트 내부 graphic 라벨('보조지표 · v11 종합온도')도 '시장 심리 온도'로 치환
     if (window.echarts) {
       var sigDom = document.getElementById('v10SignalOverlayChart');
       if (sigDom) {
@@ -12843,7 +12843,7 @@ window.ibTrack = function(eventName, params) {
                     left: window.innerWidth <= 768 ? 12 : 18,
                     top: '63.5%',
                     style: {
-                      text: '보조지표 · 미장온도계 (0~100°C)',
+                      text: '보조지표 · 시장 심리 온도 (0~100°C)',
                       fill: (document.documentElement.classList.contains('light') || document.body.classList.contains('light-mode')) ? '#475569' : '#94a3b8',
                       font: '700 11px Pretendard, -apple-system, sans-serif'
                     }
@@ -12863,7 +12863,7 @@ window.ibTrack = function(eventName, params) {
             if (bopt && bopt.series && bopt.series.length) {
               var changed = false;
               var newSeries = bopt.series.map(function (s) {
-                if (s && s.name && /v11/i.test(s.name)) { changed = true; return { name: '미장온도계' }; }
+                if (s && s.name && /v11/i.test(s.name)) { changed = true; return { name: '시장 심리 온도' }; }
                 return {};
               });
               if (changed) bins.setOption({ series: newSeries }, false);
@@ -12951,7 +12951,7 @@ window.ibTrack = function(eventName, params) {
  * IB_HOME_MIJANG_BT_LOCK_261226
  * mount4TierArchitecture()가 뒤늦게 #ibT3Kpis와 #ibKillerEquityChart를 구버전
  * (게이지+200일선, 슈퍼트렌드 방어형)으로 덮어쓰는 현상을 MutationObserver +
- * ECharts setOption 독점 가드로 원천 차단 -> '존버 · 200일선 · 미장온도계 · 공탐' 4종 고정
+ * ECharts setOption 독점 가드로 원천 차단 -> '존버 · 200일선 · 시장 심리 온도 · 공탐' 4종 고정
  * ============================================================================ */
 (function () {
   'use strict';
@@ -13072,11 +13072,11 @@ window.ibTrack = function(eventName, params) {
 
       var idxName = L.idx === 'ndx' ? '나스닥100' : 'S&P 500';
       var h2 = card.querySelector('h2, .v9-title, .ib-tier-title');
-      if (h2) h2.textContent = idxName + ' 4대 전략 실측 성과 비교 (존버 · 200일선 · 미장온도계 · 공탐)';
+      if (h2) h2.textContent = idxName + ' 4대 전략 실측 성과 비교 (존버 · 200일선 · 시장 심리 온도 · 공탐)';
 
       var subP = card.querySelector('.sec-sub, .ib-tier-sub, p');
       if (subP && (subP.textContent.indexOf('누적 수익곡선') !== -1 || subP.textContent.indexOf('4종 전략') !== -1)) {
-        subP.textContent = idxName + ' 1,000만 원 투자 기준 · 존버 · 200일선 · 미장온도계 · 공포탐욕 4대 전략 실측 비교';
+        subP.textContent = idxName + ' 1,000만 원 투자 기준 · 존버 · 200일선 · 시장 심리 온도 · 공포탐욕 4대 전략 실측 비교';
       }
 
       var kpiWrap = document.getElementById('ibT3Kpis');
@@ -13085,7 +13085,7 @@ window.ibTrack = function(eventName, params) {
         var items = [
           { title: '존버 (Buy & Hold)', color: '#94a3b8', winner: false, d: st.bh },
           { title: '200일선 단독', color: '#f59e0b', winner: false, d: st.ma200 },
-          { title: '미장온도계', color: '#22c55e', winner: true, d: st.v11 },
+          { title: '시장 심리 온도', color: '#22c55e', winner: true, d: st.v11 },
           { title: '공포탐욕(FG) 단독', color: '#38bdf8', winner: false, d: st.fg }
         ];
 
@@ -13132,7 +13132,7 @@ window.ibTrack = function(eventName, params) {
           if (pKey === 'y5' && pack.series && pack.series.length > 20) {
             var cv = calc5Y(pack.series);
             var sers = [
-              { name: '미장온도계', type: 'line', data: cv.mj, showSymbol: false, lineStyle: { color: '#22c55e', width: 2.2 }, z: 4 },
+              { name: '시장 심리 온도', type: 'line', data: cv.mj, showSymbol: false, lineStyle: { color: '#22c55e', width: 2.2 }, z: 4 },
               { name: '존버 (B&H)', type: 'line', data: cv.bh, showSymbol: false, lineStyle: { color: '#94a3b8', width: 1.4, type: 'dashed' }, z: 2 },
               { name: '200일선 단독', type: 'line', data: cv.ma, showSymbol: false, lineStyle: { color: '#f59e0b', width: 1.5 }, z: 3 }
             ];
@@ -13166,7 +13166,7 @@ window.ibTrack = function(eventName, params) {
             }, true);
           } else {
             var s = bt.strategies;
-            var names = ['존버 (B&H)', '200일선 단독', '미장온도계', '공포탐욕(FG)'];
+            var names = ['존버 (B&H)', '200일선 단독', '시장 심리 온도', '공포탐욕(FG)'];
             var cagrs = [safeNum(s.bh && s.bh.cagr), safeNum(s.ma200 && s.ma200.cagr), safeNum(s.v11 && s.v11.cagr), safeNum(s.fg && s.fg.cagr)];
             var mdds = [Math.abs(safeNum(s.bh && s.bh.mdd)), Math.abs(safeNum(s.ma200 && s.ma200.mdd)), Math.abs(safeNum(s.v11 && s.v11.mdd)), Math.abs(safeNum(s.fg && s.fg.mdd))];
             inst.setOption({
@@ -13377,4 +13377,12 @@ window.ibTrack = function(eventName, params) {
   setTimeout(startWatch, 400);
   setTimeout(startWatch, 1500);
   setTimeout(startWatch, 3000);
+})();
+
+/* 상단 탭 3개(투자전략·투자정보·투자시뮬레이터): 이 파일을 쓰는 모든 페이지에 붙입니다. 메뉴 내용은 /assets/ib_nav.js */
+(function () {
+  if (window.__ibNav3 || /^\/(index\.html)?$/.test(location.pathname) || document.querySelector('script[src*="ib_nav.js"]')) return; // 홈은 index.html이 직접 부름
+  var s = document.createElement('script');
+  s.src = '/assets/ib_nav.js?v=20261226b';
+  (document.head || document.documentElement).appendChild(s);
 })();

@@ -1,0 +1,286 @@
+/* 투자전략 대시보드와 전략별 쪽 (2026-12-26)
+ * 첫 화면: 맨 위 증시온도계(우리 전략 A)와 증시신호등(우리 전략 B), 아래 여덟 전략. 칸을 누르면 /strategy/이름/ 쪽으로 간다.
+ * 전략별 쪽: <div id="ibDash" data-page="전략 id">. 큰 차트, 규칙, 그 전략대로 넣었을 때의 계산기.
+ * 데이터: /data/strategies_{ndx,spx}.json, 계산기는 /data/strategies_sim_{ndx,spx}.json (scripts/build_strategies.py가 매일 계산). 없으면 /assets/ib_strategies_*.json
+ */
+(function () {
+  'use strict';
+  var box = document.getElementById('ibDash'); if (!box) return;
+  var idx = 'ndx', J = {}, D = null, S = {}, M = {}, page = box.getAttribute('data-page'), zoom = 'all', seen = false;
+  try { if (JSON.parse(localStorage.getItem('ib_home_v3') || '{}').idx === 'spx') idx = 'spx'; } catch (e) {}
+  var ETF = { ndx: 'QQQ', spx: 'SPY' }, IX = { ndx: '나스닥100', spx: 'S&P 500' };
+  var URL_ = { temp: 'thermometer', temp_b: 'traffic-light', fg25: 'fear-greed', ma200: 'ma200', dd: 'drawdown', pe: 'per-band', aaii_md: 'margin-debt', supertrend: 'supertrend', rsi: 'rsi', vol: 'vix' };
+  var TILE = { fg25: '탐욕 뒤 줄임', ma200: '멀어지면 줄임', dd: '−10%에 채움', pe: '비쌀 때 줄임', aaii_md: '빚 줄면 줄임', supertrend: '하락 신호 수', rsi: '과열 뒤 줄임', vol: '거칠면 줄임' };
+  var CAP = { fg25: '공포탐욕지수', ma200: '{ix}', dd: '{ix} 최고가 대비', pe: 'S&P 500 PER(발표된 1년 이익)', aaii_md: '마진대출 전년 대비 증가율', supertrend: '{ix}', rsi: '{ix} RSI(14일)', vol: 'VIX', temp: '{ix}', temp_b: '{ix}' };
+  // 전체 기간 차트에 평균과 표준편차 띠를 그리는 지표: 매우 높음, 높음, 보통, 낮음, 매우 낮음의 이름
+  var BAND = { fg25: ['매우 탐욕', '탐욕', '보통', '공포', '매우 공포'], pe: ['매우 비쌈', '비쌈', '보통', '쌈', '매우 쌈'], aaii_md: ['매우 빠름', '빠름', '보통', '감소', '급감'], rsi: ['매우 과열', '과열', '보통', '식음', '매우 식음'], vol: ['매우 불안', '불안', '보통', '잔잔', '매우 잔잔'] };
+  var NOTE = { supertrend: '하락 신호 셋은 일봉 슈퍼트렌드, 주봉 슈퍼트렌드, 200일선 아래입니다.', pe: 'PER은 S&P 500의 이미 발표된 1년 이익 기준이고, 상위 20%는 지난 10년과 비교한 값입니다.', aaii_md: '연준 분기 자료를 75일 늦춰 반영합니다.', dd: '옛 고점은 10% 넘게 떨어지기 직전의 최고 종가입니다.', vol: 'VIX로 비율을 조절하는 방식을 단순하게 만든 것으로, 공식 지수가 아닙니다.', fg25: '공포탐욕지수가 2011년부터 있어 다른 전략과 기간이 다릅니다.',
+    temp: '추세: 지수가 200일선 아래. 방향: 200일선이 20거래일 전보다 낮음. 신용: 미국 회사채(BAA) 금리차가 20거래일 새 0.25%p 이상 뛰었거나 3년 중 높은 쪽 25%. 꺾인 추세는 지수가 200일선을 다시 넘으면 풀리고, 주식으로는 옮긴 지 5거래일이 지나야 돌아옵니다.',
+    temp_b: '중기 추세: 50일선이 200일선 위. 1년 수익: 지난달 말 기준 12개월 수익률이 같은 기간 3개월 국채보다 높음. 신용: 미국 회사채(BAA) 금리차가 최근 3년의 높은 쪽 25%가 아님. 과매도: 최근 60거래일 안에 RSI(14일)가 30 이하. 줄일 때만 5거래일을 확인하고 늘릴 때는 바로 늘립니다.' };
+  var GO = { fg25: ['/fear-greed/', '공포탐욕지수 자세히'], ma200: ['/nasdaq-200ma/', '200일선 자세히'], dd: ['/nasdaq-backtest/', '하락 폭 자세히'], pe: ['/valuation-band/', '지금 비싼지 자세히'], aaii_md: ['/?tab=tab-macro', '마진대출 자세히'], vol: ['/?tab=tab-macro', '시장 심리 자세히'], rsi: ['/?tab=tab-chart', '기술적 차트 보기'], supertrend: ['/?tab=tab-chart', '기술적 차트 보기'] };
+
+  // 계산기 아래에 붙는 관련 계산기
+  var CALC = { temp: ['/rebalancing-backtest/', '비율 조정 계산기'], temp_b: ['/rebalancing-backtest/', '비율 조정 계산기'], fg25: ['/dip-buying-backtest/', '하락 때 매수 계산기'], dd: ['/dip-buying-backtest/', '하락 때 매수 계산기'], ma200: ['/momentum-ma-backtest/', '이동평균 계산기'], supertrend: ['/momentum-ma-backtest/', '이동평균 계산기'], pe: ['/dcf-fair-value/', '적정 주가 계산기'], aaii_md: ['/lump-vs-dca/', '한 번에 vs 나눠서'], rsi: ['/lump-vs-dca/', '한 번에 vs 나눠서'], vol: ['/monte-carlo-stock/', '내 주식 확률 계산기'] };
+
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function pc(v, d) { return (v < 0 ? '−' : '') + Math.abs(v).toFixed(d === undefined ? 1 : d) + '%'; }
+  function sg(v, d) { return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(d); }
+  function iso(d) { return (d < '50' ? '20' : '19') + d.slice(0, 2) + '-' + d.slice(2, 4) + '-' + d.slice(4); }
+  function dot(d) { return d.slice(2).replace(/-/g, '.'); }
+  function md(d) { return Number(d.slice(5, 7)) + '/' + Number(d.slice(8, 10)); }
+  function wl(w) { return Math.round(w * 100) + ':' + Math.round(100 - w * 100); }
+  function col(w) { return w > .9 ? 'var(--s4)' : w > .55 ? 'var(--s3)' : w > .1 ? 'var(--s2)' : 'var(--s0)'; }
+  function bar(w) { var n = w > .9 ? 4 : w > .55 ? 3 : w > .1 ? 2 : 0, o = ''; for (var i = 1; i < 5; i++) o += '<i' + (i <= n ? ' style="background:' + col(w) + '"' : '') + '></i>'; return '<span class="b4" aria-hidden="true">' + o + '</span>'; }
+  function track(n, p) { try { if (window.ibTrack) window.ibTrack(n, p || {}); else if (window.gtag) window.gtag('event', n, p || {}); } catch (e) {} }
+  function wAt(id, ds) { var f = S[id].flips, k = 0; return ds.map(function (d) { while (k < f.length - 1 && f[k + 1][0] <= d) k++; return f[k][1]; }); }
+  function num(n) { return { 8: '여덟', 9: '아홉', 10: '열' }[n] || n + '개'; }
+  function rank(id, k) { var r = D.rank[id][k]; return (r[1] ? '공동 ' : '') + r[0] + '위'; }
+
+  // ---------- 그림 ----------
+  function plot(el, o) { // o: y, w, d, lines[[값,색,점선]], lv[[값,이름]], log, range, sw, axis
+    var W = el.clientWidth, H = el.clientHeight; if (!W || !H) return null;
+    var n = o.y.length, pl = 2, pr = o.band ? 66 : o.axis ? 44 : 6, pt = o.band && o.ev ? 36 : o.axis || o.tag ? 20 : 4, pb = o.axis ? 24 : 4, f = o.log ? Math.log : function (x) { return x; };
+    var a = o.y.slice(); (o.lines || []).forEach(function (l) { a = a.concat(l[0]); }); (o.lv || []).forEach(function (l) { a.push(l[0]); }); a = a.filter(function (v) { return v !== null && v !== undefined; });
+    var lo = o.range ? o.range[0] : Math.min.apply(0, a), hi = o.range ? o.range[1] : Math.max.apply(0, a), fl = f(lo), fh = f(hi); if (fh === fl) fh = fl + 1;
+    function X(i) { return pl + (W - pl - pr) * i / (n - 1); }
+    function Y(v) { return pt + (H - pt - pb) * (1 - (f(v) - fl) / (fh - fl)); }
+    function path(y, s, e) { var p = '', on = 0; for (var i = s || 0; i <= (e === undefined ? n - 1 : e); i++) { if (y[i] === null || y[i] === undefined) { on = 0; continue; } p += (on ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(y[i]).toFixed(1); on = 1; } return p; }
+    var g = '', post = '', i, st;
+    function near(ym) { var k = 0; while (k < n - 1 && o.d[k].slice(0, ym.length) < ym) k++; return k; }
+    (o.rec || []).forEach(function (r) { if (r[1] < o.d[0].slice(0, 7) || r[0] > o.d[n - 1].slice(0, 7)) return; var x0 = X(near(r[0])), x1 = X(near(r[1]) + (o.d.length > 500 ? 4 : 1)); g += '<rect x="' + x0.toFixed(1) + '" y="' + pt + '" width="' + Math.max(3, x1 - x0).toFixed(1) + '" height="' + (H - pt - pb) + '" fill="var(--rc)"/>'; });
+    if (o.band) {
+      var m = o.band, cl = ['var(--b4)', 'var(--b3)', 'var(--b2)', 'var(--b1)', 'var(--b0)'], e = [2, 1, -1, -2].map(function (z) { return m.avg + z * m.sd; }), pos = [hi].concat(e.map(function (v) { return Math.max(lo, Math.min(hi, v)); }), [lo]);
+      for (i = 0; i < 5; i++) if (Y(pos[i + 1]) - Y(pos[i]) > 15) g += '<text x="' + (W - pr + 6) + '" y="' + ((Y(pos[i]) + Y(pos[i + 1])) / 2 + (i === 2 ? -3 : 4)).toFixed(1) + '" fill="' + cl[i] + '" font-size="13" font-weight="800">' + m.name[i] + '</text>';
+      [[e[0], cl[0], '+2σ'], [e[1], cl[1], '+1σ'], [m.avg, cl[2], '평균'], [e[2], cl[3], '−1σ'], [e[3], cl[4], '−2σ']].forEach(function (l, k) { if (l[0] <= lo || l[0] >= hi) return; var y = Y(l[0]).toFixed(1); g += '<path d="M' + pl + ' ' + y + 'H' + (W - pr) + '" stroke="' + l[1] + '" stroke-width="1.5" stroke-dasharray="' + (k === 2 ? '2 4' : '6 4') + '"/>'; if (k !== 2) post += '<text x="' + (pl + 3) + '" y="' + (y - 4) + '" fill="' + l[1] + '" font-size="11.5" font-weight="700" paint-order="stroke" stroke="var(--cd)" stroke-width="3">' + l[2] + ' ' + (Math.round(l[0] * 10) / 10).toFixed(Math.abs(l[0]) < 100 && m.dp ? 1 : 0).replace('-', '−') + m.unit + '</text>'; });
+    }
+    if (o.axis) {
+      var tk = o.band ? [] : o.ticks || ticks(lo, hi, o.log);
+      tk.forEach(function (v) { g += '<path d="M' + pl + ' ' + Y(v).toFixed(1) + 'H' + (W - pr) + '" stroke="var(--ln)"/><text x="' + (W - pr + 6) + '" y="' + (Y(v) + 4).toFixed(1) + '" fill="var(--mu)" font-size="12">' + (o.fmt ? o.fmt(v) : v >= 1000 ? Math.round(v).toLocaleString('ko-KR') : String(v).replace('-', '−')) + '</text>'; });
+      var yrs = [], last = ''; o.d.forEach(function (d, k) { var y = d.slice(0, 4); if (last && y !== last) yrs.push([k, y]); last = y; });
+      var gap = Math.ceil(yrs.length / (W < 480 ? 5 : 8)) || 1; yrs.forEach(function (q, k) { if (k % gap === 0 && X(q[0]) < W - pr - 14) g += '<text x="' + X(q[0]).toFixed(1) + '" y="' + (H - 4) + '" text-anchor="middle" fill="var(--mu)" font-size="12">' + q[1] + '</text>'; });
+    }
+    if (o.shade) for (i = 0; i < n; i++) if (o.w[i] < o.shade) { st = i; while (i < n - 1 && o.w[i + 1] < o.shade) i++; g += '<rect x="' + X(st).toFixed(1) + '" y="' + pt + '" width="' + Math.max(1.5, X(Math.min(i + 1, n - 1)) - X(st)).toFixed(1) + '" height="' + (H - pt - pb) + '" fill="var(--sh)"/>'; }
+    (o.lv || []).forEach(function (l) { var y = Y(l[0]).toFixed(1); g += '<path d="M' + pl + ' ' + y + 'H' + (W - pr) + '" stroke="var(--mu)" stroke-dasharray="4 4" opacity=".7"/>'; if (o.axis && l[1]) g += '<text x="' + (pl + 2) + '" y="' + (y - 5) + '" fill="var(--mu)" font-size="12.5" font-weight="700" paint-order="stroke" stroke="var(--cd)" stroke-width="4">' + l[1] + '</text>'; });
+    (o.lines || []).forEach(function (l) { g += '<path d="' + path(l[0]) + '" fill="none" stroke="' + l[1] + '" stroke-width="' + (l[3] || 1.4) + '" stroke-linejoin="round"' + (l[2] ? ' stroke-dasharray="' + l[2] + '"' : '') + '/>'; if (l[4] && o.axis) g += '<text x="' + (W - pr + 6) + '" y="' + (Y(l[0][n - 1]) + 4).toFixed(1) + '" fill="' + l[1] + '" font-size="12" font-weight="700">' + l[4] + '</text>'; });
+    if (o.w) { st = 0; for (i = 1; i <= n; i++) if (i === n || o.w[i] !== o.w[st]) { g += '<path d="' + path(o.y, st, Math.min(i, n - 1)) + '" fill="none" stroke="' + col(o.w[st]) + '" stroke-width="' + o.sw + '" stroke-linejoin="round" stroke-linecap="round"/>'; st = i; } }
+    else g += '<path d="' + path(o.y) + '" fill="none" stroke="var(--s4)" stroke-width="' + o.sw + '" stroke-linejoin="round" stroke-linecap="round"/>';
+    var lx = [-99, -99]; if (o.marks) o.marks.forEach(function (m) { var x = X(m[0]), y = Y(o.y[m[0]]), dn = m[1] < .1, tg = o.tag && x - lx[m[1]] > 32; if (tg) lx[m[1]] = x; g += dn ? '<path d="M' + (x - 5) + ' ' + (y - 17) + 'h10l-5 8z" fill="var(--rd)"/>' + (tg ? tag(x, y - 20, 'SELL', 'var(--rd)') : '') : '<path d="M' + (x - 5) + ' ' + (y + 17) + 'h10l-5 -8z" fill="var(--s4)"/>' + (tg ? tag(x, y + 28, 'BUY', 'var(--s4)') : ''); });
+    if (o.ev) { var put = []; o.ev.forEach(function (v) { // 큰 하락의 이름. 겹치면 한 줄씩 비켜 놓는다
+      if (v[1] < o.d[0] || v[1] > o.d[n - 1]) return;
+      var k = near(v[1]), x = X(k), t = v[0] + (o.evdrop ? ' ' + String(v[2]).replace('-', '−') + '%' : ''), w = t.length * 11 / 2 + 4, bot = H - pb - 6;
+      var tx = Math.max(pl + w, Math.min(W - pr - w + 8, x)), y0 = o.evdrop ? Math.min(bot, Y(o.y[k]) + (o.marks ? 46 : 32)) : pt - 7, y = y0, st = o.evdrop ? 16 : -14, tr = 0;
+      function hit() { return put.some(function (p) { return Math.abs(p[0] - tx) < p[2] + w && Math.abs(p[1] - y) < 14; }); }
+      while (hit() && tr++ < 8) { y += st; if (y > bot) { st = -16; y = y0 - 16; } }
+      put.push([tx, y, w]);
+      if (o.evdrop) g += '<path d="M' + x.toFixed(1) + ' ' + (y - 12).toFixed(1) + 'V' + (Y(o.y[k]) + 5).toFixed(1) + (y - 20 > Y(o.y[k]) ? 'm-3 5l3 -5l3 5' : '') + '" fill="none" stroke="var(--mu)" stroke-width="1.2"/>';
+      g += '<text x="' + tx.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="middle" fill="var(--mu)" font-size="12" font-weight="700" paint-order="stroke" stroke="var(--cd)" stroke-width="3.5">' + t + '</text>'; }); }
+    var z = n - 1; while (z && (o.y[z] === null || o.y[z] === undefined)) z--;
+    g += '<circle cx="' + X(z).toFixed(1) + '" cy="' + Y(o.y[z]).toFixed(1) + '" r="' + (o.axis ? 5 : 3.4) + '" fill="' + (o.w ? col(o.w[z]) : 'var(--s4)') + '" stroke="var(--cd)" stroke-width="1.5"/>';
+    g += post;
+    if (o.axis) g += '<path class="cx" d="" stroke="var(--mu)"/>';
+    el.innerHTML = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true">' + g + '</svg>';
+    return { at: function (px) { return Math.max(0, Math.min(n - 1, Math.round((px - pl) / (W - pl - pr) * (n - 1)))); }, line: function (i) { el.querySelector('.cx').setAttribute('d', i === null ? '' : 'M' + X(i).toFixed(1) + ' ' + pt + 'V' + (H - pb)); } };
+  }
+  function tag(x, y, t, c) { return '<text x="' + Math.max(16, x) + '" y="' + y + '" text-anchor="middle" fill="' + c + '" font-size="11.5" font-weight="800" paint-order="stroke" stroke="var(--cd)" stroke-width="3">' + t + '</text>'; }
+  function ticks(lo, hi, log) {
+    if (log && hi / lo > 5) return [500, 1000, 2000, 5000, 10000, 20000, 50000].filter(function (v) { return v > lo && v < hi; });
+    var s = [.5, 1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000, 10000].filter(function (x) { return (hi - lo) / x <= 5; })[0], o = [];
+    for (var v = Math.ceil(lo / s) * s; v <= hi; v += s) o.push(Math.round(v * 100) / 100); return o;
+  }
+  // 우리 전략: 지수 한 줄에 SELL과 BUY. A는 채권 100일 때, B는 채권이 절반을 넘을 때가 SELL이고 그 기간에 분홍 바탕을 깐다
+  function signal(id, from, to, least) {
+    var d = D.wd.map(iso), a = 0, b = d.length, k, o; while (d[a] < from) a++; while (d[b - 1] >= to) b--;
+    o = { d: d.slice(a, b), y: D.wc.slice(a, b), log: 1, shade: id === 'temp' ? .1 : .5, marks: [] }; var cutw = o.shade; o.w = wAt(id, o.d);
+    for (k = 1; k < o.w.length; k++) if (o.w[k] < cutw && o.w[k - 1] >= cutw) {
+      var e = k; while (e < o.w.length && o.w[e] < cutw) e++;
+      if (e - k >= least) { o.marks.push([k, 0]); if (e < o.w.length) o.marks.push([e, 1]); }
+    }
+    return o;
+  }
+  function spec(id, N) { // 작은 칸과 큰 화면이 함께 쓰는 차트 재료
+    var d = D.d.slice(-N).map(iso), c = D.c.slice(-N), o = { d: d, w: wAt(id, d), lv: [], lines: [] };
+    if (id === 'ma200') { o.y = c; o.lines = [[D.ma.slice(-N), 'var(--al)', '', 1.5]]; o.key = [['var(--al)', '200일선']]; }
+    else if (id === 'supertrend') { var t = D.sd.slice(-N), l = D.st.slice(-N); o.y = c; o.lines = [[l.map(function (v, i) { return t[i] ? v : null; }), 'var(--gd)', '', 1.6], [l.map(function (v, i) { return t[i] ? null : v; }), 'var(--al)', '', 1.6]]; o.key = [['var(--gd)', '상승 선'], ['var(--al)', '하락 선']]; }
+    else if (id === 'fg25') { o.y = D.fg.slice(-N); o.range = [0, 100]; o.lv = [[75, '탐욕 75'], [25, '공포 25']]; o.ticks = [0, 25, 50, 75, 100]; }
+    else if (id === 'rsi') { o.y = D.rsi.slice(-N); o.range = [15, 90]; o.lv = [[70, '과열 70'], [30, '과매도 30']]; o.ticks = [30, 50, 70]; }
+    else if (id === 'vol') { o.y = D.vix.slice(-N); o.lv = [[20, 'VIX 20'], [30, 'VIX 30']]; }
+    else if (id === 'dd') { o.y = D.dd.slice(-N); o.lv = [[-10, '−10%']]; }
+    else if (id === 'aaii_md') { var m = N < 756 ? D.margin.slice(-20) : D.margin; o.d = m.map(function (x) { return x[0] + '-28'; }); o.y = m.map(function (x) { return x[1]; }); o.w = wAt(id, o.d); }
+    else if (id === 'pe') { var p = D.pe.filter(function (x) { return x[0] >= '2011'; }), st = p.filter(function (x, i) { return N >= 756 || i % 2 === 0 || i === p.length - 1; }); o.d = st.map(function (x) { return x[0] + '-28'; }); o.y = st.map(function (x) { return x[1]; }); o.w = wAt(id, o.d); o.log = 1; o.lines = (N < 756 ? [15, 30] : [15, 20, 25, 30]).map(function (k) { return [st.map(function (x) { return x[2] * k; }), k === 15 ? 'var(--gd)' : k === 30 ? 'var(--al)' : 'var(--mu)', N < 756 ? '' : '5 4', 1.3, k + '배']; }); }
+    return o;
+  }
+
+  function long(id) { // 크게 보기의 전체 기간 차트
+    var ds = D.wd.map(iso), o = { d: ds, rec: D.recession, ev: D.crash, lv: [], lines: [] }, cut = null;
+    if (id === 'ma200' || id === 'supertrend') { o.y = D.wc; o.log = 1; o.evdrop = 1; if (id === 'ma200') { o.lines = [[D.wm, 'var(--al)', '', 1.3]]; o.key = [['var(--al)', '200일선']]; } }
+    else if (id === 'dd') { o.y = D.wx; o.lv = [[-10, '']]; o.evdrop = 1; }
+    else if (id === 'pe') { o.d = D.pe.map(function (x) { return x[0] + '-28'; }); o.y = D.pe.map(function (x) { return Math.round(x[1] / x[2] * 10) / 10; }); cut = 50; }
+    else if (id === 'aaii_md') { o.d = D.yoy.map(function (x) { return x[0] + '-28'; }); o.y = D.yoy.map(function (x) { return x[1]; }); }
+    else if (id === 'fg25') { var k = 0; while (D.wf[k] === null) k++; o.d = ds.slice(k); o.y = D.wf.slice(k); }
+    else o.y = id === 'rsi' ? D.wr : D.wv;
+    if (id === 'rsi' || id === 'fg25') { var sk = id === 'rsi' ? 4 : 2, pick = function (x, i, a) { return (a.length - 1 - i) % sk === 0; }; o.d = o.d.filter(pick); o.y = o.y.filter(pick); }
+    o.w = wAt(id, o.d);
+    if (BAND[id]) {
+      var v = o.y.filter(function (x) { return x !== null && (!cut || x <= cut); }), avg = v.reduce(function (a, b) { return a + b; }, 0) / v.length;
+      var sd = Math.sqrt(v.reduce(function (a, b) { return a + (b - avg) * (b - avg); }, 0) / v.length), lo = Math.min.apply(0, v), hi = Math.max.apply(0, v);
+      o.band = { avg: avg, sd: sd, name: BAND[id], unit: id === 'pe' ? '배' : id === 'aaii_md' ? '%' : '', dp: id === 'pe' ? 1 : 0 };
+      o.real = o.y; o.range = id === 'fg25' ? [0, 100] : [Math.max(lo - sd * .3, id === 'vol' ? 5 : -1e9), Math.max(cut ? Math.min(cut, hi) : hi, avg + 2.6 * sd)];
+      if (cut) o.y = o.y.map(function (x) { return x === null ? null : Math.min(x, o.range[1]); });
+    }
+    return o;
+  }
+
+  // ---------- 첫 화면 ----------
+  function ratio(w) { return '<span class="rt"><b>' + wl(w) + '</b>' + bar(w) + '</span>'; }
+  function lamps() { var l = D.lamps; return [['추세', l.trend], ['방향', l.slope], ['신용', l.credit]]; }
+  function big(s) { return '<span class="bg"><span>연수익<b>' + pc(s.cagr) + '</b></span><span>낙폭<b class="n">' + pc(s.mdd, 0) + '</b></span></span>'; }
+  function aria(s) { return 'aria-label="' + s.name + ' 자세히 보기. 연수익 ' + pc(s.cagr) + ', 낙폭 ' + pc(s.mdd, 0) + ', 오늘 주식 ' + Math.round(s.w * 100) + ' 대 채권 ' + Math.round(100 - s.w * 100) + '"'; }
+  function seg() { return '<div class="ibh-seg" role="group" aria-label="지수 고르기">' + ['ndx', 'spx'].map(function (k) { return '<button type="button" data-ix="' + k + '" aria-pressed="' + (k === idx) + '">' + esc(IX[k]) + '</button>'; }).join('') + '</div>'; }
+  function grid() {
+    var a = S.temp, b = S.temp_b, late = (Date.now() - Date.parse(D.meta.latest_date + 'T21:00:00Z')) / 864e5 > 5;
+    box.className = 'ibd';
+    box.innerHTML = '<div class="ibd-top"><h1>미국증시 투자전략<span> ' + md(D.meta.latest_date) + ' 마감' + (late ? ' · 갱신이 늦어지고 있어요' : '') + '</span></h1>' + seg() + '</div>' +
+      '<div class="ibd-q"><div class="ibd-ab"><a class="c A" data-s="temp" href="/strategy/thermometer/" ' + aria(a) + '><span class="L"><span class="lb">우리 전략 A · 수익 ' + rank('temp', 'long') + '</span><h2>증시온도계</h2><span class="lp">' + lamps().map(function (x) { return '<span>' + x[0] + '<i' + (x[1] ? ' class="r"' : '') + '></i></span>'; }).join('') + '</span>' + big(a) + '</span><span class="R">' + ratio(a.w) + '<span class="v" data-v="temp"></span></span></a>' +
+      (b ? '<a class="c B" data-s="temp_b" href="/strategy/traffic-light/" ' + aria(b) + '><span class="lb">우리 전략 B · 수익 ' + rank('temp_b', 'long') + '</span><h2>' + b.name + '</h2><span class="ru">' + b.rule + '</span><span class="lp">' + ['추세', '수익', '신용', '과매도'].map(function (x, i) { return '<span>' + x + '<i' + (D.votes.on[i] ? '' : ' class="r"') + '></i></span>'; }).join('') + '</span>' + big(b) + ratio(b.w) + '</a>' : '') + '</div>' +
+      '<div class="ibd-g">' + Object.keys(TILE).map(function (id) { var s = S[id]; return '<a class="c t" data-s="' + id + '" href="/strategy/' + URL_[id] + '/" ' + aria(s) + '><h3>' + s.name + '</h3><span class="ru">' + TILE[id] + '</span><span class="v" data-v="' + id + '"></span><span class="nn"><div><u>연수익</u><b>' + pc(s.cagr) + '</b></div><div><u>낙폭</u><b class="n">' + pc(s.mdd, 0) + '</b></div></span>' + ratio(s.w) + '</a>'; }).join('') + '</div></div>' +
+      '<div class="ibd-k"><span>오늘 비율 = 주식(' + ETF[idx] + ') : 채권(SGOV)</span><span>순위는 1991년부터 ' + num(D.rank.temp.long[2]) + ' 전략 비교(2011년에 시작한 공포탐욕지수 제외)</span></div>';
+    paint();
+  }
+  function paint() {
+    var small = innerWidth < 760;
+    Array.prototype.forEach.call(box.querySelectorAll('[data-v]'), function (el) {
+      var id = el.getAttribute('data-v');
+      if (id === 'temp' || id === 'temp_b') { var g = signal(id, small ? '1997' : '1991', '2100', 12); g.sw = small ? 2.2 : 3; g.tag = !small; plot(el, g); }
+      else { var o = spec(id, small ? 250 : 378); o.sw = small ? 1.8 : 2.4; plot(el, o); }
+    });
+  }
+
+  // ---------- 크게 보기 ----------
+  function facts(s) {
+    var own = s.id === 'temp' || s.id === 'temp_b', f = s.flips.slice(1).slice(-2).reverse().map(function (x) { return dot(x[0]) + ' ' + wl(x[1]); }).join(', '), r = [];
+    r.push(['줄이는 속도', s.speed.indexOf('5거래일') > 0 ? '5거래일 이어질 때' : '조건이 바뀌면 바로']);
+    r.push(['최근 변경', f || '최근 3년 없음']);
+    r.push(['평균 주식 비중', s.stock_avg + '%']);
+    if (s.id === 'temp') r.push(['채권으로 옮긴 횟수', s.moves_done + '번 중 ' + s.moves_won + '번 더 싸게 되삼']);
+    if (s.from === '1991') r.push(['2011년 이후만', pc(s.late_cagr) + (own ? ', ' + num(D.rank[s.id].late[2]) + ' 전략 중 ' + rank(s.id, 'late') : '') ]);
+    if (own) r.push(['약점', s.id === 'temp' ? '2020년처럼 빠른 폭락은 못 피함' : idx === 'ndx' ? '2020년 −28%, 2025년 −23%는 겪음' : '2020년 −34%는 겪음']);
+    r.push(['그냥 보유했다면', pc(s.hold_cagr) + ' / ' + pc(s.hold_mdd, 0) + (own ? ' (2011년 이후 ' + pc(D.hold.late_cagr) + ')' : '')]);
+    return r.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('');
+  }
+  function lampPanel(s) {
+    if (s.id === 'temp_b') {
+      var v = D.votes, n = v.on.filter(Boolean).length, to = [0, .4, .7, 1, 1][n];
+      var q = [['중기 추세', '50일선이 200일선보다 ' + Math.abs(v.gap50).toFixed(1) + '% ' + (v.gap50 < 0 ? '아래' : '위')], ['1년 수익', '지수 ' + pc(v.r12) + ', 국채 ' + pc(v.t12)], ['신용', '회사채 금리차 3년 중 ' + v.credit + '점(75부터 나쁨)'], ['과매도', '60일 안 RSI 최저 ' + v.low60 + '(30 이하면 좋음)']];
+      return '<div class="ibd-l3 l4">' + q.map(function (x, i) { return '<div><b><i' + (v.on[i] ? '' : ' class="r"') + '></i>' + x[0] + ' ' + (v.on[i] ? '좋음' : '나쁨') + '</b>' + x[1] + '</div>'; }).join('') + '</div><p class="sum">좋은 신호 ' + n + '개' + (Math.abs(to - s.w) < .01 ? '라 오늘은 주식 ' + Math.round(s.w * 100) + ', 채권 ' + Math.round(100 - s.w * 100) + '이에요.' : '로 줄었지만 5거래일 이어지는지 보는 중이라 아직 주식 ' + Math.round(s.w * 100) + '이에요.') + '</p>';
+    }
+    if (s.id !== 'temp') return '';
+    var l = D.lamps, red = [l.trend, l.slope, l.credit].filter(Boolean).length;
+    var t = [['추세', l.trend, '200일선보다 ' + Math.abs(l.gap).toFixed(1) + '% ' + (l.gap < 0 ? '아래' : '위')], ['방향', l.slope, '200일선이 한 달 새 ' + sg(l.slope20, 1) + '%'], ['신용', l.credit, '회사채 금리차 ' + (l.baa === null ? '-' : l.baa.toFixed(2) + '%') + (l.baa20 === null ? '' : ', 한 달 새 ' + sg(l.baa20, 2))]];
+    return '<div class="ibd-l3">' + t.map(function (x) { return '<div><b><i' + (x[1] ? ' class="r"' : '') + '></i>' + x[0] + ' ' + (x[1] ? '빨간불' : '초록불') + '</b>' + x[2] + '</div>'; }).join('') + '</div><p class="sum">셋 다 빨간불이면 채권, 아니면 주식. ' + (s.w > .5 ? '지금은 빨간불 ' + red + '개라 주식이에요.' : red === 3 ? '지금은 셋 다 빨간불이라 채권이에요.' : '빨간불이 줄었지만 추세가 돌아오길 기다리는 중이라 아직 채권이에요.') + '</p>';
+  }
+  function detail() {
+    var id = page;
+    var s = S[id], own = id === 'temp' || id === 'temp_b', rule = id === 'temp' ? '추세가 꺾이고 회사채 시장까지 불안할 때만 채권으로 옮겨 큰 폭락을 피하는 전략' : s.rule;
+    var note = '신호 다음 거래일 종가에 거래, 비용 0.1%, 세금과 배당은 빼고 계산. 1999년 전 QQQ와 2020년 전 SGOV는 지수와 3개월 국채 금리로 대신 계산. ' + (NOTE[id] || '') + ' 과거 자료를 보고 고른 규칙이라 앞으로도 같은 결과가 나온다는 뜻은 아닙니다.';
+    box.className = 'ibd big';
+    box.innerHTML = '<div class="ibd-top"><a class="bk" href="/" data-back>← 전략 모두 보기</a>' + seg() + '</div><section class="ibd-e' + (own ? ' my' : '') + '" aria-label="' + s.name + '">' + (own ? '<span class="lb">우리 전략 ' + (id === 'temp' ? 'A' : 'B') + ' · ' + esc(IX[idx]) + ', 1991년 이후 ' + num(D.rank[id].long[2]) + ' 전략 중 수익 ' + rank(id, 'long') + '</span>' : '') +
+      '<div class="hd"><h1>' + s.name + '</h1><span class="pl"><b>' + wl(s.w) + '</b>' + bar(s.w) + '</span></div><p class="ru">' + rule + '</p>' + lampPanel(s) +
+      '<div class="two"><div><div class="cp"><span>' + esc(CAP[id].replace('{ix}', IX[idx])) + '</span>' + ('<span class="zm" role="group" aria-label="기간 고르기">' + zooms(id).map(function (z) { return '<button type="button" data-z="' + z[0] + '" aria-pressed="' + (z[0] === zoom) + '">' + z[1] + '</button>'; }).join('') + '</span>') + '</div><div class="rd"></div><div class="ibd-ch"></div><div class="lg"></div><p class="bn"></p></div>' +
+      '<div>' + big(s) + '<dl>' + s.levels.map(function (l) { return '<div class="lv' + (Math.abs(l.w - s.w) < .01 ? ' on' : '') + '"><dt><b>' + wl(l.w) + '</b>' + bar(l.w) + '</dt><dd>' + l.when + '</dd></div>'; }).join('') + facts(s) + '</dl><details><summary>계산 기준</summary><p>' + note + '</p></details>' + (GO[id] ? '<a class="go" href="' + GO[id][0] + '">' + GO[id][1] + '</a>' : '') + '</div></div></section>' + simHtml(id) + '<nav class="ibd-o" aria-label="다른 전략"><b>다른 전략</b>' + D.strategies.filter(function (x) { return x.id !== id; }).map(function (x) { return '<a href="/strategy/' + URL_[x.id] + '/">' + x.name + '<span>' + wl(x.w) + '</span></a>'; }).join('') + '</nav>';
+    bigChart(id); simLoad();
+  }
+  function zooms(id) { return id === 'temp' || id === 'temp_b' ? [['all', '전체'], ['00', '2000~03'], ['08', '2007~09'], ['new', '최근 7년']] : [['all', '전체'], ['3y', id === 'pe' ? 'PER 밴드' : id === 'aaii_md' ? '잔고' : '최근 3년']]; }
+  function bigChart(id) {
+    var s = S[id], own = id === 'temp' || id === 'temp_b', o, el = box.querySelector('.ibd-ch'), rd = box.querySelector('.rd'), k;
+    if (own) {
+      var R = { all: ['1991', '2100'], '00': ['2000', '2004'], '08': ['2007', '2010'], 'new': [String(new Date().getFullYear() - 7), '2100'] }[zoom];
+      o = signal(id, R[0], R[1], zoom === 'all' ? 12 : 0); o.tag = zoom === 'all' ? innerWidth > 759 : zoom === '08' || innerWidth > 759;
+      if (zoom !== 'all') { k = D.wd.map(iso).indexOf(o.d[0]); o.lines = [[D.wm.slice(k, k + o.d.length), 'var(--al)', '5 4', 1.4]]; o.key = [['var(--al)', '200일선']]; }
+      o.rec = D.recession; o.ev = D.crash; o.evdrop = 1;
+    } else o = zoom === 'all' ? long(id) : spec(id, 756);
+    o.axis = 1; o.sw = zoom === 'all' ? (o.y.length > 700 && !own && o.band ? 1.4 : 2) : 2.6;
+    var P = plot(el, o); if (!P) return;
+    box.querySelector('.lg').innerHTML = s.levels.map(function (l) { return '<span><i style="background:' + col(l.w) + '"></i>' + (id === 'temp' ? (l.w > .5 ? '주식 100' : '채권 100') : wl(l.w)) + '</span>'; }).join('') + (o.key || []).map(function (x) { return '<span><i style="background:' + x[0] + ';height:2px"></i>' + x[1] + '</span>'; }).join('') + (o.marks ? '<span><b style="color:var(--rd)">▼</b> SELL ' + (id === 'temp' ? '채권으로' : '채권이 절반 넘음') + '</span><span><b style="color:var(--s4)">▲</b> BUY ' + (id === 'temp' ? '주식으로' : '주식이 절반 넘음') + '</span>' : '') + (o.rec ? '<span><i style="background:var(--rc2);height:10px;vertical-align:-1px"></i>미국 침체</span>' : '');
+    var bn = box.querySelector('.bn'), last = (o.real || o.y)[o.y.length - 1];
+    if (o.band) { var z = (last - o.band.avg) / o.band.sd, nm = o.band.name[z > 2 ? 0 : z > 1 ? 1 : z >= -1 ? 2 : z >= -2 ? 3 : 4]; bn.innerHTML = '<b>지금 ' + nm + '</b> 평균보다 ' + sg(z, 1) + 'σ. 평균과 표준편차(σ)는 ' + o.d[0].slice(0, 4) + '년부터 지금까지로 계산' + (id === 'pe' ? '하고, 이익이 급감해 50배를 넘은 때는 뺐어요.' : '했어요.'); } else bn.textContent = '';
+    function show(i) { var v = (o.real || o.y)[i]; rd.innerHTML = '<b>' + (o.d[i].slice(8) === '28' && (id === 'pe' || id === 'aaii_md') ? o.d[i].slice(0, 7) : o.d[i]).replace(/-/g, '.') + '</b> ' + (v === null || v === undefined ? '-' : Math.abs(v) >= 1000 ? Math.round(v).toLocaleString('ko-KR') : String(v).replace('-', '−') + (id === 'dd' || id === 'aaii_md' && o.band ? '%' : id === 'pe' && o.band ? '배' : '')) + ' · 주식:채권 <b>' + wl(o.w[i]) + '</b>'; }
+    show(o.y.length - 1);
+    el.onpointermove = el.onpointerdown = function (e) { var i = P.at(e.clientX - el.getBoundingClientRect().left); show(i); P.line(i); };
+    el.onpointerleave = function () { show(o.y.length - 1); P.line(null); };
+  }
+
+  // ---------- 이 전략대로 넣었다면 ----------
+  function won(m) { m = Math.round(m); if (m < 10000) return m.toLocaleString('ko-KR') + '만원'; var e = Math.floor(m / 10000), r = m % 10000; return e.toLocaleString('ko-KR') + '억' + (r && e < 100 ? ' ' + r.toLocaleString('ko-KR') + '만' : '') + '원'; }
+  function simHtml(id) {
+    var y1 = Number(D.meta.latest_date.slice(0, 4)), y0 = S[id].from === '2011' ? 2011 : 1991, o = '', def = y1 - 10;
+    for (var y = y1; y >= y0; y--) o += '<option value="' + y + '"' + (y === def ? ' selected' : '') + '>' + y + '년 초</option>';
+    var pre = [[2000, '닷컴 버블 직전'], [2008, '금융위기 직전'], [2020, '코로나 직전']].filter(function (p) { return p[0] >= y0; });
+    return '<section class="ibd-e ibd-sim" aria-label="계산기"><h2>이 전략대로 내 돈을 넣었다면</h2><div class="in">' +
+      '<label>처음 넣는 돈<span><input id="ibS0" type="number" inputmode="numeric" min="0" max="1000000" step="100" value="1000">만원</span></label>' +
+      '<label>매달 넣는 돈<span><input id="ibS1" type="number" inputmode="numeric" min="0" max="100000" step="10" value="50">만원</span></label>' +
+      '<label>언제부터<span><select id="ibS2">' + o + '</select></span></label></div>' +
+      '<div class="pre">' + pre.map(function (p) { return '<button type="button" data-y="' + p[0] + '">' + p[1] + '</button>'; }).join('') + '</div>' +
+      '<div class="out" aria-live="polite"></div><div class="ibd-ch sc"></div><div class="lg"><span><i style="background:var(--s4)"></i>내 돈</span><span><i style="background:var(--mu);height:2px"></i>넣은 돈</span></div>' +
+      '<p class="bn">과거 계산이며 앞으로의 수익이 아니에요. ' + esc(IX[idx]) + ' 지수와 3개월 국채 금리로 계산했고 거래 비용 0.1%는 넣고 세금, 환율, 배당은 뺐어요. 출처: Yahoo Finance, FRED, ' + md(D.meta.latest_date) + '</p>' +
+      '<div class="rl"><a href="/capital-gains-tax/">양도세 계산기</a><a href="' + CALC[id][0] + '">' + CALC[id][1] + '</a></div></section>';
+  }
+  function run(a, i0, first, add) { // 월말마다 넣고, 낙폭은 넣은 돈의 영향을 뺀 하루 단위 전략 낙폭
+    var v = first, y = [v], top = a.e[i0], low = 0;
+    for (var i = i0 + 1; i < a.e.length; i++) {
+      v = v * a.e[i] / a.e[i - 1] + (i < a.e.length - 1 ? add : 0); y.push(v);
+      low = Math.min(low, a.e[i] * a.l[i] / 1000 / top - 1, a.x[i] / 1000); top = Math.max(top, a.e[i] * a.h[i] / 1000);
+    }
+    return { y: y, mdd: low * 100 };
+  }
+  function sim() {
+    var X = M[idx], out = box.querySelector('.ibd-sim .out'); if (!out) return;
+    if (!X || !X[page]) { out.textContent = X === null ? '지금은 계산 자료를 불러오지 못했어요.' : ''; return; }
+    function n(id, max) { var v = Number(document.getElementById(id).value); return v > 0 ? Math.min(v, max) : 0; }
+    var a = X[page], first = n('ibS0', 1e6), add = n('ibS1', 1e5), yr = Number(document.getElementById('ibS2').value), i0 = Math.max(0, a.m.indexOf(yr - 1 + '-12'));
+    var r = run(a, i0, first, add), h = run(X.hold, X.hold.m.indexOf(a.m[i0]), first, add), paid = r.y.map(function (_, i) { return first + add * Math.min(i, r.y.length - 2); }), last = r.y[r.y.length - 1], sum = paid[paid.length - 1];
+    if (!sum) { out.innerHTML = '<p>넣을 돈을 적어 주세요.</p>'; box.querySelector('.sc').innerHTML = ''; return; }
+    out.innerHTML = '<div class="m"><u>지금 금액</u><b>' + won(last) + '</b></div><div><u>넣은 돈</u><b>' + won(sum) + '</b></div><div><u>불어난 배수</u><b>' + (last / sum).toFixed(1) + '배</b></div><div><u>가장 크게 빠진 때</u><b class="n">' + pc(r.mdd, 0) + '</b></div><p>그냥 보유했다면 ' + won(h.y[h.y.length - 1]) + ', 가장 크게 빠진 때 ' + pc(h.mdd, 0) + '</p>';
+    var hi = Math.max.apply(0, r.y.concat(paid)), raw = hi / 4, p10 = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10)), st = [1, 2, 5, 10].filter(function (k) { return k * p10 >= raw; })[0] * p10, tk = [];
+    for (var t = 0; t <= hi; t += st) tk.push(t);
+    plot(box.querySelector('.sc'), { d: a.m.slice(i0).map(function (m) { return m + '-28'; }), y: r.y, lines: [[paid, 'var(--mu)', '5 4', 1.6]], range: [0, hi * 1.03], ticks: tk, fmt: function (v) { return v >= 10000 ? String(Math.round(v / 1000) / 10) + '억' : v ? v.toLocaleString('ko-KR') + '만' : '0'; }, axis: 1, sw: 2.4 });
+  }
+  function simLoad() {
+    var k = idx; if (M[k] !== undefined) return sim();
+    get('/data/strategies_sim_' + k + '.json').then(function (j) { return j && j.hold ? j : get('/assets/ib_strategies_sim_' + k + '.json?v=1'); }).then(function (j) { M[k] = j && j.hold ? j : null; if (k === idx) sim(); });
+  }
+  box.addEventListener('input', function (e) { if (e.target.closest('.ibd-sim')) sim(); });
+  box.addEventListener('change', function (e) { if (e.target.closest('.ibd-sim')) track('dash_sim', { id: page }); });
+
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('button,a'); if (!b) return;
+    if (b.hasAttribute('data-ix')) {
+      idx = b.getAttribute('data-ix');
+      try { var h = JSON.parse(localStorage.getItem('ib_home_v3') || '{}'); h.idx = idx; localStorage.setItem('ib_home_v3', JSON.stringify(h)); } catch (x) {}
+      load(); window.dispatchEvent(new CustomEvent('ib-index', { detail: idx }));
+    }
+    else if (b.hasAttribute('data-s')) { track('dash_open', { id: b.getAttribute('data-s') }); try { sessionStorage.setItem('ib_dash_y', String(scrollY)); } catch (x) {} }
+    else if (b.hasAttribute('data-back')) { if (document.referrer === location.origin + '/' && history.length > 1) { e.preventDefault(); history.back(); } }
+    else if (b.hasAttribute('data-y')) { document.getElementById('ibS2').value = b.getAttribute('data-y'); sim(); track('dash_sim', { id: page }); }
+    else if (b.hasAttribute('data-z')) { zoom = b.getAttribute('data-z'); Array.prototype.forEach.call(box.querySelectorAll('[data-z]'), function (x) { x.setAttribute('aria-pressed', String(x === b)); }); bigChart(page); }
+  });
+  function restore() { // 전략 쪽에서 돌아오면 보던 자리로
+    try { var y = sessionStorage.getItem('ib_dash_y'); sessionStorage.removeItem('ib_dash_y'); if (y !== null && (((performance.getEntriesByType('navigation')[0] || {}).type === 'back_forward') || /\/strategy\//.test(document.referrer))) scrollTo(0, Number(y)); } catch (e) {}
+  }
+  var rz; function redraw() { if (!D || !box.clientWidth) return; if (page) { bigChart(page); sim(); } else paint(); }
+  window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(redraw, 150); });
+  if (window.ResizeObserver) { var w0 = 0; new ResizeObserver(function () { var w = box.clientWidth; if (w && w !== w0) { w0 = w; redraw(); } }).observe(box); }
+
+  function get(u) { return fetch(u, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
+  function good(j) { return j && j.strategies && j.strategies.length >= 10 ? j : null; }
+  function load() {
+    var k = idx, p = J[k] ? Promise.resolve(J[k]) : get('/data/strategies_' + k + '.json').then(function (j) { return good(j) || get('/assets/ib_strategies_' + k + '.json?v=1'); });
+    p.then(function (j) {
+      if (k !== idx) return;
+      if (!good(j)) { box.innerHTML = '<div class="ibh-c">지금은 전략 값을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</div>'; return; }
+      J[k] = D = j; S = {}; j.strategies.forEach(function (s) { S[s.id] = s; });
+      if (page) detail(); else grid();
+      if (!seen) { seen = true; if (!page) restore(); track('dash_view', {}); }
+    });
+  }
+  load();
+})();
