@@ -125,3 +125,9 @@ html.light .ibd{--cd:#fff;--hi:#fffdf6;--s4:#1a2230;--s3:#66738a;--s2:#94a0b3;--
 .ibd-q .t :is(h3){opacity:.88}
 html.light .ibd-q :is(.A,.B){--pos:#dc1f14;--ng:#0f5be0;--s4:#0b1220}
 html.light .ibd-q .t{--pos:#a65750;--ng:#4f6f9d;--s4:#5d697c;--s3:#8691a3;--s2:#a3adbc;--s0:#c5ccd6;--ac:#d0b87f;--bond:#b3bdca;--ma:#6a9d96;--bk:#475264}
+
+/* 상세: 위 지수, 아래 지표. 화면 한 장에 둘 다 들어오게 */
+.ibd-ch.ph{border-radius:12px;background:var(--p2);opacity:.55}
+.ibd.two .ibd-ch:not(.sc){height:250px}.ibd.two .ibd-ch.c2{height:180px;margin-top:4px}.ibd-ch[hidden]{display:none}
+@media(min-width:760px){.ibd-ch:not(.sc){height:clamp(360px,calc(100vh - 388px),720px)}.ibd.two .ibd-ch:not(.sc){height:clamp(230px,calc((100vh - 392px)*.6),440px)}.ibd.two .ibd-ch.c2{height:clamp(160px,calc((100vh - 392px)*.4),290px)}
+ .ibd-e{padding-top:14px}.ibd-e .hd{margin-bottom:6px}}
