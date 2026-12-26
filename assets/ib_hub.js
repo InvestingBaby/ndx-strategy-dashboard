@@ -7,16 +7,16 @@
   if (location.pathname.replace(/index\.html$/, '') !== '/') return;
   var H = {
     'tab-macro': { t: '투자정보', s: '지금 시장이 어디쯤인지 봅니다', big: [
-      ['오늘의 공포탐욕지수', '시장 심리와 과거 결과', '/fear-greed/', '', 'M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z|M12 12l4-4|M5.6 18.4A9 9 0 1 1 18.4 18.4'],
-      ['지금 비싼가', 'PER·CAPE로 본 위치', '/valuation-band/', '', 'M4 20V10|M10 20V4|M16 20v-8|M22 20H2'],
+      ['오늘의 공포탐욕지수', '시장 심리와 과거 결과', '/fear-greed/'],
+      ['지금 비싼가', 'PER·CAPE로 본 위치', '/valuation-band/'],
       ['기술적분석 차트', '이동평균선·RSI·MACD', '/?tab=tab-chart', 'tab-chart', 'M3 17l6-6 4 4 8-8|M15 7h6v6']],
       g: [['', [
         ['나스닥 200일선', '추세와 거리', '/nasdaq-200ma/'], ['하락 폭과 회복 기간', '10%·20%·30% 빠진 뒤', '/nasdaq-backtest/'], ['신호 성적표', '틀린 기록까지', '/signal-record/'],
         ['투자 대가 13F', '버핏·달리오 보유 종목', '/guru-portfolio/'], ['미국 경제 일정', 'FOMC·물가·고용', '/?tab=tab-events', 'tab-events'], ['경제 캘린더', '배당락·13F 포함', '/econ-calendar/'],
         ['서학개미 온도', '하루 변화 세 줄', '/seohak-temp/'], ['지표 설명', '처음이라면 여기부터', '/indicator-guide/']]]], more: '지표 자세히' },
     'tab-strategy': { t: '투자시뮬레이터', s: '투자하기 전에 숫자로 먼저 해 봅니다', big: [
-      ['내 주식 5년 뒤', '오를 확률과 잃을 확률', '/monte-carlo-stock/', '', 'M3 20c4 0 5-14 9-14s5 14 9 14|M12 6v14'],
-      ['폭락 때 물타기 vs 적립식', '어느 쪽이 나았나', '/dip-buying-backtest/', '', 'M3 7l6 6 4-4 8 8|M21 11v6h-6'],
+      ['내 주식 5년 뒤', '오를 확률과 잃을 확률', '/monte-carlo-stock/'],
+      ['폭락 때 물타기 vs 적립식', '어느 쪽이 나았나', '/dip-buying-backtest/'],
       ['지금 샀다면', '과거 같은 때의 결과', '/?tab=tab-bt', 'tab-bt', 'M12 7v5l3 2|M3.5 9a9 9 0 1 1-.5 4|M3 4v5h5']],
       g: [['전략 시험', [
         ['주식·채권 비중 조절', '리밸런싱 효과', '/rebalancing-backtest/'], ['이동평균선 대피', '50일·200일선', '/momentum-ma-backtest/'], ['하락장 버티기', '2008·2020·2022년', '/crash-test/'], ['한 종목 적정 비중', '얼마까지 살까', '/kelly-position-size/'],
@@ -25,9 +25,9 @@
         ['ETF 보수 비교', 'QQQ·QQQM·국내 ETF', '/etf-compare/'], ['한·미 ETF 비교', '최대 4종', '/?tab=tab-etf', 'tab-etf'], ['ETF 겹침 확인', '같은 종목이 얼마나', '/etf-overlap/'], ['포트폴리오 비교', '미국 ETF 조합', '/portfolio-backtest/'],
         ['포트폴리오 만들기', '나이·성향별 비중', '/portfolio-builder/'], ['비중 맞추기', '사고팔 금액 계산', '/?tab=tab-pf', 'tab-pf']]]], more: '바로 해 보기' },
     'tab-hub-us': { t: '미국주식·배당', s: '세금, 배당, 적정 주가를 계산합니다', big: [
-      ['양도세', '250만 원 공제 뒤 22%', '/capital-gains-tax/', '', 'M5 3v18l3-2 2 2 2-2 2 2 2-2 3 2V3Z|M9 8h6|M9 12h6'],
-      ['월배당', '세금 뺀 매달 배당금', '/dividend-calc/', '', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z|M8 9l2 6 2-5 2 5 2-6'],
-      ['물타기 평단', '더 사면 평단이 얼마', '/stock-averaging/', '', 'M4 6h16|M4 12h10|M4 18h6|M18 10v9|M15 16l3 3 3-3']],
+      ['양도세', '250만 원 공제 뒤 22%', '/capital-gains-tax/'],
+      ['월배당', '세금 뺀 매달 배당금', '/dividend-calc/'],
+      ['물타기 평단', '더 사면 평단이 얼마', '/stock-averaging/']],
       g: [['세금·환율', [
         ['연말 매도 마감일', '올해 공제 쓰는 마지막 날', '/overseas-stock-tax-year-end-sell-date/'], ['양도세 vs ISA', '직접 투자와 세후 비교', '/sim-us-tax-isa/'], ['환율 반영 수익', '환차익과 수수료', '/us-stock-fx-return/'], ['빠른 양도세', '환율까지 한 번에', '/?tab=tab-tax', 'tab-tax']]],
         ['배당', [
@@ -35,9 +35,9 @@
         ['주가', [
         ['적정 주가', '현금흐름으로 계산', '/dcf-fair-value/'], ['내년 목표 주가', '이익 전망 × PER', '/wallst-target-price/'], ['S&P 500 vs 코스피', '10년 세후 비교', '/sp500-vs-kospi/'], ['2027 AI 반도체', '금리·실적별 결과', '/ai-semi-2027/'], ['레버리지 ETF', '횡보장에서 녹는 돈', '/leverage-decay/'], ['TQQQ 횡보장', '1년 보유 결과', '/tqqq-sideways-decay/'], ['종목·ETF별 계산', 'QQQ·NVDA·TSLA 등', '/ticker/qqq/']]]] },
     'tab-hub-tax': { t: '월급·세금', s: '실수령액, 환급액, 절세 계좌를 계산합니다', big: [
-      ['연봉 실수령액', '매달 통장에 들어오는 돈', '/salary-net-2026/', '', 'M3 7h18v13H3Z|M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2|M3 12h18'],
-      ['연말정산 환급액', '돌려받을까, 더 낼까', '/year-end-tax-2026/', '', 'M9 14l-4-4 4-4|M5 10h9a5 5 0 0 1 0 10h-3'],
-      ['ISA·연금저축 절세', '어디에 먼저 넣을까', '/isa-pension/', '', 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6Z|M9 12l2 2 4-4']],
+      ['연봉 실수령액', '매달 통장에 들어오는 돈', '/salary-net-2026/'],
+      ['연말정산 환급액', '돌려받을까, 더 낼까', '/year-end-tax-2026/'],
+      ['ISA·연금저축 절세', '어디에 먼저 넣을까', '/isa-pension/']],
       g: [['월급·퇴직', [
         ['퇴직금·IRP', '일시금과 연금 세금', '/severance-irp/'], ['이직 연봉', '세후로 얼마 오르나', '/job-switch-offer/'], ['실업급여', '금액과 기간', '/unemployment-benefit/'], ['육아휴직 급여', '6+6 부모육아', '/parental-leave/'], ['연차수당', '남은 연차를 돈으로', '/annual-leave-pay/'], ['주휴수당', '시급을 월급으로', '/weekly-holiday-pay/']]],
         ['세금', [
@@ -45,9 +45,9 @@
         ['연금·은퇴', [
         ['생산적금융 ISA', '2027년 새 ISA', '/productive-isa/'], ['절세 계좌 순서', 'ISA·연금·IRP', '/tax-account-order/'], ['국민연금 수령 나이', '일찍·늦게 손익', '/national-pension-bep/'], ['건보료 2,000만 원', '피부양자 탈락 기준', '/pension-nhis-cliff/'], ['DB형 vs DC형', '퇴직연금 비교', '/dc-vs-db-pension/'], ['은퇴 자산 인출', '4%씩 쓰면 언제까지', '/retirement-drawdown/'], ['파이어 계산', '은퇴 가능한 해', '/sim-fire-retirement/'], ['ISA·환율 한 번에', '통합 도구', '/?tab=tab-worker', 'tab-worker']]]] },
     'tab-hub-loan': { t: '대출·부동산', s: '대출 한도와 이자, 집 비용을 계산합니다', big: [
-      ['스트레스 DSR 한도', '최대 얼마까지 빌리나', '/stress-dsr-calc/', '', 'M4 21V9l8-6 8 6v12Z|M9 21v-7h6v7'],
-      ['주담대 상환 방식', '이자 차이 비교', '/mortgage-compare/', '', 'M4 20V8|M10 20v-8|M16 20v-4|M4 8l12 8'],
-      ['전세 vs 월세', '실제로 싼 쪽', '/jeonse-vs-wolse/', '', 'M7 4L3 8l4 4|M3 8h14|M17 12l4 4-4 4|M21 16H7']],
+      ['스트레스 DSR 한도', '최대 얼마까지 빌리나', '/stress-dsr-calc/'],
+      ['주담대 상환 방식', '이자 차이 비교', '/mortgage-compare/'],
+      ['전세 vs 월세', '실제로 싼 쪽', '/jeonse-vs-wolse/']],
       g: [['', [
         ['연봉별 주담대 한도', '5천만~1억 원', '/stress-dsr-income-limit/'], ['내집마련', '살 수 있는 집값', '/sim-home-buy/'], ['전세 vs 월세+S&P500', '10년 뒤 자산', '/jeonse-vs-sp500/'], ['대출 이자', '세 가지 상환 방식', '/loan-interest/']]]] },
     'tab-hub-game': { t: '투자 게임', s: '설치 없이 바로 합니다', big: [
@@ -57,27 +57,30 @@
       g: [['', [
         ['오늘의 예측 투표', '맞힌 비율 기록', '/daily-predict/'], ['투자 멘탈 진단', '60초', '/mental-test/'], ['화장실 개미 생존기', '짧은 미니게임', '/ant-survival/']]]] },
     'tab-hub-budget': { t: '가계·전체', s: '모든 도구를 찾습니다', find: 1, big: [
-      ['목표 자산 계획', '1억·5억·10억까지 몇 년', '/goal-asset-roadmap/', '', 'M5 21V4|M5 4h13l-3 4 3 4H5'],
-      ['내 순자산 위치', '또래와 비교', '/net-worth-rank/', '', 'M4 20v-6h4v6|M10 20V8h4v12|M16 20V4h4v16'],
-      ['예금·적금 이자', '세금 뺀 실제 이자', '/deposit-interest/', '', 'M3 10l9-6 9 6|M5 10v8|M10 10v8|M14 10v8|M19 10v8|M3 21h18']],
+      ['목표 자산 계획', '1억·5억·10억까지 몇 년', '/goal-asset-roadmap/'],
+      ['내 순자산 위치', '또래와 비교', '/net-worth-rank/'],
+      ['예금·적금 이자', '세금 뺀 실제 이자', '/deposit-interest/']],
       g: [['', [['전체 계산기 목록', '분류와 검색', '/calculators/']]]], more: '사이트 안내' }
   };
+  // 도구마다 붙는 그림(예전 카드에 쓰던 것). 탭 색은 ib_board.css의 [data-h]
+  var E = {'/fear-greed/': '🌡️', '/valuation-band/': '📊', 'tab-chart': '📈', '/nasdaq-200ma/': '🎯', '/nasdaq-backtest/': '🕰️', '/signal-record/': '📝', '/guru-portfolio/': '🏛️', 'tab-events': '🗓️', '/econ-calendar/': '📅', '/seohak-temp/': '🐜', '/indicator-guide/': '📖', '/monte-carlo-stock/': '🎲', '/dip-buying-backtest/': '📉', 'tab-bt': '🚀', '/rebalancing-backtest/': '⚖️', '/momentum-ma-backtest/': '🛡️', '/crash-test/': '🌪️', '/kelly-position-size/': '📐', '/lump-vs-dca/': '🪙', '/if-bought-stock/': '💹', '/what-if-timemachine/': '⏰', '/etf-compare/': '🔍', 'tab-etf': '🌏', '/etf-overlap/': '🔗', '/portfolio-backtest/': '📚', '/portfolio-builder/': '🧩', 'tab-pf': '🥧', '/capital-gains-tax/': '🧾', '/dividend-calc/': '💰', '/stock-averaging/': '📉', '/overseas-stock-tax-year-end-sell-date/': '📅', '/sim-us-tax-isa/': '🏛️', '/us-stock-fx-return/': '💱', 'tab-tax': '⏱️', '/monthly-dividend-6etf/': '💸', '/schd-1eok-monthly-dividend/': '🏆', '/drip-compound/': '🌱', '/dividend-calendar/': '🗓️', '/covered-call-sim/': '🔄', 'tab-div': '💵', '/dcf-fair-value/': '💎', '/wallst-target-price/': '🎯', '/sp500-vs-kospi/': '🇺🇸', '/ai-semi-2027/': '🤖', '/leverage-decay/': '⚡', '/tqqq-sideways-decay/': '🎢', '/ticker/qqq/': '🔍', '/salary-net-2026/': '💵', '/year-end-tax-2026/': '📋', '/isa-pension/': '🏛️', '/severance-irp/': '🏦', '/job-switch-offer/': '🚀', '/unemployment-benefit/': '🛡️', '/parental-leave/': '👶', '/annual-leave-pay/': '🌴', '/weekly-holiday-pay/': '🕒', '/financial-income-tax/': '⚖️', '/freelancer-tax/': '💼', '/side-hustle-tax/': '📊', '/gift-tax-planner/': '🎁', '/child-gift-compound/': '🎓', '/vat-calc/': '🧾', '/productive-isa/': '🏛️', '/tax-account-order/': '🧭', '/national-pension-bep/': '⏳', '/pension-nhis-cliff/': '⚠️', '/dc-vs-db-pension/': '🔄', '/retirement-drawdown/': '🏖️', '/sim-fire-retirement/': '🔥', 'tab-worker': '🧰', '/stress-dsr-calc/': '🏦', '/mortgage-compare/': '🏠', '/jeonse-vs-wolse/': '🔑', '/stress-dsr-income-limit/': '💳', '/sim-home-buy/': '🏡', '/jeonse-vs-sp500/': '📈', '/loan-interest/': '🧮', '/wall-st-chess/': '♟️', '/wall-st-dungeon/': '⚔️', '/nasdaq-game/': '🎮', '/daily-predict/': '🗳️', '/mental-test/': '🧠', '/ant-survival/': '🐜', '/goal-asset-roadmap/': '🗺️', '/net-worth-rank/': '🏅', '/deposit-interest/': '🐷', '/calculators/': '🧭'};
+  function pic(m) { return E[m[3]] || E[m[2]] || '🧮'; }
   function esc(s) { return s.replace(/&(?!\w+;)/g, '&amp;'); }
   function a(m, c, x) { return '<a class="' + c + '" href="' + m[2] + '"' + (m[3] ? ' data-tab="' + m[3] + '"' : '') + ' data-q="' + esc(m[0] + ' ' + m[1]).toLowerCase() + '">' + (x || '') + '<span><b>' + esc(m[0]) + '</b><small>' + esc(m[1]) + '</small></span></a>'; }
-  function grid(l) { return '<div class="ibk-g">' + l.map(function (m) { return a(m, 'ibk-c'); }).join('') + '</div>'; }
-  function ico(m) { return m[5] ? '<img src="' + m[5] + '" alt="" loading="lazy" decoding="async">' : '<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + m[4].split('|').map(function (d) { return '<path d="' + d + '"/>'; }).join('') + '</svg></i>'; }
+  function grid(l) { return '<div class="ibk-g">' + l.map(function (m) { return a(m, 'ibk-c', '<i aria-hidden="true">' + pic(m) + '</i>'); }).join('') + '</div>'; }
+  function ico(m) { return m[5] ? '<img src="' + m[5] + '" alt="" loading="lazy" decoding="async">' : '<i aria-hidden="true">' + pic(m) + '</i>'; }
   function build(id, k) {
     var pane = document.getElementById(id), h = H[k || id]; if (!pane || pane.querySelector('.ibk')) return;
-    var o = '<header><h2>' + h.t + '</h2><p>' + h.s + '</p></header>' +
+    var o = '<header><em aria-hidden="true"></em><h2>' + h.t + '</h2><p>' + h.s + '</p></header>' +
       (h.find ? '<input class="ibk-f" type="search" placeholder="도구 이름으로 찾기" aria-label="도구 이름으로 찾기">' : '') +
       '<div class="ibk-b">' + h.big.map(function (m) { return a(m, 'ibk-x' + (m[5] ? ' im' : ''), ico(m)); }).join('') + '</div>' +
       h.g.map(function (g) { return '<section>' + (g[0] ? '<h3>' + g[0] + '</h3>' : '') + grid(g[1]) + '</section>'; }).join('');
     if (h.find) Object.keys(H).forEach(function (t) {
       if (t === id) return; var l = H[t].big.slice(); H[t].g.forEach(function (g) { l = l.concat(g[1]); });
-      o += '<section><h3>' + H[t].t + '</h3>' + grid(l) + '</section>';
+      o += '<section data-h="' + t + '"><h3>' + H[t].t + '</h3>' + grid(l) + '</section>';
     });
     if (h.more) o += '<h3 class="ibk-m">' + h.more + '</h3>';
-    var d = document.createElement('div'); d.className = 'ibk'; d.innerHTML = o;
+    var d = document.createElement('div'); d.className = 'ibk'; d.setAttribute('data-h', k || id); d.innerHTML = o;
     pane.insertBefore(d, pane.firstChild); pane.classList.add('ibk-on');
     d.addEventListener('click', function (e) {
       var l = e.target.closest('a[data-tab]'); if (!l || e.metaKey || e.ctrlKey || !window.switchTab) return;

@@ -74,3 +74,20 @@ html.light body #tab-strategy :is(.ib-ret-card h3,.ib-strat-sec-lbl>span:first-c
 html.light body section.tab-pane:is(#tab-macro,#tab-strategy) :is(h2,h3,.sec-title){color:#0f172a!important}
 html.light body section.tab-pane#tab-strategy .ib-w1-card h2.ib-w1-title{color:#f8fafc!important}
 html.light body #tab-strategy>.g2>.sec-card{background:#fff!important;border:1px solid #dbe3ee!important}html.light body #tab-strategy>.g2>.sec-card :is(label,.sec-sub){color:#526074!important}
+
+/* 탭마다 다른 은은한 색(예전 색 그대로) */
+[data-h="tab-macro"]{--h:#8b93d6}html.light [data-h="tab-macro"]{--h:#5862b5}
+[data-h="tab-strategy"]{--h:#45b08c}html.light [data-h="tab-strategy"]{--h:#1f8a67}
+[data-h="tab-hub-us"]{--h:#d46a7e}html.light [data-h="tab-hub-us"]{--h:#b84359}
+[data-h="tab-hub-tax"],[data-h="tab-hub-salary"]{--h:#d4a04a}html.light [data-h="tab-hub-tax"],html.light [data-h="tab-hub-salary"]{--h:#8f6212}
+[data-h="tab-hub-loan"]{--h:#d48655}html.light [data-h="tab-hub-loan"]{--h:#b86532}
+[data-h="tab-hub-game"]{--h:#4bb5a8}html.light [data-h="tab-hub-game"]{--h:#1e8a7d}
+[data-h="tab-hub-budget"]{--h:#9d7cd8}html.light [data-h="tab-hub-budget"]{--h:#704bb5}
+.ibk header{padding:16px 20px!important;border:1px solid color-mix(in srgb,var(--h) 34%,var(--ln))!important;border-top:3px solid var(--h)!important;border-radius:16px;background:linear-gradient(100deg,color-mix(in srgb,var(--h) 17%,var(--cd)),color-mix(in srgb,var(--h) 5%,var(--cd)))!important;margin:0 0 14px}
+.ibk header em{display:none}.ibk header h2,.ibk-on:is(#tab-macro,#tab-strategy) .ibk header h2{color:color-mix(in srgb,var(--h) 55%,var(--tx))!important}
+.ibk a{background:linear-gradient(160deg,color-mix(in srgb,var(--h) 11%,var(--cd)),color-mix(in srgb,var(--h) 3%,var(--cd)) 65%);border-color:color-mix(in srgb,var(--h) 27%,var(--ln))}.ibk a:hover{border-color:var(--h)}
+.ibk section h3{color:color-mix(in srgb,var(--h) 60%,var(--tx))!important}
+.ibk a>i{display:grid;place-items:center;flex:none;font-style:normal;background:color-mix(in srgb,var(--h) 20%,var(--cd));border:1px solid color-mix(in srgb,var(--h) 34%,var(--cd));line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.ibk-x>i{width:50px;height:50px;font-size:26px;border-radius:14px}.ibk-c>i{width:40px;height:40px;font-size:20px;border-radius:11px}.ibk .ibk-c{gap:13px;justify-content:flex-start}
+@media(max-width:760px){.ibk header{padding:12px 14px!important;margin-bottom:10px}.ibk-c>i{width:32px;height:32px;font-size:17px;border-radius:9px}.ibk .ibk-c{gap:9px;padding:11px 10px}.ibk-x>i{width:46px;height:46px;font-size:24px}}
+#tab-strategy .ibk{margin-top:0!important}
