@@ -95,7 +95,7 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>월가 던전 v7.32 | 주식 종목으로 하는 로그라이트 RPG - 재테크베이비</title>
+<title>월가 던전 v7.33 | 주식 종목으로 하는 로그라이트 RPG - 재테크베이비</title>
 <meta name="description" content="미국 대표 종목으로 6인 파티를 꾸려 12층 월가 금고를 돌파하는 무료 웹 RPG. 현금 비중, 금리와 채권, 레버리지의 위험을 게임으로 익혀요.">
 <link rel="canonical" href="https://investingbaby.com/wall-st-dungeon/">
 <meta property="og:type" content="website"><meta property="og:title" content="월가 던전 | 주식 종목 로그라이트 RPG"><meta property="og:description" content="장세 예보를 보고 파티와 투자를 바꿔 12층을 돌파해 보세요. 설치 없이 바로 시작해요.">
@@ -7708,7 +7708,7 @@ function renderRunEnd(cleared, cashed){
       '<div class="m7">'+[['딜','dmgDealt'],['탱','dmgTaken'],['힐','healDone']].map(function(q){ var t=RUN.party.slice().sort(function(a,b){ return (b[q[1]]||0)-(a[q[1]]||0); })[0]; return t&&t[q[1]]>0?'<div><small>'+q[0]+'</small><canvas width="96" height="96" data-m7="'+t.id+'"></canvas><b>'+t.name+'</b><span>'+Math.round(t[q[1]]).toLocaleString()+'</span></div>':'<div><small>'+q[0]+'</small><b>-</b></div>'; }).join('')+'</div>' +
       '<div class="gain60"><b>시드 +'+seedEarn+'</b><span>'+df.name+' · '+RUN.stage+'/12층</span></div>' +
       '<div class="les"><b>'+L52.t+'</b><span>'+L52.d+'</span></div>' +
-      '<div class="end-btns"><button class="btn-brass" id="btnGoLobby">영지로<small>'+estHint60()+'</small></button><button class="btn-ghost" id="btnRetry">바로 다시</button></div><a class="site60" id="site60" href="/" target="_blank" rel="noopener">오늘 실제 시장 온도 보기</a></div>' +
+      '<div class="end-btns"><button class="btn-brass" id="btnGoLobby">영지로<small>'+estHint60()+'</small></button><button class="btn-ghost" id="btnRetry">바로 다시</button></div>'+IBHUB.html('dungeon',cleared?'win':'end')+'</div>' +
     '<details class="det52"><summary>자세한 기록 보기</summary>' +
     '<div class="end-stats-grid">' +
       '<div class="end-stat">최고 DPS<b>'+RUN.peakDps+'</b></div>' +
@@ -8085,6 +8085,17 @@ var HERO60='';
   S.isOpen=function(){ return el('wsEst').classList.contains('on'); };
   g.WSESTATE=S;
 })(window);
+/* IBHUB — 게임 공용 '투자 데이터 허브' 링크 (던전·체스 같은 모양)
+   IBHUB.html('dungeon'|'chess','win')  결과 화면 맨 아래 한 줄
+   IBHUB.corner(부모, 게임)              첫 화면 왼쪽 위 작은 글자 (부모는 position이 있어야 함)
+   새 탭으로 열리고, 깜빡임·팝업·자동 이동 없음 */
+(function(g){
+  function url(m,p){ return 'https://investingbaby.com/?utm_source=game&utm_medium='+m+'&utm_campaign='+p; }
+  function a(m,p,c){ return '<a class="ibhub '+c+'" href="'+url(m,p).replace(/&/g,'&amp;')+'" target="_blank" rel="noopener">투자 데이터 허브 <span aria-hidden="true">›</span></a>'; }
+  function css(){ if(document.getElementById('ibhubcss')) return; var s=document.createElement('style'); s.id='ibhubcss'; s.textContent='.ibhub{color:#b9c2d8;text-decoration:none;font:500 12.5px/1 Pretendard,"Noto Sans KR",sans-serif;opacity:.8;-webkit-tap-highlight-color:transparent}.ibhub:hover,.ibhub:focus-visible{opacity:1;text-decoration:underline}.ibhub.cn{position:absolute;left:0;top:0;z-index:5;padding:9px 14px 12px 12px;text-shadow:0 1px 3px #000}.ibhub.ln{display:block;width:max-content;margin:14px auto 0;padding:10px 16px;font-size:13px}'; document.head.appendChild(s); }
+  g.IBHUB={html:function(m,p){ css(); return a(m,p||'win','ln'); },corner:function(el,m){ css(); if(!el||el.querySelector('.ibhub.cn')) return; el.insertAdjacentHTML('beforeend',a(m,'title','cn')); }};
+})(window);
+
 /* 월가 공용 첫 화면: WSTITLE.open({en,sub,hero,tag:[티커,이름],col,resume:()=>({t,s,f})|null,start,mini:[[이름,함수]]}) */
 (function(g){
   var T={},e=null;
@@ -8125,7 +8136,7 @@ function estate60(){ WSESTATE.open({key:'dungeon',cur:'시드',first:function(){
 function title60(){ WSTITLE.open({en:'DUNGEON',sub:'종목 기사단으로 12층 돌파',hero:HERO60,tag:['TSLA','테슬라 · 전기차'],col:'#e2483d',
   resume:function(){ var v=getSv60(); return v?{t:'이어하기',s:v.run.stage+'층 · '+DIFF_DEFS[v.run.diff].name+' · '+v.run.party.length+'명',f:resume60}:null; },
   start:function(){ ensureAudio(); if(intro60) return estate60(); intro60=true; WSESTATE.intro(estate60,{line:'황소 기사단이 곰의 금고로 들어가요',sound:snd60}); },
-  mini:[['오늘의 도전',function(){ document.getElementById('btnDailyRun').onclick(); }],['도감',function(){ IPDEX.open(); }]]}); }
+  mini:[['오늘의 도전',function(){ document.getElementById('btnDailyRun').onclick(); }],['도감',function(){ IPDEX.open(); }]]}); IBHUB.corner(document.getElementById('wsTtl'),'dungeon'); }
 goSeedVaultLobby=function(){ renderLobby(); WSTITLE.close(); estate60(); };
 var _lob60=renderLobby, lobN60=0; renderLobby=function(){ _lob60.apply(this,arguments); title60(); };
 function temp60(){ var a=document.getElementById('site60'); if(!a) return; if(!/^http/.test(location.protocol)) return; fetch('/data/market_data.json').then(function(r){return r.json();}).then(function(j){ var f=j.latest&&j.latest.fg; if(f!=null) a.textContent='오늘 실제 시장 온도 '+Math.round(f)+'° '+(j.latest.fg_label||'')+' 보기'; }).catch(function(){}); }
@@ -9146,7 +9157,7 @@ title60();
     var chr = document.createElement('div');
     chr.className = 'chronicle-card';
     chr.innerHTML =
-      '<div class="chr-mast"><span>월가 던전 신문</span><span>' + getTodayKey() + ' · v7.32</span></div>' +
+      '<div class="chr-mast"><span>월가 던전 신문</span><span>' + getTodayKey() + ' · v7.33</span></div>' +
       '<div class="chr-headline">' + headline + '</div>' +
       '<div class="chr-sub">' + sub + '</div>' +
       '<div class="chr-reel">' +

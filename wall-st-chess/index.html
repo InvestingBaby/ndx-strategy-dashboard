@@ -95,7 +95,7 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>월가 체스 v24.14 | S&P 500 종목으로 하는 오토배틀러 - 재테크베이비</title>
+<title>월가 체스 v24.15 | S&P 500 종목으로 하는 오토배틀러 - 재테크베이비</title>
 <meta name="description" content="S&P 500 기업으로 팀을 꾸려 9번의 시장 위기를 돌파하는 무료 웹 오토배틀러. 투자, 현금 비중, 분산과 쏠림을 게임으로 익혀요.">
 <link rel="canonical" href="https://investingbaby.com/wall-st-chess/">
 <meta property="og:type" content="website"><meta property="og:title" content="월가 체스 | S&P 500 오토배틀러"><meta property="og:description" content="9번의 시장 위기를 버텨 보세요. 설치 없이 바로 시작해요.">
@@ -10756,7 +10756,7 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
       <div id="eqStatus53" class="eq-status53 ${def?'chosen53':''}" title="${status}">${status}</div>`;
     updateLoot53();
     document.getElementById('collect53').onclick=()=>{if(lootOrbs.length){collectAllLootOrbs();renderItemBag();}};
-    document.getElementById('book53').onclick=()=>openRecipe53(); { const b=document.getElementById('autoEq23'); if(b) b.onclick=e=>{ e.stopPropagation(); if(countBoardUnits()) autoEq23(); }; }
+    document.getElementById('book53').onclick=()=>openRecipe53(); { const b=document.getElementById('autoEq23'); if(b) b.onclick=e=>{ e.stopPropagation(); if(countBoardUnits()) autoEq23(); else setToast('전장에 먼저 올려 주세요'); }; }
     bag.querySelectorAll('.eq-card53').forEach(el=>{
       el.onclick=()=>{
         if(state.phase!=='prep'){setToast('장비는 전투 준비 중에 장착할 수 있습니다.');return;}
@@ -11542,7 +11542,7 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
   /* ---------- 놓을 자리가 남았으면 대기석에서 자동으로 ---------- */
   function spot23(cls){ const O=cls==='tank'?[0,1,2]:(cls==='warrior'||cls==='assassin')?[1,0,2]:[2,1,0]; for(const r of O){ const busy=c=>[r-1,r+1].reduce((a,q)=>a+(state.board[q]?.[c]?3:0)+(state.board[q]?.[c+(r%2?-1:1)]?3:0),0)+(state.board[r][c-1]?3:0)+(state.board[r][c+1]?3:0)+Math.abs(c-3)*.35; for(const c of [3,2,4,1,5,0,6].sort((a,b)=>busy(a)-busy(b))) if(!state.board[r][c]) return [r,c]; } return null; }
   function fill23(){ if(__simMode||state.phase!=='prep') return 0; let n=0; while(countBoardUnits()<state.level){ const on=new Set(state.board.flat().filter(Boolean).map(u=>u.id)), L=state.bench.map((u,i)=>({u,i})).filter(x=>x.u).sort((a,b)=>(on.has(a.u.id)-on.has(b.u.id))||UNIT_MAP[b.u.id].cost*b.u.star*b.u.star-UNIT_MAP[a.u.id].cost*a.u.star*a.u.star); if(!L.length) break; const x=L[0], p=spot23(UNIT_MAP[x.u.id].cls); if(!p) break; state.bench[x.i]=null; state.board[p[0]][p[1]]=x.u; x.u.born=performance.now(); n++; } if(n){ updateHUD(); renderBench(); renderSynergies(); renderShop(); } return n; }
-  function autoEq23(quiet){ let n=0; for(let g=0;g<24&&state.items.length&&state.phase==='prep';g++){ let hit=-1,u=null; for(let i=0;i<state.items.length;i++){ state.selectedItemIdx=i; const s0=rec22(); const id=s0&&[...s0][0]; u=id!=null&&getAllOwned().map(o=>o.u).find(q=>q.uid===id&&(q.items||[]).length<3); if(u){ hit=i; break; } } state.selectedItemIdx=null; if(hit<0) break; if(!equipItemOnUnit(hit,u)) break; n++; } renderItemBag(); if(n&&!quiet) setToast(`장비 ${n}개를 자동장착했어요`); return n; }
+  function autoEq23(quiet){ let n=0; for(let g=0;g<24&&state.items.length&&state.phase==='prep';g++){ let hit=-1,u=null; for(let i=0;i<state.items.length;i++){ state.selectedItemIdx=i; const B=state.board.flat().filter(q=>q&&(q.items||[]).length<3), s0=rec22(); u=B.find(q=>s0&&s0.has(q.uid))||B.sort((a,b)=>UNIT_MAP[b.id].cost*b.star-UNIT_MAP[a.id].cost*a.star)[0]; if(u){ hit=i; break; } } state.selectedItemIdx=null; if(hit<0) break; if(!equipItemOnUnit(hit,u)) break; n++; } renderItemBag(); if(n&&!quiet) setToast(`장비 ${n}개를 자동장착했어요`); return n; }
   /* ---------- 하면서 배우기: 첫 두 라운드에 한 줄씩, 화면을 막지 않는다 ---------- */
   const CO23={buy:0,fight:0,eq:0,eq2:0,lvl:0,cash:0}; let coOn23=false, coK23='';
   function coach23(){ coOn23=!seen22()&&META.runs<2; }

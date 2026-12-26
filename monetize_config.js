@@ -13383,6 +13383,6 @@ window.ibTrack = function(eventName, params) {
 (function () {
   if (window.__ibNav3 || /^\/(index\.html)?$/.test(location.pathname) || document.querySelector('script[src*="ib_nav.js"]')) return; // 홈은 index.html이 직접 부름
   var s = document.createElement('script');
-  s.src = '/assets/ib_nav.js?v=20261226b';
+  s.src = '/assets/ib_nav.js?v=20261226c';
   (document.head || document.documentElement).appendChild(s);
 })();
