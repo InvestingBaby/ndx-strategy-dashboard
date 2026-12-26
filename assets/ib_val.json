@@ -1,0 +1,1 @@
+{"asof":"2026-12-18","source":"FactSet Earnings Insight","spx":{"price":7196.6,"price_date":"2026-12-17","fpe":16.9,"fpe_avg10":19.1,"tpe":22.6,"tpe_avg10":23.7},"cape_avg":{"value":20.4,"from":1950},"buffett_avg":{"value":111,"from":1989},"note":"PER은 지금 값과 평균이 모두 FactSet. 새 보고서가 나오면 update_ib_val.py로 바꾼다. next는 보고서에 적힌 다음 발행일.","next":"2027-01-08"}

@@ -19,6 +19,7 @@
 <link rel="preload" href="/data/market_data.json" as="fetch" crossorigin="anonymous">
 <link rel="stylesheet" href="/assets/ib_home.css?v=20261226a">
 <link rel="stylesheet" href="/assets/ib_page.css?v=20261226a">
+<link rel="stylesheet" href="/assets/ib_valuation.css?v=20261226b">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" media="print" onload="this.media='all'">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-LLL58NH3H5"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-LLL58NH3H5');</script>
@@ -26,25 +27,30 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "재테크베이비", "item": "https://investingbaby.com/"}, {"@type": "ListItem", "position": 2, "name": "미국주식 밸류에이션", "item": "https://investingbaby.com/valuation-band/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "CAPE가 높으면 지금 팔아야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니에요. CAPE는 1년 안의 움직임을 거의 맞히지 못했어요. 30배를 넘었던 달에도 1년 뒤 오른 경우가 60%였어요. 대신 그 뒤 10년 수익은 낮은 편이었어요."}}, {"@type": "Question", "name": "예상이익 PER과 CAPE는 왜 다르게 나오나요?", "acceptedAnswer": {"@type": "Answer", "text": "예상이익 PER은 앞으로 1년 이익, CAPE는 지난 10년 평균 이익으로 나눠요. 이익이 빠르게 늘면 CAPE가 더 비싸 보여요."}}, {"@type": "Question", "name": "예전에 있던 PER 과거 밴드 차트는 왜 없앴나요?", "acceptedAnswer": {"@type": "Answer", "text": "과거의 예상이익이 당시 발표된 값이 아니라 나중에 나온 실제 이익으로 만든 값이었어요. 그 시점에 알 수 없던 숫자라 2026년 12월 26일에 내렸어요."}}]}</script>
 </head>
-<body class="ibp" data-view="val">
+<body class="ibp" data-view="val2">
 <script src="/assets/ib_nav.js?v=20261226g" data-ib-nav></script>
 <header class="ibp-h"><div><a class="b" href="/"><img src="/favicon.svg" width="24" height="24" alt="">재테크베이비</a><nav aria-label="지표"><a href="/">홈</a><a href="/valuation-band/" aria-current="page">지금 비싼가</a><a href="/nasdaq-200ma/">추세</a><a href="/fear-greed/">심리</a><a href="/nasdaq-backtest/">하락 폭</a><a href="/signal-record/">신호 성적표</a></nav></div></header>
 <main><div class="ibh">
 <div class="ibh-stale" id="ibhStale" role="status"></div>
-<section class="ibh-c">
-<div class="ibh-top"><h1>지금 비싼 편일까 <span id="vDate"></span></h1><div class="ibh-seg" role="group" aria-label="지수 고르기"><button type="button" data-ix="ndx" aria-pressed="true">나스닥100</button><button type="button" data-ix="spx" aria-pressed="false">S&amp;P 500</button></div></div>
-<p class="big" id="vSay">앞으로 1년 이익과 지난 10년 이익, 두 가지로 지금 가격을 봐요</p>
-<ul class="ibh-why" id="vWhy"></ul>
-<p class="ibh-past" id="vPast"></p>
+<section class="ibh-c vq">
+<div class="ibh-top"><h1>미국주식, 지금 비싼가 <span id="vDate"></span></h1><div class="ibh-seg" role="group" aria-label="지수 고르기"><button type="button" data-ix="spx" aria-pressed="true">S&amp;P 500</button><button type="button" data-ix="ndx" aria-pressed="false">나스닥100</button></div></div>
+<div class="vq-say" id="vSay"><span>앞으로 1년 이익과 지난 10년 이익으로 봐요</span></div>
+<div class="vq-big" id="vBig"></div>
+<p class="ibh-note">둘이 다르면, 1년은 위쪽, 10년 뒤 기대는 아래쪽을 봐요.</p>
 </section>
-<section class="ibh-c"><div class="ibh-chd"><h2>비쌀 때 산 돈은 10년 뒤 어떻게 됐나</h2></div><p class="ibh-sub">CAPE(10년 이익으로 나눈 PER) 구간별, S&amp;P 500을 10년 들고 있었을 때의 연 수익률(배당 포함)</p><div id="vBars"></div><p class="ibh-note">파란 표시가 중간값, 회색 띠는 가장 나빴던 때부터 좋았던 때까지. 30배 넘는 기록은 1997~2002년 한 시기뿐이라 참고만 하세요.</p></section>
-<section class="ibh-c"><div class="ibh-chd"><h2>지금과 비슷한 가격에 샀다면, 10년 뒤 내 돈</h2></div><div class="ibh-in"><label for="vAmt">넣을 돈</label><span class="ibh-box"><input id="vAmt" inputmode="numeric" autocomplete="off" value="300"><span>만 원</span></span><button type="button" class="ibh-chip" data-am="300">300만</button><button type="button" class="ibh-chip" data-am="1000">1,000만</button><button type="button" class="ibh-chip" data-am="5000">5,000만</button></div><div id="vMoney"></div><p class="ibh-note">CAPE 30배를 넘었던 달에 산 결과로 계산. 환율·세금 전이며 앞날을 보장하지 않아요.</p></section>
-<section class="ibh-c"><div class="ibh-chd"><h2>네 가지 자로 재 보기</h2></div><p class="ibh-sub">서로 다르게 말할 때는 1년 안의 판단은 예상이익 PER, 10년 기대수익은 CAPE를 먼저 봐요.</p><div id="vTbl"></div></section>
-<section class="ibh-c"><div class="ibh-chd"><h2>PER이 바뀌면 지수는 얼마가 될까</h2></div><p class="ibh-sub">예상이익이 그대로일 때</p><div id="vPe"></div></section>
+<section class="ibh-c vq"><h2 class="vq-h">평균보다 얼마나 비쌀까</h2><div class="vq-rows" id="vRows"></div></section>
+<section class="ibh-c vq"><h2 class="vq-h">10년 뒤 내 돈</h2><div class="ibh-in" style="margin-top:10px"><label for="vAmt">넣을 돈</label><span class="ibh-box"><input id="vAmt" inputmode="numeric" autocomplete="off" value="300"><span>만 원</span></span><button type="button" class="ibh-chip" data-am="300">300만</button><button type="button" class="ibh-chip" data-am="1000">1,000만</button><button type="button" class="ibh-chip" data-am="5000">5,000만</button></div><div id="vMoney"></div><p class="ibh-note" id="vMoneyN"></p></section>
+<section class="ibh-c vq vq-more">
+<details><summary>CAPE 구간별 10년 수익 보기</summary><p>S&amp;P 500을 10년 들고 있었을 때의 연 수익률(배당 포함, 1950~2024년)</p><div id="vHist"></div></details>
+<details id="vPeBox"><summary>PER이 바뀌면 지수는 얼마가 될까</summary><p>예상이익이 그대로일 때</p><div id="vPe"></div></details>
+<details><summary>어떻게 계산했나</summary><p>평균과의 차이가 5% 안이면 보통, 20%까지는 조금, 50%를 넘으면 아주라고 불러요.</p><p id="vSrc"></p><p>CAPE와 버핏지수는 미국 주식 전체 값이라 두 지수에서 같아요. 버핏지수는 오래 보면 조금씩 오르는 지표라, 평균과 비교하면 더 비싸 보여요.</p></details>
+<details><summary>CAPE가 높으면 지금 팔아야 하나요?</summary><p>아니에요. CAPE는 1년 안의 움직임을 거의 맞히지 못했어요. 30배를 넘었던 달에도 1년 뒤 오른 경우가 60%였어요. 대신 그 뒤 10년 수익은 낮은 편이었어요.</p></details>
+<details><summary>예상이익 PER과 CAPE는 왜 다르게 나오나요?</summary><p>예상이익 PER은 앞으로 1년 이익, CAPE는 지난 10년 평균 이익으로 나눠요. 이익이 빠르게 늘면 CAPE가 더 비싸 보여요.</p></details>
+<details><summary>예전에 있던 PER 과거 밴드 차트는 왜 없앴나요?</summary><p>과거의 예상이익이 당시 발표된 값이 아니라 나중에 나온 실제 이익으로 만든 값이었어요. 그 시점에 알 수 없던 숫자라 2026년 12월 26일에 내렸어요.</p></details>
+</section>
 <nav class="ibh-go" aria-label="이어서 볼 화면"><a href="/nasdaq-200ma/">추세는 어떤가 <span>200일선 거리</span></a><a href="/lump-vs-dca/">나눠 살까 <span>거치식·적립식 비교</span></a><a href="/dcf-fair-value/">종목이 비싼지 볼 때 <span>적정주가 계산</span></a></nav>
-<section class="ibh-c ibp-faq"><h2>자주 묻는 질문</h2><details><summary>CAPE가 높으면 지금 팔아야 하나요?</summary><p>아니에요. CAPE는 1년 안의 움직임을 거의 맞히지 못했어요. 30배를 넘었던 달에도 1년 뒤 오른 경우가 60%였어요. 대신 그 뒤 10년 수익은 낮은 편이었어요.</p></details><details><summary>예상이익 PER과 CAPE는 왜 다르게 나오나요?</summary><p>예상이익 PER은 앞으로 1년 이익, CAPE는 지난 10년 평균 이익으로 나눠요. 이익이 빠르게 늘면 CAPE가 더 비싸 보여요.</p></details><details><summary>예전에 있던 PER 과거 밴드 차트는 왜 없앴나요?</summary><p>과거의 예상이익이 당시 발표된 값이 아니라 나중에 나온 실제 이익으로 만든 값이었어요. 그 시점에 알 수 없던 숫자라 2026년 12월 26일에 내렸어요.</p></details></section>
-<footer class="ibp-f">출처: Robert Shiller(1950~2024), FactSet, SSGA, MacroMicro, FRED. 과거 결과이며 앞으로의 수익을 보장하지 않아요. 투자 권유가 아니에요.<br><a href="/privacy.html">개인정보처리방침</a> · <a href="/about/">소개</a></footer>
+<footer class="ibp-f">출처: Robert Shiller, FactSet, MacroMicro, FRED. 과거 결과이며 앞으로의 수익을 보장하지 않아요. 투자 권유가 아니에요.<br><a href="/privacy.html">개인정보처리방침</a> · <a href="/about/">소개</a></footer>
 </div></main>
-<script src="/assets/ib_view.js?v=20261226a" defer></script>
+<script src="/assets/ib_valuation.js?v=20261226b" defer></script>
 </body>
 </html>

@@ -1,0 +1,44 @@
+/* '지금 비싼가' 화면 전용 (2026-12-26). 카드와 글자 기본은 ib_home.css, ib_page.css를 씁니다. 비쌈=빨강, 쌈=파랑 */
+.ibp[data-view=val2]{--hot:#ff564c;--cold:#4f9bff;--mid:#64748b}
+html.light .ibp[data-view=val2]{--hot:#dc1f14;--cold:#0f5be0;--mid:#94a3b8}
+.vq .hot{color:var(--hot)}.vq .cold{color:var(--cold)}
+.vq-say{margin:6px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline;font-size:30px;line-height:1.25;font-weight:800;letter-spacing:-.03em}
+.vq-say span{font-size:16px;font-weight:600;color:var(--mu);letter-spacing:-.01em}
+.vq-big{position:relative;padding:64px 0 60px;margin-top:18px}
+.vq-track{display:flex;height:26px;border-radius:13px;overflow:hidden;gap:2px}
+.vq-track i{display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:800;color:#fff}
+.vq-track .c{background:var(--cold)}.vq-track .m{background:var(--mid)}.vq-track .h{background:var(--hot)}
+.vq-pin{position:absolute;transform:translateX(-50%);text-align:center;font-size:14px;font-weight:700;white-space:nowrap;line-height:1.25}
+.vq-pin.t{top:4px}.vq-pin.b{bottom:0}
+.vq-pin b{display:block;font-size:19px;font-weight:800;letter-spacing:-.02em}
+.vq-pin.t:after,.vq-pin.b:before{content:"";display:block;width:0;margin:3px auto 0;border:7px solid transparent}
+.vq-pin.t:after{border-top-color:var(--tx);border-bottom:0}.vq-pin.b:before{border-bottom-color:var(--tx);border-top:0;margin:0 auto 3px}
+.vq-pin.l{transform:translateX(-18%)}.vq-pin.r{transform:translateX(-82%)}
+.vq-rows{position:relative;margin-top:26px}
+.vq-row{display:grid;grid-template-columns:150px 1fr 118px;gap:14px;align-items:center;min-height:58px;border-top:1px solid var(--ln)}
+.vq-row .n{font-size:15.5px;font-weight:700;line-height:1.3}.vq-row .n small,.vq-row .w small{display:block;font-size:12.5px;font-weight:500;color:var(--fa)}
+.vq-row .w{font-size:16px;font-weight:800;text-align:right;line-height:1.3}
+.vq-bar{position:relative;height:28px;background:var(--p2);border-radius:6px}
+.vq-bar .f{position:absolute;inset:0 auto 0 0;background:var(--mid);border-radius:6px 0 0 6px;display:flex;align-items:center;padding-left:10px;font-size:14.5px;font-weight:800;color:#fff;white-space:nowrap}
+.vq-bar .f.cold{background:var(--cold);color:#fff}
+.vq-bar .x{position:absolute;top:0;bottom:0;background:var(--hot);border-radius:0 6px 6px 0}
+.vq-bar .a{position:absolute;top:-15px;bottom:-15px;width:0;border-left:2px dashed var(--tx);opacity:.75}
+.vq-avg{position:absolute;top:-24px;transform:translateX(-50%);font-size:13px;font-weight:800;color:var(--tx)}
+.vq-mrow{display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:center;min-height:46px}
+.vq-mrow .n{font-size:15px;font-weight:700}.vq-mrow .n small{display:block;font-size:12.5px;color:var(--fa);font-weight:500}
+.vq-mt{position:relative;height:30px}.vq-mt i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.vq-mt b{position:absolute;top:3px;padding-left:9px;font-size:17px;white-space:nowrap}
+.vq-mt u{position:absolute;top:-8px;bottom:-8px;border-left:2px dashed var(--tx);opacity:.6}
+.vq-more{padding:0!important}.vq-more>details{border-top:1px solid var(--ln);padding:0 20px}.vq-more>details:first-child{border-top:0}
+.vq-more summary{cursor:pointer;min-height:52px;display:flex;align-items:center;font-weight:700;font-size:15.5px}
+.vq-more details[open]{padding-bottom:16px}.vq-more p{color:var(--mu);margin:0 0 10px;font-size:14.5px}
+.ibp .ibh .vq h1{font-size:15px!important}
+.ibp .ibh .ibh-c h2.vq-h{font-size:21px!important}
+@media(max-width:640px){
+.vq-say{grid-template-columns:1fr;gap:0;font-size:27px}.vq-say span{margin-top:8px;font-size:14.5px}
+.vq-row{grid-template-columns:1fr auto;gap:4px 10px;padding:10px 0 12px}.vq-row .bw{grid-column:1/-1;grid-row:2}
+.vq-row .w{font-size:16px}.vq-row .n small{display:inline;margin-left:6px}.vq-bar .a{top:-4px;bottom:-4px}
+.vq-rows{margin-top:22px}.vq-avg{display:none}.vq-row:first-of-type .bw{position:relative}
+.vq-mrow{grid-template-columns:84px 1fr}.vq-more>details{padding:0 16px}.vq-pin{font-size:13px}.vq-pin b{font-size:17px}}
+
+.vq-say .old,.vq-row .w.old{color:var(--mu)}.vq-say .old small{display:block;margin-top:4px;font-size:13px;font-weight:500;line-height:1.5;letter-spacing:0}.vq-late{color:var(--tx)}

@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   var B = document.getElementById('ibBoard'), T = document.getElementById('ibTech'); if (!B || !T) return;
-  var M = null, S = { idx: 'ndx', tf: 'D', n: 252, osc: 'rsi', o: { ma: 1, vp: 1 } };
+  var M = null, S = { idx: 'ndx', tf: 'D', n: 252, osc: 'rsi', o: { ma: 1, candle: 1, vp: 1 } };
   try { if (JSON.parse(localStorage.getItem('ib_home_v3') || '{}').idx === 'spx') S.idx = 'spx'; } catch (e) {}
   function ok(v) { return v !== null && v !== undefined && v !== '' && isFinite(Number(v)); }
   function n(v, d) { return ok(v) ? Number(v).toLocaleString('ko-KR', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }).replace('-', '−') : '-'; }
@@ -57,13 +57,32 @@
     });
     return o;
   }
-  var OPT = [['ma', '이동평균선'], ['candle', '캔들'], ['bb', '볼린저밴드'], ['cloud', '일목구름'], ['fib', '피보나치'], ['vp', '매물대']];
+  var OPT = [['ma', 'MA 이동평균선'], ['candle', '캔들'], ['vp', '매물대'], ['st', '슈퍼트렌드'], ['sr', '지지·저항선'], ['ew', '엘리엇 파동'], ['bb', '볼린저밴드'], ['cloud', '일목구름'], ['fib', '피보나치']];
+  var OSC = { rsi: 'RSI(14)', macd: 'MACD(12·26·9)', sto: '스토캐스틱(14·3·3)' }, MA = [[20, 'm2x'], [50, 'm5'], [120, 'm1'], [200, 'm2']];
+  function superT(a) { // 10봉 ATR의 3배. 전략 계산(build_strategies.py)과 같은 식
+    var at = 0, up = [], dn = [], s = 1, o = [];
+    a.forEach(function (r, i) {
+      var pc = i ? a[i - 1].c : r.c, tr = Math.max(r.h - r.l, Math.abs(r.h - pc), Math.abs(r.l - pc)); at = i < 10 ? (at * i + tr) / (i + 1) : (at * 9 + tr) / 10;
+      var m = (r.h + r.l) / 2, u = m + 3 * at, d = m - 3 * at;
+      if (i) { if (!(u < up[i - 1] || pc > up[i - 1])) u = up[i - 1]; if (!(d > dn[i - 1] || pc < dn[i - 1])) d = dn[i - 1]; if (s && r.c < d) s = 0; else if (!s && r.c > u) s = 1; }
+      up.push(u); dn.push(d); o.push([s, s ? d : u]);
+    });
+    return o;
+  }
+  function levels(v, now) { // 보이는 구간에서 두 번 넘게 방향이 바뀐 가격대. 지금 값 위아래로 두 개씩
+    var k = Math.max(2, Math.round(v.length / 50)), pv = [], g = [], i, j;
+    for (i = k; i < v.length - k; i++) { var h = 1, l = 1; for (j = i - k; j <= i + k; j++) { if (v[j].h > v[i].h) h = 0; if (v[j].l < v[i].l) l = 0; } if (h) pv.push(v[i].h); if (l) pv.push(v[i].l); }
+    pv.sort(function (a, b) { return a - b; }).forEach(function (p) { var q = g[g.length - 1]; if (q && p / q[0] < 1.025) q.push(p); else g.push([p]); });
+    g = g.filter(function (q) { return q.length > 1; }).map(function (q) { return q.reduce(function (a, b) { return a + b; }, 0) / q.length; });
+    return g.filter(function (p) { return p >= now; }).slice(0, 2).map(function (p) { return [p, 1]; }).concat(g.filter(function (p) { return p < now; }).slice(-2).map(function (p) { return [p, 0]; }));
+  }
+  function stoch(a) { var k = a.map(function (r, i) { if (i < 13) return null; var h = -1e9, l = 1e9; for (var j = i - 13; j <= i; j++) { h = Math.max(h, a[j].h); l = Math.min(l, a[j].l); } return h > l ? (r.c - l) / (h - l) * 100 : 50; }); function m3(v) { return v.map(function (x, i) { return i > 1 && ok(v[i - 2]) ? (v[i] + v[i - 1] + v[i - 2]) / 3 : null; }); } var K = m3(k); return [K, m3(K)]; }
   function seg(k, l) { return '<div class="ibm-s" data-k="' + k + '">' + l.map(function (x) { return '<button type="button" data-v="' + x[0] + '" aria-pressed="' + (String(S[k]) === String(x[0])) + '">' + x[1] + '</button>'; }).join('') + '</div>'; }
   function tech() {
     var src = S.idx === 'spx' ? M.spx_series : M.series; if (!src || src.length < 260) { T.innerHTML = ''; return; }
     var all = bars(src, S.tf), cl = all.map(function (r) { return r.c; }), N = all.length, per = S.tf === 'D' ? 1 : S.tf === 'W' ? 5 : 21, w = Math.min(N, Math.max(12, Math.round(S.n / per))), i0 = N - w;
     var day = function (k, m) { return S.tf === 'D' ? all.map(function (r, i) { return ok(r[k]) ? r[k] : m[i]; }) : m; };
-    var m50 = sma(cl, 50), m120 = day('m120', sma(cl, 120)), m200 = day('m200', sma(cl, 200)), R = rsi(cl), e12 = ema(cl, 12), e26 = ema(cl, 26), mac = cl.map(function (_, i) { return e12[i] - e26[i]; }), sig = ema(mac, 9);
+    var m20 = sma(cl, 20), m50 = sma(cl, 50), m120 = day('m120', sma(cl, 120)), m200 = day('m200', sma(cl, 200)), R = rsi(cl), e12 = ema(cl, 12), e26 = ema(cl, 26), mac = cl.map(function (_, i) { return e12[i] - e26[i]; }), sig = ema(mac, 9), SK = stoch(all);
     var last = N - 1, dR = R[last], dM = mac[last] - sig[last], d2 = m200[last] ? (cl[last] / m200[last] - 1) * 100 : null, d5 = m50[last] ? (cl[last] / m50[last] - 1) * 100 : null, uw = S.tf === 'D' ? '일' : S.tf === 'W' ? '주' : '개월';
     if (!T.querySelector('.ibm-cv')) {
       T.innerHTML = '<div class="ibm-h"><h2>기술적분석 차트</h2><span></span></div><div class="ibm-t"><div class="ibm-ct"></div><div class="ibm-st"></div><div class="ibm-cv"></div><div class="ibm-lg"></div><div class="ibm-op"></div></div>';
@@ -80,39 +99,47 @@
       ['50' + uw + '선', ok(d5) ? (d5 >= 0 ? '위' : '아래') : '-', ok(d5) ? sg(d5, 1, '%') : '기간 부족', d5 < 0],
       ['RSI', n(dR), dR >= 70 ? '과열' : dR <= 30 ? '과매도' : '보통', dR >= 70 || dR <= 30],
       ['MACD', dM >= 0 ? '신호선 위' : '신호선 아래', '', dM < 0]].map(function (x) { return '<div><u>' + x[0] + '</u><b' + (x[3] ? ' class="w"' : '') + '>' + x[1] + '</b><small>' + x[2] + '</small></div>'; }).join('');
-    T.querySelector('.ibm-op').innerHTML = '<div class="ibm-s x" data-k="o">' + OPT.map(function (x) { return '<button type="button" data-v="' + x[0] + '" aria-pressed="' + !!S.o[x[0]] + '">' + x[1] + '</button>'; }).join('') + '</div>' + seg('osc', [['rsi', 'RSI'], ['macd', 'MACD']]);
+    T.querySelector('.ibm-op').innerHTML = '<div class="ibm-r"><b>차트 위</b><div class="ibm-s x" data-k="o">' + OPT.map(function (x) { return '<button type="button" data-v="' + x[0] + '" aria-pressed="' + !!S.o[x[0]] + '">' + x[1] + '</button>'; }).join('') + '</div></div><div class="ibm-r"><b>차트 아래</b>' + seg('osc', [['rsi', 'RSI'], ['macd', 'MACD'], ['sto', '스토캐스틱']]) + '</div>';
     // 그림
-    var cv = T.querySelector('.ibm-cv'), W = cv.clientWidth || 800, ph = W < 600, HP = ph ? 280 : 420, HO = ph ? 90 : 120, gap = 46, rt = ph ? 48 : 64, H = HP + gap + HO + 6, fs = ph ? 12 : 13.5, pw = W - rt, v = all.slice(i0);
+    var cv = T.querySelector('.ibm-cv'), W = cv.clientWidth || 800, ph = W < 600, HP = ph ? 280 : 420, HO = ph ? 90 : 120, gap = 46, ml = S.o.ma ? (ph ? 26 : 42) : 0, rt = (ph ? 48 : 64) + ml, H = HP + gap + HO + 6, fs = ph ? 12 : 13.5, pw = W - rt, v = all.slice(i0);
     var lo = Math.min.apply(0, v.map(function (r) { return r.l; })), hi = Math.max.apply(0, v.map(function (r) { return r.h; }));
     var inc = function (a) { a.slice(i0).forEach(function (x) { if (ok(x)) { lo = Math.min(lo, x); hi = Math.max(hi, x); } }); };
-    if (S.o.ma) { inc(m50); inc(m200); }
+    var ms = { 20: m20, 50: m50, 120: m120, 200: m200 }, st = S.o.st && superT(all); if (S.o.ma) MA.forEach(function (x) { inc(ms[x[0]]); }); if (st) inc(st.map(function (x) { return x[1]; }));
     var bu, bl; if (S.o.bb) { var mid = sma(cl, 20); bu = []; bl = []; cl.forEach(function (_, i) { if (i < 19) { bu.push(null); bl.push(null); return; } var s = 0; for (var k = i - 19; k <= i; k++) s += Math.pow(cl[k] - mid[i], 2); s = Math.sqrt(s / 20); bu.push(mid[i] + 2 * s); bl.push(mid[i] - 2 * s); }); inc(bu); inc(bl); }
     var pad = (hi - lo) * .04; lo -= pad; hi += pad;
     var X = function (i) { return ph ? (i - i0 + .5) / w * pw : (i - i0 + .5) / w * pw; }, Y = function (p) { return (hi - p) / (hi - lo) * HP; };
     var line = function (a, c) { var d = '', pen = 0; for (var i = i0; i < N; i++) { if (!ok(a[i])) { pen = 0; continue; } d += (pen ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(a[i]).toFixed(1); pen = 1; } return '<path class="' + c + '" d="' + d + '"/>'; };
     var o = '', stp = Math.pow(10, Math.floor(Math.log((hi - lo) / 4) / Math.LN10)); [5, 2.5, 2].forEach(function (m) { if ((hi - lo) / (stp * m) >= 3.2 && stp === Math.pow(10, Math.round(Math.log(stp) / Math.LN10))) stp *= m; });
-    for (var g = Math.ceil(lo / stp) * stp; g < hi; g += stp) o += '<path class="gr" d="M0 ' + Y(g).toFixed(1) + 'H' + pw + '"/><text class="ax" x="' + (pw + 8) + '" y="' + (Y(g) + 4).toFixed(1) + '">' + n(g) + '</text>';
+    for (var g = Math.ceil(lo / stp) * stp; g < hi; g += stp) o += '<path class="gr" d="M0 ' + Y(g).toFixed(1) + 'H' + pw + '"/><text class="ax" x="' + (pw + 8 + ml) + '" y="' + (Y(g) + 4).toFixed(1) + '">' + n(g) + '</text>';
     var lx = -99; for (var i = i0; i < N; i++) { var a = all[i].d, b = i ? all[i - 1].d : a, yr = S.n > 252 || S.tf === 'M', ch = yr ? a.slice(0, 4) !== b.slice(0, 4) : a.slice(0, 7) !== b.slice(0, 7); if (ch && X(i) - lx > (ph ? 46 : 62) && X(i) < pw - 14) { lx = X(i); o += '<text class="ax c" x="' + lx.toFixed(1) + '" y="' + (HP + 18) + '">' + (yr ? a.slice(0, 4) : a.slice(5, 7) === '01' ? a.slice(2, 4) + '년' : Number(a.slice(5, 7)) + '월') + '</text>'; } }
     if (S.o.vp) { var bn = 24, ct = [], mn = Math.min.apply(0, v.map(function (r) { return r.l; })), mx = Math.max.apply(0, v.map(function (r) { return r.h; })), stq = (mx - mn) / bn; for (i = 0; i < bn; i++) ct.push(0); v.forEach(function (r) { ct[Math.max(0, Math.min(bn - 1, Math.floor(((r.h + r.l + r.c) / 3 - mn) / stq)))] += Math.max(1, r.h - r.l); }); var cm = Math.max.apply(0, ct); ct.forEach(function (c, j) { var y = Y(mn + stq * (j + 1)), hh = Math.max(2, Y(mn + stq * j) - y - 2), ww = c / cm * pw * .17; o += '<rect class="vp' + (c === cm ? ' m' : '') + '" x="' + (pw - ww).toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + ww.toFixed(1) + '" height="' + hh.toFixed(1) + '" rx="2"/>'; }); }
     if (S.o.cloud) { var rl = function (k, i) { var a = -1e9, b = 1e9; for (var j = Math.max(0, i - k + 1); j <= i; j++) { a = Math.max(a, all[j].h); b = Math.min(b, all[j].l); } return (a + b) / 2; }, A = [], Bb = []; for (i = 0; i < N; i++) { var z = i - 26; A.push(z >= 26 ? (rl(9, z) + rl(26, z)) / 2 : null); Bb.push(z >= 52 ? rl(52, z) : null); } for (i = i0 + 1; i < N; i++) if (ok(A[i - 1]) && ok(Bb[i - 1])) o += '<path class="' + (A[i] >= Bb[i] ? 'ku' : 'kd') + '" d="M' + X(i - 1).toFixed(1) + ' ' + Y(A[i - 1]).toFixed(1) + 'L' + X(i).toFixed(1) + ' ' + Y(A[i]).toFixed(1) + 'V' + Y(Bb[i]).toFixed(1) + 'L' + X(i - 1).toFixed(1) + ' ' + Y(Bb[i - 1]).toFixed(1) + 'Z"/>'; }
     if (S.o.fib) { var fh = Math.max.apply(0, v.map(function (r) { return r.h; })), fl = Math.min.apply(0, v.map(function (r) { return r.l; })); [0, .236, .382, .5, .618, 1].forEach(function (f) { var y = Y(fh - (fh - fl) * f).toFixed(1); o += '<path class="fb" d="M0 ' + y + 'H' + pw + '"/><text class="fx" x="4" y="' + (y - 4) + '">' + n(f * 100, f && f < 1 ? 1 : 0) + '%</text>'; }); }
     if (S.o.bb) o += line(bu, 'bb') + line(bl, 'bb');
-    if (S.o.ma) o += line(m200, 'm2') + line(m120, 'm1') + line(m50, 'm5');
+    if (st) [0, 1].forEach(function (k) { o += line(st.map(function (x) { return x[0] === k ? x[1] : null; }), k ? 'su' : 'sd'); });
+    var ends = []; if (S.o.ma) MA.slice().reverse().forEach(function (x) { o += line(ms[x[0]], x[1]); if (ok(ms[x[0]][last])) ends.push([Y(ms[x[0]][last]), x]); });
+    ends.sort(function (a, b) { return a[0] - b[0]; }); ends.forEach(function (e, j) { if (j) e[0] = Math.max(e[0], ends[j - 1][0] + fs + 1); }); // 끝에 이름표
+    var over = ends.length ? Math.max(0, ends[ends.length - 1][0] - HP) : 0; ends.forEach(function (e) { o += '<text class="en t' + e[1][1] + '" x="' + (pw + 5) + '" y="' + (e[0] - over + 4.5).toFixed(1) + '">' + e[1][0] + (ph ? '' : uw) + '</text>'; });
     if (S.o.candle) { var bw = Math.max(1, Math.min(11, pw / w * .66)); for (i = i0; i < N; i++) { var r = all[i], up = r.c >= r.o, x = X(i); o += '<path class="' + (up ? 'cu' : 'cd') + '" d="M' + x.toFixed(1) + ' ' + Y(r.h).toFixed(1) + 'V' + Y(r.l).toFixed(1) + '"/><rect class="' + (up ? 'cu' : 'cd') + '" x="' + (x - bw / 2).toFixed(1) + '" y="' + Y(Math.max(r.o, r.c)).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, Math.abs(Y(r.o) - Y(r.c))).toFixed(1) + '"/>'; } } else o += line(cl, 'pr') + '<circle class="dt" cx="' + X(last).toFixed(1) + '" cy="' + Y(cl[last]).toFixed(1) + '" r="5"/>';
+    if (S.o.sr) levels(v, cl[last]).forEach(function (q) { var y = Y(q[0]).toFixed(1); o += '<path class="' + (q[1] ? 'r1' : 'r0') + '" d="M0 ' + y + 'H' + pw + '"/><text class="hl ' + (q[1] ? 'x1' : 'x0') + '" x="4" y="' + (y - 5) + '">' + (q[1] ? '저항 ' : '지지 ') + n(q[0]) + '</text>'; });
+    var ew = null; if (S.o.ew) {
+      if (!window.elliott) { if (!document.getElementById('ibEw')) { var sc = document.createElement('script'); sc.id = 'ibEw'; sc.src = '/assets/ib_elliott.js?v=20261226g'; sc.onload = tech; document.head.appendChild(sc); } }
+      else { ew = window.elliott(v) || { pts: [], text: '지금은 뚜렷한 파동 없음' }; var ed = ew.pts.map(function (q, j) { return (j ? 'L' : 'M') + X(i0 + q.i).toFixed(1) + ' ' + Y(q.p).toFixed(1); }).join(''); if (ed) o += '<path class="ew" d="' + ed + '"/>' + ew.pts.map(function (q, j) { var top = j ? q.p > ew.pts[j - 1].p : q.p > ew.pts[1].p, ex = Math.max(9, X(i0 + q.i)), ey = Y(q.p) + (top ? -16 : 16); return '<circle class="eo" cx="' + ex.toFixed(1) + '" cy="' + ey.toFixed(1) + '" r="10"/><text class="et" x="' + ex.toFixed(1) + '" y="' + (ey + 4.5).toFixed(1) + '">' + q.label + '</text>'; }).join(''); }
+    }
     // 아래 보조지표
     var y0 = HP + gap, oY, os = '';
-    if (S.osc === 'rsi') { oY = function (p) { return y0 + (100 - p) / 100 * HO; }; os = '<rect class="bd" x="0" y="' + oY(70) + '" width="' + pw + '" height="' + (oY(30) - oY(70)) + '"/>' + [70, 30].map(function (q) { return '<path class="mk" d="M0 ' + oY(q) + 'H' + pw + '"/><text class="ax" x="' + (pw + 8) + '" y="' + (oY(q) + 4) + '">' + q + '</text>'; }).join(''); var d = '', pn = 0; for (i = i0; i < N; i++) if (ok(R[i])) { d += (pn ? 'L' : 'M') + X(i).toFixed(1) + ' ' + oY(R[i]).toFixed(1); pn = 1; } os += '<path class="rs" d="' + d + '"/>'; }
+    if (S.osc !== 'macd') { var hl = S.osc === 'rsi' ? [70, 30] : [80, 20]; oY = function (p) { return y0 + (100 - p) / 100 * HO; }; os = '<rect class="bd" x="0" y="' + oY(hl[0]) + '" width="' + pw + '" height="' + (oY(hl[1]) - oY(hl[0])) + '"/>' + hl.map(function (q) { return '<path class="mk" d="M0 ' + oY(q) + 'H' + pw + '"/><text class="ax" x="' + (pw + 8 + ml) + '" y="' + (oY(q) + 4) + '">' + q + '</text>'; }).join(''); var ol = function (a, c) { var d = '', pn = 0; for (var i = i0; i < N; i++) if (ok(a[i])) { d += (pn ? 'L' : 'M') + X(i).toFixed(1) + ' ' + oY(a[i]).toFixed(1); pn = 1; } os += '<path class="' + c + '" d="' + d + '"/>'; }; if (S.osc === 'rsi') ol(R, 'rs'); else { ol(SK[1], 'sg'); ol(SK[0], 'rs'); } }
     else { var mv = 1e-9; for (i = i0; i < N; i++) mv = Math.max(mv, Math.abs(mac[i]), Math.abs(sig[i]), Math.abs(mac[i] - sig[i])); oY = function (p) { return y0 + HO / 2 - p / mv * HO / 2; }; var hb = Math.max(1, pw / w * .6), dm = '', ds = ''; for (i = i0; i < N; i++) { var q = mac[i] - sig[i]; os += '<rect class="' + (q >= 0 ? 'hu' : 'hd') + '" x="' + (X(i) - hb / 2).toFixed(1) + '" y="' + Math.min(oY(0), oY(q)).toFixed(1) + '" width="' + hb.toFixed(1) + '" height="' + Math.max(.5, Math.abs(oY(q) - oY(0))).toFixed(1) + '"/>'; dm += (dm ? 'L' : 'M') + X(i).toFixed(1) + ' ' + oY(mac[i]).toFixed(1); ds += (ds ? 'L' : 'M') + X(i).toFixed(1) + ' ' + oY(sig[i]).toFixed(1); } os += '<path class="mk" d="M0 ' + oY(0) + 'H' + pw + '"/><path class="sg" d="' + ds + '"/><path class="rs" d="' + dm + '"/>'; }
-    o += os + '<text class="nm" x="4" y="' + (y0 - 6) + '">' + (S.osc === 'rsi' ? 'RSI(14)' : 'MACD(12·26·9)') + '</text><g class="hv"></g>';
+    o += os + '<text class="nm" x="4" y="' + (y0 - 6) + '">' + OSC[S.osc] + '</text><g class="hv"></g>';
     cv.style.height = H + 'px';
     cv.innerHTML = '<svg width="' + W + '" height="' + H + '" style="font-size:' + fs + 'px" role="img" aria-label="' + (S.idx === 'spx' ? 'S&P 500' : '나스닥100') + ' 기술적분석 차트">' + o + '</svg>';
-    var lg = T.querySelector('.ibm-lg'), base = '<span><i class="pr"></i>' + (S.idx === 'spx' ? 'S&amp;P 500' : '나스닥100') + '</span>' + (S.o.ma ? [['m5', 50], ['m1', 120], ['m2', 200]].map(function (x) { return '<span><i class="' + x[0] + '"></i>' + x[1] + uw + '선</span>'; }).join('') : '') + (S.o.vp ? '<span><i class="vq"></i>오래 머문 가격(매물대)</span>' : '');
+    var lg = T.querySelector('.ibm-lg'), base = (S.o.candle ? '<span><b class="up">빨강</b> 오른 날 · <b class="dn">파랑</b> 내린 날</span>' : '<span><i class="pr"></i>' + (S.idx === 'spx' ? 'S&amp;P 500' : '나스닥100') + '</span>') + (S.o.ma ? '<span>숫자가 붙은 선은 이동평균선</span>' : '') + (S.o.vp ? '<span><i class="vq"></i>오래 머문 가격(매물대)</span>' : '') + (st ? '<span><i class="su"></i>슈퍼트렌드 상승</span><span><i class="sd"></i>하락</span>' : '') + (ew ? '<span class="ewt"><b>엘리엇: ' + ew.text + '</b> 자동 계산, 모양 참고용이고 예측이 아니에요</span>' : '');
     lg.innerHTML = base;
     hov = function (px) {
       var h = cv.querySelector('.hv'); if (px === null) { h.innerHTML = ''; lg.innerHTML = base; return; }
       var i = Math.max(i0, Math.min(last, i0 + Math.floor(px / pw * w))), r = all[i];
       h.innerHTML = '<path class="cr" d="M' + X(i).toFixed(1) + ' 0V' + (y0 + HO) + '"/><circle class="dt" cx="' + X(i).toFixed(1) + '" cy="' + Y(r.c).toFixed(1) + '" r="4.5"/>';
-      lg.innerHTML = '<span><b>' + r.d.replace(/-/g, '.') + '</b></span><span>종가 <b>' + n(r.c) + '</b></span>' + (ok(m200[i]) ? '<span>200' + uw + '선 <b>' + n(m200[i]) + '</b></span>' : '') + '<span>' + (S.osc === 'rsi' ? 'RSI <b>' + n(R[i]) : 'MACD <b>' + n(mac[i] - sig[i], 1)) + '</b></span>';
+      lg.innerHTML = '<span><b>' + r.d.replace(/-/g, '.') + '</b></span><span>종가 <b>' + n(r.c) + '</b></span>' + (ok(m200[i]) ? '<span>200' + uw + '선 <b>' + n(m200[i]) + '</b></span>' : '') + '<span>' + (S.osc === 'sto' ? '스토캐스틱 <b>' + n(SK[0][i]) : S.osc === 'rsi' ? 'RSI <b>' + n(R[i]) : 'MACD <b>' + n(mac[i] - sig[i], 1)) + '</b></span>';
     };
     if (!cv.ibOn) { cv.ibOn = 1; var mvf = function (e) { if (hov) hov(e.clientX - cv.getBoundingClientRect().left); }; cv.addEventListener('pointermove', mvf); cv.addEventListener('pointerdown', mvf); cv.addEventListener('pointerleave', function () { if (hov) hov(null); }); }
   }
@@ -123,6 +150,11 @@
     if (!('IntersectionObserver' in window)) { run('b'); run('t'); return; }
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); run(e.target === B ? 'b' : 't'); } }); }, { rootMargin: '500px 0px' });
     io.observe(B); io.observe(T);
+    // 투자정보 탭의 '기술적분석 차트' 쪽도 이 차트 하나를 옮겨 와서 보여 준다
+    var pane = document.getElementById('tab-chart'); if (!pane || !T.parentNode) return;
+    var home = document.createElement('i'), slot = document.createElement('div'); home.className = 'ibm-at'; T.parentNode.insertBefore(home, T); pane.insertBefore(slot, pane.firstChild); pane.classList.add('ibm-pane');
+    var put = function () { var on = pane.offsetParent !== null || pane.offsetHeight > 0, to = on ? slot : home; if (on ? T.parentNode !== slot : T.parentNode === slot) { if (on) slot.appendChild(T); else home.parentNode.insertBefore(T, home.nextSibling); if (on || done.t) { done.t = 1; tech(); } } };
+    new MutationObserver(put).observe(pane, { attributes: true, attributeFilter: ['class', 'style'] }); put();
   }
   window.addEventListener('ib-index', function (e) { S.idx = e.detail === 'spx' ? 'spx' : 'ndx'; if (done.t) tech(); });
   var rz, rw = 0; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { if (done.t && T.clientWidth && T.clientWidth !== rw) { rw = T.clientWidth; tech(); } }, 160); });

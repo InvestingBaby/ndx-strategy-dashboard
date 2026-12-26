@@ -42,7 +42,7 @@ LEVELS: Dict[str, Tuple[str, str, Sequence[str], str, Sequence[float]]] = {
              ("평소 · 25 이하", "75 이상", "75 찍은 뒤 200일선 아래", "여기에 200일선도 하락"), SLOW, W4),
     "ma200": ("200일선", "200일선에서 멀어질수록 줄임",
               ("200일선 위", "200일선 아래", "아래 + 200일선 하락", "여기에 5% 넘게 이탈"), SLOW, W4),
-    "dd": ("낙폭", "−10%에 채우되 하락 추세면 채권",
+    "dd": ("고점 대비 하락", "−10%에 채우되 하락 추세면 채권",
            ("−10% 하락 뒤 계속 보유", "옛 고점 +20%", "옛 고점 +40%", "옛 고점 +60% 또는 하락 추세"), FAST_G, W4),
     "pe": ("PER 밴드", "비싸면 줄이고 하락 추세면 채권",
            ("PER 상위 20% 아님", "PER 상위 20%", "여기에 200일선 아래", "하락 추세"), SLOW, W4),
@@ -518,6 +518,7 @@ def build_index(rows: List[Tuple[str, float, float, float]], raw: Dict[str, Any]
         "wv": [None if vix[i] is None else round(vix[i], 1) for i in week], "wr": [None if rsi[i] is None else round(rsi[i], 1) for i in week],  # type: ignore[arg-type]
         "wf": [None if fg[i] is None or dates[i] < SINCE else round(fg[i]) for i in week], "wx": [round(drop[i], 1) for i in week],  # type: ignore[arg-type]
         "recession": raw["recession"], "crash": crashes(dates, c),
+        "pe_now": raw["pe_now"], "pe_cut": raw["pe_cut"],
         "margin": raw["margin_bars"], "yoy": raw["yoy_bars"], "pe": raw["pe_month"],
     }
 
@@ -534,6 +535,9 @@ def build_all(out_dir: Path = Path("data")) -> Dict[str, Any]:
     eps = align(sd, earnings(), None)
     pe = [None if e is None else r[3] / e for r, e in zip(spx, eps)]
     raw["pe_rank"] = {d: v for d, v in zip(sd, rank_pct(pe, 2520, 1260)) if v is not None}
+    recent = sorted(v for v in pe[-2520:] if v is not None)
+    raw["pe_now"] = round(pe[-1], 1)  # type: ignore[arg-type]
+    raw["pe_cut"] = round(recent[-(-len(recent) * 4 // 5) - 1], 1)  # 오늘 기준 PER 상위 20%가 시작되는 배수
     month: Dict[str, List[Any]] = {}
     for r, e in zip(spx, eps):
         if r[0] >= "1991" and e:
