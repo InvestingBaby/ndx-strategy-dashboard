@@ -135,3 +135,5 @@ html.light .ibm-g .ibm-c:nth-child(10) u{color:#275f78}
 html.light .ibm-g .ibm-c:nth-child(11) u{color:#6d417a}
 html.light .ibm-g .ibm-c:nth-child(12) u{color:#3a6b2c}
 @media(prefers-reduced-motion:reduce){.ibm *,.ibk *,.ibm *::before,.ibk *::before,.ibm *::after,.ibk *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+#tab-hub-game .ibk-b{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:640px){#tab-hub-game .ibk-b{grid-template-columns:minmax(0,1fr)}}

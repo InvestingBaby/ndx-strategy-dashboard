@@ -52,10 +52,8 @@
         ['연봉별 주담대 한도', '5천만~1억 원', '/stress-dsr-income-limit/'], ['내집마련', '살 수 있는 집값', '/sim-home-buy/'], ['전세 vs 월세+S&P500', '10년 뒤 자산', '/jeonse-vs-sp500/'], ['대출 이자', '세 가지 상환 방식', '/loan-interest/']]]] },
     'tab-hub-game': { t: '투자 게임', s: '설치 없이 바로 합니다', big: [
       ['월가 체스', '빅테크를 키워 보스를 이기는 게임', '/wall-st-chess/', '', '', '/assets/thumb_wall_st_chess.png'],
-      ['월가 던전', '포트폴리오로 하락장 돌파', '/wall-st-dungeon/', '', '', '/assets/thumb_wall_st_dungeon.png'],
-      ['나스닥 예측', '내일 오를까, 내릴까', '/nasdaq-game/', '', '', '/assets/thumb_nasdaq_game.png']],
-      g: [['', [
-        ['오늘의 예측 투표', '맞힌 비율 기록', '/daily-predict/'], ['투자 멘탈 진단', '60초', '/mental-test/'], ['화장실 개미 생존기', '짧은 미니게임', '/ant-survival/']]]] },
+      ['월가 던전', '포트폴리오로 하락장 돌파', '/wall-st-dungeon/', '', '', '/assets/thumb_wall_st_dungeon.png']],
+      g: [] },
     'tab-hub-budget': { t: '가계·전체', s: '모든 도구를 찾습니다', find: 1, big: [
       ['목표 자산 계획', '1억·5억·10억까지 몇 년', '/goal-asset-roadmap/'],
       ['내 순자산 위치', '또래와 비교', '/net-worth-rank/'],
