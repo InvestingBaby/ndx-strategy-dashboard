@@ -42,3 +42,5 @@ html.light .ibp[data-view=val2]{--hot:#dc1f14;--cold:#0f5be0;--mid:#94a3b8}
 .vq-mrow{grid-template-columns:84px 1fr}.vq-more>details{padding:0 16px}.vq-pin{font-size:13px}.vq-pin b{font-size:17px}}
 
 .vq-say .old,.vq-row .w.old{color:var(--mu)}.vq-say .old small{display:block;margin-top:4px;font-size:13px;font-weight:500;line-height:1.5;letter-spacing:0}.vq-late{color:var(--tx)}
+
+@media(prefers-reduced-motion:reduce){.vq *,.vq *::before,.vq *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}

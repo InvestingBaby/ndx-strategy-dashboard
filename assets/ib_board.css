@@ -18,8 +18,8 @@ a.ibm-c:hover{border-color:var(--bl)}
 .ibm-c s{text-decoration:none;font-size:14.5px;font-weight:700;white-space:nowrap}.ibm-c .up{color:var(--up)}.ibm-c .dn{color:var(--dn)}
 .ibm-c .pl{font-size:13px;line-height:1;padding:5px 8px;border-radius:7px;background:var(--p2);color:var(--mu)}.ibm-c .pl.w{color:var(--al)}
 .ibm-c .sp{position:relative;display:block;height:56px;margin:8px 0 6px}
-.ibm-c .sp svg{display:block;width:100%;height:100%;overflow:visible}.ibm-c .sp path{fill:none;vector-effect:non-scaling-stroke}.ibm-c .ln{stroke:var(--s4);stroke-width:1.6;stroke-linejoin:round}.ibm-c .mk{stroke:var(--mu);stroke-width:1;stroke-dasharray:4 4;opacity:.7}
-.ibm-c .sp i{position:absolute;left:96%;width:9px;height:9px;border-radius:50%;background:var(--s4);transform:translate(-50%,-50%)}
+.ibm-c .sp svg{display:block;width:100%;height:100%;overflow:visible}.ibm-c .sp path{fill:none;vector-effect:non-scaling-stroke}.ibm-c .ln{stroke:var(--s4);stroke-width:1.15;stroke-linejoin:round}.ibm-c .mk{stroke:var(--mu);stroke-width:.85;stroke-dasharray:4 4;opacity:.65}
+.ibm-c .sp i{position:absolute;left:96%;width:6px;height:6px;border-radius:50%;background:var(--s4);transform:translate(-50%,-50%)}
 .ibm-c small{font-size:12.5px;color:var(--mu);line-height:1.35}
 .ibm .ibm-n{font-size:12.5px;color:var(--mu);margin:8px 2px 0}
 .ibm-t{background:var(--cd);border:1px solid var(--ln);border-radius:18px;padding:18px 22px}
@@ -33,12 +33,12 @@ a.ibm-c:hover{border-color:var(--bl)}
 .ibm-st u{text-decoration:none;color:var(--mu);font-size:14px}.ibm-st b{font-size:23px;font-weight:800;color:var(--tx);letter-spacing:-.04em}.ibm-st b.w{color:var(--ng)}.ibm-st small{font-size:14px;color:var(--mu)}
 .ibm-cv{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}.ibm-cv svg{display:block;overflow:visible}
 .ibm-cv path{fill:none;stroke-linejoin:round}.ibm-cv text{font-family:inherit;fill:var(--mu)}.ibm-cv .c{text-anchor:middle}.ibm-cv .ax{font-weight:600}
-.ibm-cv .gr{stroke:var(--ln);stroke-width:1}.ibm-cv .pr{stroke:var(--s4);stroke-width:2}.ibm-cv .m2x{stroke:var(--a20);stroke-width:1.2}.ibm-cv .m5{stroke:var(--a50);stroke-width:1.3}.ibm-cv .m1{stroke:var(--a120);stroke-width:1.3}.ibm-cv .m2{stroke:var(--a200);stroke-width:1.9}
-.ibm-cv .bb{stroke:var(--mu);stroke-width:1.4;stroke-dasharray:3 4}.ibm-cv .fb,.ibm-cv .mk{stroke:var(--mu);stroke-width:1;stroke-dasharray:5 5;opacity:.7}.ibm-cv .fx{font-size:.9em}
+.ibm-cv .gr{stroke:var(--ln);stroke-width:1}.ibm-cv .pr{stroke:var(--s4);stroke-width:1.35}.ibm-cv .m2x{stroke:var(--a20);stroke-width:1}.ibm-cv .m5{stroke:var(--a50);stroke-width:1.05}.ibm-cv .m1{stroke:var(--a120);stroke-width:1.05}.ibm-cv .m2{stroke:var(--a200);stroke-width:1.35}
+.ibm-cv .bb{stroke:var(--mu);stroke-width:1.05;stroke-dasharray:3 4}.ibm-cv .fb,.ibm-cv .mk{stroke:var(--mu);stroke-width:1;stroke-dasharray:5 5;opacity:.7}.ibm-cv .fx{font-size:.9em}
 .ibm-cv .vp{fill:var(--mu);opacity:.2}.ibm-cv .vp.m{fill:var(--al);opacity:.5}.ibm-cv .ku{fill:var(--gd);opacity:.2}.ibm-cv .kd{fill:var(--up);opacity:.2}
 .ibm-cv .cu{fill:var(--up);stroke:var(--up)}.ibm-cv .cd{fill:var(--dn);stroke:var(--dn)}.ibm-cv .hu{fill:var(--up);opacity:.55}.ibm-cv .hd{fill:var(--dn);opacity:.55}
-.ibm-cv .rs{stroke:var(--vi);stroke-width:1.5}.ibm-cv .sg{stroke:var(--al);stroke-width:1.6}.ibm-cv .bd{fill:var(--mu);opacity:.09}.ibm-cv .nm{font-weight:700}
-.ibm-cv .dt{fill:var(--s4);stroke:var(--cd);stroke-width:2}.ibm-cv .cr{stroke:var(--mu);stroke-width:1;stroke-dasharray:3 3}
+.ibm-cv .rs{stroke:var(--vi);stroke-width:1.2}.ibm-cv .sg{stroke:var(--al);stroke-width:1.2}.ibm-cv .bd{fill:var(--mu);opacity:.09}.ibm-cv .nm{font-weight:700}
+.ibm-cv .dt{fill:var(--s4);stroke:var(--cd);stroke-width:1.5}.ibm-cv .cr{stroke:var(--mu);stroke-width:1;stroke-dasharray:3 3}
 .ibm-lg{display:flex;flex-wrap:wrap;gap:3px 16px;font-size:13.5px;color:var(--mu);margin-top:8px;min-height:20px}.ibm-lg b{color:var(--tx)}
 .ibm-lg i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:6px;vertical-align:3px;background:var(--s4)}.ibm-lg .m5{background:var(--gd)}.ibm-lg .m1{background:var(--mu)}.ibm-lg .m2,.ibm-lg .vq{background:var(--al)}.ibm-lg .vq{opacity:.55;height:9px;vertical-align:0}
 .ib-foot1{text-align:center;font-size:13.5px;color:#7f8ea6;margin:30px 0 10px}.ib-foot1 a{color:inherit!important;text-decoration:none!important;padding:10px 8px;display:inline-block}.ib-foot1 a:hover{text-decoration:underline!important}html.light .ib-foot1{color:#526074}
@@ -95,9 +95,9 @@ html.light body #tab-strategy>.g2>.sec-card{background:#fff!important;border:1px
 /* 기술적분석: 이동평균선 네 색과 끝 이름표, 슈퍼트렌드, 지지·저항선, 엘리엇 */
 .ibm{--a20:#ead94c;--a50:#4fcf9f;--a120:#b795ff;--a200:#ff9a3d}html.light .ibm{--a20:#9a8200;--a50:#0b8a60;--a120:#6d3fd1;--a200:#c8560a}
 .ibm-cv .en,.ibm-cv .hl{font-weight:800}.ibm-cv .tm2x{fill:var(--a20)}.ibm-cv .tm5{fill:var(--a50)}.ibm-cv .tm1{fill:var(--a120)}.ibm-cv .tm2{fill:var(--a200)}
-.ibm-cv .su{stroke:var(--gd);stroke-width:2.2}.ibm-cv .sd{stroke:#e08bd0;stroke-width:2.2}.ibm-lg .su{background:var(--gd)}.ibm-lg .sd{background:#e08bd0}
-.ibm-cv .r1,.ibm-cv .r0{stroke:var(--tx);stroke-width:1.3;stroke-dasharray:7 5;opacity:.75}.ibm-cv .hl{fill:var(--tx);paint-order:stroke;stroke:var(--cd);stroke-width:4px}
-.ibm-cv .ew{stroke:var(--bl);stroke-width:2.4}.ibm-cv .eo{fill:var(--bl)}.ibm-cv .et{fill:var(--cd);font-weight:800;text-anchor:middle}
+.ibm-cv .su{stroke:var(--gd);stroke-width:1.45}.ibm-cv .sd{stroke:#e08bd0;stroke-width:1.45}.ibm-lg .su{background:var(--gd)}.ibm-lg .sd{background:#e08bd0}
+.ibm-cv .r1,.ibm-cv .r0{stroke:var(--tx);stroke-width:1.05;stroke-dasharray:7 5;opacity:.7}.ibm-cv .hl{fill:var(--tx);paint-order:stroke;stroke:var(--cd);stroke-width:4px}
+.ibm-cv .ew{stroke:var(--bl);stroke-width:1.6}.ibm-cv .eo{fill:var(--bl)}.ibm-cv .et{fill:var(--cd);font-weight:800;text-anchor:middle}
 .ibm-lg b.up{color:var(--up)}.ibm-lg b.dn{color:var(--dn)}.ibm-lg .ewt b{color:var(--bl)}
 .ibm-op{gap:10px 28px}.ibm-r{display:flex;align-items:center;gap:10px;min-width:0}.ibm-r>b{flex:none;font-size:13px;font-weight:700;color:var(--mu)}
 @media(max-width:1200px){.ibm-op{flex-direction:column;align-items:flex-start}}
@@ -108,3 +108,30 @@ html.light body #tab-strategy>.g2>.sec-card{background:#fff!important;border:1px
 @media(max-width:760px){#tab-chart .ibm .ibm-h h2{font-size:19px!important}}
 /* 옛 밸류 묶음은 출처가 섞여 있어 숨긴다. 새 화면은 /valuation-band/ */
 #tab-macro #s1{display:none!important}
+
+/* 현재 시장 현황 카드 제목: 눈부신 순백 대신 은은한 카테고리별 파스텔 톤 */
+.ibm-g .ibm-c:nth-child(1) u{color:#b7d4f5}
+.ibm-g .ibm-c:nth-child(2) u{color:#c2cdf7}
+.ibm-g .ibm-c:nth-child(3) u{color:#e4cca3}
+.ibm-g .ibm-c:nth-child(4) u{color:#d3c2f0}
+.ibm-g .ibm-c:nth-child(5) u{color:#e4bfb9}
+.ibm-g .ibm-c:nth-child(6) u{color:#b3dccb}
+.ibm-g .ibm-c:nth-child(7) u{color:#abd9df}
+.ibm-g .ibm-c:nth-child(8) u{color:#e1d0a8}
+.ibm-g .ibm-c:nth-child(9) u{color:#e3c3a6}
+.ibm-g .ibm-c:nth-child(10) u{color:#b5d3e0}
+.ibm-g .ibm-c:nth-child(11) u{color:#d9c1de}
+.ibm-g .ibm-c:nth-child(12) u{color:#c3dcb6}
+html.light .ibm-g .ibm-c:nth-child(1) u{color:#24558a}
+html.light .ibm-g .ibm-c:nth-child(2) u{color:#374999}
+html.light .ibm-g .ibm-c:nth-child(3) u{color:#8a5a18}
+html.light .ibm-g .ibm-c:nth-child(4) u{color:#5e4296}
+html.light .ibm-g .ibm-c:nth-child(5) u{color:#8e443d}
+html.light .ibm-g .ibm-c:nth-child(6) u{color:#1f6e58}
+html.light .ibm-g .ibm-c:nth-child(7) u{color:#1c6873}
+html.light .ibm-g .ibm-c:nth-child(8) u{color:#7d5f1c}
+html.light .ibm-g .ibm-c:nth-child(9) u{color:#8c5223}
+html.light .ibm-g .ibm-c:nth-child(10) u{color:#275f78}
+html.light .ibm-g .ibm-c:nth-child(11) u{color:#6d417a}
+html.light .ibm-g .ibm-c:nth-child(12) u{color:#3a6b2c}
+@media(prefers-reduced-motion:reduce){.ibm *,.ibk *,.ibm *::before,.ibk *::before,.ibm *::after,.ibk *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
