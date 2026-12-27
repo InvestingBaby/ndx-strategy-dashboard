@@ -137,3 +137,50 @@ html.light .ibm-g .ibm-c:nth-child(12) u{color:#3a6b2c}
 @media(prefers-reduced-motion:reduce){.ibm *,.ibk *,.ibm *::before,.ibk *::before,.ibm *::after,.ibk *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
 #tab-hub-game .ibk-b{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:640px){#tab-hub-game .ibk-b{grid-template-columns:minmax(0,1fr)}}
+
+/* 2026-12-28: 현황판 12개 카드 클릭 상세 차트 + 메인 하단 미니 블로그·쇼츠 피드 */
+button.ibm-c{appearance:none;width:100%;text-align:left;font-family:inherit;cursor:pointer;transition:border-color .15s ease,transform .15s ease,box-shadow .15s ease}
+button.ibm-c:hover{border-color:var(--bl);transform:translateY(-1px)}
+button.ibm-c:focus-visible{outline:2px solid var(--bl);outline-offset:2px}
+button.ibm-c.on{border-color:var(--bl);box-shadow:0 0 0 1px var(--bl)}
+.ibm-c .ch-hint{font-size:11px;font-weight:600;color:var(--mu);opacity:.55;margin-left:auto;transition:opacity .15s,color .15s}
+button.ibm-c:hover .ch-hint,button.ibm-c.on .ch-hint{opacity:1;color:var(--bl)}
+.ibm-dc{margin-top:12px;background:var(--cd);border:1px solid var(--ln);border-radius:16px;padding:16px 20px 14px}
+.ibm-dc-hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.ibm-dc-tt{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px}
+.ibm-dc-tt h3{margin:0!important;padding:0!important;border:0!important;background:none!important;font-size:17px!important;font-weight:800!important;color:var(--tx)!important;letter-spacing:-.03em!important}
+.ibm-dc-tt b{font-size:22px;font-weight:800;color:var(--tx);font-variant-numeric:tabular-nums}
+.ibm-dc-tt span{font-size:12.5px;color:var(--mu)}
+.ibm-dc-act{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.ibm-dc-go{display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:0 11px;border-radius:9px;border:1px solid var(--ln);background:var(--p2);color:var(--tx)!important;font-size:12.5px;font-weight:700;text-decoration:none!important;cursor:pointer;font-family:inherit;white-space:nowrap}
+.ibm-dc-go:hover{border-color:var(--bl);color:var(--bl)!important}
+.ibm-dc-x{appearance:none;border:1px solid var(--ln);background:none;color:var(--mu);min-height:34px;padding:0 10px;border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.ibm-dc-x:hover{border-color:var(--tx);color:var(--tx)}
+.ibm-dc-st{display:flex;flex-wrap:wrap;gap:6px 24px;margin:0 0 10px;font-size:13px;color:var(--mu);font-variant-numeric:tabular-nums}
+.ibm-dc-st b{color:var(--tx);font-weight:700;margin-left:5px}
+.ibm-dc-cv{position:relative;width:100%;height:220px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.ibm-dc-cv svg{display:block;width:100%;height:100%;overflow:visible}
+.ibm-dc-cv .gr{stroke:var(--ln);stroke-width:1;fill:none}
+.ibm-dc-cv .mk{stroke:var(--al);stroke-width:1;stroke-dasharray:4 4;fill:none;opacity:.85}
+.ibm-dc-cv .ln{stroke:var(--bl);stroke-width:2;fill:none;stroke-linejoin:round}
+.ibm-dc-cv .ar{fill:var(--bl);opacity:.10}
+.ibm-dc-cv .cx{stroke:var(--mu);stroke-width:1;stroke-dasharray:3 3;fill:none}
+.ibm-dc-cv text{font-family:inherit;font-size:11px;fill:var(--mu)}
+.ibm-dc-rd{min-height:20px;margin-top:6px;font-size:12.5px;color:var(--mu);font-variant-numeric:tabular-nums}
+.ibm-dc-rd b{color:var(--tx)}
+.ibm-feed{min-height:0!important;margin-top:26px!important;padding-top:16px;border-top:1px solid var(--ln)}
+.ibm-feed:empty{display:none;padding:0;border:0;margin:0!important}
+.ibm-fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px}
+.ibm-fc-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+.ibm-fc-h span{font-size:12px;font-weight:700;color:var(--mu);letter-spacing:-.01em}
+.ibm-fc-h a{font-size:11.5px;color:var(--mu)!important;text-decoration:none!important;opacity:.8}
+.ibm-fc-h a:hover{color:var(--bl)!important;opacity:1}
+.ibm-fl{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.ibm-fl a{display:flex;align-items:center;gap:8px;padding:5px 6px;margin:0 -6px;border-radius:8px;text-decoration:none!important;color:var(--mu)!important;font-size:12.5px;line-height:1.35;transition:background .12s,color .12s}
+.ibm-fl a:hover{background:var(--p2);color:var(--tx)!important}
+.ibm-fl .tg{flex:none;font-size:11px;font-weight:700;color:var(--mu);opacity:.7;font-variant-numeric:tabular-nums;min-width:34px}
+.ibm-fl .tt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tx);font-weight:500;opacity:.88}
+.ibm-fl a:hover .tt{opacity:1}
+.ibm-fl .ar{flex:none;font-size:11px;opacity:.45}
+.ibm-fl a:hover .ar{opacity:.9;color:var(--bl)}
+@media(max-width:760px){.ibm-fg{grid-template-columns:1fr;gap:14px}.ibm-dc{padding:14px 12px}.ibm-dc-cv{height:190px}}

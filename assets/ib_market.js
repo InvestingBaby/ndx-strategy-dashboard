@@ -20,28 +20,167 @@
     for (var i = (v.length - 1) % st; i < v.length; i += st) p.push((i / (v.length - 1) * (W - 8)).toFixed(1) + ' ' + y(v[i]));
     return '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">' + (ok(mark) ? '<path class="mk" d="M0 ' + y(mark) + 'H' + W + '"/>' : '') + '<path class="ln" d="M' + p.join('L') + '"/></svg><i style="top:' + (y(v[v.length - 1]) / H * 100).toFixed(1) + '%"></i>';
   }
+  var IND = { active: null, days: 252, list: [] };
+  function fmtIndVal(v, d, u, signed) {
+    if (!ok(v)) return '-';
+    return (signed ? sg(v, d, u) : n(v, d) + (u || ''));
+  }
+  function buildIndSeries(it) {
+    var src = it.src === 'spx' ? (M.spx_series || []) : (it.src === 'fx' ? (M.fx_series || []) : (M.series || []));
+    var out = [];
+    for (var i = 0; i < src.length; i++) {
+      var r = src[i], v = r[it.key];
+      if (ok(v)) out.push({ d: r.d, v: Number(v) });
+    }
+    return out;
+  }
+  function renderIndChart() {
+    var box = document.getElementById('ibIndChart');
+    if (!box) return;
+    Array.prototype.forEach.call(B.querySelectorAll('button.ibm-c[data-ind]'), function (btn) {
+      var on = btn.getAttribute('data-ind') === IND.active;
+      btn.classList.toggle('on', on);
+      btn.setAttribute('aria-expanded', String(on));
+    });
+    if (!IND.active) { box.hidden = true; box.innerHTML = ''; return; }
+    var it = null;
+    for (var k = 0; k < IND.list.length; k++) { if (IND.list[k].id === IND.active) { it = IND.list[k]; break; } }
+    if (!it) { box.hidden = true; return; }
+    var full = buildIndSeries(it);
+    var sub = full.slice(-IND.days);
+    if (sub.length < 5) sub = full;
+    var vals = sub.map(function (r) { return r.v; });
+    var mn = Math.min.apply(0, vals), mx = Math.max.apply(0, vals);
+    var avg = vals.reduce(function (a, b) { return a + b; }, 0) / (vals.length || 1);
+    var L = M.latest;
+    var pBtns = [[63, '3M'], [126, '6M'], [252, '1Y'], [756, '3Y'], [1260, '5Y']].filter(function (p) {
+      return full.length >= p[0] * 0.6 || p[0] <= 252;
+    }).map(function (p) {
+      return '<button type="button" data-ind-n="' + p[0] + '" aria-pressed="' + String(IND.days === p[0]) + '">' + p[1] + '</button>';
+    }).join('');
+    var jumpBtn = '';
+    if (it.techIdx) {
+      jumpBtn = '<button type="button" class="ibm-dc-go" data-ind-tech="' + it.techIdx + '">기술적분석 차트 ↓</button>';
+    } else if (it.href) {
+      jumpBtn = '<a class="ibm-dc-go" href="' + it.href + '">전략·상세 보기 →</a>';
+    }
+    var statsHtml = it.id === 'yc'
+      ? '<span>10년물<b>' + n(L.t10, 2) + '%</b></span><span>2년물<b>' + n(L.t2, 2) + '%</b></span><span>10년−2년<b>' + sg(L.spread_10_2, 2, '%p') + '</b></span><span>차트 기준<b>미국 10년 금리 추이</b></span>'
+      : '<span>현재<b>' + it.val + '</b></span><span>기간 최고<b>' + fmtIndVal(mx, it.dec, it.unit, it.signed) + '</b></span><span>기간 최저<b>' + fmtIndVal(mn, it.dec, it.unit, it.signed) + '</b></span><span>기간 평균<b>' + fmtIndVal(avg, it.dec, it.unit, it.signed) + '</b></span>';
+    box.hidden = false;
+    box.innerHTML =
+      '<div class="ibm-dc-hd">' +
+        '<div class="ibm-dc-tt"><h3>' + it.name + '</h3><b>' + it.val + '</b><span>' + it.note + '</span></div>' +
+        '<div class="ibm-dc-act"><div class="ibm-s" role="group" aria-label="기간">' + pBtns + '</div>' + jumpBtn + '<button type="button" class="ibm-dc-x" data-ind-close>닫기 ✕</button></div>' +
+      '</div>' +
+      '<div class="ibm-dc-st">' + statsHtml + '</div>' +
+      '<div class="ibm-dc-cv" id="ibIndCv"></div>' +
+      '<div class="ibm-dc-rd" id="ibIndRd">차트 위에 마우스나 손가락을 올리면 날짜별 값을 볼 수 있어요.</div>';
+    var cv = document.getElementById('ibIndCv'), rd = document.getElementById('ibIndRd');
+    if (!cv || !sub.length) return;
+    var W = Math.max(300, cv.clientWidth || 720), H = cv.clientHeight || 220, PR = 54, PT = 10, PB = 22, X = W - PR, CH = H - PT - PB;
+    var lo = mn, hi = mx;
+    if (ok(it.mark)) { lo = Math.min(lo, it.mark); hi = Math.max(hi, it.mark); }
+    var pad = (hi - lo) * 0.08 || 1; lo -= pad; hi += pad;
+    var gx = function (i) { return sub.length > 1 ? (i / (sub.length - 1)) * X : X / 2; };
+    var gy = function (v) { return PT + (1 - (v - lo) / (hi - lo)) * CH; };
+    var g = '';
+    for (var t = 0; t <= 4; t++) {
+      var tv = lo + (hi - lo) * (t / 4), yy = gy(tv).toFixed(1);
+      g += '<path class="gr" d="M0 ' + yy + 'H' + X + '"/><text x="' + (X + 6) + '" y="' + (Number(yy) + 4) + '">' + fmtIndVal(tv, it.dec, it.unit, it.signed) + '</text>';
+    }
+    if (ok(it.mark)) {
+      var my = gy(it.mark).toFixed(1);
+      g += '<path class="mk" d="M0 ' + my + 'H' + X + '"/><text x="4" y="' + (Number(my) - 4) + '">기준 ' + fmtIndVal(it.mark, it.dec, it.unit, it.signed) + '</text>';
+    }
+    var pts = [], step = Math.max(1, Math.floor(sub.length / 260));
+    for (var i = 0; i < sub.length; i += step) pts.push(gx(i).toFixed(1) + ' ' + gy(sub[i].v).toFixed(1));
+    if ((sub.length - 1) % step !== 0) pts.push(gx(sub.length - 1).toFixed(1) + ' ' + gy(sub[sub.length - 1].v).toFixed(1));
+    var dLine = 'M' + pts.join('L');
+    var dArea = dLine + 'L' + gx(sub.length - 1).toFixed(1) + ' ' + (PT + CH).toFixed(1) + 'L0 ' + (PT + CH).toFixed(1) + 'Z';
+    g += '<path class="ar" d="' + dArea + '"/><path class="ln" d="' + dLine + '"/>';
+    // X-axis labels
+    var lastX = -99, yr = sub.length > 270;
+    for (var j = 0; j < sub.length; j++) {
+      var lbl = yr ? sub[j].d.slice(0, 4) : sub[j].d.slice(2, 7);
+      var prev = j > 0 ? (yr ? sub[j - 1].d.slice(0, 4) : sub[j - 1].d.slice(2, 7)) : '';
+      if (j === 0 || lbl !== prev) {
+        var xx = gx(j);
+        if (xx - lastX > 64 && xx < X - 26) {
+          g += '<text x="' + xx.toFixed(1) + '" y="' + (H - 4) + '">' + lbl + '</text>';
+          lastX = xx;
+        }
+      }
+    }
+    g += '<path class="cx" d=""/><circle class="dot" cx="-99" cy="-99" r="4" fill="var(--bl)" stroke="var(--cd)" stroke-width="2"/>';
+    cv.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + it.name + ' 추이 차트">' + g + '</svg>';
+    var cxEl = cv.querySelector('.cx'), dotEl = cv.querySelector('.dot');
+    var onMove = function (e) {
+      var rect = cv.getBoundingClientRect();
+      var px = Math.max(0, Math.min(X, (e.clientX - rect.left) * (W / (rect.width || W))));
+      var idx = Math.max(0, Math.min(sub.length - 1, Math.round((px / X) * (sub.length - 1))));
+      var pt = sub[idx], xPos = gx(idx).toFixed(1), yPos = gy(pt.v).toFixed(1);
+      cxEl.setAttribute('d', 'M' + xPos + ' ' + PT + 'V' + (PT + CH));
+      dotEl.setAttribute('cx', xPos); dotEl.setAttribute('cy', yPos);
+      rd.innerHTML = pt.d + ' · ' + it.name + ' <b>' + fmtIndVal(pt.v, it.dec, it.unit, it.signed) + '</b>';
+    };
+    cv.addEventListener('pointermove', onMove);
+    cv.addEventListener('pointerdown', onMove);
+    cv.addEventListener('pointerleave', function () {
+      cxEl.setAttribute('d', ''); dotEl.setAttribute('cx', '-99'); dotEl.setAttribute('cy', '-99');
+      rd.textContent = '차트 위에 마우스나 손가락을 올리면 날짜별 값을 볼 수 있어요.';
+    });
+  }
+
   function board() {
     var L = M.latest, q = M.metrics || {}, s = M.series.slice(-252), p = (M.spx_series || []).slice(-252), fx = (M.fx_series || []).slice(-252), P = M.peak_info || {}, day = M.market_close_date || L.date;
     var col = function (a, k) { return a.map(function (r) { return r[k]; }); };
     var C = [
-      ['S&amp;P 500', n(L.spx_close), sg(L.spx_chg, 2, '%'), L.spx_chg, '하루 변화', col(p, 'c'), null, (M.as_of || {}).spx],
-      ['나스닥100', n(L.close), sg(L.change_pct, 2, '%'), L.change_pct, '하루 변화', col(s, 'c'), null, (q.ndx || {}).as_of, (q.ndx || {}).stale],
-      ['하이일드 스프레드', n(L.hy, 2) + '%', L.hy >= 5 ? '!불안' : L.hy >= 4 || L.hy_chg20_bp >= 40 ? '!주의' : '안정', 0, '회사채 불안, 4%부터 주의', col(s, 'hy'), 4, (q.hy || {}).as_of, (q.hy || {}).stale],
-      ['VIX', n(L.vix, 1), L.vix < 15 ? '잔잔함' : L.vix < 20 ? '보통' : L.vix < 30 ? '!불안' : '!매우 불안', 0, '변동성. 20부터 불안', col(s, 'vix'), 20, (q.vix || {}).as_of, (q.vix || {}).stale, '/strategy/vix/'],
-      ['공포탐욕지수', n(L.fg), L.fg_label || '', 0, '25 이하 극단적 공포', col(s, 'fg'), 25, (q.fg || {}).as_of, (q.fg || {}).stale, '/fear-greed/'],
-      ['2년 최고가 대비', n(P.drawdown_104w_pct, 1) + '%', '', 0, '나스닥100. 최고 ' + n(P.high_104w), col(s, 'dd'), null, (q.ndx || {}).as_of, 0, '/nasdaq-backtest/'],
-      ['200일선 거리', sg(L.disp200, 1, '%'), L.disp200 < 0 ? '!아래' : '위', 0, '나스닥100. 0%가 200일선', col(s, 'd200'), 0, (q.ndx || {}).as_of, 0, '/nasdaq-200ma/'],
-      ['미국 10년 금리', n(L.t10, 2) + '%', L.t10 >= 5 ? '!높음' : '', 0, '5%부터 부담', col(s, 't10'), 5, (q.t10 || {}).as_of, (q.t10 || {}).stale],
-      ['장단기 금리차', sg(L.spread_10_2, 2, '%p'), L.spread_10_2 < 0 ? '!역전' : '정상', 0, '10년 ' + n(L.t10, 2) + '% − 2년 ' + n(L.t2, 2) + '%', null, null, (M.as_of || {}).t2],
-      ['원·달러 환율', n(L.usdkrw) + '원', sg(L.usdkrw_chg, 2, '%'), L.usdkrw_chg, '하루 변화', col(fx, 'c'), null, fx.length ? (fx[fx.length - 1].d > day ? day : fx[fx.length - 1].d) : ''],
-      ['풋/콜 비율', n(L.pcr, 2), L.pcr >= 1 ? '!방어 쏠림' : '보통', 0, '1부터 하락 대비가 많음', col(s, 'pcr'), 1, (q.pcr || {}).as_of, (q.pcr || {}).stale],
-      ['RSI', n(L.rsi), L.rsi >= 70 ? '!과열' : L.rsi <= 30 ? '!과매도' : '보통', 0, '70 과열, 30 과매도', col(s, 'rsi'), 70, (q.ndx || {}).as_of, 0, '/strategy/rsi/']
+      { id: 'spx', name: 'S&amp;P 500', val: n(L.spx_close), sub: sg(L.spx_chg, 2, '%'), chg: L.spx_chg, note: '하루 변화', sp: col(p, 'c'), mark: null, asof: (M.as_of || {}).spx, stale: 0, src: 'spx', key: 'c', dec: 0, unit: '', signed: 0, techIdx: 'spx' },
+      { id: 'ndx', name: '나스닥100', val: n(L.close), sub: sg(L.change_pct, 2, '%'), chg: L.change_pct, note: '하루 변화', sp: col(s, 'c'), mark: null, asof: (q.ndx || {}).as_of, stale: (q.ndx || {}).stale, src: 'ndx', key: 'c', dec: 0, unit: '', signed: 0, techIdx: 'ndx' },
+      { id: 'hy', name: '하이일드 스프레드', val: n(L.hy, 2) + '%', sub: L.hy >= 5 ? '!불안' : L.hy >= 4 || L.hy_chg20_bp >= 40 ? '!주의' : '안정', chg: 0, note: '회사채 불안, 4%부터 주의', sp: col(s, 'hy'), mark: 4, asof: (q.hy || {}).as_of, stale: (q.hy || {}).stale, src: 'ndx', key: 'hy', dec: 2, unit: '%', signed: 0, href: '/strategy/thermometer/' },
+      { id: 'vix', name: 'VIX', val: n(L.vix, 1), sub: L.vix < 15 ? '잔잔함' : L.vix < 20 ? '보통' : L.vix < 30 ? '!불안' : '!매우 불안', chg: 0, note: '변동성. 20부터 불안', sp: col(s, 'vix'), mark: 20, asof: (q.vix || {}).as_of, stale: (q.vix || {}).stale, src: 'ndx', key: 'vix', dec: 1, unit: '', signed: 0, href: '/strategy/vix/' },
+      { id: 'fg', name: '공포탐욕지수', val: n(L.fg), sub: L.fg_label || '', chg: 0, note: '25 이하 극단적 공포', sp: col(s, 'fg'), mark: 25, asof: (q.fg || {}).as_of, stale: (q.fg || {}).stale, src: 'ndx', key: 'fg', dec: 0, unit: '', signed: 0, href: '/fear-greed/' },
+      { id: 'dd', name: '2년 최고가 대비', val: n(P.drawdown_104w_pct, 1) + '%', sub: '', chg: 0, note: '나스닥100. 최고 ' + n(P.high_104w), sp: col(s, 'dd'), mark: null, asof: (q.ndx || {}).as_of, stale: 0, src: 'ndx', key: 'dd', dec: 1, unit: '%', signed: 0, href: '/nasdaq-backtest/' },
+      { id: 'd200', name: '200일선 거리', val: sg(L.disp200, 1, '%'), sub: L.disp200 < 0 ? '!아래' : '위', chg: 0, note: '나스닥100. 0%가 200일선', sp: col(s, 'd200'), mark: 0, asof: (q.ndx || {}).as_of, stale: 0, src: 'ndx', key: 'd200', dec: 1, unit: '%', signed: 1, href: '/nasdaq-200ma/' },
+      { id: 't10', name: '미국 10년 금리', val: n(L.t10, 2) + '%', sub: L.t10 >= 5 ? '!높음' : '', chg: 0, note: '5%부터 부담', sp: col(s, 't10'), mark: 5, asof: (q.t10 || {}).as_of, stale: (q.t10 || {}).stale, src: 'ndx', key: 't10', dec: 2, unit: '%', signed: 0 },
+      { id: 'yc', name: '장단기 금리차', val: sg(L.spread_10_2, 2, '%p'), sub: L.spread_10_2 < 0 ? '!역전' : '정상', chg: 0, note: '10년 ' + n(L.t10, 2) + '% − 2년 ' + n(L.t2, 2) + '%', sp: null, mark: 5, asof: (M.as_of || {}).t2, stale: 0, src: 'ndx', key: 't10', dec: 2, unit: '%', signed: 0 },
+      { id: 'fx', name: '원·달러 환율', val: n(L.usdkrw) + '원', sub: sg(L.usdkrw_chg, 2, '%'), chg: L.usdkrw_chg, note: '하루 변화', sp: col(fx, 'c'), mark: null, asof: fx.length ? (fx[fx.length - 1].d > day ? day : fx[fx.length - 1].d) : '', stale: 0, src: 'fx', key: 'c', dec: 0, unit: '원', signed: 0, href: '/us-stock-fx-return/' },
+      { id: 'pcr', name: '풋/콜 비율', val: n(L.pcr, 2), sub: L.pcr >= 1 ? '!방어 쏠림' : '보통', chg: 0, note: '1부터 하락 대비가 많음', sp: col(s, 'pcr'), mark: 1, asof: (q.pcr || {}).as_of, stale: (q.pcr || {}).stale, src: 'ndx', key: 'pcr', dec: 2, unit: '', signed: 0 },
+      { id: 'rsi', name: 'RSI', val: n(L.rsi), sub: L.rsi >= 70 ? '!과열' : L.rsi <= 30 ? '!과매도' : '보통', chg: 0, note: '70 과열, 30 과매도', sp: col(s, 'rsi'), mark: 70, asof: (q.ndx || {}).as_of, stale: 0, src: 'ndx', key: 'rsi', dec: 1, unit: '', signed: 0, href: '/strategy/rsi/' }
     ];
+    IND.list = C;
     var late = (Date.now() - Date.parse(day + 'T21:00:00Z')) / 864e5 > 4.6;
-    B.innerHTML = '<div class="ibm-h"><h2>현재 시장 현황</h2><span' + (late ? ' class="ol"' : '') + '>' + md(day) + ' 마감' + (late ? ' · 갱신이 늦어지고 있어요' : '') + '</span></div><div class="ibm-g">' + C.map(function (c) {
-      var pill = c[2] && !/%/.test(c[2]), warn = c[2].charAt(0) === '!', old = c[8] || (c[7] && c[7] !== day), tg = c[9] ? 'a' : 'div';
-      return '<' + tg + (c[9] ? ' href="' + c[9] + '"' : '') + ' class="ibm-c"><u>' + c[0] + (old ? '<em>' + md(c[7]) + ' 값</em>' : '') + '</u><div><b>' + c[1] + '</b>' + (c[2] ? '<s class="' + (pill ? 'pl' + (warn ? ' w' : '') : c[3] >= 0 ? 'up' : 'dn') + '">' + c[2].replace('!', '') + '</s>' : '') + '</div>' + (c[5] ? '<span class="sp">' + spark(c[5], c[6]) + '</span>' : '<span class="sp yc"><i><q style="width:' + Math.min(78, L.t10 * 13) + '%"></q>10년</i><i><q style="width:' + Math.min(78, L.t2 * 13) + '%"></q>2년</i></span>') + '<small>' + c[4] + '</small></' + tg + '>';
-    }).join('') + '</div><p class="ibm-n">선은 최근 1년, 점선은 기준값. 출처: Yahoo Finance, FRED, CNN</p>';
+    B.innerHTML = '<div class="ibm-h"><h2>현재 시장 현황</h2><span' + (late ? ' class="ol"' : '') + '>' + md(day) + ' 마감' + (late ? ' · 갱신이 늦어지고 있어요' : ' · 카드를 누르면 상세 차트') + '</span></div><div class="ibm-g">' + C.map(function (c) {
+      var pill = c.sub && !/%/.test(c.sub), warn = c.sub.charAt(0) === '!', old = c.stale || (c.asof && c.asof !== day);
+      return '<button type="button" class="ibm-c" data-ind="' + c.id + '" aria-expanded="false"><u><span>' + c.name + '</span>' + (old ? '<em>' + md(c.asof) + ' 값</em>' : '<span class="ch-hint">차트</span>') + '</u><div><b>' + c.val + '</b>' + (c.sub ? '<s class="' + (pill ? 'pl' + (warn ? ' w' : '') : c.chg >= 0 ? 'up' : 'dn') + '">' + c.sub.replace('!', '') + '</s>' : '') + '</div>' + (c.sp ? '<span class="sp">' + spark(c.sp, c.mark) + '</span>' : '<span class="sp yc"><i><q style="width:' + Math.min(78, L.t10 * 13) + '%"></q>10년</i><i><q style="width:' + Math.min(78, L.t2 * 13) + '%"></q>2년</i></span>') + '<small>' + c.note + '</small></button>';
+    }).join('') + '</div><div class="ibm-dc" id="ibIndChart" hidden></div><p class="ibm-n">선은 최근 1년, 점선은 기준값. 출처: Yahoo Finance, FRED, CNN</p>';
+    if (!B.ibIndBound) {
+      B.ibIndBound = 1;
+      B.addEventListener('click', function (e) {
+        var btn = e.target.closest('button.ibm-c[data-ind]');
+        if (btn) {
+          var id = btn.getAttribute('data-ind');
+          IND.active = (IND.active === id) ? null : id;
+          renderIndChart();
+          if (IND.active) {
+            var bx = document.getElementById('ibIndChart');
+            if (bx && bx.scrollIntoView) bx.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+          return;
+        }
+        var nb = e.target.closest('button[data-ind-n]');
+        if (nb) { IND.days = Number(nb.getAttribute('data-ind-n')) || 252; renderIndChart(); return; }
+        var tb = e.target.closest('button[data-ind-tech]');
+        if (tb) {
+          S.idx = tb.getAttribute('data-ind-tech') === 'spx' ? 'spx' : 'ndx';
+          done.t = 1; tech();
+          if (T && T.scrollIntoView) T.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+        if (e.target.closest('button[data-ind-close]')) { IND.active = null; renderIndChart(); }
+      });
+    }
   }
 
   // ── 기술적분석 ──
@@ -159,4 +298,36 @@
   window.addEventListener('ib-index', function (e) { S.idx = e.detail === 'spx' ? 'spx' : 'ndx'; if (done.t) tech(); });
   var rz, rw = 0; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { if (done.t && T.clientWidth && T.clientWidth !== rw) { rw = T.clientWidth; tech(); } }, 160); });
   fetch('/data/market_data.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) { M = j; start(); }).catch(function () { B.innerHTML = '<div class="ibm-h"><h2>현재 시장 현황</h2><span class="ol">자료를 불러오지 못했어요. 새로고침해 주세요.</span></div>'; });
+
+  // ── 메인 맨밑: 미니 블로그·쇼츠 최신글 피드 (절제된 텍스트 리스트) ──
+  (function loadLatestFeed() {
+    var F = document.getElementById('ibLatestFeed');
+    if (!F) return;
+    function esc(s) { return String(s || '').replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+    function shortDate(d) {
+      if (!d) return '';
+      if (/^\d{2}\.\d{2}$/.test(d)) return d;
+      var t = Date.parse(d);
+      if (isFinite(t)) { var dt = new Date(t); return String(dt.getMonth() + 1).padStart(2, '0') + '.' + String(dt.getDate()).padStart(2, '0'); }
+      return '';
+    }
+    fetch('/data/content_feed.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (!d) return;
+      var blogs = (d.blogs || []).slice(0, 3), shorts = (d.shorts || []).slice(0, 3);
+      if (!blogs.length && !shorts.length) return;
+      var bHtml = blogs.map(function (b) {
+        var u = b.url || 'https://blog.naver.com/investingbaby';
+        return '<li><a href="' + esc(u) + '" target="_blank" rel="noopener"><span class="tg">' + esc(shortDate(b.date) || '글') + '</span><span class="tt">' + esc(b.title) + '</span><span class="ar">↗</span></a></li>';
+      }).join('');
+      var sHtml = shorts.map(function (s) {
+        var u = s.url || 'https://www.youtube.com/@Invest_ing_Baby/shorts';
+        return '<li><a href="' + esc(u) + '" target="_blank" rel="noopener"><span class="tg">▶ ' + esc(shortDate(s.date)) + '</span><span class="tt">' + esc(s.title) + '</span><span class="ar">↗</span></a></li>';
+      }).join('');
+      F.innerHTML =
+        '<div class="ibm-fg">' +
+          '<div><div class="ibm-fc-h"><span>블로그 최신 글</span><a href="https://blog.naver.com/investingbaby" target="_blank" rel="noopener">블로그 전체 ↗</a></div><ul class="ibm-fl">' + bHtml + '</ul></div>' +
+          '<div><div class="ibm-fc-h"><span>유튜브 쇼츠</span><a href="https://www.youtube.com/@Invest_ing_Baby/shorts" target="_blank" rel="noopener">@Invest_ing_Baby ↗</a></div><ul class="ibm-fl">' + sHtml + '</ul></div>' +
+        '</div>';
+    }).catch(function () {});
+  })();
 })();
