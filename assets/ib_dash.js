@@ -762,7 +762,7 @@
   function simLoad() {
     var k = idx;
     if (M[k] !== undefined) { updateR5(); drawBhSvg(); if (page) sim(); return; }
-    get('/data/strategies_sim_' + k + '.json').then(function (j) { return j && j.hold ? j : get('/assets/ib_strategies_sim_' + k + '.json?v=20261228'); }).then(function (j) {
+    get('/data/strategies_sim_' + k + '.json').then(function (j) { return (j && j.hold && (k !== 'ndx' || (j.gear3 && j.simple2 && j.trend180))) ? j : get('/assets/ib_strategies_sim_' + k + '.json?v=20261228b'); }).then(function (j) {
       M[k] = j && j.hold ? j : null;
       if (k === idx) { updateR5(); drawBhSvg(); if (page) sim(); }
     });
@@ -1017,12 +1017,12 @@
   }
 
   function get(u) { return fetch(u, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
-  function good(j) { return j && j.strategies && j.strategies.length >= 10 ? j : null; }
+  function good(j, k) { if (!j || !j.strategies || j.strategies.length < 8) return null; if (!k || k === 'ndx') { var h = {}; j.strategies.forEach(function (s) { h[s.id] = 1; }); if (!h.gear3 || !h.simple2 || !h.trend180 || !h.temp) return null; } return j; }
   function load() {
-    var k = idx, p = J[k] ? Promise.resolve(J[k]) : (window.__ibD && window.__ibD[k] || get('/data/strategies_' + k + '.json')).then(function (j) { return good(j) || get('/assets/ib_strategies_' + k + '.json?v=20261228'); });
+    var k = idx, p = J[k] ? Promise.resolve(J[k]) : (window.__ibD && window.__ibD[k] || get('/data/strategies_' + k + '.json')).then(function (j) { return good(j, k) || get('/assets/ib_strategies_' + k + '.json?v=20261228b'); });
     p.then(function (j) {
       if (k !== idx) return;
-      if (!good(j)) { box.innerHTML = '<div class="ibh-c">지금은 전략 값을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</div>'; return; }
+      if (!good(j, k)) { box.innerHTML = '<div class="ibh-c">지금은 전략 값을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</div>'; return; }
       J[k] = D = j; S = {}; j.strategies.forEach(function (s) { S[s.id] = s; });
       if (page) detail(); else grid();
       if (!seen) { seen = true; if (!page) restore(); track('dash_view', {}); }

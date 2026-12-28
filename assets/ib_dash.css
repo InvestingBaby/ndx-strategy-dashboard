@@ -315,3 +315,7 @@ html.light .ibd-sig-strip .sg-chip{background:#fff;border-color:#cbd5e1}
   .ibd-alloc .fl-list li{grid-template-columns:50px 70px 1fr;grid-template-rows:auto auto;gap:3px 6px}
   .ibd-alloc .fl-list .rs{grid-column:1/-1;white-space:normal;font-size:10.5px}
 }
+
+/* === Fix Buy & Hold SVG positioning (override .ibd svg position:absolute) === */
+.ibd .ibd-bh-box .bh-svg-wrap{position:relative;width:100%;overflow:hidden}
+.ibd .ibd-bh-box svg{position:static!important;inset:auto!important;display:block;width:100%;height:auto}

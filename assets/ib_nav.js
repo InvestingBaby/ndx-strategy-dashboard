@@ -290,7 +290,7 @@
     var b = document.body, c = getComputedStyle(b), r;
     H.style.cssText = 'all:initial!important;display:block!important;position:relative!important;z-index:90!important;margin:-' + c.paddingTop + ' -' + c.paddingRight + ' ' + c.paddingTop + ' -' + c.paddingLeft + '!important';
     r = H.getBoundingClientRect(); // 본문이 가운데 정렬이거나 폭이 좁은 페이지
-    if (Math.abs(r.left + scrollX) > .5 || Math.abs(r.top + scrollY) > .5 || Math.abs(r.width - R.clientWidth) > .5) H.style.cssText = 'all:initial!important;display:block!important;position:absolute!important;z-index:90!important;top:0!important;left:0!important;width:100%!important';
+    if (Math.abs(r.left + scrollX) > 6 || Math.abs(r.width - R.clientWidth) > 8) H.style.cssText = 'all:initial!important;display:block!important;position:absolute!important;z-index:90!important;top:0!important;left:0!important;width:100%!important';
   }
   function place() {
     if (H.parentNode || !document.body) return;
