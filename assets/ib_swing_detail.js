@@ -11,7 +11,7 @@
     step3_balance: 'swing-balance',
     step3_safe: 'swing-safe'
   };
-  var state = { period: '30y', data: null };
+  var state = { period: '20y', data: null };
 
   function esc(s){
     return String(s == null ? '' : s)
