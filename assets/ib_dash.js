@@ -372,7 +372,7 @@
       }).join('') + '</div>' +
       '<div class="ibd-bh-bar" id="ibBhBar"></div>' +
       '<section class="ibd-bh-box" id="ibBhBox" aria-label="바이앤홀드 비교 차트"></section>' +
-      '<div class="ibd-k"><span>오늘 실행 ETF 예시: QQQ·IEF·SGOV (장기 백테스트는 ^NDX→QQQ 및 미국채 지수·펀드 접합 기준) · 상세 비교·시뮬레이션은 각 전략 클릭</span><span>다른 전략 ' + MORE.filter(function (id) { return !!S[id]; }).map(function (id) { return '<a href="/strategy/' + URL_[id] + '/">' + S[id].name + '</a>'; }).join(' · ') + '</span></div>';
+      '<div class="ibd-k"><span>오늘 실행 ETF 예시: QQQ·IEF·SGOV (장기 백테스트는 ^NDX→QQQ 및 미국채 지수·펀드 접합 기준) · 상세 비교·시뮬레이션은 각 전략 클릭</span><span>다른 전략 ' + MORE.filter(function (id) { return !!S[id]; }).map(function (id) { return '<a href="/strategy/' + URL_[id] + '/">' + S[id].name + '</a>'; }).join(' · ') + ' · <a href="/signal-record/">신호 성적표</a>' + '</span></div>';
     paint();
     simLoad();
     renderBhSection();
