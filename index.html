@@ -4068,7 +4068,7 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
 
 <link rel="stylesheet" href="/assets/ib_mobile.css?v=20261224">
 <link rel="stylesheet" href="/assets/ib_home.css?v=d20261226b">
-<link rel="stylesheet" href="/assets/ib_dash.css?v=20261228c">
+<link rel="stylesheet" href="/assets/ib_dash.css?v=20261228e">
   <link rel="stylesheet" href="/assets/ib_board.css?v=20261228a">
   <link rel="stylesheet" href="/assets/ib_swing_top4.css?v=20261228b">
 </head>
@@ -4202,7 +4202,7 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
         <p class="ib-foot1 tv">실시간 차트는 <a href="https://www.tradingview.com/?aff_id=1178037&amp;source=investingbaby" target="_blank" rel="noopener sponsored nofollow" style="color:var(--ac)">TradingView</a>(제휴 링크)</p>
         <p class="ib-foot1"><a href="/?tab=tab-hub-budget#ibGuide">사용법·자주 묻는 질문</a><a href="/calculators/">계산기 전체</a><a href="/?tab=tab-macro#glossarySection">용어 풀이</a></p>
       </div>
-      <script async src="/assets/ib_dash.js?v=20261228c"></script>
+      <script async src="/assets/ib_dash.js?v=20261228e"></script>
       <script async src="/assets/ib_market.js?v=20261228a"></script>
   <script defer src="/assets/ib_swing_top4.js?v=20261228b"></script>
       <script async src="/assets/ib_home.js?v=20261226d"></script>
@@ -5475,7 +5475,7 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
             <div class="k-sub">손실 상계로 줄어든 세금</div>
           </div>
           <div class="tax-kpi">
-            <div class="k-lbl">세후 실수령 순수익</div>
+            <div class="k-lbl">세후 실수령 수익금</div>
             <div class="k-val" id="taxAfterVal">-</div>
             <div class="k-sub" id="taxEffRate">실효세율 -</div>
           </div>
@@ -5558,7 +5558,7 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
               <span class="v103-tool-tag" style="color:#38bdf8;background:#38bdf818;border-color:#38bdf838;">환율 반영</span>
             </div>
             <h3 class="v103-tool-title">미국주식 환율·환차익 실질수익률</h3>
-            <p class="v103-tool-desc">주가 수익 + 환율 변동 + 환전 수수료 순수익</p>
+            <p class="v103-tool-desc">주가 수익 + 환율 변동 + 환전 수수료 수익금</p>
             <div class="v103-tool-cta" style="color:#38bdf8;">계산기 열기 →</div>
           </a>
     </div>
@@ -8087,7 +8087,7 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
         <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="color:var(--muted)">연 250만 원 공제${lossHarvest>0?' + 손익통산':''} 후 과세표준</span><b class="num">${fmtInt(taxable/10000)}만 원</b></div>
         <div style="display:flex;justify-content:space-between;margin-bottom:8px;padding-top:8px;border-top:1px solid var(--line);"><span style="font-weight:700;color:var(--alert)">예상 납부 양도소득세 (22%)</span><b class="num" style="font-size:20px;color:var(--alert)">${fmtInt(tax/10000)}만 원</b></div>
         ${savedTax > 0 ? `<div style="display:flex;justify-content:space-between;margin-bottom:6px;color:var(--accent);"><span>연말 손익통산 절세 효과</span><b class="num">-${fmtInt(savedTax/10000)}만 원 절감</b></div>` : ''}
-        <div style="display:flex;justify-content:space-between;"><span style="font-weight:700;color:var(--ok)">세후 실수령 순수익</span><b class="num" style="font-size:18px;color:var(--ok)">${fmtInt(netProfit/10000)}만 원</b></div>`;
+        <div style="display:flex;justify-content:space-between;"><span style="font-weight:700;color:var(--ok)">세후 실수령 수익금</span><b class="num" style="font-size:18px;color:var(--ok)">${fmtInt(netProfit/10000)}만 원</b></div>`;
     }
     ['taxBuy', 'taxSell', 'taxQty', 'taxFee', 'taxFxBuy', 'taxFxSell', 'taxLossHarvest'].filter(id=>$(id)).forEach(id => $(id).addEventListener('input', updateTax));
 
