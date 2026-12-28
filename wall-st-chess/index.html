@@ -5823,7 +5823,7 @@ label:has(#chkMobQuickBuy){display:none!important}.stock-card{-webkit-touch-call
 
   <section class="bottom-tray">
     <div id="fightInfo22" aria-live="off"></div>
-    <div id="mobileEco"><b id="money51"></b><button id="acct51" hidden></button><div id="acct3" role="group" aria-label="남은 돈 굴리기"><button data-k="cash"><b>채권</b><span></span></button><button data-k="idx"><b>나스닥</b><span></span></button><button data-k="lev"><b>나스닥 2배</b><span></span></button></div><button id="lev51">레버리지</button><button id="fed51">금리 인하</button></div>
+    <div id="mobileEco"><b id="money51"></b><button id="acct51" hidden></button><div id="acct3" role="group" aria-label="남은 돈 굴리기"><button data-k="cash"><b>채권</b><span></span></button><button data-k="idx"><b>S&amp;P500</b><span></span></button><button data-k="lev"><b>나스닥</b><span></span></button></div><button id="lev51">레버리지</button><button id="fed51">금리 인하</button></div>
     <div class="tray-top-row">
       <div class="item-bag" id="itemBag"></div>
       <div class="bench-rack" id="benchRack"></div>
@@ -6400,7 +6400,8 @@ window.__EST2={"r": ["data:image/webp;base64,UklGRo4uAABXRUJQVlA4WAoAAAAQAAAA2gA
     { id:'AVGO',  name:'브로드컴',       cost:4, traits:['칩','메모리'],cls:'archer',   hp:720, atk:116,spd:1.18, rng:3, color:'#b91c1c', skill:{ name:'ASIC 관통 레이저', type:'beam', desc:'튼튼한 적과 주변 2명을 꿰뚫어요' } },
     { id:'TSLA',  name:'테슬라',         cost:4, traits:['소비','AI'], cls:'assassin',hp:850, atk:136,spd:1.34, rng:1, color:'#dc2626', skill:{ name:'사이버 X-슬래시', type:'xslash', desc:'맨 뒤로 파고들어 적 3명을 베요' } },
     { id:'ANT',   name:'앤트로픽',       cost:4, traits:['AI','보안'],   cls:'mage',    hp:730, atk:108,spd:1.16, rng:3, color:'#c2683f', skill:{ name:'긴 생각 끝의 한 수', type:'buff_team', desc:'한 명에게 큰 피해, 쓸 때마다 40% 더 세져요' } },
-    \1    { id:'SKHYNIX', hidden:true, name:'SK하이닉스', cost:5, traits:['칩','테크','산업'], cls:'mage', hp:1420, atk:162, spd:1.25, rng:3, color:'#e11d48', skill:{ name:'HBM4 초고대역폭 폭격', type:'hbm_overdrive', desc:'★히든 3시너지★ 체력이 가장 높은 적 3명에게 HBM4 초고속 폭격 + 주변 아군 마나 +25 & 공속 +35%(4초)' } },
+    { id:'IBIT', lock:3, name:'비트코인 ETF', cost:4, traits:['ETF','코인'],      cls:'warrior', hp:980, atk:138,spd:1.16, rng:1, color:'#f97316', skill:{ name:'반감기 랠리', type:'xslash', desc:'한 명을 크게 베요. 위력이 0.6~2.2배로 매번 달라요' } },
+    { id:'SKHYNIX', hidden:true, name:'SK하이닉스', cost:5, traits:['칩','테크','산업'], cls:'mage', hp:1420, atk:162, spd:1.25, rng:3, color:'#e11d48', skill:{ name:'HBM4 초고대역폭 폭격', type:'hbm_overdrive', desc:'★히든 3시너지★ 체력이 가장 높은 적 3명에게 HBM4 초고속 폭격 + 주변 아군 마나 +25 & 공속 +35%(4초)' } },
     { id:'UNH',   name:'유나이티드헬스', cost:4, traits:['헬스','보안'], cls:'tank', hp:1240, atk:78, spd:0.96, rng:1, color:'#0369a1', skill:{ name:'메가 케어 방벽', type:'care', desc:'나와 가장 약한 아군을 크게 치료해요' } },
     { id:'V',   name:'비자', cost:4, traits:['코인', '배당'], cls:'tank', hp:1240, atk:78, spd:0.96, rng:1, color:'#1d3a8a', skill:{ name:'카드 방벽', type:'care', desc:'나와 가장 약한 아군을 크게 치료해요' } },
 
@@ -6555,6 +6556,28 @@ window.__EST2={"r": ["data:image/webp;base64,UklGRo4uAABXRUJQVlA4WAoAAAAQAAAA2gA
     {id:'WATER',label:'물타기 주술사',cls:'mage',trick:'water',tag:'적을 치료',tip:'많이 다친 적을 계속 살려내요. 뒤로 뛰어드는 도적이나 궁수로 먼저 끊으세요.',hp:.9,atk:.75,spd:1},
     {id:'BOMB',label:'마진콜 폭격수',cls:'mage',trick:'bomb',tag:'뭉친 곳을 폭격',tip:'아군이 가장 많이 모인 곳에 폭탄을 떨어뜨려요. 자리를 넓게 벌리세요.',hp:.95,atk:.85,spd:1} ];
   const TRICKN22=[0,0,1,1,1,2,2,2,2,3,3], TRICKD22=Object.fromEntries(TRICK22.map(t=>[t.id,t]));
+
+  // v25.0 최종보스 5종 로테이션 (직전 보스 중복 방지)
+  const FINAL_BOSS_ROTATION_25 = [
+    { id:'BEAR',  label:'블랙먼데이 베어', cls:'warrior', hp:12200, atk:255, spd:1.30, col:3, row:1, boss:true, skillName:'블랙먼데이 대폭락', skillType:'meteor', finalTag:'1987 대폭락의 폭군' },
+    { id:'OMEGA', label:'퀀트 오메가',     cls:'mage',    hp:11600, atk:252, spd:1.34, col:3, row:1, boss:true, skillName:'초단타 궤도 소멸빔', skillType:'beam',   finalTag:'알고리즘 기계신' },
+    { id:'SWAN',  label:'블랙스완 군주',   cls:'mage',    hp:11400, atk:260, spd:1.32, col:3, row:1, boss:true, skillName:'꼬리위험 십자 붕괴', skillType:'cross',  finalTag:'예측불가 대재앙' },
+    { id:'CRD',   label:'리먼 파산왕',     cls:'tank',    hp:12800, atk:245, spd:1.24, col:3, row:2, boss:true, skillName:'연쇄 뱅크런 궤도파', skillType:'orbit',  finalTag:'신용위기 군주' },
+    { id:'STAG',  label:'스태그 사슴왕',   cls:'tank',    hp:12600, atk:248, spd:1.26, col:3, row:2, boss:true, skillName:'초고물가 대지진',   skillType:'quake',  finalTag:'고물가 침체 거신' }
+  ];
+  const UNDERGROUND_BOSS_ROTATION_25 = [
+    { id:'WHALE', label:'고래 큰손',       cls:'tank',     hp:24500, atk:365, spd:1.36, col:3, row:1, boss:true, ugBoss:true, skillName:'유동성 쓰나미 대폭락', skillType:'quake' },
+    { id:'DARK',  label:'다크풀 레비아탄', cls:'assassin', assassin:true, hp:22800, atk:385, spd:1.42, col:4, row:1, boss:true, ugBoss:true, skillName:'다크풀 처형 X-슬래시', skillType:'xslash' }
+  ];
+  function pickRotatedFinalBoss25(r){
+    let lastId = '';
+    try { lastId = localStorage.getItem('wsc_v25_last_final_boss') || ''; } catch(_){}
+    const pool = FINAL_BOSS_ROTATION_25.filter(b => b.id !== lastId);
+    const chosen = pool[Math.floor(r() * pool.length)] || FINAL_BOSS_ROTATION_25[0];
+    try { if(!__simMode) localStorage.setItem('wsc_v25_last_final_boss', chosen.id); } catch(_){}
+    return chosen;
+  }
+
   function buildWaves22(n, r, old){ NORMAL_MAX_WAVE=n; const mix=a=>{ for(let i=a.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
     const first=Math.floor(r()*3), L=[first,...mix((old?[0,1,2,3,4,5,6,7,8]:[0,1,2,3,4,5,6,7,8,10]).filter(i=>i!==first))].slice(0,old||n<11?n-1:9), sw=L.findIndex(i=>WAVE_DEFS[i].enemies[0].id==='SWAN'); if(sw>0&&sw<4){ const t=4+Math.floor(r()*(L.length-4)); [L[sw],L[t]]=[L[t],L[sw]]; } L.push(9); if(!old&&n>10) L.push(11);
     const side=WAVE_DEFS.flatMap(d=>d.enemies.filter(e=>!e.boss)); let TQ=[]; WAVES.length=0;
@@ -6789,16 +6812,21 @@ window.__EST2={"r": ["data:image/webp;base64,UklGRo4uAABXRUJQVlA4WAoAAAAQAAAA2gA
     return path;
   }
   function trace(p,flash=false){
-    const col=signs[p.type][2],path=spellPath(p);
-    ctx.save();ctx.fillStyle=col+(flash?'2e':'14');ctx.strokeStyle=col;ctx.lineWidth=flash?4:2;
-    ctx.fill(path,p.type==='orbit'?'evenodd':'nonzero');
-    if(!flash)ctx.setLineDash([6,4]);ctx.stroke(path);ctx.setLineDash([]);
-    const pts=['orbit','quake'].includes(p.type)?[p.origin]:p.points;
+    const col=signs[p.type][2], path=spellPath(p);
+    const prog = Math.max(0, Math.min(1, 1 - (p.left / Math.max(0.01, p.duration))));
+    ctx.save();
+    ctx.fillStyle = col + (flash ? '77' : '2c');
+    ctx.strokeStyle = flash ? '#ffffff' : col;
+    ctx.lineWidth = flash ? 3.5 : 2;
+    ctx.fill(path, p.type==='orbit'?'evenodd':'nonzero');
+    ctx.stroke(path);
+    const pts = ['orbit','quake'].includes(p.type) ? [p.origin] : p.points;
     for(const pt of pts){
-      ctx.beginPath();ctx.arc(pt.x,pt.y,16,-Math.PI/2,Math.PI*(1.5-2*p.left/p.duration));ctx.stroke();
-      if(p.type==='xslash'||p.type==='nova'){
-        ctx.beginPath();ctx.moveTo(p.origin.x,p.origin.y);ctx.lineTo(pt.x,pt.y);ctx.stroke();
-      }
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, 15, -Math.PI/2, -Math.PI/2 + Math.PI*2*prog);
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2.4;
+      ctx.stroke();
     }
     ctx.restore();
   }
@@ -7331,16 +7359,44 @@ window.__EST2={"r": ["data:image/webp;base64,UklGRo4uAABXRUJQVlA4WAoAAAAQAAAA2gA
   function lossAssist(){ const d=DIFF_CONFIG[state.diff]||{}; const l=Math.max(0,-(state.streak||0)); return Math.min(d.assistMax||0,(d.assist||0)*l); }
   // v22: 현금 비중 = 방어력. 10G마다 전투 시작 보호막 +45 (최대 5단계)
   // v22.01 내 계좌: 쓰고 남은 골드를 현금·주식·3배 중 어디에 둘지 한 번에 고른다
-  const ACCT22={cash:{n:'채권',s:'채권',m:0},idx:{n:'나스닥',s:'나스닥',m:1},lev:{n:'나스닥 2배',s:'나스닥 2배',m:2}}, ACM24={cash:0,idx:1,lev:2}, MKT22=[{i:'☀️',n:'상승 우세',up:85},{i:'⛅',n:'반반',up:60},{i:'⛈️',n:'하락 우세',up:35}];
-  const acctAmt22=()=>Math.floor(Math.min(state.gold,(state.acctMax||20)+30)/10)*10, acctPnl22=(amt,k,v)=>k==='cash'?amt/10:amt/10*v*ACM24[k], sg22=n=>(n>0?'+':'')+n+'G';
+  // v25.0 투자 공식: 채권(+10% 반올림), S&P500(-15%~+20% 반올림), 나스닥(-25%~+30% 반올림)
+  const ACCT22={
+    cash:{n:'채권',  s:'채권',  minR: 0.10, maxR: 0.10},
+    idx: {n:'S&P500',s:'S&P500',minR:-0.15, maxR: 0.20},
+    lev: {n:'나스닥',s:'나스닥',minR:-0.25, maxR: 0.30}
+  }, MKT22=[{i:'☀️',n:'상승 우세',up:62},{i:'⛅',n:'반반',up:50},{i:'⛈️',n:'하락 우세',up:38}];
+  const acctAmt22=()=>Math.max(0, state.gold|0);
+  const acctRet22=(k,up,won)=>{
+    const cfg = ACCT22[k] || ACCT22.cash;
+    if(k==='cash') return 0.10;
+    let u = rng();
+    if(up) u = 0.35 + u * 0.65; else u = u * 0.65;
+    if(won) u = Math.min(1, u + 0.06); else u = Math.max(0, u - 0.06);
+    return cfg.minR + (cfg.maxR - cfg.minR) * u;
+  };
+  const acctPnl22=(amt,k,up,won)=>{
+    const a = Math.max(0, amt|0);
+    if(k==='cash') return Math.round(a * 0.10);
+    const r = acctRet22(k,up,won);
+    return Math.max(-a, Math.round(a * r));
+  };
+  const sg22=n=>(n>0?'+':'')+n+'G';
   function rollMkt22(){ const r=rng(); state.mkt=r<.4?0:r<.7?1:2; }
   function setAcct22(k){ if(!state||state.phase!=='prep') return; state.acct=k; playSfx('coin'); updateHUD(); }
-  // 고른 곳에 따라 다음 라운드에 얼마가 더해지고 빠지는지
-  function acctOut22(k){ const a=acctAmt22(); return !a?'<small>10G부터</small>':k==='cash'?`<small>+${a/10}G</small>`:`<small><u>${acctPnl22(a,k,-2)}</u>~<i>+${acctPnl22(a,k,2)}</i></small>`; }
-  function acctLine22(k){ const a=acctAmt22(); return !a?'10G부터 굴릴 수 있어요':k==='cash'?`잃지 않아요. 10G마다 +1G`:`${a}G 투자 → ${sg22(acctPnl22(a,k,-2))} ~ ${sg22(acctPnl22(a,k,2))}`; }
+  function acctOut22(k){
+    const a=acctAmt22(), cfg=ACCT22[k]||ACCT22.cash;
+    if(k==='cash'){ const c=Math.round(a*0.10); return `<small>+10% (+${c}G)</small>`; }
+    const lo=Math.round(a*cfg.minR), hi=Math.round(a*cfg.maxR);
+    return a ? `<small><i>+${hi}</i> / <u>${lo}</u></small>` : '<small>0G</small>';
+  }
+  function acctLine22(k){
+    const a=acctAmt22(), cfg=ACCT22[k]||ACCT22.cash;
+    if(k==='cash') return `보유 ${a}G × +10% → +${Math.round(a*0.10)}G (안전 이자)`;
+    return `${a}G 투자 (${Math.round(cfg.minR*100)}%~+${Math.round(cfg.maxR*100)}%) → ${sg22(Math.round(a*cfg.minR))} ~ ${sg22(Math.round(a*cfg.maxR))}`;
+  }
   function cashShield(){ return 0; return (state.acct||'cash')==='cash' ? Math.min(5, Math.floor(state.gold/10))*45 : 0; }
   // v22: 반도체 = 불꽃, 테크 = 전기 (v20 수정판에서 옮김)
-  const SEMI_IDS=new Set(['NVDA','AMD','MU','INTC','AVGO','MRVL','LRCX','AMAT','SNDK']);
+  const SEMI_IDS=new Set(['NVDA','AMD','MU','INTC','AVGO','MRVL','LRCX','AMAT','SNDK','SKHYNIX']);
   function unitElem(u){ if(!u||u.team==='enemy') return null; const t=u.traits||[]; return (SEMI_IDS.has(u.id)||t.includes('칩'))?'fire':(t.includes('테크')?'electric':null); }
   function elemBurst(x,y,el,big){ if(__simMode||!el||particles.length>140) return; const n=big?12:5;
     for(let i=0;i<n;i++){ const a=Math.random()*6.283,sp=(big?90:50)+Math.random()*(big?130:70);
@@ -7391,11 +7447,20 @@ window.__EST2={"r": ["data:image/webp;base64,UklGRo4uAABXRUJQVlA4WAoAAAAQAAAA2gA
     const odds = getCostOdds(state.level);
     state.shop = [];
     const SHOP_SIZE = 6;
+    const _synNames = getActiveSynergies().map(s=>s.name);
+    const _hynixBoost = (_synNames.includes('칩') || _synNames.includes('테크')) ? 1.55 : 1.0;
+    const _hynixChance = state.level >= 6 ? ([0,0,0,0,0,0,0.035,0.075,0.125,0.19][state.level]||0.19) * _hynixBoost : 0;
+    let _hynixSpawned = false;
     for(let i=0;i<SHOP_SIZE;i++){
+      if(!_hynixSpawned && _hynixChance > 0 && (state.pool['SKHYNIX']||0) > 0 && rng() < _hynixChance / (typeof SHOP_SIZE==='number'?SHOP_SIZE:6) * 2.2){
+        _hynixSpawned = true;
+        state.shop.push({ unitId:'SKHYNIX', sold:false, isHidden:true });
+        continue;
+      }
       let roll = rng(), acc = 0, cost = 1;
       for(let k=0;k<5;k++){ acc += odds[k]; if(roll <= acc){ cost = k+1; break; } }
-      let pool = UNITS.filter(u => u.cost === cost && av24(u.id));
-      for(let q=1;q<5&&!pool.length;q++) pool = UNITS.filter(u => Math.abs(u.cost-cost)===q && av24(u.id));
+      let pool = UNITS.filter(u => !u.hidden && u.cost === cost && av24(u.id));
+      for(let q=1;q<5&&!pool.length;q++) pool = UNITS.filter(u => !u.hidden && Math.abs(u.cost-cost)===q && av24(u.id));
       const pick = pool.length ? weightedPick(pool) : UNITS[0];
       state.shop.push({ unitId:pick.id, sold:false });
     }
@@ -8235,7 +8300,7 @@ window.__EST2={"r": ["data:image/webp;base64,UklGRo4uAABXRUJQVlA4WAoAAAAQAAAA2gA
     if(t==='execute') return by((a,b)=>a.hp-b.hp).slice(0,3); if(t==='mana_shield') return by((a,b)=>b.hp-a.hp).slice(0,3); if(t==='quake'||t==='omaha_wall') return near22t(F,c,3); return near22t(F,m||(near&&near.alive?near:c),3); }
   function castTg22(u,near,allies,enemies){ if(KIT24[u.id]) return tg24(u,near,enemies); const t=u.skill.type, F=pick3(u,near,enemies), A=allies.filter(e=>e.alive); let L=[near];
     if(t==='xslash') L=F.slice().sort((a,b)=>a.y-b.y); else if(t==='execute') L=F.slice().sort((a,b)=>a.hp-b.hp).slice(0,2); else if(t==='beam') L=[F.slice().sort((a,b)=>b.hp-a.hp)[0]];
-    else if(['nova','multishot','chain'].includes(t)) L=t==='chain'?F.slice(0,3):near22t(F,near,3); else if(t==='meteor') L=F.slice(0,u.id==='AMZN'?3:1); else if(t==='mana_shield') L=F.slice().sort((a,b)=>b.hp-a.hp).slice(0,3); else if(t==='omaha_wall') L=F; else if(t==='quake') L=F.filter(f=>Math.hypot(f.x-u.x,f.y-u.y)<200);
+    else if(['nova','multishot','chain'].includes(t)) L=t==='chain'?F.slice(0,3):near22t(F,near,3); else if(t==='meteor') L=F.slice(0,u.id==='AMZN'?3:1); else if(t==='mana_shield') L=F.slice().sort((a,b)=>b.hp-a.hp).slice(0,3); else if(t==='hbm_overdrive') L=F.slice().sort((a,b)=>b.hp-a.hp).slice(0,3); else if(t==='omaha_wall') L=F; else if(t==='quake') L=F.filter(f=>Math.hypot(f.x-u.x,f.y-u.y)<200);
     if(SK22[u.id]?.p==='ally') L=A.slice().sort((a,b)=>a.hp/a.maxHp-b.hp/b.maxHp).slice(0,3); return L.filter(Boolean).length?L.filter(Boolean):[near]; }
   function cut23(u,k24){ if(__simMode||reducedMotion||u.team!=='ally') return; const k=FXK22(u), big=u.cost>=5||u.star===3; const D=SKCUT.has(k)?SKCUT.start(k,{D:k24===2?(u.cost>=4?1:.82):.6,s:k24===2&&u.cost>=4||u.star===3?1:.72,col:(SKFX.ELEM?.[SKFX.TAB?.[FXK22(u)]?.[1]]?.c||u.color),name:CUTN23[u.id]||u.skill.name,y:.36}):0; if(D){ hitStop=D; duckBgm(D+1.1,.22); aNoise(D*.9,.13,0,'bandpass',300,3800,1.2); aTone(110,D*.9,'sawtooth',.06,0,330); aNoise(.09,.2,.04,'highpass',3000,7000); if(big) [392,587,784].forEach((f,i)=>aTone(f,.7,'sawtooth',.035,.1+i*.05)); } else playSfx('heavy'); }
   // 컷인: 처음 쓰는 캐릭터는 판마다 한 번, 그 뒤로는 비싼 캐릭터만 전투마다 두 명까지
@@ -9102,8 +9167,9 @@ window.__EST2={"r": ["data:image/webp;base64,UklGRo4uAABXRUJQVlA4WAoAAAAQAAAA2gA
     const streakGold = !won ? 5 : absS >= 5 ? 3 : (absS >= 4 ? 2 : (absS >= 2 ? 1 : 0));
 
     const baseIncome = 5 + Math.floor(state.wave * 0.7);
-    const acK=state.acctK||'cash', acA=state.acctIn||0, acUp=rng()*100<MKT22[state.mkt||0].up, acV=(acUp?(rng()<.7?2:1):(rng()<.5?-2:-1)), acR=acV*(ACM24[acK]||0)*10;
-    const interest = acctPnl22(acA,acK,acV);
+    const acK=state.acctK||'cash', acA=state.acctAll||0, acUp=rng()*100<MKT22[state.mkt||0].up;
+    const acRawR = acctRet22(acK,acUp,won), acR = Math.round(acRawR*100);
+    const interest = acK==='cash' ? Math.round(acA * 0.10) : Math.max(-acA, Math.round(acA * acRawR));
     state.lastAcct={k:acK,up:acUp,amt:acA,ret:acR,pnl:interest,mkt:state.mkt||0}; rollMkt22();
     const divBonus = [0,4,6,9][syns['배당']||0];
     let debtNote = '';
@@ -9133,13 +9199,18 @@ window.__EST2={"r": ["data:image/webp;base64,UklGRo4uAABXRUJQVlA4WAoAAAAQAAAA2gA
       trackGA('wave_clear', { wave:state.wave, diff:state.diff });
       if(__simMode) setToast(`라운드 ${state.wave} 돌파! (+${baseIncome}G 기본 · 계좌 ${sg22(interest)}${streakGold?` · +${streakGold}G 연승`:''}${divBonus?` · +${divBonus}G 배당`:''}${debtNote}) — 전리품 구슬을 눌러 주우세요!`);
       const bigTechCnt = (getActiveSynergies().find(s => s.name === '테크') || {cnt:0}).cnt;
-      if(state.wave >= NORMAL_MAX_WAVE){ if(can32()){ state.ext=state.wave; extend32(); offer32(); } else {
-        state.phase = 'ended';
-        showResult(true, bigTechCnt >= 6);
-        return;
-      } }
-      if(state.wave >= WAVES.length){
+      if(state.wave >= NORMAL_MAX_WAVE && !state.undergroundActive){
+        if(state.diff === 'hell'){
+          unlockUnderground2Rounds25();
+        } else {
+          state.phase = 'ended';
+          showResult(true, bigTechCnt >= 6);
+          return;
+        }
+      }
+      if(state.undergroundActive && state.wave >= WAVES.length){
         state.hiddenCleared = true;
+        document.getElementById('gameStage')?.classList.remove('underground-stage');
         state.phase = 'ended'; showResult(true, true); return;
       }
       document.getElementById('bossBar')?.classList.remove('show'); const doneW = state.wave; state.wave++; if(state.wave===3&&BALANCE.DUP){ state.dup24=1; if(!__simMode) setTimeout(()=>setToast('복제기를 받았어요! 장비함에서 눌러 쓰세요'),900); } { const m=state.wave>=8?6:state.wave>=6?5:state.wave>=4?4:3; if(state.level<m){ state.level=m; if(!__simMode){ state.free26=m; } } } state.phase = 'prep'; state.speed = 1;
@@ -10058,9 +10129,13 @@ window.__EST2={"r": ["data:image/webp;base64,UklGRo4uAABXRUJQVlA4WAoAAAAQAAAA2gA
     }
 
     // 2. Permanent 2★ Silver-Cyan / 3★ Golden / Boss Floor Halo (Instant Star Recognition!)
-    if(isHi || (u.team==='ally' && u.star>=2) || u.boss){
-      const aCol = isHi ? SYNERGIES[focusedSynergy].color
-        : (u.boss ? '#FB923C' : (COST26[u.cost] || '#C9D2DE'));
+    if(isHi || (u.team==='ally' && u.star>=2) || u.boss || u.cast22){
+      const aCol = u.cast22 ? '#FDE047' : (isHi ? SYNERGIES[focusedSynergy].color
+        : (u.boss ? '#FB923C' : (u.star===3 ? '#FDE047' : '#38BDF8')));
+      if(u.cast22 || u.star===3 || u.boss){
+        const pulse = 0.78 + 0.22 * Math.sin(tSec * (u.cast22 ? 12 : 4.5));
+        V251.drawGlow(ctx, x, footY - spH * 0.38, rad * (u.cast22 ? 1.85 : 1.45) * pulse, aCol, u.cast22 ? 0.50 : 0.26);
+      }
       ctx.save();
       ctx.strokeStyle = aCol;
       ctx.lineWidth = u.star===3 || u.boss ? 2.6 : 2.0;
@@ -10077,12 +10152,8 @@ window.__EST2={"r": ["data:image/webp;base64,UklGRo4uAABXRUJQVlA4WAoAAAAQAAAA2gA
     // v22.01: 전투 중 발밑 색으로 편을 나눈다 (아군 파랑, 적 빨강)
     if(inFight && !isBench){ ctx.fillStyle = u.team==='ally' ? 'rgba(56,189,248,.34)' : 'rgba(239,68,68,.38)'; ctx.beginPath(); ctx.ellipse(x, footY, rad*1.34, rad*0.50, 0, 0, Math.PI*2); ctx.fill(); }
     // 3. Natural Soft Cast Shadow + Tier Pedestal Ring
-    const shG = ctx.createRadialGradient(x, footY, 2, x, footY, rad*1.25);
-    shG.addColorStop(0, 'rgba(2, 4, 9, 0.78)');
-    shG.addColorStop(0.65, 'rgba(2, 4, 9, 0.40)');
-    shG.addColorStop(1, 'rgba(10, 8, 6, 0)');
-    ctx.fillStyle = shG;
-    ctx.beginPath(); ctx.ellipse(x, footY, rad*1.24, rad*0.46, 0, 0, Math.PI*2); ctx.fill(); ctx.save(); ctx.translate(x,footY); ctx.transform(1,0,-.9,.30,0,0); ctx.fillStyle='rgba(2,4,9,.30)'; ctx.beginPath(); ctx.ellipse(0,-spH*.42,rad*.62,spH*.46,0,0,7); ctx.fill(); ctx.restore();
+    const shW = rad * 2.55, shH = rad * 0.94;
+    ctx.drawImage(V251.getShadowSprite(), (x - shW*0.5)|0, (footY - shH*0.5)|0, shW|0, shH|0); ctx.restore();
 
     const rimColors = COST26;
     const rim = u.team === 'enemy' ? (u.boss ? '#F97316' : '#EF4444') : (rimColors[u.cost] || '#C9D2DE');
