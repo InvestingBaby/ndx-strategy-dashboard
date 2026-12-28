@@ -36,7 +36,7 @@
         ['적정 주가', '현금흐름으로 계산', '/dcf-fair-value/'], ['내년 목표 주가', '이익 전망 × PER', '/wallst-target-price/'], ['S&P 500 vs 코스피', '10년 세후 비교', '/sp500-vs-kospi/'], ['2027 AI 반도체', '금리·실적별 결과', '/ai-semi-2027/'], ['레버리지 ETF', '횡보장에서 녹는 돈', '/leverage-decay/'], ['TQQQ 횡보장', '1년 보유 결과', '/tqqq-sideways-decay/'], ['종목·ETF별 계산', 'QQQ·NVDA·TSLA 등', '/ticker/qqq/']]]] },
     'tab-hub-tax': { t: '월급·세금', s: '실수령액, 환급액, 절세 계좌를 계산합니다', big: [
       ['연봉 실수령액', '매달 통장에 들어오는 돈', '/salary-net-2026/'],
-      ['연말정산 환급액', '돌려받을까, 더 낼까', '/year-end-tax-2026/'],
+      ['연말정산 환급 계산기', '돌려받을까, 더 낼까', '/year-end-tax-2026/'],
       ['ISA·연금저축 절세', '어디에 먼저 넣을까', '/isa-pension/']],
       g: [['월급·퇴직', [
         ['퇴직금·IRP', '일시금과 연금 세금', '/severance-irp/'], ['이직 연봉', '세후로 얼마 오르나', '/job-switch-offer/'], ['실업급여', '금액과 기간', '/unemployment-benefit/'], ['육아휴직 급여', '6+6 부모육아', '/parental-leave/'], ['연차수당', '남은 연차를 돈으로', '/annual-leave-pay/'], ['주휴수당', '시급을 월급으로', '/weekly-holiday-pay/']]],
