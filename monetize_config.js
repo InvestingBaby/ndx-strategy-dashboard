@@ -2554,7 +2554,7 @@ window.ibTrack = function(eventName, params) {
     var EXCLUDED = {
       home: 1, "fear-greed": 1, "seohak-temp": 1,
       calculators: 1, about: 1, links: 1, privacy: 1, "econ-calendar": 1,
-      "wall-st-chess": 1, "ant-survival": 1, "nasdaq-game": 1, "market-rogue": 1
+      "wall-st-chess": 1, "wall-st-backpack": 1, "wall-st-tactics": 1, "ant-survival": 1, "nasdaq-game": 1, "market-rogue": 1
     };
     if (EXCLUDED[slug]) return;
 
@@ -3078,7 +3078,7 @@ window.ibTrack = function(eventName, params) {
 (function initS28StandaloneGuard() {
   try {
     var p = (window.location && window.location.pathname || '').toLowerCase();
-    if (/\/(wall-st-dungeon|wall-st-chess|ant-survival|nasdaq-game)(\/|$)/.test(p)) return;
+    if (/\/(wall-st-dungeon|wall-st-chess|wall-st-backpack|wall-st-tactics|ant-survival|nasdaq-game)(\/|$)/.test(p)) return;
 
     var NEG_HINTS = /(ret|chg|diff|growth|cagr|yield|gap|spread|profit|gain|loss|rate|delta)/i;
     var PCT_HINTS = /(rate|pct|percent|yield|tax|cagr|infl|fee|ratio|dsr|ltv)/i;
@@ -4037,6 +4037,8 @@ window.ibTrack = function(eventName, params) {
   var GAMES = [
     { href: './wall-st-chess/', ico: '♟️', tag: '🔥 대표작 · v19 AAA', title: '월가 체스 (WALL ST. CHESS v19)', desc: '엔비디아·애플·버크셔를 모아 ★★/★★★ 진화시키고 금융위기 보스를 격파하는 미국주식 오토배틀러 (76종 AAA 일러스트)', cta: '▶ 월가 체스 바로 플레이 →', hot: true, cat: 'game', catLabel: '투자 게임' },
     { href: './wall-st-dungeon/', ico: '⚔️', tag: '🔥 신작 · v5.0 AAA', title: '월가 던전 (WALL ST. DUNGEON v5.0)', desc: '포트폴리오 덱빌딩·유물·장비로 하락장 던전을 돌파하는 하이브리드 AAA 그래픽 로그라이크 투자 RPG', cta: '▶ 월가 던전 바로 플레이 →', hot: true, cat: 'game', catLabel: '투자 게임' },
+    { href: './wall-st-backpack/', ico: '🎒', tag: '🔥 신작 · v3.0 AAA', title: '월가 백팩 배틀 (WALL ST. BACKPACK v3.0)', desc: '종목·ETF·자산 아이템을 가방에 배치하고 인접 시너지·조합으로 승부하는 인벤토리 배틀러', cta: '▶ 백팩 배틀 바로 플레이 →', hot: true, cat: 'game', catLabel: '투자 게임' },
+    { href: './wall-st-tactics/', ico: '🛡️', tag: '🔥 신작 · v3.0 AAA', title: '월가 택틱스 (WALL ST. TACTICS v3.0)', desc: '예고된 시장 위기를 읽고 넉백·지형·협동으로 막아내는 턴제 전술 SRPG', cta: '▶ 월가 택틱스 바로 플레이 →', hot: true, cat: 'game', catLabel: '투자 게임' },
     { href: './nasdaq-game/', ico: '🎮', tag: '미니게임 · 적중률', title: '나스닥 상승·하락 예측 게임 & 투자 멘탈 진단', desc: '오늘의 나스닥 방향 예측 투표, 내 적중률 뱃지, 60초 투자 성향·멘탈 강도 테스트', cta: '▶ 미니게임 바로 시작 →', hot: false, cat: 'game', catLabel: '투자 게임' }
   ];
 
@@ -4216,9 +4218,11 @@ window.ibTrack = function(eventName, params) {
     var dd7 = item7.querySelector('.v9-dd-menu');
     if (dd7) {
       dd7.innerHTML =
-        '<button class="v9-dd-btn" type="button" onclick="v9Jump(\'tab-hub-game\')"><span>🎮 투자 게임 아케이드 보기</span><span class="v9-dd-sub">3종 전체</span></button>' +
+        '<button class="v9-dd-btn" type="button" onclick="v9Jump(\'tab-hub-game\')"><span>🎮 투자 게임 아케이드 보기</span><span class="v9-dd-sub">5종 전체</span></button>' +
         '<a class="v9-dd-btn" href="./wall-st-chess/"><span>♟️ 월가 체스 v19 (오토배틀러)</span><span class="v9-dd-sub">대표작</span></a>' +
-        '<a class="v9-dd-btn" href="./wall-st-dungeon/"><span>⚔️ 월가 던전 v5.0 (로그라이크)</span><span class="v9-dd-sub">신작</span></a>' +
+        '<a class="v9-dd-btn" href="./wall-st-dungeon/"><span>⚔️ 월가 던전 v5.0 (로그라이크)</span><span class="v9-dd-sub">인기</span></a>' +
+        '<a class="v9-dd-btn" href="./wall-st-backpack/"><span>🎒 월가 백팩 배틀 v3.0 (인벤토리)</span><span class="v9-dd-sub">신작</span></a>' +
+        '<a class="v9-dd-btn" href="./wall-st-tactics/"><span>🛡️ 월가 택틱스 v3.0 (턴제 SRPG)</span><span class="v9-dd-sub">신작</span></a>' +
         '<a class="v9-dd-btn" href="./nasdaq-game/"><span>📈 나스닥 예측 미니게임</span><span class="v9-dd-sub">적중률</span></a>';
     }
 
@@ -4285,7 +4289,7 @@ window.ibTrack = function(eventName, params) {
 
     var hotLookup = {};
     HOT_TOP8.forEach(function (h) { hotLookup[normHref(h.href)] = true; });
-    ['./dividend-calc/', './capital-gains-tax/', './salary-net-2026/', './year-end-tax-2026/', './goal-asset-roadmap/', './wall-st-chess/', './wall-st-dungeon/'].forEach(function (u) {
+    ['./dividend-calc/', './capital-gains-tax/', './salary-net-2026/', './year-end-tax-2026/', './goal-asset-roadmap/', './wall-st-chess/', './wall-st-dungeon/', './wall-st-backpack/', './wall-st-tactics/'].forEach(function (u) {
       hotLookup[normHref(u)] = true;
     });
 
@@ -4560,7 +4564,7 @@ window.ibTrack = function(eventName, params) {
   var SKIP_CALC_SLUGS = {
     '': true, 'index.html': true, 'calculators': true, 'links': true, 'about': true,
     'privacy.html': true, 'privacy': true, 'terms': true, 'disclaimer': true,
-    'wall-st-chess': true, 'wall-st-dungeon': true, 'nasdaq-game': true,
+    'wall-st-chess': true, 'wall-st-dungeon': true, 'wall-st-backpack': true, 'wall-st-tactics': true, 'nasdaq-game': true,
     'nasdaq-200ma': true, 'fear-greed': true, 'guru-portfolio': true, 'glossary': true
   };
 
@@ -4649,7 +4653,7 @@ window.ibTrack = function(eventName, params) {
       'stress-dsr-calc': 1, 'mortgage-compare': 1, 'refinance-breakeven': 1,
       'jeonse-vs-wolse': 1, 'housing-cost-calc': 1, 'sim-home-buy': 1, 'jeonse-vs-sp500': 1
     };
-    var gameSlugs = { 'wall-st-chess': 1, 'wall-st-dungeon': 1, 'nasdaq-game': 1 };
+    var gameSlugs = { 'wall-st-chess': 1, 'wall-st-dungeon': 1, 'wall-st-backpack': 1, 'wall-st-tactics': 1, 'nasdaq-game': 1 };
 
     // Slot 5 (index 4, c5): 월급·세금 (merged)
     var p5 = items[4].querySelector('.v9-nav-pill');
@@ -4705,9 +4709,11 @@ window.ibTrack = function(eventName, params) {
     var dd7 = items[6].querySelector('.v9-dd-menu');
     if (dd7) {
       dd7.innerHTML =
-        '<a class="v9-dd-btn" href="../?tab=tab-hub-game"><span>🎮 투자 게임 아케이드 보기</span><span class="v9-dd-sub">3종 전체</span></a>' +
+        '<a class="v9-dd-btn" href="../?tab=tab-hub-game"><span>🎮 투자 게임 아케이드 보기</span><span class="v9-dd-sub">5종 전체</span></a>' +
         '<a class="v9-dd-btn" href="../wall-st-chess/"><span>♟️ 월가 체스 v19 (오토배틀러)</span><span class="v9-dd-sub">대표작</span></a>' +
-        '<a class="v9-dd-btn" href="../wall-st-dungeon/"><span>⚔️ 월가 던전 v5.0 (로그라이크)</span><span class="v9-dd-sub">신작</span></a>' +
+        '<a class="v9-dd-btn" href="../wall-st-dungeon/"><span>⚔️ 월가 던전 v5.0 (로그라이크)</span><span class="v9-dd-sub">인기</span></a>' +
+        '<a class="v9-dd-btn" href="../wall-st-backpack/"><span>🎒 월가 백팩 배틀 v3.0 (인벤토리)</span><span class="v9-dd-sub">신작</span></a>' +
+        '<a class="v9-dd-btn" href="../wall-st-tactics/"><span>🛡️ 월가 택틱스 v3.0 (턴제 SRPG)</span><span class="v9-dd-sub">신작</span></a>' +
         '<a class="v9-dd-btn" href="../nasdaq-game/"><span>📈 나스닥 예측 미니게임</span><span class="v9-dd-sub">적중률</span></a>';
     }
 
@@ -7399,7 +7405,7 @@ window.ibTrack = function(eventName, params) {
     var EXCLUDED = {
       "home": 1, "index.html": 1, "en": 1, "calculators": 1, "links": 1,
       "about": 1, "privacy": 1, "privacy.html": 1,
-      "wall-st-chess": 1, "wall-st-dungeon": 1, "crash-test": 1,
+      "wall-st-chess": 1, "wall-st-dungeon": 1, "wall-st-backpack": 1, "wall-st-tactics": 1, "crash-test": 1,
       "ant-survival": 1, "nasdaq-game": 1, "daily-predict": 1, "mental-test": 1
     };
     if (EXCLUDED[slug] || rawPath.indexOf("/guide/") === 0 || rawPath.indexOf("/ticker/") === 0) {
@@ -10159,11 +10165,27 @@ window.ibTrack = function(eventName, params) {
     },
     'wall-st-dungeon': {
       thumb: './assets/thumb_wall_st_dungeon.png',
-      badge: '🔥 신작 · 로그라이크 RPG',
+      badge: '🔥 인기 · 로그라이크 RPG',
       hot: true,
       title: '월가 던전 (WALL ST. DUNGEON)',
       desc: '포트폴리오 덱빌딩·유물로 하락장을 돌파하는 투자 RPG',
       cta: '▶ 월가 던전 바로 플레이 →'
+    },
+    'wall-st-backpack': {
+      thumb: './assets/thumb_wall_st_backpack.png',
+      badge: '🔥 신작 · 인벤토리 배틀러',
+      hot: true,
+      title: '월가 백팩 배틀 (WALL ST. BACKPACK)',
+      desc: '종목·ETF를 가방에 배치하고 인접 시너지로 승부하는 배틀러',
+      cta: '▶ 백팩 배틀 바로 플레이 →'
+    },
+    'wall-st-tactics': {
+      thumb: './assets/thumb_wall_st_tactics.png',
+      badge: '🔥 신작 · 턴제 전술 SRPG',
+      hot: true,
+      title: '월가 택틱스 (WALL ST. TACTICS)',
+      desc: '시장 위기 예고를 읽고 지형·넉백으로 막아내는 턴제 전략 게임',
+      cta: '▶ 월가 택틱스 바로 플레이 →'
     },
     'nasdaq-game': {
       thumb: './assets/thumb_nasdaq_game.png',
@@ -10179,6 +10201,8 @@ window.ibTrack = function(eventName, params) {
     var h = String(href || '').toLowerCase();
     if (h.indexOf('wall-st-chess') !== -1) return 'wall-st-chess';
     if (h.indexOf('wall-st-dungeon') !== -1) return 'wall-st-dungeon';
+    if (h.indexOf('wall-st-backpack') !== -1) return 'wall-st-backpack';
+    if (h.indexOf('wall-st-tactics') !== -1) return 'wall-st-tactics';
     if (h.indexOf('nasdaq-game') !== -1) return 'nasdaq-game';
     return null;
   }

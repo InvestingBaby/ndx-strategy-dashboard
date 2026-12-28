@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2026 미국주식 환율 손익 계산기 · 환차익·환전 우대율 95% 비교 | 재테크베이비</title>
+  <title>2026 환율 손익분기 계산기 — 환차익·우대율 95% 비교</title>
   <meta name="description" content="2026년 원/달러 환율 변동이 미국주식 수익률에 미치는 영향을 10초 만에 계산하세요. 주가 수익과 환차익(손)을 분리하고 증권사 환전 우대율(90~95%)별 수수료 차감 후 최종 원화 순손익을 한눈에 확인합니다." />
   <meta name="keywords" content="미국주식 환차익 계산기, 환율 변동 수익률, 서학개미 환전 수수료" />
   <meta name="google-site-verification" content="fgZoa6Tv4-49OJO8ACsJl1tcf7sHwGTnaSdmNBcetck" />
   <meta name="naver-site-verification" content="4dcfb4bbea3d2187ac1053751640afae8da4c5cd" />
   <link rel="canonical" href="https://investingbaby.com/us-stock-fx-return/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="2026 미국주식 환율 손익 계산기 · 환차익·환전 우대율 95% 비교 | 재테크베이비" />
+  <meta property="og:title" content="2026 환율 손익분기 계산기 — 환차익·우대율 95% 비교" />
   <meta property="og:description" content="2026년 원/달러 환율 변동이 미국주식 수익률에 미치는 영향을 10초 만에 계산하세요. 주가 수익과 환차익(손)을 분리하고 증권사 환전 우대율(90~95%)별 수수료 차감 후 최종 원화 순손익을 한눈에 확인합니다." />
   <meta property="og:url" content="https://investingbaby.com/us-stock-fx-return/" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
@@ -104,9 +104,33 @@ html, body { max-width: 100%; overflow-x: clip; }
 </style>
   <meta property="og:image" content="https://investingbaby.com/assets/og-calc-us-stock-fx-return.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="미국주식 환율·수수료 반영 원화 실수령 계산기" />
+  <meta name="twitter:title" content="2026 환율 손익분기 계산기 — 환차익·우대율 95% 비교" />
   <meta name="twitter:description" content="달러 수익률과 원화 실수령액 차이를 환전 우대율까지 반영해 계산합니다." />
 <link rel="stylesheet" href="/assets/ib_mobile.css?v=20261224">
+
+<style id="qw-quickwins-style">
+.qw-action-bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 10px;}
+.qw-btn{min-height:44px;padding:10px 12px;border-radius:10px;font-size:13.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:transform .12s,background .15s,border-color .15s;font-family:inherit;line-height:1.2;text-align:center;box-sizing:border-box;}
+.qw-btn-link{background:#111827;color:#e2e8f0;border:1px solid #334155;}
+.qw-btn-link:hover{background:#1e293b;border-color:#38bdf8;color:#fff;}
+.qw-btn-copy{background:#0c4a6e;color:#e0f2fe;border:1px solid #0284c7;}
+.qw-btn-copy:hover{background:#0369a1;color:#fff;}
+.qw-btn.qw-done{background:#065f46!important;border-color:#10b981!important;color:#ecfdf5!important;}
+.qw-assume-wrap{margin:6px 0 4px;font-size:12px;color:#94a3b8;line-height:1.5;}
+.qw-details{margin-top:4px;border:1px solid rgba(148,163,184,.2);border-radius:8px;padding:6px 10px;background:rgba(15,23,42,.45);}
+.qw-details summary{cursor:pointer;font-size:12px;font-weight:600;color:#cbd5e1;list-style:none;}
+.qw-details summary::-webkit-details-marker{display:none;}
+.qw-details p{margin:6px 0 2px;font-size:12px;color:#94a3b8;line-height:1.55;}
+.qw-related-sec{margin:24px 0 14px;padding:16px;border-radius:14px;background:rgba(15,23,42,.65);border:1px solid rgba(148,163,184,.2);}
+.qw-related-title{font-size:14px;font-weight:800;color:#f1f5f9;margin:0 0 10px;}
+.qw-related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.qw-rel-card{display:block;padding:12px;border-radius:10px;background:#0f172a;border:1px solid #1e293b;text-decoration:none;color:#f1f5f9;transition:border-color .15s,transform .12s;}
+.qw-rel-card:hover{border-color:#38bdf8;transform:translateY(-1px);}
+.qw-rel-card strong{display:block;font-size:13px;font-weight:700;color:#e2e8f0;margin-bottom:4px;}
+.qw-rel-card span{display:block;font-size:11.5px;color:#94a3b8;line-height:1.4;}
+@media (max-width:640px){.qw-related-grid{grid-template-columns:1fr;}}
+</style>
+
 </head>
 <body>
 <script src="/assets/ib_nav.js?v=20261226g" data-ib-nav></script>
@@ -170,7 +194,7 @@ html, body { max-width: 100%; overflow-x: clip; }
   <main>
     <div class="bc"><a href="../">홈</a> › <a href="../calculators/">전체 계산기 44종</a> › 미국주식·ETF</div>
     <h1>서학개미 원/달러 환율 손익 & 환전 수수료 계산기</h1>
-    <p class="lead">미국주식 투자 원금, 달러 기준 주가 수익률(%), 매수·매도 원/달러 환율을 입력하면 주가 수익과 환차익(손)을 분리해 수수료 전·후 원화 순손익과 증권사 환전 우대율별 수수료를 계산합니다.</p>
+    
 
     <section class="card">
       <div class="inp-grid"><div class="fld"><label for="inp_krw">원화 투자 원금 (만 원)</label><input id="inp_krw" inputmode="numeric" type="number" value="2000" step="100" oninput="runCalc()" /></div>
@@ -179,6 +203,7 @@ html, body { max-width: 100%; overflow-x: clip; }
 <div class="fld"><label for="inp_fxSell">매도 시 예상 환율 (원)</label><input id="inp_fxSell" inputmode="numeric" type="number" value="1350" step="10" oninput="runCalc()" /></div></div>
       <div class="kpi-grid" id="kpiOut"><div class="kpi"><div class="kl">원화 최종 수익률 (수수료 전)</div><div class="kv" style="color:#5eead4">+8.57%</div><div class="ks">환전비 차감 후 +8.47% · 평가액 2,171만 원</div></div><div class="kpi"><div class="kl">환율 변동 영향 (환차손익)</div><div class="kv" style="color:#e05263">-129만 원</div><div class="ks">환율 1430원 → 1350원 (-5.59%)</div></div><div class="kpi"><div class="kl">원화 순손익 (수수료 전)</div><div class="kv" style="color:#f8fafc">+171만 원</div><div class="ks">비용 차감 후 +1,693,287원 · 주가 수익만 300만 원</div></div><div class="kpi"><div class="kl">왕복 환전비용 (95% 우대)</div><div class="kv" style="color:#f8fafc">20,000원</div><div class="ks">우대 미적용(1%) 시 400,000원</div></div></div>
       <div class="verdict" id="verdictOut">달러 기준 주가 수익률 15%에 환율이 1430원에서 1350원으로 -5.6% 변동하면 수수료 전 원화 수익률은 8.57%이며, 95% 우대 왕복 환전비용(20,000원) 차감 후 순손익은 +1,693,287원(+8.47%)입니다.</div>
+<div id="qwActionBar" class="qw-action-bar"><button id="qwCopyLinkBtn" type="button" class="qw-btn qw-btn-link">🔗 조건 링크 복사</button><button id="qwCopyResBtn" type="button" class="qw-btn qw-btn-copy">📋 결과 3줄 복사</button></div><div class="qw-assume-wrap"><div>가정: 왕복 환전 스프레드 1% 기준 95% 우대 · 세전 수익률 기준</div><details class="qw-details"><summary>계산 기준 보기 ▾</summary><p>매수·매도 시점 원/달러 환율 변동과 달러 주가 수익률을 복리 결합해 원화 수익률을 산출하며, 증권사 환전 우대율 95% 적용 왕복 환전비용을 차감합니다. 해외주식 양도세(22%)는 별도 계산기에서 합산 확인하세요.</p></details></div>
     </section>
 
     <section class="card">
@@ -242,6 +267,8 @@ html, body { max-width: 100%; overflow-x: clip; }
     <a class="ib-crosslink-card" href="/ticker/sgov/"><span class="ib-crosslink-tag">티커</span><span class="ib-crosslink-ttl">SGOV 초단기 미국채 ETF 정보 →</span><span class="ib-crosslink-sub">달러 대기자금 운용·환전 타이밍 참고</span></a>
   </div>
 </section>
+
+<section id="qwRelated3" class="qw-related-sec" aria-label="연관 계산기 3개"><h2 class="qw-related-title">연관 계산기 3개</h2><div class="qw-related-grid"><a class="qw-rel-card" href="/capital-gains-tax/"><strong>미국주식 양도세 계산기</strong><span>250만 원 공제·22% 손익통산 계산</span></a><a class="qw-rel-card" href="/dividend-calc/"><strong>SCHD·미국 배당 계산기</strong><span>세후 월배당금·2,000만 원 기준 확인</span></a><a class="qw-rel-card" href="/lump-vs-dca/"><strong>거치식 vs 적립식 계산기</strong><span>6~24개월 분할매수 수익률 비교</span></a></div></section>
 </main>
   <script>
     function val(id) { return Number(document.getElementById('inp_' + id)?.value || 0); }
@@ -302,5 +329,74 @@ html, body { max-width: 100%; overflow-x: clip; }
     runCalc();
   </script>
 <script src="/assets/ib_calc_link.js?v=20261226" defer></script>
+
+
+<script id="qw-quickwins-script">
+(function(){
+  var INPUT_IDS = ["inp_krw", "inp_stkR", "inp_fxBuy", "inp_fxSell"];
+  function restoreFromQuery(){
+    try {
+      var sp = new URLSearchParams(window.location.search);
+      var changed = false;
+      INPUT_IDS.forEach(function(id){
+        if (sp.has(id)) {
+          var el = document.getElementById(id);
+          if (el) { el.value = sp.get(id); changed = true; try { el.dispatchEvent(new Event('input', {bubbles:true})); el.dispatchEvent(new Event('change', {bubbles:true})); } catch(e) {} }
+        }
+      });
+      if (changed) {  }
+    } catch(e) {}
+    if (typeof window.runCalc === 'function') {
+      try { window.runCalc(); } catch(e) {}
+    }
+  }
+  function buildShareUrl(){
+    var sp = new URLSearchParams();
+    INPUT_IDS.forEach(function(id){
+      var el = document.getElementById(id);
+      if (el && el.value !== '') sp.set(id, el.value);
+    });
+    return window.location.origin + window.location.pathname + '?' + sp.toString();
+  }
+  function buildSummaryText(){
+    const k=document.getElementById('inp_krw')?.value||'', r=document.getElementById('inp_stkR')?.value||'', b=document.getElementById('inp_fxBuy')?.value||'', s=document.getElementById('inp_fxSell')?.value||'', v=(document.getElementById('verdictOut')?.textContent||'').trim(); return ['[2026 미국주식 환율 손익분기 결과]','• 조건: '+k+'만 원 · 주가 '+r+'% · 환율 '+b+'→'+s+'원','• 요약: '+v.slice(0,90),window.location.href].join('\n');
+  }
+  function copyText(txt, btn, doneLabel){
+    var orig = btn.textContent;
+    function mark(){
+      btn.textContent = doneLabel;
+      btn.classList.add('qw-done');
+      setTimeout(function(){ btn.textContent = orig; btn.classList.remove('qw-done'); }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(mark).catch(function(){
+        var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch(e) {}
+        document.body.removeChild(ta); mark();
+      });
+    } else {
+      var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch(e) {}
+      document.body.removeChild(ta); mark();
+    }
+  }
+  function init(){
+    restoreFromQuery();
+    var linkBtn = document.getElementById('qwCopyLinkBtn');
+    var copyBtn = document.getElementById('qwCopyResBtn');
+    if (linkBtn) linkBtn.addEventListener('click', function(){
+      var url = buildShareUrl();
+      try { history.replaceState(null, '', url); } catch(e) {}
+      copyText(url, linkBtn, '✓ 조건 링크 복사됨');
+    });
+    if (copyBtn) copyBtn.addEventListener('click', function(){
+      copyText(buildSummaryText(), copyBtn, '✓ 결과 3줄 복사됨');
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+
 </body>
 </html>

@@ -76,6 +76,22 @@
     .custom-scroll::-webkit-scrollbar-thumb { background:#cbd5e1; border-radius:9999px; }
     .dark .custom-scroll::-webkit-scrollbar-thumb { background:#475569; }
     @media (max-width:1023px) { body { padding-bottom:130px; } }
+
+    .acct-btn { min-height:44px; display:inline-flex; align-items:center; gap:5px; padding:8px 14px; border-radius:9999px; font-size:12.5px; font-weight:700; cursor:pointer; white-space:nowrap; border:1px solid #cbd5e1; background:#ffffff; color:#334155; transition:all .15s ease; }
+    .dark .acct-btn { border-color:#334155; background:#0f172a; color:#cbd5e1; }
+    .acct-btn:hover { border-color:#2563eb; color:#1d4ed8; }
+    .dark .acct-btn:hover { border-color:#38bdf8; color:#e0f2fe; }
+    .acct-btn.active { background:#0f172a; border-color:#0f172a; color:#ffffff; }
+    .dark .acct-btn.active { background:#38bdf8; border-color:#38bdf8; color:#0f172a; }
+    .acct-tags { display:flex; flex-wrap:wrap; gap:4px; margin-top:8px; }
+    .acct-tag { display:inline-block; padding:2px 7px; border-radius:9999px; font-size:10.5px; font-weight:700; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; }
+    .dark .acct-tag { background:rgba(56,189,248,0.14); color:#7dd3fc; border-color:rgba(56,189,248,0.3); }
+    .acct-tag.isa { background:#ecfdf5; color:#047857; border-color:#a7f3d0; }
+    .dark .acct-tag.isa { background:rgba(16,185,129,0.14); color:#6ee7b7; border-color:rgba(16,185,129,0.3); }
+    .acct-tag.pension { background:#f5f3ff; color:#6d28d9; border-color:#ddd6fe; }
+    .dark .acct-tag.pension { background:rgba(139,92,246,0.16); color:#c4b5fd; border-color:rgba(139,92,246,0.35); }
+    .acct-tag.life { background:#f8fafc; color:#475569; border-color:#e2e8f0; }
+    .dark .acct-tag.life { background:rgba(148,163,184,0.14); color:#cbd5e1; border-color:rgba(148,163,184,0.28); }
   </style>
 <link rel="stylesheet" href="/assets/ib_mobile.css?v=20261224">
 </head>
@@ -222,6 +238,18 @@
         <button type="button" data-q="ISA" class="q-chip px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-900/40 font-semibold shrink-0">#ISA·연금</button>
         <button type="button" data-q="SCHD" class="q-chip px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-900/40 font-semibold shrink-0">#SCHD배당</button>
       </div>
+
+      <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+        <div class="text-[11.5px] font-extrabold text-slate-500 dark:text-slate-400 mb-2">내 계좌·목적별 1클릭 필터</div>
+        <div class="flex items-center gap-2 overflow-x-auto pb-0.5 custom-scroll" id="acctFilterBar" role="tablist" aria-label="계좌 목적별 필터">
+          <button type="button" data-acct="all" class="acct-btn active shrink-0">전체 계좌</button>
+          <button type="button" data-acct="isa" class="acct-btn shrink-0">🏦 ISA 계좌</button>
+          <button type="button" data-acct="pension" class="acct-btn shrink-0">🛡️ 연금·IRP</button>
+          <button type="button" data-acct="us" class="acct-btn shrink-0">🇺🇸 미국 직투</button>
+          <button type="button" data-acct="life" class="acct-btn shrink-0">🏠 월급·부동산</button>
+        </div>
+      </div>
+
       <div class="flex items-center gap-2 overflow-x-auto pb-1 custom-scroll">
         <button type="button" data-cat="all" class="cat-btn px-3.5 py-2 rounded-full text-xs font-bold bg-blue-600 text-white shrink-0">전체 보기</button><button type="button" data-cat="us" class="cat-btn px-3.5 py-2 rounded-full text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-blue-500 shrink-0">🇺🇸 미국주식 · ETF · 절세 (16)</button><button type="button" data-cat="salary" class="cat-btn px-3.5 py-2 rounded-full text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-blue-500 shrink-0">💼 월급 · 세금 · 직장인 (9)</button><button type="button" data-cat="loan" class="cat-btn px-3.5 py-2 rounded-full text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-blue-500 shrink-0">🏠 부동산 · 대출 · 은퇴 (7)</button><button type="button" data-cat="market" class="cat-btn px-3.5 py-2 rounded-full text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-blue-500 shrink-0">📊 시장 지표 · 백테스트 (8)</button>
       </div>
@@ -233,200 +261,245 @@
       <div class="cat-group mb-8" data-group="us">
         <h2 class="text-base font-extrabold text-slate-900 dark:text-white mb-3 flex items-center gap-2">🇺🇸 미국주식 · ETF · 절세 <span class="text-xs font-semibold text-slate-400">16종</span></h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          <a href="../capital-gains-tax/" data-name="미국주식 양도소득세 계산기 250만원 공제·22% 신고세액·손익통산" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+          <a href="../capital-gains-tax/" data-acct="us" data-name="미국주식 양도소득세 계산기 250만원 공제·22% 신고세액·손익통산" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
             <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">미국주식 양도소득세 계산기</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">250만원 공제·22% 신고세액·손익통산</div>
+                      <div class="acct-tags"><span class="acct-tag">미국 직투</span></div>
           </a>
-          <a href="../us-stock-fx-return/" data-name="미국주식 환율·실질수익률 계산기 주가 수익률 + 환차익/환차손 통합" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+          <a href="../us-stock-fx-return/" data-acct="us" data-name="미국주식 환율·실질수익률 계산기 주가 수익률 + 환차익/환차손 통합" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
             <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">미국주식 환율·실질수익률 계산기</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">주가 수익률 + 환차익/환차손 통합</div>
+                      <div class="acct-tags"><span class="acct-tag">미국 직투</span></div>
           </a>
-          <a href="../isa-pension/" data-name="ISA · 연금저축 절세 계산기 비과세·세액공제·만기 연금전환 혜택" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+          <a href="../isa-pension/" data-acct="isa pension" data-name="ISA · 연금저축 절세 계산기 비과세·세액공제·만기 연금전환 혜택" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
             <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">ISA · 연금저축 절세 계산기</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">비과세·세액공제·만기 연금전환 혜택</div>
+                      <div class="acct-tags"><span class="acct-tag isa">ISA 계좌</span><span class="acct-tag pension">연금·IRP</span></div>
           </a>
-          <a href="../tax-account-order/" data-name="절세 계좌 투자 순서 가이드 ISA·연금저축·IRP·직투 최적 배분" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+          <a href="../tax-account-order/" data-acct="isa pension us" data-name="절세 계좌 투자 순서 가이드 ISA·연금저축·IRP·직투 최적 배분" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
             <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">절세 계좌 투자 순서 가이드</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">ISA·연금저축·IRP·직투 최적 배분</div>
+                      <div class="acct-tags"><span class="acct-tag isa">ISA 계좌</span><span class="acct-tag pension">연금·IRP</span><span class="acct-tag">미국 직투</span></div>
           </a>
-          <a href="../dividend-calc/" data-name="미국주식 월배당 시뮬레이터 목표 월배당금별 필요 투자원금" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+          <a href="../dividend-calc/" data-acct="us isa" data-name="미국주식 월배당 시뮬레이터 목표 월배당금별 필요 투자원금" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
             <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">미국주식 월배당 시뮬레이터</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">목표 월배당금별 필요 투자원금</div>
+                      <div class="acct-tags"><span class="acct-tag">미국 직투</span><span class="acct-tag isa">ISA 계좌</span></div>
           </a>
-          <a href="../dividend-calc/schd/" data-name="SCHD 배당성장 계산기 배당성장률·DRIP 재투자 10~20년 시뮬레이션" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+          <a href="../dividend-calc/schd/" data-acct="us isa" data-name="SCHD 배당성장 계산기 배당성장률·DRIP 재투자 10~20년 시뮬레이션" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
             <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">SCHD 배당성장 계산기</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">배당성장률·DRIP 재투자 10~20년 시뮬레이션</div>
+                      <div class="acct-tags"><span class="acct-tag">미국 직투</span><span class="acct-tag isa">ISA 계좌</span></div>
           </a>
-          <a href="../etf-compare/" data-name="미국 대표 ETF 비교 계산기 수수료·배당·장기 복리 격차 비교" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+          <a href="../etf-compare/" data-acct="isa pension us" data-name="미국 대표 ETF 비교 계산기 KODEX·TIGER·미국 직투 3개 비교함 &amp; 실부담비용률 비교" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
             <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">미국 대표 ETF 비교 계산기</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">수수료·배당·장기 복리 격차 비교</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">KODEX·TIGER·미국 직투 3개 비교함 &amp; 실부담비용률 비교</div>
+                      <div class="acct-tags"><span class="acct-tag isa">ISA 계좌</span><span class="acct-tag pension">연금·IRP</span><span class="acct-tag">미국 직투</span></div>
           </a>
-          <a href="../etf-compare/qqq-vs-qqqm/" data-name="QQQ vs QQQM 수수료 비교 장기 적립 시 보수 차이 복리 계산" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+          <a href="../etf-compare/qqq-vs-qqqm/" data-acct="us" data-name="QQQ vs QQQM 수수료 비교 장기 적립 시 보수 차이 복리 계산" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
             <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">QQQ vs QQQM 수수료 비교</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">장기 적립 시 보수 차이 복리 계산</div>
+                      <div class="acct-tags"><span class="acct-tag">미국 직투</span></div>
           </a>
-          <a href="../etf-compare/voo-vs-spy/" data-name="VOO vs SPY S&P500 비교 0.03% vs 0.0945% 20년 세후 차이" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+          <a href="../etf-compare/voo-vs-spy/" data-acct="us" data-name="VOO vs SPY S&P500 비교 0.03% vs 0.0945% 20년 세후 차이" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
             <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">VOO vs SPY S&P500 비교</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">0.03% vs 0.0945% 20년 세후 차이</div>
+                      <div class="acct-tags"><span class="acct-tag">미국 직투</span></div>
           </a>
-          <a href="../etf-compare/schd-vs-jepi/" data-name="SCHD vs JEPI 배당 전략 비교 배당성장 vs 고배당 커버드콜 시뮬레이션" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+          <a href="../etf-compare/schd-vs-jepi/" data-acct="us isa" data-name="SCHD vs JEPI 배당 전략 비교 배당성장 vs 고배당 커버드콜 시뮬레이션" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
             <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">SCHD vs JEPI 배당 전략 비교</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">배당성장 vs 고배당 커버드콜 시뮬레이션</div>
+                      <div class="acct-tags"><span class="acct-tag">미국 직투</span><span class="acct-tag isa">ISA 계좌</span></div>
           </a>
-          <a href="../etf-compare/tqqq-vs-qld/" data-name="TQQQ vs QLD 레버리지 비교 변동성 끌림·MDD 회복 기간 비교" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+          <a href="../etf-compare/tqqq-vs-qld/" data-acct="us" data-name="TQQQ vs QLD 레버리지 비교 변동성 끌림·MDD 회복 기간 비교" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
             <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">TQQQ vs QLD 레버리지 비교</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">변동성 끌림·MDD 회복 기간 비교</div>
+                      <div class="acct-tags"><span class="acct-tag">미국 직투</span></div>
           </a>
-          <a href="../lump-vs-dca/" data-name="거치식 vs 적립식(DCA) 비교 목돈 일시투자 vs 분할매수 수익 비교" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+          <a href="../lump-vs-dca/" data-acct="us isa pension" data-name="거치식 vs 적립식(DCA) 비교 목돈 일시투자 vs 분할매수 수익 비교" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
             <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">거치식 vs 적립식(DCA) 비교</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">목돈 일시투자 vs 분할매수 수익 비교</div>
+                      <div class="acct-tags"><span class="acct-tag">미국 직투</span><span class="acct-tag isa">ISA 계좌</span></div>
           </a>
-          <a href="../drip-compound/" data-name="배당 재투자(DRIP) 복리 계산기 배당 재투자 유무에 따른 장기 격차" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+          <a href="../drip-compound/" data-acct="us isa" data-name="배당 재투자(DRIP) 복리 계산기 배당 재투자 유무에 따른 장기 격차" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
             <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">배당 재투자(DRIP) 복리 계산기</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">배당 재투자 유무에 따른 장기 격차</div>
+                      <div class="acct-tags"><span class="acct-tag">미국 직투</span><span class="acct-tag isa">ISA 계좌</span></div>
           </a>
-          <a href="../stock-averaging/" data-name="주식 물타기 평단가 계산기 추가 매수 시 목표 평단가·수량 산출" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+          <a href="../stock-averaging/" data-acct="us" data-name="주식 물타기 평단가 계산기 추가 매수 시 목표 평단가·수량 산출" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
             <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">주식 물타기 평단가 계산기</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">추가 매수 시 목표 평단가·수량 산출</div>
+                      <div class="acct-tags"><span class="acct-tag">미국 직투</span></div>
           </a>
-          <a href="../leverage-decay/" data-name="3배 레버리지 음의 복리 계산기 횡보장 변동성 끌림 손실 시뮬레이션" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+          <a href="../leverage-decay/" data-acct="us" data-name="3배 레버리지 음의 복리 계산기 횡보장 변동성 끌림 손실 시뮬레이션" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
             <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">3배 레버리지 음의 복리 계산기</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">횡보장 변동성 끌림 손실 시뮬레이션</div>
+                      <div class="acct-tags"><span class="acct-tag">미국 직투</span></div>
           </a>
-          <a href="../etf-overlap/" data-name="ETF 종목 중복도 비교 QQQ·VOO·SCHD 보유 비중 겹침 진단" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+          <a href="../etf-overlap/" data-acct="us isa" data-name="ETF 종목 중복도 비교 QQQ·VOO·SCHD 보유 비중 겹침 진단" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
             <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">ETF 종목 중복도 비교</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">QQQ·VOO·SCHD 보유 비중 겹침 진단</div>
+                      <div class="acct-tags"><span class="acct-tag">미국 직투</span><span class="acct-tag isa">ISA 계좌</span></div>
           </a>
         </div>
       </div>
       <div class="cat-group mb-8" data-group="salary">
         <h2 class="text-base font-extrabold text-slate-900 dark:text-white mb-3 flex items-center gap-2">💼 월급 · 세금 · 직장인 <span class="text-xs font-semibold text-slate-400">12종</span></h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          <a href="../salary-net-2026/" data-name="2027 연봉 실수령액 계산기 2026 4대보험·근로소득세 월 실수령액" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+          <a href="../salary-net-2026/" data-acct="life" data-name="2027 연봉 실수령액 계산기 2026 4대보험·근로소득세 월 실수령액" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
             <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">2027 연봉 실수령액 계산기</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">4대보험·근로소득세 월 실수령액</div>
+                      <div class="acct-tags"><span class="acct-tag life">월급·부동산</span></div>
           </a>
-          <a href="../severance-irp/" data-name="퇴직금 · IRP 퇴직소득세 계산기 일시금 vs IRP 연금수령 세금 30~50% 감면" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+          <a href="../severance-irp/" data-acct="pension life" data-name="퇴직금 · IRP 퇴직소득세 계산기 일시금 vs IRP 연금수령 세금 30~50% 감면" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
             <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">퇴직금 · IRP 퇴직소득세 계산기</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">일시금 vs IRP 연금수령 세금 30~50% 감면</div>
+                      <div class="acct-tags"><span class="acct-tag pension">연금·IRP</span><span class="acct-tag life">월급·부동산</span></div>
           </a>
-          <a href="../job-switch-offer/" data-name="이직 연봉·처우 비교 계산기 기본급·성과급·스톡옵션 세후 실익" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+          <a href="../job-switch-offer/" data-acct="life" data-name="이직 연봉·처우 비교 계산기 기본급·성과급·스톡옵션 세후 실익" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
             <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">이직 연봉·처우 비교 계산기</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">기본급·성과급·스톡옵션 세후 실익</div>
+                      <div class="acct-tags"><span class="acct-tag life">월급·부동산</span></div>
           </a>
-          <a href="../unemployment-benefit/" data-name="2027 실업급여 계산기 2026 구직급여 일액·수급기간 자동 산출" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+          <a href="../unemployment-benefit/" data-acct="life" data-name="2027 실업급여 계산기 2026 구직급여 일액·수급기간 자동 산출" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
             <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">2027 실업급여 계산기</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">구직급여 일액·수급기간 자동 산출</div>
+                      <div class="acct-tags"><span class="acct-tag life">월급·부동산</span></div>
           </a>
-          <a href="../parental-leave/" data-name="2026 육아휴직 급여 계산기 6+6 부모육아휴직·통상임금 상한 반영" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+          <a href="../parental-leave/" data-acct="life" data-name="2026 육아휴직 급여 계산기 6+6 부모육아휴직·통상임금 상한 반영" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
             <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">2026 육아휴직 급여 계산기</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">6+6 부모육아휴직·통상임금 상한 반영</div>
+                      <div class="acct-tags"><span class="acct-tag life">월급·부동산</span></div>
           </a>
-          <a href="../financial-income-tax/" data-name="금융소득종합과세 계산기 2,000만원 초과 추가 세금·건보료 진단" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+          <a href="../financial-income-tax/" data-acct="isa us" data-name="금융소득종합과세 계산기 2,000만원 초과 추가 세금·건보료 진단" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
             <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">금융소득종합과세 계산기</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">2,000만원 초과 추가 세금·건보료 진단</div>
+                      <div class="acct-tags"><span class="acct-tag isa">ISA 계좌</span><span class="acct-tag">미국 직투</span></div>
           </a>
-          <a href="../freelancer-tax/" data-name="프리랜서 3.3% 2.2% 종소세 계산기 단순경비율·기납부세액 환급 추정" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+          <a href="../freelancer-tax/" data-acct="life" data-name="프리랜서 3.3% 2.2% 종소세 계산기 단순경비율·기납부세액 환급 추정" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
             <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">프리랜서 3.3% 종소세 계산기</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">단순경비율·기납부세액 환급 추정</div>
+                      <div class="acct-tags"><span class="acct-tag life">월급·부동산</span></div>
           </a>
-          <a href="../side-hustle-tax/" data-name="직장인 부업·N잡 종합소득세 근로소득 합산 누진세율·건보료 추가분" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+          <a href="../side-hustle-tax/" data-acct="life" data-name="직장인 부업·N잡 종합소득세 근로소득 합산 누진세율·건보료 추가분" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
             <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">직장인 부업·N잡 종합소득세</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">근로소득 합산 누진세율·건보료 추가분</div>
+                      <div class="acct-tags"><span class="acct-tag life">월급·부동산</span></div>
           </a>
-          <a href="../gift-tax-planner/" data-name="증여세 면제한도 계산기 배우자 6억·자녀 5천만 10년 합산 공제" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+          <a href="../gift-tax-planner/" data-acct="life" data-name="증여세 면제한도 계산기 배우자 6억·자녀 5천만 10년 합산 공제" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
             <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">증여세 면제한도 계산기</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">배우자 6억·자녀 5천만 10년 합산 공제</div>
+                      <div class="acct-tags"><span class="acct-tag life">월급·부동산</span></div>
           </a>
-          <a href="../weekly-holiday-pay/" data-name="주휴수당 · 시급 월급 환산 계산기 주휴수당 계산기 시급 월급 환산 2027 2026 최저시급 알바" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+          <a href="../weekly-holiday-pay/" data-acct="life" data-name="주휴수당 · 시급 월급 환산 계산기 주휴수당 계산기 시급 월급 환산 2027 2026 최저시급 알바" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
             <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">주휴수당 · 시급 월급 환산 계산기</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">2027 최저시급 10,700원 주휴수당·월급(209시간)</div>
+                      <div class="acct-tags"><span class="acct-tag life">월급·부동산</span></div>
           </a>
-          <a href="../annual-leave-pay/" data-name="연차 일수 · 연차수당 계산기 연차 계산기 연차수당 미사용 연차 입사일" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+          <a href="../annual-leave-pay/" data-acct="life" data-name="연차 일수 · 연차수당 계산기 연차 계산기 연차수당 미사용 연차 입사일" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
             <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">연차 일수 · 연차수당 계산기</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">입사일 기준 발생·잔여 연차와 미사용 수당</div>
+                      <div class="acct-tags"><span class="acct-tag life">월급·부동산</span></div>
           </a>
-          <a href="../vat-calc/" data-name="부가세 계산기 부가세 계산기 부가가치세 공급가액 합계금액 간이과세" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+          <a href="../vat-calc/" data-acct="life" data-name="부가세 계산기 부가세 계산기 부가가치세 공급가액 합계금액 간이과세" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
             <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">부가세 계산기</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">공급가액↔합계 변환·간이과세 납부세액</div>
+                      <div class="acct-tags"><span class="acct-tag life">월급·부동산</span></div>
           </a>
         </div>
       </div>
       <div class="cat-group mb-8" data-group="loan">
         <h2 class="text-base font-extrabold text-slate-900 dark:text-white mb-3 flex items-center gap-2">🏠 부동산 · 대출 · 은퇴 <span class="text-xs font-semibold text-slate-400">9종</span></h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          <a href="../stress-dsr-calc/" data-name="스트레스 DSR 3단계 한도 계산기 연봉별 주담대 최대 한도 빠른 조회" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+          <a href="../stress-dsr-calc/" data-acct="life" data-name="스트레스 DSR 3단계 한도 계산기 연봉별 주담대 최대 한도 빠른 조회" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
             <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">스트레스 DSR 3단계 한도 계산기</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">연봉별 주담대 최대 한도 빠른 조회</div>
+                      <div class="acct-tags"><span class="acct-tag life">월급·부동산</span></div>
           </a>
-          <a href="../mortgage-compare/" data-name="주담대 원리금균등 vs 원금균등 상환방식별 월 납입액·총이자 비교" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+          <a href="../mortgage-compare/" data-acct="life" data-name="주담대 원리금균등 vs 원금균등 상환방식별 월 납입액·총이자 비교" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
             <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">주담대 원리금균등 vs 원금균등</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">상환방식별 월 납입액·총이자 비교</div>
+                      <div class="acct-tags"><span class="acct-tag life">월급·부동산</span></div>
           </a>
-          <a href="../jeonse-vs-wolse/" data-name="전세 vs 월세 손익분기 계산기 전세대출 금리 vs 월세 기회비용 비교" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+          <a href="../jeonse-vs-wolse/" data-acct="life" data-name="전세 vs 월세 손익분기 계산기 전세대출 금리 vs 월세 기회비용 비교" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
             <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">전세 vs 월세 손익분기 계산기</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">전세대출 금리 vs 월세 기회비용 비교</div>
+                      <div class="acct-tags"><span class="acct-tag life">월급·부동산</span></div>
           </a>
-          <a href="../national-pension-bep/" data-name="국민연금 조기·연기 손익분기 조기수령 vs 정상 vs 연기 유리한 나이" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+          <a href="../national-pension-bep/" data-acct="pension" data-name="국민연금 조기·연기 손익분기 조기수령 vs 정상 vs 연기 유리한 나이" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
             <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">국민연금 조기·연기 손익분기</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">조기수령 vs 정상 vs 연기 유리한 나이</div>
+                      <div class="acct-tags"><span class="acct-tag pension">연금·IRP</span></div>
           </a>
-          <a href="../retirement-drawdown/" data-name="은퇴자산 인출 시뮬레이터 월 인출액·수익률별 자산 고갈 시점" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+          <a href="../retirement-drawdown/" data-acct="pension" data-name="은퇴자산 인출 시뮬레이터 월 인출액·수익률별 자산 고갈 시점" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
             <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">은퇴자산 인출 시뮬레이터</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">월 인출액·수익률별 자산 고갈 시점</div>
+                      <div class="acct-tags"><span class="acct-tag pension">연금·IRP</span></div>
           </a>
-          <a href="../dc-vs-db-pension/" data-name="퇴직연금 DB형 vs DC형 비교 임금상승률 vs 운용수익률 유불리" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+          <a href="../dc-vs-db-pension/" data-acct="pension" data-name="퇴직연금 DB형 vs DC형 비교 임금상승률 vs 운용수익률 유불리" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
             <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">퇴직연금 DB형 vs DC형 비교</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">임금상승률 vs 운용수익률 유불리</div>
+                      <div class="acct-tags"><span class="acct-tag pension">연금·IRP</span></div>
           </a>
-          <a href="../child-gift-compound/" data-name="자녀 2,000만원 증여 복리 계산기 미성년자 비과세 증여 + S&P500 장기 복리" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+          <a href="../child-gift-compound/" data-acct="isa us" data-name="자녀 2,000만원 증여 복리 계산기 미성년자 비과세 증여 + S&P500 장기 복리" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
             <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">자녀 2,000만원 증여 복리 계산기</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">미성년자 비과세 증여 + S&P500 장기 복리</div>
+                      <div class="acct-tags"><span class="acct-tag isa">ISA 계좌</span><span class="acct-tag">미국 직투</span></div>
           </a>
-          <a href="../deposit-interest/" data-name="예금·적금 이자 계산기 적금 이자 계산기 예금 이자 세후 만기 수령액" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+          <a href="../deposit-interest/" data-acct="isa life" data-name="예금·적금 이자 계산기 적금 이자 계산기 예금 이자 세후 만기 수령액" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
             <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">예금·적금 이자 계산기</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">단리·월복리, 이자소득세 15.4% 세후 수령액</div>
+                      <div class="acct-tags"><span class="acct-tag isa">ISA 계좌</span><span class="acct-tag life">월급·부동산</span></div>
           </a>
-          <a href="../loan-interest/" data-name="대출이자 계산기 대출이자 계산기 원리금균등 원금균등 만기일시 거치" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+          <a href="../loan-interest/" data-acct="life" data-name="대출이자 계산기 대출이자 계산기 원리금균등 원금균등 만기일시 거치" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
             <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">대출이자 계산기</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">원리금균등·원금균등·만기일시, 거치기간·연도별 상환표</div>
+                      <div class="acct-tags"><span class="acct-tag life">월급·부동산</span></div>
           </a>
         </div>
       </div>
       <div class="cat-group mb-8" data-group="market">
         <h2 class="text-base font-extrabold text-slate-900 dark:text-white mb-3 flex items-center gap-2">📊 시장 지표 · 백테스트 <span class="text-xs font-semibold text-slate-400">8종</span></h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          <a href="../fear-greed/" data-name="오늘의 공포탐욕지수 가이드 CNN Fear & Greed 구간별 분할매수 전략" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+          <a href="../fear-greed/" data-acct="us" data-name="오늘의 공포탐욕지수 가이드 CNN Fear & Greed 구간별 분할매수 전략" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
             <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">오늘의 공포탐욕지수 가이드</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">CNN Fear & Greed 구간별 분할매수 전략</div>
+                      <div class="acct-tags"><span class="acct-tag">미국 직투</span></div>
           </a>
-          <a href="../nasdaq-200ma/" data-name="나스닥 200일선 이격도 계산기 200일선 돌파·이탈 구간별 추세 전략" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+          <a href="../nasdaq-200ma/" data-acct="us" data-name="나스닥 200일선 이격도 계산기 200일선 돌파·이탈 구간별 추세 전략" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
             <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">나스닥 200일선 이격도 계산기</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">200일선 돌파·이탈 구간별 추세 전략</div>
+                      <div class="acct-tags"><span class="acct-tag">미국 직투</span></div>
           </a>
-          <a href="../seohak-temp/" data-name="서학개미 시장 온도계 매수·과열 심리 지표 종합 대시보드" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+          <a href="../seohak-temp/" data-acct="us" data-name="서학개미 시장 온도계 매수·과열 심리 지표 종합 대시보드" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
             <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">서학개미 시장 온도계</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">매수·과열 심리 지표 종합 대시보드</div>
+                      <div class="acct-tags"><span class="acct-tag">미국 직투</span></div>
           </a>
-          <a href="../portfolio-backtest/" data-name="포트폴리오 백테스트 자산배분 비중별 과거 수익률·MDD 검증" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+          <a href="../portfolio-backtest/" data-acct="isa pension us" data-name="포트폴리오 백테스트 자산배분 비중별 과거 수익률·MDD 검증" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
             <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">포트폴리오 백테스트</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">자산배분 비중별 과거 수익률·MDD 검증</div>
+                      <div class="acct-tags"><span class="acct-tag isa">ISA 계좌</span><span class="acct-tag pension">연금·IRP</span><span class="acct-tag">미국 직투</span></div>
           </a>
-          <a href="../nasdaq-backtest/" data-name="나스닥100 전략 백테스트 적립식·이동평균선 전략 성과 비교" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+          <a href="../nasdaq-backtest/" data-acct="us isa" data-name="나스닥100 전략 백테스트 적립식·이동평균선 전략 성과 비교" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
             <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">나스닥100 전략 백테스트</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">적립식·이동평균선 전략 성과 비교</div>
+                      <div class="acct-tags"><span class="acct-tag">미국 직투</span><span class="acct-tag isa">ISA 계좌</span></div>
           </a>
-          <a href="../crash-test/" data-name="폭락장 스트레스 테스트 닷컴·리먼·2022 하락장 계좌 방어력" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+          <a href="../crash-test/" data-acct="us pension" data-name="폭락장 스트레스 테스트 닷컴·리먼·2022 하락장 계좌 방어력" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
             <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">폭락장 스트레스 테스트</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">닷컴·리먼·2022 하락장 계좌 방어력</div>
+                      <div class="acct-tags"><span class="acct-tag">미국 직투</span><span class="acct-tag pension">연금·IRP</span></div>
           </a>
-          <a href="../dividend-calendar/" data-name="월배당 캘린더 조합기 매월 현금흐름 만드는 배당주 조합" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+          <a href="../dividend-calendar/" data-acct="isa us" data-name="월배당 캘린더 조합기 국내·미국 월배당 랭킹 &amp; 배당락 D-Day 보드 + 조합기" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
             <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">월배당 캘린더 조합기</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">매월 현금흐름 만드는 배당주 조합</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">국내·미국 월배당 랭킹 &amp; 배당락 D-Day 보드 + 조합기</div>
+                      <div class="acct-tags"><span class="acct-tag isa">ISA 계좌</span><span class="acct-tag">미국 직투</span></div>
           </a>
-          <a href="../net-worth-rank/" data-name="연령별 순자산 상위 % 진단 통계청 가계금융복지조사 기준 내 위치" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
+          <a href="../net-worth-rank/" data-acct="life" data-name="연령별 순자산 상위 % 진단 통계청 가계금융복지조사 기준 내 위치" class="calc-card block p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 hover:shadow-md transition-all">
             <div class="font-bold text-sm text-slate-900 dark:text-white mb-1">연령별 순자산 상위 % 진단</div>
             <div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">통계청 가계금융복지조사 기준 내 위치</div>
+                      <div class="acct-tags"><span class="acct-tag life">월급·부동산</span></div>
           </a>
         </div>
       </div>
@@ -438,6 +511,7 @@
   <script>
     (function(){
       let curCat = 'all';
+      let curAcct = 'all';
       const searchEl = document.getElementById('hubSearch');
       const countEl = document.getElementById('hubMatchCount');
       const clearBtn = document.getElementById('hubSearchClear');
@@ -456,15 +530,28 @@
           let visibleCount = 0;
           g.querySelectorAll('.calc-card').forEach(c => {
             const match = !q || (c.dataset.name || '').toLowerCase().includes(q);
-            const show = catOk && match;
+            const accts = (c.dataset.acct || '').split(/\s+/);
+            const acctOk = curAcct === 'all' || accts.indexOf(curAcct) !== -1;
+            const show = catOk && acctOk && match;
             c.classList.toggle('hidden', !show);
             if (show) { visibleCount++; calcHits++; }
           });
           g.classList.toggle('hidden', visibleCount === 0);
         });
         const total = simHits + calcHits;
-        if (countEl) countEl.textContent = q ? ('검색 ' + total + '건') : ('전체 ' + total + '종');
+        if (countEl) {
+          if (q || curAcct !== 'all' || curCat !== 'all') countEl.textContent = '필터 ' + calcHits + '종';
+          else countEl.textContent = '전체 ' + total + '종';
+        }
       }
+      document.querySelectorAll('#acctFilterBar .acct-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          curAcct = btn.dataset.acct;
+          document.querySelectorAll('#acctFilterBar .acct-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          applyFilter();
+        });
+      });
       if (clearBtn) {
         clearBtn.addEventListener('click', () => { searchEl.value = ''; applyFilter(); searchEl.focus(); });
       }

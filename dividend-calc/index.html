@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2026년 미국 고배당·월배당 ETF 계산기 (세후 · 2,000만 원 경고) | 재테크베이비 투자 허브</title>
+  <title>2026 SCHD 배당 계산기 — 세후 월배당·건보료 기준</title>
   <meta name="description" content="미국 배당소득세 15%(국내 15.4%) 차감 후 월 실수령액과 금융소득종합과세 2,000만 원 초과 여부를 즉시 계산합니다." />
-  <meta property="og:title" content="2026년 미국 고배당·월배당 ETF 계산기 (세후 · 2,000만 원 경고) | 재테크베이비" />
+  <meta property="og:title" content="2026 SCHD 배당 계산기 — 세후 월배당·건보료 기준" />
   <meta property="og:description" content="미국 배당소득세 15%(국내 15.4%) 차감 후 월 실수령액과 금융소득종합과세 2,000만 원 초과 여부를 즉시 계산합니다." />
   <script type="application/ld+json">
   {
@@ -156,6 +156,30 @@ html, body { max-width: 100%; overflow-x: clip; }
 </style>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 <link rel="stylesheet" href="/assets/ib_mobile.css?v=20261224">
+
+<style id="qw-quickwins-style">
+.qw-action-bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 10px;}
+.qw-btn{min-height:44px;padding:10px 12px;border-radius:10px;font-size:13.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:transform .12s,background .15s,border-color .15s;font-family:inherit;line-height:1.2;text-align:center;box-sizing:border-box;}
+.qw-btn-link{background:#111827;color:#e2e8f0;border:1px solid #334155;}
+.qw-btn-link:hover{background:#1e293b;border-color:#38bdf8;color:#fff;}
+.qw-btn-copy{background:#0c4a6e;color:#e0f2fe;border:1px solid #0284c7;}
+.qw-btn-copy:hover{background:#0369a1;color:#fff;}
+.qw-btn.qw-done{background:#065f46!important;border-color:#10b981!important;color:#ecfdf5!important;}
+.qw-assume-wrap{margin:6px 0 4px;font-size:12px;color:#94a3b8;line-height:1.5;}
+.qw-details{margin-top:4px;border:1px solid rgba(148,163,184,.2);border-radius:8px;padding:6px 10px;background:rgba(15,23,42,.45);}
+.qw-details summary{cursor:pointer;font-size:12px;font-weight:600;color:#cbd5e1;list-style:none;}
+.qw-details summary::-webkit-details-marker{display:none;}
+.qw-details p{margin:6px 0 2px;font-size:12px;color:#94a3b8;line-height:1.55;}
+.qw-related-sec{margin:24px 0 14px;padding:16px;border-radius:14px;background:rgba(15,23,42,.65);border:1px solid rgba(148,163,184,.2);}
+.qw-related-title{font-size:14px;font-weight:800;color:#f1f5f9;margin:0 0 10px;}
+.qw-related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.qw-rel-card{display:block;padding:12px;border-radius:10px;background:#0f172a;border:1px solid #1e293b;text-decoration:none;color:#f1f5f9;transition:border-color .15s,transform .12s;}
+.qw-rel-card:hover{border-color:#38bdf8;transform:translateY(-1px);}
+.qw-rel-card strong{display:block;font-size:13px;font-weight:700;color:#e2e8f0;margin-bottom:4px;}
+.qw-rel-card span{display:block;font-size:11.5px;color:#94a3b8;line-height:1.4;}
+@media (max-width:640px){.qw-related-grid{grid-template-columns:1fr;}}
+</style>
+
 </head>
 <body>
 <script src="/assets/ib_nav.js?v=20261226g" data-ib-nav></script>
@@ -221,7 +245,7 @@ html, body { max-width: 100%; overflow-x: clip; }
   <main>
     <div class="trust">🛡️ <b>100% 브라우저 로컬 계산</b> · 입력값은 외부 서버에 저장되지 않습니다 · 과거 데이터 및 현행 세법 기준 참고용</div>
     <h1>2026년 미국 고배당 · 월배당 ETF 세후 계산기</h1>
-    <p class="lead">투자 원금과 배당률을 입력하면 미국 배당소득세 15%(국내 15.4%) 차감 후 월 실수령액과 금융소득종합과세 2,000만 원 초과 여부를 즉시 확인합니다.</p>
+    
     
         <div class="card">
           <div class="grid2">
@@ -237,6 +261,7 @@ html, body { max-width: 100%; overflow-x: clip; }
             <div class="big" id="dvOut">29.8만 원</div>
             <div id="dvDetail" style="font-size:13px;color:var(--muted);margin-top:4px"></div>
           </div>
+<div id="qwActionBar" class="qw-action-bar"><button id="qwCopyLinkBtn" type="button" class="qw-btn qw-btn-link">🔗 조건 링크 복사</button><button id="qwCopyResBtn" type="button" class="qw-btn qw-btn-copy">📋 결과 3줄 복사</button></div><div class="qw-assume-wrap"><div>가정: 미국 배당세 15%(국내 15.4%) · 금융소득 2,000만 원 기준</div><details class="qw-details"><summary>계산 기준 보기 ▾</summary><p>미국 직접 투자 배당 원천징수 15%, 국내 상장 ETF 배당소득세 15.4%(지방소득세 포함)를 적용합니다. 연간 금융소득(이자·배당) 2,000만 원 초과 시 종합과세 대상이며, 지역가입자 건보료는 1,000만 원 초과 시 반영될 수 있습니다.</p></details></div>
         </div>
     <aside class="v9-slot1-cta" aria-label="다음 단계 추천 도구">
       <div>
@@ -410,6 +435,8 @@ window.ibSubmitNl = window.ibSubmitNl || function(e, form) {
   본 계산기는 일반 정보 제공을 목적으로 하며, 개별 세무·투자 자문이 아닙니다. 실제 신고·투자 전 국세청 홈택스 및 금융기관 최신 공시를 확인하세요.
 </section>
 
+
+<section id="qwRelated3" class="qw-related-sec" aria-label="연관 계산기 3개"><h2 class="qw-related-title">연관 계산기 3개</h2><div class="qw-related-grid"><a class="qw-rel-card" href="/us-stock-fx-return/"><strong>환율 손익분기 계산기</strong><span>주가 수익과 환차익·환전비 분리 계산</span></a><a class="qw-rel-card" href="/capital-gains-tax/"><strong>미국주식 양도세 계산기</strong><span>250만 원 공제·22% 손익통산 절세</span></a><a class="qw-rel-card" href="/financial-income-tax/"><strong>금융소득종합과세 판정기</strong><span>2,000만 원 초과·건보료 피부양자 체크</span></a></div></section>
 <footer>
     <p>※ 본 페이지는 공개 데이터와 공식에 기반한 정보 제공 목적이며 투자 권유가 아닙니다. 최종 투자·세무 판단은 본인 책임입니다.</p>
     <p><a href="../index.html">← 전체 대시보드</a> · <a href="../privacy.html">개인정보처리방침·면책고지</a> · <a href="https://blog.naver.com/investingbaby" target="_blank" rel="noopener">재테크베이비 네이버 블로그</a></p>
@@ -508,6 +535,75 @@ window.ibSubmitNl = window.ibSubmitNl || function(e, form) {
     });
   })();
   </script>
+
+
+
+<script id="qw-quickwins-script">
+(function(){
+  var INPUT_IDS = ["dvPrin", "dvYield", "dvTax", "dvTarget"];
+  function restoreFromQuery(){
+    try {
+      var sp = new URLSearchParams(window.location.search);
+      var changed = false;
+      INPUT_IDS.forEach(function(id){
+        if (sp.has(id)) {
+          var el = document.getElementById(id);
+          if (el) { el.value = sp.get(id); changed = true; try { el.dispatchEvent(new Event('input', {bubbles:true})); el.dispatchEvent(new Event('change', {bubbles:true})); } catch(e) {} }
+        }
+      });
+      if (changed) {  }
+    } catch(e) {}
+    if (typeof window.calcDiv === 'function') {
+      try { window.calcDiv(); } catch(e) {}
+    }
+  }
+  function buildShareUrl(){
+    var sp = new URLSearchParams();
+    INPUT_IDS.forEach(function(id){
+      var el = document.getElementById(id);
+      if (el && el.value !== '') sp.set(id, el.value);
+    });
+    return window.location.origin + window.location.pathname + '?' + sp.toString();
+  }
+  function buildSummaryText(){
+    const p=document.getElementById('dvPrin')?.value||'', y=document.getElementById('dvYield')?.value||'', out=(document.getElementById('dvOut')?.textContent||'').trim(), det=(document.getElementById('dvDetail')?.textContent||'').trim(); return ['[2026 SCHD·미국 배당 계산 결과]','• 조건: 투자원금 '+p+'만 원 · 배당률 '+y+'%','• 세후 월배당: '+out+(det?' ('+det.slice(0,48)+')':''),window.location.href].join('\n');
+  }
+  function copyText(txt, btn, doneLabel){
+    var orig = btn.textContent;
+    function mark(){
+      btn.textContent = doneLabel;
+      btn.classList.add('qw-done');
+      setTimeout(function(){ btn.textContent = orig; btn.classList.remove('qw-done'); }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(mark).catch(function(){
+        var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch(e) {}
+        document.body.removeChild(ta); mark();
+      });
+    } else {
+      var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch(e) {}
+      document.body.removeChild(ta); mark();
+    }
+  }
+  function init(){
+    restoreFromQuery();
+    var linkBtn = document.getElementById('qwCopyLinkBtn');
+    var copyBtn = document.getElementById('qwCopyResBtn');
+    if (linkBtn) linkBtn.addEventListener('click', function(){
+      var url = buildShareUrl();
+      try { history.replaceState(null, '', url); } catch(e) {}
+      copyText(url, linkBtn, '✓ 조건 링크 복사됨');
+    });
+    if (copyBtn) copyBtn.addEventListener('click', function(){
+      copyText(buildSummaryText(), copyBtn, '✓ 결과 3줄 복사됨');
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
 
 </body>
 </html>
