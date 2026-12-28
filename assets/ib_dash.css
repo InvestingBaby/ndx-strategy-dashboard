@@ -159,3 +159,159 @@ html.light #tab-temp .ibh .ibd .k h2,html.light .ibd .k h2{color:var(--c)!import
 @media(max-width:759px){.ibd.big .bg{gap:16px}.ibd.big .bg>span{display:grid;grid-template-columns:auto auto;justify-content:start;align-items:baseline;column-gap:4px}.ibd.big .bg b{grid-column:1/-1;margin:0}}
 
 @media(prefers-reduced-motion:reduce){.ibd *,.ibd *::before,.ibd *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+
+/* === TOP 4 + BASIC 4 + BUY & HOLD COMPARE SECTION === */
+.ibd-sec-lbl{display:flex;align-items:center;gap:8px;margin:14px 2px 8px;font-size:12px;color:var(--t1,#e2e8f0)}
+.ibd-sec-lbl b{font-weight:800;letter-spacing:-.2px}
+.ibd-sec-lbl em{font-style:normal;font-size:11px;color:var(--mu,#8c99ad)}
+.ibd-sec-lbl .dot-gold{width:6px;height:14px;border-radius:3px;background:#edb83d;display:inline-block}
+.ibd-sec-lbl .dot-blue{width:6px;height:14px;border-radius:3px;background:#60a5fa;display:inline-block}
+.ibd-h .k h2 .pick{font-style:normal;font-size:9px;font-weight:800;padding:1px 5px;border-radius:4px;background:rgba(79,207,159,.18);color:#4fcf9f;border:1px solid rgba(79,207,159,.35);margin-left:5px}
+
+.ibd-bh-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding:11px 16px;border-radius:14px;background:var(--card,#131a29);border:1px solid var(--ln,rgba(148,163,184,.22))}
+.ibd-bh-bar .bh-l{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--t1,#e2e8f0)}
+.ibd-bh-bar .bh-tag{padding:2px 7px;border-radius:5px;background:#e2e8f0;color:#0b101b;font-size:10px;font-weight:800}
+.ibd-bh-bar .bh-l span:last-child{font-size:11px;color:var(--mu,#8c99ad)}
+.ibd-bh-bar .bh-r{display:flex;flex-wrap:wrap;gap:6px}
+.ibd-bh-bar .bh-stat{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:8px;background:var(--bg,#0b101b);border:1px solid var(--ln,rgba(148,163,184,.22));color:var(--t1,#cbd5e1);font-size:11px;cursor:pointer;font-family:inherit}
+.ibd-bh-bar .bh-stat.on{border-color:#edb83d;background:rgba(237,184,61,.14);color:#fff}
+.ibd-bh-bar .bh-stat em{font-style:normal;color:var(--mu,#94a3b8);font-weight:700}
+.ibd-bh-bar .bh-stat.on em{color:#edb83d}
+.ibd-bh-bar .bh-stat b{font-weight:800}
+.ibd-bh-bar .bh-stat i{font-style:normal;color:#f87171;font-size:10px}
+
+.ibd-bh-box{margin-top:12px;padding:16px;border-radius:16px;background:var(--card,#131a29);border:1px solid var(--ln,rgba(148,163,184,.22))}
+.ibd-bh-box .bh-hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.ibd-bh-box .bh-hd h3{margin:0;font-size:15px;font-weight:800;color:var(--t1,#f8fafc)}
+.ibd-bh-box .bh-hd p{margin:3px 0 0;font-size:11px;color:var(--mu,#94a3b8)}
+.ibd-bh-box .bh-ctrl{display:flex;gap:8px;align-items:center}
+.ibd-bh-box .bh-seg{display:inline-flex;padding:2px;border-radius:8px;background:var(--bg,#0b101b);border:1px solid var(--ln,rgba(148,163,184,.22));gap:2px}
+.ibd-bh-box .bh-tb{padding:4px 10px;border-radius:6px;border:0;background:transparent;color:var(--mu,#94a3b8);font-size:11px;font-weight:700;cursor:pointer;font-family:inherit}
+.ibd-bh-box .bh-tb.on{background:#e2e8f0;color:#0b101b;font-weight:800}
+.ibd-bh-box .bh-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;align-items:center}
+.ibd-bh-box .bh-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;background:var(--bg,#0b101b);border:1px solid var(--ln,rgba(148,163,184,.2));color:var(--mu,#64748b);font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;opacity:.6}
+.ibd-bh-box .bh-pill.on{opacity:1;color:var(--t1,#f8fafc);border-color:rgba(226,232,240,.45);background:rgba(30,41,59,.85)}
+.ibd-bh-box .bh-pill i{width:9px;height:4px;border-radius:2px;display:inline-block}
+.ibd-bh-box .bh-pill em{font-style:normal;font-size:9px;opacity:.7}
+.ibd-bh-box .bh-quick{padding:4px 9px;border-radius:6px;background:rgba(237,184,61,.14);border:1px solid rgba(237,184,61,.4);color:#edb83d;font-size:10px;font-weight:800;cursor:pointer;font-family:inherit}
+.ibd-bh-box .bh-svg-wrap{width:100%;overflow:hidden}
+
+
+/* === 오늘의 배분 가이드 & 최근 비중 변동 (상세 페이지) === */
+.ibd-alloc{display:grid;grid-template-columns:1.15fr 1fr;gap:12px;margin:12px 0 14px}
+.ibd-alloc .al-card{padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--c,var(--ac)) 5%,var(--cd));border:1px solid color-mix(in srgb,var(--c,var(--ac)) 28%,var(--ln))}
+.ibd-alloc .al-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.ibd-alloc .al-hd b{font-size:14px;font-weight:800;color:var(--tx)}
+.ibd-alloc .al-hd span{font-size:11.5px;color:var(--mu)}
+.ibd-alloc .al-split{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.ibd-alloc .al-box{padding:10px 12px;border-radius:10px;background:var(--bg,#0b101b);border:1px solid var(--ln)}
+.ibd-alloc .al-box.eq{border-color:color-mix(in srgb,var(--ac) 48%,var(--ln))}
+.ibd-alloc .al-box.bd{border-color:color-mix(in srgb,var(--bond) 55%,var(--ln))}
+.ibd-alloc .al-box span{display:block;font-size:11.5px;color:var(--mu);margin-bottom:2px}
+.ibd-alloc .al-box b{display:block;font-size:24px;font-weight:800;line-height:1.1;color:var(--tx);letter-spacing:-.04em}
+.ibd-alloc .al-box.eq b{color:var(--ac)}
+.ibd-alloc .al-box.bd b{color:var(--s3)}
+.ibd-alloc .al-box em{display:block;font-style:normal;font-size:11px;color:var(--mu);margin-top:4px}
+.ibd-alloc .al-bar{display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--em);margin-bottom:9px}
+.ibd-alloc .al-bar i.eq{background:var(--ac);display:block;height:100%}
+.ibd-alloc .al-bar i.bd{background:var(--bond);display:block;height:100%}
+.ibd-alloc .al-msg{margin:0;font-size:12.5px;line-height:1.48;color:var(--tx);word-break:keep-all}
+.ibd-alloc .fl-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ibd-alloc .fl-list li{display:grid;grid-template-columns:58px 78px 1fr auto;align-items:center;gap:8px;padding:7px 10px;border-radius:9px;background:var(--bg,#0b101b);border:1px solid var(--ln);font-size:12px}
+.ibd-alloc .fl-list .dt{font-variant-numeric:tabular-nums;color:var(--mu);font-weight:700}
+.ibd-alloc .fl-list .tg{display:inline-flex;align-items:center;justify-content:center;padding:2px 6px;border-radius:6px;font-size:10.5px;font-weight:800;white-space:nowrap}
+.ibd-alloc .fl-list .tg.up{background:rgba(255,107,99,.15);color:var(--by)}
+.ibd-alloc .fl-list .tg.dn{background:rgba(106,165,255,.15);color:var(--sl)}
+.ibd-alloc .fl-list .tg.hold{background:rgba(148,163,184,.15);color:var(--mu)}
+.ibd-alloc .fl-list .tr{color:var(--tx);white-space:nowrap}
+.ibd-alloc .fl-list .tr b{font-weight:800}
+.ibd-alloc .fl-list .bd{font-size:11px;color:var(--mu);white-space:nowrap}
+.ibd-alloc .fl-empty{margin:12px 0 0;font-size:12.5px;color:var(--mu)}
+
+/* === 라이트 테마 보정 (신규 섹션) === */
+html.light .ibd-sec-lbl{color:var(--tx)}
+html.light .ibd-bh-bar,html.light .ibd-bh-box{background:var(--cd);border-color:var(--ln)}
+html.light .ibd-bh-bar .bh-tag{background:#1e293b;color:#fff}
+html.light .ibd-bh-bar .bh-stat{background:#f8fafc;color:#1e293b;border-color:#cbd5e1}
+html.light .ibd-bh-bar .bh-stat.on{background:#fef9e7;border-color:#cf9a1c;color:#0f172a}
+html.light .ibd-bh-bar .bh-stat.on em{color:#b07a00}
+html.light .ibd-bh-box .bh-seg{background:#f1f5f9;border-color:#cbd5e1}
+html.light .ibd-bh-box .bh-tb{color:#475569}
+html.light .ibd-bh-box .bh-tb.on{background:#0f172a;color:#fff}
+html.light .ibd-bh-box .bh-pill{background:#f8fafc;color:#64748b;border-color:#cbd5e1}
+html.light .ibd-bh-box .bh-pill.on{background:#fff;color:#0f172a;border-color:#64748b}
+html.light .ibd-bh-box .bh-quick{background:#fef9e7;border-color:#cf9a1c;color:#865a00}
+html.light .ibd-alloc .al-box,html.light .ibd-alloc .fl-list li{background:#f8fafc;border-color:#e2e8f0}
+
+/* === 모바일 환경 최적화 (<=759px / <=480px) === */
+@media(max-width:759px){
+  .ibd-sec-lbl{flex-wrap:wrap;gap:4px 7px;margin:12px 2px 7px}
+  .ibd-sec-lbl em{font-size:10.5px}
+  .ibd-bh-bar{flex-direction:column;align-items:stretch;padding:12px;gap:8px}
+  .ibd-bh-bar .bh-l{flex-wrap:wrap;gap:5px 7px}
+  .ibd-bh-bar .bh-r{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;width:100%}
+  .ibd-bh-bar .bh-stat{flex-direction:column;align-items:flex-start;gap:2px;padding:7px 8px;min-height:44px;font-size:10.5px}
+  .ibd-bh-bar .bh-stat b{font-size:12px}
+  .ibd-bh-bar .bh-stat i{font-size:9.5px}
+  .ibd-bh-box{padding:12px 11px}
+  .ibd-bh-box .bh-hd{flex-direction:column;align-items:flex-start;gap:8px}
+  .ibd-bh-box .bh-ctrl{width:100%;justify-content:space-between}
+  .ibd-bh-box .bh-tb{padding:6px 10px;min-height:32px;font-size:11.5px}
+  .ibd-bh-box .bh-pills{gap:5px}
+  .ibd-bh-box .bh-pill,.ibd-bh-box .bh-quick{padding:5px 9px;min-height:30px;font-size:11px}
+  .ibd-alloc{grid-template-columns:1fr;gap:10px}
+  .ibd-alloc .al-card{padding:12px 13px}
+  .ibd-alloc .al-box b{font-size:21px}
+  .ibd-alloc .fl-list li{grid-template-columns:52px 72px 1fr;gap:6px;padding:7px 8px;font-size:11.5px}
+  .ibd-alloc .fl-list .bd{display:none}
+}
+@media(max-width:390px){
+  .ibd-bh-bar .bh-r{grid-template-columns:1fr;gap:5px}
+  .ibd-bh-bar .bh-stat{flex-direction:row;align-items:center;justify-content:space-between;min-height:36px}
+  .ibd-alloc .al-split{grid-template-columns:1fr}
+}
+
+
+/* === 홈 배너 상위 4전략 합의 요약 1줄 === */
+.ibd-cons{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px;padding:5px 11px;border-radius:8px;background:rgba(232,184,74,.10);border:1px solid rgba(232,184,74,.28);font-size:12px;color:var(--tx)}
+.ibd-cons .cs-dot{width:7px;height:7px;border-radius:50%;background:var(--ac);display:inline-block;flex:none}
+.ibd-cons b{color:var(--bl);font-weight:800}
+.ibd-cons strong{font-weight:800;color:var(--tx)}
+.ibd-cons em{font-style:normal;color:var(--mu);font-weight:700}
+.ibd-cons em.chg{color:var(--by);font-weight:800}
+
+/* === 개별 전략 실행형 3단 스트립 (.ibd-exec) === */
+.ibd-exec{margin:10px 0 14px}
+.ibd-exec .act-badge{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:11px;font-size:13px;font-weight:800;margin-bottom:10px;line-height:1.35}
+.ibd-exec .act-badge.hold{background:rgba(52,211,153,.10);border:1px solid rgba(52,211,153,.32);color:var(--gn)}
+.ibd-exec .act-badge.chg{background:rgba(255,107,99,.14);border:1px solid rgba(255,107,99,.45);color:var(--by)}
+.ibd-sig-strip{padding:11px 14px;border-radius:12px;background:var(--bg,#0b101b);border:1px solid var(--ln);margin-bottom:10px}
+.ibd-sig-strip .sg-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:7px}
+.ibd-sig-strip .sg-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;font-size:11.5px;font-weight:700;background:var(--cd);border:1px solid var(--ln);color:var(--tx)}
+.ibd-sig-strip .sg-chip i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.ibd-sig-strip .sg-chip.on i{background:var(--gn)}
+.ibd-sig-strip .sg-chip.off i{background:var(--sl)}
+.ibd-sig-strip .sg-chip.warn i{background:var(--ac)}
+.ibd-sig-strip .sg-chip.neu i{background:var(--mu)}
+.ibd-sig-strip .sg-chip b{color:var(--mu);font-weight:600}
+.ibd-sig-strip .sg-next{margin:0;font-size:12.5px;color:var(--tx);line-height:1.45;word-break:keep-all}
+.ibd-sig-strip .sg-next b{color:var(--bl);font-weight:800}
+.ibd-alloc .al-feel{margin:7px 0 0;padding-top:7px;border-top:1px dashed var(--ln);font-size:11.5px;color:var(--mu);line-height:1.45;word-break:keep-all}
+.ibd-alloc .al-feel b{color:var(--tx);font-weight:800}
+.ibd-alloc .fl-list li{grid-template-columns:54px 74px 76px 1fr}
+.ibd-alloc .fl-list .rs{font-size:11px;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+html.light .ibd-cons{background:#fef9e7;border-color:#e5c66c}
+html.light .ibd-sig-strip{background:#f8fafc;border-color:#e2e8f0}
+html.light .ibd-sig-strip .sg-chip{background:#fff;border-color:#cbd5e1}
+
+@media(max-width:759px){
+  .ibd-cons{font-size:11px;padding:5px 9px;width:100%}
+  .ibd-exec .act-badge{font-size:12px;padding:8px 11px}
+  .ibd-sig-strip{padding:10px 11px}
+  .ibd-sig-strip .sg-chip{font-size:11px;padding:3px 8px}
+  .ibd-sig-strip .sg-next{font-size:11.5px}
+  .ibd-alloc .fl-list li{grid-template-columns:50px 70px 1fr;grid-template-rows:auto auto;gap:3px 6px}
+  .ibd-alloc .fl-list .rs{grid-column:1/-1;white-space:normal;font-size:10.5px}
+}
