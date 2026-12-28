@@ -1,6 +1,6 @@
 {
-  "version": "1.01",
+  "version": "1.02",
   "baseline": "1.00",
   "updated_at": "2026-12-28",
-  "summary": "V1.00 선백업 및 03 GITHUB 4폴더 체계 정리, LIVE 불필요 파일 제거, 월가체스·월가던전 10MB 이하 경량화(assets/games/ 분리), 게임 4종 내비·허브·사이트맵 완전 연결"
+  "summary": "GitHub 표준 저장소 구조 최신화(README.md, .gitignore, LIVE/.nojekyll), 단일 진실 원천 _system/site_manifest.json(122개 URL) 및 자동 동기화·10MB 검증 게이트(build_sync.py, validate_live.py) 구축"
 }

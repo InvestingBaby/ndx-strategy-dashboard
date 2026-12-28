@@ -1,13 +1,23 @@
-/* 투자전략 하단 스윙·레버리지 전략 TOP 4 (ib_swing_top4.json 연동) 2026-12-28 */
+/* 투자전략 하단 스윙·레버리지 전략 TOP 4 (ib_swing_top4.json 연동) 2026-12-28 V1.02 */
 (function(){
   'use strict';
   var MOUNT_ID = 'ibSwingTop4';
   var DATA_URL = '/data/ib_swing_top4.json?v=20261228a';
+  var SLUG_MAP = {
+    step3_max: 'swing-max',
+    step3_simple: 'swing-simple',
+    step3_balance: 'swing-balance',
+    step3_safe: 'swing-safe'
+  };
   var state = { period: '30y', data: null };
 
   function esc(s){
     return String(s == null ? '' : s)
       .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function urlOf(id){
+    return '/strategy/' + (SLUG_MAP[id] || 'swing-max') + '/';
   }
 
   function fmt10m(man){
@@ -77,13 +87,14 @@
       var stepsHtml = (Array.isArray(s.rule_steps) ? s.rule_steps : []).map(function(line){
         return '<li>' + esc(line) + '</li>';
       }).join('');
+      var href = urlOf(s.id);
       return (
-        '<article class="ibs-card" data-ibs-id="' + esc(s.id) + '">' +
+        '<article class="ibs-card ibs-clickable" data-ibs-id="' + esc(s.id) + '" data-ibs-href="' + esc(href) + '" role="link" tabindex="0" aria-label="' + esc(s.name) + ' 상세 전략 보기">' +
           '<div class="ibs-top">' +
             '<span class="ibs-rank">TOP ' + esc(s.rank) + ' · ' + esc(s.badge) + '</span>' +
             '<span class="ibs-sig ' + esc(s.now && s.now.tone || 'dn') + '">' + esc(s.now && s.now.signal || '-') + '</span>' +
           '</div>' +
-          '<h3 class="ibs-name">' + esc(s.name) + '</h3>' +
+          '<h3 class="ibs-name"><a class="ibs-title-a" href="' + esc(href) + '">' + esc(s.name) + ' <span class="ibs-arr" aria-hidden="true">↗</span></a></h3>' +
           '<div class="ibs-etfs">' + esc((s.etfs || []).join(' · ')) + ' · ' + esc(s.tag) + '</div>' +
           '<div class="ibs-alloc"><small>오늘 권장 비중 (' + esc(s.now && s.now.date) + ')</small><b>' + esc(s.now && s.now.alloc) + '</b></div>' +
           '<div class="ibs-kpis">' +
@@ -94,7 +105,7 @@
           '</div>' +
           '<div class="ibs-spark" title="최근 10년 수익곡선 (실선: 전략, 점선: QQQ)">' + sparkSvg + '</div>' +
           '<div class="ibs-foot">' +
-            '<span>최근 10년 vs QQQ(점선)</span>' +
+            '<a class="ibs-detail-a" href="' + esc(href) + '">상세 전략 보기 ↗</a>' +
             '<button type="button" class="ibs-rule-btn" data-ibs-rule="' + esc(s.id) + '" aria-expanded="false">3단계 규칙</button>' +
           '</div>' +
           '<div class="ibs-rule-box" id="ibsRule-' + esc(s.id) + '" hidden>' +
@@ -109,7 +120,7 @@
       '<div class="ibs-head">' +
         '<div class="ibs-head-l">' +
           '<h2>스윙·레버리지 전략 TOP 4</h2>' +
-          '<span class="ibs-sub">30년 검증 · QLD·SGOV 3단계 · MDD -50% 이하 엄선</span>' +
+          '<span class="ibs-sub">30년 검증 · QLD·SGOV 3단계 · 카드 클릭 시 상세 전략·배분 가이드 이동</span>' +
         '</div>' +
         '<div class="ibs-bar">' + segHtml + '</div>' +
       '</div>' +
@@ -131,13 +142,30 @@
     });
 
     root.querySelectorAll('[data-ibs-rule]').forEach(function(btn){
-      btn.addEventListener('click', function(){
+      btn.addEventListener('click', function(e){
+        e.stopPropagation();
         var id = btn.getAttribute('data-ibs-rule');
         var box = document.getElementById('ibsRule-' + id);
         if(!box) return;
         var open = box.hasAttribute('hidden');
         if(open) box.removeAttribute('hidden'); else box.setAttribute('hidden', '');
         btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    });
+
+    root.querySelectorAll('.ibs-card[data-ibs-href]').forEach(function(card){
+      card.addEventListener('click', function(e){
+        if(e.target.closest('button, a, .ibs-rule-box')) return;
+        var href = card.getAttribute('data-ibs-href');
+        if(href) window.location.href = href;
+      });
+      card.addEventListener('keydown', function(e){
+        if(e.key === 'Enter' || e.key === ' '){
+          if(e.target.closest('button, a')) return;
+          e.preventDefault();
+          var href = card.getAttribute('data-ibs-href');
+          if(href) window.location.href = href;
+        }
       });
     });
   }

@@ -97,7 +97,7 @@
   // ---------- 그림 ----------
   function plot(el, o) {
     var W = el.clientWidth, H = el.clientHeight; if (!W || !H || !o.y || !o.y.length) return null;
-    var q = o.axis ? (W > 700 ? 1.25 : 1.05) : 1, n = o.y.length, pl = 2, pr = o.badge ? o.pr : o.pr ? o.pr * q : o.band ? 66 * q : o.axis ? 46 * q : 6, pt = o.band && o.ev ? 36 * q : o.axis || o.tag ? 20 * q : 4, pb = o.nox ? 6 : o.axis ? 24 * q : o.yr ? 22 : 4, f = o.log ? Math.log : function (x) { return x; };
+    var q = o.axis ? (W > 700 ? 1.25 : 1.05) : 1, n = o.y.length, pl = 2, pr = o.badgeIn ? (o.pr || 6) : o.badge ? o.pr : o.pr ? o.pr * q : o.band ? 66 * q : o.axis ? 46 * q : 6, pt = o.band && o.ev ? 36 * q : o.axis || o.tag ? 20 * q : 4, pb = o.nox ? 4 : o.axis ? 24 * q : o.yr ? 22 : 4, f = o.log ? Math.log : function (x) { return x; };
     var a = o.y.slice(); (o.lines || []).forEach(function (l) { a = a.concat(l[0]); }); (o.lv || []).forEach(function (l) { a.push(l[0]); }); a = a.filter(function (v) { return v !== null && v !== undefined && isFinite(v); });
     if (!a.length) return null;
     var lo = o.range ? o.range[0] : Math.min.apply(0, a), hi = o.range ? o.range[1] : Math.max.apply(0, a), fl = f(lo), fh = f(hi); if (fh === fl) fh = fl + 1;
@@ -126,7 +126,7 @@
         var gap = Math.ceil(yrs.length / (W < 480 ? 5 : 9)) || 1; yrs.forEach(function (yr, k) { if (k % gap === 0 && X(yr[0]) < W - pr - 14 && X(yr[0]) > 14) g += '<text x="' + X(yr[0]).toFixed(1) + '" y="' + (H - 4) + '" text-anchor="middle" fill="var(--mu)" font-size="' + 12 * q + '">' + yr[1] + '</text>'; }); }
     }
     if (o.shade) for (i = 0; i < n; i++) if (o.w[i] < o.shade) { st = i; while (i < n - 1 && o.w[i + 1] < o.shade) i++; g += '<rect x="' + X(st).toFixed(1) + '" y="' + pt + '" width="' + Math.max(1.5, X(Math.min(i + 1, n - 1)) - X(st)).toFixed(1) + '" height="' + (H - pt - pb) + '" fill="var(--sh)"/>'; }
-    (o.lv || []).forEach(function (l) { var y = Y(l[0]).toFixed(1); g += '<path d="M' + pl + ' ' + y + 'H' + (W - pr) + '" stroke="var(--mu)" stroke-dasharray="4 4" opacity=".7"/>'; if ((o.axis || o.yr) && l[1]) post += '<text x="' + (pl + 2) + '" y="' + (y - 5) + '" fill="var(--mu)" font-size="' + 12 * q + '" font-weight="700" paint-order="stroke" stroke="var(--cd)" stroke-width="4">' + l[1] + '</text>'; });
+    (o.lv || []).forEach(function (l) { var y = Y(l[0]).toFixed(1); g += '<path d="M' + pl + ' ' + y + 'H' + (W - pr) + '" stroke="var(--mu)" stroke-dasharray="4 4" opacity=".7"/>'; if ((o.axis || o.yr || o.lvLbl) && l[1]) post += '<text x="' + (pl + 2) + '" y="' + (y - 5) + '" fill="var(--mu)" font-size="' + 12 * q + '" font-weight="700" paint-order="stroke" stroke="var(--cd)" stroke-width="4">' + l[1] + '</text>'; });
     (o.lines || []).forEach(function (l) { g += '<path d="' + path(l[0]) + '" fill="none" stroke="' + l[1] + '" stroke-width="' + (l[3] || 1.05) + '" stroke-linejoin="round"' + (l[2] ? ' stroke-dasharray="' + l[2] + '"' : '') + '/>'; if (l[4] && o.axis && l[0][n - 1] !== null && l[0][n - 1] !== undefined) g += '<text x="' + (W - pr + 6) + '" y="' + (Y(l[0][n - 1]) + 4).toFixed(1) + '" fill="' + l[1] + '" font-size="' + 12 * q + '" font-weight="700">' + l[4] + '</text>'; });
     var lineStroke = o.stroke || 'var(--s4)';
     if (o.w) { st = 0; for (i = 1; i <= n; i++) if (i === n || o.w[i] !== o.w[st]) { g += '<path d="' + path(o.y, st, Math.min(i, n - 1)) + '" fill="none" stroke="' + col(o.w[st]) + '" stroke-width="' + o.sw + '" stroke-linejoin="round" stroke-linecap="round"/>'; st = i; } }
@@ -179,7 +179,7 @@
     var z = n - 1; while (z && (o.y[z] === null || o.y[z] === undefined)) z--;
     g += '<circle cx="' + X(z).toFixed(1) + '" cy="' + Y(o.y[z]).toFixed(1) + '" r="' + (o.axis ? 4.5 : 3.4) + '" fill="' + (o.w ? col(o.w[z]) : lineStroke) + '" stroke="var(--cd)" stroke-width="1.5"/>';
     g += post;
-    if (o.badge) { var by = Math.max(10, Math.min(H - pb - 10, Y(o.y[z]))); g += '<rect x="' + (W - pr + 5) + '" y="' + (by - 10).toFixed(1) + '" width="' + (pr - 5) + '" height="20" rx="4" fill="var(--s4)"/><text x="' + (W - pr / 2 + 2.5) + '" y="' + (by + 4.5).toFixed(1) + '" text-anchor="middle" fill="var(--cd)" font-size="12" font-weight="800">' + o.badge + '</text>'; }
+    if (o.badge) { var bw = Math.max(34, o.badge.length * 7.2 + 12), bh = 19, by = Math.max(pt + bh / 2 + 1, Math.min(H - pb - bh / 2 - 1, Y(o.y[z]))); if (o.badgeIn) { var bx = Math.max(pl + 4, Math.min(W - pr - bw - 8, X(z) - bw - 8)); g += '<rect x="' + bx.toFixed(1) + '" y="' + (by - bh / 2).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh + '" rx="4" fill="var(--s4)" fill-opacity=".92" stroke="var(--cd)" stroke-width="1.2"/><text x="' + (bx + bw / 2).toFixed(1) + '" y="' + (by + 4.2).toFixed(1) + '" text-anchor="middle" fill="var(--cd)" font-size="11.5" font-weight="800">' + o.badge + '</text>'; } else { g += '<rect x="' + (W - pr + 5) + '" y="' + (by - 10).toFixed(1) + '" width="' + (pr - 5) + '" height="20" rx="4" fill="var(--s4)"/><text x="' + (W - pr / 2 + 2.5) + '" y="' + (by + 4.5).toFixed(1) + '" text-anchor="middle" fill="var(--cd)" font-size="12" font-weight="800">' + o.badge + '</text>'; } }
     if (o.axis) g += '<path class="cx" d="" stroke="var(--mu)"/>';
     el.innerHTML = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true">' + g + '</svg>';
     return { at: function (px) { return Math.max(0, Math.min(n - 1, Math.round((px - pl) / (W - pl - pr) * (n - 1)))); }, line: function (i) { var cx = el.querySelector('.cx'); if (cx) cx.setAttribute('d', i === null ? '' : 'M' + X(i).toFixed(1) + ' ' + pt + 'V' + (H - pb)); } };
@@ -378,11 +378,12 @@
     var small = innerWidth < 760;
     Array.prototype.forEach.call(box.querySelectorAll('[data-v]'), function (el) {
       var id = el.getAttribute('data-v'), o, v; if (!el.clientWidth) return;
-      if (isSig(id)) { o = signal(id, small ? '2000' : '1997', '2100', isTop4(id) ? 6 : 12); o.sw = small ? 1.05 : 1.25; o.tag = 0; o.yr = 2; o.cap = (small ? '2000' : (S[id].from || '1997')) + '~' + D.meta.latest_date.slice(0, 4); }
-      else { o = spec(id, small ? 250 : 756); o.sw = small ? 1.0 : 1.15; o.yr = 1; o.cap = small ? '최근 1년' : '최근 3년'; }
+      if (isSig(id)) { o = signal(id, small ? '2000' : '1997', '2100', isTop4(id) ? 6 : 12); o.sw = small ? 1.05 : 1.25; o.tag = 0; o.yr = 0; o.nox = 1; o.cap = (small ? '2000' : (S[id].from || '1997')) + '~' + D.meta.latest_date.slice(0, 4); }
+      else { o = spec(id, small ? 250 : 756); o.sw = small ? 1.0 : 1.15; o.yr = 0; o.nox = 1; o.lvLbl = 1; o.cap = small ? '최근 1년' : '최근 3년'; }
       v = id === 'pe' ? D.pe_now || Math.round(D.pe[D.pe.length - 1][1] / D.pe[D.pe.length - 1][2] * 10) / 10 : o.y[o.y.length - 1];
       o.badge = v >= 1000 ? n0(v) : String(v).replace('-', '−') + (id === 'pe' ? '배' : id === 'dd' ? '%' : '');
-      o.pr = o.badge.length * 7.4 + 12;
+      o.badgeIn = 1;
+      o.pr = 6;
       plot(el, o);
     });
   }
@@ -762,7 +763,7 @@
   function simLoad() {
     var k = idx;
     if (M[k] !== undefined) { updateR5(); drawBhSvg(); if (page) sim(); return; }
-    get('/data/strategies_sim_' + k + '.json').then(function (j) { return (j && j.hold && (k !== 'ndx' || (j.gear3 && j.simple2 && j.trend180))) ? j : get('/assets/ib_strategies_sim_' + k + '.json?v=20261228b'); }).then(function (j) {
+    get('/data/strategies_sim_' + k + '.json').then(function (j) { return (j && j.hold && j.gear3 && j.simple2 && j.trend180) ? j : get('/assets/ib_strategies_sim_' + k + '.json?v=20261228c'); }).then(function (j) {
       M[k] = j && j.hold ? j : null;
       if (k === idx) { updateR5(); drawBhSvg(); if (page) sim(); }
     });
@@ -856,9 +857,10 @@
   if (window.ResizeObserver) { var w0 = 0; new ResizeObserver(function () { var w = box.clientWidth; if (w && w !== w0) { w0 = w; redraw(); } }).observe(box); }
 
   
-  // ---------- 바이앤홀드 약식표기 + 9개선 비교 차트 (30년/20년/10년, 초기 상위4+BH만 ON) ----------
+  // ---------- 바이앤홀드 약식표기 + 9개선 비교 차트 (30/20/10/5/1년/6M, 초기 상위4+BH만 ON) ----------
   var bhPeriod = '20y', bhLog = true;
   var bhOn = { hold: 1, temp: 1, gear3: 1, simple2: 1, trend180: 1 };
+  var BH_PERIODS = [['30y', '30년'], ['20y', '20년'], ['10y', '10년'], ['5y', '5년'], ['1y', '1년'], ['6m', '6M']];
   var BH_IDS = ['hold', 'temp', 'gear3', 'simple2', 'trend180', 'fg25', 'ma200', 'dd', 'rsi'];
   var BH_COL = { hold: '#f8fafc', temp: '#edb83d', gear3: '#4fcf9f', simple2: '#ea8c46', trend180: '#9d86ea', fg25: '#f59e0b', ma200: '#818cf8', dd: '#45b3c9', rsi: '#60a5fa' };
 
@@ -870,9 +872,12 @@
     barEl.innerHTML =
       '<div class="bh-l"><span class="bh-tag">기준선</span><b>' + IX[idx] + ' 바이앤홀드</b><span>100% 단순 보유 · 매매 0회</span></div>' +
       '<div class="bh-r">' +
-        [['30y', '30년'], ['20y', '20년'], ['10y', '10년']].map(function (p) {
+        BH_PERIODS.map(function (p) {
           var v = bm[p[0]];
-          return '<button type="button" class="bh-stat' + (bhPeriod === p[0] ? ' on' : '') + '" data-bhp="' + p[0] + '"><em>' + p[1] + '</em><b>연 ' + v.cagr.toFixed(1) + '%</b><i>MDD ' + v.mdd.toFixed(0) + '%</i></button>';
+          if (!v) return '';
+          var isShort = p[0] === '1y' || p[0] === '6m';
+          var retTxt = isShort ? ((v.cagr >= 0 ? '+' : '−') + Math.abs(v.cagr).toFixed(1) + '%') : ('연 ' + v.cagr.toFixed(1) + '%');
+          return '<button type="button" class="bh-stat' + (bhPeriod === p[0] ? ' on' : '') + '" data-bhp="' + p[0] + '"><em>' + p[1] + '</em><b>' + retTxt + '</b><i>MDD ' + v.mdd.toFixed(0) + '%</i></button>';
         }).join('') +
       '</div>';
 
@@ -888,7 +893,7 @@
         '<div><h3>바이앤홀드 vs 8대 전략 수익률 비교</h3><p>1,000만원 투자 기준 · 9개 선을 자유롭게 켜고 끌 수 있습니다 (초기: 바이앤홀드 + 상위 4전략)</p></div>' +
         '<div class="bh-ctrl">' +
           '<div class="bh-seg">' +
-            [['30y', '30년'], ['20y', '20년'], ['10y', '10년']].map(function (p) {
+            BH_PERIODS.map(function (p) {
               return '<button type="button" class="bh-tb' + (bhPeriod === p[0] ? ' on' : '') + '" data-bhp="' + p[0] + '">' + p[1] + '</button>';
             }).join('') +
           '</div>' +
@@ -939,9 +944,9 @@
       el.innerHTML = '<div style="padding:36px;text-align:center;color:var(--mu);font-size:12px">비교 데이터 불러오는 중...</div>';
       return;
     }
-    var cutYm = bhPeriod === '30y' ? '1997-01' : (bhPeriod === '20y' ? '2007-01' : '2017-01');
     var baseM = simData.hold.m;
-    var dates = baseM.filter(function (m) { return m >= cutYm; });
+    var winMon = { '30y': 360, '20y': 240, '10y': 120, '5y': 60, '1y': 12, '6m': 6 }[bhPeriod] || 240;
+    var dates = baseM.slice(Math.max(0, baseM.length - winMon - 1));
     if (!dates.length) return;
 
     var series = [];
@@ -984,10 +989,12 @@
       gridSvg += '<line x1="' + pl + '" y1="' + yy.toFixed(1) + '" x2="' + (W - pr) + '" y2="' + yy.toFixed(1) + '" stroke="var(--ln)" stroke-dasharray="3 3" opacity=".55"/>';
       gridSvg += '<text x="' + (pl - 8) + '" y="' + (yy + 3.5).toFixed(1) + '" text-anchor="end" fill="var(--mu)" font-size="10">' + fMan(rawV) + '</text>';
     }
-    var xStep = Math.max(1, Math.floor(dates.length / 6));
+    var shortX = dates.length <= 15;
+    var xStep = shortX ? Math.max(1, Math.ceil(dates.length / 6)) : Math.max(1, Math.floor(dates.length / 6));
     for (var xi = 0; xi < dates.length; xi += xStep) {
       var xx = sx(xi);
-      gridSvg += '<text x="' + xx.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" fill="var(--mu)" font-size="10">' + dates[xi].slice(0, 4) + '</text>';
+      var xLbl = shortX ? (dates[xi].slice(2, 4) + '.' + dates[xi].slice(5, 7)) : dates[xi].slice(0, 4);
+      gridSvg += '<text x="' + xx.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" fill="var(--mu)" font-size="10">' + xLbl + '</text>';
     }
 
     var pathsSvg = '', endBadges = [];
@@ -1017,9 +1024,9 @@
   }
 
   function get(u) { return fetch(u, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
-  function good(j, k) { if (!j || !j.strategies || j.strategies.length < 8) return null; if (!k || k === 'ndx') { var h = {}; j.strategies.forEach(function (s) { h[s.id] = 1; }); if (!h.gear3 || !h.simple2 || !h.trend180 || !h.temp) return null; } return j; }
+  function good(j, k) { if (!j || !j.strategies || j.strategies.length < 8) return null; var h = {}; j.strategies.forEach(function (s) { h[s.id] = 1; }); if (!h.gear3 || !h.simple2 || !h.trend180 || !h.temp) return null; return j; }
   function load() {
-    var k = idx, p = J[k] ? Promise.resolve(J[k]) : (window.__ibD && window.__ibD[k] || get('/data/strategies_' + k + '.json')).then(function (j) { return good(j, k) || get('/assets/ib_strategies_' + k + '.json?v=20261228b'); });
+    var k = idx, p = J[k] ? Promise.resolve(J[k]) : (window.__ibD && window.__ibD[k] || get('/data/strategies_' + k + '.json')).then(function (j) { return good(j, k) || get('/assets/ib_strategies_' + k + '.json?v=20261228c'); });
     p.then(function (j) {
       if (k !== idx) return;
       if (!good(j, k)) { box.innerHTML = '<div class="ibh-c">지금은 전략 값을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</div>'; return; }
