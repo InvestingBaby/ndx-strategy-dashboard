@@ -4069,7 +4069,7 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
 
 <link rel="stylesheet" href="/assets/ib_mobile.css?v=20261224">
 <link rel="stylesheet" href="/assets/ib_home.css?v=d20261226b">
-<link rel="stylesheet" href="/assets/ib_dash.css?v=20261228h">
+<link rel="stylesheet" href="/assets/ib_dash.css?v=20261228v115">
   <link rel="stylesheet" href="/assets/ib_board.css?v=20261228f">
   <link rel="stylesheet" href="/assets/ib_swing_top4.css?v=20261228i">
 </head>
@@ -4197,14 +4197,16 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
 
 
         <section class="ibm" id="ibBoard" aria-label="현재 시장 현황"></section>
+        <section class="ibm" id="ibHeatmap" aria-label="미국증시 섹터 히트맵"></section>
         <section class="ibm" id="ibSwingTop4" aria-label="스윙·레버리지 전략 TOP 4"></section>
         <section class="ibm" id="ibTech" aria-label="기술적분석 차트"></section>
         <section class="ibm ibm-feed" id="ibLatestFeed" aria-label="최신 블로그와 쇼츠"></section>
         <p class="ib-foot1 tv">실시간 차트는 <a href="https://www.tradingview.com/?aff_id=1178037&amp;source=investingbaby" target="_blank" rel="noopener sponsored nofollow" style="color:var(--ac)">TradingView</a>(제휴 링크)</p>
         <p class="ib-foot1"><a href="/?tab=tab-hub-budget#ibGuide">사용법·자주 묻는 질문</a><a href="/calculators/">계산기 전체</a><a href="/?tab=tab-macro#glossarySection">용어 풀이</a></p>
       </div>
-      <script async src="/assets/ib_dash.js?v=20261228h"></script>
+      <script async src="/assets/ib_dash.js?v=20261228v118"></script>
       <script async src="/assets/ib_market.js?v=20261228f"></script>
+      <script defer src="/assets/ib_heatmap.js?v=20261228v116"></script>
   <script defer src="/assets/ib_swing_top4.js?v=20261228i"></script>
       <script async src="/assets/ib_home.js?v=20261226d"></script>
 
@@ -4998,58 +5000,6 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
           <a class="ibh-more" href="/lump-vs-dca/">매달 나눠 넣는 경우 계산하기 →</a>
         </section>
 </div>
-      <div class="ib-strat-sec-lbl">
-        <span>데일리 투자 점검 · 학습 도구</span>
-        <span class="sub">브라우저 로컬 자동 저장 (전략·ETF 탭 전용)</span>
-      </div>
-      <div class="ib-strat-ret" id="ibStrategyRetentionBox">
-        <div class="ib-ret-grid">
-          <div class="ib-ret-card">
-            <h3><span>오늘의 미국증시 1분 점검</span><span class="ib-pill-sm" id="ibStreakBadge">1일 연속 방문</span></h3>
-            <p class="ib-ret-sub">매일 3가지를 확인하며 투자 루틴을 점검해 보세요.</p>
-            <div class="ib-chk-list">
-              <label class="ib-chk-item"><input type="checkbox" data-rk="temp" /> ① 오늘의 미국증시 종합 온도 확인</label>
-              <label class="ib-chk-item"><input type="checkbox" data-rk="calc" /> ② 계산기·백테스트 1회 시뮬레이션</label>
-              <label class="ib-chk-item"><input type="checkbox" data-rk="quiz" /> ③ 오늘의 투자 OX 퀴즈 1문제 점검</label>
-            </div>
-          </div>
-          <div class="ib-ret-card">
-            <h3><span>오늘의 투자 OX 퀴즈</span><span class="ib-pill-sm" id="ibQuizScore">정답 0/0</span></h3>
-            <p id="ibQuizQ" style="margin:0 0 8px;font-size:13.5px;line-height:1.5;font-weight:700;min-height:42px;">질문을 불러오는 중...</p>
-            <div class="ib-ox-row">
-              <button type="button" class="ib-ox-btn o-btn" data-ans="O">O 맞다</button>
-              <button type="button" class="ib-ox-btn x-btn" data-ans="X">X 틀리다</button>
-              <button type="button" class="ib-ox-btn" id="ibQuizNext" style="flex:0 0 74px;">다음 ↻</button>
-            </div>
-            <p id="ibQuizRes" class="ib-ret-sub" style="margin:8px 0 0;min-height:18px;"></p>
-          </div>
-          <div class="ib-ret-card">
-            <h3><span>내 목표자산 진행률 트래커</span><span class="ib-pill-sm" id="ibGoalPct">30.0%</span></h3>
-            <p class="ib-ret-sub">현재 자산과 목표 자산(만 원)을 입력하면 달성률을 계산합니다.</p>
-            <div class="ib-mini-inps">
-              <input type="number" id="ibGoalCur" inputmode="decimal" value="3000" aria-label="현재 자산 만원" placeholder="현재 자산(만 원)" min="0" />
-              <input type="number" id="ibGoalTgt" inputmode="decimal" value="10000" aria-label="목표 자산 만원" placeholder="목표 자산(만 원)" min="0" />
-            </div>
-            <div class="ib-bar-track"><div class="ib-bar-fill" id="ibGoalBar" style="width:30%;"></div></div>
-            <p class="ib-ret-sub" id="ibGoalNote" style="margin:4px 0 0;">목표까지 남은 금액: 7,000만 원</p>
-          </div>
-          <div class="ib-ret-card">
-            <h3><span>1초 수익률·본전 계산 &amp; 투자 스탠스</span></h3>
-            <div class="ib-mini-inps">
-              <input type="number" id="ibQBuy" inputmode="decimal" value="100" aria-label="매수가" placeholder="매수가" min="0" />
-              <input type="number" id="ibQNow" inputmode="decimal" value="85" aria-label="현재가" placeholder="현재가" min="0" />
-            </div>
-            <p class="ib-ret-sub" id="ibQRes" style="margin:0 0 10px;font-weight:700;color:#38bdf8;">수익률 -15.0% · 본전 회복 필요 +17.6%</p>
-            <div class="ib-vote-row" id="ibStanceRow">
-              <button type="button" class="ib-vote-btn" data-st="buy">분할 매수</button>
-              <button type="button" class="ib-vote-btn" data-st="hold">관망 대기</button>
-              <button type="button" class="ib-vote-btn" data-st="cash">현금 확보</button>
-            </div>
-            <p class="ib-ret-sub" id="ibStanceNote" style="margin:6px 0 0;">오늘 내 투자 스탠스를 기록해 보세요. (로컬 저장)</p>
-          </div>
-        </div>
-      </div>
-
       <div id="ibStratCalcAnchor" class="ib-strat-sec-lbl">
         <span>내장 전략 시뮬레이터</span>
         <span class="sub">양도세를 바로 계산할 수 있습니다.</span>
@@ -5935,7 +5885,7 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
       </div>
     </div>
   
-<script src="/assets/ib_hub.js?v=20261227b"></script>
+<script src="/assets/ib_hub.js?v=20261228v117"></script>
 
 </main>
 
@@ -11172,7 +11122,7 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
             content: {
               title: '오늘의 미국 증시 온도 | 재테크베이비',
               description: '미국 증시 종합 시장 온도와 44종 무료 금융 계산기',
-              imageUrl: 'https://investingbaby.com/assets/og-image.png',
+              imageUrl: 'https://investingbaby.com/assets/og.png',
               link: { mobileWebUrl: url, webUrl: url }
             },
             buttons: [{ title: '재테크베이비에서 확인', link: { mobileWebUrl: url, webUrl: url } }]

@@ -63,7 +63,7 @@
   var GO = { fg25: ['/fear-greed/', '공포탐욕지수 자세히'], ma200: ['/nasdaq-200ma/', '200일선 자세히'], dd: ['/nasdaq-backtest/', '하락 폭 자세히'], pe: ['/valuation-band/', '지금 비싼지 자세히'], aaii_md: ['/?tab=tab-macro', '마진대출 자세히'], vol: ['/?tab=tab-macro', '시장 심리 자세히'], rsi: ['/?tab=tab-chart', '기술적 차트 보기'], supertrend: ['/?tab=tab-chart', '기술적 차트 보기'] };
   var CALC = { temp: ['/rebalancing-backtest/', '비율 조정 계산기'], gear3: ['/rebalancing-backtest/', '비율 조정 계산기'], simple2: ['/momentum-ma-backtest/', '이동평균 계산기'], trend180: ['/momentum-ma-backtest/', '이동평균 계산기'], temp_b: ['/rebalancing-backtest/', '비율 조정 계산기'], fg25: ['/dip-buying-backtest/', '하락 때 매수 계산기'], dd: ['/dip-buying-backtest/', '하락 때 매수 계산기'], ma200: ['/momentum-ma-backtest/', '이동평균 계산기'], supertrend: ['/momentum-ma-backtest/', '이동평균 계산기'], pe: ['/dcf-fair-value/', '적정 주가 계산기'], aaii_md: ['/lump-vs-dca/', '한 번에 vs 나눠서'], rsi: ['/lump-vs-dca/', '한 번에 vs 나눠서'], vol: ['/monte-carlo-stock/', '내 주식 확률 계산기'] };
   var SUB_LIST = [['fg25', '공포탐욕'], ['rsi', 'RSI'], ['dd', '고점대비하락'], ['vol', 'VIX'], ['pe', 'PER'], ['aaii_md', '마진대출']];
-  var IND = { fg25: '공포탐욕지수', rsi: 'RSI(14일)', vol: 'VIX', dd: '최고가 대비 하락(%)', pe: 'S&P 500 PER(배)', aaii_md: '마진대출 전년 대비(%)' };
+  var IND = { fg25: '공포탐욕지수', rsi: 'RSI(14일)', vol: 'VIX', dd: '최고가 대비 하락(%)', pe: 'S&P 500 PER(배) · 나스닥100 참고', aaii_md: '마진대출 전년 대비(%)' };
 
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
   function pc(v, d) { return (v < 0 ? '−' : '') + Math.abs(v).toFixed(d === undefined ? 1 : d) + '%'; }
@@ -179,7 +179,7 @@
     var z = n - 1; while (z && (o.y[z] === null || o.y[z] === undefined)) z--;
     g += '<circle cx="' + X(z).toFixed(1) + '" cy="' + Y(o.y[z]).toFixed(1) + '" r="' + (o.axis ? 4.5 : 3.4) + '" fill="' + (o.w ? col(o.w[z]) : lineStroke) + '" stroke="var(--cd)" stroke-width="1.5"/>';
     g += post;
-    if (o.badge) { var bw = Math.max(34, o.badge.length * 7.2 + 12), bh = 19, by = Math.max(pt + bh / 2 + 1, Math.min(H - pb - bh / 2 - 1, Y(o.y[z]))); if (o.badgeIn) { var bx = Math.max(pl + 4, Math.min(W - pr - bw - 8, X(z) - bw - 8)); g += '<rect x="' + bx.toFixed(1) + '" y="' + (by - bh / 2).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh + '" rx="4" fill="var(--s4)" fill-opacity=".92" stroke="var(--cd)" stroke-width="1.2"/><text x="' + (bx + bw / 2).toFixed(1) + '" y="' + (by + 4.2).toFixed(1) + '" text-anchor="middle" fill="var(--cd)" font-size="11.5" font-weight="800">' + o.badge + '</text>'; } else { g += '<rect x="' + (W - pr + 5) + '" y="' + (by - 10).toFixed(1) + '" width="' + (pr - 5) + '" height="20" rx="4" fill="var(--s4)"/><text x="' + (W - pr / 2 + 2.5) + '" y="' + (by + 4.5).toFixed(1) + '" text-anchor="middle" fill="var(--cd)" font-size="12" font-weight="800">' + o.badge + '</text>'; } }
+    if (o.badge) { var blen = 0; for (var bi = 0; bi < o.badge.length; bi++) blen += o.badge.charCodeAt(bi) > 127 ? 11 : 6.8; var bw = Math.max(36, blen + 14), bh = 20, by = o.badgeBR ? (H - pb - bh / 2 - 3) : Math.max(pt + bh / 2 + 1, Math.min(H - pb - bh / 2 - 1, Y(o.y[z]))); if (o.badgeBR) { var bx = Math.max(pl + 4, W - pr - bw - 2); g += '<rect x="' + bx.toFixed(1) + '" y="' + (by - bh / 2).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh + '" rx="5" fill="var(--s4)" fill-opacity=".94" stroke="var(--cd)" stroke-width="1.2"/><text x="' + (bx + bw / 2).toFixed(1) + '" y="' + (by + 4.2).toFixed(1) + '" text-anchor="middle" fill="var(--cd)" font-size="11" font-weight="800">' + o.badge + '</text>'; } else if (o.badgeIn) { var bx = Math.max(pl + 4, Math.min(W - pr - bw - 8, X(z) - bw - 8)); g += '<rect x="' + bx.toFixed(1) + '" y="' + (by - bh / 2).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh + '" rx="4" fill="var(--s4)" fill-opacity=".92" stroke="var(--cd)" stroke-width="1.2"/><text x="' + (bx + bw / 2).toFixed(1) + '" y="' + (by + 4.2).toFixed(1) + '" text-anchor="middle" fill="var(--cd)" font-size="11.5" font-weight="800">' + o.badge + '</text>'; } else { g += '<rect x="' + (W - pr + 5) + '" y="' + (by - 10).toFixed(1) + '" width="' + (pr - 5) + '" height="20" rx="4" fill="var(--s4)"/><text x="' + (W - pr / 2 + 2.5) + '" y="' + (by + 4.5).toFixed(1) + '" text-anchor="middle" fill="var(--cd)" font-size="12" font-weight="800">' + o.badge + '</text>'; } }
     if (o.axis) g += '<path class="cx" d="" stroke="var(--mu)"/>';
     el.innerHTML = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true">' + g + '</svg>';
     return { at: function (px) { return Math.max(0, Math.min(n - 1, Math.round((px - pl) / (W - pl - pr) * (n - 1)))); }, line: function (i) { var cx = el.querySelector('.cx'); if (cx) cx.setAttribute('d', i === null ? '' : 'M' + X(i).toFixed(1) + ' ' + pt + 'V' + (H - pb)); } };
@@ -372,7 +372,7 @@
       }).join('') + '</div>' +
       '<div class="ibd-bh-bar" id="ibBhBar"></div>' +
       '<section class="ibd-bh-box" id="ibBhBox" aria-label="바이앤홀드 비교 차트"></section>' +
-      '<div class="ibd-k"><span>오늘 실행 ETF 예시: QQQ·IEF·SGOV (장기 백테스트는 ^NDX→QQQ 및 미국채 지수·펀드 접합 기준) · 상세 비교·시뮬레이션은 각 전략 클릭</span><span>다른 전략 ' + MORE.filter(function (id) { return !!S[id]; }).map(function (id) { return '<a href="/strategy/' + URL_[id] + '/">' + S[id].name + '</a>'; }).join(' · ') + ' · <a href="/signal-record/">신호 성적표</a>' + '</span></div>';
+      '<div class="ibd-k"><span>오늘 실행 ETF 예시: QQQ·IEF·SGOV (장기 백테스트는 ^NDX→QQQ 및 미국채 지수·펀드 접합 기준) · 상세 비교·시뮬레이션은 각 전략 클릭</span><span>다른 전략 ' + MORE.filter(function (id) { return !!S[id]; }).map(function (id) { return '<a href="/strategy/' + URL_[id] + '/">' + S[id].name + '</a>'; }).join(' · ') + '</span></div>';
     paint();
     simLoad();
     renderBhSection();
@@ -383,9 +383,14 @@
       var id = el.getAttribute('data-v'), o, v; if (!el.clientWidth) return;
       if (isSig(id)) { o = signal(id, '2007', '2100', isTop4(id) ? 5 : 10); o.sw = small ? 1.05 : 1.25; o.tag = 0; o.yr = 0; o.nox = 1; }
       else { o = spec(id, small ? 250 : 756); o.sw = small ? 1.0 : 1.15; o.yr = 0; o.nox = 1; o.lvLbl = 1; }
-      v = id === 'pe' ? D.pe_now || Math.round(D.pe[D.pe.length - 1][1] / D.pe[D.pe.length - 1][2] * 10) / 10 : o.y[o.y.length - 1];
-      o.badge = v >= 1000 ? n0(v) : String(v).replace('-', '−') + (id === 'pe' ? '배' : id === 'dd' ? '%' : '');
-      o.badgeIn = 1;
+      if (isSig(id)) {
+        // V1.18: 홈 전략 카드 스파크라인 내 플로팅 배지 제거(선·화살표 겹침 방지)
+        o.badge = '';
+      } else {
+        v = id === 'pe' ? D.pe_now || Math.round(D.pe[D.pe.length - 1][1] / D.pe[D.pe.length - 1][2] * 10) / 10 : o.y[o.y.length - 1];
+        o.badge = v >= 1000 ? n0(v) : String(v).replace('-', '−') + (id === 'pe' ? '배' : id === 'dd' ? '%' : '');
+        o.badgeIn = 1;
+      }
       o.pr = 6;
       plot(el, o);
     });
@@ -432,8 +437,8 @@
   }
   function zooms(id) {
     var base = isSig(id)
-      ? [['20y', '20년'], ['all', '전체'], ['08', '2007~09'], ['new', '최근 7년'], ['3y', '3년'], ['1y', '1년']]
-      : [['20y', '20년'], ['3y', '최근 3년'], ['1y', '1년'], ['new', '7년'], ['all', '전체']];
+      ? [['1y', '1년'], ['3y', '3년'], ['new', '7년'], ['08', '2007~09'], ['20y', '20년'], ['all', '전체']]
+      : [['1y', '1년'], ['3y', '3년'], ['new', '7년'], ['20y', '20년'], ['all', '전체']];
     return base.concat(id === 'pe' ? [['one', 'PER 밴드']] : id === 'aaii_md' ? [['one', '대출 잔고']] : []);
   }
   function cmpBarHtml() {
@@ -595,7 +600,7 @@
       : '<p class="fl-empty">최근 비중 변동 이력이 없습니다. 현재 배분을 유지합니다.</p>';
 
     // ③ 1,000만원 배분 & 체감 비교 1줄
-    var etfLine = '오늘 배분 예시: <b>' + eqTicker + ' ' + eqPct + '%</b> + <b>IEF(중기채) ' + iefPct + '%</b> + <b>SGOV(단기채) ' + sgovPct + '%</b> · 종가 확인 후 다음 거래일 리밸런싱';
+    var etfLine = useIef ? '오늘 배분 예시: <b>' + eqTicker + ' ' + eqPct + '%</b> + <b>IEF(중기채) ' + iefPct + '%</b> · 종가 확인 후 다음 거래일 리밸런싱' : '오늘 배분 예시: <b>' + eqTicker + ' ' + eqPct + '%</b> + <b>SGOV(단기채) ' + sgovPct + '%</b> · 종가 확인 후 다음 거래일 리밸런싱';
     var bm20 = D.bh_compare && D.bh_compare.bm && D.bh_compare.bm['20y'];
     var bhMdd = bm20 ? Math.round(bm20.mdd) : (D.hold && D.hold.late_mdd != null ? Math.round(D.hold.late_mdd) : -53);
     var bhCagr = bm20 ? bm20.cagr.toFixed(1) : (D.hold && D.hold.late_cagr != null ? D.hold.late_cagr.toFixed(1) : '15.7');
@@ -733,11 +738,11 @@
       presets.map(function (p, i) { return '<button type="button" data-pre="' + p[0] + '" data-p0="' + p[3] + '" data-p1="' + p[4] + '" data-p2="' + p[5] + '" aria-pressed="' + (i === 0) + '"><b>' + p[1] + '</b><span>' + p[2] + '</span></button>'; }).join('') +
       '</div>' +
       '<div class="in">' +
-      '<label>처음 투자액<span><input id="ibS0" type="number" inputmode="numeric" min="0" max="1000000" step="100" value="500">만원</span></label>' +
-      '<label>매달 투자액<span><input id="ibS1" type="number" inputmode="numeric" min="0" max="100000" step="10" value="100">만원</span></label>' +
+      '<label>처음 투자액<em class="sim-hint" id="ibS0H"></em><span><input id="ibS0" type="number" inputmode="numeric" min="0" max="1000000" step="100" value="500">만원</span><div class="in-step"><button type="button" data-step="ibS0" data-add="100">+100만</button><button type="button" data-step="ibS0" data-add="500">+500만</button><button type="button" data-step="ibS0" data-set="0">0</button></div></label>' +
+      '<label>매달 투자액<em class="sim-hint" id="ibS1H"></em><span><input id="ibS1" type="number" inputmode="numeric" min="0" max="100000" step="10" value="100">만원</span><div class="in-step"><button type="button" data-step="ibS1" data-add="10">+10만</button><button type="button" data-step="ibS1" data-add="50">+50만</button><button type="button" data-step="ibS1" data-set="0">0</button></div></label>' +
       '<label>언제부터<span><select id="ibS2">' + o + '</select></span></label></div>' +
       '<div class="pre">' + pre.map(function (p) { return '<button type="button" data-y="' + p[0] + '">' + p[1] + '</button>'; }).join('') + '</div>' +
-      '<div class="out" aria-live="polite"></div><div class="ibd-ch sc"></div><div class="lg"><span><i style="background:var(--s4)"></i>평가액</span><span><i style="background:var(--mu);height:2px"></i>투자액</span></div>' +
+      '<div class="out" aria-live="polite"></div><div class="ibd-ch sc"></div><div class="lg"><span><i style="background:var(--s4)"></i>전략 평가액</span><span><i class="bh"></i>그냥 보유</span><span><i class="pr"></i>투자 원금</span></div>' +
       '<p class="bn">과거 계산이며 앞으로의 수익이 아니에요. 비용 0.1% 포함, 세금·환율·배당 제외. 출처: Yahoo Finance, FRED, ' + md(D.meta.latest_date) + '</p>' +
       '<div class="rl"><a href="' + (CALC[id] || ['/rebalancing-backtest/', '비율 조정 계산기'])[0] + '">' + (CALC[id] || ['/rebalancing-backtest/', '비율 조정 계산기'])[1] + '</a><a href="/capital-gains-tax/">양도세 계산기</a><a href="/sim-us-tax-isa/">미국주식·ISA 절세 시뮬레이터</a><a href="/sim-fire-retirement/">은퇴·FIRE 시뮬레이터</a></div></section>';
   }
@@ -756,12 +761,31 @@
     var a = X[page], first = n('ibS0', 1e6), add = n('ibS1', 1e5), yr = Number(document.getElementById('ibS2').value), i0 = Math.max(0, a.m.indexOf(yr - 1 + '-12'));
     var r = run(a, i0, first, add), h = run(X.hold, X.hold.m.indexOf(a.m[i0]), first, add), paid = r.y.map(function (_, i) { return first + add * Math.min(i, r.y.length - 2); }), last = r.y[r.y.length - 1], sum = paid[paid.length - 1];
     if (!sum) { out.innerHTML = '<p>넣을 돈을 적어 주세요.</p>'; box.querySelector('.sc').innerHTML = ''; return; }
+    var h0 = document.getElementById('ibS0H'), h1 = document.getElementById('ibS1H');
+    if (h0) h0.textContent = first ? '(' + won(first) + ')' : '';
+    if (h1) h1.textContent = add ? '(' + won(add) + ')' : '';
+    var bhLast = h.y[h.y.length - 1], bhRoi = ((bhLast / sum) - 1) * 100;
     var profit = last - sum, roi = ((last / sum) - 1) * 100;
+    var roiDiff = roi - bhRoi, mddSave = r.mdd - h.mdd;
+    var svCls = 'lag', svTag = '비교 요약', svMsg = '';
+    if (roiDiff >= 0 && mddSave >= 0) {
+      svCls = 'win'; svTag = '수익·방어 우위';
+      svMsg = '그냥 보유보다 수익이 <b>+' + roiDiff.toFixed(1) + '%p 높고</b>, 최대 낙폭(MDD)도 <b>' + Math.abs(mddSave).toFixed(0) + '%p 덜 빠졌어요.</b>';
+    } else if (roiDiff < 0 && mddSave > 0) {
+      svCls = 'shield'; svTag = '방어형 우위';
+      svMsg = '그냥 보유 대비 수익은 <b>' + roiDiff.toFixed(1) + '%p 낮지만</b>, 최대 낙폭(MDD)을 <b>' + Math.abs(mddSave).toFixed(0) + '%p 줄여</b> 흔들림이 적었어요.';
+    } else if (roiDiff >= 0 && mddSave < 0) {
+      svCls = 'agg'; svTag = '수익형 우위';
+      svMsg = '그냥 보유보다 수익은 <b>+' + roiDiff.toFixed(1) + '%p 높았지만</b>, 최대 낙폭(MDD)은 <b>' + Math.abs(mddSave).toFixed(0) + '%p 더 컸어요.</b>';
+    } else {
+      svCls = 'lag'; svTag = '그냥 보유 우위';
+      svMsg = '이 구간에서는 <b>그냥 보유</b>(' + won(bhLast) + ' · MDD ' + pc(h.mdd, 0) + ')가 수익·방어 모두 유리했어요.';
+    }
     var pSign = profit >= 0 ? '+' : '−', rSign = roi >= 0 ? '+' : '−';
-    out.innerHTML = '<div class="m"><u>평가액</u><b>' + won(last) + '</b></div><div><u>투자액</u><b>' + won(sum) + '</b></div><div><u>수익율</u><b class="' + (roi >= 0 ? 'up' : 'dn') + '">' + rSign + Math.abs(roi).toFixed(1) + '%</b></div><div><u>수익금</u><b class="' + (profit >= 0 ? 'up' : 'dn') + '">' + pSign + won(Math.abs(profit)) + '</b></div><div><u>MDD</u><b class="n">' + pc(r.mdd, 0) + '</b></div><p>그냥 보유했다면 평가액 ' + won(h.y[h.y.length - 1]) + ' · MDD ' + pc(h.mdd, 0) + '</p>';
-    var hi = Math.max.apply(0, r.y.concat(paid)), raw = hi / 4, p10 = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10)), st = [1, 2, 5, 10].filter(function (k) { return k * p10 >= raw; })[0] * p10, tk = [];
+    out.innerHTML = '<div class="m"><u>평가액</u><b>' + won(last) + '</b></div><div><u>투자액</u><b>' + won(sum) + '</b></div><div><u>수익률</u><b class="' + (roi >= 0 ? 'up' : 'dn') + '">' + rSign + Math.abs(roi).toFixed(1) + '%</b></div><div><u>수익금</u><b class="' + (profit >= 0 ? 'up' : 'dn') + '">' + pSign + won(Math.abs(profit)) + '</b></div><div><u>MDD</u><b class="n">' + pc(r.mdd, 0) + '</b></div><div class="sim-verdict ' + svCls + '"><span class="sv-tag">' + svTag + '</span>' + svMsg + '</div><p>그냥 보유했다면 평가액 ' + won(bhLast) + ' · MDD ' + pc(h.mdd, 0) + '</p>';
+    var hi = Math.max.apply(0, r.y.concat(h.y, paid)), raw = hi / 4, p10 = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10)), st = [1, 2, 5, 10].filter(function (k) { return k * p10 >= raw; })[0] * p10, tk = [];
     for (var t = 0; t <= hi; t += st) tk.push(t);
-    plot(box.querySelector('.sc'), { d: a.m.slice(i0).map(function (m) { return m + '-28'; }), y: r.y, lines: [[paid, 'var(--mu)', '5 4', 1.2]], range: [0, hi * 1.03], ticks: tk, fmt: function (v) { return v >= 10000 ? String(Math.round(v / 1000) / 10) + '억' : v ? v.toLocaleString('ko-KR') + '만' : '0'; }, axis: 1, sw: 1.8 });
+    plot(box.querySelector('.sc'), { d: a.m.slice(i0).map(function (m) { return m + '-28'; }), y: r.y, lines: [[h.y, 'var(--sl)', '6 4', 1.4], [paid, 'var(--mu)', '2 3', 1.15]], range: [0, hi * 1.04], ticks: tk, fmt: function (v) { return v >= 10000 ? String(Math.round(v / 1000) / 10) + '억' : v ? v.toLocaleString('ko-KR') + '만' : '0'; }, axis: 1, sw: 2.0 });
   }
   function simLoad() {
     var k = idx;
@@ -788,6 +812,16 @@
     }
     else if (b.hasAttribute('data-s')) { track('dash_open', { id: b.getAttribute('data-s') }); try { sessionStorage.setItem('ib_dash_y', String(scrollY)); } catch (x) {} }
     else if (b.hasAttribute('data-back')) { if (document.referrer === location.origin + '/' && history.length > 1) { e.preventDefault(); history.back(); } }
+    else if (b.hasAttribute('data-step')) {
+      var el = document.getElementById(b.getAttribute('data-step'));
+      if (el) {
+        var mx = Number(el.max) || 1000000;
+        if (b.hasAttribute('data-set')) el.value = b.getAttribute('data-set');
+        else el.value = Math.max(0, Math.min(mx, (Number(el.value) || 0) + Number(b.getAttribute('data-add') || 0)));
+        Array.prototype.forEach.call(box.querySelectorAll('[data-pre]'), function (x) { x.setAttribute('aria-pressed', 'false'); });
+        sim(); track('dash_sim_step', { id: page, field: el.id });
+      }
+    }
     else if (b.hasAttribute('data-pre')) {
       document.getElementById('ibS0').value = b.getAttribute('data-p0');
       document.getElementById('ibS1').value = b.getAttribute('data-p1');
@@ -1023,7 +1057,72 @@
       return '<text x="' + (W - pr + 6) + '" y="' + (yy + 3.5).toFixed(1) + '" fill="' + b.col + '" font-size="10" font-weight="700">' + b.text + '</text>';
     }).join('');
 
-    el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="' + H + '" role="img" aria-label="바이앤홀드 비교 차트">' + gridSvg + pathsSvg + badgesSvg + '</svg>';
+    var dotsSvg = series.map(function (sr) {
+      return '<circle class="bh-dot" data-bhd="' + sr.id + '" r="3.6" fill="' + sr.col + '" stroke="var(--cd)" stroke-width="1.5" style="display:none"/>';
+    }).join('');
+    var hoverSvg = '<line class="bh-cx" x1="0" y1="' + pt + '" x2="0" y2="' + (H - pb) + '" stroke="var(--mu)" stroke-width="1" stroke-dasharray="3 3" style="display:none"/>' + dotsSvg;
+    el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="' + H + '" role="img" aria-label="바이앤홀드 비교 차트">' + gridSvg + pathsSvg + badgesSvg + hoverSvg + '</svg><div class="bh-tip" hidden></div>';
+
+    var svgEl = el.querySelector('svg');
+    var cxEl = el.querySelector('.bh-cx');
+    var tipEl = el.querySelector('.bh-tip');
+    var dotEls = {};
+    Array.prototype.forEach.call(el.querySelectorAll('.bh-dot'), function (d) { dotEls[d.getAttribute('data-bhd')] = d; });
+
+    function hideTip() {
+      cxEl.style.display = 'none';
+      tipEl.hidden = true;
+      Object.keys(dotEls).forEach(function (k) { dotEls[k].style.display = 'none'; });
+    }
+    function onMove(ev) {
+      var rect = svgEl.getBoundingClientRect();
+      if (!rect.width) return;
+      var clientX = ev.touches ? ev.touches[0].clientX : ev.clientX;
+      var px = (clientX - rect.left) * (W / rect.width);
+      var i = Math.round(((px - pl) / Math.max(1, cw)) * (dates.length - 1));
+      i = Math.max(0, Math.min(dates.length - 1, i));
+      var x = sx(i);
+      cxEl.setAttribute('x1', x.toFixed(1));
+      cxEl.setAttribute('x2', x.toFixed(1));
+      cxEl.style.display = '';
+
+      var rows = [];
+      series.forEach(function (sr) {
+        var v = sr.vals[i];
+        var dot = dotEls[sr.id];
+        if (v == null || !isFinite(v)) { if (dot) dot.style.display = 'none'; return; }
+        var y = sy(v);
+        if (dot) {
+          dot.setAttribute('cx', x.toFixed(1));
+          dot.setAttribute('cy', y.toFixed(1));
+          dot.style.display = '';
+        }
+        var pct = (v / 1000 - 1) * 100;
+        rows.push({ label: sr.label, col: sr.col, pct: pct, val: v });
+      });
+      if (!rows.length) { hideTip(); return; }
+      rows.sort(function (a, b) { return b.pct - a.pct; });
+
+      var ym = dates[i].replace('-', '.');
+      tipEl.innerHTML = '<div class="bh-tip-d">' + ym + '</div>' + rows.map(function (r) {
+        var sign = r.pct >= 0 ? '+' : '−';
+        var cls = r.pct >= 0 ? 'up' : 'dn';
+        var pctTxt = sign + Math.abs(r.pct).toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
+        return '<div class="bh-tip-r"><span class="nm"><i style="background:' + r.col + '"></i>' + r.label + '</span><span class="vl"><b class="' + cls + '">' + pctTxt + '</b><em>' + fMan(r.val) + '</em></span></div>';
+      }).join('');
+      tipEl.hidden = false;
+
+      var relX = (x / W) * rect.width;
+      var flip = relX > rect.width * 0.6;
+      var leftPx = flip ? Math.max(4, relX - (tipEl.offsetWidth || 195) - 12) : Math.min(rect.width - (tipEl.offsetWidth || 195) - 4, relX + 12);
+      tipEl.style.left = Math.max(4, leftPx) + 'px';
+      tipEl.style.top = '10px';
+    }
+    el.onpointermove = onMove;
+    el.onpointerdown = onMove;
+    el.onpointerleave = hideTip;
+    el.ontouchmove = onMove;
+    el.ontouchend = hideTip;
   }
 
   function get(u) { return fetch(u, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }

@@ -1,0 +1,121 @@
+# InvestingBaby 사이트 버전 이력 (VERSION_LOG)
+
+## V1.01 (2026-12-28)
+- **기준선**: `V1.00_261228_baseline` (`03 GITHUB/_BACKUPS/V1.00_261228_baseline/`)
+- **폴더 구조 개편**: `03 GITHUB` 최상위를 4개 폴더(`LIVE`, `_BACKUPS`, `SITE_SNAPSHOTS`, `_system`)로 간소화하고, 구버전 백업·ZIP을 `_BACKUPS/_legacy_pre_V1/`로 무손실 이관.
+- **LIVE 정리**: 루트 오입력 구글 문서 `index` 및 미사용 `wall-st-merge/` 폴더를 `_BACKUPS/_legacy_pre_V1/`로 이동.
+- **10MB 이하 경량화 (100% 달성)**:
+  - `wall-st-chess/index.html`: 14.65 MB → 1.19 MB (`assets/games/chess/art_1~4.js` 외부 분리, 개별 파일 최대 3.62 MB)
+  - `wall-st-dungeon/index.html`: 11.84 MB → 0.75 MB (`assets/games/dungeon/art_1~4.js` 외부 분리, 개별 파일 최대 3.60 MB)
+- **게임 4종 완전 연결**: `assets/ib_nav.js` 투자 게임 메뉴 4종 등록, `index.html` `#tab-hub-game` 4종 카드 허브 구성, `sitemap.xml` 게임 4종 및 신규 전략 3종 URL 반영.
+
+## V1.00 (2026-12-28)
+- 신규 1배수 4+4 메인 홈·개별 전략 실행형 UX·크롬 90% 상단 잘림 핫픽스 반영 완료 기준선.
+
+## V1.02 (2026-12-28)
+- 스윙·레버리지 전략 TOP 4 카드 클릭 시 개별 전략 상세 페이지로 이동 연결 (`ib_swing_top4.js`, `ib_swing_top4.css`)
+- 스윙 전략 상세 페이지 4종 신설 (`/strategy/swing-max/`, `/strategy/swing-simple/`, `/strategy/swing-balance/`, `/strategy/swing-safe/` + `assets/ib_swing_detail.js`)
+- `sitemap.xml` 스윙 전략 4종 URL 반영 (게임 관련 경로 무수정)
+
+## V1.03 (2026-12-28)
+- **S&P 500 4+4 전략 완전 반영**: `ib_strategies_spx.json` 및 `ib_strategies_sim_spx.json`에 `증시변속기(gear3)·간단전략(simple2)·추세전략(trend180)·증시온도계(temp)` 4종 실데이터 백테스트 및 월간 곡선 추가, `ib_dash.js` 유효성 검사를 나스닥100·S&P500 공통 적용.
+- **미니카드 차트 레이아웃 개선**: 현재값 숫자 배지를 차트 영역 내부로 이동하고 우측 여백 축소(`pr=6`)로 차트를 가로 최대한 확장, 하단 연도 라벨 제거 및 카드 세로 높이 슬림화.
+- **비교 차트 기간 6종 확장**: `30년 · 20년 · 10년 · 5년 · 1년 · 6M` 버튼 및 벤치마크 수익률/MDD 바 동시 연동 (`1년·6M`은 월별 `YY.MM` X축 라벨 적용).
+
+## V1.04 (2026-12-28)
+- **대표 배지 제거**: `증시변속기(gear3)` 카드의 `대표` 배지를 제거해 상위 4전략 간 수치 역전 혼선 해소.
+- **기본 비교 카드 4종 무채색화**: 하단 기본 비교 카드 4종(`공포탐욕지수·200일선·고점 대비 하락·RSI`)의 테두리·아이콘·제목·비율 바·차트 선·CAGR 색감을 중립 슬레이트 톤으로 빼서 상위 핵심 4전략에 시각적 시선이 집중되도록 개선.
+- **미니카드 텍스트 정리 및 숫자 통일**: 차트 좌상단 기간 라벨(`1997~2026`·`최근 3년`)과 하단 보조 문구(`연평균`·`최근 5년`·`최대낙폭`)를 제거해 `CAGR · 5년수익 · MDD`만 남기고, 3개 숫자 크기를 `5년수익` 크기(`18.5px`, 대형 화면 `20px`, 모바일 `14px`)로 통일.
+
+## V1.05 (2026-12-28)
+- **20년 기준 전면 통일**: 메인 미니카드(CAGR·MDD·차트 시작점 `2007`)와 개별 전략 상세 헤더·기본 차트 줌(`20년`)을 모두 20년 기준으로 통일하고, 체감 비교 1줄 `연 —%` 표시 버그 수정.
+- **전략 상세 상단 정리 (첫 화면 차트 노출)**: 상단 순위 라벨(`.lb`) 삭제, 전략 제목 흰색(`#f8fafc`) 변경, `유지 중` 배지를 헤더 우측 컴팩트 칩으로 통합, `실시간 신호등 · 내 계좌 배분 실행 가이드 · 최근 변동 이력(3건)`을 차트 아래로 이동.
+- **시뮬레이터 개편 및 돈 용어 5종 통일**: 제목을 `[전략명]에 맞춰 투자했다면?`으로 동적 변경, 기간 프리셋을 `20Y · 10Y · 5Y · 2Y · 1Y`로 교체, 지표 용어를 **`평가액 · 투자액 · 수익율 · 수익금 · MDD`**로 통일.
+
+## V1.06 (2026-12-28)
+- **전 탭(8개) 드롭다운-대시보드 1:1 전면 동기화**:
+  - `assets/ib_hub.js`: `투자 게임` 대시보드(`#tab-hub-game`) 및 `가계·전체` 통합 검색에 **`월가 백팩 배틀` (`/wall-st-backpack/`)**, **`월가 택틱스` (`/wall-st-tactics/`)** 2종 카드·썸네일·아이콘 추가 (2종 → 4종 완비, 기존 2×2 그리드 적용).
+  - `assets/ib_nav.js`: `투자전략` 드롭다운에 메인 핵심 3전략(**`증시변속기` `/strategy/gear/`**, **`간단전략` `/strategy/simple/`**, **`추세전략` `/strategy/trend/`**) 추가.
+  - `assets/ib_dash.js`: `투자전략` 메인 대시보드 하단 `다른 전략` 바에 **`신호 성적표` (`/signal-record/`)** 링크 추가.
+  - `index.html`: `ib_nav.js`, `ib_dash.js`, `ib_hub.js` 캐시버스터 `?v=20261228f` 일괄 갱신 (게임 본체 폴더 `wall-st-*` 및 `assets/games/` 무수정).
+
+## V1.07 (2026-12-28)
+- **대상 파일**: `LIVE/strategy/{thermometer,gear,simple,trend}/index.html`, `LIVE/version.json`, `03 GITHUB/_system/VERSION_LOG.md`
+- **주요 변경**:
+  - 핵심 4개 전략 페이지 하단(스크롤 후 푸터 직전)에 UI를 해치지 않는 작은 안내문(`.ib-seo-note`, 11.5px)으로 `나스닥 전략`·`나스닥 전망`·`나스닥 주가분석` 자연 유입 문구 및 전략 간 내부 링크 추가
+  - `gear`·`simple`·`trend`의 정적 fallback `<h1>`이 `증시온도계`로 중복되어 있던 오류 수정
+  - 4개 페이지 `<title>`·`meta description`·`og:*` 검색어 최적화 및 `WebPage dateModified: 2026-12-28` JSON-LD 추가
+  - 4개 페이지 `ib_nav.js`·`ib_dash.js` 캐시버스터를 `?v=20261228f`로 통일 동기화
+- **사전 백업**: 기존 `V1.06` 파일 6종을 `03 GITHUB/_BACKUPS/_legacy_pre_V1/V1.06_*`로 이관 보관
+
+## V1.08 (2026-12-28)
+- **대상 파일**: `LIVE/strategy/{thermometer,gear,simple,trend}/index.html`, `LIVE/version.json`, `03 GITHUB/_system/VERSION_LOG.md`
+- **주요 변경**: 사용자 지시에 따라 핵심 4개 전략 페이지 `<title>`·`og:title`·`WebPage` JSON-LD 브랜드명을 `| 재테크베이비`에서 `| 투자데이터허브`로 변경(향후 1~3순위 SEO 확장 페이지도 `| 투자데이터허브` 기준 통일)
+- **사전 백업**: 기존 `V1.07` 파일 6종을 `03 GITHUB/_BACKUPS/_legacy_pre_V1/V1.07_*`로 이관 보관
+
+## V1.09 (2026-12-28)
+- **대상 파일**: `LIVE/{capital-gains-tax,dividend-calc/schd,sim-fire-retirement,salary-net-2026,etf-compare/qqq-vs-qqqm}/index.html`, `LIVE/version.json`, `03 GITHUB/_system/VERSION_LOG.md`
+- **주요 변경**:
+  - 1순위 핵심 계산기 5종 `<title>`·`og:title`·`WebPage` JSON-LD(`dateModified: 2026-12-28`)를 `| 투자데이터허브` 기준으로 통일
+  - 각 계산기 하단(푸터 직전/`</main>` 직전)에 UI 무침범 `.ib-seo-note`(11.5px) 검색 안내문 및 관련 계산기·전략 내부 링크 추가
+- **사전 백업**: 기존 파일 7종을 `03 GITHUB/_BACKUPS/_legacy_pre_V1/V1.08_*`로 이관 보관
+
+## V1.10 (2026-12-28)
+- **대상 파일**: `LIVE/{portfolio-backtest,lump-vs-dca,jeonse-vs-sp500,stress-dsr-calc,sim-home-buy}/index.html`, `LIVE/version.json`, `03 GITHUB/_system/VERSION_LOG.md`
+- **주요 변경**:
+  - 2순위 틈새 계산기 5종 `<title>`·`og:title`·`WebPage` JSON-LD(`dateModified: 2026-12-28`)를 `| 투자데이터허브` 기준으로 통일
+  - 각 페이지 하단(푸터/`</main>` 직전)에 UI 무침범 `.ib-seo-note`(11.5px) 검색 안내문 및 관련 도구 내부 링크 추가
+- **사전 백업**: 기존 파일 7종을 `03 GITHUB/_BACKUPS/_legacy_pre_V1/V1.09_*`로 이관 보관
+
+## V1.11 (2026-12-28)
+- **대상 파일**: `LIVE/strategy/{traffic-light,fear-greed,ma200,drawdown,per-band,margin-debt,supertrend,rsi,vix,swing-max,swing-simple,swing-balance,swing-safe}/index.html`, `LIVE/signal-record/index.html`, `LIVE/version.json`, `03 GITHUB/_system/VERSION_LOG.md`
+- **주요 변경**:
+  - 총 14개 페이지 `<title>`·`og:title`·`WebPage` JSON-LD(`dateModified: 2026-12-28`)를 `| 투자데이터허브` 기준으로 통일
+  - 각 페이지 고유 정적 `<h1>` 정비 및 하단(푸터/`</main>` 직전) UI 무침범 `.ib-seo-note`(11.5px) 검색 안내문·내부 링크 추가
+  - `ib_nav.js`·`ib_dash.js` 캐시버스터를 `?v=20261228f`로 통일 동기화
+- **사전 백업**: 기존 파일 16종을 `03 GITHUB/_BACKUPS/_legacy_pre_V1/V1.10_*`로 이관 보관
+
+## V1.12 (2026-12-28)
+- **대상 파일**: `LIVE/etf-compare/{index,voo-vs-spy/index,schd-vs-jepi/index,tqqq-vs-qld/index}.html`, `LIVE/version.json`, `03 GITHUB/_system/VERSION_LOG.md`
+- **주요 변경**:
+  - ETF 비교 4종 `<title>`·`og:title`·`WebPage` JSON-LD(`dateModified: 2026-12-28`)를 `| 투자데이터허브` 기준으로 통일
+  - 각 페이지 하단(푸터/`</main>` 직전) UI 무침범 `.ib-seo-note`(11.5px) 검색 안내문 및 비교·전략 내부 링크 추가
+- **사전 백업**: 기존 파일 6종을 `03 GITHUB/_BACKUPS/_legacy_pre_V1/V1.11_*`로 이관 보관
+
+## V1.13 (2026-12-28)
+- **대상 파일**: `LIVE/assets/ib_nav.js`, `LIVE/favicon.{svg,ico}`, `LIVE/favicon-{48x48,96x96,192x192}.png`, `LIVE/apple-touch-icon.png`, `LIVE/version.json`, `03 GITHUB/_system/VERSION_LOG.md`
+- **주요 변경**:
+  - 확정 로고 시안 1(오리지널 청록 그라데이션 `#0284c7 → #10b981`) 화살표 길이 확장 반영: 헤더 `ib_nav.js` `M18 68…80 28` → `M15 71…83.5 24` (+10.5% 확대)
+  - 소형 파비콘 가독성 개선: `favicon.svg` 및 래스터 5종(`ico`, `48/96/192px`, `apple-touch-icon.png`) 화살표를 `M11 76…87 21`, 선 굵기 `13`으로 크게 확대 재생성
+- **사전 백업**: 기존 `V1.12` 파일 9종을 `03 GITHUB/_BACKUPS/_legacy_pre_V1/V1.12_*`로 이관 보관
+
+## V1.14 (2026-12-28)
+- **대상 파일**: `LIVE/assets/og.png`, `LIVE/assets/brand-mark.png`, `LIVE/favicon-512x512.png`, `LIVE/site.webmanifest`, `LIVE/index.html`, `LIVE/etf-compare/{,voo-vs-spy/,schd-vs-jepi/,tqqq-vs-qld/}index.html`, `LIVE/version.json`, `03 GITHUB/_system/VERSION_LOG.md`
+- **주요 변경**:
+  - 누락되어 있던 `LIVE/assets/og.png` (1200×630) 신규 생성: V1.13 시안 1 화살표 확장 로고 + `투자데이터허브 by InvestingBaby`
+  - `LIVE/assets/brand-mark.png` (160→512px) 및 `favicon-512x512.png` 고해상도 교체, `site.webmanifest` 512×512 & 공식 풀네임 반영
+  - `etf-compare/index.html` 누락 icon/apple-touch-icon/manifest 태그 보완, `index.html` 인라인 화살표 좌표 동기화, `ib_nav.js?v=20261228j` 캐시버스터 통일
+- **사전 백업**: 기존 `V1.13` 원본 9종을 `03 GITHUB/_BACKUPS/_legacy_pre_V1/V1.13_*`로 이관 보관
+
+## V1.15 (2026-12-28)
+- **QA 버그 수정**:
+  - `ib_dash.css`: `최근 비중 변동 이력` 4열 그리드 너비 재조정(`58px 80px minmax(116px,auto) minmax(0,1fr)`) 및 구 `.bd` 모바일 숨김 제거 → 다크/라이트/모바일 `.tr`↔`.rs` 텍스트 겹침 해결.
+  - `ib_dash.js`: 기간 버튼 오름차순 정렬(`1년 | 3년 | 7년 | 20년 | 전체`), `!useIef` 시 `IEF(중기채) 0%` 캡션 생략 분기, `S&P 500 PER(배) · 나스닥100 참고` 지수 라벨 명확화, 오타 `수익율` → `수익률` 수정.
+  - `index.html`: `/assets/og-image.png` → `/assets/og.png` 단일화.
+  - `index.html`, `strategy/per-band/index.html`, `strategy/thermometer/index.html`: `ib_dash.css?v=20261228v115` · `ib_dash.js?v=20261228v115` · `ib_nav.js?v=20261228j` 버전 쿼리 통일.
+- **시뮬레이터 UX · 가시성 · 결론 카드 개편**:
+  - `처음 투자액`/`매달 투자액` 빠른 증감 칩(`+100만`, `+500만`, `+10만`, `+50만`, `0`) 및 한화 콤마 보조 표기(`(5,000만원)`) 추가.
+  - 차트에 `그냥 보유` 비교 점선(`var(--sl)`) 추가 및 원금 점선·범례 구분.
+  - 결과 상단 `최종 결론 1줄 판단 요약 카드(.sim-verdict)` 신설(수익·방어 우위 / 방어형 우위 / 수익형 우위 / 그냥 보유 우위 4단계 색 변주, 다크·라이트 공통).
+
+## V1.16 (2026-12-28)
+- **Drive `LIVE` 구버전 중복 파일 정리**:
+  - `LIVE`, `LIVE/assets`, `LIVE/strategy/{per-band,thermometer}`에 남아 있던 구버전 중복 파일 10건(`version.json` 1.02·1.09·1.14, `index.html` 구사본 2건, `ib_dash.js` 구사본 2건, `ib_dash.css` 구사본 1건, 전략 HTML 구사본 2건)을 `03 GITHUB/_BACKUPS/_legacy_pre_V1/old_*`로 무손실 이관.
+- **나머지 전략 상세 15개 페이지 버전 쿼리 일괄 통일**:
+  - `vix`, `rsi`, `supertrend`, `margin-debt`, `drawdown`, `fear-greed`, `ma200`, `traffic-light`, `gear`, `simple`, `trend`, `swing-safe`, `swing-balance`, `swing-simple`, `swing-max` 전체의 `ib_dash.css?v=20261228v115`, `ib_dash.js?v=20261228v115`, `ib_nav.js?v=20261228j` 통일 완료.
+- **보너스 버그 수정**: `gear`·`simple`·`trend`의 `BreadcrumbList` JSON-LD에 잘못 복사돼 있던 `"증시온도계"` 명칭을 각각 `증시변속기`·`간단전략`·`추세전략`으로 정정.
+
+## V1.17 (2026-12-28)
+- **전략 상세 17개 페이지 브랜드 메타 통일**: `per-band`, `thermometer`, `vix`, `rsi`, `supertrend`, `margin-debt`, `drawdown`, `fear-greed`, `ma200`, `traffic-light`, `gear`, `simple`, `trend`, `swing-safe`, `swing-balance`, `swing-simple`, `swing-max` 전체의 `og:site_name` 및 정적 `<header class="ibp-h">` 표기를 `재테크베이비` → `투자데이터허브`로 통일.
+- **`index.html` 캐시버스터 갱신**: `/assets/ib_hub.js?v=20261227b` → `/assets/ib_hub.js?v=20261228v117`.
+- **게임 썸네일 2종 경량화**: `LIVE/assets/thumb_wall_st_chess.png` · `thumb_wall_st_dungeon.png`를 최대 가로 800px 최적화 PNG로 압축해 모바일 로딩 속도 개선.
