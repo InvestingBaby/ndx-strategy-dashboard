@@ -2197,7 +2197,7 @@ table, th, td, .kpi-val, .score-num, .v9-score-num, .num, [id$="Val"], [id$="Sco
   <meta name="description" content="미국증시 투자전략 10개의 오늘 주식·채권 비율과 1991년부터의 연수익, 낙폭을 한 화면에서 비교합니다. 증시온도계·증시신호등·공포탐욕지수·200일선, 전략별 내 금액 계산, 해외주식 양도세·ISA·연봉 계산기까지 무료입니다." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="투자데이터허브 — 미국증시 밸류에이션·자산 시뮬레이터" />
-  <meta property="og:description" content="오늘의 미국증시온도(공포탐욕·200일선 이격도)와 미국주식 양도세·월배당·ISA 절세 계산기를 무료로 제공하는 재테크베이비 투자 허브입니다." />
+  <meta property="og:description" content="오늘의 미국증시온도(공포탐욕·200일선 이격도)와 미국주식 양도세·월배당·ISA 절세 계산기를 무료로 제공하는 투자데이터허브입니다." />
   <meta name="google-site-verification" content="fgZoa6Tv4-49OJO8ACsJl1tcf7sHwGTnaSdmNBcetck" />
   <meta name="naver-site-verification" content="4dcfb4bbea3d2187ac1053751640afae8da4c5cd" />
   <link rel="canonical" href="https://investingbaby.com/" />
@@ -2208,8 +2208,8 @@ table, th, td, .kpi-val, .score-num, .v9-score-num, .num, [id$="Val"], [id$="Sco
   <meta property="og:locale:alternate" content="en_US" />
   <link rel="alternate" type="application/rss+xml" title="재테크베이비 투자 허브" href="https://investingbaby.com/feed.xml" />
   <meta property="og:url" content="https://investingbaby.com/" />
-  <meta property="og:image" content="https://investingbaby.com/assets/og.png" />
-  <meta name="twitter:image" content="https://investingbaby.com/assets/og.png" />
+  <meta property="og:image" content="https://investingbaby.com/assets/og.png?v=20261228v120" />
+  <meta name="twitter:image" content="https://investingbaby.com/assets/og.png?v=20261228v120" />
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">
   {
@@ -4197,7 +4197,8 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
 
 
         <section class="ibm" id="ibBoard" aria-label="현재 시장 현황"></section>
-        <section class="ibm" id="ibHeatmap" aria-label="미국증시 섹터 히트맵"></section>
+        <section class="ibm" id="ibHeatmap" aria-label="나스닥 100 섹터 히트맵"></section>
+        <section class="ibm" id="ibNdx100" aria-label="나스닥 개별주분석"></section>
         <section class="ibm" id="ibSwingTop4" aria-label="스윙·레버리지 전략 TOP 4"></section>
         <section class="ibm" id="ibTech" aria-label="기술적분석 차트"></section>
         <section class="ibm ibm-feed" id="ibLatestFeed" aria-label="최신 블로그와 쇼츠"></section>
@@ -4206,7 +4207,8 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
       </div>
       <script async src="/assets/ib_dash.js?v=20261228v118"></script>
       <script async src="/assets/ib_market.js?v=20261228f"></script>
-      <script defer src="/assets/ib_heatmap.js?v=20261228v116"></script>
+      <script defer src="/assets/ib_heatmap.js?v=20261228v118"></script>
+      <script defer src="/assets/ib_ndx100_terminal.js?v=20261228v122"></script>
   <script defer src="/assets/ib_swing_top4.js?v=20261228i"></script>
       <script async src="/assets/ib_home.js?v=20261226d"></script>
 
@@ -5885,7 +5887,7 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
       </div>
     </div>
   
-<script src="/assets/ib_hub.js?v=20261228v119"></script>
+<script src="/assets/ib_hub.js?v=20261228v121"></script>
 
 </main>
 
@@ -5937,7 +5939,7 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
             <polyline points="63.5,24 83.5,24 83.5,44" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
           <strong>투자데이터허브</strong>
-          <span>by InvestingBaby</span>
+          <span>by Investing Baby</span>
         </div>
         <p class="ib-ftr-desc">미국증시 투자전략·밸류에이션·절세·자산 시뮬레이션을 한곳에 모은 데이터 허브입니다. 모든 수치는 공식 출처와 종가 기준일을 함께 표기합니다.</p>
       </div>
@@ -5958,16 +5960,20 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
       <div class="ib-ftr-col">
         <h4>계산기 · ETF</h4>
         <a href="./calculators/">전체 계산기 모음</a>
-        <a href="./schd-dividend-calc/">SCHD 배당 시뮬레이터</a>
-        <a href="./salary-net-calc/">연봉 실수령 계산기</a>
-        <a href="./qqq-vs-qqqm/">QQQ vs QQQM 비교</a>
+        <a href="/dividend-calc/schd/">SCHD 배당 시뮬레이터</a>
+        <a href="/salary-net-2026/">연봉 실수령 계산기</a>
+        <a href="/etf-compare/qqq-vs-qqqm/">QQQ vs QQQM 비교</a>
       </div>
       <div class="ib-ftr-col">
         <h4>채널 · 안내</h4>
         <a href="https://blog.naver.com/investingbaby" target="_blank" rel="noopener">네이버 블로그</a>
         <a href="https://www.youtube.com/@Invest_ing_Baby" target="_blank" rel="noopener">유튜브 채널</a>
         <a href="#glossarySection">용어 주석</a>
-        <a href="./privacy.html">개인정보처리방침</a>
+        <a href="/guide/">리서치 가이드</a>
+        <a href="/about/">소개</a>
+        <a href="/contact/">문의</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms/">이용약관</a>
       </div>
     </div>
     
@@ -6007,7 +6013,7 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
     </div></details>
 
     <div class="ib-ftr-bottom">
-      <span>© 2026 투자데이터허브 by InvestingBaby · 본 대시보드는 정보 제공 목적이며 투자 권유가 아닙니다. <a href="./privacy.html#disclaimer" style="color:inherit;text-decoration:underline;">면책고지</a></span>
+      <span>© 2026 투자데이터허브 by Investing Baby · 본 대시보드는 정보 제공 목적이며 투자 권유가 아닙니다. <a href="./privacy.html#disclaimer" style="color:inherit;text-decoration:underline;">면책고지</a></span>
       <div class="ib-ftr-badges">
         <span class="ib-ftr-badge">Yahoo Finance</span>
         <span class="ib-ftr-badge">CNN F&amp;G</span>
@@ -11122,7 +11128,7 @@ setTimeout(() => { if (typeof window.calcUsTax === 'function') window.calcUsTax(
             content: {
               title: '오늘의 미국 증시 온도 | 재테크베이비',
               description: '미국 증시 종합 시장 온도와 44종 무료 금융 계산기',
-              imageUrl: 'https://investingbaby.com/assets/og.png',
+              imageUrl: 'https://investingbaby.com/assets/og.png?v=20261228v120',
               link: { mobileWebUrl: url, webUrl: url }
             },
             buttons: [{ title: '재테크베이비에서 확인', link: { mobileWebUrl: url, webUrl: url } }]

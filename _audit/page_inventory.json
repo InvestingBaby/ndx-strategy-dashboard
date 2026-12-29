@@ -1,0 +1,930 @@
+{
+  "generated_at": "2026-12-29",
+  "brand": "투자데이터허브 by Investing Baby",
+  "total_sitemap_urls": 128,
+  "by_group": {
+    "calculator_guide": 76,
+    "etf_compare": 5,
+    "game_interactive": 8,
+    "home": 2,
+    "strategy": 17,
+    "ticker": 16,
+    "trust": 4
+  },
+  "thin_or_duplicate_review": [
+    {
+      "path": "/schd-dividend-calc/",
+      "action": "fixed_broken_footer_link_to_/dividend-calc/schd/"
+    },
+    {
+      "path": "/salary-net-calc/",
+      "action": "fixed_broken_footer_link_to_/salary-net-2026/"
+    },
+    {
+      "path": "/qqq-vs-qqqm/",
+      "action": "fixed_broken_footer_link_to_/etf-compare/qqq-vs-qqqm/"
+    },
+    {
+      "path": "/strategy/swing-max/",
+      "action": "staged_pending_drive_folder_move"
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://investingbaby.com/",
+      "path": "/",
+      "group": "home",
+      "status": "keep",
+      "note": "stage1_footer_fixed"
+    },
+    {
+      "url": "https://investingbaby.com/valuation-band/",
+      "path": "/valuation-band/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/indicator-guide/",
+      "path": "/indicator-guide/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/wall-st-chess/",
+      "path": "/wall-st-chess/",
+      "group": "game_interactive",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/calculators/",
+      "path": "/calculators/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/about/",
+      "path": "/about/",
+      "group": "trust",
+      "status": "keep",
+      "note": "stage1_trust_page"
+    },
+    {
+      "url": "https://investingbaby.com/privacy.html",
+      "path": "/privacy.html",
+      "group": "trust",
+      "status": "keep",
+      "note": "stage1_trust_page"
+    },
+    {
+      "url": "https://investingbaby.com/fear-greed/",
+      "path": "/fear-greed/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/nasdaq-200ma/",
+      "path": "/nasdaq-200ma/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/capital-gains-tax/",
+      "path": "/capital-gains-tax/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": "stage1_core_guide_enriched"
+    },
+    {
+      "url": "https://investingbaby.com/overseas-stock-tax-year-end-sell-date/",
+      "path": "/overseas-stock-tax-year-end-sell-date/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/tqqq-sideways-decay/",
+      "path": "/tqqq-sideways-decay/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/schd-1eok-monthly-dividend/",
+      "path": "/schd-1eok-monthly-dividend/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/stress-dsr-income-limit/",
+      "path": "/stress-dsr-income-limit/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/dividend-calc/",
+      "path": "/dividend-calc/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": "stage1_core_guide_enriched"
+    },
+    {
+      "url": "https://investingbaby.com/isa-pension/",
+      "path": "/isa-pension/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": "stage1_core_guide_enriched"
+    },
+    {
+      "url": "https://investingbaby.com/etf-compare/",
+      "path": "/etf-compare/",
+      "group": "etf_compare",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/salary-net-2026/",
+      "path": "/salary-net-2026/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": "stage1_core_guide_enriched"
+    },
+    {
+      "url": "https://investingbaby.com/severance-irp/",
+      "path": "/severance-irp/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/job-switch-offer/",
+      "path": "/job-switch-offer/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/unemployment-benefit/",
+      "path": "/unemployment-benefit/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/parental-leave/",
+      "path": "/parental-leave/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/year-end-tax-2026/",
+      "path": "/year-end-tax-2026/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/financial-income-tax/",
+      "path": "/financial-income-tax/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/freelancer-tax/",
+      "path": "/freelancer-tax/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/side-hustle-tax/",
+      "path": "/side-hustle-tax/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/gift-tax-planner/",
+      "path": "/gift-tax-planner/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/stress-dsr-calc/",
+      "path": "/stress-dsr-calc/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": "stage1_core_guide_enriched"
+    },
+    {
+      "url": "https://investingbaby.com/mortgage-compare/",
+      "path": "/mortgage-compare/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/jeonse-vs-wolse/",
+      "path": "/jeonse-vs-wolse/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/stock-averaging/",
+      "path": "/stock-averaging/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": "stage1_core_guide_enriched"
+    },
+    {
+      "url": "https://investingbaby.com/leverage-decay/",
+      "path": "/leverage-decay/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/drip-compound/",
+      "path": "/drip-compound/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/lump-vs-dca/",
+      "path": "/lump-vs-dca/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": "stage1_core_guide_enriched"
+    },
+    {
+      "url": "https://investingbaby.com/us-stock-fx-return/",
+      "path": "/us-stock-fx-return/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": "stage1_core_guide_enriched"
+    },
+    {
+      "url": "https://investingbaby.com/tax-account-order/",
+      "path": "/tax-account-order/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/national-pension-bep/",
+      "path": "/national-pension-bep/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/retirement-drawdown/",
+      "path": "/retirement-drawdown/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/child-gift-compound/",
+      "path": "/child-gift-compound/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/dc-vs-db-pension/",
+      "path": "/dc-vs-db-pension/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/etf-compare/qqq-vs-qqqm/",
+      "path": "/etf-compare/qqq-vs-qqqm/",
+      "group": "etf_compare",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/dividend-calc/schd/",
+      "path": "/dividend-calc/schd/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/portfolio-backtest/",
+      "path": "/portfolio-backtest/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/nasdaq-backtest/",
+      "path": "/nasdaq-backtest/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/portfolio-builder/",
+      "path": "/portfolio-builder/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/guru-portfolio/",
+      "path": "/guru-portfolio/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/crash-test/",
+      "path": "/crash-test/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/dividend-calendar/",
+      "path": "/dividend-calendar/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/net-worth-rank/",
+      "path": "/net-worth-rank/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/if-bought-stock/",
+      "path": "/if-bought-stock/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/seohak-temp/",
+      "path": "/seohak-temp/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/etf-overlap/",
+      "path": "/etf-overlap/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/mental-test/",
+      "path": "/mental-test/",
+      "group": "game_interactive",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/daily-predict/",
+      "path": "/daily-predict/",
+      "group": "game_interactive",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/what-if-timemachine/",
+      "path": "/what-if-timemachine/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/nasdaq-game/",
+      "path": "/nasdaq-game/",
+      "group": "game_interactive",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/ant-survival/",
+      "path": "/ant-survival/",
+      "group": "game_interactive",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/econ-calendar/",
+      "path": "/econ-calendar/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/ticker/schd/",
+      "path": "/ticker/schd/",
+      "group": "ticker",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/ticker/qqq/",
+      "path": "/ticker/qqq/",
+      "group": "ticker",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/ticker/qqqm/",
+      "path": "/ticker/qqqm/",
+      "group": "ticker",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/ticker/tqqq/",
+      "path": "/ticker/tqqq/",
+      "group": "ticker",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/ticker/nvda/",
+      "path": "/ticker/nvda/",
+      "group": "ticker",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/ticker/voo/",
+      "path": "/ticker/voo/",
+      "group": "ticker",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/ticker/sgov/",
+      "path": "/ticker/sgov/",
+      "group": "ticker",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/ticker/tsla/",
+      "path": "/ticker/tsla/",
+      "group": "ticker",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/ticker/aapl/",
+      "path": "/ticker/aapl/",
+      "group": "ticker",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/ticker/msft/",
+      "path": "/ticker/msft/",
+      "group": "ticker",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/ticker/app/",
+      "path": "/ticker/app/",
+      "group": "ticker",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/ticker/sndk/",
+      "path": "/ticker/sndk/",
+      "group": "ticker",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/ticker/rklb/",
+      "path": "/ticker/rklb/",
+      "group": "ticker",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/ticker/wmg/",
+      "path": "/ticker/wmg/",
+      "group": "ticker",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/etf-compare/voo-vs-spy/",
+      "path": "/etf-compare/voo-vs-spy/",
+      "group": "etf_compare",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/etf-compare/schd-vs-jepi/",
+      "path": "/etf-compare/schd-vs-jepi/",
+      "group": "etf_compare",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/etf-compare/tqqq-vs-qld/",
+      "path": "/etf-compare/tqqq-vs-qld/",
+      "group": "etf_compare",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/ticker/pltr/",
+      "path": "/ticker/pltr/",
+      "group": "ticker",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/ticker/spy/",
+      "path": "/ticker/spy/",
+      "group": "ticker",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/sim-fire-retirement/",
+      "path": "/sim-fire-retirement/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/sim-home-buy/",
+      "path": "/sim-home-buy/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/sim-us-tax-isa/",
+      "path": "/sim-us-tax-isa/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/wall-st-dungeon/",
+      "path": "/wall-st-dungeon/",
+      "group": "game_interactive",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/en/",
+      "path": "/en/",
+      "group": "home",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/productive-isa/",
+      "path": "/productive-isa/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/sp500-vs-kospi/",
+      "path": "/sp500-vs-kospi/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/pension-nhis-cliff/",
+      "path": "/pension-nhis-cliff/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/jeonse-vs-sp500/",
+      "path": "/jeonse-vs-sp500/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/monthly-dividend-6etf/",
+      "path": "/monthly-dividend-6etf/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/dcf-fair-value/",
+      "path": "/dcf-fair-value/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/wallst-target-price/",
+      "path": "/wallst-target-price/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/monte-carlo-stock/",
+      "path": "/monte-carlo-stock/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/ai-semi-2027/",
+      "path": "/ai-semi-2027/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/rebalancing-backtest/",
+      "path": "/rebalancing-backtest/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/momentum-ma-backtest/",
+      "path": "/momentum-ma-backtest/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/dip-buying-backtest/",
+      "path": "/dip-buying-backtest/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/kelly-position-size/",
+      "path": "/kelly-position-size/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/covered-call-sim/",
+      "path": "/covered-call-sim/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/goal-asset-roadmap/",
+      "path": "/goal-asset-roadmap/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/weekly-holiday-pay/",
+      "path": "/weekly-holiday-pay/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/annual-leave-pay/",
+      "path": "/annual-leave-pay/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/vat-calc/",
+      "path": "/vat-calc/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/deposit-interest/",
+      "path": "/deposit-interest/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/loan-interest/",
+      "path": "/loan-interest/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/card-deduction-ratio/",
+      "path": "/card-deduction-ratio/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/housing-cost-calc/",
+      "path": "/housing-cost-calc/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/refinance-breakeven/",
+      "path": "/refinance-breakeven/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/emergency-fund-cma/",
+      "path": "/emergency-fund-cma/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/signal-record/",
+      "path": "/signal-record/",
+      "group": "calculator_guide",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/strategy/thermometer/",
+      "path": "/strategy/thermometer/",
+      "group": "strategy",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/strategy/traffic-light/",
+      "path": "/strategy/traffic-light/",
+      "group": "strategy",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/strategy/fear-greed/",
+      "path": "/strategy/fear-greed/",
+      "group": "strategy",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/strategy/ma200/",
+      "path": "/strategy/ma200/",
+      "group": "strategy",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/strategy/drawdown/",
+      "path": "/strategy/drawdown/",
+      "group": "strategy",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/strategy/per-band/",
+      "path": "/strategy/per-band/",
+      "group": "strategy",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/strategy/margin-debt/",
+      "path": "/strategy/margin-debt/",
+      "group": "strategy",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/strategy/supertrend/",
+      "path": "/strategy/supertrend/",
+      "group": "strategy",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/strategy/rsi/",
+      "path": "/strategy/rsi/",
+      "group": "strategy",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/strategy/vix/",
+      "path": "/strategy/vix/",
+      "group": "strategy",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/wall-st-backpack/",
+      "path": "/wall-st-backpack/",
+      "group": "game_interactive",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/wall-st-tactics/",
+      "path": "/wall-st-tactics/",
+      "group": "game_interactive",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/strategy/gear/",
+      "path": "/strategy/gear/",
+      "group": "strategy",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/strategy/simple/",
+      "path": "/strategy/simple/",
+      "group": "strategy",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/strategy/trend/",
+      "path": "/strategy/trend/",
+      "group": "strategy",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/strategy/swing-max/",
+      "path": "/strategy/swing-max/",
+      "group": "strategy",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/strategy/swing-simple/",
+      "path": "/strategy/swing-simple/",
+      "group": "strategy",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/strategy/swing-balance/",
+      "path": "/strategy/swing-balance/",
+      "group": "strategy",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/strategy/swing-safe/",
+      "path": "/strategy/swing-safe/",
+      "group": "strategy",
+      "status": "keep",
+      "note": ""
+    },
+    {
+      "url": "https://investingbaby.com/contact/",
+      "path": "/contact/",
+      "group": "trust",
+      "status": "keep",
+      "note": "stage1_trust_page"
+    },
+    {
+      "url": "https://investingbaby.com/terms/",
+      "path": "/terms/",
+      "group": "trust",
+      "status": "keep",
+      "note": "stage1_trust_page"
+    }
+  ]
+}

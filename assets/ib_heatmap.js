@@ -202,7 +202,7 @@
         }
         td.addEventListener('mousemove', function (e) { showTip(e, it); });
         td.addEventListener('mouseleave', hideTip);
-        td.addEventListener('click', function (e) { showTip(e, it); });
+        td.addEventListener('click', function (e) { showTip(e, it); if (window.ibSelectNdxStock) window.ibSelectNdxStock(it.t); });
         sd.appendChild(td);
       });
       frag.appendChild(sd);

@@ -3,19 +3,76 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2026 환율 손익분기 계산기 — 환차익·우대율 95% 비교</title>
+  <title>미국주식 환율 반영 수익·환전 수수료 계산기 | 투자데이터허브</title>
+<meta name="twitter:image" content="https://investingbaby.com/assets/og-calc-us-stock-fx-return.png" />
+<meta property="og:site_name" content="투자데이터허브" />
   <meta name="description" content="2026년 원/달러 환율 변동이 미국주식 수익률에 미치는 영향을 10초 만에 계산하세요. 주가 수익과 환차익(손)을 분리하고 증권사 환전 우대율(90~95%)별 수수료 차감 후 최종 원화 순손익을 한눈에 확인합니다." />
   <meta name="keywords" content="미국주식 환차익 계산기, 환율 변동 수익률, 서학개미 환전 수수료" />
   <meta name="google-site-verification" content="fgZoa6Tv4-49OJO8ACsJl1tcf7sHwGTnaSdmNBcetck" />
   <meta name="naver-site-verification" content="4dcfb4bbea3d2187ac1053751640afae8da4c5cd" />
   <link rel="canonical" href="https://investingbaby.com/us-stock-fx-return/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="2026 환율 손익분기 계산기 — 환차익·우대율 95% 비교" />
+  <meta property="og:title" content="미국주식 환율 반영 수익·환전 수수료 계산기 | 투자데이터허브" />
   <meta property="og:description" content="2026년 원/달러 환율 변동이 미국주식 수익률에 미치는 영향을 10초 만에 계산하세요. 주가 수익과 환차익(손)을 분리하고 증권사 환전 우대율(90~95%)별 수수료 차감 후 최종 원화 순손익을 한눈에 확인합니다." />
   <meta property="og:url" content="https://investingbaby.com/us-stock-fx-return/" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <script src="../monetize_config.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "달러 수익률이 플러스인데 원화 수익률이 마이너스가 될 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네, 가능합니다. 주가 상승률보다 보유 기간 동안 원/달러 환율 하락 폭과 왕복 환전·매매 수수료 합계가 더 크면 달러 기준 수익이어도 원화 실수령액은 손실이 날 수 있습니다."}}, {"@type": "Question", "name": "환전 우대율 95%는 수수료가 0%라는 뜻인가요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 증권사 고시 환전 스프레드(보통 편도 1% 내외)의 95%를 할인해 준다는 뜻이므로, 나머지 5%(약 0.05%) 수준의 실질 환전 비용은 여전히 발생합니다."}}, {"@type": "Question", "name": "해외주식 양도소득세도 이 계산기에 포함되나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 도구는 주가·환율·환전 및 매매 수수료를 반영한 세전 원화 실수령액 비교에 집중합니다. 연간 250만 원 초과 양도차익 세금은 하단 해외주식 양도세 계산기에서 바로 이어서 확인할 수 있습니다."}}, {"@type": "Question", "name": "주가는 +10% 올랐는데 내 계좌 원화 수익률은 왜 5% 미만인가요?", "acceptedAnswer": {"@type": "Answer", "text": "보유 기간 동안 원·달러 환율이 하락했기 때문입니다. 예를 들어 달러 주가가 +10% 상승해도 환율이 -5% 하락하면 원화 환산 수익률은 (1.10 × 0.95) - 1 = +4.5%로 줄어듭니다."}}, {"@type": "Question", "name": "환율 우대 90%와 95%는 실수령 수익률에 얼마나 영향을 주나요?", "acceptedAnswer": {"@type": "Answer", "text": "환전 스프레드가 기준율 대비 1%라고 가정할 때 우대율 90%는 편도 0.1%, 95%는 편도 0.05% 수준입니다. 단기 매매가 잦거나 거래 금액이 클수록 왕복 환전 비용 차이가 누적되어 실수령 수익률에 직접 반영됩니다."}}, {"@type": "Question", "name": "환율 변동에 따른 손익도 양도소득세에 포함되나요?", "acceptedAnswer": {"@type": "Answer", "text": "해외주식 양도세는 매수·매도 결제일 각각의 기준환율을 적용해 원화로 환산한 차익으로 계산하므로, 보유 중 발생한 환차익·환차손이 양도차익 계산에 자연스럽게 반영됩니다."}}]}</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "달러 수익률이 플러스인데 원화 수익률이 마이너스가 될 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네, 가능합니다. 주가 상승률보다 보유 기간 동안 원/달러 환율 하락 폭과 왕복 환전·매매 수수료 합계가 더 크면 달러 기준 수익이어도 원화 실수령액은 손실이 날 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "환전 우대율 95%는 수수료가 0%라는 뜻인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 증권사 고시 환전 스프레드(보통 편도 1% 내외)의 95%를 할인해 준다는 뜻이므로, 나머지 5%(약 0.05%) 수준의 실질 환전 비용은 여전히 발생합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "해외주식 양도소득세도 이 계산기에 포함되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "이 도구는 주가·환율·환전 및 매매 수수료를 반영한 세전 원화 실수령액 비교에 집중합니다. 연간 250만 원 초과 양도차익 세금은 하단 해외주식 양도세 계산기에서 바로 이어서 확인할 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "주가는 +10% 올랐는데 내 계좌 원화 수익률은 왜 5% 미만인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "보유 기간 동안 원·달러 환율이 하락했기 때문입니다. 예를 들어 달러 주가가 +10% 상승해도 환율이 -5% 하락하면 원화 환산 수익률은 (1.10 × 0.95) - 1 = +4.5%로 줄어듭니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "환율 우대 90%와 95%는 실수령 수익률에 얼마나 영향을 주나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "환전 스프레드가 기준율 대비 1%라고 가정할 때 우대율 90%는 편도 0.1%, 95%는 편도 0.05% 수준입니다. 단기 매매가 잦거나 거래 금액이 클수록 왕복 환전 비용 차이가 누적되어 실수령 수익률에 직접 반영됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "환율 변동에 따른 손익도 양도소득세에 포함되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "해외주식 양도세는 매수·매도 결제일 각각의 기준환율을 적용해 원화로 환산한 차익으로 계산하므로, 보유 중 발생한 환차익·환차손이 양도차익 계산에 자연스럽게 반영됩니다."
+      }
+    }
+  ]
+}
+</script>
   <style>
 :root { --bg:#070a0f; --panel:#0d121a; --panel2:#111824; --line:rgba(255,255,255,0.08); --line2:rgba(255,255,255,0.14); --text:#f1f5f9; --muted:#94a3b8; --faint:#64748b; --accent:#7aa2d8; --ok:#5eead4; --warn:#f59e0b; --bad:#e05263; }
 * { box-sizing:border-box; }
@@ -104,7 +161,7 @@ html, body { max-width: 100%; overflow-x: clip; }
 </style>
   <meta property="og:image" content="https://investingbaby.com/assets/og-calc-us-stock-fx-return.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="2026 환율 손익분기 계산기 — 환차익·우대율 95% 비교" />
+  <meta name="twitter:title" content="미국주식 환율 반영 수익·환전 수수료 계산기 | 투자데이터허브" />
   <meta name="twitter:description" content="달러 수익률과 원화 실수령액 차이를 환전 우대율까지 반영해 계산합니다." />
 <link rel="stylesheet" href="/assets/ib_mobile.css?v=20261224">
 
@@ -138,7 +195,7 @@ html, body { max-width: 100%; overflow-x: clip; }
     <div class="v9-hdr-top">
       <a class="v9-brand" href="../">
         <div class="v9-brand-logo" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
-        <div class="v9-brand-txt"><span class="v9-brand-main">미국증시 투자 허브</span><span class="v9-brand-sep">|</span><span class="v9-brand-sub">재테크베이비</span></div>
+        <div class="v9-brand-txt"><span class="v9-brand-main">미국증시 투자 허브</span><span class="v9-brand-sep">|</span><span class="v9-brand-sub">투자데이터허브</span></div>
       </a>
       <div class="hdr-links">
         <a class="v9-home-link" href="../">시장 온도계 홈</a>
@@ -193,7 +250,7 @@ html, body { max-width: 100%; overflow-x: clip; }
 </header>
   <main>
     <div class="bc"><a href="../">홈</a> › <a href="../calculators/">전체 계산기 44종</a> › 미국주식·ETF</div>
-    <h1>서학개미 원/달러 환율 손익 & 환전 수수료 계산기</h1>
+    <h1>미국주식 환율 반영 수익·환전 수수료 계산기</h1>
     
 
     <section class="card">

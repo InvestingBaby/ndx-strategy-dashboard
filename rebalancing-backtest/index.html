@@ -10,24 +10,66 @@
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>주식·채권 비중 조절(리밸런싱) 수익률 계산기 (60/40 · 올웨더 자산배분 비교) | 투자데이터허브</title>
+  <title>주식·채권 리밸런싱 수익률 계산기 | 투자데이터허브</title>
   <meta name="description" content="그냥 들고만 있을 때 vs 연 1회·분기별·±5%p 비중 조절(리밸런싱)할 때의 연평균 수익률(CAGR), 최대 하락폭(MDD), 샤프지수와 원화 보너스를 10년 사이클로 비교합니다." />
   <meta name="google-site-verification" content="fgZoa6Tv4-49OJO8ACsJl1tcf7sHwGTnaSdmNBcetck" />
   <meta name="naver-site-verification" content="4dcfb4bbea3d2187ac1053751640afae8da4c5cd" />
   <link rel="canonical" href="https://investingbaby.com/rebalancing-backtest/" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="투자데이터허브 by InvestingBaby" />
-  <meta property="og:title" content="주식·채권 비중 조절(리밸런싱) 수익률 계산기" />
+  <meta property="og:site_name" content="투자데이터허브" />
+  <meta property="og:title" content="주식·채권 리밸런싱 수익률 계산기 | 투자데이터허브" />
   <meta property="og:description" content="60/40 · 올웨더 자산배분 리밸런싱 시뮬레이터" />
   <meta property="og:url" content="https://investingbaby.com/rebalancing-backtest/" />
-  <meta property="og:image" content="https://investingbaby.com/og-image.png" />
+  <meta property="og:image" content="https://investingbaby.com/assets/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="주식·채권 비중 조절(리밸런싱) 수익률 계산기" />
+  <meta name="twitter:title" content="주식·채권 리밸런싱 수익률 계산기 | 투자데이터허브" />
   <meta name="twitter:description" content="60/40 · 올웨더 자산배분 수익률·최대 하락폭(MDD) 비교" />
-  <meta name="twitter:image" content="https://investingbaby.com/og-image.png" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://investingbaby.com/"},{"@type":"ListItem","position":2,"name":"계산기 허브","item":"https://investingbaby.com/calculators/"},{"@type":"ListItem","position":3,"name":"주식·채권 비중 조절(리밸런싱) 수익률 계산기","item":"https://investingbaby.com/rebalancing-backtest/"}]},{"@type":"WebApplication","name":"주식·채권 비중 조절(리밸런싱) 수익률 계산기","url":"https://investingbaby.com/rebalancing-backtest/","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}]}</script>
+  <meta name="twitter:image" content="https://investingbaby.com/assets/og.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://investingbaby.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "계산기 허브",
+          "item": "https://investingbaby.com/calculators/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "주식·채권 리밸런싱 수익률 계산기",
+          "item": "https://investingbaby.com/rebalancing-backtest/"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "name": "주식·채권 리밸런싱 수익률 계산기",
+      "url": "https://investingbaby.com/rebalancing-backtest/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      }
+    }
+  ]
+}
+</script>
   <style>
     :root{--bg-0:#0F1419;--bg-1:#161D26;--bg-2:#1E2733;--bd-1:#2F3C4E;--bd-2:#44556C;--green-ink:#34D399;--green-ring:#10B981;--amber:#F59E0B;--up:#F87171;--down:#60A5FA;--txt-1:#F8FAFC;--txt-2:#CBD5E1;--txt-3:#94A3B8}
     *{box-sizing:border-box}html,body{max-width:100%;overflow-x:hidden}body{margin:0;background:var(--bg-0);color:var(--txt-1);font-family:'Pretendard','Inter','Noto Sans KR',-apple-system,sans-serif;line-height:1.55;word-break:keep-all}
@@ -62,7 +104,7 @@
 <header class="top-hdr"><div class="top-hdr-in"><a class="brand" href="/"><span class="brand-ico">↗</span><span>투자데이터허브</span></a><div class="hdr-links"><a class="hdr-btn" href="/calculators/">전체 계산기</a><a class="hdr-btn" href="/links/">핵심 링크</a></div></div></header>
 <main class="wrap">
   <span class="badge">60/40 · 올웨더 자산배분 비교 · 가정 모델</span>
-  <h1>주식·채권 비중 조절(리밸런싱) 수익률 계산기</h1>
+  <h1>주식·채권 리밸런싱 수익률 계산기</h1>
   <p class="sub">주식·채권·현금을 단순 보유할 때와 정기 리밸런싱할 때의 연평균 수익률(CAGR)과 최대 하락폭(MDD)을 비교합니다.</p>
   <div class="presets" id="presetBar">
     <button type="button" class="preset-btn active" data-p="0">클래식 60/40 (주식60·채권40)</button>

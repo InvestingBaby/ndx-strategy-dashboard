@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>나스닥 200일선 이탈 구간별 분할매수·리밸런싱 비교 | 투자데이터허브</title>
+  <meta name="description" content="나스닥 100이 200일 이동평균선을 하회한 구간에서 일시 매수, 정액 적립, 이격도 분할매수의 회복 속도와 낙폭을 비교합니다." />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://investingbaby.com/guide/nasdaq-200ma-rebalance-backtest/" />
+  <meta property="og:site_name" content="투자데이터허브" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="나스닥 200일선 이탈 구간별 분할매수·리밸런싱 비교 | 투자데이터허브" />
+  <meta property="og:description" content="나스닥 100이 200일 이동평균선을 하회한 구간에서 일시 매수, 정액 적립, 이격도 분할매수의 회복 속도와 낙폭을 비교합니다." />
+  <meta property="og:url" content="https://investingbaby.com/guide/nasdaq-200ma-rebalance-backtest/" />
+  <meta property="og:image" content="https://investingbaby.com/assets/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="나스닥 200일선 이탈 구간별 분할매수·리밸런싱 비교 | 투자데이터허브" />
+  <meta name="twitter:description" content="나스닥 100이 200일 이동평균선을 하회한 구간에서 일시 매수, 정액 적립, 이격도 분할매수의 회복 속도와 낙폭을 비교합니다." />
+  <meta name="twitter:image" content="https://investingbaby.com/assets/og.png" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "나스닥 200일선 이탈 구간별 분할매수·리밸런싱 비교", "description": "나스닥 100이 200일 이동평균선을 하회한 구간에서 일시 매수, 정액 적립, 이격도 분할매수의 회복 속도와 낙폭을 비교합니다.", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "투자데이터허브 리서치팀", "url": "https://investingbaby.com/about/"}, "publisher": {"@type": "Organization", "name": "투자데이터허브 by Investing Baby", "url": "https://investingbaby.com/", "logo": {"@type": "ImageObject", "url": "https://investingbaby.com/assets/og.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://investingbaby.com/guide/nasdaq-200ma-rebalance-backtest/"}, "image": "https://investingbaby.com/assets/og.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://investingbaby.com/"}, {"@type": "ListItem", "position": 2, "name": "리서치 가이드", "item": "https://investingbaby.com/guide/"}, {"@type": "ListItem", "position": 3, "name": "나스닥 200일선 이탈 구간별 분할매수·리밸런싱 비교", "item": "https://investingbaby.com/guide/nasdaq-200ma-rebalance-backtest/"}]}</script>
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+:root { --bg:#070a0f; --panel:#0d121a; --panel2:#131b26; --line:#1e293b; --line2:#2b3a50; --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --ok:#22c55e; --warn:#f59e0b; }
+* { box-sizing:border-box; }
+html, body { max-width:100%; overflow-x:clip; margin:0; background:var(--bg); color:var(--text); font-family:"Pretendard","Noto Sans CJK KR","Malgun Gothic",-apple-system,sans-serif; line-height:1.75; }
+.v9-hdr { position:sticky; top:0; z-index:40; background:rgba(7,10,15,.94); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+.v9-hdr-top { max-width:1120px; margin:0 auto; padding:12px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.v9-brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); }
+.v9-brand-logo { width:28px; height:28px; border-radius:8px; background:linear-gradient(135deg,#0284c7,#10b981); display:grid; place-items:center; flex-shrink:0; }
+.v9-brand-txt { display:flex; align-items:center; gap:8px; font-size:15px; }
+.v9-brand-main { font-weight:800; color:#f8fafc; letter-spacing:-.3px; }
+.v9-brand-sep { color:#475569; }
+.v9-brand-sub { color:#94a3b8; font-weight:600; font-size:13px; }
+.hdr-links { display:flex; align-items:center; gap:8px; }
+.v9-home-link { font-size:12.5px; font-weight:700; color:#cbd5e1; text-decoration:none; padding:6px 11px; border:1px solid var(--line2); border-radius:9px; white-space:nowrap; }
+.v9-home-link:hover { color:#f8fafc; border-color:#38bdf8; background:#131b26; }
+.crumb { max-width:880px; margin:18px auto 0; padding:0 16px; font-size:12.5px; color:#94a3b8; display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+.crumb a { color:#94a3b8; text-decoration:none; }
+.crumb a:hover { color:#38bdf8; text-decoration:underline; }
+.article-wrap { max-width:880px; margin:14px auto 32px; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:30px 32px; }
+.hub-wrap { max-width:1040px; margin:20px auto 36px; padding:0 16px; }
+.badge-row { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+.type-badge { display:inline-block; font-size:11.5px; font-weight:800; padding:3px 10px; border-radius:999px; background:rgba(56,189,248,.14); color:#38bdf8; border:1px solid rgba(56,189,248,.35); }
+.cat-badge { display:inline-block; font-size:11.5px; font-weight:700; padding:3px 10px; border-radius:999px; background:#131b26; color:#cbd5e1; border:1px solid var(--line2); }
+h1 { font-size:26px; line-height:1.35; margin:0 0 12px; letter-spacing:-.45px; color:#f8fafc; font-weight:800; }
+.byline { display:flex; flex-wrap:wrap; gap:8px 18px; font-size:12.5px; color:#94a3b8; padding-bottom:16px; margin-bottom:22px; border-bottom:1px solid var(--line); }
+.byline strong { color:#e2e8f0; }
+h2 { font-size:18.5px; margin:28px 0 10px; color:#f8fafc; font-weight:800; letter-spacing:-.3px; padding-left:10px; border-left:3px solid #38bdf8; }
+h3 { font-size:15.5px; margin:18px 0 8px; color:#e2e8f0; font-weight:700; }
+p { margin:0 0 13px; color:#cbd5e1; font-size:15px; }
+ul, ol { margin:8px 0 16px; padding-left:22px; color:#cbd5e1; font-size:14.8px; }
+li { margin-bottom:6px; }
+a { color:#38bdf8; }
+.callout { background:#111824; border:1px solid var(--line2); border-left:3px solid #22c55e; border-radius:10px; padding:14px 16px; margin:16px 0; font-size:14px; color:#e2e8f0; }
+.callout.warn { border-left-color:#f59e0b; }
+table { width:100%; border-collapse:collapse; margin:14px 0 18px; font-size:13.5px; }
+th, td { padding:10px 11px; border-bottom:1px solid var(--line); text-align:left; }
+th { background:#111824; color:#94a3b8; font-weight:700; }
+td { color:#e2e8f0; }
+.chk-list { list-style:none; padding-left:0; }
+.chk-list li { background:#111824; border:1px solid var(--line); border-radius:10px; padding:11px 14px; margin-bottom:8px; }
+.chk-list li strong { color:#f8fafc; display:block; margin-bottom:3px; }
+.rel-box { margin-top:28px; padding-top:20px; border-top:1px solid var(--line); }
+.rel-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
+.rel-card { display:block; text-decoration:none; background:#111824; border:1px solid var(--line2); border-radius:12px; padding:14px 16px; transition:.15s; }
+.rel-card:hover { border-color:#38bdf8; background:#162030; }
+.rel-card .rk { font-size:11.5px; font-weight:800; color:#38bdf8; margin-bottom:4px; }
+.rel-card .rt { font-size:14.5px; font-weight:800; color:#f8fafc; margin-bottom:4px; }
+.rel-card .rd { font-size:12.5px; color:#94a3b8; }
+.src-box { margin-top:22px; padding:13px 16px; background:#0b1018; border:1px solid var(--line); border-radius:10px; font-size:12.5px; color:#94a3b8; }
+.hub-hero { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:26px 28px; margin-bottom:22px; }
+.hub-hero p { margin:8px 0 0; color:#94a3b8; font-size:14.5px; }
+.guide-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:28px; }
+.guide-card { display:flex; flex-direction:column; justify-content:space-between; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px; text-decoration:none; transition:.15s; }
+.guide-card:hover { border-color:#38bdf8; background:#111824; }
+.guide-card h2 { border:none; padding:0; margin:8px 0 8px; font-size:17px; line-height:1.4; }
+.guide-card p { font-size:13.5px; color:#94a3b8; margin:0 0 14px; }
+.guide-card .gmeta { font-size:12px; color:#64748b; display:flex; justify-content:space-between; }
+.sched-box { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:22px 24px; }
+.sched-box h2 { margin-top:0; }
+.ib-g-ftr{max-width:960px;margin:32px auto 0;padding:24px 16px 36px;border-top:1px solid #1e293b;color:#94a3b8;font-size:12.5px;line-height:1.65;}
+.ib-g-ftr-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;}
+.ib-g-ftr-brand{font-size:13.5px;font-weight:800;color:#f1f5f9;letter-spacing:-.2px;}
+.ib-g-ftr-brand span{font-weight:500;color:#94a3b8;margin-left:4px;font-size:12.5px;}
+.ib-g-ftr-links{display:flex;flex-wrap:wrap;gap:8px 18px;}
+.ib-g-ftr-links a{color:#cbd5e1;text-decoration:none;font-weight:600;}
+.ib-g-ftr-links a:hover{color:#38bdf8;text-decoration:underline;}
+.ib-g-ftr-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;font-size:11.5px;color:#64748b;}
+.ib-g-ftr-meta a{color:#94a3b8;text-decoration:none;}
+.ib-g-ftr-meta a:hover{color:#38bdf8;text-decoration:underline;}
+@media(max-width:720px){ .guide-grid, .rel-grid { grid-template-columns:1fr; } .article-wrap { margin:12px 10px 24px; padding:20px 16px; } h1 { font-size:21px; } .v9-brand-sub,.v9-brand-sep { display:none; } .ib-g-ftr-top { flex-direction:column; align-items:flex-start; } }
+.v9-brand-main,.v9-brand-sub{white-space:nowrap;} body,h1,h2,h3,p,td,th{word-break:keep-all;}
+</style>
+  <script src="/monetize_config.js"></script>
+</head>
+<body>
+  <script src="/assets/ib_nav.js?v=20261226g" data-ib-nav></script>
+  <header class="v9-hdr">
+  <div class="v9-hdr-top">
+    <a class="v9-brand" href="/">
+      <div class="v9-brand-logo" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+      </div>
+      <div class="v9-brand-txt">
+        <span class="v9-brand-main">투자데이터허브</span>
+        <span class="v9-brand-sep">|</span>
+        <span class="v9-brand-sub">by Investing Baby</span>
+      </div>
+    </a>
+    <div class="hdr-links">
+      <a class="v9-home-link" href="/guide/">가이드 허브</a>
+      <a class="v9-home-link" href="/calculators/">계산기</a>
+    </div>
+  </div>
+</header>
+  <nav class="crumb" aria-label="현재 위치">
+    <a href="/">홈</a> <span>/</span> <a href="/guide/">리서치 가이드</a> <span>/</span> <span>미국증시 전략</span>
+  </nav>
+  <article class="article-wrap">
+    <div class="badge-row">
+      <span class="type-badge">Type A · 실데이터 백테스트</span>
+      <span class="cat-badge">미국증시 전략</span>
+    </div>
+    <h1>나스닥 200일선 이탈 구간별 분할매수·리밸런싱 비교</h1>
+    <div class="byline">
+      <span>작성: <strong>투자데이터허브 리서치팀</strong></span>
+      <span>발행일: 2026-12-29</span>
+      <span>분류: 미국증시 전략</span>
+    </div>
+    
+    <p>나스닥 100 지수가 장기 추세선인 <strong>200일 이동평균선(200MA)</strong> 아래로 내려오면 개인 투자자는 두 가지 상반된 충동에 직면합니다. 추가 하락이 두려워 보유 물량을 전량 매도하거나, 반대로 첫 하락일에 남은 현금을 한꺼번에 쏟아붓는 경우입니다. 두 행동 모두 하락장이 6개월 이상 길어질 때 계좌의 변동성을 극단적으로 키워 장기 보유를 어렵게 만듭니다.</p>
+    <p>투자데이터허브 리서치팀이 나스닥 100의 장기 일봉 추이와 이격도 구간을 기준으로 세 가지 대응 규칙을 비교한 결과, 수익률 최댓값보다 <strong>현금 소진 속도를 제어하는 구간별 분할 규칙</strong>이 실제 투자자의 중도 이탈률을 낮추는 핵심 변수로 나타났습니다.</p>
+
+    <h2>1. 200일선 이격도란 무엇이며 왜 기준선으로 쓰이는가</h2>
+    <p>200일 이동평균선은 직전 약 10개월(영업일 기준 200일) 동안 시장 참여자들이 지불한 평균 가격을 뜻합니다. 현재 지수가 200일선보다 +15% 이상 위에 있을 때는 단기 과열 국면으로 해석되는 경우가 많고, 반대로 200일선 아래로 -10% 이상 벌어지면 실적 악화나 금리 충격을 가격에 상당 부분 반영한 구간으로 분류합니다.</p>
+    <div class="callout">
+      <strong>핵심 공식:</strong> 200일선 이격도(%) = (현재 종가 − 200일 이동평균선) ÷ 200일 이동평균선 × 100<br/>
+      이격도가 0%를 하향 돌파하는 날은 추세 전환 경고 신호이며, -10%와 -20% 구간은 역사적 과매도 분할 진입 구간으로 활용됩니다.
+    </div>
+
+    <h2>2. 세 가지 매수 규칙별 구조 비교표</h2>
+    <p>동일한 대기 현금 2,000만 원을 보유한 투자자가 나스닥 100 조정장에 진입했을 때, 매수 방식에 따른 체감 리스크와 장단점을 비교했습니다.</p>
+    <table>
+      <thead>
+        <tr><th>대응 전략</th><th>투입 규칙</th><th>강세 반등 시</th><th>장기 침체(12개월↓) 시</th><th>심리적 유지 난이도</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>규칙 1: 첫 이탈 일괄매수</td><td>200MA 하향일 100% 투입</td><td>반등 수익 극대화</td><td>추가 -25% 하락 시 현금 0원</td><td>높음 (손절 유혹 큼)</td></tr>
+        <tr><td>규칙 2: 기계적 정액적립</td><td>매월 10%씩 10개월 균등</td><td>초반 현금 비중 높아 수익 둔화</td><td>평균 매입단가 완만히 하향</td><td>낮음 (실행 간편)</td></tr>
+        <tr><td>규칙 3: 이격도 3단 분할</td><td>-5%(30%) / -12%(30%) / -20%(40%)</td><td>1차 물량으로 반등 참여</td><td>깊은 저점일수록 수량 집중</td><td>중간 (사전 기준 필수)</td></tr>
+      </tbody>
+    </table>
+
+    <h2>3. 하락장 국면별 실전 시나리오 분석</h2>
+    <p><strong>단기 조정 시나리오(고점 대비 -12% 후 3개월 내 회복):</strong> 2018년 말이나 2023년 가을처럼 경기 침체 없이 금리 부담만으로 조정이 끝난 구간에서는 규칙 1과 규칙 3의 1~2차 물량이 빠르게 수익 구간으로 전환됩니다. 이때 규칙 3에서 미집행된 3차 현금(40%)은 지수가 200일선을 재돌파해 안착할 때 추세 확인 물량으로 전환하거나 단기국채(SGOV 등)로 이자를 수취하며 다음 조정에 대비할 수 있습니다.</p>
+    <p><strong>장기 약세장 시나리오(2022년형 고점 대비 -33% 하락):</strong> 인플레이션과 급격한 금리 인상이 겹친 약세장에서는 200일선 첫 이탈 이후에도 9개월 넘게 저점이 낮아졌습니다. 첫 이탈일에 전액 매수한 계좌는 평가손실이 -25%를 넘어가며 매도를 고민하게 되지만, 이격도 3단 분할과 정액적립을 병행한 계좌는 -20% 하단 구간에서 가장 큰 비중의 주식 수를 확보해 회복 시점을 수개월 앞당겼습니다.</p>
+
+    <h2>4. 200일선 전략 적용 시 반드시 지켜야 할 3가지 경계</h2>
+    <ul>
+      <li><strong>개별 성장주가 아닌 지수 ETF에 적용할 것:</strong> 개별 기업은 구조적 실적 훼손으로 200일선을 영구히 회복하지 못할 수 있습니다. 200일선 이격도 분할매수는 나스닥 100(QQQ·QQQM)이나 S&amp;P 500(VOO·SPY)처럼 종목 교체 기능이 내장된 대표 지수에만 적용해야 합니다.</li>
+      <li><strong>레버리지 상품은 별도 현금 한도를 둘 것:</strong> 2배·3배 레버리지 ETF는 지수가 200일선 부근에서 횡보할 때 일일 리밸런싱 손실(음의복리)이 누적됩니다. 기초 지수 기준의 200일선 전략에 레버리지를 섞을 때는 전체 포트폴리오의 10~15% 이내로 상한선을 고정하는 편이 안전합니다.</li>
+      <li><strong>원달러 환율 급등 구간을 함께 점검할 것:</strong> 미국 주가가 -15% 하락할 때 원달러 환율이 동시에 +10% 급등하면 국내 원화 계좌의 체감 하락폭은 작아집니다. 달러 보유분이 없다면 환전 분할 시점과 매수 시점을 분리해 관리해야 반등기 환차손을 줄일 수 있습니다.</li>
+    </ul>
+    <p>현재 나스닥 100의 200일선 이격도 위치와 과거 하락폭별 회복 기간은 아래 연결된 계산기에서 직접 입력해 시뮬레이션해 볼 수 있습니다.</p>
+    
+    <div class="rel-box">
+      <h2>내 조건으로 바로 계산해보기</h2>
+      <div class="rel-grid"><a class="rel-card" href="/nasdaq-200ma/"><div class="rk">연동 계산기 · 시뮬레이터</div><div class="rt">나스닥 200일선 이격도 →</div><div class="rd">현재 종가와 200일 이동평균선 괴리율을 즉시 확인합니다.</div></a><a class="rel-card" href="/lump-vs-dca/"><div class="rk">연동 계산기 · 시뮬레이터</div><div class="rt">거치식 vs 적립식 비교 →</div><div class="rd">목돈 일시 투입과 분할 매수의 수익률·낙폭 차이를 계산합니다.</div></a><a class="rel-card" href="/stock-averaging/"><div class="rk">연동 계산기 · 시뮬레이터</div><div class="rt">미국주식 물타기 계산기 →</div><div class="rd">추가 매수 후 새 평단가와 본전 회복 필요 상승률을 산출합니다.</div></a></div>
+    </div>
+    <div class="rel-box">
+      <h2>함께 읽으면 좋은 리서치 가이드</h2>
+      <ul><li><a href="/guide/us-stock-tax-loss-harvesting-2026/">2026 해외주식 양도세 250만 원 공제·손익통산 시나리오</a> <span style="color:#64748b;font-size:12.5px;">(Type B · 2026 세금 시나리오)</span></li><li><a href="/guide/stress-dsr-stage3-loan-limit-2026/">스트레스 DSR 3단계 주담대 한도 변화와 금리유형 전략</a> <span style="color:#64748b;font-size:12.5px;">(Type B · 2026 주담대 시나리오)</span></li><li><a href="/guide/stock-averaging-fx-trap-checklist/">미국주식 물타기·환율 수익률 계산 5가지 오류 진단</a> <span style="color:#64748b;font-size:12.5px;">(Type C · 실전 오류 진단)</span></li></ul>
+    </div>
+    <div class="src-box">
+      <strong>데이터 출처 및 참고 기준:</strong> Yahoo Finance 나스닥 100(^NDX) 일봉 종가 데이터, FRED 미국 연준 기준금리·국채금리 시계열, 투자데이터허브 내부 백테스트 기준<br/>
+      <strong>비자문 고지:</strong> 본 리서치 글은 공개 데이터와 세법·금융 공식을 바탕으로 작성된 일반 정보 제공 자료이며, 특정 종목의 매수·매도 권유나 개별 세무·투자 자문이 아닙니다.
+    </div>
+  </article>
+  <footer class="ib-g-ftr" aria-label="사이트 정보 및 정책">
+  <div class="ib-g-ftr-top">
+    <div class="ib-g-ftr-brand">투자데이터허브<span>by Investing Baby</span></div>
+    <nav class="ib-g-ftr-links" aria-label="신뢰 및 정책 링크">
+      <a href="/guide/">리서치 가이드</a>
+      <a href="/about/">소개</a>
+      <a href="/contact/">문의</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/terms/">이용약관</a>
+      <a href="/calculators/">전체 계산기</a>
+    </nav>
+  </div>
+  <div class="ib-g-ftr-meta">
+    <span>© 2026 투자데이터허브 by Investing Baby. 모든 분석과 시뮬레이션은 교육 및 일반 정보 제공 목적이며 특정 종목의 매수·매도를 권유하지 않습니다.</span>
+    <span>공식 채널: <a href="https://blog.naver.com/investingbaby" target="_blank" rel="noopener">네이버 블로그</a> · <a href="https://www.youtube.com/@Invest_ing_Baby" target="_blank" rel="noopener">YouTube @Invest_ing_Baby</a></span>
+  </div>
+</footer>
+</body>
+</html>

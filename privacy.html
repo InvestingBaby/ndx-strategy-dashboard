@@ -3,193 +3,134 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="재테크베이비(InvestingBaby) 개인정보처리방침, 브라우저 로컬 계산 원칙, 쿠키·GA4·광고 안내 및 비자문 면책 고지." />
-  <title>개인정보처리방침 및 면책고지 | 재테크베이비 투자 허브</title>
+  <title>개인정보처리방침 및 면책고지 | 투자데이터허브</title>
+  <meta name="description" content="투자데이터허브 by Investing Baby 개인정보처리방침, 브라우저 로컬 계산 원칙, 쿠키·GA4·광고 안내 및 비자문 면책 고지." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://investingbaby.com/privacy.html" />
+  <meta property="og:site_name" content="투자데이터허브" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="개인정보처리방침 및 면책고지 | 투자데이터허브" />
+  <meta property="og:description" content="투자데이터허브 by Investing Baby 개인정보처리방침, 브라우저 로컬 계산 원칙, 쿠키·GA4·광고 안내 및 비자문 면책 고지." />
+  <meta property="og:url" content="https://investingbaby.com/privacy.html" />
+  <meta property="og:image" content="https://investingbaby.com/assets/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="개인정보처리방침 및 면책고지 | 투자데이터허브" />
+  <meta name="twitter:description" content="투자데이터허브 by Investing Baby 개인정보처리방침, 브라우저 로컬 계산 원칙, 쿠키·GA4·광고 안내 및 비자문 면책 고지." />
+  <meta name="twitter:image" content="https://investingbaby.com/assets/og.png" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "개인정보처리방침 및 면책고지", "url": "https://investingbaby.com/privacy.html", "isPartOf": {"@type": "WebSite", "name": "투자데이터허브 by Investing Baby", "url": "https://investingbaby.com/"}}</script>
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="/assets/ib_mobile.css?v=20261224" />
   <style>
     :root { --bg:#070a0f; --panel:#0d121a; --panel2:#131b26; --line:#1e293b; --line2:#2b3a50; --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --ok:#22c55e; }
     * { box-sizing:border-box; }
-    body { margin:0; background:var(--bg); color:var(--text); font-family:"Pretendard", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif; line-height:1.65; }
+    html, body { max-width:100%; overflow-x:clip; margin:0; background:var(--bg); color:var(--text); font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif; line-height:1.7; }
     .v9-hdr { position:sticky; top:0; z-index:40; background:rgba(7,10,15,.92); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
-    .v9-hdr-top { max-width:1120px; margin:0 auto; padding:12px 16px 8px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .v9-hdr-top { max-width:1120px; margin:0 auto; padding:12px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
     .v9-brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); }
-    .v9-brand-logo { width:28px; height:28px; border-radius:8px; background:linear-gradient(135deg,#0284c7,#2563eb); display:grid; place-items:center; flex-shrink:0; }
+    .v9-brand-logo { width:28px; height:28px; border-radius:8px; background:linear-gradient(135deg,#0284c7,#10b981); display:grid; place-items:center; flex-shrink:0; }
     .v9-brand-txt { display:flex; align-items:center; gap:8px; font-size:15px; }
     .v9-brand-main { font-weight:800; color:#f8fafc; letter-spacing:-.3px; }
-    .v9-brand-sep { color:#475569; font-weight:400; }
-    .v9-brand-sub { color:#94a3b8; font-weight:600; font-size:13.5px; }
-    .v9-home-link { font-size:12.5px; font-weight:700; color:#94a3b8; text-decoration:none; padding:6px 11px; border:1px solid var(--line2); border-radius:9px; transition:.15s; white-space:nowrap; }
+    .v9-brand-sep { color:#475569; }
+    .v9-brand-sub { color:#94a3b8; font-weight:600; font-size:13px; }
+    .v9-home-link { font-size:12.5px; font-weight:700; color:#cbd5e1; text-decoration:none; padding:6px 11px; border:1px solid var(--line2); border-radius:9px; white-space:nowrap; }
     .v9-home-link:hover { color:#f8fafc; border-color:#475569; background:#131b26; }
-    .v9-nav-bar { max-width:1120px; margin:0 auto; padding:4px 16px 10px; display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:6px; }
-    .v9-nav-item { position:relative; }
-    .v9-nav-pill { display:flex; align-items:center; justify-content:center; gap:5px; width:100%; padding:8px 6px; border-radius:10px; border:1px solid var(--line); background:#0d121a; color:#cbd5e1; text-decoration:none; font-size:12.5px; font-weight:700; white-space:nowrap; transition:.15s; }
-    .v9-nav-pill .ico { width:14px; height:14px; flex-shrink:0; opacity:.85; }
-    .v9-nav-pill .caret { width:12px; height:12px; opacity:.65; margin-left:-2px; }
-    .v9-nav-pill:hover { background:#131b26; border-color:#334155; color:#f8fafc; }
-    .v9-nav-pill.active { background:rgba(56,189,248,.14); border-color:rgba(56,189,248,.55); color:#f8fafc; }
-    .v9-nav-pill.active .ico { color:#38bdf8; opacity:1; }
-    .v9-dd-menu { display:none; position:absolute; top:calc(100% + 4px); left:0; min-width:210px; background:#0d121a; border:1px solid #2b3a50; border-radius:12px; padding:6px; box-shadow:0 16px 36px rgba(0,0,0,.55); z-index:60; }
-    .v9-nav-item.has-dd:hover .v9-dd-menu, .v9-nav-item.has-dd:focus-within .v9-dd-menu { display:block; }
-    .v9-dd-btn { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 10px; border-radius:8px; text-decoration:none; color:#e2e8f0; font-size:12.5px; font-weight:700; }
-    .v9-dd-btn:hover { background:#162030; color:#fff; }
-    .v9-dd-sub { font-size:11px; color:#64748b; font-weight:600; }
-    @media(max-width:980px){ .v9-nav-bar { grid-template-columns:repeat(4,minmax(0,1fr)); } }
-    @media(max-width:560px){ .v9-nav-bar { grid-template-columns:repeat(2,minmax(0,1fr)); } .v9-brand-sub,.v9-brand-sep { display:none; } }
-    main { max-width:960px; margin:0 auto; padding:24px 16px 40px; }
-    .trust { font-size:12px; color:#94a3b8; background:rgba(34,197,94,.07); border:1px solid rgba(34,197,94,.22); padding:9px 13px; border-radius:10px; margin-bottom:16px; }
+    .trust-nav { max-width:860px; margin:18px auto 0; padding:0 16px; display:flex; flex-wrap:wrap; gap:8px; }
+    .trust-nav a { font-size:12.5px; font-weight:700; color:#cbd5e1; text-decoration:none; padding:6px 12px; border:1px solid var(--line); border-radius:999px; background:var(--panel); }
+    .trust-nav a:hover, .trust-nav a.active { color:#f8fafc; border-color:rgba(56,189,248,.6); background:rgba(56,189,248,.12); }
+    .wrap { max-width:860px; margin:16px auto 32px; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:28px; }
+    @media(max-width:600px){ .wrap { margin:12px 12px 24px; padding:20px 18px; } .v9-brand-sub,.v9-brand-sep { display:none; } }
     h1 { font-size:25px; margin:0 0 8px; letter-spacing:-.4px; color:#f8fafc; font-weight:800; }
-    .lead { color:#94a3b8; font-size:14.5px; margin:0 0 18px; }
-    .card { background:#0d121a; border:1px solid #1e293b; border-radius:14px; padding:20px; margin-bottom:16px; }
-    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-    @media(max-width:680px){ .grid2 { grid-template-columns:1fr; } }
-    label { display:block; font-size:12.5px; color:#94a3b8; margin-bottom:5px; font-weight:600; }
-    input, select { width:100%; padding:10px 12px; border-radius:10px; border:1px solid #2b3a50; background:#070a0f; color:#f1f5f9; font-size:15px; font-weight:700; }
-    input:focus, select:focus { outline:none; border-color:#38bdf8; }
-    .res-box { margin-top:16px; padding:16px; border-radius:12px; background:#111824; border:1px solid rgba(56,189,248,.45); }
-    .big { font-size:28px; font-weight:900; color:#38bdf8; }
-    .ad-slot { margin:24px 0; min-height:100px; border:1px dashed #2b3a50; border-radius:12px; display:none; align-items:center; justify-content:center; color:#64748b; font-size:12px; }
-    table { width:100%; border-collapse:collapse; font-size:13px; margin:10px 0; }
-    th, td { padding:9px 10px; border-bottom:1px solid #1e293b; text-align:left; }
-    th { color:#94a3b8; font-weight:700; }
-    h2 { font-size:17.5px; margin:18px 0 8px; color:#f8fafc; font-weight:800; }
-    .card h2:first-child { margin-top:0; }
-    a { color:#38bdf8; }
-    footer { max-width:960px; margin:0 auto; padding:20px 16px 38px; border-top:1px solid #1e293b; font-size:12px; color:#94a3b8; }
-    footer a { color:#38bdf8; text-decoration:none; }
-    footer a:hover { text-decoration:underline; }
-
-    .wrap { max-width:860px; margin:24px auto 40px; background:#0d121a; border:1px solid #1e293b; border-radius:14px; padding:28px; }
-    .meta { font-size:12.5px; color:#94a3b8; margin-bottom:20px; }
+    .meta { font-size:12.5px; color:#94a3b8; margin-bottom:20px; padding-bottom:14px; border-bottom:1px solid var(--line); }
+    h2 { font-size:17.5px; margin:24px 0 8px; color:#f8fafc; font-weight:800; }
     p, li { color:#cbd5e1; font-size:14.5px; }
-    .back { display:inline-block; margin-top:20px; padding:8px 14px; border:1px solid #2b3a50; border-radius:10px; font-weight:700; text-decoration:none; color:#f1f5f9; background:#131b26; }
+    ul { padding-left:20px; }
+    a { color:#38bdf8; }
+    .card-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:14px 0; }
+    @media(max-width:640px){ .card-grid { grid-template-columns:1fr; } }
+    .info-card { background:#111824; border:1px solid var(--line2); border-radius:12px; padding:16px; }
+    .info-card h3 { margin:0 0 6px; font-size:14.5px; color:#f8fafc; }
+    .info-card p { margin:0; font-size:13.5px; color:#94a3b8; }
+    .note-box { background:rgba(56,189,248,.08); border:1px solid rgba(56,189,248,.3); border-radius:12px; padding:14px 16px; margin:16px 0; font-size:13.5px; color:#cbd5e1; }
+    .back { display:inline-block; margin-top:20px; padding:9px 14px; border:1px solid var(--line2); border-radius:10px; font-weight:700; text-decoration:none; color:#f1f5f9; background:var(--panel2); font-size:13.5px; }
     .back:hover { border-color:#38bdf8; }
+    
+.ib-g-ftr{max-width:960px;margin:32px auto 0;padding:24px 16px 36px;border-top:1px solid #1e293b;color:#94a3b8;font-size:12.5px;line-height:1.65;}
+.ib-g-ftr-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;}
+.ib-g-ftr-brand{font-size:13.5px;font-weight:800;color:#f1f5f9;letter-spacing:-.2px;}
+.ib-g-ftr-brand span{font-weight:500;color:#94a3b8;margin-left:4px;font-size:12.5px;}
+.ib-g-ftr-links{display:flex;flex-wrap:wrap;gap:8px 18px;}
+.ib-g-ftr-links a{color:#cbd5e1;text-decoration:none;font-weight:600;}
+.ib-g-ftr-links a:hover{color:#38bdf8;text-decoration:underline;}
+.ib-g-ftr-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;font-size:11.5px;color:#64748b;}
+.ib-g-ftr-meta a{color:#94a3b8;text-decoration:none;}
+.ib-g-ftr-meta a:hover{color:#38bdf8;text-decoration:underline;}
+@media(max-width:600px){.ib-g-ftr-top{flex-direction:column;align-items:flex-start;}.ib-g-ftr-links{gap:8px 14px;}}
 
-    .v9-dd-menu::before { content:""; position:absolute; top:-14px; left:-8px; right:-8px; height:16px; }
-    .v9-nav-item.open .v9-dd-menu { display:block; }
-  
-    .num, .kpi .v, .kpi .kv, .k-val, input[type="number"] { font-variant-numeric: tabular-nums; }
   </style>
-  <script src="./monetize_config.js"></script>
-<style id="v10-5-sub-mobile">
-html, body { max-width: 100%; overflow-x: clip; }
-@media (max-width: 768px) {
-  .v9-nav-bar { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 8px !important; padding: 8px 10px !important; }
-  .v9-nav-bar::-webkit-scrollbar { display: none; }
-  .v9-nav-item { flex: 0 0 auto !important; }
-  .v9-nav-pill { white-space: nowrap !important; padding: 7px 12px !important; font-size: 12.5px !important; }
-}
-</style>
-  <meta property="og:image" content="https://investingbaby.com/assets/brand-mark.png" />
-  <meta property="og:title" content="개인정보처리방침 | 재테크베이비" />
-  <meta property="og:description" content="재테크베이비 투자 허브 및 무료 계산기의 개인정보처리방침 — 금융 입력값 서버 미전송 원칙 및 쿠키·광고 안내." />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "개인정보처리방침", "url": "https://investingbaby.com/privacy.html"}</script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script src="/monetize_config.js"></script>
 </head>
 <body>
-<script src="/assets/ib_nav.js?v=20261226g" data-ib-nav></script>
+  <script src="/assets/ib_nav.js?v=20261226g" data-ib-nav></script>
   <header class="v9-hdr">
     <div class="v9-hdr-top">
-      <a class="v9-brand" href="./index.html">
+      <a class="v9-brand" href="/">
         <div class="v9-brand-logo" aria-hidden="true">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
         </div>
         <div class="v9-brand-txt">
-          <span class="v9-brand-main">미국증시 투자 허브</span>
+          <span class="v9-brand-main">투자데이터허브</span>
           <span class="v9-brand-sep">|</span>
-          <span class="v9-brand-sub">재테크베이비</span>
+          <span class="v9-brand-sub">by Investing Baby</span>
         </div>
       </a>
-      <a class="v9-home-link" href="./index.html">전체 대시보드 →</a>
+      <a class="v9-home-link" href="/">메인 대시보드 →</a>
     </div>
-    <nav class="v9-nav-bar" aria-label="8대 카테고리 메뉴">
-      <div class="v9-nav-item">
-        <a class="v9-nav-pill c1" href="./index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="M2 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M12 12 16 8"/><path d="M5.6 18.4A9 9 0 1 1 18.4 18.4"/></svg><span>시장 온도</span></a>
-      </div>
-      <div class="v9-nav-item">
-        <a class="v9-nav-pill c2" href="./fear-greed/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7" rx="1"/><rect x="12" y="6" width="3" height="11" rx="1"/><rect x="17" y="13" width="3" height="4" rx="1"/></svg><span>밸류·심리</span></a>
-      </div>
-      <div class="v9-nav-item">
-        <a class="v9-nav-pill c3" href="./nasdaq-200ma/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>추세·차트</span></a>
-      </div>
-      <div class="v9-nav-item has-dd">
-        <a class="v9-nav-pill c4" href="./index.html?tab=tab-strategy"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/></svg><span>전략·백테스트</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
-        <div class="v9-dd-menu">
-          <a class="v9-dd-btn" href="./index.html?tab=tab-strategy"><span>8단계 대응 전략</span><span class="v9-dd-sub">구간별 비중</span></a>
-          <a class="v9-dd-btn" href="./index.html?tab=tab-bt"><span>적립식·전략 백테스트</span><span class="v9-dd-sub">수익률 검증</span></a>
-          <a class="v9-dd-btn" href="./etf-compare/"><span>포트폴리오 · ETF 비교</span><span class="v9-dd-sub">CAGR·보수</span></a>
-        </div>
-      </div>
-      <div class="v9-nav-item">
-        <a class="v9-nav-pill c5" href="./capital-gains-tax/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg><span>양도세 계산기</span></a>
-      </div>
-      <div class="v9-nav-item">
-        <a class="v9-nav-pill c6" href="./dividend-calc/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M15 9.5c0-1.1-1.3-2-3-2s-3 .9-3 2 1.3 2 3 2 3 .9 3 2-1.3 2-3 2-3-.9-3-2"/></svg><span>월배당 계산기</span></a>
-      </div>
-      <div class="v9-nav-item has-dd">
-        <a class="v9-nav-pill c7" href="./isa-pension/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8"/><path d="M8 11h2"/><path d="M14 11h2"/><path d="M8 15h2"/><path d="M14 15h2"/></svg><span>직장인 계산기</span><svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
-        <div class="v9-dd-menu">
-          <a class="v9-dd-btn" href="./isa-pension/"><span>ISA · 연금저축 절세 비교</span><span class="v9-dd-sub">3계좌 비교</span></a>
-          <a class="v9-dd-btn" href="./index.html?tab=tab-worker"><span>FIRE 은퇴 · 환율 계산기</span><span class="v9-dd-sub">직장인 허브</span></a>
-          <a class="v9-dd-btn" href="./etf-compare/"><span>QQQ vs QQQM · 국내 ETF</span><span class="v9-dd-sub">보수 비교</span></a>
-        </div>
-      </div>
-      <div class="v9-nav-item">
-        <a class="v9-nav-pill c8" href="./index.html?tab=tab-events"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/></svg><span>빅이벤트</span></a>
-      </div>
-    </nav>
   </header>
-  <div class="wrap">
+  <nav class="trust-nav" aria-label="신뢰 문서 메뉴"><a href="/about/" class="">소개</a><a href="/contact/" class="">문의</a><a href="/privacy.html" class="active">개인정보처리방침</a><a href="/terms/" class="">이용약관</a></nav>
+  <main class="wrap">
     <h1>개인정보처리방침 및 면책고지</h1>
-    <div class="meta">최종 업데이트: 2026-12-20 · 운영: 재테크베이비 (blog.naver.com/investingbaby)</div>
+    <div class="meta">최종 업데이트: 2026-12-29 · 운영: 투자데이터허브 by Investing Baby</div>
+    <p><strong>투자데이터허브 by Investing Baby</strong>(investingbaby.com)는 이용자의 개인정보 보호를 최우선으로 하며, 관련 법령 및 개인정보 보호 원칙을 준수합니다. 본 방침은 무료 금융 계산기·시장 지표 대시보드 이용 시 정보 처리 기준을 안내합니다.</p>
 
     <h2>1. 브라우저 로컬 계산 원칙 (입력 데이터 미수집)</h2>
-    <p>재테크베이비 투자 허브의 모든 계산기(양도소득세, 월배당, ISA·연금저축 비교, FIRE, 환율, 8단계 리밸런싱 등)는 사용자의 웹 브라우저 내부(클라이언트 JavaScript)에서만 실행됩니다. 사용자가 입력한 금액·보유종목·설정값은 외부 서버로 전송되거나 저장되지 않으며, 편의상 기기 내 <code>localStorage</code>에만 보관됩니다.</p>
+    <p>투자데이터허브의 모든 계산기(미국주식 양도소득세, 월배당, ISA·연금저축 비교, FIRE 은퇴, 환율 수익률, 스트레스 DSR, 연봉 실수령액 등)는 이용자의 웹 브라우저 내부(클라이언트 JavaScript)에서만 실행됩니다. 입력한 금액·보유종목·설정값은 외부 서버로 전송되거나 저장되지 않으며, 편의상 기기 내 <code>localStorage</code>에만 보관됩니다.</p>
 
     <h2>2. 쿠키 · 방문 분석(GA4) · 광고(Google AdSense)</h2>
     <ul>
       <li>서비스 품질 개선과 트래픽 분석을 위해 Google Analytics 4(GA4)가 사용될 수 있습니다.</li>
-      <li>무료 도구 운영을 위해 Google AdSense 등 제3자 광고 네트워크가 쿠키를 사용하여 맞춤형 광고를 표시할 수 있습니다. 사용자는 <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google 광고 설정</a>에서 맞춤 광고를 해제할 수 있습니다.</li>
+      <li>무료 도구 운영을 위해 Google AdSense 등 제3자 광고 네트워크가 쿠키를 사용하여 맞춤형 광고를 표시할 수 있습니다.</li>
+      <li>이용자는 <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google 광고 설정</a>에서 맞춤 광고를 해제하거나 브라우저 설정에서 쿠키 저장을 거부할 수 있습니다.</li>
     </ul>
 
     <h2>3. 제휴 링크(Affiliate) 고지</h2>
-    <p>본 사이트 내 일부 외부 도구(TradingView, Seeking Alpha 등) 및 도서 추천 링크(쿠팡 파트너스 등)에는 제휴 코드가 포함될 수 있으며, 이를 통해 가입 또는 구매가 발생할 경우 운영자에게 소정의 수수료가 지급될 수 있습니다. 단, 제휴 여부가 계산 결과나 데이터 지표에 영향을 주지 않습니다.</p>
+    <p>본 사이트 내 일부 외부 도구(TradingView, Seeking Alpha 등) 및 도서 추천 링크(쿠팡 파트너스 등)에는 제휴 코드가 포함될 수 있으며, 이를 통해 가입 또는 구매가 발생할 경우 운영자에게 소정의 수수료가 지급될 수 있습니다. 제휴 여부는 계산 공식이나 시장 데이터 지표에 영향을 주지 않습니다.</p>
 
-    <h2>4. 뉴스레터 이메일 수집 및 처리 위탁 고지</h2>
-    <p>재테크베이비 뉴스레터('격주 월요일 아침 미국증시온도 레터')를 별도 신청하는 경우, 발송 목적에 한해 최소한의 개인정보만 수집·이용하며 언제든 메일 하단 1클릭으로 구독을 해지할 수 있습니다. (※ 현재 뉴스레터 자동 발송 기능은 오픈 준비 중으로 비활성 상태이며, 정식 오픈 시 별도 동의 절차를 거쳐 운영됩니다.)</p>
-    <ul>
-      <li><strong>개인정보 처리 위탁업체(수탁사):</strong> 주식회사 스티비 (<code>(주)스티비</code>, Stibee)</li>
-      <li><strong>위탁업무 내용:</strong> 뉴스레터 이메일 발송 대행, 구독자 목록 관리 및 수신거부 처리</li>
-      <li><strong>수집·이용 항목:</strong> 이메일 주소 1개 (이름·전화번호·투자금액 등 추가 개인정보 미수집)</li>
-      <li><strong>보유 및 이용기간:</strong> 구독 해지(수신거부) 요청 시까지 (해지 시 지체 없이 파기)</li>
-    </ul>
+    <h2>4. 이메일 구독 및 문의 안내</h2>
+    <p>향후 별도 동의 절차를 거쳐 뉴스레터 구독을 제공하는 경우 발송 목적에 한해 최소한의 이메일 주소만 수집·이용하며, 구독자는 언제든 메일 하단 수신거부 링크를 통해 즉시 해지할 수 있습니다. 현재 별도의 회원가입 없이 모든 핵심 도구를 이용할 수 있습니다.</p>
 
-    <h2>5. 투자 면책고지 (유사투자자문 비해당 안내)</h2>
+    <h2 id="disclaimer">5. 투자 면책고지 (유사투자자문 비해당)</h2>
     <p>본 사이트가 제공하는 모든 지수·차트·백테스트·계산 결과는 공개 시장 데이터와 수학적 공식에 기반한 <strong>일반 정보 제공 및 교육 목적의 참고 자료</strong>입니다. 특정 종목의 매수·매도를 권유하거나 개별 투자 자문을 제공하지 않으며, 유료 리딩방을 운영하지 않습니다. 모든 투자 판단과 최종 책임은 투자자 본인에게 있습니다.</p>
 
-    <a class="back" href="./index.html">← 투자 허브 메인으로 돌아가기</a>
+    <h2>6. 개인정보 관련 문의</h2>
+    <p>개인정보 처리 및 권리 행사 관련 문의는 <a href="/contact/">문의 안내 페이지(/contact/)</a>의 공식 채널을 통해 접수하실 수 있습니다.</p>
+    <a class="back" href="/">← 투자데이터허브 메인으로 돌아가기</a>
+  </main>
+  <footer class="ib-g-ftr" aria-label="사이트 정보 및 정책">
+  <div class="ib-g-ftr-top">
+    <div class="ib-g-ftr-brand">투자데이터허브<span>by Investing Baby</span></div>
+    <nav class="ib-g-ftr-links" aria-label="신뢰 및 정책 링크">
+      <a href="/about/">소개</a>
+      <a href="/contact/">문의</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/terms/">이용약관</a>
+      <a href="/calculators/">전체 계산기</a>
+    </nav>
   </div>
-
-  <script>
-  (function(){
-    document.querySelectorAll('.v9-nav-item.has-dd').forEach(function(item){
-      var link = item.querySelector('.v9-nav-pill');
-      if (!link) return;
-      link.addEventListener('click', function(e){
-        if (window.innerWidth <= 980 && !item.classList.contains('open')) {
-          e.preventDefault();
-          document.querySelectorAll('.v9-nav-item.open').forEach(function(el){ el.classList.remove('open'); });
-          item.classList.add('open');
-        }
-      });
-    });
-    document.addEventListener('click', function(e){
-      if (!e.target.closest('.v9-nav-item')) {
-        document.querySelectorAll('.v9-nav-item.open').forEach(function(el){ el.classList.remove('open'); });
-      }
-    });
-  })();
-  </script>
-
+  <div class="ib-g-ftr-meta">
+    <span>© 2026 투자데이터허브 by Investing Baby. 모든 지표·시뮬레이션은 정보 제공 및 교육 목적이며 특정 종목의 매수·매도를 권유하지 않습니다.</span>
+    <span>공식 채널: <a href="https://blog.naver.com/investingbaby" target="_blank" rel="noopener">네이버 블로그</a> · <a href="https://www.youtube.com/@Invest_ing_Baby" target="_blank" rel="noopener">YouTube @Invest_ing_Baby</a></span>
+  </div>
+</footer>
 </body>
 </html>

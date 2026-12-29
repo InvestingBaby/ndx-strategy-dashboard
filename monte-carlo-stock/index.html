@@ -10,24 +10,66 @@
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>내 주식 5년 뒤 얼마 될까? 확률 예측 시뮬레이터 (1,000회 주가 확률 · 원금 손실 확률) | 투자데이터허브</title>
+  <title>내 주식 5년 뒤 확률 예측 시뮬레이터 | 투자데이터허브</title>
   <meta name="description" content="내 주식과 적립금이 5년~15년 뒤 얼마가 될지 월가 몬테카를로(GBM) 1,000회 시뮬레이션으로 상위 10%·중앙값·하위 10% 팬 차트와 원금 손실 확률을 바로 계산합니다." />
   <meta name="google-site-verification" content="fgZoa6Tv4-49OJO8ACsJl1tcf7sHwGTnaSdmNBcetck" />
   <meta name="naver-site-verification" content="4dcfb4bbea3d2187ac1053751640afae8da4c5cd" />
   <link rel="canonical" href="https://investingbaby.com/monte-carlo-stock/" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="투자데이터허브 by InvestingBaby" />
-  <meta property="og:title" content="내 주식 5년 뒤 얼마 될까? 확률 예측 시뮬레이터" />
+  <meta property="og:site_name" content="투자데이터허브" />
+  <meta property="og:title" content="내 주식 5년 뒤 확률 예측 시뮬레이터 | 투자데이터허브" />
   <meta property="og:description" content="1,000회 주가 확률 경로 · 상위/하위 10% 팬 차트 · 원금 손실 확률 계산" />
   <meta property="og:url" content="https://investingbaby.com/monte-carlo-stock/" />
-  <meta property="og:image" content="https://investingbaby.com/og-image.png" />
+  <meta property="og:image" content="https://investingbaby.com/assets/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="내 주식 5년 뒤 얼마 될까? 확률 예측 시뮬레이터" />
+  <meta name="twitter:title" content="내 주식 5년 뒤 확률 예측 시뮬레이터 | 투자데이터허브" />
   <meta name="twitter:description" content="1,000회 주가 확률 · 원금 손실 확률 시뮬레이터" />
-  <meta name="twitter:image" content="https://investingbaby.com/og-image.png" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://investingbaby.com/"},{"@type":"ListItem","position":2,"name":"계산기 허브","item":"https://investingbaby.com/calculators/"},{"@type":"ListItem","position":3,"name":"내 주식 5년 뒤 얼마 될까? 확률 예측 시뮬레이터","item":"https://investingbaby.com/monte-carlo-stock/"}]},{"@type":"WebApplication","name":"내 주식 5년 뒤 얼마 될까? 확률 예측 시뮬레이터","url":"https://investingbaby.com/monte-carlo-stock/","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}]}</script>
+  <meta name="twitter:image" content="https://investingbaby.com/assets/og.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://investingbaby.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "계산기 허브",
+          "item": "https://investingbaby.com/calculators/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "내 주식 5년 뒤 확률 예측 시뮬레이터",
+          "item": "https://investingbaby.com/monte-carlo-stock/"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "name": "내 주식 5년 뒤 확률 예측 시뮬레이터",
+      "url": "https://investingbaby.com/monte-carlo-stock/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      }
+    }
+  ]
+}
+</script>
   <style>
     :root{--bg-0:#0F1419;--bg-1:#161D26;--bg-2:#1E2733;--bd-1:#2F3C4E;--bd-2:#44556C;--green-ink:#34D399;--green-solid:#059669;--green-ring:#10B981;--amber:#F59E0B;--up:#F87171;--down:#60A5FA;--txt-1:#F8FAFC;--txt-2:#CBD5E1;--txt-3:#94A3B8}
     *{box-sizing:border-box}html,body{max-width:100%;overflow-x:hidden}body{margin:0;background:var(--bg-0);color:var(--txt-1);font-family:'Pretendard','Inter','Noto Sans KR',-apple-system,sans-serif;line-height:1.55;word-break:keep-all}
@@ -62,7 +104,7 @@
 <header class="top-hdr"><div class="top-hdr-in"><a class="brand" href="/"><span class="brand-ico">↗</span><span>투자데이터허브</span></a><div class="hdr-links"><a class="hdr-btn" href="/calculators/">전체 계산기</a><a class="hdr-btn" href="/links/">핵심 링크</a></div></div></header>
 <main class="wrap">
   <span class="badge">1,000회 주가 확률 · 원금 손실 확률 · 월가 몬테카를로</span>
-  <h1>내 주식 5년 뒤 얼마 될까? 확률 예측 시뮬레이터</h1>
+  <h1>내 주식 5년 뒤 확률 예측 시뮬레이터</h1>
   <p class="sub">월가 퀀트 표준 몬테카를로(GBM) 모델로 미래 주가 경로를 브라우저에서 1,000번 돌려 상위 10%·중앙값·하위 10%와 원금 손실 확률을 보여줍니다.</p>
   <div class="presets" id="presetBar">
     <button type="button" class="preset-btn active" data-p="0">S&amp;P500 (수익 9.5% · 변동 16%)</button>

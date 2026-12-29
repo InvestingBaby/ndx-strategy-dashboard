@@ -3,19 +3,94 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>부가세 계산기 · 공급가액 합계 변환 · 간이과세 납부세액 | 미국증시 투자 허브 · 재테크베이비</title>
+  <title>부가세 계산기 (공급가액·간이과세) | 투자데이터허브</title>
+<meta name="twitter:image" content="https://investingbaby.com/assets/og.png" />
+<meta property="og:site_name" content="투자데이터허브" />
+<meta name="twitter:title" content="부가세 계산기 (공급가액·간이과세) | 투자데이터허브" />
   <meta name="description" content="부가가치세 10% 기준 공급가액·부가세·합계금액 변환과 간이과세 업종별 납부세액을 계산하는 무료 부가세 계산기" />
   <meta name="keywords" content="부가세 계산기, 부가가치세, 공급가액, 합계금액, 간이과세 납부세액" />
   <meta name="google-site-verification" content="fgZoa6Tv4-49OJO8ACsJl1tcf7sHwGTnaSdmNBcetck" />
   <meta name="naver-site-verification" content="4dcfb4bbea3d2187ac1053751640afae8da4c5cd" />
   <link rel="canonical" href="https://investingbaby.com/vat-calc/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="부가세 계산기 · 공급가액 합계 변환 · 간이과세 납부세액 | 재테크베이비" />
+  <meta property="og:title" content="부가세 계산기 (공급가액·간이과세) | 투자데이터허브" />
   <meta property="og:description" content="부가가치세 10% 기준 공급가액·부가세·합계금액 변환과 간이과세 업종별 납부세액을 계산하는 무료 부가세 계산기" />
   <meta property="og:url" content="https://investingbaby.com/vat-calc/" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <script src="../monetize_config.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "부가세 계산기 · 공급가액 합계 변환 · 간이과세 납부세액", "url": "https://investingbaby.com/vat-calc/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "부가가치세 10% 기준 공급가액·부가세·합계금액 변환과 간이과세 업종별 납부세액을 계산하는 무료 부가세 계산기"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "부가세 포함 금액에서 공급가액은 어떻게 구하나요?", "acceptedAnswer": {"@type": "Answer", "text": "합계금액을 1.1로 나누면 공급가액이고, 합계에서 공급가액을 뺀 값이 부가세입니다. 예를 들어 110,000원이면 공급가액 100,000원, 부가세 10,000원입니다."}}, {"@type": "Question", "name": "간이과세자는 부가세를 얼마나 내나요?", "acceptedAnswer": {"@type": "Answer", "text": "공급대가에 업종별 부가가치율(15~40%)과 10%를 곱한 금액이 산출세액입니다. 연 공급대가가 4,800만 원 미만이면 납부가 면제됩니다."}}, {"@type": "Question", "name": "프리랜서는 부가세를 내나요?", "acceptedAnswer": {"@type": "Answer", "text": "3.3%를 떼는 인적용역(면세) 소득이면 부가세가 없습니다. 사업자등록을 하고 과세 용역을 제공하면 일반 또는 간이과세자로 부가세를 신고합니다."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "미국증시 투자 허브", "item": "https://investingbaby.com/"}, {"@type": "ListItem", "position": 2, "name": "전체 계산기", "item": "https://investingbaby.com/calculators/"}, {"@type": "ListItem", "position": 3, "name": "부가세 계산기 · 공급가액 합계 변환 · 간이과세 납부세액", "item": "https://investingbaby.com/vat-calc/"}]}]}</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "부가세 계산기 (공급가액·간이과세)",
+      "url": "https://investingbaby.com/vat-calc/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "description": "부가가치세 10% 기준 공급가액·부가세·합계금액 변환과 간이과세 업종별 납부세액을 계산하는 무료 부가세 계산기"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "부가세 포함 금액에서 공급가액은 어떻게 구하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "합계금액을 1.1로 나누면 공급가액이고, 합계에서 공급가액을 뺀 값이 부가세입니다. 예를 들어 110,000원이면 공급가액 100,000원, 부가세 10,000원입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "간이과세자는 부가세를 얼마나 내나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "공급대가에 업종별 부가가치율(15~40%)과 10%를 곱한 금액이 산출세액입니다. 연 공급대가가 4,800만 원 미만이면 납부가 면제됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "프리랜서는 부가세를 내나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "3.3%를 떼는 인적용역(면세) 소득이면 부가세가 없습니다. 사업자등록을 하고 과세 용역을 제공하면 일반 또는 간이과세자로 부가세를 신고합니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "미국증시 투자 허브",
+          "item": "https://investingbaby.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "전체 계산기",
+          "item": "https://investingbaby.com/calculators/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "부가세 계산기 (공급가액·간이과세)",
+          "item": "https://investingbaby.com/vat-calc/"
+        }
+      ]
+    }
+  ]
+}
+</script>
   <style>
 :root { --bg:#070a0f; --panel:#0d121a; --panel2:#111824; --line:rgba(255,255,255,0.08); --line2:rgba(255,255,255,0.14); --text:#f1f5f9; --muted:#94a3b8; --faint:#64748b; --accent:#7aa2d8; --ok:#5eead4; --warn:#f59e0b; --bad:#e05263; }
 * { box-sizing:border-box; }
@@ -93,7 +168,7 @@ html, body { max-width: 100%; overflow-x: clip; }
   .v9-nav-pill { white-space: nowrap !important; padding: 7px 12px !important; font-size: 12.5px !important; }
 }
 </style>
-  <meta property="og:image" content="https://investingbaby.com/assets/brand-mark.png" />
+  <meta property="og:image" content="https://investingbaby.com/assets/og.png" />
 <style id="ib-new-tool">
 .fld select { width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--line2); background:#070a0f; color:#f8fafc; font-size:16px; font-weight:700; min-height:44px; }
 .fld input { min-height:44px; }
@@ -121,7 +196,7 @@ html, body { max-width: 100%; overflow-x: clip; }
     <div class="v9-hdr-top">
       <a class="v9-brand" href="../">
         <div class="v9-brand-logo" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
-        <div class="v9-brand-txt"><span class="v9-brand-main">미국증시 투자 허브</span><span class="v9-brand-sep">|</span><span class="v9-brand-sub">재테크베이비</span></div>
+        <div class="v9-brand-txt"><span class="v9-brand-main">미국증시 투자 허브</span><span class="v9-brand-sep">|</span><span class="v9-brand-sub">투자데이터허브</span></div>
       </a>
       <div class="hdr-links">
         <a class="v9-home-link" href="../">시장 온도계 홈</a>
@@ -176,7 +251,7 @@ html, body { max-width: 100%; overflow-x: clip; }
 </header>
   <main>
     <div class="bc"><a href="../">홈</a> › <a href="../calculators/">전체 계산기</a> › 세금·연금</div>
-    <h1>부가세 계산기</h1>
+    <h1>부가세 계산기 (공급가액·간이과세)</h1>
     <p class="lead">공급가액과 합계금액을 서로 바꾸고, 간이과세자의 납부세액도 추정합니다.</p>
     <section class="card">
       <div class="seg" id="segMode" role="group" aria-label="계산 방향"><button type="button" data-v="supply" class="on">공급가액 → 합계</button><button type="button" data-v="total">합계 → 공급가액</button><button type="button" data-v="simple">간이과세 납부세액</button></div>

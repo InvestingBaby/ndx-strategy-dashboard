@@ -1,0 +1,56 @@
+{
+  "stage": "adsense_stage1_foundation",
+  "date": "2026-12-29",
+  "brand": "투자데이터허브 by Investing Baby",
+  "official_email_status": "not_found_in_repo_or_brand_docs__using_official_channels_pending_user_confirmation",
+  "modified_or_created": {
+    "trust_pages": [
+      "privacy.html",
+      "about/index.html",
+      "contact/index.html",
+      "terms/index.html"
+    ],
+    "root_files": [
+      "index.html (footer 3 broken links fixed + 4 trust links + brand unified)",
+      "sitemap.xml (126 -> 128 URLs)"
+    ],
+    "core_8_calculators_guide_enriched": [
+      "capital-gains-tax",
+      "dividend-calc",
+      "isa-pension",
+      "lump-vs-dca",
+      "salary-net-2026",
+      "stock-averaging",
+      "stress-dsr-calc",
+      "us-stock-fx-return"
+    ],
+    "total_calculators_footer_injected": 72,
+    "audit_files": [
+      "_audit/page_inventory.json",
+      "_audit/stage1_handoff.json"
+    ]
+  },
+  "verification_summary": {
+    "checked_pages": 77,
+    "no_open_prep_text": 77,
+    "footer_4_links_100pct": 77,
+    "title_le_55": 77,
+    "desc_le_140": 77,
+    "canonical_present": 77,
+    "single_h1": 77,
+    "json_ld_present": 77,
+    "noindex_0": 77,
+    "core_8_min_chars": 2890,
+    "sitemap_urls": 128,
+    "ads_txt_valid": true,
+    "robots_txt_valid": true,
+    "broken_home_footer_links_fixed": 3,
+    "all_7_gates_pass": "77/77"
+  },
+  "remaining_manual_or_followup": [
+    "Confirm official public contact email and add to /contact/",
+    "Verify GitHub Pages deploy sync from Drive 03 GITHUB > LIVE",
+    "Submit updated sitemap.xml (128 URLs) in Google Search Console",
+    "Complete manual move of PENDING_swing-max_index.html into strategy/swing-max/"
+  ]
+}

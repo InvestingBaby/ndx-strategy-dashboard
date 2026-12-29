@@ -3,20 +3,87 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>레버리지 ETF (TQQQ · SOXL) 음의 복리 시뮬레이터 | 미국증시 투자 허브 · 재테크베이비</title>
+  <title>레버리지 ETF(TQQQ·SOXL) 음의 복리 계산기 | 투자데이터허브</title>
+<meta name="twitter:image" content="https://investingbaby.com/assets/og.png" />
+<meta property="og:site_name" content="투자데이터허브" />
+<meta name="twitter:title" content="레버리지 ETF(TQQQ·SOXL) 음의 복리 계산기 | 투자데이터허브" />
   <meta name="description" content="일간 등락 변동성이 반복되는 횡보장·상승장·급락장에서 1배 지수(QQQ) 대비 2배(QLD)·3배(TQQQ) 레버리지 ETF의 음의 복리(Volatility Drag)와 원금 회복 필요 수익률을 인터랙티브 차트로 확인합니다." />
   <meta name="keywords" content="TQQQ 음의 복리, 3배 레버리지 횡보 손실, 레버리지 ETF 시뮬레이터" />
   <meta name="google-site-verification" content="fgZoa6Tv4-49OJO8ACsJl1tcf7sHwGTnaSdmNBcetck" />
   <meta name="naver-site-verification" content="4dcfb4bbea3d2187ac1053751640afae8da4c5cd" />
   <link rel="canonical" href="https://investingbaby.com/leverage-decay/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="레버리지 ETF (TQQQ · SOXL) 음의 복리 시뮬레이터 | 재테크베이비" />
+  <meta property="og:title" content="레버리지 ETF(TQQQ·SOXL) 음의 복리 계산기 | 투자데이터허브" />
   <meta property="og:description" content="1배(QQQ)·2배(QLD)·3배(TQQQ) 레버리지 ETF가 횡보장·급락장에서 어떻게 녹아내리는지 일간 시뮬레이션 차트로 바로 확인하세요." />
   <meta property="og:url" content="https://investingbaby.com/leverage-decay/" />
-  <meta property="og:image" content="https://investingbaby.com/assets/brand-mark.png" />
+  <meta property="og:image" content="https://investingbaby.com/assets/og.png" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <script src="../monetize_config.js"></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"레버리지 ETF (TQQQ · SOXL) 음의 복리 시뮬레이터","url":"https://investingbaby.com/leverage-decay/","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"일간 등락 변동성이 반복되는 횡보장·하락장에서 1배 지수 대비 2배(QLD)·3배(TQQQ) 레버리지 ETF에 발생하는 음의 복리(Volatility Drag)를 계산합니다."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"레버리지 ETF는 왜 장기 횡보장에서 녹나요?","acceptedAnswer":{"@type":"Answer","text":"레버리지 ETF는 기간 전체 수익률의 3배가 아니라 '매일 종가 대비 일간 수익률'의 3배를 추종하기 때문에 등락이 반복되면 원금 기준이 계속 낮아집니다."}},{"@type":"Question","name":"지수가 하락한 뒤 다시 올라올 때 왜 회복이 느린가요?","acceptedAnswer":{"@type":"Answer","text":"-50% 하락한 자산이 원금을 회복하려면 +50%가 아니라 +100% 상승이 필요하기 때문입니다. 3배 레버리지는 하락장에서 낙폭이 훨씬 깊어져 원금 회복에 더 높은 상승률이 요구됩니다."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"투자데이터허브","item":"https://investingbaby.com/"},{"@type":"ListItem","position":2,"name":"전체 계산기","item":"https://investingbaby.com/calculators/"},{"@type":"ListItem","position":3,"name":"레버리지 ETF 음의 복리 시뮬레이터","item":"https://investingbaby.com/leverage-decay/"}]}]}</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "레버리지 ETF(TQQQ·SOXL) 음의 복리 계산기",
+      "url": "https://investingbaby.com/leverage-decay/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "description": "일간 등락 변동성이 반복되는 횡보장·하락장에서 1배 지수 대비 2배(QLD)·3배(TQQQ) 레버리지 ETF에 발생하는 음의 복리(Volatility Drag)를 계산합니다."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "레버리지 ETF는 왜 장기 횡보장에서 녹나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "레버리지 ETF는 기간 전체 수익률의 3배가 아니라 '매일 종가 대비 일간 수익률'의 3배를 추종하기 때문에 등락이 반복되면 원금 기준이 계속 낮아집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "지수가 하락한 뒤 다시 올라올 때 왜 회복이 느린가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "-50% 하락한 자산이 원금을 회복하려면 +50%가 아니라 +100% 상승이 필요하기 때문입니다. 3배 레버리지는 하락장에서 낙폭이 훨씬 깊어져 원금 회복에 더 높은 상승률이 요구됩니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "투자데이터허브",
+          "item": "https://investingbaby.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "전체 계산기",
+          "item": "https://investingbaby.com/calculators/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "레버리지 ETF(TQQQ·SOXL) 음의 복리 계산기",
+          "item": "https://investingbaby.com/leverage-decay/"
+        }
+      ]
+    }
+  ]
+}
+</script>
   <style>
 :root { --bg:#070a0f; --panel:#0d121a; --panel2:#111824; --line:rgba(255,255,255,0.08); --line2:rgba(255,255,255,0.14); --text:#f1f5f9; --muted:#94a3b8; --faint:#64748b; --accent:#38bdf8; --ok:#34d399; --warn:#f59e0b; --bad:#fb7185; }
 * { box-sizing:border-box; }
@@ -127,7 +194,7 @@ th { background:#0a0f16; color:var(--muted); font-size:12px; font-weight:700; }
 
   <main>
     <div class="bc"><a href="../">홈</a> › <a href="../calculators/">전체 계산기</a> › 레버리지 음의 복리</div>
-    <h1>레버리지 ETF (TQQQ · SOXL) 음의 복리 시뮬레이터</h1>
+    <h1>레버리지 ETF(TQQQ·SOXL) 음의 복리 계산기</h1>
     <p class="lead">지수가 제자리를 맴도는 횡보장·조정장에서 <strong>1배(QQQ) vs 2배(QLD) vs 3배(TQQQ)</strong>의 계좌가 하루하루 어떻게 벌어지는지 실시간 차트로 확인합니다.</p>
 
     <div class="preset-row" id="presetRow">
