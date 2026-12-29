@@ -93,7 +93,10 @@
       '.ibnx-calcs a:hover{border-color:#38bdf8;color:#38bdf8}' +
       '.ibnx-pos{color:#22c55e!important}.ibnx-neg{color:#f43f5e!important}' +
       /* Light theme high-contrast fixes */
-      'html.light .ibnx-wrap{background:#fff;border-color:#e2e8f0}' +
+      'html.light .ibnx-wrap{background:#fff;border-color:#cbd5e1;color:#0f172a}' +
+        'html.light .ibnx-top h2,html.light .ibnx-tk,html.light .ibnx-pr,html.light .ibnx-nm,html.light .ibnx-row .tk,html.light .ibnx-row .pr,html.light .ibnx-mkv b,html.light .ibnx-tbl td.v,html.light .ibnx-strat-title{color:#0f172a!important}' +
+        'html.light .ibnx-top .sub,html.light .ibnx-meta,html.light .ibnx-row .nm,html.light .ibnx-tbl td.k,html.light .ibnx-mkv span,html.light .ibnx-strat-desc{color:#475569!important}' +
+        'html.light .ibnx-chip,html.light .ibnx-bpill,html.light .ibnx-peer,html.light .ibnx-seg button{color:#334155}' +
       'html.light .ibnx-breadth,html.light .ibnx-side,html.light .ibnx-term{background:#f8fafc;border-color:#cbd5e1}' +
       'html.light .ibnx-hd,html.light .ibnx-search,html.light .ibnx-chip,html.light .ibnx-bpill,html.light .ibnx-peer,html.light .ibnx-seg,html.light .ibnx-slink,html.light .ibnx-mkv,html.light .ibnx-calcs{background:#fff;border-color:#cbd5e1}' +
       'html.light .ibnx-slink.pri{background:#0284c7;border-color:#0284c7;color:#fff}' +
@@ -240,26 +243,28 @@
     return out;
   }
 
-  function calcBB(bars) {
+  function calcBB(bars, win) {
+    var w = win || 20;
+    if (bars.length < w) w = Math.max(4, Math.min(bars.length - 1, Math.floor(bars.length / 2) || 4));
     var up = [], dn = [];
     for (var i = 0; i < bars.length; i++) {
-      if (i < 19) { up.push(null); dn.push(null); continue; }
+      if (i < w - 1) { up.push(null); dn.push(null); continue; }
       var sum = 0;
-      for (var j = i - 19; j <= i; j++) sum += bars[j][4];
-      var m = sum / 20, v = 0;
-      for (var k = i - 19; k <= i; k++) v += Math.pow(bars[k][4] - m, 2);
-      var sd = Math.sqrt(v / 20);
+      for (var j = i - w + 1; j <= i; j++) sum += bars[j][4];
+      var m = sum / w, v = 0;
+      for (var k = i - w + 1; k <= i; k++) v += Math.pow(bars[k][4] - m, 2);
+      var sd = Math.sqrt(v / w);
       up.push(m + 2 * sd);
       dn.push(m - 2 * sd);
     }
-    return { up: up, dn: dn };
+    return { up: up, dn: dn, win: w };
   }
 
   function buildChart(s) {
     var raw = s.bars || [];
     var bars = state.tf === 'W' ? toWeekly(raw) : raw.slice(-Math.min(state.range, raw.length));
     if (bars.length < 4) return '';
-    var bb = (state.bb && state.tf === 'D') ? calcBB(bars) : null;
+    var bb = state.bb ? calcBB(bars, state.tf === 'W' ? Math.min(20, Math.max(5, Math.floor(bars.length * 0.45))) : 20) : null;
     var W = 820, H = 235, Hr = 62, padL = 6, padR = 52, padT = 10, padB = 18;
     var n = bars.length, mn = 1e9, mx = -1e9, maxV = 1;
     bars.forEach(function (b, idx) {

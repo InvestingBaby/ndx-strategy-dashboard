@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>WALL ST. TACTICS v3.0 — Hybrid AAA (Chess IP)</title>
+<title>WALL ST. TACTICS v3.3</title>
 <style>
 :root {
   --bg-outer: #060a11;
@@ -874,6 +874,184 @@ body {
   background: #131d30; border: 1px solid var(--border); border-radius: 7px; padding: 8px 10px;
 }
 .meta-upg-card.bought { border-color: var(--green); background: rgba(52,211,153,0.1); }
+
+/* === QA v3.1 Polish Patch === */
+.icon-btn {
+  min-width: 40px !important;
+  min-height: 40px !important;
+}
+.tut-skip {
+  min-height: 32px !important;
+  padding: 5px 11px !important;
+  font-size: 11px !important;
+}
+#squad-cards > :last-child:nth-child(odd),
+.squad-grid > :last-child:nth-child(odd) {
+  grid-column: 1 / -1 !important;
+}
+
+
+/* ==================== TACTICS v3.2 MOTION & VFX ENGINE ==================== */
+#tc-fx-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 26;
+}
+#tc-turn-banner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.9);
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0;
+  padding: 9px 22px;
+  border-radius: 10px;
+  background: rgba(11, 17, 30, 0.92);
+  border: 2px solid #f5b942;
+  color: #f8fafc;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.65);
+  transition: opacity 0.2s ease, transform 0.26s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+#tc-turn-banner.enemy {
+  border-color: #f43f5e;
+  color: #fecdd3;
+}
+#tc-turn-banner.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+.unit-wrap {
+  will-change: transform;
+}
+.unit-wrap.tc-unit-idle .unit-sprite {
+  animation: tcIdleBreath 2.6s ease-in-out infinite;
+}
+.unit-wrap.enemy.tc-unit-idle .unit-sprite {
+  animation-delay: -1.1s;
+}
+@keyframes tcIdleBreath {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  50% { transform: translateY(-2px) scaleY(1.03); }
+}
+.unit-wrap.acting-now {
+  z-index: 12 !important;
+  filter: drop-shadow(0 0 10px rgba(244, 63, 94, 0.85));
+}
+.unit-wrap.tc-hit-flash .unit-sprite {
+  animation: tcHitFlash 0.24s ease-out !important;
+}
+@keyframes tcHitFlash {
+  0% { filter: brightness(3) contrast(1.1); transform: scale(0.9) translateX(-4px); }
+  40% { filter: brightness(2.1); transform: scale(0.95) translateX(4px); }
+  100% { filter: brightness(1); transform: scale(1) translateX(0); }
+}
+.unit-wrap.tc-lunge {
+  animation: tcUnitLunge 0.26s cubic-bezier(0.2, 0.9, 0.3, 1.1) !important;
+}
+@keyframes tcUnitLunge {
+  0% { transform: translate(0, 0) scale(1); }
+  35% { transform: translate(var(--lx, 0px), var(--ly, 0px)) scale(1.12); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+.tile.move-opt {
+  transition: background-color 0.14s ease, box-shadow 0.14s ease;
+}
+.tile.selected-tile {
+  box-shadow: inset 0 0 0 2px #f5b942 !important;
+}
+@keyframes tcTapRipple {
+  0% { transform: scale(0.3); opacity: 0.7; }
+  100% { transform: scale(1.65); opacity: 0; }
+}
+.tc-tap-ripple {
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  border: 2px solid #f5b942;
+  pointer-events: none;
+  z-index: 18;
+  animation: tcTapRipple 0.32s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #tc-fx-canvas { display: none !important; }
+  .unit-wrap, .unit-sprite, .tc-tap-ripple {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* ==================== TACTICS v3.3 MASTER POLISH PATCH ==================== */
+body {
+  background: radial-gradient(ellipse 90% 80% at 50% 45%, #111827 0%, #060a11 72%, #03050a 100%) !important;
+}
+#app {
+  box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.2), 0 24px 72px rgba(0, 0, 0, 0.72) !important;
+}
+
+/* Calm down noisy cyan move-range grid boxes so active target, hero & enemy telegraphs POP */
+.tile.move-opt {
+  box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.34) !important;
+  background: rgba(56, 189, 248, 0.11) !important;
+}
+.tile.move-opt:hover {
+  background: rgba(56, 189, 248, 0.24) !important;
+  box-shadow: inset 0 0 0 1.5px rgba(125, 211, 252, 0.75) !important;
+}
+.tile.skill-opt {
+  box-shadow: inset 0 0 0 1.5px rgba(245, 185, 66, 0.68) !important;
+  background: rgba(245, 185, 66, 0.14) !important;
+}
+
+/* Make primary action button refined brushed-amber */
+.btn-gold {
+  background: linear-gradient(180deg, #e0ad3b 0%, #b37b16 100%) !important;
+  border-color: rgba(253, 224, 71, 0.45) !important;
+  color: #160e02 !important;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.22) !important;
+}
+
+/* Prevent skill card description ellipsis truncation */
+.skill-btn {
+  min-height: 48px !important;
+  padding: 5px 7px !important;
+}
+.skill-btn .skill-desc, .skill-btn small, .skill-sub {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  line-height: 1.25 !important;
+  font-size: 9.5px !important;
+}
+
+/* Slightly crisper board coordinate labels (A1..H8) */
+.tile .coord, .coord-lbl {
+  color: rgba(203, 213, 225, 0.56) !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.9) !important;
+}
+
+/* Unit grounding shadow for better figure-ground separation */
+.unit-sprite, .tile .unit img {
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.78)) !important;
+}
+
+/* Sleek scroll cue fade for squad/sector selection lists */
+#screen-squad .screen-scroll, #screen-map .screen-scroll,
+#screen-squad .scroll-area, #screen-map .scroll-area {
+  -webkit-mask-image: linear-gradient(to bottom, black 90%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 90%, transparent 100%);
+}
+/* ==================== END TACTICS v3.3 MASTER PATCH ==================== */
+
 </style>
 </head>
 <body>
@@ -883,7 +1061,7 @@ body {
   <section id="screen-title" class="screen active">
     <div class="title-grid-bg"></div>
     <div class="title-top-row">
-      <span class="title-badge">WALL ST. TACTICS // v2.0</span>
+      <span class="title-badge">WALL ST. TACTICS · v3.3</span>
       <div style="display:flex;gap:6px;">
         <button class="icon-btn on" id="btn-title-bgm" title="BGM 토글" onclick="SFX.toggleBgm()">🎵</button>
         <button class="icon-btn on" id="btn-title-sound" title="사운드 음소거" onclick="SFX.toggle()">🔊</button>
@@ -899,14 +1077,14 @@ body {
 
     <nav class="itb-menu" aria-label="메인 메뉴">
       <button class="btn itb-menu-btn primary" id="btn-continue" onclick="Game.continueRun()" style="display:none;">▶ 이어하기 (CONTINUE)</button>
-      <button class="btn itb-menu-btn primary" id="btn-new-game" onclick="Game.openSquadSetup()">＋ 새 타임라인 (NEW GAME)</button>
-      <button class="btn itb-menu-btn" id="btn-achievements" onclick="UI.openModal('achievements')">★ 업적 &amp; 영구 강화 (META)</button>
-      <button class="btn itb-menu-btn" id="btn-settings" onclick="UI.openModal('settings')">⚙ 설정 (SETTINGS)</button>
+      <button class="btn itb-menu-btn primary" id="btn-new-game" onclick="Game.openSquadSetup()">＋ 새 타임라인</button>
+      <button class="btn itb-menu-btn" id="btn-achievements" onclick="UI.openModal('achievements')">★ 업적 · 영구 강화</button>
+      <button class="btn itb-menu-btn" id="btn-settings" onclick="UI.openModal('settings')">⚙ 설정</button>
     </nav>
 
     <div class="title-footer">
       <span id="title-meta-info">영구 포인트: 0 PT · 클리어: 0회</span>
-      <span>9:16 TACTICAL · v2.0</span>
+      <span>TACTICAL · v3.3</span>
     </div>
   </section>
 
@@ -919,7 +1097,7 @@ body {
     </div>
     <div class="scroll-body" id="squad-setup-body"></div>
     <div class="screen-footer">
-      <button class="btn btn-gold" style="flex:1;font-size:14.5px;" id="btn-deploy-squad" onclick="Game.startNewTimeline()">타임라인 출격 (START) →</button>
+      <button class="btn btn-gold" style="flex:1;font-size:14.5px;" id="btn-deploy-squad" onclick="Game.startNewTimeline()">타임라인 출격 →</button>
     </div>
   </section>
 
@@ -1003,7 +1181,7 @@ body {
       <div class="cmd-bar">
         <button class="btn" id="btn-undo-move" onclick="Combat.undoMove()">↶ 이동취소</button>
         <button class="btn" id="btn-reset-turn" onclick="Combat.resetTurn()">⟲ 턴리셋(1)</button>
-        <button class="btn btn-gold" id="btn-end-turn" onclick="Combat.primaryCmd()">턴 종료 (END)</button>
+        <button class="btn btn-gold" id="btn-end-turn" onclick="Combat.primaryCmd()">턴 종료</button>
       </div>
     </div>
   </section>
@@ -1699,7 +1877,7 @@ const Game = {
 
     const fedUnlocked = Run.clearedSectors.length >= 2;
     let html = `<div style="font-size:12px;font-weight:800;color:var(--text-dim);display:flex;justify-content:space-between;">
-      <span>5대 월가 섹터 선택 (${Run.clearedSectors.length}/4 해방)</span>
+      <span>월가 섹터 선택 (일반 해방 ${Run.clearedSectors.length}/4 · 최종전 포함 5곳)</span>
       <span style="color:var(--cyan);">2섹터 해방 시 연준 본부 오픈</span>
     </div>`;
 
@@ -2001,7 +2179,7 @@ const Combat = {
     UI.showScreen('combat');
     this.syncSpeedBtn();
     this.setInspector(
-      isTut ? '튜토리얼 시작! NVDA를 빛나는 C4 칸으로 이동하세요.' : '영웅을 탭해 이동 후 스킬로 적을 밀쳐 팀킬·충돌을 유도하세요.',
+      isTut ? '안내에 따라 빛나는 C4 칸을 탭해 이동하세요.' : '영웅을 탭해 이동 후 스킬로 적을 밀쳐 팀킬·충돌을 유도하세요.',
       isTut ? 'TUTORIAL' : 'READY'
     );
     this.render();
@@ -3078,7 +3256,7 @@ const Combat = {
     } else {
       endBtn.disabled = S.phase !== 'player';
       endBtn.className = 'btn btn-gold';
-      endBtn.textContent = '턴 종료 (END)';
+      endBtn.textContent = '턴 종료';
       inspEl.classList.remove('preview-mode');
     }
 
@@ -3683,6 +3861,374 @@ window.__TC_V3_DIAG__ = {
   pxBosses: Object.keys(ASSETS.px.bosses).length,
   canonicalIp: 'CHESS_V2_261225'
 };
+
+
+/* ==================== TACTICS v3.2 MOTION, FLIP & CANVAS VFX ENGINE ==================== */
+(function(){
+  if (typeof document === 'undefined') return;
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const wrap = document.getElementById('board-wrap');
+  if (!wrap) return;
+
+  let canvas = document.getElementById('tc-fx-canvas');
+  if (!canvas) {
+    canvas = document.createElement('canvas');
+    canvas.id = 'tc-fx-canvas';
+    wrap.appendChild(canvas);
+  }
+  const ctx = canvas.getContext('2d');
+
+  let turnBanner = document.getElementById('tc-turn-banner');
+  if (!turnBanner) {
+    turnBanner = document.createElement('div');
+    turnBanner.id = 'tc-turn-banner';
+    wrap.appendChild(turnBanner);
+  }
+
+  let W = 0, H = 0, DPR = 1;
+  function resize() {
+    const r = wrap.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    DPR = Math.min(2, window.devicePixelRatio || 1);
+    W = r.width;
+    H = r.height;
+    canvas.width = Math.floor(W * DPR);
+    canvas.height = Math.floor(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function tileCenter(r, c) {
+    const grid = document.getElementById('board-grid');
+    if (!grid) return null;
+    const gr = grid.getBoundingClientRect();
+    const wr = wrap.getBoundingClientRect();
+    if (!gr.width || !gr.height) return null;
+    const cellW = gr.width / 8;
+    const cellH = gr.height / 8;
+    return {
+      x: (gr.left - wr.left) + (c + 0.5) * cellW,
+      y: (gr.top - wr.top) + (r + 0.5) * cellH,
+      cellW, cellH
+    };
+  }
+
+  const projs = [];
+  const rings = [];
+  const slashes = [];
+  const parts = [];
+  let rafId = null;
+  let lastT = 0;
+
+  function ensureLoop() {
+    if (reducedMotion || rafId !== null) return;
+    if (!W || !H) resize();
+    lastT = performance.now();
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function spawnRing(r, c, color, scale = 1.0, dur = 0.34, lw = 3) {
+    const p = tileCenter(r, c);
+    if (!p) return;
+    rings.push({ x: p.x, y: p.y, color, r: 6, maxR: p.cellW * 0.72 * scale, t: 0, dur, lw });
+    ensureLoop();
+  }
+
+  function spawnBurst(r, c, color, count = 10, spd = 115) {
+    const p = tileCenter(r, c);
+    if (!p) return;
+    for (let i = 0; i < count; i++) {
+      const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+      const v = spd * (0.45 + Math.random() * 0.7);
+      parts.push({ x: p.x, y: p.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, size: 2 + Math.random() * 2.5, color, t: 0, dur: 0.28 + Math.random() * 0.18 });
+    }
+    ensureLoop();
+  }
+
+  function spawnSlash(r, c, color, angle = -0.6) {
+    const p = tileCenter(r, c);
+    if (!p) return;
+    slashes.push({ x: p.x, y: p.y, color, angle, len: p.cellW * 0.55, t: 0, dur: 0.22, lw: 4 });
+    ensureLoop();
+  }
+
+  function spawnProj(r1, c1, r2, c2, color = '#f5b942', lob = false) {
+    if (reducedMotion) return;
+    const p1 = tileCenter(r1, c1);
+    const p2 = tileCenter(r2, c2);
+    if (!p1 || !p2) return;
+    const cx = (p1.x + p2.x) / 2;
+    const cy = (p1.y + p2.y) / 2 - (lob ? p1.cellW * 1.1 : 8);
+    projs.push({ x1: p1.x, y1: p1.y, cx, cy, x2: p2.x, y2: p2.y, color, t: 0, dur: lob ? 0.34 : 0.22, trail: [] });
+    ensureLoop();
+  }
+
+  function tick(now) {
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastT) / 1000));
+    lastT = now;
+    ctx.clearRect(0, 0, W, H);
+
+    for (let i = projs.length - 1; i >= 0; i--) {
+      const p = projs[i];
+      p.t += dt;
+      const u = Math.min(1, p.t / p.dur);
+      const e = 1 - Math.pow(1 - u, 2);
+      const inv = 1 - e;
+      const x = inv * inv * p.x1 + 2 * inv * e * p.cx + e * e * p.x2;
+      const y = inv * inv * p.y1 + 2 * inv * e * p.cy + e * e * p.y2;
+      p.trail.push({ x, y });
+      if (p.trail.length > 7) p.trail.shift();
+
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      if (p.trail.length > 1) {
+        ctx.beginPath();
+        ctx.moveTo(p.trail[0].x, p.trail[0].y);
+        for (let k = 1; k < p.trail.length; k++) ctx.lineTo(p.trail[k].x, p.trail[k].y);
+        ctx.strokeStyle = p.color;
+        ctx.lineWidth = 4;
+        ctx.lineCap = 'round';
+        ctx.globalAlpha = 0.55;
+        ctx.stroke();
+      }
+      ctx.beginPath();
+      ctx.arc(x, y, 5, 0, Math.PI * 2);
+      ctx.fillStyle = '#fff';
+      ctx.shadowColor = p.color;
+      ctx.shadowBlur = 12;
+      ctx.fill();
+      ctx.restore();
+
+      if (u >= 1) projs.splice(i, 1);
+    }
+
+    for (let i = slashes.length - 1; i >= 0; i--) {
+      const s = slashes[i];
+      s.t += dt;
+      const u = Math.min(1, s.t / s.dur);
+      ctx.save();
+      ctx.translate(s.x, s.y);
+      ctx.rotate(s.angle);
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.globalAlpha = 1 - u;
+      ctx.strokeStyle = s.color;
+      ctx.lineWidth = s.lw * (1 - u * 0.55);
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      const span = s.len * (0.4 + 0.7 * u);
+      ctx.moveTo(-span, 0);
+      ctx.lineTo(span, 0);
+      ctx.stroke();
+      ctx.restore();
+      if (u >= 1) slashes.splice(i, 1);
+    }
+
+    for (let i = rings.length - 1; i >= 0; i--) {
+      const rg = rings[i];
+      rg.t += dt;
+      const u = Math.min(1, rg.t / rg.dur);
+      const rad = rg.r + (rg.maxR - rg.r) * (1 - Math.pow(1 - u, 3));
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(rg.x, rg.y, rad, 0, Math.PI * 2);
+      ctx.strokeStyle = rg.color;
+      ctx.lineWidth = Math.max(1, rg.lw * (1 - u));
+      ctx.globalAlpha = (1 - u) * 0.92;
+      ctx.stroke();
+      ctx.restore();
+      if (u >= 1) rings.splice(i, 1);
+    }
+
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const pt = parts[i];
+      pt.t += dt;
+      pt.x += pt.vx * dt;
+      pt.y += pt.vy * dt;
+      pt.vx *= 0.91;
+      pt.vy *= 0.91;
+      const u = Math.min(1, pt.t / pt.dur);
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.globalAlpha = 1 - u;
+      ctx.fillStyle = pt.color;
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, pt.size * (1 - u * 0.5), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+      if (u >= 1) parts.splice(i, 1);
+    }
+
+    if (projs.length || rings.length || slashes.length || parts.length) {
+      rafId = requestAnimationFrame(tick);
+    } else {
+      rafId = null;
+    }
+  }
+
+  function showTurnBanner(text, isEnemy = false) {
+    if (!turnBanner || reducedMotion) return;
+    turnBanner.textContent = text;
+    turnBanner.classList.toggle('enemy', isEnemy);
+    turnBanner.classList.add('show');
+    setTimeout(() => turnBanner.classList.remove('show'), 780);
+  }
+
+  // Persistent unit position tracking for FLIP smooth movement & push sliding
+  const prevPos = new Map();
+  let lastPhase = null;
+  let lastTurnNum = null;
+
+  function capturePositions(S) {
+    prevPos.clear();
+    if (!S) return;
+    S.heroes.forEach(h => { if (!h.dead) prevPos.set('H:' + h.idx, { r: h.r, c: h.c }); });
+    S.enemies.forEach(e => { if (e.hp > 0) prevPos.set('E:' + e.uid, { r: e.r, c: e.c }); });
+  }
+
+  function animateFlippedUnits(S) {
+    if (!S || reducedMotion) return;
+    const grid = document.getElementById('board-grid');
+    if (!grid) return;
+    const gr = grid.getBoundingClientRect();
+    const cellW = gr.width / 8;
+    const cellH = gr.height / 8;
+
+    const animateAt = (r, c, key) => {
+      const old = prevPos.get(key);
+      if (!old || (old.r === r && old.c === c)) return;
+      const tile = grid.querySelector(`.tile[data-r="${r}"][data-c="${c}"]`);
+      const uWrap = tile ? tile.querySelector('.unit-wrap') : null;
+      if (!uWrap) return;
+      const dx = (old.c - c) * cellW;
+      const dy = (old.r - r) * cellH;
+      uWrap.style.transition = 'none';
+      uWrap.style.transform = `translate(${dx}px, ${dy}px) scale(1.06)`;
+      void uWrap.offsetWidth;
+      uWrap.style.transition = 'transform 0.24s cubic-bezier(0.2, 0.9, 0.3, 1)';
+      uWrap.style.transform = 'translate(0px, 0px) scale(1)';
+      spawnRing(r, c, key.startsWith('H:') ? '#f5b942' : '#f43f5e', 0.65, 0.26, 2);
+    };
+
+    S.heroes.forEach(h => { if (!h.dead) animateAt(h.r, h.c, 'H:' + h.idx); });
+    S.enemies.forEach(e => { if (e.hp > 0) animateAt(e.r, e.c, 'E:' + e.uid); });
+
+    // Apply subtle breathing idle class to all rendered units
+    grid.querySelectorAll('.unit-wrap:not(.acted)').forEach(el => el.classList.add('tc-unit-idle'));
+  }
+
+  // Patch Combat object methods cleanly
+  if (typeof Combat !== 'undefined') {
+    const _v31Render = Combat.render.bind(Combat);
+    Combat.render = function() {
+      const S = this.S;
+      const out = _v31Render.apply(this, arguments);
+      resize();
+      if (S) {
+        if (S.phase !== lastPhase || S.turnNum !== lastTurnNum) {
+          if (S.phase === 'enemy') showTurnBanner('ENEMY PHASE', true);
+          else if (S.phase === 'player' && lastPhase !== null) showTurnBanner(`TURN ${S.turnNum || 1} · PLAYER`, false);
+          lastPhase = S.phase;
+          lastTurnNum = S.turnNum;
+        }
+        animateFlippedUnits(S);
+        capturePositions(S);
+      }
+      return out;
+    };
+
+    const _v31Tap = Combat.onTileTap.bind(Combat);
+    Combat.onTileTap = function(r, c) {
+      if (this.S) capturePositions(this.S);
+      const grid = document.getElementById('board-grid');
+      if (grid && !reducedMotion) {
+        const tile = grid.querySelector(`.tile[data-r="${r}"][data-c="${c}"]`);
+        if (tile) {
+          const rip = document.createElement('div');
+          rip.className = 'tc-tap-ripple';
+          tile.appendChild(rip);
+          setTimeout(() => rip.remove(), 340);
+        }
+      }
+      return _v31Tap.apply(this, arguments);
+    };
+
+    const _v31Exec = Combat.executeSkill.bind(Combat);
+    Combat.executeSkill = function(hero, sk, hit) {
+      if (this.S) capturePositions(this.S);
+      const hr = hero ? hero.r : 0, hc = hero ? hero.c : 0;
+      const tr = hit ? hit.r : hr, tc = hit ? hit.c : hc;
+      const out = _v31Exec.apply(this, arguments);
+
+      if (!reducedMotion && hit) {
+        // Attacker lunge vector
+        const grid = document.getElementById('board-grid');
+        const hTile = grid ? grid.querySelector(`.tile[data-r="${hero.r}"][data-c="${hero.c}"] .unit-wrap`) : null;
+        if (hTile) {
+          const dr = Math.sign(tr - hr), dc = Math.sign(tc - hc);
+          hTile.style.setProperty('--lx', `${dc * 12}px`);
+          hTile.style.setProperty('--ly', `${dr * 12}px`);
+          hTile.classList.add('tc-lunge');
+          setTimeout(() => hTile.classList.remove('tc-lunge'), 280);
+        }
+        if (sk.type === 'shield') {
+          spawnProj(hr, hc, tr, tc, '#38bdf8', false);
+          setTimeout(() => { spawnRing(tr, tc, '#38bdf8', 0.95, 0.36, 3.5); spawnBurst(tr, tc, '#7dd3fc', 7, 90); }, 120);
+        } else if (sk.type === 'pulse') {
+          spawnRing(hr, hc, '#f5b942', 1.55, 0.38, 4);
+          spawnBurst(hr, hc, '#fde047', 12, 140);
+        } else if (sk.aoePush) {
+          spawnProj(hr, hc, tr, tc, '#fb923c', true);
+          setTimeout(() => { spawnRing(tr, tc, '#fb923c', 1.4, 0.38, 4); spawnBurst(tr, tc, '#fde047', 12, 150); }, 180);
+        } else {
+          const dist = Math.abs(tr - hr) + Math.abs(tc - hc);
+          if (dist > 1) spawnProj(hr, hc, tr, tc, '#f5b942', false);
+          setTimeout(() => {
+            spawnSlash(tr, tc, '#fde047', (Math.random() - 0.5) * 0.9);
+            spawnRing(tr, tc, '#f5b942', 0.9, 0.3, 3);
+            spawnBurst(tr, tc, '#fde047', 9, 125);
+          }, dist > 1 ? 140 : 40);
+        }
+      }
+      return out;
+    };
+
+    const _v31Dmg = Combat.applyDamageTile.bind(Combat);
+    Combat.applyDamageTile = function(r, c, dmg, attackerHero, bldgImmune, isFriendlyFire, isSilent) {
+      const out = _v31Dmg.apply(this, arguments);
+      if (!isSilent && !reducedMotion) {
+        const grid = document.getElementById('board-grid');
+        const uWrap = grid ? grid.querySelector(`.tile[data-r="${r}"][data-c="${c}"] .unit-wrap`) : null;
+        if (uWrap) {
+          uWrap.classList.remove('tc-hit-flash');
+          void uWrap.offsetWidth;
+          uWrap.classList.add('tc-hit-flash');
+          setTimeout(() => uWrap.classList.remove('tc-hit-flash'), 260);
+        }
+        spawnBurst(r, c, isFriendlyFire ? '#34d399' : '#f87171', 8, 120);
+      }
+      return out;
+    };
+
+    const _v31EnemyEnd = Combat.endTurn.bind(Combat);
+    Combat.endTurn = async function() {
+      if (this.S) capturePositions(this.S);
+      return await _v31EnemyEnd.apply(this, arguments);
+    };
+
+    const _v31SpawnBurst = Combat.spawnBurst.bind(Combat);
+    Combat.spawnBurst = function(r, c, isRed) {
+      _v31SpawnBurst.apply(this, arguments);
+      if (!reducedMotion) {
+        spawnRing(r, c, isRed ? '#f43f5e' : '#f5b942', 0.95, 0.3, 3);
+        spawnBurst(r, c, isRed ? '#fb7185' : '#fde047', 8, 120);
+      }
+    };
+  }
+
+  window.__TC_V32_MOTION__ = { version: '3.2-motion', canvas: true, flip: true, active: !reducedMotion };
+})();
 
 </script>
 </body>

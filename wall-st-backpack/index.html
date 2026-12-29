@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>월가 백팩 배틀 v3.0 — Hybrid AAA (Chess IP)</title>
+<title>월가 포트폴리오 백팩 v3.3</title>
 <style>
 :root {
   --bg-outer: #080b12;
@@ -1607,6 +1607,317 @@ html, body {
   50% { transform: scaleX(-1) translateY(-4px); }
 }
 
+
+/* === QA v3.1 Polish Patch === */
+.tut-banner {
+  position: fixed !important;
+  top: auto !important;
+  bottom: calc(188px + env(safe-area-inset-bottom, 0px)) !important;
+  padding: 8px 12px !important;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.72) !important;
+  border-color: rgba(251,191,36,0.75) !important;
+}
+.tut-skip-btn {
+  min-height: 32px !important;
+  padding: 5px 11px !important;
+  font-size: 11px !important;
+}
+.reserve-pin {
+  min-width: 34px !important;
+  min-height: 34px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 8px !important;
+}
+@media (max-width: 520px) {
+  .tut-banner {
+    bottom: calc(198px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+
+/* ==================== BACKPACK v3.2 MOTION & VFX ENGINE ==================== */
+#bp-fx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 885;
+}
+#bp-vs-banner {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.85);
+  z-index: 910;
+  pointer-events: none;
+  opacity: 0;
+  background: rgba(11, 17, 30, 0.92);
+  border: 2px solid #f5b942;
+  border-radius: 14px;
+  padding: 12px 26px;
+  text-align: center;
+  box-shadow: 0 12px 36px rgba(0,0,0,0.65);
+  transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+#bp-vs-banner.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+#bp-vs-banner .vs-round {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #f5b942;
+  text-transform: uppercase;
+}
+#bp-vs-banner {
+  max-width: 92vw;
+  word-break: keep-all;
+}
+#bp-vs-banner .vs-names {
+  font-size: 15px;
+  font-weight: 900;
+  color: #f8fafc;
+  margin-top: 3px;
+  line-height: 1.35;
+  word-break: keep-all;
+}
+
+.b-item {
+  transition: transform 0.16s cubic-bezier(0.2, 0.9, 0.3, 1.2), box-shadow 0.16s ease, border-color 0.16s ease;
+  will-change: transform;
+}
+.b-item.bp-trig-atk {
+  transform: scale(1.18) translateY(-7px) !important;
+  box-shadow: 0 0 16px rgba(248, 113, 113, 0.65), 0 8px 18px rgba(0,0,0,0.45) !important;
+  z-index: 5;
+}
+.b-item.bp-trig-crit {
+  transform: scale(1.24) translateY(-9px) !important;
+  box-shadow: 0 0 22px rgba(250, 204, 21, 0.85), 0 10px 22px rgba(0,0,0,0.5) !important;
+  z-index: 6;
+}
+.b-item.bp-trig-blk {
+  transform: scale(1.14) translateY(-5px) !important;
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.7) !important;
+  z-index: 5;
+}
+.b-item.bp-trig-heal {
+  transform: scale(1.14) translateY(-5px) !important;
+  box-shadow: 0 0 16px rgba(74, 222, 128, 0.7) !important;
+  z-index: 5;
+}
+.b-item.bp-cd-ready {
+  box-shadow: 0 0 10px rgba(245, 185, 66, 0.55);
+}
+.b-item.no-stamina {
+  animation: bpStamShake 0.24s ease-in-out !important;
+}
+@keyframes bpStamShake {
+  0%, 100% { transform: translateX(0); filter: grayscale(0.4); }
+  25% { transform: translateX(-5px); filter: grayscale(0.7); }
+  75% { transform: translateX(5px); filter: grayscale(0.7); }
+}
+
+.bp-fighter-lunge-up {
+  animation: bpLungeUp 0.24s cubic-bezier(0.2, 0.9, 0.3, 1.1) !important;
+}
+.bp-fighter-lunge-down {
+  animation: bpLungeDown 0.24s cubic-bezier(0.2, 0.9, 0.3, 1.1) !important;
+}
+@keyframes bpLungeUp {
+  0% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(5px) scale(0.95, 1.04); }
+  65% { transform: translateY(-18px) scale(1.12); }
+  100% { transform: translateY(0) scale(1); }
+}
+@keyframes bpLungeDown {
+  0% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-5px) scale(0.95, 1.04); }
+  65% { transform: translateY(18px) scale(1.12); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+.bp-fighter-hit {
+  animation: bpFighterHit 0.22s ease-out !important;
+}
+@keyframes bpFighterHit {
+  0% { transform: translateX(0) scale(1); filter: brightness(2.6) contrast(1.15); }
+  25% { transform: translateX(-7px) scale(0.92); filter: brightness(2.1) sepia(0.3) hue-rotate(-30deg); }
+  55% { transform: translateX(6px) scale(0.96); filter: brightness(1.4); }
+  100% { transform: translateX(0) scale(1); filter: brightness(1); }
+}
+
+.bp-fighter-shield {
+  animation: bpFighterShield 0.32s ease-out !important;
+}
+@keyframes bpFighterShield {
+  0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.75); }
+  100% { box-shadow: 0 0 0 18px rgba(56, 189, 248, 0); }
+}
+
+.bp-fighter-heal {
+  animation: bpFighterHeal 0.36s ease-out !important;
+}
+@keyframes bpFighterHeal {
+  0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.75); filter: brightness(1.25); }
+  100% { box-shadow: 0 0 0 18px rgba(74, 222, 128, 0); filter: brightness(1); }
+}
+
+.bp-hp-low {
+  box-shadow: inset 0 0 0 2px rgba(244, 63, 94, 0.75) !important;
+}
+
+.bag-item, .bag-placed-item, .placed-item {
+  transition: transform 0.16s cubic-bezier(0.2, 0.9, 0.3, 1.2), filter 0.16s ease;
+}
+@keyframes bpItemDrop {
+  0% { transform: scale(1.22) translateY(-10px); opacity: 0.7; }
+  60% { transform: scale(0.95) translateY(2px); opacity: 1; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+.bp-drop-anim {
+  animation: bpItemDrop 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+.b-item-cd {
+  transition: height 0.08s linear;
+}
+.float-pop {
+  font-weight: 900 !important;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.85), 0 0 12px rgba(0,0,0,0.5) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #bp-fx-canvas { display: none !important; }
+  .b-item, .bp-fighter-lunge-up, .bp-fighter-lunge-down, .bp-fighter-hit,
+  .bp-fighter-shield, .bp-fighter-heal, .bp-drop-anim {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* ==================== BACKPACK v3.3 MASTER POLISH PATCH ==================== */
+body {
+  background: radial-gradient(ellipse 90% 80% at 50% 45%, #121926 0%, #070a10 72%, #04060a 100%) !important;
+}
+#app {
+  box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.22), 0 24px 72px rgba(0, 0, 0, 0.72) !important;
+}
+
+/* Fix Tutorial Banner: sleek 1-line compact guide bar that NEVER covers bag grid or storage */
+.tut-banner {
+  position: fixed !important;
+  top: 6px !important;
+  bottom: auto !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: min(468px, calc(100vw - 16px)) !important;
+  padding: 5px 10px !important;
+  border: 1px solid rgba(212, 175, 55, 0.72) !important;
+  background: rgba(11, 16, 26, 0.94) !important;
+  backdrop-filter: blur(8px) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65) !important;
+  z-index: 420 !important;
+  display: none;
+}
+.tut-banner.show {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+.tut-head {
+  margin-bottom: 0 !important;
+  flex-shrink: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  order: 0;
+}
+.tut-step-pill {
+  background: linear-gradient(180deg, #e5c158 0%, #b88a1e 100%) !important;
+  color: #140d02 !important;
+  font-size: 10px !important;
+  font-weight: 900 !important;
+  padding: 2px 7px !important;
+  border-radius: 4px !important;
+  white-space: nowrap !important;
+}
+.tut-text {
+  font-size: 11px !important;
+  line-height: 1.3 !important;
+  color: #f1f5f9 !important;
+  flex: 1 1 auto !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  order: 1;
+}
+.tut-skip-btn {
+  order: 2;
+  font-size: 10px !important;
+  padding: 2px 6px !important;
+  border: 1px solid rgba(148, 163, 184, 0.35) !important;
+  border-radius: 4px !important;
+  color: #cbd5e1 !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+/* Move skip button cleanly to the right edge */
+.tut-banner.show .tut-head { display: contents !important; }
+.tut-banner.show .tut-step-pill { order: 0 !important; }
+.tut-banner.show .tut-text { order: 1 !important; }
+.tut-banner.show .tut-skip-btn { order: 2 !important; }
+
+/* Visual hierarchy: calm matte chrome, distinct brushed-emerald & matte-amber CTAs */
+.btn-primary {
+  background: linear-gradient(180deg, #1f9d63 0%, #146c43 100%) !important;
+  border: 1px solid rgba(134, 239, 172, 0.48) !important;
+  color: #f0fdf4 !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255,255,255,0.18) !important;
+}
+.btn-primary:hover { filter: brightness(1.08); }
+.btn-gold {
+  background: linear-gradient(180deg, #d8a638 0%, #a16f14 100%) !important;
+  border: 1px solid rgba(253, 224, 71, 0.42) !important;
+  color: #160e02 !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255,255,255,0.22) !important;
+}
+.btn-gold:hover { filter: brightness(1.07); }
+
+/* Quiet locked bag slots so active synergy items pop effortlessly */
+.bag-cell.locked {
+  opacity: 0.48 !important;
+}
+
+/* Crisp readable item captions with dark bottom scrim */
+.item-label, .bag-item .lbl, .shop-card .name {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.96), 0 0 6px rgba(0, 0, 0, 0.85) !important;
+  letter-spacing: -0.02em !important;
+}
+
+/* Combat floating popups: crisp stroke & elevated so they don't cover item labels */
+.dmg-pop, .float-pop, .combat-float, [class*="pop-"] {
+  text-shadow: 0 1px 0 #000, 0 -1px 0 #000, 1px 0 0 #000, -1px 0 0 #000, 0 2px 6px rgba(0,0,0,0.9) !important;
+}
+.bp-combat-card .dmg-pop, .c-item .dmg-pop {
+  transform: translate(-50%, -18px) !important;
+}
+@media (max-width: 520px) {
+  .tut-banner {
+    top: 4px !important;
+    width: calc(100vw - 12px) !important;
+    padding: 4px 8px !important;
+  }
+  .tut-text { font-size: 10.5px !important; }
+}
+/* ==================== END BACKPACK v3.3 MASTER PATCH ==================== */
+
 </style>
 </head>
 <body>
@@ -1622,7 +1933,7 @@ html, body {
     </div>
 
     <div class="title-hero">
-      <span class="title-badge">INVESTING BABY · BACKPACK BATTLES EDITION</span>
+      <span class="title-badge">INVESTING BABY · 포트폴리오 백팩</span>
       <h1 class="title-logo">월가 포트폴리오 백팩</h1>
       <p class="title-sub">종목 배치 · 인접 ★ 시너지 · 신화 합성 · 자동 결산 배틀</p>
 
@@ -1635,7 +1946,7 @@ html, body {
     </div>
 
     <div class="title-actions">
-      <button class="btn btn-primary title-play-btn" id="btn-go-class" type="button">⚔️ 게임 시작 (PLAY)</button>
+      <button class="btn btn-primary title-play-btn" id="btn-go-class" type="button">게임 시작</button>
       <div class="title-sub-btns">
         <button class="btn btn-gold" id="btn-open-codex-title" type="button">📖 도감 · 레시피</button>
         <button class="btn" id="btn-open-meta-title" type="button">⬆️ 영구 메타 성장</button>
@@ -4583,7 +4894,8 @@ if (typeof document !== 'undefined') {
     renderBattleStatic = function(){
       _origRenderBattleStatic.apply(this, arguments);
       try {
-        if (typeof bs !== 'undefined' && bs){
+        const bs = (typeof battleState !== 'undefined' && battleState) ? battleState : null;
+        if (bs){
           const pEl = document.getElementById('bf-player-img');
           const eEl = document.getElementById('bf-enemy-img');
           if (pEl && bs.player && ASSETS_PX[bs.player.avatar]){
@@ -4604,6 +4916,321 @@ if (typeof document !== 'undefined') {
     pxFighters: Object.keys(ASSETS_PX).length,
     canonicalIp: 'CHESS_V2_261225'
   };
+})();
+
+
+/* ==================== BACKPACK v3.2 MOTION & CANVAS VFX ENGINE ==================== */
+(function(){
+  if (typeof document === 'undefined') return;
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Create DPR-aware canvas overlay
+  let canvas = document.getElementById('bp-fx-canvas');
+  if (!canvas) {
+    canvas = document.createElement('canvas');
+    canvas.id = 'bp-fx-canvas';
+    document.body.appendChild(canvas);
+  }
+  const ctx = canvas.getContext('2d');
+
+  // Create Round VS banner
+  let vsBanner = document.getElementById('bp-vs-banner');
+  if (!vsBanner) {
+    vsBanner = document.createElement('div');
+    vsBanner.id = 'bp-vs-banner';
+    vsBanner.innerHTML = '<div class="vs-round"></div><div class="vs-names"></div>';
+    document.body.appendChild(vsBanner);
+  }
+
+  let W = 0, H = 0, DPR = 1;
+  function resize() {
+    DPR = Math.min(2, window.devicePixelRatio || 1);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = Math.floor(W * DPR);
+    canvas.height = Math.floor(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const projectiles = [];
+  const particles = [];
+  const rings = [];
+  const slashes = [];
+  let rafId = null;
+  let lastT = 0;
+
+  function ensureLoop() {
+    if (reducedMotion || rafId !== null) return;
+    lastT = performance.now();
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function centerOf(el) {
+    if (!el) return null;
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return null;
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2, r };
+  }
+
+  function spawnRing(x, y, color, maxR, dur = 0.34, lw = 3) {
+    rings.push({ x, y, color, r: 8, maxR, t: 0, dur, lw });
+    ensureLoop();
+  }
+
+  function spawnBurst(x, y, color, count = 10, speed = 170) {
+    for (let i = 0; i < count; i++) {
+      const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+      const spd = speed * (0.45 + Math.random() * 0.7);
+      particles.push({
+        x, y,
+        vx: Math.cos(a) * spd,
+        vy: Math.sin(a) * spd,
+        size: 2 + Math.random() * 3.2,
+        color,
+        t: 0,
+        dur: 0.28 + Math.random() * 0.22
+      });
+    }
+    ensureLoop();
+  }
+
+  function spawnSlash(x, y, color, angle = -0.5, isCrit = false) {
+    slashes.push({ x, y, color, angle, len: isCrit ? 48 : 34, t: 0, dur: 0.22, lw: isCrit ? 5 : 3.5 });
+    ensureLoop();
+  }
+
+  function spawnProj(fromEl, toEl, kind, isCrit) {
+    if (reducedMotion) return;
+    const p1 = centerOf(fromEl);
+    const p2 = centerOf(toEl);
+    if (!p1 || !p2) return;
+    const dx = p2.x - p1.x;
+    const curve = (kind === 'atk' ? -1 : 1) * Math.min(54, Math.max(18, Math.abs(dx) * 0.22)) * (p1.x < p2.x ? 1 : -1);
+    const cx = (p1.x + p2.x) / 2 + curve;
+    const cy = (p1.y + p2.y) / 2 - (kind === 'atk' ? 12 : 20);
+    const color = kind === 'blk' ? '#38bdf8' : kind === 'heal' ? '#4ade80' : (isCrit ? '#fde047' : '#f87171');
+    projectiles.push({
+      x1: p1.x, y1: p1.y, cx, cy, x2: p2.x, y2: p2.y,
+      t: 0, dur: isCrit ? 0.21 : 0.25,
+      color, kind, isCrit,
+      trail: []
+    });
+    ensureLoop();
+  }
+
+  function tick(now) {
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastT) / 1000));
+    lastT = now;
+    ctx.clearRect(0, 0, W, H);
+
+    // Projectiles
+    for (let i = projectiles.length - 1; i >= 0; i--) {
+      const p = projectiles[i];
+      p.t += dt;
+      const u = Math.min(1, p.t / p.dur);
+      const e = 1 - Math.pow(1 - u, 2); // ease-out quad
+      const inv = 1 - e;
+      const x = inv * inv * p.x1 + 2 * inv * e * p.cx + e * e * p.x2;
+      const y = inv * inv * p.y1 + 2 * inv * e * p.cy + e * e * p.y2;
+      p.trail.push({ x, y });
+      if (p.trail.length > 7) p.trail.shift();
+
+      // Trail
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      if (p.trail.length > 1) {
+        ctx.beginPath();
+        ctx.moveTo(p.trail[0].x, p.trail[0].y);
+        for (let k = 1; k < p.trail.length; k++) ctx.lineTo(p.trail[k].x, p.trail[k].y);
+        ctx.strokeStyle = p.color;
+        ctx.lineWidth = p.isCrit ? 6 : 4;
+        ctx.lineCap = 'round';
+        ctx.globalAlpha = 0.45 * (1 - u * 0.4);
+        ctx.stroke();
+      }
+      // Head orb
+      ctx.beginPath();
+      ctx.arc(x, y, p.isCrit ? 7.5 : 5.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#fff';
+      ctx.shadowColor = p.color;
+      ctx.shadowBlur = p.isCrit ? 16 : 10;
+      ctx.globalAlpha = 0.96;
+      ctx.fill();
+      ctx.restore();
+
+      if (u >= 1) {
+        // Impact FX
+        if (p.kind === 'atk') {
+          spawnSlash(p.x2, p.y2, p.color, (Math.random() - 0.5) * 1.1, p.isCrit);
+          spawnRing(p.x2, p.y2, p.color, p.isCrit ? 48 : 32, p.isCrit ? 0.36 : 0.28, p.isCrit ? 4 : 2.5);
+          spawnBurst(p.x2, p.y2, p.color, p.isCrit ? 14 : 8, p.isCrit ? 220 : 150);
+        } else if (p.kind === 'blk') {
+          spawnRing(p.x2, p.y2, '#38bdf8', 38, 0.34, 3.5);
+          spawnBurst(p.x2, p.y2, '#7dd3fc', 6, 95);
+        } else if (p.kind === 'heal') {
+          spawnRing(p.x2, p.y2, '#4ade80', 36, 0.38, 3);
+          spawnBurst(p.x2, p.y2, '#86efac', 7, 105);
+        }
+        projectiles.splice(i, 1);
+      }
+    }
+
+    // Slashes
+    for (let i = slashes.length - 1; i >= 0; i--) {
+      const s = slashes[i];
+      s.t += dt;
+      const u = Math.min(1, s.t / s.dur);
+      ctx.save();
+      ctx.translate(s.x, s.y);
+      ctx.rotate(s.angle);
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.globalAlpha = 1 - u;
+      ctx.strokeStyle = s.color;
+      ctx.lineWidth = s.lw * (1 - u * 0.6);
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      const span = s.len * (0.4 + 0.8 * u);
+      ctx.moveTo(-span, 0);
+      ctx.lineTo(span, 0);
+      ctx.stroke();
+      ctx.restore();
+      if (u >= 1) slashes.splice(i, 1);
+    }
+
+    // Rings
+    for (let i = rings.length - 1; i >= 0; i--) {
+      const r = rings[i];
+      r.t += dt;
+      const u = Math.min(1, r.t / r.dur);
+      const rad = r.r + (r.maxR - r.r) * (1 - Math.pow(1 - u, 3));
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(r.x, r.y, rad, 0, Math.PI * 2);
+      ctx.strokeStyle = r.color;
+      ctx.lineWidth = Math.max(1, r.lw * (1 - u));
+      ctx.globalAlpha = (1 - u) * 0.9;
+      ctx.stroke();
+      ctx.restore();
+      if (u >= 1) rings.splice(i, 1);
+    }
+
+    // Particles
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const pt = particles[i];
+      pt.t += dt;
+      pt.x += pt.vx * dt;
+      pt.y += pt.vy * dt;
+      pt.vx *= 0.92;
+      pt.vy *= 0.92;
+      const u = Math.min(1, pt.t / pt.dur);
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.globalAlpha = 1 - u;
+      ctx.fillStyle = pt.color;
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, pt.size * (1 - u * 0.5), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+      if (u >= 1) particles.splice(i, 1);
+    }
+
+    if (projectiles.length || particles.length || rings.length || slashes.length) {
+      rafId = requestAnimationFrame(tick);
+    } else {
+      rafId = null;
+    }
+  }
+
+  function pulseClass(el, cls, ms = 260) {
+    if (!el || reducedMotion) return;
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+    setTimeout(() => el.classList.remove(cls), ms);
+  }
+
+  // Hook battle events
+  if (typeof handleBattleEvent === 'function') {
+    const _v31Handle = handleBattleEvent;
+    handleBattleEvent = function(ev) {
+      _v31Handle.apply(this, arguments);
+      if (!ev || ev.type !== 'trigger') return;
+      const itemEl = document.getElementById('bitem-' + ev.uid);
+      const isPlayer = ev.side === 'player';
+      const selfAvatar = document.getElementById(isPlayer ? 'bf-player-img' : 'bf-enemy-img');
+      const foeAvatar = document.getElementById(isPlayer ? 'bf-enemy-img' : 'bf-player-img');
+
+      if (ev.dmgDone) {
+        pulseClass(itemEl, ev.isCrit ? 'bp-trig-crit' : 'bp-trig-atk', ev.isCrit ? 300 : 230);
+        pulseClass(selfAvatar, isPlayer ? 'bp-fighter-lunge-up' : 'bp-fighter-lunge-down', 240);
+        setTimeout(() => {
+          pulseClass(foeAvatar, 'bp-fighter-hit', 230);
+        }, 140);
+        spawnProj(itemEl || selfAvatar, foeAvatar, 'atk', !!ev.isCrit);
+      } else if (ev.blkDone) {
+        pulseClass(itemEl, 'bp-trig-blk', 220);
+        spawnProj(itemEl || selfAvatar, selfAvatar, 'blk', false);
+        setTimeout(() => pulseClass(selfAvatar, 'bp-fighter-shield', 320), 160);
+      } else if (ev.healDone) {
+        pulseClass(itemEl, 'bp-trig-heal', 220);
+        spawnProj(itemEl || selfAvatar, selfAvatar, 'heal', false);
+        setTimeout(() => pulseClass(selfAvatar, 'bp-fighter-heal', 360), 160);
+      }
+    };
+  }
+
+  // Hook startBattleScreen for crisp VS intro banner
+  if (typeof startBattleScreen === 'function') {
+    const _v31Start = startBattleScreen;
+    startBattleScreen = function() {
+      const res = _v31Start.apply(this, arguments);
+      if (battleState && vsBanner && !reducedMotion) {
+        const rd = (typeof RUN !== 'undefined' && RUN.round) ? RUN.round : 1;
+        vsBanner.querySelector('.vs-round').textContent = `ROUND ${rd} · BATTLE`;
+        vsBanner.querySelector('.vs-names').textContent = `${battleState.player.name}  VS  ${battleState.enemy.name}`;
+        vsBanner.classList.add('show');
+        setTimeout(() => vsBanner.classList.remove('show'), 950);
+      }
+      return res;
+    };
+  }
+
+  // Hook renderBattleTick for cooldown-ready pulse & low-HP border
+  if (typeof renderBattleTick === 'function') {
+    const _v31Tick = renderBattleTick;
+    renderBattleTick = function() {
+      _v31Tick.apply(this, arguments);
+      if (!battleState) return;
+      [...battleState.player.items, ...battleState.enemy.items].forEach(it => {
+        const el = document.getElementById('bitem-' + it.uid);
+        if (el) el.classList.toggle('bp-cd-ready', (it.timer / it.cd) >= 0.85);
+      });
+      const pPanel = document.getElementById('player-bag-panel');
+      const ePanel = document.getElementById('enemy-bag-panel');
+      if (pPanel) pPanel.classList.toggle('bp-hp-low', battleState.player.hp / battleState.player.maxHp < 0.30);
+      if (ePanel) ePanel.classList.toggle('bp-hp-low', battleState.enemy.hp / battleState.enemy.maxHp < 0.30);
+    };
+  }
+
+  // Hook buyShopSlot for spring drop-in feedback
+  if (typeof buyShopSlot === 'function') {
+    const _v31Buy = buyShopSlot;
+    buyShopSlot = function(idx) {
+      const res = _v31Buy.apply(this, arguments);
+      if (res && !reducedMotion) {
+        setTimeout(() => {
+          const bagEls = document.querySelectorAll('.bag-item, .placed-item, .bag-placed-item');
+          const last = bagEls[bagEls.length - 1];
+          if (last) pulseClass(last, 'bp-drop-anim', 300);
+        }, 30);
+      }
+      return res;
+    };
+  }
+
+  window.__BP_V32_MOTION__ = { version: '3.2-motion', canvas: true, active: !reducedMotion };
 })();
 
 </script>

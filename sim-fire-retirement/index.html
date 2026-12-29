@@ -574,6 +574,7 @@
       }
 
       function recalc() {
+        if (window.__ibFireBadgeSyncs) window.__ibFireBadgeSyncs.forEach(fn => fn());
         const v = {};
         ids.forEach(k => { v[k] = parseFloat(document.getElementById(k + 'Num').value) || 0; });
         const res = simulate(v);
@@ -698,19 +699,24 @@
         btnMinus.addEventListener('click', () => nudge(-1));
         btnPlus.addEventListener('click', () => nudge(1));
 
-        // Add Korean unit readout pill if unit label contains 만원
+        // Add Korean unit readout pill if unit label contains 만원 (V1.24: preset/reset/change 전수 동기화)
         const unitSpan = num.nextElementSibling;
         if (unitSpan && unitSpan.textContent && unitSpan.textContent.includes('만원')) {
           const badge = document.createElement('span');
           badge.className = 'ml-1.5 text-[11px] font-bold text-blue-600 dark:text-blue-400 tabular-nums';
+          badge.dataset.ibManBadge = id;
           const syncBadge = () => { badge.textContent = '(' + fmtManBadge(num.value) + ')'; };
           syncBadge();
+          (window.__ibFireBadgeSyncs = window.__ibFireBadgeSyncs || []).push(syncBadge);
           rng.addEventListener('input', syncBadge);
+          rng.addEventListener('change', syncBadge);
           num.addEventListener('input', syncBadge);
+          num.addEventListener('change', syncBadge);
           unitSpan.parentNode.appendChild(badge);
         }
       });
 
+      if (window.__ibFireBadgeSyncs) window.__ibFireBadgeSyncs.forEach(fn => fn());
       // Add "전체 펼치기" button next to input tabs so users can see all sliders at once
       const tabBar = document.querySelector('.in-tab')?.parentElement;
       if (tabBar && !document.getElementById('ibExpandAllTabs')) {

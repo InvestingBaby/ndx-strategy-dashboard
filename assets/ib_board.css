@@ -212,3 +212,31 @@ html.light .ibm-g .ibm-c[data-ind="rsi"]{--hc:#3a6b2c}
 @media(max-width:1199px){.ibm{width:100%;margin-left:0;transform:none}}
 @media(max-width:1024px){.ibm-g{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.ibm-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+
+
+/* V1.25: 라이트모드 가독성 보강 — 투자정보 2.3 변동성과 옵션(#sentCards)·신용(#levCards)·섹션 카드 흰 배경/고대비 강제 */
+html.light #tab-macro #sentCards > .card,
+html.light #tab-macro #levCards > .card,
+html.light #tab-macro .sec .card,
+html.light #tab-macro .sec .data-box,
+html.light #tab-macro .sec .learn,
+html.light #tab-macro .sec .answer {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #0f172a !important;
+}
+html.light #tab-macro #sentCards .lbl,
+html.light #tab-macro #levCards .lbl,
+html.light #tab-macro #sentCards .kv span,
+html.light #tab-macro #levCards .kv span,
+html.light #tab-macro .sec .q {
+  color: #475569 !important;
+}
+html.light #tab-macro #sentCards .big,
+html.light #tab-macro #levCards .big,
+html.light #tab-macro #sentCards .kv b,
+html.light #tab-macro #levCards .kv b,
+html.light #tab-macro .sec h3.sub,
+html.light #tab-macro .sec h2 {
+  color: #0f172a !important;
+}

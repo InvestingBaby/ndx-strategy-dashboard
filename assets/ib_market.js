@@ -329,3 +329,42 @@
     }).catch(function () {});
   })();
 })();
+
+
+/* V1.25: 공포탐욕지수 ECharts 우측 y축(75/25)과 markLine '극단적 탐욕/공포' 라벨 겹침·잘림 방지 */
+(function () {
+  function fixFgChart() {
+    if (!window.echarts) return false;
+    var el = document.getElementById('fgChart');
+    if (!el) return false;
+    var inst = window.echarts.getInstanceByDom(el);
+    if (!inst) return false;
+    var opt = inst.getOption();
+    if (!opt || !opt.series || !opt.series[0] || !opt.series[0].markLine) return false;
+    var ml = opt.series[0].markLine;
+    if (ml.label && ml.label.position === 'insideEndTop') return true;
+    var isLight = document.documentElement.classList.contains('light');
+    inst.setOption({
+      grid: { left: 38, right: 20, top: 20, bottom: 28 },
+      series: [{
+        markLine: {
+          label: {
+            position: 'insideEndTop',
+            distance: [4, 2],
+            fontSize: 11,
+            fontWeight: 700,
+            color: isLight ? '#475569' : '#94a3b8',
+            formatter: function (p) { return p.value === 25 ? '25 극단적 공포' : '75 극단적 탐욕'; }
+          }
+        }
+      }]
+    });
+    return true;
+  }
+  var tries = 0;
+  var timer = setInterval(function () {
+    tries++;
+    if (fixFgChart() || tries > 30) clearInterval(timer);
+  }, 400);
+  document.addEventListener('click', function () { setTimeout(fixFgChart, 220); });
+})();

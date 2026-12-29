@@ -37,7 +37,7 @@
     return {
       temp: '200일선 + RSI(10) 과열감속 · 이탈 시 중기채 방어',
       gear3: '180/50일선 3단 변속 + RSI(3) 반등 + 중기채 방패',
-      simple2: '180일선 + RSI(3)<10 초간단 2단 (나스닥·단기채)',
+      simple2: '180일선 + RSI(3)<10 초간단 2단 (' + (idx === 'spx' ? 'S&P 500' : '나스닥') + '·단기채)',
       trend180: '180일선 추세 + 하락장 WR85 과매도 단기반등',
       temp_b: '50일선·1년수익·회사채·RSI 4신호 점수별 비중 조절',
       fg25: '공포 25↓ 주식 100% · 탐욕 75↑·이탈 시 축소',
@@ -143,8 +143,8 @@
       var e = 5 * q, at = o.marks.map(function (m) { var x = X(m[0]), y = Y(o.y[m[0]]); put.push(m[1] < .1 ? [x - e, y - 3.4 * e, x + e, y - e] : [x - e, y + e, x + e, y + 3.4 * e]); return [x, y, m[1] < .1]; });
       var lastUpX = -999, lastDnX = -999, minGap = 46 * q;
       at.forEach(function (m) {
-        var x = m[0], y = m[1], dn = m[2], c = dn ? 'var(--sl)' : 'var(--by)';
-        post += '<path d="M' + (x - e) + ' ' + (dn ? y - 3.4 * e : y + 3.4 * e) + 'h' + 2 * e + 'l' + -e + ' ' + (dn ? 1.7 : -1.7) * e + 'z" fill="' + c + '" stroke="var(--cd)" stroke-width="1"/>';
+        var x = m[0], y = m[1], dn = m[2], c = dn ? 'var(--sl-mk,var(--sl))' : 'var(--by-mk,var(--by))';
+        post += '<path d="M' + (x - e) + ' ' + (dn ? y - 3.4 * e : y + 3.4 * e) + 'h' + 2 * e + 'l' + -e + ' ' + (dn ? 1.7 : -1.7) * e + 'z" fill="' + c + '" fill-opacity=".80" stroke="var(--cd)" stroke-width="1"/>';
         if (!o.tag) return;
         if (dn ? (x - lastDnX < minGap) : (x - lastUpX < minGap)) return;
         var w = (dn ? 17 : 14) * q, h = 12 * q;
@@ -179,7 +179,7 @@
     var z = n - 1; while (z && (o.y[z] === null || o.y[z] === undefined)) z--;
     g += '<circle cx="' + X(z).toFixed(1) + '" cy="' + Y(o.y[z]).toFixed(1) + '" r="' + (o.axis ? 4.5 : 3.4) + '" fill="' + (o.w ? col(o.w[z]) : lineStroke) + '" stroke="var(--cd)" stroke-width="1.5"/>';
     g += post;
-    if (o.badge) { var blen = 0; for (var bi = 0; bi < o.badge.length; bi++) blen += o.badge.charCodeAt(bi) > 127 ? 11 : 6.8; var bw = Math.max(36, blen + 14), bh = 20, by = o.badgeBR ? (H - pb - bh / 2 - 3) : Math.max(pt + bh / 2 + 1, Math.min(H - pb - bh / 2 - 1, Y(o.y[z]))); if (o.badgeBR) { var bx = Math.max(pl + 4, W - pr - bw - 2); g += '<rect x="' + bx.toFixed(1) + '" y="' + (by - bh / 2).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh + '" rx="5" fill="var(--s4)" fill-opacity=".94" stroke="var(--cd)" stroke-width="1.2"/><text x="' + (bx + bw / 2).toFixed(1) + '" y="' + (by + 4.2).toFixed(1) + '" text-anchor="middle" fill="var(--cd)" font-size="11" font-weight="800">' + o.badge + '</text>'; } else if (o.badgeIn) { var bx = Math.max(pl + 4, Math.min(W - pr - bw - 8, X(z) - bw - 8)); g += '<rect x="' + bx.toFixed(1) + '" y="' + (by - bh / 2).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh + '" rx="4" fill="var(--s4)" fill-opacity=".92" stroke="var(--cd)" stroke-width="1.2"/><text x="' + (bx + bw / 2).toFixed(1) + '" y="' + (by + 4.2).toFixed(1) + '" text-anchor="middle" fill="var(--cd)" font-size="11.5" font-weight="800">' + o.badge + '</text>'; } else { g += '<rect x="' + (W - pr + 5) + '" y="' + (by - 10).toFixed(1) + '" width="' + (pr - 5) + '" height="20" rx="4" fill="var(--s4)"/><text x="' + (W - pr / 2 + 2.5) + '" y="' + (by + 4.5).toFixed(1) + '" text-anchor="middle" fill="var(--cd)" font-size="12" font-weight="800">' + o.badge + '</text>'; } }
+    if (o.badge) { var blen = 0; for (var bi = 0; bi < o.badge.length; bi++) blen += o.badge.charCodeAt(bi) > 127 ? 11 : 6.8; var bw = Math.max(36, blen + 14), bh = 20, by = o.badgeBR ? (H - pb - bh / 2 - 3) : Math.max(pt + bh / 2 + 1, Math.min(H - pb - bh / 2 - 1, Y(o.y[z]))); if (o.badgeBR) { var bx = Math.max(pl + 4, W - pr - bw - 2); g += '<rect x="' + bx.toFixed(1) + '" y="' + (by - bh / 2).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh + '" rx="5" fill="var(--bdg,var(--s4))" fill-opacity=".94" stroke="var(--cd)" stroke-width="1.2"/><text x="' + (bx + bw / 2).toFixed(1) + '" y="' + (by + 4.2).toFixed(1) + '" text-anchor="middle" fill="var(--cd)" font-size="11" font-weight="800">' + o.badge + '</text>'; } else if (o.badgeIn) { var bx = Math.max(pl + 4, Math.min(W - pr - bw - 8, X(z) - bw - 8)); g += '<rect x="' + bx.toFixed(1) + '" y="' + (by - bh / 2).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh + '" rx="4" fill="var(--bdg,var(--s4))" fill-opacity=".92" stroke="var(--cd)" stroke-width="1.2"/><text x="' + (bx + bw / 2).toFixed(1) + '" y="' + (by + 4.2).toFixed(1) + '" text-anchor="middle" fill="var(--cd)" font-size="11.5" font-weight="800">' + o.badge + '</text>'; } else { g += '<rect x="' + (W - pr + 5) + '" y="' + (by - 10).toFixed(1) + '" width="' + (pr - 5) + '" height="20" rx="4" fill="var(--bdg,var(--s4))"/><text x="' + (W - pr / 2 + 2.5) + '" y="' + (by + 4.5).toFixed(1) + '" text-anchor="middle" fill="var(--cd)" font-size="12" font-weight="800">' + o.badge + '</text>'; } }
     if (o.axis) g += '<path class="cx" d="" stroke="var(--mu)"/>';
     el.innerHTML = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true">' + g + '</svg>';
     return { at: function (px) { return Math.max(0, Math.min(n - 1, Math.round((px - pl) / (W - pl - pr) * (n - 1)))); }, line: function (i) { var cx = el.querySelector('.cx'); if (cx) cx.setAttribute('d', i === null ? '' : 'M' + X(i).toFixed(1) + ' ' + pt + 'V' + (H - pb)); } };
@@ -372,7 +372,7 @@
       }).join('') + '</div>' +
       '<div class="ibd-bh-bar" id="ibBhBar"></div>' +
       '<section class="ibd-bh-box" id="ibBhBox" aria-label="바이앤홀드 비교 차트"></section>' +
-      '<div class="ibd-k"><span>오늘 실행 ETF 예시: QQQ·IEF·SGOV (장기 백테스트는 ^NDX→QQQ 및 미국채 지수·펀드 접합 기준) · 상세 비교·시뮬레이션은 각 전략 클릭</span><span>다른 전략 ' + MORE.filter(function (id) { return !!S[id]; }).map(function (id) { return '<a href="/strategy/' + URL_[id] + '/">' + S[id].name + '</a>'; }).join(' · ') + '</span></div>';
+      '<div class="ibd-k"><span>오늘 실행 ETF 예시: ' + (ETF[idx] || 'QQQ') + '·IEF·SGOV (장기 백테스트는 ' + (idx === 'spx' ? '^GSPC→SPY' : '^NDX→QQQ') + ' 및 미국채 지수·펀드 접합 기준) · 상세 비교·시뮬레이션은 각 전략 클릭</span><span>다른 전략 ' + MORE.filter(function (id) { return !!S[id]; }).map(function (id) { return '<a href="/strategy/' + URL_[id] + '/">' + S[id].name + '</a>'; }).join(' · ') + '</span></div>';
     paint();
     simLoad();
     renderBhSection();

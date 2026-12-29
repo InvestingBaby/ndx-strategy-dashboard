@@ -264,7 +264,6 @@ html.light .ibd-alloc .al-box,html.light .ibd-alloc .fl-list li{background:#f8fa
   .ibd-alloc .al-card{padding:12px 13px}
   .ibd-alloc .al-box b{font-size:21px}
   .ibd-alloc .fl-list li{grid-template-columns:52px 72px 1fr;gap:6px;padding:7px 8px;font-size:11.5px}
-  .ibd-alloc .fl-list .bd{display:none}
 }
 @media(max-width:390px){
   .ibd-bh-bar .bh-r{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
@@ -299,8 +298,9 @@ html.light .ibd-alloc .al-box,html.light .ibd-alloc .fl-list li{background:#f8fa
 .ibd-sig-strip .sg-next b{color:var(--bl);font-weight:800}
 .ibd-alloc .al-feel{margin:7px 0 0;padding-top:7px;border-top:1px dashed var(--ln);font-size:11.5px;color:var(--mu);line-height:1.45;word-break:keep-all}
 .ibd-alloc .al-feel b{color:var(--tx);font-weight:800}
-.ibd-alloc .fl-list li{grid-template-columns:54px 74px 76px 1fr}
-.ibd-alloc .fl-list .rs{font-size:11px;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ibd-alloc .fl-list li{grid-template-columns:58px 80px minmax(116px,auto) minmax(0,1fr);gap:8px 10px}
+.ibd-alloc .fl-list .tr{white-space:nowrap;min-width:0}
+.ibd-alloc .fl-list .rs{font-size:11px;color:var(--mu);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:normal;line-height:1.35}
 
 html.light .ibd-cons{background:#fef9e7;border-color:#e5c66c}
 html.light .ibd-sig-strip{background:#f8fafc;border-color:#e2e8f0}
@@ -379,3 +379,94 @@ html.light .ibd-bh-box .bh-tip-r .vl b.up{color:#d0281e}
 html.light .ibd-bh-box .bh-tip-r .vl b.dn{color:#1f5fd0}
 html.light .ibd-bh-box .bh-tip-r .vl em{color:#64748b}
 @media(max-width:480px){.ibd-bh-box .bh-tip{min-width:168px;padding:7px 9px;font-size:11px}}
+
+/* === V1.15 시뮬레이터 UX · 색 변주 · 최종 결론 카드 === */
+.ibd-sim .in-step{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
+.ibd-sim .in-step button{appearance:none;border:1px solid var(--ln);background:var(--cd);color:var(--mu);border-radius:7px;padding:3px 8px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:border-color .15s,color .15s}
+.ibd-sim .in-step button:hover{border-color:var(--ac);color:var(--tx)}
+.ibd-sim .sim-hint{font-size:11px;color:var(--mu);font-weight:500;margin-left:4px;white-space:nowrap}
+.ibd-sim .sim-verdict{grid-column:1/-1;margin:8px 0 2px;padding:10px 13px;border-radius:11px;font-size:13px;line-height:1.45;font-weight:600;border:1px solid var(--ln);background:var(--p2);color:var(--tx);word-break:keep-all}
+.ibd-sim .sim-verdict b{font-weight:800}
+.ibd-sim .sim-verdict.win{border-color:color-mix(in srgb,var(--gn) 50%,var(--ln));background:color-mix(in srgb,var(--gn) 12%,var(--cd))}
+.ibd-sim .sim-verdict.win .sv-tag{background:color-mix(in srgb,var(--gn) 20%,transparent);color:var(--gn)}
+.ibd-sim .sim-verdict.shield{border-color:color-mix(in srgb,var(--ac) 52%,var(--ln));background:color-mix(in srgb,var(--ac) 11%,var(--cd))}
+.ibd-sim .sim-verdict.shield .sv-tag{background:color-mix(in srgb,var(--ac) 20%,transparent);color:var(--bl)}
+.ibd-sim .sim-verdict.agg{border-color:color-mix(in srgb,var(--pos) 48%,var(--ln));background:color-mix(in srgb,var(--pos) 10%,var(--cd))}
+.ibd-sim .sim-verdict.agg .sv-tag{background:color-mix(in srgb,var(--pos) 18%,transparent);color:var(--pos)}
+.ibd-sim .sim-verdict.lag{border-color:color-mix(in srgb,var(--sl) 45%,var(--ln));background:color-mix(in srgb,var(--sl) 10%,var(--cd))}
+.ibd-sim .sim-verdict.lag .sv-tag{background:color-mix(in srgb,var(--sl) 18%,transparent);color:var(--sl)}
+.ibd-sim .sv-tag{display:inline-flex;align-items:center;padding:2px 7px;border-radius:6px;font-size:11px;font-weight:800;margin-right:7px;vertical-align:1px}
+.ibd-sim .lg i.bh{height:0!important;border-top:2px dashed var(--sl);background:none!important}
+.ibd-sim .lg i.pr{height:0!important;border-top:2px dotted var(--mu);background:none!important}
+html.light .ibd-sim .sim-verdict.win{background:#ecfdf5;border-color:#6ee7b7}
+html.light .ibd-sim .sim-verdict.shield{background:#fef9e7;border-color:#e5c66c}
+html.light .ibd-sim .sim-verdict.agg{background:#fef2f2;border-color:#fca5a5}
+html.light .ibd-sim .sim-verdict.lag{background:#eff6ff;border-color:#93c5fd}
+
+
+/* === V1.20: 시각 톤 정돈 (컨셉색 CAGR · 저채도 바이셀 · 기본카드 무채색+연초록선 · 기준선 무채색) === */
+/* 1. 바이·셀 화살표 채도 하향 */
+.ibd{--by-mk:#c47a76;--sl-mk:#7091b8}
+html.light .ibd{--by-mk:#b56b67;--sl-mk:#5a7ba1}
+
+/* 2. 상위 핵심 전략 4카드 CAGR 수치를 각 카드 컨셉색(--c)으로 적용 */
+.ibd .k[data-c] .bg b:not(.r5):not(.n){color:var(--c)}
+
+/* 3. 기본 비교 카드 4종 — 전체 무채색, 차트 선만 연한 초록 */
+.ibd .k.basic{--c:#94a3b8;--s4:#86efac;--s3:#74d99a;--s2:#63c488;--s0:#52ad76;--bdg:#94a3b8;border-color:var(--ln);background:color-mix(in srgb,var(--cd) 92%,transparent)}
+.ibd .k.basic:hover{border-color:rgba(148,163,184,.48);box-shadow:0 0 0 1px rgba(148,163,184,.18)}
+#tab-temp .ibh .ibd .k.basic h2,.ibd .k.basic h2{color:#cbd5e1!important;opacity:.96}
+.ibd .k.basic h2 .ic{background:rgba(148,163,184,.12);color:#94a3b8}
+.ibd .k.basic .ar{color:var(--mu)}
+.ibd .k.basic .b4 i:not(.bd){background:#94a3b8}
+.ibd .k.basic .b4 i.bd{background:#475569}
+.ibd .k.basic .bg b:not(.r5):not(.n){color:var(--tx);opacity:.92}
+.ibd .k.basic :is(.v,.ibd-ch,.lg){--s4:#86efac;--s3:#74d99a;--s2:#63c488;--s0:#52ad76;--ma:#64748b;--bdg:#94a3b8}
+html.light .ibd .k.basic{--c:#475569;--s4:#34b869;--s3:#45c478;--s2:#5dd08b;--s0:#7adba1;--bdg:#64748b;border-color:var(--ln);background:var(--cd)}
+html.light #tab-temp .ibh .ibd .k.basic h2,html.light .ibd .k.basic h2{color:#334155!important}
+html.light .ibd .k.basic h2 .ic{background:rgba(100,116,139,.10);color:#64748b}
+html.light .ibd .k.basic .b4 i:not(.bd){background:#64748b}
+html.light .ibd .k.basic .b4 i.bd{background:#cbd5e1}
+html.light .ibd .k.basic :is(.v,.ibd-ch,.lg){--s4:#34b869;--s3:#45c478;--s2:#5dd08b;--s0:#7adba1;--ma:#94a3b8;--bdg:#64748b}
+
+/* 4. 하단 기준선(바이앤홀드) 바 — 전체 무채색 */
+.ibd-bh-bar .bh-stat.on{border-color:#94a3b8;background:rgba(148,163,184,.14);color:#f8fafc}
+.ibd-bh-bar .bh-stat.on em{color:#e2e8f0}
+.ibd-bh-bar .bh-stat i{color:var(--mu,#94a3b8)}
+html.light .ibd-bh-bar .bh-stat.on{background:#e2e8f0;border-color:#64748b;color:#0f172a}
+html.light .ibd-bh-bar .bh-stat.on em{color:#334155}
+html.light .ibd-bh-bar .bh-stat i{color:#64748b}
+
+
+/* V1.24: 상단 KST 갱신 배지 무채색(회색) 통일 — ib_dash.css 단독 보강 */
+html.dark header.hdr .ib-fresh-pill, header.hdr .ib-fresh-pill {
+  background: rgba(148, 163, 184, 0.10) !important;
+  color: #94a3b8 !important;
+  border: 1px solid rgba(148, 163, 184, 0.24) !important;
+}
+html.dark header.hdr .ib-fresh-pill .dot, header.hdr .ib-fresh-pill .dot {
+  background: #94a3b8 !important;
+  box-shadow: none !important;
+}
+html.light header.hdr .ib-fresh-pill {
+  background: rgba(100, 116, 139, 0.08) !important;
+  color: #475569 !important;
+  border: 1px solid rgba(100, 116, 139, 0.24) !important;
+}
+html.light header.hdr .ib-fresh-pill .dot {
+  background: #64748b !important;
+  box-shadow: none !important;
+}
+
+
+/* V1.25: 라이트모드 기준선(바이앤홀드) 바 및 비교 차트 라벨 고대비 보강 */
+html.light .ibd-bh-bar .bh-l { color: #0f172a !important; font-weight: 700; }
+html.light .ibd-bh-bar .bh-l span:last-child { color: #475569 !important; }
+html.light .ibd-bh-bar .bh-stat { background: #f8fafc !important; color: #0f172a !important; border-color: #94a3b8 !important; }
+html.light .ibd-bh-bar .bh-stat em { color: #334155 !important; }
+html.light .ibd-bh-bar .bh-stat b { color: #0f172a !important; }
+html.light .ibd-bh-bar .bh-stat i { color: #475569 !important; }
+html.light .ibd-bh-bar .bh-stat.on { background: #e2e8f0 !important; border-color: #475569 !important; color: #0f172a !important; }
+html.light .ibd-bh-box .bh-hd h3 { color: #0f172a !important; }
+html.light .ibd-bh-box .bh-hd p { color: #475569 !important; }
+html.light .ibd-bh-box svg text { fill: #334155 !important; }

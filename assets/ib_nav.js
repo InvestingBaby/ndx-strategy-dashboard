@@ -229,16 +229,35 @@
 
   // 검색
   var Q = $('q'), hit = -1;
-  function list(cb) { if (window.__ibSearch) return cb(); var x = document.createElement('script'); x.src = '/assets/ib_search.js?v=20261226g'; x.onload = cb; document.head.appendChild(x); }
+  var _sLoading = false, _sQ = [];
+  function list(cb) {
+    if (window.__ibSearch) return cb();
+    _sQ.push(cb);
+    if (_sLoading) return;
+    _sLoading = true;
+    var x = document.createElement('script');
+    x.src = '/assets/ib_search.js?v=20261226g';
+    x.onload = function () { _sLoading = false; var q = _sQ.splice(0); q.forEach(function (fn) { fn(); }); };
+    x.onerror = function () { _sLoading = false; _sQ.length = 0; };
+    document.head.appendChild(x);
+  }
   function look() {
     list(function () {
-      var w = Q.value.trim().toLowerCase().split(/\s+/).filter(Boolean), A = window.__ibSearch;
+      var w = Q.value.trim().toLowerCase().split(/\s+/).filter(Boolean), A = window.__ibSearch || [];
       var r = w.length ? A.map(function (x) { var n = x[0].toLowerCase(), z = n + ' ' + (x[1] + ' ' + x[2]).toLowerCase(), sc = 0; for (var i = 0; i < w.length; i++) { if (z.indexOf(w[i]) < 0) return null; sc += n.indexOf(w[i]) === 0 ? 3 : n.indexOf(w[i]) > 0 ? 2 : 0; } return [sc, x]; }).filter(Boolean).sort(function (a, b) { return b[0] - a[0]; }).slice(0, 8).map(function (x) { return x[1]; }) : A.slice(0, 6);
-      hit = -1; $('se').classList.add('open');
+      hit = -1; $('se').classList.add('show', 'open');
       $('sr').innerHTML = r.length ? r.map(function (x) { return link(x[3], x[4], '<span>' + x[0] + '</span><small>' + x[1] + '</small>'); }).join('') : '<div>찾는 말이 없어요. 짧은 낱말로 찾아보세요.</div>';
     });
   }
-  Q.addEventListener('focus', look); Q.addEventListener('input', look);
+  var _sT = null;
+  function lookDebounced() {
+    $('se').classList.add('show', 'open');
+    clearTimeout(_sT);
+    _sT = setTimeout(look, 120);
+  }
+  Q.addEventListener('focus', look);
+  Q.addEventListener('input', lookDebounced);
+  Q.addEventListener('compositionend', look);
   Q.addEventListener('keydown', function (e) {
     e.stopPropagation(); var a = $('sr').querySelectorAll('a');
     if (e.key === 'Escape') { shut(); Q.blur(); }

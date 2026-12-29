@@ -33,7 +33,9 @@
       '.ibhm-tip b{font-size:13px;font-weight:900;margin-right:4px}' +
       '.ibhm-tip .r{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums}' +
       '.ibhm-tip .pos{color:#4ade80;font-weight:800}.ibhm-tip .neg{color:#f87171;font-weight:800}' +
-      'html.light .ibhm-wrap{background:#fff;border-color:#e2e8f0}' +
+      'html.light .ibhm-wrap{background:#fff;border-color:#cbd5e1;color:#0f172a}' +
+        'html.light .ibhm-title h2{color:#0f172a!important}' +
+        'html.light .ibhm-title span,html.light .ibhm-ft{color:#475569!important}' +
       'html.light .ibhm-seg{background:#f1f5f9;border-color:#cbd5e1}' +
       'html.light .ibhm-seg button{color:#475569}' +
       'html.light .ibhm-seg button.on{background:#059669;color:#fff}' +
