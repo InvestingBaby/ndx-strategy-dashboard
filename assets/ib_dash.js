@@ -1125,7 +1125,7 @@
     el.ontouchend = hideTip;
   }
 
-  function get(u) { return fetch(u, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
+  function get(u) { return fetch(u, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
   function good(j, k) { if (!j || !j.strategies || j.strategies.length < 8) return null; var h = {}; j.strategies.forEach(function (s) { h[s.id] = 1; }); if (!h.gear3 || !h.simple2 || !h.trend180 || !h.temp) return null; return j; }
   function load() {
     var k = idx, p = J[k] ? Promise.resolve(J[k]) : (window.__ibD && window.__ibD[k] || get('/data/strategies_' + k + '.json')).then(function (j) { return good(j, k) || get('/assets/ib_strategies_' + k + '.json?v=20261228c'); });

@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:html="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://investingbaby.com/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://investingbaby.com/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://investingbaby.com/en/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://investingbaby.com/" />
+    <html:link rel="alternate" hreflang="ko" href="https://investingbaby.com/" />
+    <html:link rel="alternate" hreflang="en" href="https://investingbaby.com/en/" />
+    <html:link rel="alternate" hreflang="x-default" href="https://investingbaby.com/" />
     <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
   </url>
@@ -280,11 +279,6 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://investingbaby.com/nasdaq-game/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
     <loc>https://investingbaby.com/ant-survival/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
@@ -411,9 +405,9 @@
   </url>
   <url>
     <loc>https://investingbaby.com/en/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://investingbaby.com/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://investingbaby.com/en/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://investingbaby.com/" />
+    <html:link rel="alternate" hreflang="ko" href="https://investingbaby.com/" />
+    <html:link rel="alternate" hreflang="en" href="https://investingbaby.com/en/" />
+    <html:link rel="alternate" hreflang="x-default" href="https://investingbaby.com/" />
     <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
   </url>
@@ -518,26 +512,6 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://investingbaby.com/card-deduction-ratio/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://investingbaby.com/housing-cost-calc/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://investingbaby.com/refinance-breakeven/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://investingbaby.com/emergency-fund-cma/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
     <loc>https://investingbaby.com/signal-record/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
@@ -618,12 +592,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://investingbaby.com/strategy/swing-max/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://investingbaby.com/strategy/swing-simple/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
@@ -683,40 +651,4 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
-  <url>
-    <loc>https://investingbaby.com/guide/kr-cpi-real-return/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://investingbaby.com/guide/sec-13f-howto/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://investingbaby.com/guide/isa-2026/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://investingbaby.com/guide/us-tax-2026/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://investingbaby.com/guide/nasdaq-200ma-strategy/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://investingbaby.com/guide/dividend-portfolio/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-</urlset>
+  </urlset>

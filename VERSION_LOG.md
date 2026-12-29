@@ -1,5 +1,14 @@
 # InvestingBaby 사이트 버전 이력 (VERSION_LOG)
 
+## V1.26 (2026-12-30)
+- **나스닥 2배 스윙전략 TOP 4 전면 교체 (과최적화 배제 · 3일 확인 실데이터)**:
+  - `2종목 스위치` (`/strategy/swing-simple/`): QLD·SGOV 2종목, 200일선 단일 규칙(3일 확인), 연 2.5회 매매
+  - `3단 기어` (`/strategy/swing-balance/`): QLD·QQQ·SGOV 단일 대칭 변동성 25%(3일 확인), 30·20·10·5년 전 구간 QLD 압도
+  - `하락 방패` (`/strategy/swing-safe/`): 주식 50% 상한 + SGOV 방패, 10년 MDD -17.1% / 30년 -24.4%
+  - `풀파워 스윙` (`/strategy/swing-max/`): 변동성 25·35% 히스테리시스(3일 확인), 10년 연 36.2% / 연 3.6회 매매 (`swing-max/index.html` 복구 포함)
+- **재방문(Retention)·CRO UI 고도화**: 오늘의 실시간 신호 배지, 전환 임박도 게이지(200일선·변동성·확인 일수), 1클릭 성향 필터, 1,000만 원 체감 비교, 상세 페이지 미니 시뮬레이터·3초 조건표·약점 공개 반영.
+- **백업**: `03 GITHUB/_BACKUPS/V1.26_pre_swing4_261230/`
+
 ## V1.01 (2026-12-28)
 - **기준선**: `V1.00_261228_baseline` (`03 GITHUB/_BACKUPS/V1.00_261228_baseline/`)
 - **폴더 구조 개편**: `03 GITHUB` 최상위를 4개 폴더(`LIVE`, `_BACKUPS`, `SITE_SNAPSHOTS`, `_system`)로 간소화하고, 구버전 백업·ZIP을 `_BACKUPS/_legacy_pre_V1/`로 무손실 이관.

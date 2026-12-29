@@ -17,7 +17,7 @@
   <meta property="og:description" content="수도권·규제지역은 스트레스 금리 3.0%p가 더해집니다. 연봉 7,000만 원, 금리 4.2%, 30년 변동형이면 한도는 약 3억 4,400만 원입니다. 지방은 0.75%p로 계산합니다." />
   <meta property="og:url" content="https://investingbaby.com/stress-dsr-calc/" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <script src="../monetize_config.js"></script>
+  <script src="../monetize_config.js?v=20261230v126"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -191,6 +191,35 @@ html, body { max-width: 100%; overflow-x: clip; }
   "inLanguage": "ko-KR"
 }
 </script>
+<style id="ib-stage1-style">
+.ib-g-ftr{max-width:960px;margin:32px auto 0;padding:24px 16px 36px;border-top:1px solid #1e293b;color:#94a3b8;font-size:12.5px;line-height:1.65;}
+.ib-g-ftr-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;}
+.ib-g-ftr-brand{font-size:13.5px;font-weight:800;color:#f1f5f9;letter-spacing:-.2px;}
+.ib-g-ftr-brand span{font-weight:500;color:#94a3b8;margin-left:4px;font-size:12.5px;}
+.ib-g-ftr-links{display:flex;flex-wrap:wrap;gap:8px 18px;}
+.ib-g-ftr-links a{color:#cbd5e1;text-decoration:none;font-weight:600;}
+.ib-g-ftr-links a:hover{color:#38bdf8;text-decoration:underline;}
+.ib-g-ftr-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;font-size:11.5px;color:#64748b;}
+.ib-g-ftr-meta a{color:#94a3b8;text-decoration:none;}
+.ib-g-ftr-meta a:hover{color:#38bdf8;text-decoration:underline;}
+.ib-guide-sec{max-width:960px;margin:28px auto 0;padding:24px 22px;background:#0d121a;border:1px solid #1e293b;border-radius:14px;color:#cbd5e1;font-size:14.2px;line-height:1.75;}
+.ib-guide-sec h2{font-size:19px;color:#f8fafc;margin:0 0 12px;font-weight:800;letter-spacing:-.3px;}
+.ib-guide-sec h3{font-size:15.5px;color:#f1f5f9;margin:20px 0 8px;font-weight:700;}
+.ib-guide-sec p{margin:0 0 10px;color:#cbd5e1;}
+.ib-guide-sec ul{margin:6px 0 12px;padding-left:20px;}
+.ib-guide-sec li{margin-bottom:5px;color:#cbd5e1;}
+.ib-guide-formula{background:#111824;border:1px solid #2b3a50;border-left:3px solid #38bdf8;border-radius:10px;padding:12px 14px;margin:10px 0 14px;font-size:13.5px;color:#e2e8f0;}
+.ib-guide-tbl{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:13px;}
+.ib-guide-tbl th,.ib-guide-tbl td{padding:8px 10px;border-bottom:1px solid #1e293b;text-align:left;}
+.ib-guide-tbl th{color:#94a3b8;font-weight:700;background:#111824;}
+.ib-guide-faq details{border:1px solid #1e293b;border-radius:10px;padding:10px 14px;margin-bottom:8px;background:#111824;}
+.ib-guide-faq summary{cursor:pointer;font-weight:700;color:#f1f5f9;font-size:14px;}
+.ib-guide-faq details p{margin:8px 0 0;font-size:13.5px;color:#cbd5e1;}
+.ib-guide-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+.ib-guide-links a{display:inline-block;padding:6px 12px;border-radius:999px;border:1px solid #2b3a50;background:#131b26;color:#38bdf8;text-decoration:none;font-size:12.5px;font-weight:700;}
+.ib-guide-links a:hover{border-color:#38bdf8;background:#162030;}
+@media(max-width:600px){.ib-g-ftr-top{flex-direction:column;align-items:flex-start;}.ib-guide-sec{margin:20px 12px 0;padding:18px 15px;}}
+</style>
 </head>
 <body>
 <script src="/assets/ib_nav.js?v=20261226g" data-ib-nav></script>
@@ -316,7 +345,7 @@ html, body { max-width: 100%; overflow-x: clip; }
             if (r <= 0) return Math.round(mPay * n);
             return Math.round(mPay * (1 - Math.pow(1 + r, -n)) / r);
           }
-          const inc = Math.max(0, val('inc')), rate = Math.max(0, val('rate')), metro = val('region') !== 2, yrs = Math.max(1, metro ? Math.min(30, val('yrs')) : val('yrs'));
+          const inc = Math.max(0, val('inc')), rate = Math.max(0, val('rate')), metro = val('region') !== 2, yrs = Math.max(0, metro ? Math.min(30, val('yrs')) : val('yrs'));
           const ex = Math.max(0, val('exist')), st = val('stype') || 100, stRatio = metro ? st / 100 : (st >= 100 ? 1 : st >= 80 ? 0.6 : 0.3);
           const availY = Math.max(0, inc * 0.40 - ex);
           const baseLim = maxLoan(availY, rate, yrs);
@@ -347,5 +376,61 @@ html, body { max-width: 100%; overflow-x: clip; }
     runCalc();
   </script>
 <script src="/assets/ib_calc_link.js?v=20261226" defer></script>
+
+<section class="ib-guide-sec" id="ib-static-guide">
+  <h2>스트레스 DSR 3단계 대출 한도 계산 가이드 (2026 기준)</h2>
+  <p>주택담보대출이나 신용대출을 계획할 때는 단순히 LTV(담보인정비율)만 확인해서는 실제 대출 가능액을 알 수 없습니다. 은행은 향후 금리 상승 위험을 미리 반영해 <strong>가산금리(스트레스 금리)</strong>를 얹어 상환능력을 심사하기 때문에, 실제 대출 실행 금리보다 높은 금리로 연간 원리금을 계산한 <strong>스트레스 DSR 3단계 한도</strong>를 반드시 사전 점검해야 합니다.</p>
+
+  <h3>1. 핵심 계산 공식 및 2026년 심사 전제</h3>
+  <div class="ib-guide-formula">
+    <strong>DSR(%)</strong> = (모든 가계대출의 연간 원리금 상환액) ÷ 연소득 × 100%<br/>
+    <strong>심사 금리</strong> = 실제 대출금리 + (스트레스 기본 금리 × 단계별 적용비율)<br/>
+    <strong>규제 한도</strong> = 1금융권(시중은행) 원칙적 40% 이내 (기존 신용·자동차할부·카드론 포함)
+  </div>
+  <p>3단계 스트레스 DSR은 수도권·비수도권 지역 구분과 변동형·혼합형·주기형 금리 상품 유형에 따라 가산금리 반영 비율이 달라집니다. 일반적으로 금리 변동 위험이 큰 변동형일수록 가산금리가 높게 적용되어 대출 한도가 가장 많이 줄어들며, 주기형(5년 고정 후 변동 등)을 선택할수록 가산 폭이 완화되어 한도 방어에 유리합니다.</p>
+
+  <h3>2. 실전 한도 비교 사례 2건 (만기 30년, 원리금균등 가정)</h3>
+  <table class="ib-guide-tbl">
+    <thead><tr><th>조건</th><th>연소득</th><th>기존 대출</th><th>적용 금리 체감</th><th>한도 영향</th></tr></thead>
+    <tbody>
+      <tr><td>사례 A (무부채 1인 직장인)</td><td>6,000만 원</td><td>없음</td><td>연 4.0% → 스트레스 가산 시 5%대 심사</td><td>가산금리 1.5%p 반영 시 수천만 원 축소</td></tr>
+      <tr><td>사례 B (신용대출 보유)</td><td>8,000만 원</td><td>신용 5,000만 원 (5년 상환 환산)</td><td>기존 신용대출 원리금이 DSR 약 15% 선점</td><td>주담대 가용 DSR 25% 수준으로 급감</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3. 자주 묻는 질문 (FAQ)</h3>
+  <div class="ib-guide-faq">
+    <details><summary>기존 마이너스통장은 쓰지 않고 한도만 열려 있어도 DSR에 잡히나요?</summary><p>네. 금융권 심사에서는 실제 사용 잔액이 아니라 약정된 총 한도를 기준으로(통상 5년 만기 분할상환 환산) 원리금을 합산하는 경우가 많습니다. 주담대 실행 전 사용하지 않는 마이너스통장을 정리하면 한도 확보에 도움이 됩니다.</p></details>
+    <details><summary>부부 합산 소득으로 신청하면 스트레스 DSR 한도는 얼마나 늘어나나요?</summary><p>DSR 분모인 연소득이 합산되는 만큼 원칙적으로 한도가 커지지만, 배우자가 보유한 신용대출·학자금·자동차 할부 원리금도 함께 합산됩니다. 배우자 부채 규모를 같이 입력해 순증 효과를 먼저 확인하세요.</p></details>
+    <details><summary>실제 매달 내는 이자도 스트레스 금리로 청구되나요?</summary><p>아닙니다. 스트레스 금리는 ‘얼마까지 빌려줄지’ 심사할 때만 쓰는 보수적 가정치이며, 실제 매달 납부하는 원리금은 은행과 약정한 실제 대출 금리로 계산됩니다.</p></details>
+  </div>
+
+  <h3>4. 함께 보면 좋은 계산기</h3>
+  <div class="ib-guide-links">
+    <a href="/guide/stress-dsr-stage3-loan-limit-2026/" style="border-color:#38bdf8;background:rgba(56,189,248,.14);">스트레스 DSR 3단계 주담대 한도 변화와 금리유형 전략 (리서치 가이드) →</a>
+    <a href="/mortgage-compare/">주담대 상환방식 비교</a>
+    <a href="/jeonse-vs-wolse/">전세 vs 월세 기회비용</a>
+    <a href="/refinance-breakeven/">대환대출 손익분기 계산기</a>
+    <a href="/housing-cost-calc/">내집마련 취득세·부대비용</a>
+  </div>
+</section>
+
+<footer class="ib-g-ftr" aria-label="사이트 정보 및 정책">
+  <div class="ib-g-ftr-top">
+    <div class="ib-g-ftr-brand">투자데이터허브<span>by Investing Baby</span></div>
+    <nav class="ib-g-ftr-links" aria-label="신뢰 및 정책 링크">
+      <a href="/guide/">리서치 가이드</a>
+      <a href="/about/">소개</a>
+      <a href="/contact/">문의</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/terms/">이용약관</a>
+      <a href="/calculators/">전체 계산기</a>
+    </nav>
+  </div>
+  <div class="ib-g-ftr-meta">
+    <span>© 2026 투자데이터허브 by Investing Baby. 모든 지표·시뮬레이션은 정보 제공 및 교육 목적이며 특정 종목의 매수·매도를 권유하지 않습니다.</span>
+    <span>공식 채널: <a href="https://blog.naver.com/investingbaby" target="_blank" rel="noopener">네이버 블로그</a> · <a href="https://www.youtube.com/@Invest_ing_Baby" target="_blank" rel="noopener">YouTube @Invest_ing_Baby</a></span>
+  </div>
+</footer>
 </body>
 </html>

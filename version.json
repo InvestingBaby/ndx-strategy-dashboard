@@ -1,6 +1,6 @@
 {
-  "version": "1.25",
+  "version": "1.26",
   "baseline": "1.00",
-  "updated_at": "2026-12-29",
-  "summary": "V1.23(애드센스 1·2단계 + UI 색상 정돈 5종) 기반에 !사이트 V1.25 심층 QA 결함 5건 패치(라이트모드 가독성·공포탐욕 y축 겹침·주봉 BB·S&P500 문구 동기화·검색창 즉시 드롭다운) 7종 자산 캐시버스터(?v=20261229v125) 일괄 병합"
+  "updated_at": "2026-12-30",
+  "summary": "구글 애드센스 재심사 대비 정책·신뢰·색인 정합성 보강: contact/index.html 공식 이메일 반영(작업 중 문구 제거), monetize_config.js 전역 푸터 신뢰 4종(소개·개인정보·이용약관·문의) 완비, calculators/index.html 정적 신뢰 푸터 추가, sitemap.xml 얇은 리다이렉트·Drive 누락 12건 제거(139→127 URL 정합화)"
 }

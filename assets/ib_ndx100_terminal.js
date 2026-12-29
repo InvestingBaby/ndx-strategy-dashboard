@@ -674,7 +674,7 @@
 
   host.innerHTML = '<div class="ibnx-wrap" style="text-align:center;color:var(--mu);font-size:13px">나스닥 100 개별주 데이터를 불러오는 중...</div>';
 
-  fetch('/assets/ib_ndx100_data.json?v=20261228v119', { cache: 'no-cache' })
+  fetch('/assets/ib_ndx100_data.json?v=20261228v119', { cache: 'no-store' })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (j) {
       if (!j || !Array.isArray(j.items) || !j.items.length) {

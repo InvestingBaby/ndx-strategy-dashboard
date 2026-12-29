@@ -278,7 +278,7 @@ window.ibTrack = function(eventName, params) {
     var cfg = window.IB_MONETIZE || {};
     if (!cfg.resultSlot || !cfg.resultSlot.enabled) return;
     var p = (window.location.pathname || "/").toLowerCase();
-    if (p === "/" || p === "/index.html" || p.indexOf("/links") !== -1 || p.indexOf("/privacy") !== -1 || p.indexOf("/about") !== -1 || p.indexOf("/calculators") !== -1) return;
+    if (p === "/" || p === "/index.html" || p.indexOf("/links") !== -1 || p.indexOf("/privacy") !== -1 || p.indexOf("/about") !== -1 || p.indexOf("/contact") !== -1 || p.indexOf("/terms") !== -1 || p.indexOf("/calculators") !== -1) return;
     window.__ibResultSlotBooted = true;
 
     function buildCardHtml(card, accent, accentBg, slotType, isSponsored) {
@@ -402,7 +402,7 @@ window.ibTrack = function(eventName, params) {
     var cb = window.IB_MONETIZE && window.IB_MONETIZE.coupangBanner;
     if (!cb || !cb.enabled || !cb.id || !cb.trackingCode) return;
     var p = (window.location.pathname || "").toLowerCase();
-    if (p.indexOf("/links") !== -1 || p.indexOf("/privacy") !== -1 || p.indexOf("/about") !== -1) return;
+    if (p.indexOf("/links") !== -1 || p.indexOf("/privacy") !== -1 || p.indexOf("/about") !== -1 || p.indexOf("/contact") !== -1 || p.indexOf("/terms") !== -1) return;
     window.__ibCoupangBannerBooted = true;
 
     function findInsertAnchor() {
@@ -504,6 +504,10 @@ window.ibTrack = function(eventName, params) {
           '<a href="/about/" style="color:#cbd5e1;text-decoration:none;">소개</a>' +
           '<span style="color:#334155;">·</span>' +
           '<a href="/privacy.html" style="color:#94a3b8;text-decoration:none;">개인정보처리방침</a>' +
+          '<span style="color:#334155;">·</span>' +
+          '<a href="/terms/" style="color:#94a3b8;text-decoration:none;">이용약관·면책고지</a>' +
+          '<span style="color:#334155;">·</span>' +
+          '<a href="/contact/" style="color:#cbd5e1;text-decoration:none;">문의 안내</a>' +
           '<span style="color:#334155;">·</span>' +
           '<a href="mailto:' + (cfg.contactEmail || "hayoun3332@gmail.com") + '?subject=%5B%EC%9E%AC%ED%85%8C%ED%81%AC%EB%B2%A0%EC%9D%B4%EB%B9%84%5D%20%EA%B4%91%EA%B3%A0%C2%B7%EC%A0%9C%ED%9C%B4%20%EB%AC%B8%EC%9D%98" style="color:#38bdf8;text-decoration:none;">광고·제휴 문의</a>' +
         '</div>';
@@ -640,7 +644,7 @@ window.ibTrack = function(eventName, params) {
     if (window.__ibDisplayStackBooted) return;
     var cfg = window.IB_MONETIZE || {};
     var p = (window.location.pathname || "").toLowerCase();
-    if (p.indexOf("/links") !== -1 || p.indexOf("/privacy") !== -1 || p.indexOf("/about") !== -1) return;
+    if (p.indexOf("/links") !== -1 || p.indexOf("/privacy") !== -1 || p.indexOf("/about") !== -1 || p.indexOf("/contact") !== -1 || p.indexOf("/terms") !== -1) return;
 
     var ads = cfg.adsense || {};
     var useAds = Boolean(ads.enabled && ads.client && String(ads.client).indexOf("XXXX") === -1);
@@ -775,7 +779,7 @@ window.ibTrack = function(eventName, params) {
     var KEY = "ib_recent_tools_v1";
     var path = (window.location.pathname || "/").replace(/index\.html$/i, "");
     if (!path.endsWith("/")) path += "/";
-    var isTool = (path !== "/" && path !== "/about/" && path !== "/links/" && path !== "/privacy.html/" && path !== "/calculators/");
+    var isTool = (path !== "/" && path !== "/about/" && path !== "/contact/" && path !== "/terms/" && path !== "/links/" && path !== "/privacy.html/" && path !== "/calculators/");
 
     function loadList() {
       try {

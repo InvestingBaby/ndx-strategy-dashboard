@@ -80,7 +80,7 @@
   });
   var am = $('vAmt'); am.value = S.amt.toLocaleString('ko-KR');
   am.addEventListener('input', function () { var v = Number(am.value.replace(/[^\d]/g, '')); if (v > 0 && v < 1e7) { S.amt = v; if (M) draw(); } });
-  function get(u) { return fetch(u, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
+  function get(u) { return fetch(u, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
   Promise.all([get('/data/market_data.json'), get('/assets/ib_scorecard.json?v=1'), get('/assets/ib_val.json')]).then(function (x) {
     if (!x[0] || !x[1] || !x[1].cape) { $('ibhStale').classList.add('on'); $('ibhStale').textContent = '지금 값을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.'; return; }
     M = x[0]; C = x[1]; F = x[2]; draw(); ev('indicator_view', { view: 'val' });

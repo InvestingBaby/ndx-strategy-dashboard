@@ -221,7 +221,7 @@
   });
 
   // 최신 JSON 비동기 갱신 시도
-  fetch('/assets/ib_heatmap_data.json?v=20261228v117', { cache: 'no-cache' })
+  fetch('/assets/ib_heatmap_data.json?v=20261228v117', { cache: 'no-store' })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (j) {
       if (j && Array.isArray(j.items) && j.items.length >= 10) {

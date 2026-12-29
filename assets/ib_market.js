@@ -295,7 +295,7 @@
   }
   window.addEventListener('ib-index', function (e) { S.idx = e.detail === 'spx' ? 'spx' : 'ndx'; if (done.t) tech(); });
   var rz, rw = 0; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { if (done.t && T.clientWidth && T.clientWidth !== rw) { rw = T.clientWidth; tech(); } }, 160); });
-  fetch('/data/market_data.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) { M = j; start(); }).catch(function () { B.innerHTML = '<div class="ibm-h"><h2>현재 시장 현황</h2><span class="ol">자료를 불러오지 못했어요. 새로고침해 주세요.</span></div>'; });
+  fetch('/data/market_data.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) { M = j; start(); }).catch(function () { B.innerHTML = '<div class="ibm-h"><h2>현재 시장 현황</h2><span class="ol">자료를 불러오지 못했어요. 새로고침해 주세요.</span></div>'; });
 
   // ── 메인 맨밑: 미니 블로그·쇼츠 최신글 피드 (절제된 텍스트 리스트) ──
   (function loadLatestFeed() {
@@ -309,7 +309,7 @@
       if (isFinite(t)) { var dt = new Date(t); return String(dt.getMonth() + 1).padStart(2, '0') + '.' + String(dt.getDate()).padStart(2, '0'); }
       return '';
     }
-    fetch('/data/content_feed.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    fetch('/data/content_feed.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
       if (!d) return;
       var blogs = (d.blogs || []).slice(0, 3), shorts = (d.shorts || []).slice(0, 3);
       if (!blogs.length && !shorts.length) return;
@@ -358,7 +358,7 @@
           }
         }
       }]
-    });
+    }, true);
     return true;
   }
   var tries = 0;
