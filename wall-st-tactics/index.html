@@ -1052,7 +1052,47 @@ body {
 }
 /* ==================== END TACTICS v3.3 MASTER PATCH ==================== */
 
+
+/* === 261230 Playtest QA P1 Touch Target Fixes === */
+@media (max-width: 768px) {
+  #btn-attack-order {
+    min-width: 44px !important; min-height: 44px !important;
+  }
+  .tut-skip {
+    min-height: 44px !important;
+    padding: 0 12px !important;
+    display: inline-flex !important; align-items: center; justify-content: center;
+  }
+}
+
+
+/* === 261230 Deep QA Fixes (Mobile 44px Touch Targets) === */
+@media (max-width: 768px) {
+  #btn-combat-speed, #btn-combat-sound, #btn-attack-order,
+  #btn-undo-move, #btn-reset-turn, #btn-end-turn,
+  .combat-hdr button, .combat-top button, .combat-actions button, .icon-btn {
+    min-width: 44px !important;
+    min-height: 44px !important;
+  }
+}
+
+
+@media (max-width: 400px) {
+  .combat-hdr, .combat-top, #combat-header, .topbar {
+    gap: 2px !important;
+    padding-left: 3px !important;
+    padding-right: 3px !important;
+  }
+  .combat-hdr .turn-badge, .combat-top .turn-badge, .turn-pill, .grid-hp-bar {
+    font-size: 11px !important;
+    padding: 2px 5px !important;
+  }
+  .grid-cells, .power-grid { gap: 1px !important; }
+  .grid-cell, .power-pip { width: 7px !important; }
+}
+
 </style>
+  <link rel="icon" href="data:,">
 </head>
 <body>
 <div id="app-shell">

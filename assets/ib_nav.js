@@ -37,6 +37,7 @@
         ["하락 폭과 회복 기간", "낙폭", "/nasdaq-backtest/"],
         ["투자 대가 13F", "보유 종목", "/guru-portfolio/"],
         ["미국 경제 일정", "FOMC·물가", "/?tab=tab-events", "tab-events"],
+        ["리서치 가이드", "심층 분석", "/guide/"],
         ["지표 설명", "용어", "/indicator-guide/"]] },
     { t: "투자시뮬레이터", tab: "tab-strategy", c: ["#45b08c", "#1f8a67"], u: "/?tab=tab-strategy",
       svg: '<path d="M12 2 2 7l10 5 10-5-10-5Z"></path><path d="m2 12 10 5 10-5"></path><path d="m2 17 10 5 10-5"></path>',
@@ -90,7 +91,9 @@
       svg: '<rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect>',
       m: [["📊 전체 시뮬레이터 대시보드", "인기·검색", "/?tab=tab-hub-budget", "tab-hub-budget"],
         ["🗺️ 목표 자산(1억·5억·10억) 로드맵", "인기", "/goal-asset-roadmap/"],
-        ["🧭 전체 계산기 디렉터리 페이지", "전용 허브", "/calculators/"]] }
+        ["🧭 전체 계산기 디렉터리 페이지", "전용 허브", "/calculators/"],
+        ["📖 리서치 가이드 허브", "심층 글 4편", "/guide/"],
+        ["ℹ️ 운영자·사이트 소개", "데이터·면책", "/about/"]] }
   ];
   window.IB_NAV = G;
   // 메뉴에 없는 페이지가 어느 탭에 속하는지(위에서부터 먼저 맞는 것)
@@ -99,7 +102,7 @@
     [6, /^\/(nasdaq-game|ant-survival|mental-test|daily-predict)/],
     [5, /^\/(stress-dsr|mortgage|jeonse|sim-home-buy|housing|refinance|subscription|loan-)/],
     [2, /^\/(etf-|qqq-vs|monte-carlo|dip-buying|rebalancing|momentum|kelly|portfolio|crash-test|lump-vs)/],
-    [1, /^\/(econ-|13f|guru|indicator|seohak|fear-greed|valuation|nasdaq-)/],
+    [1, /^\/(guide|econ-|13f|guru|indicator|seohak|fear-greed|valuation|nasdaq-)/],
     [4, /^\/(salary|severance|job-switch|unemployment|parental|year-end|isa-|productive|pension|national-pension|irp|dc-vs-db|financial-income|freelancer|side-hustle|gift-tax|tax-account|annual-leave|weekly-holiday|vat-|card-|sim-fire|retirement)/],
     [3, /^\/(ticker|dividend|schd|covered|leverage|tqqq|stock-averaging|capital-gains|overseas|us-stock|if-bought|what-if|drip|sim-us-tax|dcf|wallst|sp500|monthly-dividend|ai-semi)/]
   ];

@@ -1,6 +1,8 @@
 {
-  "version": "1.26",
+  "version": "1.29",
   "baseline": "1.00",
   "updated_at": "2026-12-30",
-  "summary": "구글 애드센스 재심사 대비 정책·신뢰·색인 정합성 보강: contact/index.html 공식 이메일 반영(작업 중 문구 제거), monetize_config.js 전역 푸터 신뢰 4종(소개·개인정보·이용약관·문의) 완비, calculators/index.html 정적 신뢰 푸터 추가, sitemap.xml 얇은 리다이렉트·Drive 누락 12건 제거(139→127 URL 정합화)"
+  "summary": "실제 크로미움 브라우저 11페이지 4뷰포트 전수 실측 QA 및 P0/P1 즉시 개선: LIVE 중복 sitemap.xml·version.json 단일화(135 URL 확정), etf-compare Math.max(100/1) 무음 클램핑 제거 및 0·빈값·음수 명시 안내 적용, ib_dash.js 폴백 시 홈 H1 보존 보강",
+  "updated": "2026-12-30",
+  "note": "그로스 바이럴 팩 V1.29: 공용 Canvas 2D 결과 카드 PNG 저장(워터마크)·대표 비교 프리셋 4종·입력값 공유 URL 복원·요약 복사를 상위 12개 계산기/스윙 페이지에 적용, 스윙 4종 정적 SEO 해설/FAQ+JSON-LD 보강 및 연관 순환 퍼널 통일"
 }

@@ -1642,7 +1642,7 @@ html, body {
   position: fixed;
   inset: 0;
   width: 100vw;
-  height: 100vh;
+  height: 100dvh;
   pointer-events: none;
   z-index: 885;
 }
@@ -1918,7 +1918,28 @@ body {
 }
 /* ==================== END BACKPACK v3.3 MASTER PATCH ==================== */
 
+
+/* === 261230 Playtest QA P1 Touch Target Fixes === */
+@media (max-width: 768px) {
+  .reserve-pin {
+    min-width: 44px !important; min-height: 44px !important;
+    width: 44px !important; height: 44px !important;
+    top: -4px !important; right: -4px !important;
+    display: flex !important; align-items: center; justify-content: center;
+  }
+  #btn-tut-skip, .tut-skip-btn {
+    min-height: 44px !important;
+    padding: 0 12px !important;
+    display: inline-flex !important; align-items: center; justify-content: center;
+  }
+}
+
+
+/* === 261230 Deep QA Fixes === */
+.shop-card, .bp-item, #backpack-grid, .backpack-grid { touch-action: none; }
+
 </style>
+  <link rel="icon" href="data:,">
 </head>
 <body>
 <div id="app-shell">

@@ -754,6 +754,27 @@ window.ibSubmitNl = window.ibSubmitNl || function(e, form) {
 })();
 </script>
 
+<style id="ib-funnel-v129-css">
+.ib-funnel-v129{max-width:960px;margin:24px auto 16px;padding:18px;border-radius:14px;background:rgba(15,23,42,.5);border:1px solid rgba(148,163,184,.2);box-sizing:border-box}
+html.light .ib-funnel-v129{background:#f8fafc;border-color:#cbd5e1}
+.ib-funnel-hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.ib-funnel-hd h2{font-size:16px;margin:0;font-weight:800}
+.ib-asof-badge{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(16,185,129,.15);color:#34d399;border:1px solid rgba(16,185,129,.35)}
+html.light .ib-asof-badge{background:#ecfdf5;color:#047857;border-color:#6ee7b7}
+.ib-funnel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.ib-funnel-card{display:block;padding:12px 14px;border-radius:10px;text-decoration:none;background:rgba(30,41,59,.65);border:1px solid rgba(148,163,184,.18);color:inherit;transition:transform .15s,border-color .15s}
+html.light .ib-funnel-card{background:#fff;border-color:#cbd5e1}
+.ib-funnel-card:hover{transform:translateY(-2px);border-color:#38bdf8}
+.ib-funnel-tag{display:inline-block;font-size:11px;font-weight:700;color:#38bdf8;margin-bottom:4px}
+html.light .ib-funnel-tag{color:#0284c7}
+.ib-funnel-card.is-guide .ib-funnel-tag{color:#34d399}
+html.light .ib-funnel-card.is-guide .ib-funnel-tag{color:#059669}
+.ib-funnel-t{font-size:13.5px;font-weight:700;line-height:1.4;margin:0}
+</style>
+<section class="ib-funnel-v129" aria-label="연관 계산기 및 리서치 가이드">
+  <div class="ib-funnel-hd"><h2>함께 이어서 계산·확인하기</h2><span class="ib-asof-badge">기준일 2026-12-30</span></div>
+  <div class="ib-funnel-grid"><a class="ib-funnel-card" href="/isa-pension/"><span class="ib-funnel-tag">계산기</span><p class="ib-funnel-t">ISA·연금저축 절세 계좌 비교</p></a><a class="ib-funnel-card" href="/etf-compare/"><span class="ib-funnel-tag">계산기</span><p class="ib-funnel-t">나스닥100 ETF 직투 vs 국내 비교</p></a><a class="ib-funnel-card" href="/us-stock-fx-return/"><span class="ib-funnel-tag">계산기</span><p class="ib-funnel-t">미국주식 환율 실질수익률 계산기</p></a><a class="ib-funnel-card is-guide" href="/guide/us-stock-tax-loss-harvesting-2026/"><span class="ib-funnel-tag">리서치 가이드</span><p class="ib-funnel-t">2026 해외주식 양도세 250만 원 공제·손익통산 시나리오</p></a></div>
+</section>
 <footer class="ib-g-ftr" aria-label="사이트 정보 및 정책">
   <div class="ib-g-ftr-top">
     <div class="ib-g-ftr-brand">투자데이터허브<span>by Investing Baby</span></div>
@@ -771,5 +792,8 @@ window.ibSubmitNl = window.ibSubmitNl || function(e, form) {
     <span>공식 채널: <a href="https://blog.naver.com/investingbaby" target="_blank" rel="noopener">네이버 블로그</a> · <a href="https://www.youtube.com/@Invest_ing_Baby" target="_blank" rel="noopener">YouTube @Invest_ing_Baby</a></span>
   </div>
 </footer>
+
+<script>window.IB_SHARE_CFG={"slug": "capital-gains-tax", "title": "해외주식 양도소득세 계산기 (250만 공제)", "asOf": "2026-12-30", "fields": [{"id": "txGain", "param": "g", "label": "양도차익", "unit": "만 원"}, {"id": "txLoss", "param": "l", "label": "손실상계", "unit": "만 원"}], "presets": [{"label": "250만 공제 직전 (차익 250만)", "values": {"txGain": 250, "txLoss": 0}}, {"label": "손익통산 절세 (차익 1200·손실 400)", "values": {"txGain": 1200, "txLoss": 400}}, {"label": "대박 수익 (차익 5000·손실 0)", "values": {"txGain": 5000, "txLoss": 0}}, {"label": "전액 상계 (차익 800·손실 600)", "values": {"txGain": 800, "txLoss": 600}}]};</script>
+<script src="/assets/ib_share_card.js?v=20261230v129" defer></script>
 </body>
 </html>

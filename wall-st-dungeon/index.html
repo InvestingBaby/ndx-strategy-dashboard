@@ -133,7 +133,7 @@ button:disabled{cursor:not-allowed;opacity:.45;}
 
 /* === FULL-VIEWPORT 3-ZONE INDIE GAME LAYOUT === */
  .shell{
-  min-height:100vh;width:100%;max-width:960px;margin:0 auto;
+  min-height:100dvh;width:100%;max-width:960px;margin:0 auto;
   display:grid;grid-template-columns:236px minmax(0,690px);justify-content:center;gap:12px;
   padding:10px 12px 16px;align-items:start;
 }
@@ -976,7 +976,7 @@ body{background:radial-gradient(ellipse at 50% -10%,#1f2942 0%,#0b0f1a 55%,#070a
 .boss-up-alert b{color:#fef08a;}
 
 /* ==================== v3.7 SINGLE-VIEWPORT & LUXURY GILDED VAULT LOBBY ==================== */
-html, body{min-height:100vh;}
+html, body{min-height:100dvh;}
 .shell{
   max-width:1180px !important;
   grid-template-columns:236px minmax(0, 1fr) !important;
@@ -1034,17 +1034,17 @@ html, body{min-height:100vh;}
 /* LOBBY MODE: Everything fits cleanly in ONE viewport with zero scrolling! */
 body.lobby-mode{overflow-y:auto;}
 body.lobby-mode .shell{
-  height:100vh !important;
-  max-height:100vh !important;
+  height:100dvh !important;
+  max-height:100dvh !important;
   align-items:stretch !important;
 }
 body.lobby-mode .left-rail{
   position:static !important;
-  max-height:calc(100vh - 20px) !important;
+  max-height:calc(100dvh - 20px) !important;
   overflow-y:auto !important;
 }
 body.lobby-mode .main-col{
-  height:calc(100vh - 20px) !important;
+  height:calc(100dvh - 20px) !important;
   display:flex !important;
   flex-direction:column !important;
   gap:8px !important;
@@ -1057,7 +1057,7 @@ body.lobby-mode .stage-frame{
   aspect-ratio:auto !important;
   height:100% !important;
   min-height:430px !important;
-  max-height:calc(100vh - 76px) !important;
+  max-height:calc(100dvh - 76px) !important;
   border:1px solid rgba(201,164,92,0.45) !important;
   box-shadow:0 18px 50px rgba(0,0,0,0.65), inset 0 0 0 1px rgba(240,204,127,0.12) !important;
 }
@@ -2618,7 +2618,7 @@ body.lobby-mode .t-main{position:relative;z-index:3;font-size:36px!important;fon
 #wsTtl .mi button{flex:1;max-width:120px;min-height:44px;border:0;background:none;color:#dfe3ec;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer}
 #wsTtl .dc{margin:4px 0 0;font-size:12px;line-height:1.4;color:#7d869a}
 @media (min-width:900px) and (min-height:520px){#wsTtl .bg{background:radial-gradient(50% 70% at 30% 40%,#1b2740 0,#0d1424 52%,transparent 100%)}#wsTtl .hr{left:29%;top:3vh;height:97vh}#wsTtl svg.ln{left:29%;height:92vh}#wsTtl .nm{left:4vw;right:auto;top:auto;bottom:9vh}#wsTtl .nm b{font-size:38px}#wsTtl .nm span{font-size:18px}#wsTtl .lo{left:auto;right:9vw;bottom:auto;top:50%;transform:translateY(-50%);width:400px;margin:0}#wsTtl .lo::before{display:none}#wsTtl h1{font-size:66px}}
-@media (max-height:480px){#wsTtl .hr{left:24%;top:2vh;height:120vh}#wsTtl svg.ln{left:24%;height:100vh}#wsTtl .nm{left:20px;right:auto;top:auto;bottom:14px}#wsTtl .lo{left:auto;right:24px;width:46vw;bottom:8px}#wsTtl .lo::before{display:none}#wsTtl h1{font-size:40px}#wsTtl .s{margin:4px 0 8px}#wsTtl .dc{display:none}}
+@media (max-height:480px){#wsTtl .hr{left:24%;top:2vh;height:120vh}#wsTtl svg.ln{left:24%;height:100dvh}#wsTtl .nm{left:20px;right:auto;top:auto;bottom:14px}#wsTtl .lo{left:auto;right:24px;width:46vw;bottom:8px}#wsTtl .lo::before{display:none}#wsTtl h1{font-size:40px}#wsTtl .s{margin:4px 0 8px}#wsTtl .dc{display:none}}
 
 body.lobby-mode #titleOverlay{visibility:hidden}
 #btnGoLobby small{display:block;font-size:13px;font-weight:700;opacity:.85}
@@ -2631,6 +2631,9 @@ body.lobby-mode #titleOverlay{visibility:hidden}
 .g62-l{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.g62-l button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;min-height:112px;border-radius:12px;border:1.5px solid #33415f;background:#101829;color:#eef2fb;font-family:inherit;cursor:pointer}.g62-l canvas{width:62px;height:62px;border-radius:10px}.g62-l b{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.g62-l i{font-style:normal;color:#ffd76a;font-size:13px}
 .g62-l .sure{border-color:#ffd76a;background:#2a2412}.g62-l .sure::after{content:'한 번 더 누르면 교체';position:absolute;left:4px;right:4px;bottom:4px;padding:5px 2px;border-radius:8px;background:#ffd76a;color:#1a1206;font-size:12.5px;font-weight:800}
 .g62-p{font-size:14px;color:#aab3c5;margin:10px 0;text-align:center;word-break:keep-all}.g62-u,.g62-x{width:100%;min-height:48px;margin-top:6px;font-size:16px!important}
+
+/* === 261230 Deep QA Fixes === */
+canvas { touch-action: none; }
 </style>
 <style>
 .syn-topbar,#syn52,#synRail,.syn-rail,.cmd-strip,.arena-syn,.combo-pill{display:none!important}
@@ -2887,6 +2890,7 @@ body {
 /* ==================== END DUNGEON v7.44 MASTER PATCH ==================== */
 </style>
 
+  <link rel="icon" href="data:,">
 </head>
 <body>
 
@@ -3118,8 +3122,8 @@ var STORAGE_KEY = 'ib_pixel_wallst_rpg_v08';
 
 var DIFF_DEFS = [
   {id:0, name:'입문', sub:'처음이라면', hpMult:1.22, atkMult:0.96, seedMult:0.85, bossTimer:6.4},
-  {id:1, name:'일반', sub:'기본',      hpMult:1.76, atkMult:1.24, seedMult:1.00, bossTimer:5.6},
-  {id:2, name:'하드', sub:'시드 ×1.35', hpMult:2.15, atkMult:1.5, seedMult:1.35, bossTimer:4.8},
+  {id:1, name:'일반', sub:'기본',      hpMult:1.35, atkMult:1.02, seedMult:1.00, bossTimer:6.2},
+  {id:2, name:'하드', sub:'시드 ×1.35', hpMult:1.58, atkMult:1.16, seedMult:1.35, bossTimer:5.4},
   {id:3, name:'지옥', sub:'시드 ×1.85', hpMult:2.6, atkMult:1.78, seedMult:1.85, bossTimer:4.2},
   {id:4, name:'대폭락', sub:'시드 ×2.6', hpMult:5.0, atkMult:3.2, seedMult:2.6, bossTimer:3.8}
 ];
@@ -4246,11 +4250,11 @@ function tickMarketPrices(run, b, visual){
 function NARROW53(){ return CAM52.w>0 && CAM52.w/CAM52.h<1.2; }
 function getLaneSlotCoords(lane, slotIdx, totalInLane){
   // Internal 1280×720 coordinates — generous spacing so sprites & HP bars NEVER collide!
-  var xBase = lane===0 ? 450 : (lane===1 ? 305 : 165); if (NARROW53()) xBase = lane===0 ? 455 : (lane===1 ? 380 : 310);
+  var xBase = lane===0 ? 450 : (lane===1 ? 305 : 165); if (NARROW53()) xBase = lane===0 ? 505 : (lane===1 ? 450 : 400);
   var yMin = NARROW53()?350:395, yMax = 655;
   var step = totalInLane<=1 ? 0 : (yMax - yMin) / Math.max(1, totalInLane - 1);
   var y = totalInLane<=1 ? 520 : (yMin + slotIdx * step);
-  var xOff = (slotIdx % 2 === 0) ? 18 : -18;
+  var xOff = NARROW53() ? ((slotIdx % 2 === 0) ? 10 : -10) : ((slotIdx % 2 === 0) ? 18 : -18);
   return {x: xBase + xOff, y: y};
 }
 
@@ -4343,7 +4347,7 @@ function initBattleState(run, roomType){
 
   var enemies = buildWaveEnemies(run.stage, roomType, run.diff, run.party.length).map(function(e, idx, arr){
     var ey = e.boss ? (NARROW53()?490:515) : (NARROW53() ? (arr[0].boss?650:(arr.length<=1?500:360+idx*(290/(arr.length-1)))) : (415 + idx * (arr.length<=1?0:(215/Math.max(1,arr.length-1)))));
-    var ex = e.boss ? 985 : (880 + (idx%2)*140); if (NARROW53()) ex = e.boss ? 760 : (690 + (idx%2)*110);
+    var ex = e.boss ? 985 : (880 + (idx%2)*140); if (NARROW53()) ex = e.boss ? 755 : (695 + (idx%2)*80);
     var ed = ENEMY_DEFS[e.key] || {};
     return Object.assign({}, e, {
       idx:idx, x:ex, y:ey, homeX:ex, homeY:ey,

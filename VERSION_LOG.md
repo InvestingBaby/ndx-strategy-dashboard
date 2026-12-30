@@ -1,3 +1,22 @@
+## V1.29 (2026-12-30) — 커뮤니티 무제재 바이럴 공유 무기 3종 + 상위 12종 SEO·순환 퍼널 팩
+- **[Growth] 공용 바이럴 모듈 신설 (`assets/ib_share_card.js`)**: 외부 CDN 의존 없이 순수 브라우저 Canvas 2D(`1080×640`)로 결과 카드 PNG 저장(우측 하단 `investingbaby.com · 무료 투자 계산기` 워터마크 자동 삽입), 논쟁형 비교 프리셋 4종 원클릭 적용, `?` 쿼리 파라미터 입력값 복원 공유 URL 및 커뮤니티 3~4줄 요약 텍스트 복사 구현.
+- **[SEO & Funnel] 상위 12개 핵심 페이지 일괄 반영**: 핵심 계산기 8종(`etf-compare`, `capital-gains-tax`, `dividend-calc`, `isa-pension`, `salary-net-2026`, `stress-dsr-calc`, `stock-averaging`, `us-stock-fx-return`) + 스윙 전략 상세 4종(`swing-balance`, `swing-max`, `swing-simple`, `swing-safe`)에 공유 무기 3종, `WebApplication`·`FAQPage` JSON-LD(누락분 보강), 스윙 4종 정적 HTML 해설·FAQ(700자+), `기준일 2026-12-30` 배지 및 유효 라우트 기반 연관 계산기 3종+`/guide/` 1편 순환 퍼널 적용.
+- **[Cleanup] 중복 파일 정리**: `stock-averaging`, `us-stock-fx-return` 내 구버전 중복 `index.html` 2건 `_BACKUPS` 이관.
+- **백업**: `03 GITHUB/_BACKUPS/V1.29_pre_growth_pack_261230/`
+
+## V1.28 (2026-12-30) — AdSense '가치가 별로 없는 콘텐츠' 근본 해소 및 정합성 패치
+- **[P0] 얇은 스텁 16건 전수 격리**: `<1.3KB` 리다이렉트 스텁 16건 전수 실측 확인 후 `noindex` 누락 3건(`13f-deadlines`, `guru-cross`, `goal-reverse`)에 `<meta name="robots" content="noindex,follow">` 적용 완료 (기존 13건 `noindex, follow` 확인).
+- **[P0] `sitemap.xml` 단일 정합화 (`135 → 129 URL`)**: `noindex` 리다이렉트 스텁 `/guide/*` 6건(`kr-cpi-real-return`, `sec-13f-howto`, `isa-2026`, `us-tax-2026`, `nasdaq-200ma-strategy`, `dividend-portfolio`)을 `sitemap.xml`에서 전량 제외.
+- **[P1] YMYL E-E-A-T 보강**: `/guide/` 심층 가이드 4편 가시 바이라인에 `/about/` 링크 및 `최종수정일: 2026-12-30`(JSON-LD `dateModified` 포함) 추가, 메인 헤더(`index.html`) 및 공용 내비(`assets/ib_nav.js`) 상단 동선에 `/guide/`·`/about/` 직접 노출.
+- **백업**: `03 GITHUB/_BACKUPS/V1.28_pre_adsense_patch_261230/`
+
+## V1.27 (2026-12-30) — 실제 브라우저 전수 실측 QA 및 P0/P1 즉시 개선
+- **선백업**: `03 GITHUB/_BACKUPS/V1.27_pre_browser_qa_261230/`
+- **P0 중복 해소**: 동시 작업으로 잔존하던 `LIVE/sitemap.xml` 및 `LIVE/version.json` 중복 2쌍을 단일 최종본(135 URL, V1.27)으로 통합.
+- **P0 경계값 무결성**: `etf-compare/index.html`의 `Math.max(100, ...)` 및 `Math.max(1, ...)` 무음 클램핑 제거(0 입력 정상 계산, 빈값·음수 명시 안내 출력).
+- **P1 SEO/H1 보존**: `assets/ib_dash.js` 데이터 로드 실패 폴백 시에도 `<h1>미국증시 투자전략</h1>`이 소실되지 않도록 보강.
+- **브라우저 실측 검증**: 헤드리스 크로미움 4뷰포트(1920x1080, 1366x768, 390x844, 360x800) × 11페이지 가로 스크롤 0건, 기본 흰색 버튼 0건, 5모드 경계값·`node --check` 0오류 통과.
+
 # InvestingBaby 사이트 버전 이력 (VERSION_LOG)
 
 ## V1.26 (2026-12-30)

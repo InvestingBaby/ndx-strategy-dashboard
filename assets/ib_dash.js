@@ -1131,7 +1131,7 @@
     var k = idx, p = J[k] ? Promise.resolve(J[k]) : (window.__ibD && window.__ibD[k] || get('/data/strategies_' + k + '.json')).then(function (j) { return good(j, k) || get('/assets/ib_strategies_' + k + '.json?v=20261228c'); });
     p.then(function (j) {
       if (k !== idx) return;
-      if (!good(j, k)) { box.innerHTML = '<div class="ibh-c">지금은 전략 값을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</div>'; return; }
+      if (!good(j, k)) { box.innerHTML = '<div class="ibd-top"><h1>미국증시 투자전략</h1></div><div class="ibh-c">지금은 전략 값을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</div>'; return; }
       J[k] = D = j; S = {}; j.strategies.forEach(function (s) { S[s.id] = s; });
       if (page) detail(); else grid();
       if (!seen) { seen = true; if (!page) restore(); track('dash_view', {}); }
