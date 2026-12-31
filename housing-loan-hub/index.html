@@ -53,7 +53,7 @@
             "name": "2026년 12월 기준 서울 8억 아파트 생애최초 매수 시 주담대 3억은 통과되나요?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "6.27 대책 기준 수도권·규제지역 생애최초 LTV 70%(최대 6억 원, 6개월 내 전입의무)가 적용되어 이론 한도는 5.6억 원(서울 방공제 5,500만 원 차감 시 5.05억 원)입니다. 기존 대출이 없고 부부합산 월 700만 원이라면 스트레스 DSR 3단계 30년 주기형(+0.60%p) 기준 DSR 18.6~23.3% 수준으로 3억 원은 여유롭게 통과합니다."
+              "text": "6.27 대책 기준 수도권·규제지역 생애최초 LTV 70%(최대 6억 원, 6개월 내 전입의무)가 적용되어 이론 한도는 5.6억 원(서울 방공제 5,500만 원 차감 시 5.05억 원)입니다. 기존 대출이 없고 부부합산 월 700만 원이라면 스트레스 DSR 3단계 30년 주기형(+1.20%p) 기준 DSR 19.9~24.9% 수준으로 3억 원은 여유롭게 통과합니다."
             }
           },
           {
@@ -69,7 +69,7 @@
             "name": "5년 주기형·5년 혼합형·6개월 변동형 중 2026년 말 기준 무엇이 유리한가요?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "2026년 12월 말 기준 5대 은행 5년 고정형 금리(연 4.23~6.18%)가 6개월 변동형(연 4.37~6.75%)보다 낮고, 스트레스 DSR 3단계 가산 비율도 주기형 40%(+0.60%p)가 혼합형 80%(+1.20%p)·변동형 100%(+1.50%p)보다 유리해 5년 주기형 고정금리가 금리·한도 양면에서 가장 유리합니다."
+              "text": "2026년 12월 말 기준 5대 은행 5년 고정형 금리(연 4.23~6.18%)가 6개월 변동형(연 4.37~6.75%)보다 낮고, 스트레스 DSR 3단계 가산 비율도 주기형 40%(+1.20%p)가 혼합형 80%(+2.40%p)·변동형 100%(+3.00%p)보다 유리해 5년 주기형 고정금리가 금리·한도 양면에서 가장 유리합니다."
             }
           },
           {
@@ -561,18 +561,18 @@
           <div class="hlh-field">
             <label for="m_region">주택 소재 지역</label>
             <select id="m_region" class="hlh-select">
-              <option value="seoul_reg">서울 규제지역 (강남·서초·송파·용산)</option>
-              <option value="seoul_non" selected>서울 비규제지역</option>
-              <option value="metro">경기·인천 (수도권)</option>
+              <option value="seoul_reg" selected>서울 (전 지역 규제지역)</option>
+              <option value="gg_reg">경기 규제지역 (12곳)</option>
+              <option value="metro">경기·인천 비규제지역</option>
               <option value="local">지방 (비수도권)</option>
             </select>
           </div>
           <div class="hlh-field">
             <label for="m_rate_type">금리 유형 (스트레스 DSR 가산)</label>
             <select id="m_rate_type" class="hlh-select">
-              <option value="periodic" selected>5년 주기형 고정 (+0.60%p · 40%)</option>
-              <option value="mixed">5년 혼합형 (+1.20%p · 80%)</option>
-              <option value="variable">6개월 변동형 (+1.50%p · 100%)</option>
+              <option value="periodic" selected>5년 주기형 (+1.2%p·지방 0.23)</option>
+              <option value="mixed">5년 혼합형 (+2.4%p·지방 0.45)</option>
+              <option value="variable">변동형 (+3.0%p·지방 0.75)</option>
             </select>
           </div>
           <div class="hlh-field">
@@ -871,10 +871,10 @@
 
     <h3>① 2026년 주택담보대출 핵심 규정: LTV · 스트레스 DSR 3단계 · 방공제</h3>
     <p>
-      <strong>6.27 가계부채 관리 대책(2025.6.28 시행)</strong> 이후 수도권과 규제지역(강남·서초·송파·용산)의 생애최초 주택구입 주담대 <strong>LTV는 70%로 일원화</strong>되었으며, <strong>대출 실행일로부터 6개월 이내 전입의무</strong>가 부과됩니다. 수도권·규제지역 주택구입 목적 주담대는 주택가격 15억 원 이하 최대 6억 원(15~25억 4억, 25억 초과 2억) 상한과 은행권 <strong>만기 30년 제한</strong>이 적용됩니다.
+      <strong>6.27 가계부채 관리 대책(2025.6.28 시행)</strong> 이후 수도권과 규제지역(2025.10.16부터 서울 전역·경기 12곳)의 생애최초 주택구입 주담대 <strong>LTV는 70%로 일원화</strong>되었으며, <strong>대출 실행일로부터 6개월 이내 전입의무</strong>가 부과됩니다. 수도권·규제지역 주택구입 목적 주담대는 주택가격 15억 원 이하 최대 6억 원(15~25억 4억, 25억 초과 2억) 상한과 은행권 <strong>만기 30년 제한</strong>이 적용됩니다.
     </p>
     <p>
-      여기에 <strong>스트레스 DSR 3단계(2025.7.1 시행)</strong>가 결합되어 수도권 주담대는 스트레스 금리 <strong>1.50%p</strong>를 기준으로 금리유형에 따라 차등 가산됩니다. <strong>5년 주기형 고정금리는 40%(+0.60%p)</strong>만 가산되는 반면, 5년 혼합형은 80%(+1.20%p), 6개월 변동형은 100%(+1.50%p)가 전부 반영됩니다. 특히 2026년 12월 말 5대 시중은행 기준 5년 고정형 금리(연 4.23~6.18%)가 6개월 변동형(연 4.37~6.75%)보다 오히려 낮게 형성되어 있어, <strong>5년 주기형 고정금리</strong>가 금리와 DSR 한도 양면에서 가장 유리합니다.
+      여기에 <strong>스트레스 DSR 3단계(2025.7.1 시행)</strong>가 결합되어 2025.10.16부터 수도권·규제지역 주담대는 스트레스 금리 <strong>3.00%p</strong>를 기준으로 금리유형에 따라 차등 가산됩니다. <strong>5년 주기형 고정금리는 40%(+1.20%p)</strong>만 가산되는 반면, 5년 혼합형은 80%(+2.40%p), 6개월 변동형은 100%(+3.00%p)가 전부 반영됩니다. 특히 2026년 12월 말 5대 시중은행 기준 5년 고정형 금리(연 4.23~6.18%)가 6개월 변동형(연 4.37~6.75%)보다 오히려 낮게 형성되어 있어, <strong>5년 주기형 고정금리</strong>가 금리와 DSR 한도 양면에서 가장 유리합니다.
     </p>
     <p>
       <strong>소액임차보증금 방공제(서울 5,500만 원)와 MCI·MCG 함정</strong>도 놓치기 쉽습니다. 은행은 매매가가 아니라 <strong>KB시세 일반평균가</strong>에 LTV를 곱한 뒤 지역별 최우선변제 소액임차보증금을 차감해 담보 한도를 산정합니다. 예를 들어 서울 8억 아파트 생애최초(LTV 70% = 5.6억)에서 방공제 5,500만 원을 빼도 5.05억 원이 남으므로, 대출 목표가 3억~3.3억 원이라면 굳이 보증료(연 0.05~0.35%)가 드는 유료 MCG에 가입할 필요가 없습니다. 반대로 우대금리를 받으려 카드 월 50만 원 실적이나 불필요한 적금을 유지하는 ‘신종 꺾기’는 3억 기준 0.1%p(월 2.5만 원) 절감 효과와 실제 월 유지비용을 반드시 대조해야 합니다.
@@ -1263,21 +1263,21 @@
 
     // 6.27 LTV & 방공제
     var isMetroOrReg = (region !== 'local');
-    var ltvMaxPct = isFirst ? (isMetroOrReg ? 70 : 80) : (region === 'seoul_reg' ? 50 : 70);
+    var ltvMaxPct = isFirst ? (isMetroOrReg ? 70 : 80) : ((region === 'seoul_reg' || region === 'gg_reg') ? 40 : 70);
     var cap627 = Infinity;
     if (isMetroOrReg) {
       if (price <= 150000) cap627 = 60000;
       else if (price <= 250000) cap627 = 40000;
       else cap627 = 20000;
     }
-    var banggong = (region === 'seoul_reg' || region === 'seoul_non') ? 5500 : (region === 'metro' ? 4800 : 2500);
+    var banggong = region === 'seoul_reg' ? 5500 : ((region === 'gg_reg' || region === 'metro') ? 4800 : 2500);
     var ltvRaw = price * (ltvMaxPct / 100);
     var ltvAfterBang = Math.max(0, Math.min(cap627, ltvRaw - banggong));
     var reqLtv = price > 0 ? (loan / price * 100) : 0;
 
     // Stress DSR 3단계
-    var baseStress = isMetroOrReg ? 1.50 : 0.75;
-    var stressWeight = rateType === 'periodic' ? 0.40 : (rateType === 'mixed' ? 0.80 : 1.00);
+    var baseStress = isMetroOrReg ? 3.00 : 0.75;
+    var stressWeight = rateType === 'periodic' ? (isMetroOrReg ? 0.40 : 0.30) : (rateType === 'mixed' ? (isMetroOrReg ? 0.80 : 0.60) : 1.00);
     var addStress = Number((baseStress * stressWeight).toFixed(2));
     var dsrRate = rate + addStress;
     var effYears = Math.max(2, Math.min(50, years));
@@ -1780,7 +1780,7 @@
   var FAQ_DATA = [
     ['서울 8억 생애최초 아파트 매수 시 주담대 3억은 통과되나요?', '6.27 대책 기준 수도권·규제지역 생애최초 LTV 70%(최대 6억, 6개월 내 전입의무)가 적용되어 이론 한도는 5.6억 원(서울 방공제 5,500만 차감 후 5.05억 원)입니다. 기존 대출이 없고 부부합산 월 700만 원이면 스트레스 DSR 3단계 30년 주기형 기준 DSR 18.6~23.3%로 여유롭게 통과합니다.'],
     ['서울 8억 아파트도 디딤돌이나 보금자리론을 받을 수 있나요?', '불가합니다. 2026년 기준 디딤돌대출은 5억 이하(신혼·2자녀 6억), 보금자리론은 6억 이하 주택만 대상이므로 5대 시중은행·인터넷은행·보험사 4~5곳을 비교해야 합니다.'],
-    ['5년 주기형·5년 혼합형·6개월 변동형 중 무엇이 유리한가요?', '2026년 12월 말 기준 5년 고정형 금리가 6개월 변동형보다 오히려 낮고, 스트레스 DSR 가산도 주기형 40%(+0.60%p)가 가장 유리해 5년 주기형 고정금리가 1순위입니다.'],
+    ['5년 주기형·5년 혼합형·6개월 변동형 중 무엇이 유리한가요?', '2026년 12월 말 기준 5년 고정형 금리가 6개월 변동형보다 오히려 낮고, 스트레스 DSR 가산도 주기형 40%(+1.20%p)가 가장 유리해 5년 주기형 고정금리가 1순위입니다.'],
     ['매매가 8억 외 부대비용은 얼마나 별도로 준비해야 하나요?', '전용 85㎡ 이하 기준 생애최초 감면 후 취득세(1,853만 원, 만 40세 미만 개정안 시 1,753만 원), 중개보수(최대 352만 원), 인지세(7.5만 원), 등기·채권·이사비까지 약 2,430만~3,130만 원이 필요합니다.'],
     ['원리금균등 vs 원금균등 중 실전 추천 방식은 무엇인가요?', '초기 부담이 안정적인 30년 원리금균등으로 실행한 뒤, 매년 중도상환수수료 면제 한도(보통 연 10%)로 여유 자금을 갚아나가면 유동성과 이자 절감을 동시에 잡을 수 있습니다.'],
     ['2026년 전세자금대출도 DSR 규제를 받나요?', '무주택자는 원칙적 미적용입니다. 단, 1주택자가 수도권·규제지역에서 신규·증액 전세대출을 받으면(정책상품 제외) 전세대출 이자상환분이 DSR에 반영됩니다.'],
@@ -2003,7 +2003,7 @@
       document.getElementById('m_loan').value = 30000;
       document.getElementById('m_income').value = 700;
       document.getElementById('m_other_debt').value = 0;
-      document.getElementById('m_region').value = 'seoul_non';
+      document.getElementById('m_region').value = 'seoul_reg';
       document.getElementById('m_rate_type').value = 'periodic';
       document.getElementById('m_rate').value = 4.50;
       document.getElementById('m_years').value = 30;
@@ -2043,7 +2043,7 @@
       document.getElementById('m_loan').value = 33000;
       document.getElementById('m_income').value = 700;
       document.getElementById('m_other_debt').value = 0;
-      document.getElementById('m_region').value = 'seoul_non';
+      document.getElementById('m_region').value = 'seoul_reg';
       document.getElementById('m_rate_type').value = 'periodic';
       document.getElementById('m_rate').value = 4.45;
       document.getElementById('m_years').value = 30;
