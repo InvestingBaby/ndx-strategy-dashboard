@@ -1,3 +1,9 @@
+## V1.30 (2026-12-31) — 주택담보대출 · 전세자금대출 완전 가이드 & 심층 시뮬레이터 허브 신설
+- **[Flagship Hub] `/housing-loan-hub/` 신규 구축**: 2026년 12월 말 최신 6.27 대책·스트레스 DSR 3단계·생애최초 취득세 감면(200만/만 40세 미만 300만 개정안)·버팀목(청년·신혼·신생아·일반)·시중 HF/HUG/SGI 보증기관·전세대출 DSR(1주택자 이자 반영)·전세보증보험 안전도(90%/60%)를 6대 모듈로 총망라.
+- **[6대 핵심 모듈]**: ① 통합 한도·자격·부대비용 진단기(원클릭 프리셋 4종·세전/세후 전환), ② 심층 상환 시뮬레이터(원리금/원금/체증/만기일시 4종 비교·금리 ±1.0%p 스트레스·중도상환 절감·ECharts 2종·PNG 카드 저장·URL 복원), ③ 정적 HTML SEO 완전 가이드(4,200자+) & FAQ 10선 JSON-LD, ④ 은행 방문 준비물 체크리스트 & 나만의 은행 5곳 실효금리 비교표(`localStorage`·CSV), ⑤ 은행 필수 질문 25선(복사·인쇄), ⑥ D-90 실행 타임라인 3시나리오.
+- **[전역 등록 & QA]**: `calculators/index.html`(부동산·대출 최상단), `index.html`(대출·부동산 드롭다운), `sitemap.xml`(`129 → 130 URL`), `version.json`(`1.30`), `VERSION_LOG.md` 반영 및 4뷰포트 헤드리스 크로미움 실클릭·차트·육안 검수 통과.
+- **백업**: `03 GITHUB/_BACKUPS/V1.30_housing_loan_hub_261231/`
+
 ## V1.29 (2026-12-30) — 커뮤니티 무제재 바이럴 공유 무기 3종 + 상위 12종 SEO·순환 퍼널 팩
 - **[Growth] 공용 바이럴 모듈 신설 (`assets/ib_share_card.js`)**: 외부 CDN 의존 없이 순수 브라우저 Canvas 2D(`1080×640`)로 결과 카드 PNG 저장(우측 하단 `investingbaby.com · 무료 투자 계산기` 워터마크 자동 삽입), 논쟁형 비교 프리셋 4종 원클릭 적용, `?` 쿼리 파라미터 입력값 복원 공유 URL 및 커뮤니티 3~4줄 요약 텍스트 복사 구현.
 - **[SEO & Funnel] 상위 12개 핵심 페이지 일괄 반영**: 핵심 계산기 8종(`etf-compare`, `capital-gains-tax`, `dividend-calc`, `isa-pension`, `salary-net-2026`, `stress-dsr-calc`, `stock-averaging`, `us-stock-fx-return`) + 스윙 전략 상세 4종(`swing-balance`, `swing-max`, `swing-simple`, `swing-safe`)에 공유 무기 3종, `WebApplication`·`FAQPage` JSON-LD(누락분 보강), 스윙 4종 정적 HTML 해설·FAQ(700자+), `기준일 2026-12-30` 배지 및 유효 라우트 기반 연관 계산기 3종+`/guide/` 1편 순환 퍼널 적용.

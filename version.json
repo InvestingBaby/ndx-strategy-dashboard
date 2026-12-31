@@ -1,8 +1,8 @@
 {
-  "version": "1.29",
+  "version": "1.30",
   "baseline": "1.00",
-  "updated_at": "2026-12-30",
-  "summary": "실제 크로미움 브라우저 11페이지 4뷰포트 전수 실측 QA 및 P0/P1 즉시 개선: LIVE 중복 sitemap.xml·version.json 단일화(135 URL 확정), etf-compare Math.max(100/1) 무음 클램핑 제거 및 0·빈값·음수 명시 안내 적용, ib_dash.js 폴백 시 홈 H1 보존 보강",
-  "updated": "2026-12-30",
-  "note": "그로스 바이럴 팩 V1.29: 공용 Canvas 2D 결과 카드 PNG 저장(워터마크)·대표 비교 프리셋 4종·입력값 공유 URL 복원·요약 복사를 상위 12개 계산기/스윙 페이지에 적용, 스윙 4종 정적 SEO 해설/FAQ+JSON-LD 보강 및 연관 순환 퍼널 통일"
+  "updated_at": "2026-12-31",
+  "updated": "2026-12-31",
+  "summary": "플래그십 허브 신설(V1.30): 주택담보대출·전세자금대출 완전 가이드 & 심층 시뮬레이터(/housing-loan-hub/) 6대 모듈 구축 및 calculators·index·sitemap(130 URL) 전역 등록",
+  "note": "2026-12-31 최신 6.27 대책·스트레스 DSR 3단계·버팀목/HF/HUG/SGI·전세보증보험·4종 상환 시뮬레이터(ECharts)·은행 5곳 실효금리 비교표·방문 질문 25선·D-90 타임라인 총망라"
 }
