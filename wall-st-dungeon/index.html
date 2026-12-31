@@ -103,7 +103,7 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>월가 던전 v7.44 | 주식 종목으로 하는 로그라이트 RPG - 재테크베이비</title>
+<title>월가 던전 v8.0 | JRPG·SRPG 전술 로그라이트 - 재테크베이비</title>
 <meta name="description" content="미국 대표 종목으로 6인 파티를 꾸려 12층 월가 금고를 돌파하는 무료 웹 RPG. 현금 비중, 금리와 채권, 레버리지의 위험을 게임으로 익혀요.">
 <link rel="canonical" href="https://investingbaby.com/wall-st-dungeon/">
 <meta property="og:type" content="website"><meta property="og:title" content="월가 던전 | 주식 종목 로그라이트 RPG"><meta property="og:description" content="장세 예보를 보고 파티와 투자를 바꿔 12층을 돌파해 보세요. 설치 없이 바로 시작해요.">
@@ -2888,6 +2888,269 @@ body {
   }
 }
 /* ==================== END DUNGEON v7.44 MASTER PATCH ==================== */
+
+/* ==================== DUNGEON v8.0 JRPG/SRPG TACTICAL OVERHAUL ==================== */
+/* Fix Title Hub Link >=44px Touch Target & High-Contrast Obsidian Backdrop */
+a[href*="investingbaby.com"], .ws-hub-link, .hub-back, .t-hub-link {
+  min-height: 44px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 0 14px !important;
+  border-radius: 999px !important;
+  background: rgba(10, 14, 24, 0.78) !important;
+  border: 1px solid rgba(212, 175, 55, 0.45) !important;
+  color: #f8f0dc !important;
+  backdrop-filter: blur(6px);
+}
+
+/* Left Action Order / CR Timeline (Honkai: Star Rail + Epic Seven) */
+#jrpgTimeline80 {
+  position: absolute;
+  left: 10px;
+  top: 52px;
+  z-index: 26;
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  width: 78px;
+  pointer-events: none;
+}
+body.v80-in-battle #jrpgTimeline80 { display: flex; }
+.tl80-hdr {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #e6c678;
+  text-transform: uppercase;
+  background: rgba(9, 13, 22, 0.86);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 6px;
+  padding: 2px 6px;
+  text-align: center;
+}
+.tl80-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 4px 6px;
+  border-radius: 7px;
+  background: rgba(11, 16, 28, 0.86);
+  border-left: 3px solid #38bdf8;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  color: #f1f5f9;
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.45);
+  transition: transform 0.16s ease;
+}
+.tl80-row.enemy { border-left-color: #f43f5e; background: rgba(32, 12, 18, 0.88); }
+.tl80-row.broken { border-left-color: #fbbf24; opacity: 0.72; }
+.tl80-row.first { transform: translateX(4px); border-color: #fbbf24; box-shadow: 0 0 10px rgba(251,191,36,0.3); }
+.tl80-nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 46px; }
+.tl80-av { font-size: 10px; font-weight: 800; color: #fde68a; font-variant-numeric: tabular-nums; }
+
+/* Top-Right Tales of Arise / Epic Seven Combo & Damage Counter */
+#comboHud80 {
+  position: absolute;
+  right: 14px;
+  top: 52px;
+  z-index: 26;
+  pointer-events: none;
+  text-align: right;
+  opacity: 0;
+  transform: translateY(-4px) scale(0.96);
+  transition: opacity 0.18s ease, transform 0.14s ease;
+}
+#comboHud80.on { opacity: 1; transform: translateY(0) scale(1); }
+#comboHud80.pop { transform: translateY(-2px) scale(1.08); }
+.cb80-hits {
+  font-size: 26px;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1;
+  color: #fde047;
+  text-shadow: 0 2px 0 #7c2d12, 0 0 14px rgba(251, 146, 60, 0.65);
+}
+.cb80-hits small { font-size: 12px; font-style: normal; color: #fef3c7; margin-left: 3px; }
+.cb80-dmg {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #f8fafc;
+  background: rgba(12, 16, 26, 0.76);
+  border-right: 3px solid #f59e0b;
+  padding: 2px 8px;
+  margin-top: 3px;
+  display: inline-block;
+  border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Top-Center Tales of Arise Arte Callout Banner */
+#arteBanner80 {
+  position: absolute;
+  left: 50%;
+  top: 44px;
+  transform: translateX(-50%) translateY(-8px);
+  z-index: 28;
+  pointer-events: none;
+  opacity: 0;
+  padding: 5px 18px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, rgba(10,14,24,0), rgba(10,14,24,0.92) 18%, rgba(10,14,24,0.92) 82%, rgba(10,14,24,0));
+  border-top: 1px solid rgba(251, 191, 36, 0.65);
+  border-bottom: 1px solid rgba(251, 191, 36, 0.65);
+  color: #fef3c7;
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+#arteBanner80.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* Bottom-Left Party Callout Dialogue (Tales / Persona Style) */
+#callout80 {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  z-index: 26;
+  pointer-events: none;
+  max-width: 280px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(9, 13, 24, 0.88);
+  border-left: 3px solid #fbbf24;
+  color: #f8fafc;
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+#callout80.on { opacity: 1; transform: translateY(0); }
+#callout80 b { color: #fde047; margin-right: 5px; }
+
+/* Tactile JRPG/SRPG Command Bar (SP + Tactical Arte + Guard + Soulburn Boost + Stance) */
+#tacticalBar80 {
+  display: none;
+  width: 100%;
+  max-width: 1120px;
+  margin: 6px auto 4px;
+  padding: 6px 8px;
+  background: linear-gradient(180deg, #121929 0%, #0b101c 100%);
+  border: 1px solid rgba(212, 175, 55, 0.34);
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  gap: 6px;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  z-index: 30;
+}
+body.v80-in-battle #tacticalBar80 { display: flex; }
+@media (min-width: 641px) {
+  body.v80-in-battle #tacticalBar80 {
+    position: fixed;
+    left: 50%;
+    bottom: 138px;
+    transform: translateX(-50%);
+    width: min(760px, calc(100vw - 40px));
+    margin: 0;
+    padding: 5px 8px;
+    background: rgba(11, 16, 28, 0.90);
+    backdrop-filter: blur(8px);
+    z-index: 45;
+  }
+  body.v80-in-battle #callout80 { bottom: 68px; }
+}
+
+.sp80-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 82px;
+  padding: 4px 8px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 8px;
+}
+.sp80-lbl { font-size: 10px; font-weight: 800; color: #7dd3fc; letter-spacing: 0.04em; }
+.sp80-pips { display: flex; gap: 3px; margin-top: 3px; }
+.sp80-pip {
+  width: 10px; height: 10px;
+  transform: rotate(45deg);
+  border: 1.5px solid #38bdf8;
+  background: transparent;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+.sp80-pip.on { background: #38bdf8; box-shadow: 0 0 8px rgba(56, 189, 248, 0.8); }
+
+.tb80-actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  flex: 1;
+}
+.tb80-btn {
+  min-height: 44px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  background: linear-gradient(180deg, #1d273c 0%, #111827 100%);
+  color: #f8fafc;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.15;
+  transition: transform 0.1s ease, border-color 0.15s ease, filter 0.15s ease;
+}
+.tb80-btn:active { transform: scale(0.96); }
+.tb80-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+.tb80-btn b { font-size: 12px; font-weight: 800; white-space: nowrap; }
+.tb80-btn small { font-size: 10px; color: #94a3b8; font-weight: 600; margin-top: 2px; white-space: nowrap; }
+
+.tb80-btn.arte { border-color: rgba(56, 189, 248, 0.6); }
+.tb80-btn.arte b { color: #7dd3fc; }
+.tb80-btn.guard { border-color: rgba(52, 211, 153, 0.6); }
+.tb80-btn.guard b { color: #6ee7b7; }
+.tb80-btn.soul { border-color: rgba(251, 191, 36, 0.45); position: relative; overflow: hidden; }
+.tb80-btn.soul.ready {
+  background: linear-gradient(180deg, #7c2d12 0%, #450a0a 100%);
+  border-color: #fde047;
+  box-shadow: 0 0 14px rgba(251, 191, 36, 0.55);
+  animation: pulseSoul80 1.2s ease-in-out infinite;
+}
+.tb80-btn.soul b { color: #fde047; }
+.tb80-btn.stance { border-color: rgba(192, 132, 252, 0.5); }
+.tb80-btn.stance b { color: #e9d5ff; }
+
+@keyframes pulseSoul80 {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.22); }
+}
+
+@media (max-width: 640px) {
+  #jrpgTimeline80 { width: 64px; left: 6px; top: 44px; gap: 3px; }
+  .tl80-row { padding: 3px 4px; font-size: 10px; }
+  .tl80-nm { max-width: 36px; }
+  #comboHud80 { right: 8px; top: 42px; }
+  .cb80-hits { font-size: 20px; }
+  #arteBanner80 { top: auto; bottom: 58px; font-size: 10.5px; padding: 3px 10px; max-width: 88%; overflow: hidden; text-overflow: ellipsis; }
+  #callout80 { max-width: 210px; font-size: 10.5px; bottom: 6px; left: 6px; }
+  #tacticalBar80 { padding: 5px 5px; gap: 4px; margin: 4px auto 2px; }
+  .sp80-box { min-width: 58px; padding: 3px 4px; }
+  .sp80-pip { width: 7px; height: 7px; }
+  .tb80-actions { gap: 4px; }
+  .tb80-btn { padding: 4px 3px; min-height: 44px; }
+  .tb80-btn b { font-size: 10.5px; }
+  .tb80-btn small { font-size: 9px; }
+}
+
 </style>
 
   <link rel="icon" href="data:,">
@@ -4254,7 +4517,7 @@ function getLaneSlotCoords(lane, slotIdx, totalInLane){
   var yMin = NARROW53()?350:395, yMax = 655;
   var step = totalInLane<=1 ? 0 : (yMax - yMin) / Math.max(1, totalInLane - 1);
   var y = totalInLane<=1 ? 520 : (yMin + slotIdx * step);
-  var xOff = NARROW53() ? ((slotIdx % 2 === 0) ? 10 : -10) : ((slotIdx % 2 === 0) ? 18 : -18);
+  var xOff = NARROW53() ? ((slotIdx % 2 === 0) ? 14 : -14) : ((slotIdx % 2 === 0) ? 34 : -34);
   return {x: xBase + xOff, y: y};
 }
 
@@ -4297,7 +4560,7 @@ function buildWaveEnemies(stage, roomType, diff, pn){
   else {
     var pool = stage<=4 ? ['slime','bat','goblin','fox'] : (stage<=9 ? ['goblin','bat','ghost','knight','fox'] : ['goblin','ghost','knight','fox','bat']);
     var cnt = stage<=2 ? 2 : (stage<=7 ? 3 : 4);
-    var s1m = stage===1 ? 0.6 : (stage===2 ? 0.88 : 1.0);
+    var s1m = stage===1 ? 0.88 : (stage===2 ? 0.94 : 1.0);
     for (var i=0;i<cnt;i++) list.push(mk(pool[(stage+i*2)%pool.length], s1m, s1m));
   }
   return list;
@@ -4594,7 +4857,7 @@ function stepBattle(run, b, dt, visual){
           var ml2 = HERO_MEMES[h.id]; if (ml2) trySpeak(h, ml2[Math.floor(Math.random()*ml2.length)], 2.8, false);
           if (!pf74) heroFx54(h, MULTI73[h.id]?[target].concat(near3(target,MULTI73[h.id]-1)):[target], [], false); h.castAt=bgTime; h.skt74=CT74; if (window.__SKM) __SKM.push([h.id,pf74?1:0]); addTrauma(0.5, 12, -4); CAM_ZOOM=Math.max(CAM_ZOOM,1.045); SHOCKWAVES.push({x:target.x,y:target.y-56,r:8,maxR:140,color:h.accent||'#fef08a',t:0.32,maxT:0.32}); spawnBurst(target.x-8,target.y-58,h.accent||'#fef08a',18);
         } else if (h.range>180){
-          BEAMS.push({x1:h.x+30, y1:h.y-60, x2:target.x-18, y2:target.y-56, color:h.primary, t:0.20, bolt:h.arch==='mage'});
+          BEAMS.push({x1:h.x+46, y1:h.y-48, x2:target.x-18, y2:target.y-54, color:h.primary, t:0.20, bolt:h.arch==='mage'});
         } else {
           SLASHES.push({x:target.x-18, y:target.y-58, color:isCrit?'#ffe082':h.primary, t:0.20});
         }
@@ -6855,7 +7118,7 @@ function cam52(dt){
   if (ar < 1.5 && PHASE==='battle' && BATTLE){
     var lo=1e9, hi=-1e9;
     BATTLE.heroes.concat(BATTLE.enemies).forEach(function(u){ if (u.alive){ var _pd=u.boss&&NARROW53()?70:0; lo=Math.min(lo,u.x-_pd); hi=Math.max(hi,u.x+_pd); } });
-    if (hi>lo-1){ tz=NARROW53()?Math.max(0.68, Math.min(1.25, vis/Math.max(430, hi-lo+150))):Math.max(1, Math.min(1.45, vis/Math.max(560, hi-lo+210))); tx=(lo+hi)/2; }
+    if (hi>lo-1){ tz=NARROW53()?Math.max(0.56, Math.min(1.12, vis/Math.max(540, hi-lo+290))):Math.max(1, Math.min(1.45, vis/Math.max(560, hi-lo+210))); tx=(lo+hi)/2; }
   }
   var f = Math.min(1, dt*3.2); if (CAM52.snap && PHASE==='battle'){ f=1; CAM52.snap=false; } CAM52.z += (tz-CAM52.z)*f; CAM52.cx += (tx-CAM52.cx)*f;
   var half = vis/2/CAM52.z, cx = Math.max(half, Math.min(1280-half, CAM52.cx));
@@ -10794,6 +11057,614 @@ title60();
     drawHeroGraphic: drawHeroGraphic,
     drawEnemyGraphic: drawEnemyGraphic,
     syncArenaSideOverlays: syncArenaSideOverlays
+  };
+})();
+
+
+/* ==================== DUNGEON v8.0 JRPG/SRPG TACTICAL ENGINE ==================== */
+(function initDungeonV80Jrpg(){
+  'use strict';
+  var sf = document.querySelector('.stage-frame');
+  if (!sf) return;
+
+  // 1. Mount Stage Overlays (Timeline, Combo, Arte Callout, Party Dialogue) + Tactical Bar
+  if (!document.getElementById('jrpgTimeline80')){
+    var tl = document.createElement('div');
+    tl.id = 'jrpgTimeline80';
+    tl.setAttribute('aria-label', '행동 순서 타임라인');
+    sf.appendChild(tl);
+  }
+  if (!document.getElementById('comboHud80')){
+    var cb = document.createElement('div');
+    cb.id = 'comboHud80';
+    cb.innerHTML = '<div class="cb80-hits"><span id="cb80Num">0</span><small>HITS</small></div><div class="cb80-dmg" id="cb80Dmg">0 DMG</div>';
+    sf.appendChild(cb);
+  }
+  if (!document.getElementById('arteBanner80')){
+    var ab = document.createElement('div');
+    ab.id = 'arteBanner80';
+    sf.appendChild(ab);
+  }
+  if (!document.getElementById('callout80')){
+    var co = document.createElement('div');
+    co.id = 'callout80';
+    sf.appendChild(co);
+  }
+  if (!document.getElementById('tacticalBar80')){
+    var tb = document.createElement('div');
+    tb.id = 'tacticalBar80';
+    tb.innerHTML =
+      '<div class="sp80-box" title="공유 스킬 포인트(SP): 평타·격파로 충전">' +
+        '<span class="sp80-lbl">SP <span id="sp80Val">3</span>/5</span>' +
+        '<div class="sp80-pips" id="sp80Pips"><i class="sp80-pip on"></i><i class="sp80-pip on"></i><i class="sp80-pip on"></i><i class="sp80-pip"></i><i class="sp80-pip"></i></div>' +
+      '</div>' +
+      '<div class="tb80-actions">' +
+        '<button type="button" class="tb80-btn arte" id="btnArte80"><b>⚡ 약점 강타</b><small>1 SP · 격파 특화</small></button>' +
+        '<button type="button" class="tb80-btn guard" id="btnGuard80"><b>🛡 전술 방어</b><small>1 SP · 전원 쉴드</small></button>' +
+        '<button type="button" class="tb80-btn soul" id="btnSoul80" disabled><b>🔥 합동기</b><small id="soul80Pct">소울 0%</small></button>' +
+        '<button type="button" class="tb80-btn stance" id="btnStance80"><b>⚔ 균형</b><small>전술 태세</small></button>' +
+      '</div>';
+    var dock = document.getElementById('dock53');
+    if (dock && dock.parentNode) dock.parentNode.insertBefore(tb, dock);
+    else sf.insertAdjacentElement('afterend', tb);
+  }
+
+  // 2. WebAudio JRPG Distinct SFX (Weakness Break Shatter, Tactical Arte, Boost Strike)
+  function playV80Sfx(kind){
+    try {
+      ensureAudio();
+      if (!audioCtx) return;
+      var t = audioCtx.currentTime, out = audioOut('sfx');
+      if (kind === 'break'){
+        // Crisp glass-shatter + triumphant brass triad (Honkai/Persona Break feel)
+        [880, 1174.66, 1567.98].forEach(function(freq, i){
+          var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+          o.type = i === 0 ? 'sawtooth' : 'triangle';
+          o.frequency.setValueAtTime(freq, t + i*0.035);
+          o.frequency.exponentialRampToValueAtTime(freq * 1.12, t + i*0.035 + 0.18);
+          g.gain.setValueAtTime(0.11, t + i*0.035);
+          g.gain.exponentialRampToValueAtTime(0.001, t + i*0.035 + 0.28);
+          o.connect(g); g.connect(out);
+          o.start(t + i*0.035); o.stop(t + i*0.035 + 0.30);
+        });
+      } else if (kind === 'soul'){
+        // Deep dramatic sub-sweep + bright harmonic burst (Tales/Epic Seven S3)
+        var o1 = audioCtx.createOscillator(), g1 = audioCtx.createGain();
+        o1.type = 'sawtooth';
+        o1.frequency.setValueAtTime(110, t);
+        o1.frequency.exponentialRampToValueAtTime(440, t + 0.22);
+        g1.gain.setValueAtTime(0.14, t);
+        g1.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
+        o1.connect(g1); g1.connect(out); o1.start(t); o1.stop(t + 0.46);
+        [523.25, 659.25, 783.99, 1046.5].forEach(function(f, idx){
+          var o2 = audioCtx.createOscillator(), g2 = audioCtx.createGain();
+          o2.type = 'triangle';
+          o2.frequency.setValueAtTime(f, t + 0.08 + idx*0.04);
+          g2.gain.setValueAtTime(0.08, t + 0.08 + idx*0.04);
+          g2.gain.exponentialRampToValueAtTime(0.001, t + 0.38 + idx*0.04);
+          o2.connect(g2); g2.connect(out);
+          o2.start(t + 0.08 + idx*0.04); o2.stop(t + 0.40 + idx*0.04);
+        });
+      } else if (kind === 'guard'){
+        var o3 = audioCtx.createOscillator(), g3 = audioCtx.createGain();
+        o3.type = 'sine';
+        o3.frequency.setValueAtTime(340, t);
+        o3.frequency.exponentialRampToValueAtTime(680, t + 0.16);
+        g3.gain.setValueAtTime(0.10, t);
+        g3.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+        o3.connect(g3); g3.connect(out); o3.start(t); o3.stop(t + 0.25);
+      }
+    } catch(e){}
+  }
+
+  // 3. Callouts & Arte Banner Helpers
+  var arteTimer = null, calloutTimer = null;
+  function showArteBanner(txt){
+    var el = document.getElementById('arteBanner80');
+    if (!el) return;
+    el.textContent = txt;
+    el.classList.add('on');
+    clearTimeout(arteTimer);
+    arteTimer = setTimeout(function(){ el.classList.remove('on'); }, 1350);
+  }
+  function showCallout(speaker, line){
+    var el = document.getElementById('callout80');
+    if (!el) return;
+    el.innerHTML = '<b>' + speaker + '</b>' + line;
+    el.classList.add('on');
+    clearTimeout(calloutTimer);
+    calloutTimer = setTimeout(function(){ el.classList.remove('on'); }, 2200);
+  }
+
+  // 4. Initialize JRPG Tactical State on Battle Start
+  var WEAK_ROLES = [
+    { role: 'growth',   lbl: '성장', ico: '⚡', col: '#38bdf8' },
+    { role: 'dividend', lbl: '배당', ico: '✦', col: '#fbbf24' },
+    { role: 'bond',     lbl: '방어', ico: '🛡', col: '#34d399' }
+  ];
+  function initV80Battle(b){
+    if (!b || b.v80) return;
+    b.v80 = {
+      sp: 3.0,
+      maxSp: 5,
+      soul: 25,
+      maxSoul: 100,
+      comboHits: 0,
+      comboDmg: 0,
+      comboT: 0,
+      breaksCount: 0,
+      artesUsed: 0,
+      soulsUsed: 0,
+      atkBuffT: 0,
+      guardBuffT: 0
+    };
+    b.enemies.forEach(function(e, idx){
+      e.breakMax = e.boss ? 10 : (e.elite ? 6 : 4);
+      e.breakVal = e.breakMax;
+      e.brokenT = 0;
+      e.weakDef = WEAK_ROLES[(idx + (RUN ? RUN.stage : 1)) % WEAK_ROLES.length];
+      e.intentKind = e.boss ? 'heavy' : (idx % 2 === 0 ? 'atk' : 'aoe');
+      var dScale = (RUN && RUN.diff >= 2) ? 1.38 : ((RUN && RUN.diff === 1) ? 1.22 : 1.08);
+      e.maxHp = Math.round(e.maxHp * dScale);
+      e.hp = e.maxHp;
+      e.atk = Math.round(e.atk * (1 + (dScale - 1) * 0.75));
+    });
+  }
+
+  var _origInitBattle = initBattleState;
+  initBattleState = function(run, roomType){
+    var b = _origInitBattle.apply(this, arguments);
+    initV80Battle(b);
+    return b;
+  };
+
+  // 5. Hook Step Battle: Toughness Break, SP/Soul Gain, Combo Decay, Enemy Intent & Stun
+  function applyToughnessShred(b, target, amount, isWeak, visual){
+    if (!b || !b.v80 || !target || !target.alive) return false;
+    if (target.brokenT > 0) return false;
+    target.breakVal = Math.max(0, (target.breakVal || 0) - amount);
+    if (isWeak && visual){
+      spawnFloat(target.x + 22, target.y - (target.boss ? 215 : 138), 'WEAK!', '#fde047', true);
+    }
+    if (target.breakVal <= 0){
+      target.brokenT = 2.1;
+      target.cd = Math.max(target.cd || 0, 2.1);
+      if (target.charging > 0) target.charging = 0; // Interrupt boss charge!
+      b.v80.breaksCount++;
+      b.v80.sp = Math.min(b.v80.maxSp, b.v80.sp + 0.6);
+      b.v80.soul = Math.min(b.v80.maxSoul, b.v80.soul + 15);
+      if (visual){
+        playV80Sfx('break');
+        triggerSakuraiHitstop(0.065, null, target, 1.2);
+        addTrauma(0.42, 8, -3);
+        triggerImpactFrame(target.x, target.y - 54, 0.05, '#fde047');
+        SHOCKWAVES.push({x:target.x, y:target.y-52, r:10, maxR:110, color:'#fde047', t:0.28, maxT:0.28});
+        spawnFloat(target.x, target.y - (target.boss ? 235 : 155), 'BREAK! 약점 격파!', '#fde047', true);
+        showArteBanner('⚡ WEAKNESS BREAK — ' + target.name + ' 행동 지연!');
+        var lead = b.heroes.find(function(h){ return h.alive; });
+        if (lead) showCallout(nm73(lead.name), '약점 격파! 지금 몰아붙여!');
+      }
+      return true;
+    }
+    return false;
+  }
+
+  var _origStepBattle = stepBattle;
+  stepBattle = function(run, b, dt, visual){
+    if (b && !b.v80) initV80Battle(b);
+    var v = b && b.v80;
+    // Snapshot enemy HP & hits before step to track real damage/hits cleanly
+    var preHp = b ? b.enemies.map(function(e){ return e.hp; }) : [];
+    var preHits = b ? b.heroes.map(function(h){ return h.hits || 0; }) : [];
+
+    // Pause broken enemies & apply buff timers
+    if (v && b){
+      if (v.atkBuffT > 0) v.atkBuffT = Math.max(0, v.atkBuffT - dt);
+      if (v.guardBuffT > 0) v.guardBuffT = Math.max(0, v.guardBuffT - dt);
+      if (v.comboT > 0){
+        v.comboT -= dt;
+        if (v.comboT <= 0){ v.comboHits = 0; v.comboDmg = 0; }
+      }
+      b.enemies.forEach(function(e){
+        if (!e.alive) return;
+        if (e.brokenT > 0){
+          e.brokenT = Math.max(0, e.brokenT - dt);
+          e.cd = Math.max(e.cd || 0, 0.35);
+          if (e.brokenT <= 0){ e.breakVal = e.breakMax; } // Recover toughness bar after break ends
+        }
+      });
+    }
+
+    _origStepBattle.apply(this, arguments);
+
+    // Post-step: Detect hits, grant SP & Soul, apply Break Bonus Damage & Toughness Shred
+    if (v && b && !b.done){
+      var anyHit = false;
+      var totalDeltaDmg = 0;
+      b.enemies.forEach(function(e, ei){
+        var lost = (preHp[ei] || 0) - e.hp;
+        if (lost > 0){
+          totalDeltaDmg += lost;
+          // Break Vulnerability (+45% extra damage while Broken!)
+          if (e.brokenT > 0 && e.alive){
+            var bonus = Math.round(lost * 0.22);
+            e.hp = Math.max(0, e.hp - bonus);
+            totalDeltaDmg += bonus;
+            if (e.hp <= 0){ e.alive = false; run.kills++; if (e.boss) run.bossesKilled++; }
+          }
+          // ATK Buff bonus (+25%)
+          if (v.atkBuffT > 0 && e.alive){
+            var ab = Math.round(lost * 0.14);
+            e.hp = Math.max(0, e.hp - ab);
+            totalDeltaDmg += ab;
+            if (e.hp <= 0){ e.alive = false; run.kills++; if (e.boss) run.bossesKilled++; }
+          }
+        }
+      });
+
+      b.heroes.forEach(function(h, hi){
+        var dh = (h.hits || 0) - (preHits[hi] || 0);
+        if (dh > 0){
+          anyHit = true;
+          v.comboHits += dh;
+          v.sp = Math.min(v.maxSp, v.sp + 0.14 * dh);
+          v.soul = Math.min(v.maxSoul, v.soul + 3.0 * dh);
+          // Shred toughness on lowest-HP/front living enemy
+          var tgt = b.enemies.find(function(e){ return e.alive; });
+          if (tgt){
+            var isWeak = tgt.weakDef && (h.role === tgt.weakDef.role || (tgt.weakDef.role==='growth' && h.role==='leverage') || (tgt.weakDef.role==='bond' && h.role==='hedge'));
+            applyToughnessShred(b, tgt, isWeak ? 1.05 : 0.65, isWeak, visual);
+          }
+        }
+      });
+      if (totalDeltaDmg > 0){
+        v.comboDmg += Math.round(totalDeltaDmg);
+        v.comboT = 3.4;
+      }
+      if (anyHit && visual){
+        var cbEl = document.getElementById('comboHud80');
+        if (cbEl){ cbEl.classList.remove('pop'); void cbEl.offsetWidth; cbEl.classList.add('pop'); }
+      }
+    }
+  };
+
+  // Hook Guard Buff damage reduction cleanly
+  var _origApplyHeroDmg = applyHeroDmg;
+  applyHeroDmg = function(run, b, h, raw, attacker, stanceDef, visual){
+    var mult = (b && b.v80 && b.v80.guardBuffT > 0) ? 0.72 : 1.0;
+    return _origApplyHeroDmg.call(this, run, b, h, raw * mult, attacker, stanceDef, visual);
+  };
+
+  // 6. Active Tactical Actions (SP Arte, Guard, Soulburn Boost Strike, Stance)
+  function triggerTacticalArte(b, visual){
+    if (!b || !b.v80 || b.done || b.v80.sp < 1) return false;
+    var lead = b.heroes.find(function(h){ return h.alive; });
+    var tgt = b.enemies.find(function(e){ return e.alive && e.boss; }) || b.enemies.find(function(e){ return e.alive; });
+    if (!lead || !tgt) return false;
+    b.v80.sp = Math.max(0, b.v80.sp - 1);
+    b.v80.artesUsed++;
+    b.v80.atkBuffT = 6.0;
+    b.v80.soul = Math.min(b.v80.maxSoul, b.v80.soul + 8);
+    var dmg = Math.round(lead.atk * 1.40 * (tgt.brokenT > 0 ? 1.25 : 1.0));
+    tgt.hp = Math.max(0, tgt.hp - dmg);
+    tgt.flash = 0.25;
+    tgt.knock = Math.max(tgt.knock || 0, 32);
+    b.v80.comboHits += 2;
+    b.v80.comboDmg += dmg;
+    b.v80.comboT = 3.4;
+    if (tgt.hp <= 0 && tgt.alive){ tgt.alive = false; if (RUN){ RUN.kills++; if (tgt.boss) RUN.bossesKilled++; } }
+    if (visual){
+      playImpactSfx('skill');
+      SLASHES.push({x:tgt.x-12, y:tgt.y-56, color:'#38bdf8', t:0.26});
+      SHOCKWAVES.push({x:tgt.x, y:tgt.y-54, r:8, maxR:92, color:'#38bdf8', t:0.24, maxT:0.24});
+      spawnBurst(tgt.x, tgt.y-54, '#7dd3fc', 12);
+      spawnFloat(tgt.x, tgt.y - (tgt.boss ? 210 : 132), dmg + '!', '#7dd3fc', true);
+      triggerSakuraiHitstop(0.05, lead, tgt, 1.0);
+      addTrauma(0.28, 6, -2);
+      showArteBanner('⚡ ' + nm73(lead.name) + ' — 약점 강타! (공격력 +25%)');
+      showCallout(nm73(lead.name), '틈이 보인다! 전술 강타!');
+    }
+    applyToughnessShred(b, tgt, 2.2, true, visual);
+    return true;
+  }
+
+  function triggerTacticalGuard(b, visual){
+    if (!b || !b.v80 || b.done || b.v80.sp < 1) return false;
+    b.v80.sp = Math.max(0, b.v80.sp - 1);
+    b.v80.guardBuffT = 3.8;
+    b.v80.soul = Math.min(b.v80.maxSoul, b.v80.soul + 14);
+    b.heroes.forEach(function(h){
+      if (!h.alive) return;
+      var sh = Math.round(h.maxHp * 0.16);
+      h.shield = (h.shield || 0) + sh;
+      if (visual) spawnFloat(h.x, h.y - 120, '+' + sh + ' 쉴드', '#6ee7b7', false);
+    });
+    if (visual){
+      playV80Sfx('guard');
+      showArteBanner('🛡 전술 방어 전개 — 전원 쉴드 & 피해 40% 감소');
+      var lead = b.heroes.find(function(h){ return h.alive; });
+      if (lead) showCallout(nm73(lead.name), '전원 방어 태세! 공세를 버텨낸다!');
+    }
+    return true;
+  }
+
+  function triggerBoostStrike(b, visual){
+    if (!b || !b.v80 || b.done || b.v80.soul < 100) return false;
+    var aliveH = b.heroes.filter(function(h){ return h.alive; });
+    var aliveE = b.enemies.filter(function(e){ return e.alive; });
+    if (!aliveH.length || !aliveE.length) return false;
+    b.v80.soul = 0;
+    b.v80.soulsUsed++;
+    var partyAtk = aliveH.reduce(function(s, h){ return s + h.atk; }, 0);
+    var totalDmg = 0;
+    aliveE.forEach(function(e){
+      var d = Math.round(partyAtk * 1.15 * (e.brokenT > 0 ? 1.20 : 1.0));
+      e.hp = Math.max(0, e.hp - d);
+      e.flash = 0.32;
+      e.knock = 45;
+      totalDmg += d;
+      if (e.hp <= 0 && e.alive){ e.alive = false; if (RUN){ RUN.kills++; if (e.boss) RUN.bossesKilled++; } }
+      if (visual){
+        spawnBurst(e.x, e.y - 56, '#fde047', 16);
+        SHOCKWAVES.push({x:e.x, y:e.y-56, r:12, maxR:130, color:'#fde047', t:0.32, maxT:0.32});
+        spawnFloat(e.x, e.y - (e.boss ? 225 : 145), d + '!!', '#fde047', true);
+      }
+      if (e.alive) applyToughnessShred(b, e, e.breakMax, true, visual);
+    });
+    aliveH.forEach(function(h){
+      var heal = Math.round(h.maxHp * 0.14);
+      h.hp = Math.min(h.maxHp, h.hp + heal);
+    });
+    b.v80.comboHits += aliveH.length * 2;
+    b.v80.comboDmg += totalDmg;
+    b.v80.comboT = 4.0;
+    if (visual){
+      playV80Sfx('soul');
+      if (typeof showUltCutin === 'function'){
+        showUltCutin('SOULBURN · BOOST STRIKE', '종목 기사단 총공격!', aliveH.map(function(h){ return nm73(h.name); }).join(' × '), false);
+      }
+      triggerSakuraiHitstop(0.08, aliveH[0], aliveE[0], 1.4);
+      addTrauma(0.65, 12, -5);
+      showArteBanner('🔥 BOOST STRIKE — 전원 연계 필살기!');
+      showCallout(nm73(aliveH[0].name), '지금이다! 모두 한 번에 마무리하자!');
+    }
+    return true;
+  }
+
+  // Wire Tactical Buttons
+  var bArte = document.getElementById('btnArte80');
+  var bGuard = document.getElementById('btnGuard80');
+  var bSoul = document.getElementById('btnSoul80');
+  var bStance = document.getElementById('btnStance80');
+  if (bArte) bArte.onclick = function(){ if (PHASE==='battle' && BATTLE) triggerTacticalArte(BATTLE, true); };
+  if (bGuard) bGuard.onclick = function(){ if (PHASE==='battle' && BATTLE) triggerTacticalGuard(BATTLE, true); };
+  if (bSoul) bSoul.onclick = function(){ if (PHASE==='battle' && BATTLE) triggerBoostStrike(BATTLE, true); };
+  if (bStance) bStance.onclick = function(){
+    var order = ['bal', 'atk', 'def'];
+    var labels = { bal: ['⚔ 균형', '전술 태세'], atk: ['🔥 공세', '공격 +12%'], def: ['🛡 수비', '피해 -14%'] };
+    var next = order[(order.indexOf(STANCE) + 1) % order.length];
+    STANCE = next;
+    bStance.innerHTML = '<b>' + labels[next][0] + '</b><small>' + labels[next][1] + '</small>';
+    try { playSfx('coin'); } catch(e){}
+  };
+
+  // 7. Darkest Dungeon / Epic Seven Lighting Clamping & Toughness + Intent Canvas Layer
+  var _origDrawBg80 = drawStageBackground;
+  drawStageBackground = function(act, t){
+    _origDrawBg80.apply(this, arguments);
+    if (!ctx) return;
+    // Value clamping & dramatic vignette + central brass spotlight so units & bars pop!
+    ctx.save();
+    // Floor value clamp (reduces washed-out bright ivory marble glare)
+    var fg = ctx.createLinearGradient(0, 260, 0, 720);
+    fg.addColorStop(0, 'rgba(8, 12, 24, 0.22)');
+    fg.addColorStop(0.55, 'rgba(10, 14, 26, 0.34)');
+    fg.addColorStop(1, 'rgba(6, 9, 18, 0.56)');
+    ctx.fillStyle = fg;
+    ctx.fillRect(0, 0, 1280, 720);
+
+    // Central warm torch/brass spotlight (Darkest Dungeon / TFT focal pool)
+    var spg = ctx.createRadialGradient(640, 470, 60, 640, 470, 620);
+    spg.addColorStop(0, 'rgba(251, 211, 141, 0.12)');
+    spg.addColorStop(0.55, 'rgba(12, 18, 32, 0.08)');
+    spg.addColorStop(1, 'rgba(4, 7, 15, 0.58)');
+    ctx.fillStyle = spg;
+    ctx.fillRect(0, 0, 1280, 720);
+    ctx.restore();
+  };
+
+  var _origDrawArena80 = drawArena;
+  drawArena = function(dt){
+    _origDrawArena80.apply(this, arguments);
+    if (PHASE !== 'battle' || !BATTLE || !BATTLE.v80 || !ctx) return;
+    var v = BATTLE.v80;
+    ctx.save();
+    if (NARROW53()){
+      ctx.translate(640, 700);
+      ctx.scale(CAM52.z, CAM52.z);
+      ctx.translate(-CAM52.cx, -690);
+    }
+    // Draw Honkai-style White Toughness Bar + Enemy Intent + Buff Pills cleanly over enemies
+    BATTLE.enemies.forEach(function(e){
+      if (!e.alive) return;
+      var bw = e.boss ? 170 : (e.elite ? 100 : (NARROW53() ? 78 : 66));
+      var topY = e.boss ? (e.y - 274) : (e.elite ? (e.y - 207) : (e.y - 134 * BIG54()));
+      var ratio = e.breakMax ? Math.max(0, (e.breakVal || 0) / e.breakMax) : 0;
+
+      // White Toughness / Break Bar right above HP bar
+      ctx.fillStyle = 'rgba(8, 12, 22, 0.85)';
+      ctx.fillRect(e.x - bw/2 - 1, topY - 1, bw + 2, 7);
+      ctx.fillStyle = e.brokenT > 0 ? '#fbbf24' : '#f8fafc';
+      ctx.fillRect(e.x - bw/2, topY, bw * (e.brokenT > 0 ? (e.brokenT / 2.8) : ratio), 5);
+
+      // Enemy Intent Badge + Weakness Icon above Toughness Bar
+      var intentTxt = e.brokenT > 0
+        ? ('💫 격파 ' + e.brokenT.toFixed(1) + 's')
+        : (e.charging > 0 ? '⚡ 전멸기 충전!' : ((e.weakDef ? e.weakDef.ico : '⚡') + ' ⚔ ' + Math.round(e.atk)));
+      var pillBg = e.brokenT > 0 ? 'rgba(120, 53, 15, 0.92)' : (e.charging > 0 ? 'rgba(159, 18, 57, 0.95)' : 'rgba(15, 23, 42, 0.88)');
+      var pillBd = e.brokenT > 0 ? '#fbbf24' : (e.charging > 0 ? '#fb7185' : '#64748b');
+      ctx.font = '800 ' + (NARROW53() ? 14 : 11.5) + 'px Pretendard,sans-serif';
+      var tw = ctx.measureText(intentTxt).width + 14;
+      var py = topY - 22;
+      ctx.fillStyle = pillBg;
+      ctx.strokeStyle = pillBd;
+      ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.roundRect(e.x - tw/2, py, tw, 18, 5); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = e.brokenT > 0 ? '#fef08a' : '#f8fafc';
+      ctx.textAlign = 'center';
+      ctx.fillText(intentTxt, e.x, py + 13);
+    });
+
+    // Draw Active Party Buff Pills (ATK↑ / GUARD) above heroes
+    if (v.atkBuffT > 0 || v.guardBuffT > 0){
+      BATTLE.heroes.forEach(function(h){
+        if (!h.alive) return;
+        var pills = [];
+        if (v.atkBuffT > 0) pills.push({ t: '공↑' + Math.ceil(v.atkBuffT), c: '#38bdf8' });
+        if (v.guardBuffT > 0) pills.push({ t: '방↑' + Math.ceil(v.guardBuffT), c: '#34d399' });
+        var px0 = h.x - (pills.length * 36) / 2;
+        var py0 = h.y - 118 * BIG54();
+        pills.forEach(function(p, idx){
+          ctx.fillStyle = 'rgba(10, 15, 28, 0.9)';
+          ctx.strokeStyle = p.c;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.roundRect(px0 + idx * 38, py0, 34, 15, 4); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = p.c;
+          ctx.font = '800 9.5px Pretendard,sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(p.t, px0 + idx * 38 + 17, py0 + 11);
+        });
+      });
+    }
+    ctx.restore();
+  };
+
+  // 8. Sync HUD (Action Order Timeline, SP Pips, Soulburn Ready, Combo Counter)
+  function syncV80Hud(){
+    var inB = (PHASE === 'battle' && BATTLE && !BATTLE.done);
+    document.body.classList.toggle('v80-in-battle', !!inB);
+    if (!inB || !BATTLE.v80) return;
+    var v = BATTLE.v80;
+
+    // SP Pips & Buttons
+    var spInt = Math.floor(v.sp);
+    var spVal = document.getElementById('sp80Val');
+    if (spVal) spVal.textContent = spInt;
+    var pips = document.querySelectorAll('#sp80Pips .sp80-pip');
+    for (var i = 0; i < pips.length; i++) pips[i].classList.toggle('on', i < spInt);
+    if (bArte) bArte.disabled = spInt < 1;
+    if (bGuard) bGuard.disabled = spInt < 1;
+    var soulPct = Math.min(100, Math.floor(v.soul));
+    var sLbl = document.getElementById('soul80Pct');
+    if (sLbl) sLbl.textContent = soulPct >= 100 ? '발동 가능!' : ('소울 ' + soulPct + '%');
+    if (bSoul){
+      bSoul.disabled = soulPct < 100;
+      bSoul.classList.toggle('ready', soulPct >= 100);
+    }
+
+    // Combo Counter
+    var cbEl = document.getElementById('comboHud80');
+    if (cbEl){
+      cbEl.classList.toggle('on', v.comboHits > 0);
+      var cn = document.getElementById('cb80Num'), cd = document.getElementById('cb80Dmg');
+      if (cn) cn.textContent = v.comboHits;
+      if (cd) cd.textContent = v.comboDmg.toLocaleString('ko-KR') + ' DMG';
+    }
+
+    // Left Action Order / CR Timeline (top 5 units by next action countdown)
+    var tlEl = document.getElementById('jrpgTimeline80');
+    if (tlEl){
+      var units = [];
+      BATTLE.heroes.forEach(function(h){
+        if (h.alive) units.push({ nm: nm73(h.name), av: Math.max(0, Math.round((h.cd || 0) * 100)), isE: false, brk: false });
+      });
+      BATTLE.enemies.forEach(function(e){
+        if (e.alive) units.push({ nm: (e.boss ? '보스' : e.name.slice(0,4)), av: Math.max(0, Math.round(((e.brokenT > 0 ? e.brokenT : (e.cd || 0))) * 100)), isE: true, brk: e.brokenT > 0 });
+      });
+      units.sort(function(a, b2){ return a.av - b2.av; });
+      var rows = '<div class="tl80-hdr">행동 순서</div>';
+      units.slice(0, 5).forEach(function(u, idx){
+        rows += '<div class="tl80-row' + (u.isE ? ' enemy' : '') + (u.brk ? ' broken' : '') + (idx === 0 ? ' first' : '') + '">' +
+                '<span class="tl80-nm">' + u.nm + '</span>' +
+                '<span class="tl80-av">' + (u.brk ? '격파' : u.av) + '</span></div>';
+      });
+      tlEl.innerHTML = rows;
+    }
+  }
+
+  var _origUpdateHud80 = updateHud;
+  updateHud = function(){
+    _origUpdateHud80.apply(this, arguments);
+    try { syncV80Hud(); } catch(e){}
+  };
+
+  // 9. Expose Diagnostic & 25-Run Real Balance Simulator (with active SP/Break AI)
+  window.__DUNGEON_V80__ = {
+    version: '8.0-jrpg-srpg-tactical',
+    getState: function(){
+      return {
+        phase: PHASE,
+        stage: RUN ? RUN.stage : 0,
+        v80: BATTLE && BATTLE.v80 ? BATTLE.v80 : null,
+        heroes: BATTLE ? BATTLE.heroes.filter(function(h){ return h.alive; }).length : 0,
+        enemies: BATTLE ? BATTLE.enemies.filter(function(e){ return e.alive; }).length : 0
+      };
+    },
+    triggerArte: function(){ return BATTLE ? triggerTacticalArte(BATTLE, true) : false; },
+    triggerGuard: function(){ return BATTLE ? triggerTacticalGuard(BATTLE, true) : false; },
+    triggerSoul: function(){ return BATTLE ? triggerBoostStrike(BATTLE, true) : false; },
+    simRuns: function(n, diffId){
+      n = n || 25;
+      diffId = typeof diffId === 'number' ? diffId : 1;
+      var clears = 0, totalStage = 0, totalBreaks = 0, totalArtes = 0, totalSouls = 0, totalTime = 0;
+      for (var r = 0; r < n; r++){
+        var simRun = {
+          diff: diffId, stage: 1, maxStage: 12, gold: 40, stones: 2, partyCap: 4,
+          party: [createHeroInstance('jnj', 100, {atk:0,hp:0,gold:0,stone:0,seed:0}), createHeroInstance('nvda', 100, {atk:0,hp:0,gold:0,stone:0,seed:0})],
+          bag: [], relics: [], kills: 0, bossesKilled: 0, regime: REGIMES[0], meta: {atk:0,hp:0,gold:0,stone:0,seed:0}
+        };
+        var won = false;
+        while (simRun.stage <= 12){
+          var rt = (simRun.stage % 4 === 0) ? 'boss' : (simRun.stage % 4 === 3 ? 'elite' : 'normal');
+          var sb = initBattleState(simRun, rt);
+          var t = 0;
+          while (!sb.done && t < 45){
+            // Smart tactical AI: spend SP on Arte/Guard & fire Boost Strike at 100%
+            if (sb.v80){
+              if (sb.v80.soul >= 100) triggerBoostStrike(sb, false);
+              else if (sb.v80.sp >= 2 && sb.heroes.some(function(h){ return h.alive && h.hp < h.maxHp * 0.6; })) triggerTacticalGuard(sb, false);
+              else if (sb.v80.sp >= 2) triggerTacticalArte(sb, false);
+            }
+            stepBattle(simRun, sb, 0.1, false);
+            t += 0.1;
+          }
+          totalTime += t;
+          if (sb.v80){ totalBreaks += sb.v80.breaksCount; totalArtes += sb.v80.artesUsed; totalSouls += sb.v80.soulsUsed; }
+          var wonFloor = (sb.result === 'win' || sb.won === true || sb.enemies.every(function(e){ return !e.alive; })); if (!wonFloor) break;
+          if (simRun.stage === 12){ won = true; clears++; break; }
+          // Simple roguelite growth between floors
+          simRun.stage++;
+          simRun.gold += (rt === 'boss' ? 58 : (rt === 'elite' ? 32 : 22));
+          simRun.stones += (rt === 'boss' ? 6 : (rt === 'elite' ? 4 : 3));
+          if (simRun.party.length < simRun.partyCap && simRun.stage <= 5){
+            var pool = ['tsla','aapl','msft','amd','gld','tlt'];
+            addHeroToParty(simRun, pool[simRun.stage % pool.length], 100);
+          }
+          simRun.party.forEach(function(h){
+            if (simRun.stones >= 2 && h.sLv < 3){ simRun.stones -= (h.sLv===1?1:2); h.sLv++; recalcHeroStats(h); }
+          });
+        }
+        totalStage += simRun.stage;
+      }
+      return {
+        runs: n, diffId: diffId, clears: clears,
+        winRatePct: Math.round((clears / n) * 1000) / 10,
+        avgStage: Math.round((totalStage / n) * 10) / 10,
+        avgBreaksPerRun: Math.round((totalBreaks / n) * 10) / 10,
+        avgArtesPerRun: Math.round((totalArtes / n) * 10) / 10,
+        avgSoulsPerRun: Math.round((totalSouls / n) * 10) / 10
+      };
+    }
   };
 })();
 

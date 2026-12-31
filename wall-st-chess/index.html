@@ -9470,12 +9470,15 @@ window.__EST2={"r": [window.__IB_ART__["a3"], window.__IB_ART__["a4"], window.__
       const c = document.createElement('canvas');
       c.width = 96; c.height = 48;
       const g = c.getContext('2d');
-      const gr = g.createRadialGradient(48, 24, 4, 48, 24, 46);
-      gr.addColorStop(0, 'rgba(10, 8, 6, 0.62)');
-      gr.addColorStop(0.58, 'rgba(10, 8, 6, 0.28)');
-      gr.addColorStop(1, 'rgba(10, 8, 6, 0)');
+      const gr = g.createRadialGradient(48, 24, 3, 48, 24, 46);
+      gr.addColorStop(0, 'rgba(4, 6, 12, 0.80)');
+      gr.addColorStop(0.36, 'rgba(6, 9, 16, 0.52)');
+      gr.addColorStop(0.68, 'rgba(8, 10, 18, 0.22)');
+      gr.addColorStop(1, 'rgba(8, 10, 18, 0)');
       g.fillStyle = gr;
       g.beginPath(); g.ellipse(48, 24, 46, 22, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = 'rgba(2, 4, 10, 0.55)';
+      g.beginPath(); g.ellipse(48, 24, 24, 10, 0, 0, Math.PI * 2); g.fill();
       this.shadowSprite = c;
       return c;
     },
@@ -13749,5 +13752,100 @@ window.__FIN32=window.__IB_ART__["a477"];
   if(typeof document !== 'undefined') document.addEventListener('DOMContentLoaded', patchV2434);
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
+
+<style id="chess-v2435-polish">
+/* v24.35: 44px high-contrast hub link + mobile HUD non-clipping + Theme 1 vignette value hierarchy */
+.ibhub.cn {
+  min-height: 44px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 0 14px !important;
+  margin: 10px 0 0 10px !important;
+  border-radius: 999px !important;
+  background: rgba(9, 13, 24, 0.80) !important;
+  border: 1px solid rgba(251, 191, 36, 0.34) !important;
+  color: #F1F5F9 !important;
+  opacity: 0.96 !important;
+  font-weight: 700 !important;
+  font-size: 12.5px !important;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+}
+.ibhub.cn:hover, .ibhub.cn:focus-visible {
+  background: rgba(15, 23, 42, 0.95) !important;
+  border-color: rgba(251, 191, 36, 0.72) !important;
+  color: #FDE68A !important;
+  text-decoration: none !important;
+}
+#stageAtmoTint {
+  mix-blend-mode: normal !important;
+  box-shadow: inset 0 0 90px rgba(3, 7, 18, 0.58) !important;
+}
+#bossIntentBar {
+  background: linear-gradient(90deg, rgba(15,23,42,0.92), rgba(30,27,45,0.88), rgba(15,23,42,0.92)) !important;
+  border: 1px solid rgba(245, 158, 11, 0.38) !important;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.35) !important;
+}
+@media (max-width: 640px) {
+  .top-plaque {
+    min-height: 46px !important;
+    padding: 3px 6px !important;
+    gap: 4px !important;
+    flex-wrap: nowrap !important;
+    overflow: hidden !important;
+  }
+  .hud-center {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    justify-content: flex-start !important;
+    gap: 4px !important;
+    overflow: visible !important;
+  }
+  .wave-dial {
+    flex: 0 0 auto !important;
+    padding: 4px 7px !important;
+    gap: 3px !important;
+  }
+  .wave-num {
+    font-size: 12px !important;
+    white-space: nowrap !important;
+    letter-spacing: -0.02em !important;
+  }
+  .hp-tube {
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+    padding: 4px 6px !important;
+    gap: 3px !important;
+  }
+  .hp-val {
+    font-size: 12px !important;
+    white-space: nowrap !important;
+  }
+  .hp-tube .hp-bar, .hp-tube .tube-track {
+    max-width: 34px !important;
+  }
+  .hud-right {
+    flex: 0 0 auto !important;
+    gap: 3px !important;
+  }
+  .hud-right { gap: 2px !important; }
+  body .top-plaque .hud-right .brass-icon-btn {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    padding: 0 !important;
+    font-size: 14px !important;
+  }
+  .hp-lbl { display: none !important; }
+  .hp-tube::before { content: "♥"; color: #f87171; font-size: 12px; margin-right: 2px; }
+}
+@media (max-width: 380px) {
+  .wave-num, .hp-val { font-size: 11px !important; }
+  .wave-dial, .hp-tube { padding: 3px 5px !important; }
+  body .top-plaque body .top-plaque .hud-right .brass-icon-btn { width: 32px !important; height: 32px !important; min-width: 32px !important; font-size: 13px !important; }
+}
+</style>
+
 </body>
 </html>

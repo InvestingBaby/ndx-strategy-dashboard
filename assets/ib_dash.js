@@ -687,7 +687,109 @@
     if (!zooms(id).some(function (z) { return z[0] === zoom; })) zoom = zooms(id)[0][0];
     if (!tf) tf = (zoom === '3y' || zoom === '1y') ? '1D' : '1W';
     box.className = 'ibd big' + (cmp.sub.length ? ' two' : '');
-    box.innerHTML = '<div class="ibd-top"><a class="bk" href="/" data-back>← 전략 모두 보기</a>' + seg() + '</div>' +
+    if (isTop4(id)) {
+      var ONE_LINE_T4 = {
+        temp: '200일선과 RSI 과열 감속으로 지키는 ' + (idx === 'spx' ? 'S&P 500' : '나스닥') + ' 1배 핵심',
+        gear3: '180·50일선으로 100%·50%·0% 3단 조절하는 균형 전략',
+        simple2: '180일선과 단기 과매도만 보는 초간단 2단 스위치',
+        trend180: '180일선 추세와 급락 반등으로 방어하는 중기채 전략'
+      };
+      var flT = Array.isArray(s.flips) ? s.flips : [], ldT = D.meta.latest_date, lfT = flT.length ? flT[flT.length - 1] : null;
+      var isChgT = !!(lfT && lfT[0] === ldT), dpT = lfT ? daysBetween(lfT[0], ldT) : 0;
+      var actPillT = isChgT
+        ? '<span class="act-pill chg">⚡ 오늘 비중 변경</span>'
+        : '<span class="act-pill hold">✓ 유지 중 · D+' + dpT + '일 (오늘 매매 없음)</span>';
+      var toneT = s.w >= 0.9 ? 'up' : (s.w > 0.1 ? 'gd' : 'dn');
+      var cagr10Val = (s.cagr10 != null ? Number(s.cagr10).toFixed(1) : Number(s.cagr || 0).toFixed(1));
+      var mdd10Val = (s.mdd10 != null ? Number(s.mdd10).toFixed(1) : Number(s.mdd || 0).toFixed(1));
+      var perYrVal = (s.per_year != null ? Number(s.per_year).toFixed(1) : '0.0');
+
+      var swCardsT = s.levels.map(function (l) {
+        var isAct = Math.abs(l.w - s.w) < 0.01;
+        var lTone = l.w >= 0.9 ? 'up' : (l.w > 0.1 ? 'gd' : 'dn');
+        var stageNm = l.w >= 0.9 ? '공격 국면' : (l.w > 0.1 ? '완충 국면' : '대피 국면');
+        var dotCol = lTone === 'up' ? '#22c55e' : (lTone === 'gd' ? '#f59e0b' : '#ef4444');
+        return '<div class="ibd-sw-card tone-' + lTone + (isAct ? ' is-now' : '') + '">' +
+          '<div class="ibd-sw-top"><span class="ibd-sw-st"><i style="background:' + dotCol + '"></i>' + stageNm + '</span>' +
+          (isAct ? '<span class="ibd-now-b">현재 국면</span>' : '') + '</div>' +
+          '<div class="ibd-sw-al">' + wl(l.w) + '</div>' +
+          '<div class="ibd-sw-cd">' + l.when + '</div>' +
+        '</div>';
+      }).join('');
+
+      var myCagr = Number(s.cagr || 0), bmCagr = Number(s.hold_cagr || 13.0);
+      var maxCagr = Math.max(myCagr, bmCagr, 1);
+      var myCagrW = Math.max(14, Math.round(myCagr / maxCagr * 100));
+      var bmCagrW = Math.max(14, Math.round(bmCagr / maxCagr * 100));
+      var cagrDiff = (myCagr - bmCagr).toFixed(1);
+
+      var myMddA = Math.abs(Number(s.mdd || 0)), bmMddA = Math.abs(Number(s.hold_mdd || 83.0));
+      var maxMddA = Math.max(myMddA, bmMddA, 1);
+      var myMddW = Math.max(10, Math.round(myMddA / maxMddA * 100));
+      var bmMddW = Math.max(10, Math.round(bmMddA / maxMddA * 100));
+      var mddSaveT = Math.max(0, bmMddA - myMddA).toFixed(1);
+
+      box.innerHTML = '<div class="ibd-top"><a class="bk" href="/" data-back>← 전략 모두 보기</a>' + seg() + '</div>' +
+        '<section class="ibd-e ibd-t4-hero' + (own ? ' my' : '') + '" ' + hue(id) + ' aria-label="' + s.name + '">' +
+          '<div class="ibd-t4-htop"><h1>' + ico(id) + '<span>' + s.name + '</span></h1>' + actPillT + '</div>' +
+          '<p class="ibd-t4-one">' + (ONE_LINE_T4[id] || '') + '</p>' +
+          '<div class="ibd-t4-kpi3">' +
+            '<div class="ibd-t4-chip"><span>10년 연 수익률</span><b class="up">연 ' + cagr10Val + '%</b></div>' +
+            '<div class="ibd-t4-chip"><span>10년 최대낙폭(MDD)</span><b class="gd">' + mdd10Val + '%</b></div>' +
+            '<div class="ibd-t4-chip"><span>연 평균 전환</span><b>연 ' + perYrVal + '회</b></div>' +
+          '</div>' +
+          '<div class="ibd-t4-act tone-' + toneT + '">' +
+            '<div class="ibd-t4-act-l"><small>오늘 권장 비중 (' + D.meta.latest_date + ' 기준)</small><div class="ibd-t4-act-v">' + wl(s.w) + '</div><p class="ibd-t4-act-w">' + why(s) + '</p></div>' +
+            '<div class="ibd-t4-act-r">' + bar(s.w) + '<span class="ibd-t4-act-n">신호 다음 거래일(T+1) 종가 리밸런싱 기준</span></div>' +
+          '</div>' +
+        '</section>' +
+
+        '<section class="ibd-e ibd-t4-how" ' + hue(id) + ' aria-label="운용 방법">' +
+          '<div class="ibd-t4-shd"><h2>이렇게 운용하세요</h2><span>종가 기준 · 조건 충족 시에만 전환</span></div>' +
+          '<div class="ibd-sw-grid cols-' + Math.min(3, s.levels.length) + '">' + swCardsT + '</div>' +
+          '<div class="ibd-t4-steps">' +
+            '<div class="ibd-t4-step"><i>1</i><div><b>장 마감 후 확인</b><span>오늘 주식·채권 목표 비중 10초 체크</span></div></div>' +
+            '<div class="ibd-t4-step"><i>2</i><div><b>전환 시에만 매매</b><span>비중이 바뀔 때만 다음날 종가로 조절</span></div></div>' +
+            '<div class="ibd-t4-step"><i>3</i><div><b>유지 중엔 보유</b><span>유지 표시 기간엔 매매 없이 그대로 보유</span></div></div>' +
+          '</div>' +
+        '</section>' +
+
+        '<section class="ibd-e ibd-t4-vs" ' + hue(id) + ' aria-label="단순보유 비교">' +
+          '<div class="ibd-t4-shd"><h2>그냥 들고 있었으면 vs 이 전략대로 했다면</h2><span>' + (s.from || '1997') + '년~ 실데이터</span></div>' +
+          '<div class="ibd-vs-grid">' +
+            '<div class="ibd-vs-box"><div class="ibd-vs-t">장기 연복리 수익률 <b>(' + (Number(cagrDiff) >= 0 ? '+' : '') + cagrDiff + '%p)</b></div>' +
+              '<div class="ibd-bar-r"><span>' + s.name + '</span><div class="ibd-trk"><i class="f-win" style="width:' + myCagrW + '%"></i></div><b>연 ' + myCagr.toFixed(1) + '%</b></div>' +
+              '<div class="ibd-bar-r"><span>단순보유</span><div class="ibd-trk"><i class="f-bm" style="width:' + bmCagrW + '%"></i></div><b>연 ' + bmCagr.toFixed(1) + '%</b></div>' +
+            '</div>' +
+            '<div class="ibd-vs-box"><div class="ibd-vs-t">폭락장 최대낙폭(MDD) <b>(' + mddSaveT + '%p 방어)</b></div>' +
+              '<div class="ibd-bar-r"><span>' + s.name + '</span><div class="ibd-trk"><i class="f-sf" style="width:' + myMddW + '%"></i></div><b>' + Number(s.mdd || 0).toFixed(1) + '%</b></div>' +
+              '<div class="ibd-bar-r"><span>단순보유</span><div class="ibd-trk"><i class="f-rk" style="width:' + bmMddW + '%"></i></div><b>-' + bmMddA.toFixed(1) + '%</b></div>' +
+            '</div>' +
+          '</div>' +
+        '</section>' +
+
+        '<section class="ibd-e' + (own ? ' my' : '') + '" ' + hue(id) + ' aria-label="' + s.name + ' 시그널 차트">' +
+          '<div class="ibd-t4-shd"><h2>BUY · SELL 전환 시그널 차트</h2><span>' + esc(IX[idx]) + ' 실데이터</span></div>' +
+          '<div class="cp"><span class="rd"></span><div class="ctrl"><span class="tf" role="group" aria-label="봉 주기">' +
+          ['1D', '1W', '1M'].map(function (t) { return '<button type="button" data-tf="' + t + '" aria-pressed="' + (t === tf) + '">' + t + '</button>'; }).join('') +
+          '</span><span class="zm" role="group" aria-label="기간 고르기">' +
+          zooms(id).map(function (z) { return '<button type="button" data-z="' + z[0] + '" aria-pressed="' + (z[0] === zoom) + '">' + z[1] + '</button>'; }).join('') +
+          '</span></div></div>' +
+          cmpBarHtml() +
+          '<div class="ibd-ch"></div><div class="ibd-subs"></div><div class="lg"></div><p class="bn"></p>' +
+        '</section>' +
+
+        '<details class="ibd-t4-acc">' +
+          '<summary>상세 규칙 · 최근 전환 이력 · 백테스트 기준 보기</summary>' +
+          '<div class="ibd-t4-acc-b">' +
+            allocAndFlipsHtml(s) +
+            '<div class="ds">' + lampPanel(s) + '<div class="inf"><dl class="fx">' + limits(s) + '</dl></div><div class="ft"><p>' + rule + '</p><dl class="fx">' + more(s) + '</dl><p>' + note + '</p>' + (GO[id] ? '<a class="go" href="' + GO[id][0] + '">' + GO[id][1] + '</a>' : '') + '</div></div>' +
+          '</div>' +
+        '</details>' +
+        simHtml(id) +
+        '<nav class="ibd-o" aria-label="다른 전략"><b>다른 전략</b>' + D.strategies.filter(function (x) { return x.id !== id; }).map(function (x) { return '<a href="/strategy/' + URL_[x.id] + '/">' + x.name + '<span>' + wl(x.w) + '</span></a>'; }).join('') + '</nav>';
+    } else {
+          box.innerHTML = '<div class="ibd-top"><a class="bk" href="/" data-back>← 전략 모두 보기</a>' + seg() + '</div>' +
       '<section class="ibd-e' + (own ? ' my' : '') + '" ' + hue(id) + ' aria-label="' + s.name + '">' +
       '<div class="hd"><div class="nm"><h1>' + ico(id) + '<span>' + s.name + '</span></h1><p class="now"><b>오늘 ' + wl(s.w) + '</b>' + bar(s.w) + '<span>' + why(s) + '</span></p></div><div class="hd-r">' + (function () {
         var fl = Array.isArray(s.flips) ? s.flips : [], ld = D.meta.latest_date, lf = fl.length ? fl[fl.length - 1] : null;
@@ -707,6 +809,7 @@
       '<div class="ds">' + lampPanel(s) + '<div class="inf"><dl>' + s.levels.map(function (l) { return '<div class="lv' + (Math.abs(l.w - s.w) < .01 ? ' on' : '') + '"><dt><b>' + wl(l.w) + '</b>' + bar(l.w) + '</dt><dd>' + l.when + '</dd></div>'; }).join('') + '</dl><dl class="fx">' + limits(s) + '</dl></div><div class="ft"><details><summary>규칙과 계산 기준</summary><p>' + rule + '</p><dl class="fx">' + more(s) + '</dl><p>' + note + '</p></details>' + (GO[id] ? '<a class="go" href="' + GO[id][0] + '">' + GO[id][1] + '</a>' : '') + '</div></div></section>' +
       simHtml(id) +
       '<nav class="ibd-o" aria-label="다른 전략"><b>다른 전략</b>' + D.strategies.filter(function (x) { return x.id !== id; }).map(function (x) { return '<a href="/strategy/' + URL_[x.id] + '/">' + x.name + '<span>' + wl(x.w) + '</span></a>'; }).join('') + '</nav>';
+    }
     bigChart(id); simLoad();
   }
   function bigChart(id) {

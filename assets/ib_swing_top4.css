@@ -257,3 +257,80 @@ html.light .ibsd-weak strong{color:#b91c1c}
   .ibsd-sig-read{font-size:12px;padding:7px 9px;gap:4px 8px}
   .ibsd-k b{font-size:18px}
 }
+/* V1.32 3초 핵심 파악 + 스위치 보드 + 3스텝 + 비교 바 + 아코디언 */
+.ibux-oneliner{margin:4px 0 12px;font-size:15.5px;font-weight:600;color:var(--tx);opacity:.9;line-height:1.45}
+.ibux-kpi3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.ibux-chip{display:flex;flex-direction:column;gap:3px;padding:10px 12px;border-radius:12px;background:var(--p2);border:1px solid var(--ln)}
+.ibux-chip span{font-size:11.5px;font-weight:700;color:var(--mu)}
+.ibux-chip b{font-size:19px;font-weight:900;color:var(--tx);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.ibux-chip b.up{color:var(--sg-up)}
+.ibux-chip b.gd{color:var(--sg-mid)}
+.ibux-action{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;align-items:center;padding:14px 16px;border-radius:14px;background:var(--p2);border:1.5px solid var(--ln)}
+.ibux-action.tone-up{border-color:rgba(34,197,94,.45);background:linear-gradient(135deg,rgba(34,197,94,.09),rgba(15,23,42,.2))}
+.ibux-action.tone-gd{border-color:rgba(245,158,11,.45);background:linear-gradient(135deg,rgba(245,158,11,.09),rgba(15,23,42,.2))}
+.ibux-action.tone-dn{border-color:rgba(239,68,68,.45);background:linear-gradient(135deg,rgba(239,68,68,.09),rgba(15,23,42,.2))}
+.ibux-act-l small{display:block;font-size:11.5px;font-weight:700;color:var(--mu);margin-bottom:3px}
+.ibux-act-val{font-size:23px;font-weight:900;color:var(--tx);letter-spacing:-.02em;line-height:1.15}
+.ibux-act-why{margin:5px 0 0;font-size:12.5px;color:var(--mu);font-weight:600;font-variant-numeric:tabular-nums}
+.ibux-act-next{display:block;margin-top:8px;font-size:12px;color:var(--mu);line-height:1.45}
+.ibux-act-next b{color:var(--tx)}
+
+.ibux-sw-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.ibux-sw-grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ibux-sw-card{padding:12px 14px;border-radius:12px;background:var(--p2);border:1px solid var(--ln);transition:border-color .15s}
+.ibux-sw-card.is-now.tone-up{border:2px solid var(--sg-up);box-shadow:0 0 0 3px rgba(34,197,94,.14)}
+.ibux-sw-card.is-now.tone-gd{border:2px solid var(--sg-mid);box-shadow:0 0 0 3px rgba(245,158,11,.14)}
+.ibux-sw-card.is-now.tone-dn{border:2px solid var(--sg-dn);box-shadow:0 0 0 3px rgba(239,68,68,.14)}
+.ibux-sw-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px}
+.ibux-sw-stage{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--mu)}
+.ibux-sw-stage i{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.ibux-now-badge{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--bl);color:#062033}
+.ibux-sw-alloc{font-size:16px;font-weight:900;color:var(--tx);margin-bottom:4px}
+.ibux-sw-cond{font-size:12.5px;color:var(--mu);line-height:1.4}
+
+.ibux-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ibux-step{display:flex;align-items:flex-start;gap:9px;padding:10px 12px;border-radius:11px;background:rgba(148,163,184,.06);border:1px dashed var(--ln)}
+.ibux-step i{width:22px;height:22px;border-radius:50%;background:var(--bl);color:#062033;font-style:normal;font-size:12px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+.ibux-step b{display:block;font-size:13px;font-weight:800;color:var(--tx);margin-bottom:2px}
+.ibux-step span{display:block;font-size:12px;color:var(--mu);line-height:1.35}
+
+.ibux-vs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ibux-vs-box{padding:12px 14px;border-radius:12px;background:var(--p2);border:1px solid var(--ln)}
+.ibux-vs-title{font-size:12.5px;font-weight:700;color:var(--mu);margin-bottom:9px}
+.ibux-vs-title b{color:var(--tx)}
+.ibux-bar-row{display:grid;grid-template-columns:86px 1fr 72px;align-items:center;gap:8px;margin-bottom:7px;font-size:12.5px}
+.ibux-bar-row:last-child{margin-bottom:0}
+.ibux-bar-row span{color:var(--mu);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ibux-bar-row b{text-align:right;color:var(--tx);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ibux-track{height:10px;border-radius:999px;background:rgba(148,163,184,.16);overflow:hidden}
+.ibux-track i{display:block;height:100%;border-radius:999px}
+.ibux-track i.fill-win{background:linear-gradient(90deg,#10b981,#22c55e)}
+.ibux-track i.fill-bm{background:#64748b}
+.ibux-track i.fill-safe{background:linear-gradient(90deg,#0ea5e9,#38bdf8)}
+.ibux-track i.fill-risk{background:linear-gradient(90deg,#f97316,#ef4444)}
+
+.ibux-acc,.ib-seo-acc{margin:14px auto;max-width:1080px;border-radius:14px;background:var(--cd,rgba(15,23,42,.45));border:1px solid var(--ln,rgba(148,163,184,.2));overflow:hidden}
+.ibux-acc summary,.ib-seo-acc summary{padding:13px 16px;font-size:13.5px;font-weight:800;color:var(--tx,#e2e8f0);cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ibux-acc summary::-webkit-details-marker,.ib-seo-acc summary::-webkit-details-marker{display:none}
+.ibux-acc summary::after,.ib-seo-acc summary::after{content:'▾';font-size:14px;color:var(--mu,#94a3b8);transition:transform .18s}
+.ibux-acc[open] summary::after,.ib-seo-acc[open] summary::after{transform:rotate(180deg)}
+.ibux-acc-body,.ib-seo-acc-body{padding:0 16px 16px;border-top:1px solid var(--ln,rgba(148,163,184,.15))}
+
+html.light .ibux-action.tone-up{background:#f0fdf4;border-color:#86efac}
+html.light .ibux-action.tone-gd{background:#fffbeb;border-color:#fcd34d}
+html.light .ibux-action.tone-dn{background:#fef2f2;border-color:#fca5a5}
+html.light .ibux-now-badge{background:#047857;color:#ffffff}
+html.light .ibux-step{background:#f8fafc}
+html.light .ibux-step i{background:#047857;color:#ffffff}
+html.light .ibux-acc,html.light .ib-seo-acc{background:#ffffff;border-color:#cbd5e1}
+html.light .ibux-acc summary,html.light .ib-seo-acc summary{color:#0f172a}
+
+@media(max-width:760px){
+  .ibux-kpi3{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .ibux-chip{padding:8px 9px}
+  .ibux-chip b{font-size:15.5px}
+  .ibux-action{grid-template-columns:1fr;gap:10px;padding:12px}
+  .ibux-act-val{font-size:20px}
+  .ibux-sw-grid,.ibux-sw-grid.cols-2,.ibux-steps,.ibux-vs-grid{grid-template-columns:1fr;gap:8px}
+  .ibux-bar-row{grid-template-columns:76px 1fr 66px;font-size:12px}
+}

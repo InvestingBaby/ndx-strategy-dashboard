@@ -647,6 +647,53 @@
       (hasMid ? '<span><b class="tri-m">▼</b> 감속 (QQQ)</span>' : '') +
       '<span><b class="tri-d">▼</b> SELL 대피</span>';
 
+    var ONE_LINER = {
+      step3_max: '200일선과 변동성으로 폭락장만 피하는 나스닥 2배 스윙',
+      step3_balance: '변동성 25% 기준으로 2배·1배·현금 3단 변속 스윙',
+      step3_simple: '200일선 하나만 보고 QLD·SGOV를 바꾸는 초간단 스윙',
+      step3_safe: '절반은 항상 안전자산에 두는 저낙폭 방어형 스윙'
+    };
+    var oneLine = ONE_LINER[s.id] || s.subtitle || '';
+    var st10 = (s.stats && s.stats['10y']) || st;
+    var bm10 = (d.benchmarks && d.benchmarks.qqq && d.benchmarks.qqq['10y']) || bm;
+    var qld10 = (d.benchmarks && d.benchmarks.qld && d.benchmarks.qld['10y']) || bmQld;
+
+    var curTone = now.tone || (qldPct > 0 ? 'up' : (qqqPct > 0 ? 'gd' : 'dn'));
+    var shortReason =
+      '200일선 ' + (isFinite(distNum) ? distSign + distNum.toFixed(2) + '%' : '미확인') +
+      ' · 20일 변동성 ' + (isFinite(volNum) ? volNum.toFixed(1) + '%' : '미확인') +
+      ' · 확인 ' + esc(now.confirm_streak != null ? now.confirm_streak : 0) + '/3일';
+
+    // Regime Switch Board (2~3 color cards with active highlight)
+    var switchCards = (s.rule_table || []).map(function (r) {
+      var t = r.tone || 'gd';
+      var isAct = (t === curTone) || (now.alloc && r.alloc && now.alloc.indexOf(r.alloc.split(' ')[0]) === 0 && t === curTone);
+      var dotColor = t === 'up' ? 'var(--sg-up)' : (t === 'gd' ? 'var(--sg-mid)' : 'var(--sg-dn)');
+      var cleanCond = String(r.cond || '').replace(/\s*\(3거래일.*?\)/g, '');
+      return '<div class="ibux-sw-card tone-' + esc(t) + (isAct ? ' is-now' : '') + '">' +
+        '<div class="ibux-sw-top">' +
+          '<span class="ibux-sw-stage"><i style="background:' + dotColor + '"></i>' + esc(r.stage) + '</span>' +
+          (isAct ? '<span class="ibux-now-badge">현재 국면</span>' : '') +
+        '</div>' +
+        '<div class="ibux-sw-alloc">' + esc(r.alloc) + '</div>' +
+        '<div class="ibux-sw-cond">' + esc(cleanCond) + '</div>' +
+      '</div>';
+    }).join('');
+
+    // Visual Comparison Bar (10M final value & MDD defense)
+    var myFinal = Number(st.final_10m_man || 0);
+    var qqqFinal = Number(bm.final_10m_man || 0);
+    var maxFinal = Math.max(myFinal, qqqFinal, 1);
+    var myPctW = Math.max(12, Math.round(myFinal / maxFinal * 100));
+    var qqqPctW = Math.max(12, Math.round(qqqFinal / maxFinal * 100));
+
+    var myMddAbs = Math.abs(Number(st.mdd || 0));
+    var qldMddAbs = Math.abs(Number((bmQld && bmQld.mdd) || (bm && bm.mdd) || 64));
+    var maxMdd = Math.max(myMddAbs, qldMddAbs, 1);
+    var myMddW = Math.max(10, Math.round(myMddAbs / maxMdd * 100));
+    var qldMddW = Math.max(10, Math.round(qldMddAbs / maxMdd * 100));
+    var mddSaved = Math.max(0, qldMddAbs - myMddAbs).toFixed(1);
+
     var ruleRows = (s.rule_table || []).map(function (r) {
       return '<tr><td><span class="ibs-sig-pill ' + esc(r.tone || 'gd') + '">' + esc(r.stage) + '</span></td><td>' + esc(r.cond) + '</td><td><b>' + esc(r.alloc) + '</b></td></tr>';
     }).join('');
@@ -678,38 +725,66 @@
     root.innerHTML =
       '<div class="ibsd">' +
         '<div class="ibsd-bc"><a href="/">← 투자전략 메인</a> <span>/</span> <span>' + esc(s.role) + ' · ' + esc(s.name) + '</span></div>' +
-        '<section class="ibsd-hero">' +
+
+        // 1. [3초 컷 첫 화면] 한 줄 정체성 + 핵심 KPI 3칩 + 오늘의 행동 바
+        '<section class="ibsd-hero ibux-hero">' +
           '<div class="ibsd-hero-top">' +
-            '<span class="ibs-role-tag">' + esc(s.role) + ' · ' + esc(s.badge) + '</span>' +
-            '<span class="ibs-sig-pill ' + esc(now.tone || 'dn') + '">오늘 ' + esc(now.signal || '미확인') + ' (' + esc(now.date || d.updated_at) + ')</span>' +
+            '<span class="ibs-role-tag">' + esc(s.role) + ' · ' + esc((s.etfs || []).join(' · ')) + '</span>' +
+            '<span class="ibs-sig-pill ' + esc(curTone) + '">오늘 ' + esc(now.signal || '미확인') + ' (' + esc(now.date || d.updated_at) + ')</span>' +
           '</div>' +
           '<h1 class="ibsd-h1">' + esc(s.name) + '</h1>' +
-          '<p class="ibsd-sub">' + esc(s.subtitle) + ' · ' + esc((s.etfs || []).join(' · ')) + '</p>' +
-          '<div class="ibsd-now">' +
-            '<div class="ibsd-box">' +
-              '<small>오늘 권장 계좌 배분 (' + esc(now.date || d.updated_at) + ' 종가 기준)</small>' +
-              '<div class="ibsd-alloc-big">' + esc(now.alloc || '미확인') + '</div>' +
+          '<p class="ibux-oneliner">' + esc(oneLine) + '</p>' +
+          '<div class="ibux-kpi3">' +
+            '<div class="ibux-chip"><span>10년 연 수익률</span><b class="up">연 ' + esc(st10.cagr) + '%</b></div>' +
+            '<div class="ibux-chip"><span>10년 최대낙폭(MDD)</span><b class="gd">' + esc(st10.mdd) + '%</b></div>' +
+            '<div class="ibux-chip"><span>연 평균 전환</span><b>연 ' + esc(st10.trades_yr) + '회</b></div>' +
+          '</div>' +
+          '<div class="ibux-action tone-' + esc(curTone) + '">' +
+            '<div class="ibux-act-l">' +
+              '<small>오늘 권장 계좌 배분</small>' +
+              '<div class="ibux-act-val">' + esc(now.alloc || '미확인') + '</div>' +
+              '<p class="ibux-act-why">' + shortReason + '</p>' +
+            '</div>' +
+            '<div class="ibux-act-r">' +
               '<div class="ibsd-bar-track" aria-hidden="true">' +
                 (qldPct > 0 ? '<div class="ibsd-bar-qld" style="width:' + qldPct + '%"></div>' : '') +
                 (qqqPct > 0 ? '<div class="ibsd-bar-qqq" style="width:' + qqqPct + '%"></div>' : '') +
                 (safePct > 0 ? '<div class="ibsd-bar-safe" style="width:' + safePct + '%"></div>' : '') +
               '</div>' +
-              '<p class="ibsd-guide"><b>실행 규칙:</b> 종가 기준 3거래일 연속 확인 후 다음 거래일(T+1) 종가 리밸런싱<br>' +
-              '<b>1,000만 원 체감(' + esc(pLabel) + '):</b> ' + esc(fmtMan(st.final_10m_man)) + ' (' + esc(st.multiple) + '배) vs QQQ ' + esc(fmtMan(bm.final_10m_man)) + '</p>' +
-            '</div>' +
-            '<div class="ibsd-box">' +
-              '<small>전환 임박도 (내일 체크포인트)</small>' +
-              '<div class="ibsd-chips">' +
-                '<span class="ibsd-chip ' + (isFinite(distNum) && distNum >= 0 ? 'up' : 'dn') + '">200일선 ' + (isFinite(distNum) ? distSign + distNum.toFixed(2) + '%' : '미확인') + '</span>' +
-                '<span class="ibsd-chip">20일 변동성 ' + (isFinite(volNum) ? volNum.toFixed(1) + '%' : '미확인') + '</span>' +
-                '<span class="ibsd-chip gd">확인 카운트 ' + esc(now.confirm_streak != null ? now.confirm_streak : 0) + '/3일</span>' +
-              '</div>' +
-              '<div class="ibs-trig-bar" style="margin:10px 0 8px" aria-hidden="true"><i style="width:' + prox + '%"></i></div>' +
-              '<p class="ibsd-guide"><b>다음 전환:</b> ' + esc(s.trigger_hint || '') + '</p>' +
+              '<span class="ibux-act-next"><b>다음 전환:</b> ' + esc(s.trigger_hint || '') + '</span>' +
             '</div>' +
           '</div>' +
         '</section>' +
 
+        // 2. [어떻게 운용하나요?] 국면별 스위치 보드 + 실전 3스텝 플로우
+        '<section class="ibsd-sec ibux-how">' +
+          '<div class="ibsd-sec-hd"><h2>이렇게 운용하세요</h2><span class="ibsd-sec-meta">종가 기준 · 3일 확인 후 전환</span></div>' +
+          '<div class="ibux-sw-grid cols-' + Math.min(3, (s.rule_table || []).length || 2) + '">' + switchCards + '</div>' +
+          '<div class="ibux-steps">' +
+            '<div class="ibux-step"><i>1</i><div><b>장 마감 후 확인</b><span>오늘 권장 ETF 비중만 10초 체크</span></div></div>' +
+            '<div class="ibux-step"><i>2</i><div><b>3일 확인 후 전환</b><span>3거래일 연속 충족 시 다음날 종가 매매</span></div></div>' +
+            '<div class="ibux-step"><i>3</i><div><b>유지 중엔 보유</b><span>신호가 그대로면 매매 없이 그대로 보유</span></div></div>' +
+          '</div>' +
+        '</section>' +
+
+        // 3. [궁금함·임팩트] 그냥 들고 있었으면 vs 이 전략대로 했다면 비교 바
+        '<section class="ibsd-sec ibux-vs">' +
+          '<div class="ibsd-sec-hd"><h2>그냥 들고 있었으면 vs 이 전략대로 했다면</h2><span class="ibsd-sec-meta">' + esc(pLabel) + ' 실데이터</span></div>' +
+          '<div class="ibux-vs-grid">' +
+            '<div class="ibux-vs-box">' +
+              '<div class="ibux-vs-title">1,000만 원 투자 결과 <b>(' + esc(st.multiple) + '배)</b></div>' +
+              '<div class="ibux-bar-row"><span>' + esc(s.name) + '</span><div class="ibux-track"><i class="fill-win" style="width:' + myPctW + '%"></i></div><b>' + esc(fmtMan(myFinal)) + '</b></div>' +
+              '<div class="ibux-bar-row"><span>QQQ 단순보유</span><div class="ibux-track"><i class="fill-bm" style="width:' + qqqPctW + '%"></i></div><b>' + esc(fmtMan(qqqFinal)) + '</b></div>' +
+            '</div>' +
+            '<div class="ibux-vs-box">' +
+              '<div class="ibux-vs-title">폭락장 최대낙폭(MDD) <b>(' + esc(mddSaved) + '%p 방어)</b></div>' +
+              '<div class="ibux-bar-row"><span>' + esc(s.name) + '</span><div class="ibux-track"><i class="fill-safe" style="width:' + myMddW + '%"></i></div><b>' + esc(st.mdd) + '%</b></div>' +
+              '<div class="ibux-bar-row"><span>QLD 단순보유</span><div class="ibux-track"><i class="fill-risk" style="width:' + qldMddW + '%"></i></div><b>-' + esc(qldMddAbs.toFixed(1)) + '%</b></div>' +
+            '</div>' +
+          '</div>' +
+        '</section>' +
+
+        // 4. [주인공] 고가독성 BUY·SELL 전환 시그널 차트 + 최근 6건 이력 (100% 보존)
         '<section class="ibsd-sec ibsd-sig-sec" id="ibsdSignalSec">' +
           '<div class="ibsd-sec-hd">' +
             '<div class="ibsd-sec-hd-l">' +
@@ -770,17 +845,20 @@
           '<div class="ibsd-chart-wrap" id="ibsdChartBox"></div>' +
         '</section>' +
 
-        '<section class="ibsd-sec">' +
-          '<div class="ibsd-sec-hd"><h2>3초 매매 조건표 & 주요 국면 연도별 수익률</h2></div>' +
-          '<div class="ibsd-tbl-sc">' +
-            '<table class="ibsd-tbl ibsd-rule-tbl"><thead><tr><th>국면</th><th>전환 조건</th><th>권장 비중</th></tr></thead><tbody>' + ruleRows + '</tbody></table>' +
+        // 5. [가독성 극대화] 상세 규칙·연도별 성과·약점·백테스트 기준 접이식 아코디언
+        '<details class="ibux-acc">' +
+          '<summary>상세 규칙표 · 연도별 위기 성과 · 유의사항 보기</summary>' +
+          '<div class="ibux-acc-body">' +
+            '<div class="ibsd-tbl-sc">' +
+              '<table class="ibsd-tbl ibsd-rule-tbl"><thead><tr><th>국면</th><th>전환 조건</th><th>권장 비중</th></tr></thead><tbody>' + ruleRows + '</tbody></table>' +
+            '</div>' +
+            '<div class="ibsd-weak"><strong>반드시 알 약점 · 한계:</strong> ' + esc(s.weakness || '') + ' (과최적화 방지를 위해 3거래일 연속 확인 · 단일 규칙만 적용, 해외주식 일반 계좌 매도 시 양도세 22% 별도 고려 필요)</div>' +
+            '<div class="ibsd-tbl-sc" style="margin-top:12px">' +
+              '<table class="ibsd-tbl"><thead><tr>' + crisisHead + '</tr></thead><tbody><tr>' + crisisRow + '</tr></tbody></table>' +
+            '</div>' +
+            '<p class="ibsd-guide" style="margin-top:10px">출처: ' + esc(d.source) + ' · ' + esc(d.disclaimer) + '</p>' +
           '</div>' +
-          '<div class="ibsd-weak"><strong>반드시 알 약점 · 한계:</strong> ' + esc(s.weakness || '') + ' (과최적화 방지를 위해 3거래일 연속 확인 · 단일 규칙만 적용, 해외주식 일반 계좌 매도 시 양도세 22% 별도 고려 필요)</div>' +
-          '<div class="ibsd-tbl-sc" style="margin-top:14px">' +
-            '<table class="ibsd-tbl"><thead><tr>' + crisisHead + '</tr></thead><tbody><tr>' + crisisRow + '</tr></tbody></table>' +
-          '</div>' +
-          '<p class="ibsd-guide" style="margin-top:10px">출처: ' + esc(d.source) + ' · ' + esc(d.disclaimer) + '</p>' +
-        '</section>' +
+        '</details>' +
 
         '<section class="ibsd-sec">' +
           '<div class="ibsd-sec-hd"><h2>다른 스윙 전략 & 이어서 쓰기 좋은 도구</h2></div>' +
