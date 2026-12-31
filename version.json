@@ -1,8 +1,8 @@
 {
-  "version": "1.30",
+  "version": "1.31",
   "baseline": "1.00",
   "updated_at": "2026-12-31",
   "updated": "2026-12-31",
-  "summary": "플래그십 허브 신설(V1.30): 주택담보대출·전세자금대출 완전 가이드 & 심층 시뮬레이터(/housing-loan-hub/) 6대 모듈 구축 및 calculators·index·sitemap(130 URL) 전역 등록",
-  "note": "2026-12-31 최신 6.27 대책·스트레스 DSR 3단계·버팀목/HF/HUG/SGI·전세보증보험·4종 상환 시뮬레이터(ECharts)·은행 5곳 실효금리 비교표·방문 질문 25선·D-90 타임라인 총망라"
+  "summary": "애드센스 GO-Gate 차단 3건 해소 + 홍보105선 Phase 1 완결(V1.31): TradingView 제휴 일시 OFF(복원 플래그), 온도계 오표기 전수 중립화·체결시점 명시, #066 무서버 localStorage 저장 MVP(assets/ib_save.js), #084 신뢰 UX 배지, 공용 GA4 5단계 퍼널(PII 0건), 네이버 서치어드바이저 슬롯 준비",
+  "note": "2027-01-02~01-04 애드센스 재심사 1회 통과 목표 GO-Gate 클린 패치 (외부 광고/제휴 0건, 스텁 16건 noindex·sitemap 130 URL 정합 유지)"
 }

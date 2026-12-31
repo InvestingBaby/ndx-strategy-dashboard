@@ -357,6 +357,7 @@
       var c = renderCardCanvas(cfg);
       var url = c.toDataURL('image/png');
       window.IB_SHARE_CARD.lastPngDataUrl = url;
+        try { if (window.ibTrackFunnel) window.ibTrackFunnel('result_copy', { tool_slug: cfg.slug || '', method: 'png_download' }); } catch (_e) {}
       var a = document.createElement('a');
       a.href = url;
       a.download = 'investingbaby_' + (cfg.slug || 'result').replace(/[^a-z0-9_-]/gi, '_') + '.png';
@@ -374,6 +375,7 @@
     btnUrl.addEventListener('click', function () {
       var shareUrl = buildShareUrl(cfg);
       window.IB_SHARE_CARD.lastShareUrl = shareUrl;
+        try { if (window.ibTrackFunnel) window.ibTrackFunnel('result_copy', { tool_slug: cfg.slug || '', method: 'share_url' }); } catch (_e) {}
       copyText(shareUrl, function () {
         showToast('입력값이 담긴 공유 링크를 복사했습니다.');
       });
@@ -387,6 +389,7 @@
     btnTxt.addEventListener('click', function () {
       var txt = buildSummaryText(cfg);
       window.IB_SHARE_CARD.lastSummaryText = txt;
+        try { if (window.ibTrackFunnel) window.ibTrackFunnel('result_copy', { tool_slug: cfg.slug || '', method: 'summary_copy' }); } catch (_e) {}
       copyText(txt, function () {
         showToast('커뮤니티 붙여넣기용 요약을 복사했습니다.');
       });

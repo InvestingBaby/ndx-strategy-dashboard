@@ -156,8 +156,8 @@ window.IB_MONETIZE = {
     subtitle: "시장 급변 구간과 연말 양도세·배당 절세 일정을 놓치지 않도록 무료 텔레그램 알림을 받아보세요."
   },
   resultSlot: {
-    enabled: true, // 계산 결과 아래 [슬롯 1] (여백 40px+, CLS 고정 min-height)
-    secondaryEnabled: true, // 해설/FAQ 아래 [슬롯 2] (애드센스 승인 전 추천 도서 / 승인 후 수동 2슬롯)
+    enabled: false, // [V1.31 AdSense GO-Gate] 애드센스 승인 확정 후 true로 복원
+    secondaryEnabled: false, // [V1.31 AdSense GO-Gate] 애드센스 승인 확정 후 true로 복원
     chartSlugs: [
       "nasdaq-200ma",
       "fear-greed",
@@ -175,6 +175,7 @@ window.IB_MONETIZE = {
   },
   affiliates: {
     tradingview: {
+      enabled: false, // [V1.31 AdSense GO-Gate] 애드센스 승인 확정 후 true로 즉시 복원
       partnerId: "1178037", // TradingView 공식 파트너 ID (2026-10-30 규정 준수: 임베드 위젯 외부 독립 CTA 카드 전용)
       name: "TradingView 실시간 차트 · 지표 알림",
       badge: "공식 파트너 · $15 할인",
@@ -332,7 +333,7 @@ window.ibTrack = function(eventName, params) {
         } else if (isFreeSheetTool && cfg.affiliates.digital_sheet) {
           wrap.style.borderColor = "rgba(52,211,153,0.32)";
           wrap.innerHTML = buildCardHtml(cfg.affiliates.digital_sheet, "#34d399", "rgba(52,211,153,0.12)", "free_excel_sheet_cta", false);
-        } else if (isChartTool && cfg.affiliates.tradingview) {
+        } else if (isChartTool && cfg.affiliates.tradingview && cfg.affiliates.tradingview.enabled !== false) {
           var tvSponsored = Boolean(cfg.affiliates.tradingview.partnerId);
           wrap.innerHTML = buildCardHtml(cfg.affiliates.tradingview, "#38bdf8", "rgba(56,189,248,0.12)", "tradingview_result_cta", tvSponsored);
         } else if (cfg.affiliates.books_tax) {
@@ -603,7 +604,7 @@ window.ibTrack = function(eventName, params) {
     if (window.__ibHomeTvBarBooted) return;
     var cfg = window.IB_MONETIZE || {};
     var tv = cfg.affiliates && cfg.affiliates.tradingview;
-    if (!tv || !tv.url) return;
+    if (!tv || tv.enabled === false || !tv.url) return;
     var p = (window.location.pathname || "/").toLowerCase();
     if (p !== "/" && p !== "/index.html") return;
     window.__ibHomeTvBarBooted = true;
@@ -6422,7 +6423,7 @@ window.ibTrack = function(eventName, params) {
     return out;
   }
 
-  /* Strictly 0-lookahead Pivot Point SuperTrend (prd=2, factor=3, atrPd=10) */
+  /* Signal-close Pivot Point SuperTrend (prd=2, factor=3, atrPd=10) */
   function calcPivotSuperTrend(series, prd, factor, atrPd) {
     prd = prd || 2;
     factor = factor || 3;
@@ -6457,7 +6458,7 @@ window.ibTrack = function(eventName, params) {
     var curTrend = 1;
 
     for (var t = 0; t < n; t++) {
-      // Confirm pivot at bar (t - prd) using ONLY bars [t - 2*prd .. t] (zero lookahead!)
+      // Confirm pivot at bar (t - prd) using ONLY bars [t - 2*prd .. t] (confirmed pivot bar)
       if (t >= 2 * prd) {
         var pIdx = t - prd;
         var pH = Number(series[pIdx].h != null ? series[pIdx].h : series[pIdx].c);
@@ -6506,7 +6507,7 @@ window.ibTrack = function(eventName, params) {
     return { trend: trend, line: line, buyIdx: buyIdx, sellIdx: sellIdx };
   }
 
-  /* Strictly 0-lookahead expanding composite temperature (0~100) */
+  /* Expanding composite temperature (0~100) */
   function calcExpandingTemp(ndxAll) {
     var n = ndxAll.length;
     var out = new Array(n);
@@ -6594,7 +6595,7 @@ window.ibTrack = function(eventName, params) {
     return res;
   }
 
-  /* Strictly 0-lookahead 4-Strategy 5-Year Backtest on NDX */
+  /* 4-Strategy 5-Year Backtest on NDX (signal-day close execution assumption) */
   function run4StrategyBacktest(ndxSeries, initMan, monthlyMan) {
     var n = ndxSeries.length;
     var closes = ndxSeries.map(function (r) { return Number(r.c); });
@@ -7211,7 +7212,7 @@ window.ibTrack = function(eventName, params) {
           sigFoot.innerHTML =
             '<span>최근 5년 일봉 실측 · 피벗 슈퍼트렌드(2,3,10) · 과거 성과로 미래 미보장</span>' +
             '<details class="ib-calc-det" style="margin-top:4px;width:100%"><summary>계산 기준 보기 ▾</summary>' +
-            '<p>200일선 이격도 6구간은 각 거래일 종가 대비 200일 단순이동평균(SMA) 괴리율로 분류하며, 3·6·12개월(63·126·252거래일) 후 수익률의 승률·평균·중앙값을 산출합니다. 슈퍼트렌드 피벗은 Pivot(2)·ATR(10)·Factor(3) 기준 0-lookahead 확정 시그널입니다.</p>' +
+            '<p>200일선 이격도 6구간은 각 거래일 종가 대비 200일 단순이동평균(SMA) 괴리율로 분류하며, 3·6·12개월(63·126·252거래일) 후 수익률의 승률·평균·중앙값을 산출합니다. 슈퍼트렌드 피벗은 Pivot(2)·ATR(10)·Factor(3) 기준 신호 확정 시점 기준 일봉 시그널입니다.</p>' +
             '</details>';
         }
       }
@@ -7224,16 +7225,16 @@ window.ibTrack = function(eventName, params) {
       t3.innerHTML =
         '<div class="ib-t3-head">' +
           '<div>' +
-            '<span class="ib-t3-badge">5년 실측 0-LOOKAHEAD 백테스트</span>' +
+            '<span class="ib-t3-badge">5년 일봉 규칙 백테스트 (참고용)</span>' +
             '<h2 class="ib-t3-title">우리 게이지에 맞춰 나스닥을 매매했다면?</h2>' +
             '<p class="ib-t3-sub">최근 5년 나스닥100 일봉(1,260일 · 1,000만 원 투자) 4종 전략 누적 수익곡선 비교</p>' +
           '</div>' +
         '</div>' +
         '<div class="ib-t3-kpis" id="ibT3Kpis"></div>' +
         '<div id="ibKillerEquityChart"></div>' +
-        '<p class="ib-one-assume">최근 5년 일봉 실측(0-lookahead) · 현금대기 연 3% 가정 · 과거 성과로 미래 미보장</p>' +
+        '<p class="ib-one-assume">최근 5년 일봉 기준 · 신호일 종가 체결 가정(익일 체결 시 성과 차이 가능) · 현금대기 연 3% · 과거 성과로 미래 미보장</p>' +
         '<details class="ib-calc-det"><summary>계산 기준 보기 ▾</summary>' +
-          '<p><b>① 존버(Buy &amp; Hold)</b>: 나스닥100 100% 상시 보유. <b>② 200일선 단독</b>: 전일 종가 200일선 위 100%, 아래 현금대기(연 3%). <b>③ 게이지+200일선 조합</b>: 200일선 위 100%(종합온도 &gt;80°C 시 70%), 아래 35%(극공포 &lt;25°C 시 100%), 잔여 현금 연 3%. <b>④ 슈퍼트렌드+200일선 방어형</b>: 200일선 위이면서 피벗 슈퍼트렌드(2,3,10) 상승 추세일 때만 100%, 그 외 현금대기(연 3%). 모든 신호는 전일 종가 확정값만 사용(미래 참조 0)하며 세금·수수료는 미반영입니다.</p>' +
+          '<p><b>① 존버(Buy &amp; Hold)</b>: 나스닥100 100% 상시 보유. <b>② 200일선 단독</b>: 전일 종가 200일선 위 100%, 아래 현금대기(연 3%). <b>③ 게이지+200일선 조합</b>: 200일선 위 100%(종합온도 &gt;80°C 시 70%), 아래 35%(극공포 &lt;25°C 시 100%), 잔여 현금 연 3%. <b>④ 슈퍼트렌드+200일선 방어형</b>: 200일선 위이면서 피벗 슈퍼트렌드(2,3,10) 상승 추세일 때만 100%, 그 외 현금대기(연 3%). 신호일 종가 체결 가정(익일 시가·종가 체결 시 성과 차이 가능)이며 세금·수수료는 미반영입니다.</p>' +
         '</details>';
       sigCard.parentNode.insertBefore(t3, sigCard.nextSibling);
 
@@ -10854,7 +10855,7 @@ window.ibTrack = function(eventName, params) {
       if (kicker) kicker.textContent = 'V11 2-TIER THERMOMETER · ' + idxName;
       var meaning = card.querySelector('.ib-gauge-meaning');
       if (meaning) {
-        meaning.textContent = '1층 레짐 판정 + 2층 직교 4축(신용·변동성·낙폭·밸류) · 30°C 이하 매수존, 75°C 이상 과열 경계';
+        meaning.textContent = '1층 레짐 판정 + 2층 직교 4축(신용·변동성·낙폭·밸류) · 30°C 이하 저평가 구간, 75°C 이상 과열 경계';
       }
       var foot = card.querySelector('.v9-card-foot');
       if (foot) {
@@ -11062,7 +11063,7 @@ window.ibTrack = function(eventName, params) {
       }
     }
 
-    // callouts_3y 실측 저점 타점 배지 (별도 scatter 시리즈 -> Toss Clean Line 래퍼가 series[0].markPoint만 덮어써도 안전 보존)
+    // callouts_3y 과거 신호 발생일 배지 (별도 scatter 시리즈 -> Toss Clean Line 래퍼가 series[0].markPoint만 덮어써도 안전 보존)
     var dateToIdx = {};
     for (var di = 0; di < dates.length; di++) dateToIdx[dates[di]] = di;
     var calloutPoints = [];
@@ -11184,7 +11185,7 @@ window.ibTrack = function(eventName, params) {
 
     if (calloutPoints.length) {
       series.push({
-        name: 'v11 저점 타점',
+        name: 'v11 신호 발생일',
         type: 'scatter',
         xAxisIndex: 0, yAxisIndex: 0,
         z: 10,
@@ -11222,7 +11223,7 @@ window.ibTrack = function(eventName, params) {
           silent: true,
           data: [
             [
-              { yAxis: 0, itemStyle: { color: 'rgba(34,197,94,0.16)' }, label: { show: true, position: 'insideLeft', formatter: '0~30°C 매수존', color: '#4ade80', fontSize: 10 } },
+              { yAxis: 0, itemStyle: { color: 'rgba(34,197,94,0.16)' }, label: { show: true, position: 'insideLeft', formatter: '0~30°C 저평가 구간', color: '#4ade80', fontSize: 10 } },
               { yAxis: 30 }
             ],
             [
@@ -11269,7 +11270,7 @@ window.ibTrack = function(eventName, params) {
       legBar.innerHTML =
         '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;">' +
           '<span style="color:#38bdf8;font-weight:800;">━ ' + idxLabel + ' (' + Number(lastClose).toLocaleString('en-US', { maximumFractionDigits: 2 }) + ')</span>' +
-          '<span style="color:#94a3b8;">---- 200일선 · <span style="color:#a78bfa;font-weight:700;">━ 하단 v11 온도계 (' + Number(lastT11).toFixed(1) + '°C)</span> · <span style="color:#4ade80;">● 저점 타점</span></span>' +
+          '<span style="color:#94a3b8;">---- 200일선 · <span style="color:#a78bfa;font-weight:700;">━ 하단 v11 온도계 (' + Number(lastT11).toFixed(1) + '°C)</span> · <span style="color:#4ade80;">● 신호 발생일</span></span>' +
         '</div>';
     }
 
@@ -11291,7 +11292,7 @@ window.ibTrack = function(eventName, params) {
 
     var subP = card.querySelector('.v10-sig-sub, p');
     if (subP && subP.textContent.indexOf('공포탐욕') !== -1) {
-      subP.textContent = 'v11 2단 온도계(0~30°C 매수존 · 75~100°C 과열존)와 지수를 겹쳐 과거 저점 타점과 현재 위치를 한눈에 비교합니다.';
+      subP.textContent = 'v11 2단 온도계(0~30°C 저평가 구간 · 75~100°C 과열 구간)와 지수를 겹쳐 과거 신호 발생일과 현재 위치를 한눈에 비교합니다.';
     }
 
     // 지수 전환 (#sigIdx)
@@ -11449,7 +11450,7 @@ window.ibTrack = function(eventName, params) {
             '<button type="button" class="ib-v11-bt-tab' + (periodKey === 'y10' ? ' is-active' : '') + '" data-bt-p="y10">최근 10년</button>' +
             '<button type="button" class="ib-v11-bt-tab' + (periodKey === 'y36' ? ' is-active' : '') + '" data-bt-p="y36">36년 장기</button>' +
           '</div>' +
-          '<div class="ib-v11-bt-meta">' + idxName + ' · ' + (bt.start_date || '') + ' ~ ' + (bt.end_date || '') + ' (' + bt.years + '년 · 0-Lookahead · 현금 연 3%)</div>' +
+          '<div class="ib-v11-bt-meta">' + idxName + ' · ' + (bt.start_date || '') + ' ~ ' + (bt.end_date || '') + ' (' + bt.years + '년 · 신호 확정 기준 · 현금 연 3%)</div>' +
         '</div>';
 
       var cardsHtml = '<div class="ib-v11-bt-grid">' + items.map(function (it) {
@@ -11564,7 +11565,7 @@ window.ibTrack = function(eventName, params) {
     var assumeEl = card.querySelector('.ib-one-assume');
     if (assumeEl) {
       assumeEl.textContent = (STATE.v11.meta && STATE.v11.meta.source_label ? STATE.v11.meta.source_label + ' · ' : '') +
-        '0-Lookahead(전일 종가 확정 후 익일 반영) · 현금대기 연 3.0% 가정 · 과거 성과는 미래 수익을 보장하지 않습니다';
+        '신호일 종가 체결 가정(익일 체결·비용 반영 시 성과 차이 가능) · 현금대기 연 3.0% 가정 · 과거 성과는 미래 수익을 보장하지 않습니다';
     }
   }
 
@@ -11668,8 +11669,8 @@ window.ibTrack = function(eventName, params) {
  * 1) 토글 버튼 다크 알약(v10-sig-chip) 통일 + MutationObserver로 중복(120일선/슈퍼트렌드) 원천 차단
  * 2) 나스닥100 기본 통일 + #v10SignalOverlayChart ECharts setOption 독점 가드로 S&P 500 덮어쓰기 차단
  * 3) 기본 기간 3Y(756) .on 클래스 적용 및 차트 3년(2023-12~2026-12) 강제 동기화
- * 4) 하단 패널 'v11 종합온도 (0~100°C)'(series[].t11) 교체 + 0~30°C 초록 매수존 / 75~100°C 빨강 과열존 상시 음영 + 범례 '하단 5지표 온도' 완전 제거
- * 5) 구버전 BUY 마커 제거 + callouts_3y 실측 저점 타점 배지(온도 + 6M 수익률) 표시
+ * 4) 하단 패널 'v11 종합온도 (0~100°C)'(series[].t11) 교체 + 0~30°C 초록 저평가 구간 / 75~100°C 빨강 과열 구간 상시 음영 + 범례 '하단 5지표 온도' 완전 제거
+ * 5) 구버전 BUY 마커 제거 + callouts_3y 과거 신호 발생일 배지(온도 + 6M 수익률) 표시
  * ============================================================================ */
 (function () {
   'use strict';
@@ -12033,7 +12034,7 @@ window.ibTrack = function(eventName, params) {
         '<span class="ib-toss-sub-item"><span class="ib-toss-dash"></span>200일선</span>' +
         stItem +
         '<span class="ib-toss-sub-item"><span class="ib-toss-thin-purple" style="background:#a78bfa;"></span>하단 v11 종합온도 (' + Number(lastT11).toFixed(1) + '°C)</span>' +
-        '<span class="ib-toss-sub-item" style="color:#4ade80;">● 저점 타점</span>' +
+        '<span class="ib-toss-sub-item" style="color:#4ade80;">● 신호 발생일</span>' +
       '</span>';
   }
 
@@ -12086,7 +12087,7 @@ window.ibTrack = function(eventName, params) {
       }
     }
 
-    // callouts_3y 실측 저점 타점 배지 (온도 + 6M 수익률, 겹침 방지 상/하 교대)
+    // callouts_3y 과거 신호 발생일 배지 (온도 + 6M 수익률, 겹침 방지 상/하 교대)
     var dateToIdx = {};
     for (var di = 0; di < dates.length; di++) dateToIdx[dates[di]] = di;
     var calloutPoints = [];
@@ -12227,7 +12228,7 @@ window.ibTrack = function(eventName, params) {
 
     if (calloutPoints.length) {
       series.push({
-        name: 'v11 저점 타점', type: 'scatter', xAxisIndex: 0, yAxisIndex: 0,
+        name: 'v11 신호 발생일', type: 'scatter', xAxisIndex: 0, yAxisIndex: 0,
         z: 12, symbol: 'circle', symbolSize: isMob ? 7 : 8,
         itemStyle: { color: '#22c55e', borderColor: '#052e16', borderWidth: 1.8 },
         data: calloutPoints
@@ -12251,7 +12252,7 @@ window.ibTrack = function(eventName, params) {
           silent: true,
           data: [
             [
-              { yAxis: 0, itemStyle: { color: 'rgba(16,185,129,0.14)' }, label: { show: true, position: 'insideLeft', formatter: '0~30°C 매수존', color: '#34d399', fontSize: 10, fontWeight: 700 } },
+              { yAxis: 0, itemStyle: { color: 'rgba(16,185,129,0.14)' }, label: { show: true, position: 'insideLeft', formatter: '0~30°C 저평가 구간', color: '#34d399', fontSize: 10, fontWeight: 700 } },
               { yAxis: 30 }
             ],
             [
@@ -12489,7 +12490,7 @@ window.ibTrack = function(eventName, params) {
             '<button type="button" class="ib-v11-bt-tab' + (pKey === 'y10' ? ' is-active' : '') + '" data-bt-sync-p="y10">최근 10년</button>' +
             '<button type="button" class="ib-v11-bt-tab' + (pKey === 'y36' ? ' is-active' : '') + '" data-bt-sync-p="y36">36년 장기</button>' +
           '</div>' +
-          '<div class="ib-v11-bt-meta">' + idxName + ' · ' + (bt.start_date || '') + ' ~ ' + (bt.end_date || '') + ' (' + bt.years + '년 · 0-Lookahead · 현금 연 3%)</div>' +
+          '<div class="ib-v11-bt-meta">' + idxName + ' · ' + (bt.start_date || '') + ' ~ ' + (bt.end_date || '') + ' (' + bt.years + '년 · 신호 확정 기준 · 현금 연 3%)</div>' +
         '</div>';
 
       var cardsHtml = '<div class="ib-v11-bt-grid">' + items.map(function (it) {
@@ -12595,7 +12596,7 @@ window.ibTrack = function(eventName, params) {
     var assumeEl = card.querySelector('.ib-one-assume');
     if (assumeEl) {
       assumeEl.textContent = (BT.v11.meta && BT.v11.meta.source_label ? BT.v11.meta.source_label + ' · ' : '') +
-        '0-Lookahead(전일 종가 확정 후 익일 반영) · 현금대기 연 3.0% 가정 · 과거 성과는 미래 수익을 보장하지 않습니다';
+        '신호일 종가 체결 가정(익일 체결·비용 반영 시 성과 차이 가능) · 현금대기 연 3.0% 가정 · 과거 성과는 미래 수익을 보장하지 않습니다';
     }
   }
 
@@ -12772,7 +12773,7 @@ window.ibTrack = function(eventName, params) {
 
       var meaning = card.querySelector('.ib-gauge-meaning');
       if (meaning) {
-        meaning.textContent = '신용·변동성·낙폭·밸류 4축 종합 · 30°C 이하 매수존, 75°C 이상 과열 경계';
+        meaning.textContent = '신용·변동성·낙폭·밸류 4축 종합 · 30°C 이하 저평가 구간, 75°C 이상 과열 경계';
       }
     }
 
@@ -13124,7 +13125,7 @@ window.ibTrack = function(eventName, params) {
               '<button type="button" class="ib-v11-bt-tab' + (pKey === 'y10' ? ' is-active' : '') + '" data-mj-bt-p="y10">최근 10년</button>' +
               '<button type="button" class="ib-v11-bt-tab' + (pKey === 'y36' ? ' is-active' : '') + '" data-mj-bt-p="y36">36년 장기</button>' +
             '</div>' +
-            '<div class="ib-v11-bt-meta">' + idxName + ' · ' + (bt.start_date || '') + ' ~ ' + (bt.end_date || '') + ' (' + bt.years + '년 · 0-Lookahead · 현금 연 3%)</div>' +
+            '<div class="ib-v11-bt-meta">' + idxName + ' · ' + (bt.start_date || '') + ' ~ ' + (bt.end_date || '') + ' (' + bt.years + '년 · 신호 확정 기준 · 현금 연 3%)</div>' +
           '</div>';
 
         var cardsHtml = '<div class="ib-v11-bt-grid">' + items.map(function (it) {
@@ -13413,4 +13414,200 @@ window.ibTrack = function(eventName, params) {
   var s = document.createElement('script');
   s.src = '/assets/ib_nav.js?v=20261226g';
   (document.head || document.documentElement).appendChild(s);
+})();
+
+/* ============================================================================
+ * InvestingBaby V1.31 GO-Gate & Promo105 Phase 1 Module (2026-12-31)
+ * 1) Reversible Affiliate Gate (AdSense 승인 전 외부 제휴 0건)
+ * 2) #084 전 계산기 신뢰 UX 배지 (서버 전송 0바이트 · 개인정보 수집 없음 · 기준일)
+ * 3) 공용 GA4 5단계 퍼널 (tool_start / tool_complete / result_copy / related_tool_click / related_content_click, PII 0건)
+ * 4) #066 무서버 localStorage 저장 MVP (/assets/ib_save.js) 자동 로드
+ * ============================================================================ */
+(function () {
+  'use strict';
+  if (window.__IB_V131_PHASE1_BOOTED__) return;
+  window.__IB_V131_PHASE1_BOOTED__ = true;
+
+  var pathname = (window.location.pathname || '/').replace(/\/index\.html$/i, '/');
+  var slug = pathname.replace(/^\/|\/$/g, '') || 'home';
+  var isHome = (slug === 'home' || Boolean(document.getElementById('ibHome') || document.getElementById('tab-bt')));
+  var isExcludedMeta = /^(about|contact|privacy|terms|guide|calculators|links|404|wall-st-.*|assets\/games.*)$/i.test(slug) || pathname.indexOf('/guide/') === 0;
+  var isCalcPage = !isHome && !isExcludedMeta;
+
+  // 1) Reversible TradingView Affiliate Gate sync
+  function syncAffiliateGates() {
+    var tv = window.IB_MONETIZE && window.IB_MONETIZE.affiliates && window.IB_MONETIZE.affiliates.tradingview;
+    var allowTv = Boolean(tv && tv.enabled === true && tv.url);
+    var nodes = document.querySelectorAll('[data-ib-aff-gate="tradingview"]');
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (allowTv) {
+        el.style.display = el.getAttribute('data-orig-display') || '';
+        var links = el.matches && el.matches('a[data-aff-href]') ? [el] : el.querySelectorAll('a[data-aff-href]');
+        for (var j = 0; j < links.length; j++) {
+          links[j].setAttribute('href', links[j].getAttribute('data-aff-href'));
+          links[j].setAttribute('rel', 'noopener sponsored nofollow');
+        }
+      } else {
+        el.style.display = 'none';
+      }
+    }
+  }
+
+  // 2) Canonical GA4 5-Stage Funnel (Strict Zero PII Allowlist)
+  var FUNNEL_SAFE_KEYS = {
+    tool_slug: 1,
+    target_slug: 1,
+    target_channel: 1,
+    method: 1,
+    trigger: 1,
+    category: 1,
+    step: 1
+  };
+  var FUNNEL_EVENTS = {
+    tool_start: 1,
+    tool_complete: 1,
+    result_copy: 1,
+    related_tool_click: 1,
+    related_content_click: 1
+  };
+
+  window.ibTrackFunnel = function (eventName, rawParams) {
+    if (!FUNNEL_EVENTS[eventName]) return;
+    var clean = { tool_slug: slug };
+    if (rawParams && typeof rawParams === 'object') {
+      Object.keys(rawParams).forEach(function (k) {
+        if (FUNNEL_SAFE_KEYS[k] && rawParams[k] !== undefined && rawParams[k] !== null) {
+          clean[k] = String(rawParams[k]).slice(0, 80);
+        }
+      });
+    }
+    try {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', eventName, clean);
+      } else if (Array.isArray(window.dataLayer)) {
+        window.dataLayer.push(['event', eventName, clean]);
+      }
+    } catch (_e) {}
+  };
+
+  function bindFunnelListeners() {
+    var started = false;
+    var completed = false;
+    var compTimer = null;
+
+    if (isCalcPage) {
+      document.addEventListener('input', function (e) {
+        var t = e && e.target;
+        if (!t || !/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)) return;
+        if (t.closest && t.closest('header, nav, footer')) return;
+        if (!started) {
+          started = true;
+          window.ibTrackFunnel('tool_start', { tool_slug: slug, trigger: 'input' });
+        }
+        if (!completed) {
+          clearTimeout(compTimer);
+          compTimer = setTimeout(function () {
+            if (!completed) {
+              completed = true;
+              window.ibTrackFunnel('tool_complete', { tool_slug: slug, trigger: 'input_calc' });
+            }
+          }, 900);
+        }
+      }, true);
+
+      document.addEventListener('change', function (e) {
+        var t = e && e.target;
+        if (!t || !/^(INPUT|SELECT)$/.test(t.tagName)) return;
+        if (t.closest && t.closest('header, nav, footer')) return;
+        if (!started) {
+          started = true;
+          window.ibTrackFunnel('tool_start', { tool_slug: slug, trigger: 'change' });
+        }
+      }, true);
+    }
+
+    document.addEventListener('click', function (e) {
+      var a = e && e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#') return;
+      if (href.indexOf('/guide/') !== -1 || href.indexOf('blog.naver.com/investingbaby') !== -1 || href.indexOf('youtube.com') !== -1) {
+        window.ibTrackFunnel('related_content_click', {
+          tool_slug: slug,
+          target_slug: href.replace(/^https?:\/\/[^/]+/, '').slice(0, 60)
+        });
+      } else if (href.charAt(0) === '/' && href !== pathname && !/^\/(about|contact|privacy|terms)\/?$/i.test(href)) {
+        window.ibTrackFunnel('related_tool_click', {
+          tool_slug: slug,
+          target_slug: href.replace(/^\/|\/$/g, '').slice(0, 60) || 'home'
+        });
+      }
+    }, true);
+  }
+
+  // 3) #084 Trust UX Badge Standardization
+  function mountTrustUxBadge() {
+    if (!isCalcPage || document.getElementById('ibTrustUxBadge')) return;
+    var h1 = document.querySelector('main h1') || document.querySelector('.hero h1') || document.querySelector('h1');
+    if (!h1 || !h1.parentNode) return;
+    if (!document.getElementById('ibTrustUxBadgeCss')) {
+      var st = document.createElement('style');
+      st.id = 'ibTrustUxBadgeCss';
+      st.textContent = [
+        '.ib-trust-ux{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:10px 0 12px;padding:7px 12px;border-radius:10px;background:rgba(16,185,129,.10);border:1px solid rgba(16,185,129,.28);color:#a7f3d0;font-size:12px;font-weight:600;line-height:1.4;box-sizing:border-box;max-width:100%;}',
+        'html.light .ib-trust-ux{background:#ecfdf5;border-color:#a7f3d0;color:#065f46;}',
+        '.ib-trust-ux-dot{width:7px;height:7px;border-radius:50%;background:#10b981;display:inline-block;flex-shrink:0;}',
+        '.ib-trust-ux-sep{opacity:.45;}'
+      ].join('');
+      document.head.appendChild(st);
+    }
+    var badge = document.createElement('div');
+    badge.id = 'ibTrustUxBadge';
+    badge.className = 'ib-trust-ux';
+    badge.setAttribute('role', 'note');
+    badge.innerHTML =
+      '<span class="ib-trust-ux-dot" aria-hidden="true"></span>' +
+      '<span>서버 전송 0바이트</span>' +
+      '<span class="ib-trust-ux-sep" aria-hidden="true">·</span>' +
+      '<span>개인정보 수집 없음</span>' +
+      '<span class="ib-trust-ux-sep" aria-hidden="true">·</span>' +
+      '<span>기준일 2026-12-31</span>';
+    if (h1.nextSibling) {
+      h1.parentNode.insertBefore(badge, h1.nextSibling);
+    } else {
+      h1.parentNode.appendChild(badge);
+    }
+  }
+
+  // 4) #066 Auto-load assets/ib_save.js on calculator pages
+  function loadIbSaveMvp() {
+    if (!isCalcPage || window.__IB_SAVE_MVP_V131__ || document.querySelector('script[src*="ib_save.js"]')) return;
+    var s = document.createElement('script');
+    var isFile = (window.location.protocol === 'file:');
+    var depth = (window.location.pathname || '').split('/').filter(Boolean).length;
+    s.src = isFile ? '../assets/ib_save.js?v=20261231v131' : '/assets/ib_save.js?v=20261231v131';
+    if (isFile && depth >= 2) {
+      var mcScript = document.querySelector('script[src*="monetize_config.js"]');
+      if (mcScript) {
+        var rawSrc = mcScript.getAttribute('src') || '';
+        s.src = rawSrc.replace(/monetize_config\.js.*$/, 'assets/ib_save.js?v=20261231v131');
+      }
+    }
+    s.defer = true;
+    (document.head || document.documentElement).appendChild(s);
+  }
+
+  function bootV131() {
+    syncAffiliateGates();
+    mountTrustUxBadge();
+    loadIbSaveMvp();
+  }
+
+  bindFunnelListeners();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootV131);
+  } else {
+    bootV131();
+  }
 })();

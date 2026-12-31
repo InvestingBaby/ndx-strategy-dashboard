@@ -1,3 +1,11 @@
+## V1.31 (2026-12-31) — 애드센스 GO-Gate 차단 3건 해소 + 홍보전략 105선 Phase 1 완결
+- **[P0-1] 외부 제휴 배너/링크 일시 OFF (복원 플래그 구조)**: `monetize_config.js`(`resultSlot.enabled=false`, `affiliates.tradingview.enabled=false`) 및 `index.html` 4곳(`data-ib-aff-gate="tradingview"`) 비활성화 — 애드센스 재심사 승인 확정 전까지 외부 광고·제휴 배너 `0건` 유지(승인 후 플래그 `true`로 즉시 복원).
+- **[P0-2] 온도계 오표기 전수 중립화 & 체결 시점 명시**: `monetize_config.js` 내 `'매수존'`(6건)·`'저점 타점'`(8건)·`'0-lookahead'`/`'미래 참조 0'`(13건) 전수 중립 표현 교체 + `run4StrategyBacktest` 결과 UI에 `"신호일 종가 체결 가정(익일 체결 시 성과 차이 가능)"` 명시.
+- **[P1-3] `#066` 무서버 `localStorage` 저장 MVP (`assets/ib_save.js`) + 공용 GA4 5단계 퍼널**: 로그인 없이 계산기 입력 조건 최대 5개 저장·불러오기·직전 저장 대비 변화 비교 지원 + `monetize_config.js`·`ib_share_card.js`·`ib_save.js`에 정본 5단계 GA4 퍼널(`tool_start`, `tool_complete`, `result_copy`, `related_tool_click`, `related_content_click`) 일괄 연동(금액·연봉·대출금·세액 등 PII 전송 `0건`).
+- **[P1-4] `#084` 전 계산기 신뢰 UX 배지 표준화**: 핵심 계산기 상단에 `서버 전송 0바이트 · 개인정보 수집 없음 · 기준일 2026-12-31` 배지 공용 주입.
+- **네이버 서치어드바이저 연동 준비**: `index.html` `<head>` 소유권 확인 메타태그 삽입 위치 확보 및 `robots.txt`·`sitemap.xml`(130 URL) 호환성 검증 완료.
+- **백업**: `03 GITHUB/_BACKUPS/V1.31_adsense_promo105_261231/`
+
 ## V1.30 (2026-12-31) — 주택담보대출 · 전세자금대출 완전 가이드 & 심층 시뮬레이터 허브 신설
 - **[Flagship Hub] `/housing-loan-hub/` 신규 구축**: 2026년 12월 말 최신 6.27 대책·스트레스 DSR 3단계·생애최초 취득세 감면(200만/만 40세 미만 300만 개정안)·버팀목(청년·신혼·신생아·일반)·시중 HF/HUG/SGI 보증기관·전세대출 DSR(1주택자 이자 반영)·전세보증보험 안전도(90%/60%)를 6대 모듈로 총망라.
 - **[6대 핵심 모듈]**: ① 통합 한도·자격·부대비용 진단기(원클릭 프리셋 4종·세전/세후 전환), ② 심층 상환 시뮬레이터(원리금/원금/체증/만기일시 4종 비교·금리 ±1.0%p 스트레스·중도상환 절감·ECharts 2종·PNG 카드 저장·URL 복원), ③ 정적 HTML SEO 완전 가이드(4,200자+) & FAQ 10선 JSON-LD, ④ 은행 방문 준비물 체크리스트 & 나만의 은행 5곳 실효금리 비교표(`localStorage`·CSV), ⑤ 은행 필수 질문 25선(복사·인쇄), ⑥ D-90 실행 타임라인 3시나리오.

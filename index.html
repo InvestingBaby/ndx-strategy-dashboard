@@ -23,7 +23,7 @@
   <!-- 홈 v3(2026-12-26): 홈 온도 화면은 assets/ib_home.js 하나로 그립니다. 아래 스위치는 겹쳐 있던 옛 홈 스크립트를 끕니다. 되돌리려면 이 줄과 #ibHome을 지우세요. -->
   <script>["__IB_HOME_GAUGE_OVERLAY_PATCH_261223__", "__IB_HOME_POLISH_261224", "__IB_GAUGE_CARDS_POLISH_261224", "__IB_PRO_INVESTOR_UX_261224", "__IB_HOME_4TIER_SIGNBOARD_261224", "__ibMobHomeFix261224", "__IB_TOSS_CLEAN_LINE_CHART_261225", "__IB_HOME_V11_OVERHAUL_261225__", "__IB_HOME_V11_HOTFIX_261226__", "__IB_HOME_V11_BT_SYNC_AND_CLEAN_261226__", "__IB_HOME_MIJANG_THERMO_POLISH_261226__", "__IB_HOME_MIJANG_BT_LOCK_261226__", "__IB_HOME_BT_KPI_GRID_FIX_261226__", "__IB_HOME_BT_SPAN_ALL_261226__"].forEach(function(k){window[k]=true});</script>
   <link rel="preload" href="/data/temp_v11.json" as="fetch" crossorigin="anonymous">
-  <script src="./monetize_config.js?v=20261230v126"></script>
+  <script src="./monetize_config.js?v=20261231v131"></script>
   <meta name="google-adsense-account" content="ca-pub-4059561725095326" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4059561725095326" crossorigin="anonymous"></script>
   <style>
@@ -4205,7 +4205,7 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
         <section class="ibm" id="ibSwingTop4" aria-label="스윙·레버리지 전략 TOP 4"></section>
         <section class="ibm" id="ibTech" aria-label="기술적분석 차트"></section>
         <section class="ibm ibm-feed" id="ibLatestFeed" aria-label="최신 블로그와 쇼츠"></section>
-        <p class="ib-foot1 tv">실시간 차트는 <a href="https://www.tradingview.com/?aff_id=1178037&amp;source=investingbaby" target="_blank" rel="noopener sponsored nofollow" style="color:var(--ac)">TradingView</a>(제휴 링크)</p>
+        <p class="ib-foot1 tv" data-ib-aff-gate="tradingview" style="display:none">실시간 차트는 <a data-aff-href="https://www.tradingview.com/?aff_id=1178037&amp;source=investingbaby" target="_blank" rel="noopener nofollow" style="color:var(--ac)">TradingView</a>(제휴 링크)</p>
         <p class="ib-foot1"><a href="/?tab=tab-hub-budget#ibGuide">사용법·자주 묻는 질문</a><a href="/calculators/">계산기 전체</a><a href="/?tab=tab-macro#glossarySection">용어 풀이</a></p>
       </div>
       <script async src="/assets/ib_dash.js?v=20261230v126"></script>
@@ -4689,7 +4689,7 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
               <button type="button" data-rg="1260">5Y</button>
             </div>
       
-            <a class="ib-tv-hdr-btn" id="v10TvHdrBtn" href="https://www.tradingview.com/?aff_id=1178037&source=investingbaby" target="_blank" rel="noopener sponsored nofollow" onclick="try{if(typeof gtag==='function')gtag('event','affiliate_click',{partner:'tradingview',slot:'home_tech_chart_header'});}catch(e){}" title="TradingView 공식 파트너 링크 (첫 결제 $15 할인 · 제휴 링크)"><svg width="16" height="11" viewBox="0 0 36 28" fill="currentColor" aria-hidden="true" style="flex-shrink:0"><path d="M14 22H7V11H0V4h14v18zM28 22h-8l7.5-18h8L28 22z"/><circle cx="20" cy="8" r="4"/></svg><span>TradingView</span><span class="tv-disc">$15 할인 ↗</span><span class="tv-ad">제휴</span></a>
+            <a class="ib-tv-hdr-btn" id="v10TvHdrBtn" data-ib-aff-gate="tradingview" style="display:none" data-aff-href="https://www.tradingview.com/?aff_id=1178037&source=investingbaby" target="_blank" rel="noopener nofollow" onclick="try{if(typeof gtag==='function')gtag('event','affiliate_click',{partner:'tradingview',slot:'home_tech_chart_header'});}catch(e){}" title="TradingView 공식 파트너 링크 (첫 결제 $15 할인 · 제휴 링크)"><svg width="16" height="11" viewBox="0 0 36 28" fill="currentColor" aria-hidden="true" style="flex-shrink:0"><path d="M14 22H7V11H0V4h14v18zM28 22h-8l7.5-18h8L28 22z"/><circle cx="20" cy="8" r="4"/></svg><span>TradingView</span><span class="tv-disc">$15 할인 ↗</span><span class="tv-ad">제휴</span></a>
           </div>
         </div>
         <div class="toggle-row" style="margin-bottom:10px;">
@@ -4720,13 +4720,13 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
             </div>
           </div>
         </div>
-        <div class="ib-tv-chart-foot" id="v10TechTvFooter">
+        <div class="ib-tv-chart-foot" id="v10TechTvFooter" data-ib-aff-gate="tradingview" style="display:none">
           <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
             <span style="display:inline-flex;align-items:center;color:#38bdf8;"><svg width="16" height="11" viewBox="0 0 36 28" fill="currentColor" aria-hidden="true" style="flex-shrink:0"><path d="M14 22H7V11H0V4h14v18zM28 22h-8l7.5-18h8L28 22z"/><circle cx="20" cy="8" r="4"/></svg></span>
             <span>실시간 분봉·200일선 알림·매물대 세부 작도는 <b style="color:var(--text);">TradingView</b>에서 확인하세요</span>
             <span style="font-size:10.5px;opacity:.75;">(공식 파트너 제휴 링크 · 첫 결제 $15 할인)</span>
           </div>
-          <a href="https://www.tradingview.com/?aff_id=1178037&source=investingbaby" target="_blank" rel="noopener sponsored nofollow" onclick="try{if(typeof gtag==='function')gtag('event','affiliate_click',{partner:'tradingview',slot:'home_tech_chart_footer'});}catch(e){}">TradingView $15 할인 열기 ↗</a>
+          <a data-aff-href="https://www.tradingview.com/?aff_id=1178037&source=investingbaby" target="_blank" rel="noopener nofollow" onclick="try{if(typeof gtag==='function')gtag('event','affiliate_click',{partner:'tradingview',slot:'home_tech_chart_footer'});}catch(e){}">TradingView $15 할인 열기 ↗</a>
         </div>
       </div>
 <div class="v10-macro-grid">
@@ -4877,7 +4877,7 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
         <div class="learn" id="l3"><b>이동평균선</b>은 최근 N일 종가의 평균을 이은 선입니다. 200일선은 장기 추세의 기준으로 쓰이며, 종가가 그 아래면 장기 추세가 꺾인 것으로 봅니다. <b>이격도</b>는 현재가가 이동평균선에서 몇 % 떨어져 있는지입니다. <b>RSI(14)</b>는 14일간 상승폭과 하락폭을 비교한 지표로 30 이하는 과매도, 70 이상은 과매수입니다. ZigZag는 일정 비율 이상의 고점·저점을 이은 선으로, 파동 라벨은 참고용 추정입니다.</div>
       </section>
       </div>
-      <div class="aff-slot" data-aff="tradingView"></div>
+      <div class="aff-slot" data-aff="tradingView" data-ib-aff-gate="tradingview" style="display:none"></div>
     </section>
 
     <!-- GROUP 2: 전략 · 백테스트 -->
@@ -8138,7 +8138,7 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
           </div>`;
       const renderAff = (elId, item) => {
         const el = document.getElementById(elId);
-        if (!el || !item || !item.url) return;
+        if (!el || !item || item.enabled === false || !item.url) return;
         el.innerHTML = buildAffHtml(item);
       };
       const aff = cfg.affiliates || {};
@@ -8153,7 +8153,7 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
         if (el.style.display === 'none') return;
         const key = (el.dataset.aff || '').toLowerCase();
         const item = key === 'tradingview' ? tvItem : key === 'seekingalpha' ? saItem : null;
-        if (item && item.url) el.innerHTML = buildAffHtml(item);
+        if (item && item.enabled !== false && item.url) el.innerHTML = buildAffHtml(item);
       });
     })();
   
@@ -8508,7 +8508,7 @@ html.dark section[id^="tab-"] table tbody tr:hover td {
     function syncAffiliateForTab(tabId) {
       const cfg = window.IB_MONETIZE?.affiliates;
       if (!cfg) return;
-      let item = cfg.tradingview;
+      let item = (cfg.tradingview && cfg.tradingview.enabled !== false) ? cfg.tradingview : cfg.books_tax;
       if (tabId === 'tab-macro' || tabId === 'tab-pf') item = cfg.seekingalpha;
       else if (tabId === 'tab-tax' || tabId === 'tab-worker' || tabId === 'tab-div') item = cfg.books_tax;
       else if (tabId === 'tab-bt' || tabId === 'tab-strategy') item = cfg.digital_sheet;
