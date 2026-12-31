@@ -1,17 +1,18 @@
-/* 스윙·레버리지 전략 개별 상세 페이지 렌더러 (ib_swing_top4.json 연동) 2026-12-30 V1.26 */
+/* 스윙·레버리지 전략 개별 상세 페이지 렌더러 (ib_swing_top4.json + ib_swing_signals.json 연동) 2026-12-31 V1.32 */
 (function () {
   'use strict';
   var root = document.getElementById('ibSwingDetail');
   if (!root) return;
   var TARGET_ID = root.getAttribute('data-swing-id') || 'step3_balance';
-  var DATA_URL = '/data/ib_swing_top4.json?v=20261230v126';
+  var DATA_URL = '/data/ib_swing_top4.json?v=20261231v132';
+  var SIG_URL = '/data/ib_swing_signals.json?v=20261231v132';
   var SLUG_MAP = {
     step3_simple: 'swing-simple',
     step3_balance: 'swing-balance',
     step3_safe: 'swing-safe',
     step3_max: 'swing-max'
   };
-  var state = { period: '10y', investMan: 1000, data: null };
+  var state = { period: '10y', sigRange: '3y', investMan: 1000, data: null, signals: null };
 
   function esc(s) {
     return String(s == null ? '' : s)
@@ -34,6 +35,462 @@
       if (typeof window.ibTrackEvent === 'function') window.ibTrackEvent(ev, params || {});
       else if (typeof window.gtag === 'function') window.gtag('event', ev, params || {});
     } catch (e) {}
+  }
+
+  function isLightMode() {
+    return document.documentElement.classList.contains('light');
+  }
+
+  function regimeInfo(sid, code) {
+    if (sid === 'step3_simple') {
+      if (code === 2) return { short: 'QLD 100%', label: '공격 (QLD 100%)', cls: 's2' };
+      return { short: 'SGOV 100%', label: '대피 (SGOV 100%)', cls: 's0' };
+    }
+    if (sid === 'step3_safe') {
+      if (code === 2) return { short: 'QLD 50%·SGOV 50%', label: '공격 50% (QLD 50%)', cls: 's2' };
+      if (code === 1) return { short: 'QQQ 50%·SGOV 50%', label: '완충 50% (QQQ 50%)', cls: 's1' };
+      return { short: 'SGOV 100%', label: '전면 대피 (SGOV 100%)', cls: 's0' };
+    }
+    if (code === 2) return { short: 'QLD 100%', label: '공격 (QLD 100%)', cls: 's2' };
+    if (code === 1) return { short: 'QQQ 100%', label: '완충 (QQQ 100%)', cls: 's1' };
+    return { short: 'SGOV 100%', label: '대피 (SGOV 100%)', cls: 's0' };
+  }
+
+  function flipAction(sid, fromC, toC) {
+    var fShort = regimeInfo(sid, fromC).short.split(' ')[0];
+    var tShort = regimeInfo(sid, toC).short.split(' ')[0];
+    if (toC > fromC) {
+      return {
+        kind: 'buy',
+        tri: '▲',
+        badge: toC === 2 ? '▲ BUY 진입' : '▲ BUY 전환',
+        shortTag: 'BUY',
+        move: fShort + ' → ' + regimeInfo(sid, toC).short
+      };
+    }
+    if (toC === 0) {
+      return {
+        kind: 'sell',
+        tri: '▼',
+        badge: '▼ SELL 대피',
+        shortTag: 'SELL',
+        move: fShort + ' → SGOV 100%'
+      };
+    }
+    return {
+      kind: 'trim',
+      tri: '▼',
+      badge: '▼ 감속 (QQQ)',
+      shortTag: '감속',
+      move: fShort + ' → ' + regimeInfo(sid, toC).short
+    };
+  }
+
+  function buildHeldArray(totalLen, initState, flips) {
+    var held = new Int8Array(totalLen);
+    var cur = initState;
+    var fIdx = 0;
+    for (var i = 0; i < totalLen; i++) {
+      while (fIdx < flips.length && flips[fIdx][0] === i) {
+        cur = flips[fIdx][2];
+        fIdx++;
+      }
+      held[i] = cur;
+    }
+    return held;
+  }
+
+  function renderSignalChart(box, readEl, histEl, metaEl, sigData, sid, stratObj) {
+    if (!box || !sigData || !sigData.strategies || !sigData.strategies[sid]) {
+      if (box) box.innerHTML = '<p class="ibsd-guide" style="padding:14px">시그널 차트 데이터를 불러오는 중입니다.</p>';
+      return;
+    }
+    var dates = sigData.d || [];
+    var closes = sigData.c || [];
+    var ma200 = sigData.m || [];
+    var gaps = sigData.g || [];
+    var vols = sigData.v || [];
+    var N = dates.length;
+    if (N < 10) return;
+
+    var stSig = sigData.strategies[sid];
+    var flips = stSig.flips || [];
+    var heldAll = buildHeldArray(N, stSig.init, flips);
+
+    var rangeDays = state.sigRange === '1y' ? 252 :
+      (state.sigRange === '3y' ? 756 :
+      (state.sigRange === '5y' ? 1260 :
+      (state.sigRange === '10y' ? 2520 : N)));
+    var sIdx = Math.max(0, N - rangeDays);
+    var eIdx = N - 1;
+    var span = eIdx - sIdx + 1;
+
+    var light = isLightMode();
+    var C_UP = light ? '#059669' : '#22c55e';
+    var C_MID = light ? '#d97706' : '#f59e0b';
+    var C_DN = light ? '#dc2626' : '#ef4444';
+    var C_MA = light ? '#475569' : '#cbd5e1';
+    var C_SUB = light ? '#0284c7' : '#38bdf8';
+    var C_GRID = light ? 'rgba(15,23,42,0.08)' : 'rgba(148,163,184,0.12)';
+    var C_DIV = light ? 'rgba(15,23,42,0.14)' : 'rgba(148,163,184,0.22)';
+    var C_TXT = light ? '#475569' : '#94a3b8';
+    var C_STROKE = light ? '#ffffff' : '#0b1220';
+    var BAND_MID = light ? 'rgba(217,119,6,0.10)' : 'rgba(245,158,11,0.11)';
+    var BAND_DN = light ? 'rgba(220,38,38,0.10)' : 'rgba(239,68,68,0.13)';
+
+    function colOf(st) { return st === 2 ? C_UP : (st === 1 ? C_MID : C_DN); }
+
+    var W = Math.max(300, Math.round(box.clientWidth || 760));
+    var isMob = W < 520;
+    var H = isMob ? 360 : 410;
+    var PL = isMob ? 8 : 12;
+    var PR = isMob ? 56 : 64;
+    var PT = 22;
+    var PB = 26;
+    var GAP_H = 30;
+    var MAIN_H = isMob ? 190 : 220;
+    var SUB_T = PT + MAIN_H + GAP_H;
+    var SUB_H = H - SUB_T - PB;
+    var PW = W - PL - PR;
+
+    // Slice visible flips
+    var visFlips = [];
+    var flipByGlobalIdx = {};
+    for (var fi = 0; fi < flips.length; fi++) {
+      var fl = flips[fi];
+      if (fl[0] >= sIdx && fl[0] <= eIdx) {
+        visFlips.push(fl);
+        flipByGlobalIdx[fl[0]] = fl;
+      }
+    }
+
+    var rangeLabel = state.sigRange === '1y' ? '최근 1년' :
+      (state.sigRange === '3y' ? '최근 3년' :
+      (state.sigRange === '5y' ? '최근 5년' :
+      (state.sigRange === '10y' ? '최근 10년' : '전체 (2000~2026)')));
+    if (metaEl) {
+      metaEl.textContent = 'QQQ 일봉 · ' + rangeLabel + ' 전환 ' + visFlips.length + '회';
+    }
+
+    // Price scale (use log scale for 10y/all, linear for 1y/3y/5y)
+    var useLog = (state.sigRange === '10y' || state.sigRange === 'all');
+    var pMin = Infinity, pMax = -Infinity;
+    for (var i = sIdx; i <= eIdx; i++) {
+      var pv = closes[i], mv = ma200[i];
+      if (pv < pMin) pMin = pv;
+      if (pv > pMax) pMax = pv;
+      if (mv < pMin) pMin = mv;
+      if (mv > pMax) pMax = mv;
+    }
+    var pLo = useLog ? Math.log(Math.max(1, pMin)) : pMin;
+    var pHi = useLog ? Math.log(Math.max(1, pMax)) : pMax;
+    var pPad = (pHi - pLo) * 0.11 || 0.2;
+    pLo -= pPad; pHi += pPad;
+
+    function xOf(gIdx) { return PL + ((gIdx - sIdx) / Math.max(1, span - 1)) * PW; }
+    function yP(val) {
+      var v = useLog ? Math.log(Math.max(1, val)) : val;
+      return PT + (1 - (v - pLo) / (pHi - pLo)) * MAIN_H;
+    }
+
+    // Sub-panel scale
+    var isGapSub = (sid === 'step3_simple');
+    var subArr = isGapSub ? gaps : vols;
+    var sMin = Infinity, sMax = -Infinity;
+    for (var j = sIdx; j <= eIdx; j++) {
+      var sv = subArr[j];
+      if (sv < sMin) sMin = sv;
+      if (sv > sMax) sMax = sv;
+    }
+    if (isGapSub) {
+      sMin = Math.min(sMin, -8);
+      sMax = Math.max(sMax, 8);
+    } else {
+      sMin = 0;
+      sMax = Math.max(sMax * 1.08, sid === 'step3_max' ? 42 : 34);
+    }
+    var sPad = isGapSub ? (sMax - sMin) * 0.1 : 0;
+    sMin -= sPad; sMax += sPad;
+    function yS(val) { return SUB_T + (1 - (val - sMin) / Math.max(0.01, sMax - sMin)) * SUB_H; }
+
+    var uid = 'ibsg_' + sid + '_' + Math.floor(Math.random() * 100000);
+    var svgParts = [];
+
+    // 1. Defs (clipPaths for sub-panel threshold fills)
+    var defs = '<defs>';
+    if (isGapSub) {
+      var yZero = yS(0);
+      defs += '<clipPath id="' + uid + '_pos"><rect x="' + PL + '" y="' + SUB_T + '" width="' + PW + '" height="' + Math.max(0, yZero - SUB_T).toFixed(1) + '"/></clipPath>';
+      defs += '<clipPath id="' + uid + '_neg"><rect x="' + PL + '" y="' + yZero.toFixed(1) + '" width="' + PW + '" height="' + Math.max(0, SUB_T + SUB_H - yZero).toFixed(1) + '"/></clipPath>';
+    } else {
+      var y25 = yS(25);
+      defs += '<clipPath id="' + uid + '_hi25"><rect x="' + PL + '" y="' + SUB_T + '" width="' + PW + '" height="' + Math.max(0, y25 - SUB_T).toFixed(1) + '"/></clipPath>';
+    }
+    defs += '</defs>';
+    svgParts.push(defs);
+
+    // 2. Regime vertical background bands (only for state 1 & state 0)
+    var bStart = sIdx;
+    var bState = heldAll[sIdx];
+    for (var bi = sIdx + 1; bi <= eIdx + 1; bi++) {
+      var curS = bi <= eIdx ? heldAll[bi] : -1;
+      if (curS !== bState) {
+        if (bState === 1 || bState === 0) {
+          var bx1 = xOf(bStart);
+          var bx2 = xOf(Math.min(eIdx, bi));
+          var bw = Math.max(1.5, bx2 - bx1);
+          svgParts.push('<rect x="' + bx1.toFixed(1) + '" y="' + PT + '" width="' + bw.toFixed(1) + '" height="' + MAIN_H + '" fill="' + (bState === 0 ? BAND_DN : BAND_MID) + '"/>');
+        }
+        bStart = bi;
+        bState = curS;
+      }
+    }
+
+    // 3. Main panel horizontal grid & Y-axis labels
+    var pTicks = 4;
+    for (var pt = 0; pt <= pTicks; pt++) {
+      var frac = pt / pTicks;
+      var yy = PT + frac * MAIN_H;
+      var rawV = pHi - frac * (pHi - pLo);
+      var dispV = useLog ? Math.exp(rawV) : rawV;
+      svgParts.push('<line x1="' + PL + '" y1="' + yy.toFixed(1) + '" x2="' + (W - PR) + '" y2="' + yy.toFixed(1) + '" stroke="' + C_GRID + '" stroke-width="1"/>');
+      svgParts.push('<text x="' + (W - PR + 6) + '" y="' + (yy + 4).toFixed(1) + '" fill="' + C_TXT + '" font-size="' + (isMob ? 10 : 11) + '">$' + (dispV >= 100 ? Math.round(dispV) : dispV.toFixed(0)) + '</text>');
+    }
+
+    // Main panel top-left label
+    svgParts.push('<text x="' + (PL + 4) + '" y="' + (PT - 6) + '" fill="' + C_TXT + '" font-size="' + (isMob ? 10.5 : 11.5) + '" font-weight="700">QQQ 일봉 가격' + (useLog ? ' (로그)' : '') + ' · 200일선 · BUY/SELL 전환</text>');
+
+    // 4. Sampling step for ultra-fast SVG paths on long windows (keep every flip exact)
+    var step = span > 2600 ? 3 : (span > 1300 ? 2 : 1);
+    function sampleIndices() {
+      var arr = [];
+      for (var k = sIdx; k <= eIdx; k++) {
+        if (k === sIdx || k === eIdx || (k - sIdx) % step === 0 || flipByGlobalIdx[k] || flipByGlobalIdx[k + 1] || flipByGlobalIdx[k - 1]) {
+          arr.push(k);
+        }
+      }
+      return arr;
+    }
+    var idxs = sampleIndices();
+
+    // 5. 200-day MA dashed line
+    var maPath = [];
+    for (var mi = 0; mi < idxs.length; mi++) {
+      var gk = idxs[mi];
+      maPath.push((mi === 0 ? 'M' : 'L') + xOf(gk).toFixed(1) + ',' + yP(ma200[gk]).toFixed(1));
+    }
+    svgParts.push('<path d="' + maPath.join(' ') + '" fill="none" stroke="' + C_MA + '" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.82"/>');
+
+    // 6. Regime-colored price line segments
+    var segPts = [];
+    var segState = heldAll[idxs[0]];
+    for (var pi = 0; pi < idxs.length; pi++) {
+      var gpi = idxs[pi];
+      var stNow = heldAll[gpi];
+      var ptStr = xOf(gpi).toFixed(1) + ',' + yP(closes[gpi]).toFixed(1);
+      if (stNow !== segState && segPts.length > 0) {
+        segPts.push(ptStr);
+        svgParts.push('<path d="M' + segPts.join(' L') + '" fill="none" stroke="' + colOf(segState) + '" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>');
+        segPts = [ptStr];
+        segState = stNow;
+      } else {
+        segPts.push(ptStr);
+      }
+    }
+    if (segPts.length > 1) {
+      svgParts.push('<path d="M' + segPts.join(' L') + '" fill="none" stroke="' + colOf(segState) + '" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>');
+    }
+
+    // 7. BUY / SELL Transition Markers (triangles + non-overlapping labels on 1y/3y)
+    var showTags = (visFlips.length <= 14 && (state.sigRange === '1y' || state.sigRange === '3y'));
+    var lastTagX = -999;
+    for (var mfi = 0; mfi < visFlips.length; mfi++) {
+      var mfl = visFlips[mfi];
+      var mIdx = mfl[0], fC = mfl[1], tC = mfl[2];
+      var act = flipAction(sid, fC, tC);
+      var mx = xOf(mIdx);
+      var my = yP(closes[mIdx]);
+      var sz = isMob ? 5.2 : 6.0;
+      if (act.kind === 'buy') {
+        var ty = Math.min(PT + MAIN_H - 6, my + 12);
+        var pts = mx.toFixed(1) + ',' + (ty - sz).toFixed(1) + ' ' +
+          (mx - sz).toFixed(1) + ',' + (ty + sz * 0.85).toFixed(1) + ' ' +
+          (mx + sz).toFixed(1) + ',' + (ty + sz * 0.85).toFixed(1);
+        svgParts.push('<polygon points="' + pts + '" fill="' + C_UP + '" stroke="' + C_STROKE + '" stroke-width="1.4"/>');
+        if (showTags && mx - lastTagX > (isMob ? 34 : 42) && mx > PL + 16 && mx < W - PR - 16) {
+          var ly = Math.min(PT + MAIN_H - 2, ty + sz + 11);
+          svgParts.push('<text x="' + mx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" fill="' + C_UP + '" font-size="' + (isMob ? 9.5 : 10.5) + '" font-weight="800">BUY</text>');
+          lastTagX = mx;
+        }
+      } else {
+        var fillC = act.kind === 'sell' ? C_DN : C_MID;
+        var dy = Math.max(PT + 8, my - 12);
+        var dpts = mx.toFixed(1) + ',' + (dy + sz).toFixed(1) + ' ' +
+          (mx - sz).toFixed(1) + ',' + (dy - sz * 0.85).toFixed(1) + ' ' +
+          (mx + sz).toFixed(1) + ',' + (dy - sz * 0.85).toFixed(1);
+        svgParts.push('<polygon points="' + dpts + '" fill="' + fillC + '" stroke="' + C_STROKE + '" stroke-width="1.4"/>');
+        if (showTags && mx - lastTagX > (isMob ? 34 : 42) && mx > PL + 16 && mx < W - PR - 16) {
+          var dly = Math.max(PT + 10, dy - sz - 4);
+          svgParts.push('<text x="' + mx.toFixed(1) + '" y="' + dly.toFixed(1) + '" text-anchor="middle" fill="' + fillC + '" font-size="' + (isMob ? 9.5 : 10.5) + '" font-weight="800">' + act.shortTag + '</text>');
+          lastTagX = mx;
+        }
+      }
+    }
+
+    // 8. Latest Price dot & Right Y-axis Pill Badge
+    var lastX = xOf(eIdx);
+    var lastPY = yP(closes[eIdx]);
+    var lastCol = colOf(heldAll[eIdx]);
+    svgParts.push('<circle cx="' + lastX.toFixed(1) + '" cy="' + lastPY.toFixed(1) + '" r="4.2" fill="' + lastCol + '" stroke="' + C_STROKE + '" stroke-width="1.6"/>');
+    var pBadgeY = Math.max(PT + 9, Math.min(PT + MAIN_H - 9, lastPY));
+    svgParts.push('<rect x="' + (W - PR + 3) + '" y="' + (pBadgeY - 9).toFixed(1) + '" width="' + (PR - 6) + '" height="18" rx="5" fill="' + lastCol + '"/>');
+    svgParts.push('<text x="' + (W - PR + 3 + (PR - 6) / 2).toFixed(1) + '" y="' + (pBadgeY + 4).toFixed(1) + '" text-anchor="middle" fill="#ffffff" font-size="' + (isMob ? 9.5 : 10.5) + '" font-weight="800">$' + closes[eIdx].toFixed(0) + '</text>');
+
+    // 9. Panel Divider & Sub-panel Title
+    var divY = PT + MAIN_H + 8;
+    svgParts.push('<line x1="' + PL + '" y1="' + divY + '" x2="' + (W - PR) + '" y2="' + divY + '" stroke="' + C_DIV + '" stroke-width="1"/>');
+    var subTitle = isGapSub ? '200일선 대비 괴리율 (%) · 0% 기준선' :
+      (sid === 'step3_max' ? '20일 연환산 변동성 (%) · 25% 대피 / 35% 감속 기준' : '20일 연환산 변동성 (%) · 25% 기준선');
+    svgParts.push('<text x="' + (PL + 4) + '" y="' + (SUB_T - 6) + '" fill="' + C_TXT + '" font-size="' + (isMob ? 10.5 : 11.5) + '" font-weight="700">' + subTitle + '</text>');
+
+    // 10. Sub-panel grid, area fill, threshold lines, and curve
+    var subPts = [];
+    for (var si = 0; si < idxs.length; si++) {
+      var gsi = idxs[si];
+      subPts.push(xOf(gsi).toFixed(1) + ',' + yS(subArr[gsi]).toFixed(1));
+    }
+    var subLineD = 'M' + subPts.join(' L');
+
+    if (isGapSub) {
+      var y0 = yS(0);
+      var areaPosD = subLineD + ' L' + xOf(eIdx).toFixed(1) + ',' + y0.toFixed(1) + ' L' + xOf(sIdx).toFixed(1) + ',' + y0.toFixed(1) + ' Z';
+      svgParts.push('<path d="' + areaPosD + '" fill="' + (light ? 'rgba(5,150,105,0.14)' : 'rgba(34,197,94,0.15)') + '" clip-path="url(#' + uid + '_pos)"/>');
+      svgParts.push('<path d="' + areaPosD + '" fill="' + (light ? 'rgba(220,38,38,0.18)' : 'rgba(239,68,68,0.24)') + '" clip-path="url(#' + uid + '_neg)"/>');
+      svgParts.push('<line x1="' + PL + '" y1="' + y0.toFixed(1) + '" x2="' + (W - PR) + '" y2="' + y0.toFixed(1) + '" stroke="' + C_DN + '" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.85"/>');
+      svgParts.push('<text x="' + (PL + 4) + '" y="' + (y0 - 4).toFixed(1) + '" fill="' + C_DN + '" font-size="10" font-weight="700">0%</text>');
+    } else {
+      var y25v = yS(25);
+      var areaHiD = subLineD + ' L' + xOf(eIdx).toFixed(1) + ',' + y25v.toFixed(1) + ' L' + xOf(sIdx).toFixed(1) + ',' + y25v.toFixed(1) + ' Z';
+      svgParts.push('<path d="' + areaHiD + '" fill="' + (light ? 'rgba(220,38,38,0.16)' : 'rgba(239,68,68,0.22)') + '" clip-path="url(#' + uid + '_hi25)"/>');
+      svgParts.push('<line x1="' + PL + '" y1="' + y25v.toFixed(1) + '" x2="' + (W - PR) + '" y2="' + y25v.toFixed(1) + '" stroke="' + C_MID + '" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.9"/>');
+      svgParts.push('<text x="' + (PL + 4) + '" y="' + (y25v - 4).toFixed(1) + '" fill="' + C_MID + '" font-size="10" font-weight="700">25%</text>');
+      if (sid === 'step3_max') {
+        var y35v = yS(35);
+        svgParts.push('<line x1="' + PL + '" y1="' + y35v.toFixed(1) + '" x2="' + (W - PR) + '" y2="' + y35v.toFixed(1) + '" stroke="' + C_DN + '" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.9"/>');
+        svgParts.push('<text x="' + (PL + 4) + '" y="' + (y35v - 4).toFixed(1) + '" fill="' + C_DN + '" font-size="10" font-weight="700">35%</text>');
+      }
+    }
+
+    // Bottom axis line of sub-panel
+    svgParts.push('<line x1="' + PL + '" y1="' + (SUB_T + SUB_H) + '" x2="' + (W - PR) + '" y2="' + (SUB_T + SUB_H) + '" stroke="' + C_GRID + '" stroke-width="1"/>');
+    svgParts.push('<path d="' + subLineD + '" fill="none" stroke="' + C_SUB + '" stroke-width="1.8" stroke-linejoin="round"/>');
+
+    // Latest sub-panel dot & Right Y-axis Pill Badge
+    var lastSubVal = subArr[eIdx];
+    var lastSY = yS(lastSubVal);
+    var subBadgeCol = isGapSub ? (lastSubVal >= 0 ? C_UP : C_DN) : (lastSubVal >= 25 ? C_DN : C_SUB);
+    svgParts.push('<circle cx="' + lastX.toFixed(1) + '" cy="' + lastSY.toFixed(1) + '" r="3.8" fill="' + subBadgeCol + '" stroke="' + C_STROKE + '" stroke-width="1.4"/>');
+    var sBadgeY = Math.max(SUB_T + 9, Math.min(SUB_T + SUB_H - 9, lastSY));
+    var sBadgeTxt = isGapSub ? ((lastSubVal >= 0 ? '+' : '') + lastSubVal.toFixed(1) + '%') : (lastSubVal.toFixed(1) + '%');
+    svgParts.push('<rect x="' + (W - PR + 3) + '" y="' + (sBadgeY - 9).toFixed(1) + '" width="' + (PR - 6) + '" height="18" rx="5" fill="' + subBadgeCol + '"/>');
+    svgParts.push('<text x="' + (W - PR + 3 + (PR - 6) / 2).toFixed(1) + '" y="' + (sBadgeY + 4).toFixed(1) + '" text-anchor="middle" fill="#ffffff" font-size="' + (isMob ? 9.5 : 10) + '" font-weight="800">' + sBadgeTxt + '</text>');
+
+    // 11. X-axis date ticks
+    var xCount = isMob ? 4 : 6;
+    var lastLabelX = -999;
+    for (var xi = 0; xi <= xCount; xi++) {
+      var gi = Math.round(sIdx + (xi / xCount) * (span - 1));
+      var xx = xOf(gi);
+      if (xx - lastLabelX > (isMob ? 56 : 70) && xx < W - PR - 14) {
+        var lbl = (state.sigRange === '1y' || state.sigRange === '3y') ? dates[gi].slice(0, 7).replace('-', '.') : dates[gi].slice(0, 4);
+        svgParts.push('<text x="' + xx.toFixed(1) + '" y="' + (H - 6) + '" fill="' + C_TXT + '" font-size="' + (isMob ? 10 : 11) + '">' + lbl + '</text>');
+        lastLabelX = xx;
+      }
+    }
+
+    // 12. Interactive Crosshair overlay elements
+    svgParts.push(
+      '<line class="ibsg-cx" x1="0" y1="' + PT + '" x2="0" y2="' + (SUB_T + SUB_H) + '" stroke="' + C_SUB + '" stroke-width="1" stroke-dasharray="3 3" opacity="0"/>' +
+      '<circle class="ibsg-dp" cx="0" cy="0" r="4.5" fill="' + C_SUB + '" stroke="' + C_STROKE + '" stroke-width="1.6" opacity="0"/>' +
+      '<circle class="ibsg-ds" cx="0" cy="0" r="3.8" fill="' + C_SUB + '" stroke="' + C_STROKE + '" stroke-width="1.4" opacity="0"/>'
+    );
+
+    box.innerHTML =
+      '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(stratObj.name) + ' BUY·SELL 전환 시그널 차트">' +
+        svgParts.join('') +
+      '</svg>';
+
+    var svg = box.querySelector('svg');
+    var cxEl = box.querySelector('.ibsg-cx');
+    var dpEl = box.querySelector('.ibsg-dp');
+    var dsEl = box.querySelector('.ibsg-ds');
+
+    function updateRead(gIdx, isHover) {
+      gIdx = Math.max(sIdx, Math.min(eIdx, gIdx));
+      var stCode = heldAll[gIdx];
+      var rInf = regimeInfo(sid, stCode);
+      var gSign = gaps[gIdx] >= 0 ? '+' : '';
+      var nearFlip = flipByGlobalIdx[gIdx] || flipByGlobalIdx[gIdx - 1] || flipByGlobalIdx[gIdx + 1];
+      var evHtml = '';
+      if (nearFlip) {
+        var fa = flipAction(sid, nearFlip[1], nearFlip[2]);
+        evHtml = '<span class="sr-ev ' + fa.kind + '">' + esc(fa.badge) + ' (' + esc(dates[nearFlip[0]]) + ')</span>';
+      }
+      if (readEl) {
+        readEl.innerHTML =
+          '<b>' + esc(dates[gIdx]) + '</b>' +
+          '<span>QQQ <b>$' + closes[gIdx].toFixed(2) + '</b></span>' +
+          '<span>200일선 <b>' + gSign + gaps[gIdx].toFixed(2) + '%</b></span>' +
+          '<span>변동성 <b>' + vols[gIdx].toFixed(1) + '%</b></span>' +
+          '<span class="sr-pill ' + rInf.cls + '">보유: ' + esc(rInf.short) + '</span>' +
+          evHtml;
+      }
+      if (cxEl && dpEl && dsEl) {
+        if (isHover) {
+          var hx = xOf(gIdx).toFixed(1);
+          cxEl.setAttribute('x1', hx); cxEl.setAttribute('x2', hx); cxEl.setAttribute('opacity', '0.85');
+          dpEl.setAttribute('cx', hx); dpEl.setAttribute('cy', yP(closes[gIdx]).toFixed(1));
+          dpEl.setAttribute('fill', colOf(stCode)); dpEl.setAttribute('opacity', '1');
+          dsEl.setAttribute('cx', hx); dsEl.setAttribute('cy', yS(subArr[gIdx]).toFixed(1)); dsEl.setAttribute('opacity', '1');
+        } else {
+          cxEl.setAttribute('opacity', '0');
+          dpEl.setAttribute('opacity', '0');
+          dsEl.setAttribute('opacity', '0');
+        }
+      }
+    }
+    updateRead(eIdx, false);
+
+    function onPointer(clientX) {
+      var rect = svg.getBoundingClientRect();
+      var relX = (clientX - rect.left) / rect.width * W;
+      var frac = Math.max(0, Math.min(1, (relX - PL) / PW));
+      var gIdx = Math.round(sIdx + frac * (span - 1));
+      updateRead(gIdx, true);
+    }
+    svg.addEventListener('mousemove', function (e) { onPointer(e.clientX); });
+    svg.addEventListener('touchmove', function (e) { if (e.touches && e.touches[0]) onPointer(e.touches[0].clientX); }, { passive: true });
+    svg.addEventListener('mouseleave', function () { updateRead(eIdx, false); });
+
+    // 13. Recent Signal History Mini Strip (latest 6 flips)
+    if (histEl) {
+      var recent = flips.slice(-6).reverse();
+      var cards = recent.map(function (fl) {
+        var idx = fl[0], act = flipAction(sid, fl[1], fl[2]);
+        var gS = gaps[idx] >= 0 ? '+' : '';
+        return '<div class="ibsd-ev-card">' +
+          '<div class="ibsd-ev-top">' +
+            '<span class="ibsd-ev-date">' + esc(dates[idx]) + '</span>' +
+            '<span class="ibsd-ev-badge ' + act.kind + '">' + esc(act.badge) + '</span>' +
+          '</div>' +
+          '<div class="ibsd-ev-move">' + esc(act.move) + '</div>' +
+          '<div class="ibsd-ev-meta">QQQ $' + closes[idx].toFixed(1) + ' · 200일선 ' + gS + gaps[idx].toFixed(1) + '% · 변동성 ' + vols[idx].toFixed(1) + '%</div>' +
+        '</div>';
+      }).join('');
+      histEl.innerHTML =
+        '<div class="ibsd-hist-hd">최근 전환 시그널 이력 (최신 6건)<span>3거래일 확인 → T+1 종가 실행</span></div>' +
+        '<div class="ibsd-hist-grid">' + cards + '</div>';
+    }
   }
 
   function renderChart(box, dates, stArr, bmArr, name) {
@@ -143,11 +600,28 @@
       '</div>';
   }
 
+  function redrawChartsOnly() {
+    var d = state.data;
+    if (!d || !Array.isArray(d.strategies)) return;
+    var s = d.strategies.filter(function (it) { return it.id === TARGET_ID; })[0] || d.strategies[0];
+    renderSignalChart(
+      document.getElementById('ibsdSigBox'),
+      document.getElementById('ibsdSigRead'),
+      document.getElementById('ibsdSigHist'),
+      document.getElementById('ibsdSigMeta'),
+      state.signals,
+      s.id,
+      s
+    );
+    renderChart(document.getElementById('ibsdChartBox'), d.curve_10y_dates || [], s.curve_10y || [], d.curve_10y_qqq || [], s.name);
+  }
+
   function render() {
     var d = state.data;
     if (!d || !Array.isArray(d.strategies)) return;
     var s = d.strategies.filter(function (it) { return it.id === TARGET_ID; })[0] || d.strategies[0];
     var p = state.period;
+    var sr = state.sigRange;
     var pLabel = p === '30y' ? '30년 (1997~2026)' : (p === '20y' ? '20년 (2007~2026)' : (p === '5y' ? '5년 (2022~2026)' : '10년 (2017~2026)'));
     var st = (s.stats && s.stats[p]) ? s.stats[p] : {};
     var bm = (d.benchmark_qqq && d.benchmark_qqq[p]) ? d.benchmark_qqq[p] : { cagr: 0, mdd: 0, final_10m_man: 0, multiple: 0 };
@@ -162,6 +636,16 @@
     var volNum = Number(mn.vol20_pct);
     var distSign = isFinite(distNum) && distNum >= 0 ? '+' : '';
     var prox = isFinite(distNum) ? Math.max(8, Math.min(96, Math.round(100 - Math.min(10, Math.abs(distNum)) * 9))) : 50;
+
+    var hasMid = (s.id !== 'step3_simple');
+    var legHtml =
+      '<span><i class="dot" style="background:var(--sg-up)"></i>' + (s.id === 'step3_safe' ? '공격 (QLD 50%)' : '공격 (QLD 100%)') + '</span>' +
+      (hasMid ? '<span><i class="dot" style="background:var(--sg-mid)"></i>' + (s.id === 'step3_safe' ? '완충 (QQQ 50%)' : '완충 (QQQ 100%)') + '</span>' : '') +
+      '<span><i class="dot" style="background:var(--sg-dn)"></i>대피 (SGOV 100%)</span>' +
+      '<span><i class="dash"></i>200일선</span>' +
+      '<span><b class="tri-u">▲</b> BUY 진입</span>' +
+      (hasMid ? '<span><b class="tri-m">▼</b> 감속 (QQQ)</span>' : '') +
+      '<span><b class="tri-d">▼</b> SELL 대피</span>';
 
     var ruleRows = (s.rule_table || []).map(function (r) {
       return '<tr><td><span class="ibs-sig-pill ' + esc(r.tone || 'gd') + '">' + esc(r.stage) + '</span></td><td>' + esc(r.cond) + '</td><td><b>' + esc(r.alloc) + '</b></td></tr>';
@@ -226,10 +710,30 @@
           '</div>' +
         '</section>' +
 
+        '<section class="ibsd-sec ibsd-sig-sec" id="ibsdSignalSec">' +
+          '<div class="ibsd-sec-hd">' +
+            '<div class="ibsd-sec-hd-l">' +
+              '<h2>BUY · SELL 전환 시그널 차트</h2>' +
+              '<span class="ibsd-sec-meta" id="ibsdSigMeta">QQQ 일봉 실데이터</span>' +
+            '</div>' +
+            '<div class="ibsd-seg" role="group" aria-label="시그널 차트 기간 선택">' +
+              '<button type="button" data-sr="1y" aria-pressed="' + (sr === '1y') + '">1년</button>' +
+              '<button type="button" data-sr="3y" aria-pressed="' + (sr === '3y') + '">3년</button>' +
+              '<button type="button" data-sr="5y" aria-pressed="' + (sr === '5y') + '">5년</button>' +
+              '<button type="button" data-sr="10y" aria-pressed="' + (sr === '10y') + '">10년</button>' +
+              '<button type="button" data-sr="all" aria-pressed="' + (sr === 'all') + '">전체</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="ibsd-sig-read" id="ibsdSigRead"></div>' +
+          '<div class="ibsd-sig-wrap" id="ibsdSigBox"></div>' +
+          '<div class="ibsd-sig-lg">' + legHtml + '</div>' +
+          '<div id="ibsdSigHist"></div>' +
+        '</section>' +
+
         '<section class="ibsd-sec">' +
           '<div class="ibsd-sec-hd">' +
             '<h2>백테스트 성과 요약 (' + esc(pLabel) + ')</h2>' +
-            '<div class="ibsd-seg" role="group" aria-label="기간 선택">' +
+            '<div class="ibsd-seg" role="group" aria-label="백테스트 기간 선택">' +
               '<button type="button" data-p="30y" aria-pressed="' + (p === '30y') + '">30년</button>' +
               '<button type="button" data-p="20y" aria-pressed="' + (p === '20y') + '">20년</button>' +
               '<button type="button" data-p="10y" aria-pressed="' + (p === '10y') + '">10년</button>' +
@@ -284,8 +788,30 @@
         '</section>' +
       '</div>';
 
-    renderChart(document.getElementById('ibsdChartBox'), d.curve_10y_dates || [], s.curve_10y || [], d.curve_10y_qqq || [], s.name);
+    redrawChartsOnly();
     updateSim(s, bm, bmQld);
+
+    root.querySelectorAll('[data-sr]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var next = btn.getAttribute('data-sr');
+        if (next && next !== state.sigRange) {
+          state.sigRange = next;
+          root.querySelectorAll('[data-sr]').forEach(function (b) {
+            b.setAttribute('aria-pressed', String(b.getAttribute('data-sr') === next));
+          });
+          track('swing_signal_range', { strategy_id: s.id, range: next });
+          renderSignalChart(
+            document.getElementById('ibsdSigBox'),
+            document.getElementById('ibsdSigRead'),
+            document.getElementById('ibsdSigHist'),
+            document.getElementById('ibsdSigMeta'),
+            state.signals,
+            s.id,
+            s
+          );
+        }
+      });
+    });
 
     root.querySelectorAll('[data-p]').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -315,11 +841,28 @@
     });
   }
 
-  window.addEventListener('resize', function () { if (state.data) render(); });
+  var resizeTimer = null;
+  window.addEventListener('resize', function () {
+    if (!state.data) return;
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(redrawChartsOnly, 120);
+  });
 
-  fetch(DATA_URL, { cache: 'no-store' })
-    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-    .then(function (json) { state.data = json; render(); })
+  // Re-draw SVG colors cleanly when Light/Dark theme toggles
+  try {
+    var mo = new MutationObserver(function () { if (state.data) redrawChartsOnly(); });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  } catch (e) {}
+
+  Promise.all([
+    fetch(DATA_URL, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }),
+    fetch(SIG_URL, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+  ])
+    .then(function (res) {
+      state.data = res[0];
+      state.signals = res[1];
+      render();
+    })
     .catch(function () {
       root.innerHTML = '<div class="ibsd"><section class="ibsd-sec"><p class="ibsd-guide">전략 데이터를 불러오지 못했습니다 (미확인). 잠시 후 새로고침해 주세요.</p></section></div>';
     });
