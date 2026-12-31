@@ -64,6 +64,8 @@
   var CALC = { temp: ['/rebalancing-backtest/', '비율 조정 계산기'], gear3: ['/rebalancing-backtest/', '비율 조정 계산기'], simple2: ['/momentum-ma-backtest/', '이동평균 계산기'], trend180: ['/momentum-ma-backtest/', '이동평균 계산기'], temp_b: ['/rebalancing-backtest/', '비율 조정 계산기'], fg25: ['/dip-buying-backtest/', '하락 때 매수 계산기'], dd: ['/dip-buying-backtest/', '하락 때 매수 계산기'], ma200: ['/momentum-ma-backtest/', '이동평균 계산기'], supertrend: ['/momentum-ma-backtest/', '이동평균 계산기'], pe: ['/dcf-fair-value/', '적정 주가 계산기'], aaii_md: ['/lump-vs-dca/', '한 번에 vs 나눠서'], rsi: ['/lump-vs-dca/', '한 번에 vs 나눠서'], vol: ['/monte-carlo-stock/', '내 주식 확률 계산기'] };
   var SUB_LIST = [['fg25', '공포탐욕'], ['rsi', 'RSI'], ['dd', '고점대비하락'], ['vol', 'VIX'], ['pe', 'PER'], ['aaii_md', '마진대출']];
   var IND = { fg25: '공포탐욕지수', rsi: 'RSI(14일)', vol: 'VIX', dd: '최고가 대비 하락(%)', pe: 'S&P 500 PER(배) · 나스닥100 참고', aaii_md: '마진대출 전년 대비(%)' };
+  var SUB_VAR = { dd: 'var(--sub-dd)', rsi: 'var(--sub-rsi)', fg25: 'var(--sub-fg25)', vol: 'var(--sub-vol)', pe: 'var(--sub-pe)', aaii_md: 'var(--sub-aaii_md)' };
+  var svgUid = 0;
 
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
   function pc(v, d) { return (v < 0 ? '−' : '') + Math.abs(v).toFixed(d === undefined ? 1 : d) + '%'; }
@@ -104,7 +106,24 @@
     function X(i) { return n <= 1 ? pl : pl + (W - pl - pr) * i / (n - 1); }
     function Y(v) { return pt + (H - pt - pb) * (1 - (f(v) - fl) / (fh - fl)); }
     function path(y, s, e) { var p = '', on = 0; for (var i = s || 0; i <= (e === undefined ? n - 1 : e); i++) { if (o.pick && y === o.y && y[i] !== null && (n - 1 - i) % o.pick) continue; if (y[i] === null || y[i] === undefined || !isFinite(y[i])) { on = 0; continue; } p += (on ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(y[i]).toFixed(1); on = 1; } return p; }
-    var g = '', post = '', i, st;
+    function areaPath(y, baseY) {
+      var p = '', seg = [];
+      function flush() {
+        if (seg.length < 2) { seg = []; return; }
+        p += 'M' + X(seg[0]).toFixed(1) + ' ' + baseY.toFixed(1);
+        for (var k = 0; k < seg.length; k++) p += 'L' + X(seg[k]).toFixed(1) + ' ' + Y(y[seg[k]]).toFixed(1);
+        p += 'L' + X(seg[seg.length - 1]).toFixed(1) + ' ' + baseY.toFixed(1) + 'Z';
+        seg = [];
+      }
+      for (var i = 0; i < n; i++) {
+        if (o.pick && y === o.y && y[i] !== null && (n - 1 - i) % o.pick) continue;
+        if (y[i] === null || y[i] === undefined || !isFinite(y[i])) { flush(); continue; }
+        seg.push(i);
+      }
+      flush();
+      return p;
+    }
+    var uid = 'ibp' + (++svgUid), defs = '', g = '', post = '', i, st;
     function near(ym) { var k = 0; while (k < n - 1 && o.d[k].slice(0, ym.length) < ym) k++; return k; }
     (o.rec || []).forEach(function (r) { if (r[1] < o.d[0].slice(0, 7) || r[0] > o.d[n - 1].slice(0, 7)) return; var x0 = X(near(r[0])), x1 = X(near(r[1]) + (o.d.length > 500 ? 4 : 1)); g += '<rect x="' + x0.toFixed(1) + '" y="' + pt + '" width="' + Math.max(3, x1 - x0).toFixed(1) + '" height="' + (H - pt - pb) + '" fill="var(--rc)"/>'; });
     if (o.band) {
@@ -116,17 +135,42 @@
     if (o.cap) post += '<text x="' + (pl + 1) + '" y="' + 13 * q + '" fill="' + (o.capCol || 'var(--tx)') + '" font-size="' + 13 * q + '" font-weight="800">' + o.cap + '</text>';
     if (o.axis) {
       var tk = o.band ? [] : o.ticks || ticks(lo, hi, o.log);
-      tk.forEach(function (v) { g += '<path d="M' + pl + ' ' + Y(v).toFixed(1) + 'H' + (W - pr) + '" stroke="var(--ln)"/><text x="' + (W - pr + 6) + '" y="' + (Y(v) + 4).toFixed(1) + '" fill="var(--mu)" font-size="' + 12 * q + '">' + (o.fmt ? o.fmt(v) : v >= 1000 ? Math.round(v).toLocaleString('ko-KR') : String(v).replace('-', '−')) + '</text>'; });
+      tk.forEach(function (v) { g += '<path d="M' + pl + ' ' + Y(v).toFixed(1) + 'H' + (W - pr) + '" stroke="var(--grid,var(--ln))"/><text x="' + (W - pr + 6) + '" y="' + (Y(v) + 4).toFixed(1) + '" fill="var(--tick,var(--mu))" font-size="' + 11.8 * q + '" font-weight="600">' + (o.fmt ? o.fmt(v) : v >= 1000 ? Math.round(v).toLocaleString('ko-KR') : String(v).replace('-', '−')) + '</text>'; });
       if (!o.nox) { var yrs = [], last = '', monMode = n < 300 && o.d[0].slice(0, 4) === o.d[n - 1].slice(0, 4) || (o.d[n - 1].slice(0, 4) - o.d[0].slice(0, 4) <= 1);
         if (monMode) {
           o.d.forEach(function (d, k) { var ym = d.slice(0, 7); if (last && ym !== last) yrs.push([k, Number(ym.slice(5)) + '월']); last = ym; });
         } else {
           o.d.forEach(function (d, k) { var y = d.slice(0, 4); if (last && y !== last) yrs.push([k, y]); last = y; });
         }
-        var gap = Math.ceil(yrs.length / (W < 480 ? 5 : 9)) || 1; yrs.forEach(function (yr, k) { if (k % gap === 0 && X(yr[0]) < W - pr - 14 && X(yr[0]) > 14) g += '<text x="' + X(yr[0]).toFixed(1) + '" y="' + (H - 4) + '" text-anchor="middle" fill="var(--mu)" font-size="' + 12 * q + '">' + yr[1] + '</text>'; }); }
+        var gap = Math.ceil(yrs.length / (W < 480 ? 5 : 9)) || 1; yrs.forEach(function (yr, k) { if (k % gap === 0 && X(yr[0]) < W - pr - 14 && X(yr[0]) > 14) g += '<text x="' + X(yr[0]).toFixed(1) + '" y="' + (H - 4) + '" text-anchor="middle" fill="var(--tick,var(--mu))" font-size="' + 11.8 * q + '" font-weight="600">' + yr[1] + '</text>'; }); }
     }
-    if (o.shade) for (i = 0; i < n; i++) if (o.w[i] < o.shade) { st = i; while (i < n - 1 && o.w[i + 1] < o.shade) i++; g += '<rect x="' + X(st).toFixed(1) + '" y="' + pt + '" width="' + Math.max(1.5, X(Math.min(i + 1, n - 1)) - X(st)).toFixed(1) + '" height="' + (H - pt - pb) + '" fill="var(--sh)"/>'; }
-    (o.lv || []).forEach(function (l) { var y = Y(l[0]).toFixed(1); g += '<path d="M' + pl + ' ' + y + 'H' + (W - pr) + '" stroke="var(--mu)" stroke-dasharray="4 4" opacity=".7"/>'; if ((o.axis || o.yr || o.lvLbl) && l[1]) post += '<text x="' + (pl + 2) + '" y="' + (y - 5) + '" fill="var(--mu)" font-size="' + 12 * q + '" font-weight="700" paint-order="stroke" stroke="var(--cd)" stroke-width="4">' + l[1] + '</text>'; });
+    if (o.shadeBands && o.w) {
+      function bBg(w) { return w > .9 ? '' : w > .55 ? 'var(--s3-bg)' : w > .1 ? 'var(--s2-bg)' : 'var(--s0-bg)'; }
+      for (i = 0; i < n; i++) {
+        var fc = bBg(o.w[i]);
+        if (!fc) continue;
+        st = i;
+        while (i < n - 1 && bBg(o.w[i + 1]) === fc) i++;
+        g += '<rect x="' + X(st).toFixed(1) + '" y="' + pt + '" width="' + Math.max(2, X(Math.min(i + 1, n - 1)) - X(st)).toFixed(1) + '" height="' + (H - pt - pb) + '" fill="' + fc + '"/>';
+      }
+    } else if (o.shade) for (i = 0; i < n; i++) if (o.w[i] < o.shade) { st = i; while (i < n - 1 && o.w[i + 1] < o.shade) i++; g += '<rect x="' + X(st).toFixed(1) + '" y="' + pt + '" width="' + Math.max(1.5, X(Math.min(i + 1, n - 1)) - X(st)).toFixed(1) + '" height="' + (H - pt - pb) + '" fill="var(--sh)"/>'; }
+    if (o.areaFill) {
+      defs += '<linearGradient id="' + uid + '_ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + o.areaFill + '" stop-opacity=".14"/><stop offset="100%" stop-color="' + o.areaFill + '" stop-opacity="0"/></linearGradient>';
+      var ap = areaPath(o.y, H - pb);
+      if (ap) g += '<path d="' + ap + '" fill="url(#' + uid + '_ag)"/>';
+    }
+    if (o.fillZones && o.fillZones.length) {
+      o.fillZones.forEach(function (fz, zi) {
+        var zy = Math.max(pt, Math.min(H - pb, Y(fz.val)));
+        var cy0 = fz.dir === 'above' ? pt : zy;
+        var ch = Math.max(0, fz.dir === 'above' ? (zy - pt) : (H - pb - zy));
+        if (ch < 1) return;
+        defs += '<clipPath id="' + uid + '_z' + zi + '"><rect x="' + pl + '" y="' + cy0.toFixed(1) + '" width="' + (W - pl - pr).toFixed(1) + '" height="' + ch.toFixed(1) + '"/></clipPath>';
+        var zp = areaPath(o.y, zy);
+        if (zp) g += '<path d="' + zp + '" fill="' + fz.color + '" fill-opacity="' + (fz.opacity || .24) + '" clip-path="url(#' + uid + '_z' + zi + ')"/>';
+      });
+    }
+    (o.lv || []).forEach(function (l) { var y = Y(l[0]).toFixed(1), lc = l[2] || 'var(--mu)'; g += '<path d="M' + pl + ' ' + y + 'H' + (W - pr) + '" stroke="' + lc + '" stroke-width="' + (l[2] ? 1.25 : 1) + '" stroke-dasharray="5 4" opacity="' + (l[2] ? '.88' : '.7') + '"/>'; if ((o.axis || o.yr || o.lvLbl) && l[1]) post += '<text x="' + (pl + 3) + '" y="' + (y - 5) + '" fill="' + lc + '" font-size="' + 11.8 * q + '" font-weight="800" paint-order="stroke" stroke="var(--cd)" stroke-width="4">' + l[1] + '</text>'; });
     (o.lines || []).forEach(function (l) { g += '<path d="' + path(l[0]) + '" fill="none" stroke="' + l[1] + '" stroke-width="' + (l[3] || 1.05) + '" stroke-linejoin="round"' + (l[2] ? ' stroke-dasharray="' + l[2] + '"' : '') + '/>'; if (l[4] && o.axis && l[0][n - 1] !== null && l[0][n - 1] !== undefined) g += '<text x="' + (W - pr + 6) + '" y="' + (Y(l[0][n - 1]) + 4).toFixed(1) + '" fill="' + l[1] + '" font-size="' + 12 * q + '" font-weight="700">' + l[4] + '</text>'; });
     var lineStroke = o.stroke || 'var(--s4)';
     if (o.w) { st = 0; for (i = 1; i <= n; i++) if (i === n || o.w[i] !== o.w[st]) { g += '<path d="' + path(o.y, st, Math.min(i, n - 1)) + '" fill="none" stroke="' + col(o.w[st]) + '" stroke-width="' + o.sw + '" stroke-linejoin="round" stroke-linecap="round"/>'; st = i; } }
@@ -140,11 +184,11 @@
       return false;
     }
     if (o.marks) {
-      var e = 5 * q, at = o.marks.map(function (m) { var x = X(m[0]), y = Y(o.y[m[0]]); put.push(m[1] < .1 ? [x - e, y - 3.4 * e, x + e, y - e] : [x - e, y + e, x + e, y + 3.4 * e]); return [x, y, m[1] < .1]; });
+      var e = 5.6 * q, at = o.marks.map(function (m) { var x = X(m[0]), y = Y(o.y[m[0]]); put.push(m[1] < .1 ? [x - e, y - 3.4 * e, x + e, y - e] : [x - e, y + e, x + e, y + 3.4 * e]); return [x, y, m[1] < .1]; });
       var lastUpX = -999, lastDnX = -999, minGap = 46 * q;
       at.forEach(function (m) {
         var x = m[0], y = m[1], dn = m[2], c = dn ? 'var(--sl-mk,var(--sl))' : 'var(--by-mk,var(--by))';
-        post += '<path d="M' + (x - e) + ' ' + (dn ? y - 3.4 * e : y + 3.4 * e) + 'h' + 2 * e + 'l' + -e + ' ' + (dn ? 1.7 : -1.7) * e + 'z" fill="' + c + '" fill-opacity=".80" stroke="var(--cd)" stroke-width="1"/>';
+        post += '<path d="M' + (x - e) + ' ' + (dn ? y - 3.4 * e : y + 3.4 * e) + 'h' + 2 * e + 'l' + -e + ' ' + (dn ? 1.7 : -1.7) * e + 'z" fill="' + c + '" fill-opacity=".95" stroke="var(--cd)" stroke-width="1.4"/>';
         if (!o.tag) return;
         if (dn ? (x - lastDnX < minGap) : (x - lastUpX < minGap)) return;
         var w = (dn ? 17 : 14) * q, h = 12 * q;
@@ -179,9 +223,9 @@
     var z = n - 1; while (z && (o.y[z] === null || o.y[z] === undefined)) z--;
     g += '<circle cx="' + X(z).toFixed(1) + '" cy="' + Y(o.y[z]).toFixed(1) + '" r="' + (o.axis ? 4.5 : 3.4) + '" fill="' + (o.w ? col(o.w[z]) : lineStroke) + '" stroke="var(--cd)" stroke-width="1.5"/>';
     g += post;
-    if (o.badge) { var blen = 0; for (var bi = 0; bi < o.badge.length; bi++) blen += o.badge.charCodeAt(bi) > 127 ? 11 : 6.8; var bw = Math.max(36, blen + 14), bh = 20, by = o.badgeBR ? (H - pb - bh / 2 - 3) : Math.max(pt + bh / 2 + 1, Math.min(H - pb - bh / 2 - 1, Y(o.y[z]))); if (o.badgeBR) { var bx = Math.max(pl + 4, W - pr - bw - 2); g += '<rect x="' + bx.toFixed(1) + '" y="' + (by - bh / 2).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh + '" rx="5" fill="var(--bdg,var(--s4))" fill-opacity=".94" stroke="var(--cd)" stroke-width="1.2"/><text x="' + (bx + bw / 2).toFixed(1) + '" y="' + (by + 4.2).toFixed(1) + '" text-anchor="middle" fill="var(--cd)" font-size="11" font-weight="800">' + o.badge + '</text>'; } else if (o.badgeIn) { var bx = Math.max(pl + 4, Math.min(W - pr - bw - 8, X(z) - bw - 8)); g += '<rect x="' + bx.toFixed(1) + '" y="' + (by - bh / 2).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh + '" rx="4" fill="var(--bdg,var(--s4))" fill-opacity=".92" stroke="var(--cd)" stroke-width="1.2"/><text x="' + (bx + bw / 2).toFixed(1) + '" y="' + (by + 4.2).toFixed(1) + '" text-anchor="middle" fill="var(--cd)" font-size="11.5" font-weight="800">' + o.badge + '</text>'; } else { g += '<rect x="' + (W - pr + 5) + '" y="' + (by - 10).toFixed(1) + '" width="' + (pr - 5) + '" height="20" rx="4" fill="var(--bdg,var(--s4))"/><text x="' + (W - pr / 2 + 2.5) + '" y="' + (by + 4.5).toFixed(1) + '" text-anchor="middle" fill="var(--cd)" font-size="12" font-weight="800">' + o.badge + '</text>'; } }
-    if (o.axis) g += '<path class="cx" d="" stroke="var(--mu)"/>';
-    el.innerHTML = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true">' + g + '</svg>';
+    if (o.badge) { var bCol = o.badgeCol || 'var(--bdg,var(--s4))', bTx = o.badgeTx || 'var(--pill-tx,var(--cd))', blen = 0; for (var bi = 0; bi < o.badge.length; bi++) blen += o.badge.charCodeAt(bi) > 127 ? 11 : 6.8; var bw = Math.max(36, blen + 14), bh = 21, by = o.badgeBR ? (H - pb - bh / 2 - 3) : Math.max(pt + bh / 2 + 1, Math.min(H - pb - bh / 2 - 1, Y(o.y[z]))); if (o.badgeBR) { var bx = Math.max(pl + 4, W - pr - bw - 2); g += '<rect x="' + bx.toFixed(1) + '" y="' + (by - bh / 2).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh + '" rx="5" fill="' + bCol + '" fill-opacity=".95" stroke="var(--cd)" stroke-width="1.2"/><text x="' + (bx + bw / 2).toFixed(1) + '" y="' + (by + 4.2).toFixed(1) + '" text-anchor="middle" fill="' + bTx + '" font-size="11" font-weight="800">' + o.badge + '</text>'; } else if (o.badgeIn) { var bx = Math.max(pl + 4, Math.min(W - pr - bw - 8, X(z) - bw - 8)); g += '<rect x="' + bx.toFixed(1) + '" y="' + (by - bh / 2).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh + '" rx="4" fill="' + bCol + '" fill-opacity=".94" stroke="var(--cd)" stroke-width="1.2"/><text x="' + (bx + bw / 2).toFixed(1) + '" y="' + (by + 4.2).toFixed(1) + '" text-anchor="middle" fill="' + bTx + '" font-size="11.5" font-weight="800">' + o.badge + '</text>'; } else { var rx = W - pr + 4, rw = Math.max(44, pr - 5); g += '<rect x="' + rx.toFixed(1) + '" y="' + (by - bh / 2).toFixed(1) + '" width="' + rw.toFixed(1) + '" height="' + bh + '" rx="6" fill="' + bCol + '"/><text x="' + (rx + rw / 2).toFixed(1) + '" y="' + (by + 4.1).toFixed(1) + '" text-anchor="middle" fill="' + bTx + '" font-size="' + (W < 480 ? 10.5 : 11.5) + '" font-weight="800">' + o.badge + '</text>'; } }
+    if (o.axis) g += '<path class="cx" d="" stroke="var(--tick,var(--mu))" stroke-dasharray="3 3" opacity=".8"/>';
+    el.innerHTML = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true">' + (defs ? '<defs>' + defs + '</defs>' : '') + g + '</svg>';
     return { at: function (px) { return Math.max(0, Math.min(n - 1, Math.round((px - pl) / (W - pl - pr) * (n - 1)))); }, line: function (i) { var cx = el.querySelector('.cx'); if (cx) cx.setAttribute('d', i === null ? '' : 'M' + X(i).toFixed(1) + ' ' + pt + 'V' + (H - pb)); } };
   }
   function tag(x, y, t, c, q) { return '<text x="' + x + '" y="' + y + '" text-anchor="middle" fill="' + c + '" font-size="' + 11 * q + '" font-weight="800" paint-order="stroke" stroke="var(--cd)" stroke-width="3">' + t + '</text>'; }
@@ -264,7 +308,7 @@
     return { tf: curTf, d: ds, y: ys, ma: mas, st: null, sd: null, mapIdx: mapIdx, all: z === 'all' || z === '20y' };
   }
   function buildMainChart(id, base, most) {
-    var o = { d: base.d, y: base.y, lines: [], key: [], marks: [], shade: (id === 'temp' || id === 'simple2' || id === 'trend180') ? .1 : .5, axis: 1, tag: 1, log: base.all || zoom === 'new' ? 1 : 0 };
+    var o = { d: base.d, y: base.y, lines: [], key: [], marks: [], shade: (id === 'temp' || id === 'simple2' || id === 'trend180') ? .1 : .5, shadeBands: 1, areaFill: 'var(--s4)', axis: 1, tag: 1, log: base.all || zoom === 'new' ? 1 : 0 };
     o.w = wAt(id, o.d);
     var n = o.d.length, f = S[id].flips, runs = [], a = null, i;
     function at(d) { for (var j = 0; j < n - 1 && o.d[j] < d;) j++; return j; }
@@ -276,8 +320,10 @@
     });
     o.shown = Math.min(most, runs.length);
     if (cmp.ov.ma && base.ma) {
-      o.lines.push([base.ma, 'var(--ma)', '5 4', 1.15]);
-      o.key.push(['var(--ma)', '200일선']);
+      o.lines.push([base.ma, 'var(--ma)', '6 4', 1.65]);
+      var lastP = base.y[base.y.length - 1], lastM = base.ma[base.ma.length - 1];
+      var maLbl = (lastP && lastM) ? '200일선 ' + Math.round(lastM).toLocaleString('ko-KR') + ' (' + sg((lastP / lastM - 1) * 100, 1) + '%)' : '200일선';
+      o.key.push(['var(--ma)', maLbl, 'ds']);
     }
     if (cmp.ov.st && base.st && base.sd) {
       o.lines.push([base.st.map(function (v, k) { return base.sd[k] ? v : null; }), 'var(--gd)', '', 1.25]);
@@ -290,7 +336,8 @@
     return o;
   }
   function buildSub(subId, base, isLast) {
-    var o = { d: base.d, axis: 1, lv: [], lines: [], cap: IND[subId], capCol: HUE[subId] ? HUE[subId][0] : 'var(--tx)', stroke: HUE[subId] ? HUE[subId][0] : 'var(--s4)', nox: !isLast }, v, src, z;
+    var sc = SUB_VAR[subId] || (HUE[subId] ? HUE[subId][0] : 'var(--s4)');
+    var o = { d: base.d, axis: 1, lv: [], lines: [], fillZones: [], cap: IND[subId], capCol: sc, stroke: sc, nox: !isLast }, v, src, z;
     if (subId === 'pe') {
       src = D.pe.map(function (x) { var t = x[0] + '-28'; return [t > D.meta.latest_date ? D.meta.latest_date : t, Math.round(x[1] / x[2] * 10) / 10]; });
       v = src.map(function (x) { return x[1]; }); o.y = fill(o.d, src);
@@ -304,7 +351,7 @@
       v = D[z[1]];
     }
     o.real = o.y;
-    if (subId === 'dd') { o.lv = [[-10, '−10%']]; return o; }
+    if (subId === 'dd') { o.lv = [[-10, '−10%', 'var(--zone-lo)']]; o.fillZones = [{ dir: 'below', val: -10, color: 'var(--zone-lo)', opacity: .26 }]; return o; }
     var cut = subId === 'pe' ? 50 : null, u = v.filter(function (x) { return x !== null && x !== undefined && (!cut || x <= cut); });
     if (u.length) {
       var avg = u.reduce(function (a, b) { return a + b; }, 0) / u.length, sd = Math.sqrt(u.reduce(function (a, b) { return a + (b - avg) * (b - avg); }, 0) / u.length), lo = Math.min.apply(0, u), hi = Math.max.apply(0, u);
@@ -314,10 +361,10 @@
         o.range = subId === 'fg25' ? [0, 100] : [Math.max(lo - sd * .3, subId === 'vol' ? 5 : -1e9), Math.max(cut ? Math.min(cut, hi) : hi, avg + 2.6 * sd)];
         if (cut) o.y = o.y.map(function (x) { return x === null ? null : Math.min(x, o.range[1]); });
         if (base.all && base.tf === '1W' && (subId === 'rsi' || subId === 'fg25')) o.pick = subId === 'rsi' ? 4 : 2;
-      } else if (subId === 'fg25') { o.range = [0, 100]; o.lv = [[75, '탐욕 75'], [25, '공포 25']]; o.ticks = [0, 50, 100]; }
-      else if (subId === 'rsi') { o.range = [15, 90]; o.lv = [[70, '과열 70'], [30, '과매도 30']]; o.ticks = [30, 50, 70]; }
-      else if (subId === 'vol') o.lv = [[20, 'VIX 20'], [30, 'VIX 30'], [40, 'VIX 40']];
-      else o.lv = [[0, '0% 아래면 줄임']];
+      } else if (subId === 'fg25') { o.range = [0, 100]; o.lv = [[75, '탐욕 75', 'var(--zone-hi)'], [25, '공포 25', 'var(--zone-ok)']]; o.fillZones = [{ dir: 'above', val: 75, color: 'var(--zone-hi)', opacity: .22 }, { dir: 'below', val: 25, color: 'var(--zone-ok)', opacity: .22 }]; o.ticks = [0, 25, 50, 75, 100]; }
+      else if (subId === 'rsi') { o.range = [15, 90]; o.lv = [[70, '과열 70', 'var(--zone-hi)'], [30, '과매도 30', 'var(--zone-ok)']]; o.fillZones = [{ dir: 'above', val: 70, color: 'var(--zone-hi)', opacity: .22 }, { dir: 'below', val: 30, color: 'var(--zone-ok)', opacity: .22 }]; o.ticks = [30, 50, 70]; }
+      else if (subId === 'vol') { o.lv = [[20, 'VIX 20', 'var(--zone-warn)'], [30, 'VIX 30', 'var(--zone-hi)'], [40, 'VIX 40', 'var(--zone-hi)']]; o.fillZones = [{ dir: 'above', val: 20, color: 'var(--zone-warn)', opacity: .18 }, { dir: 'above', val: 30, color: 'var(--zone-hi)', opacity: .24 }]; }
+      else { o.lv = [[0, '0% 아래면 줄임', 'var(--zone-lo)']]; o.fillZones = [{ dir: 'below', val: 0, color: 'var(--zone-lo)', opacity: .22 }]; }
     }
     return o;
   }
@@ -667,33 +714,46 @@
     if (!el || !subsEl) return;
     var activeSubs = zoom === 'one' ? [] : cmp.sub.slice();
     box.classList.toggle('two', activeSubs.length > 0);
-    var base = null, BList = [], PList = [];
+    var base = null, BList = [], PList = [], mob = el.clientWidth < 520, padR = mob ? 58 : 68;
+    function lastValid(arr) { for (var k = arr.length - 1; k >= 0; k--) if (arr[k] !== null && arr[k] !== undefined && isFinite(arr[k])) return k; return -1; }
+    function fmtBadge(v, unit) { if (v === null || v === undefined || !isFinite(v)) return ''; var s = Math.abs(v) >= 1000 ? Math.round(v).toLocaleString('ko-KR') : (Math.round(v * 10) / 10).toFixed(Math.abs(v) < 100 && unit !== '' ? 1 : (Math.abs(v) < 20 ? 1 : 0)); return s.replace('-', '−') + (unit || ''); }
     if (zoom === 'one') {
-      o = spec(id, 756); o.axis = 1; o.sw = 1.45;
+      o = spec(id, 756); o.axis = 1; o.pr = padR; o.sw = mob ? 1.85 : 2.05; o.shadeBands = 1;
       subsEl.innerHTML = '';
     } else {
       base = buildBase(id, zoom, tf);
       o = buildMainChart(id, base, el.clientWidth < 700 ? 5 : 8);
-      o.pr = activeSubs.length ? 66 : 0;
+      o.pr = padR;
       o.nox = activeSubs.length ? 1 : 0;
       o.cap = IX[idx] + ' (' + tf + ')';
-      o.sw = base.all ? 1.25 : 1.45;
+      o.sw = mob ? 1.85 : (base.all ? 1.85 : 2.15);
+    }
+    var ziMain = lastValid(o.y);
+    if (ziMain >= 0) {
+      o.badge = fmtBadge(o.y[ziMain], '');
+      o.badgeCol = o.w ? col(o.w[ziMain]) : 'var(--s4)';
     }
     var P = plot(el, o); if (!P) return;
     subsEl.innerHTML = activeSubs.map(function (subId) { return '<div class="ibd-ch c2" data-sub-box="' + subId + '"></div>'; }).join('');
     activeSubs.forEach(function (subId, i) {
       var subEl = subsEl.children[i];
       var B = buildSub(subId, base, i === activeSubs.length - 1);
-      B.pr = 66; B.rec = o.rec; B.sw = base.all ? 1.05 : 1.25;
+      B.pr = padR; B.rec = o.rec; B.sw = mob ? 1.7 : (base.all ? 1.65 : 1.9);
+      var ziSub = lastValid(B.real);
+      if (ziSub >= 0) {
+        var uSub = (subId === 'dd' || subId === 'aaii_md') ? '%' : (subId === 'pe' ? '배' : '');
+        B.badge = fmtBadge(B.real[ziSub], uSub);
+        B.badgeCol = B.stroke;
+      }
       var Ps = plot(subEl, B);
       if (Ps) { BList.push({ id: subId, B: B, el: subEl, P: Ps }); PList.push(Ps); }
     });
     var few = o.runs > o.shown ? ', 길게 이어진 ' + o.shown + '번만(모두 ' + o.runs + '번)' : '';
     box.querySelector('.lg').innerHTML = s.levels.map(function (l) { return '<span><i style="background:' + col(l.w) + '"></i>' + wl(l.w) + '</span>'; }).join('') +
-      (o.key || []).map(function (x) { return '<span><i style="background:' + x[0] + ';height:2px"></i>' + x[1] + '</span>'; }).join('') +
-      BList.map(function (x) { return '<span><i style="background:' + HUE[x.id][0] + ';height:2px"></i>' + esc(IND[x.id].replace(/\(.*/, '')) + '</span>'; }).join('') +
+      (o.key || []).map(function (x) { return '<span><i class="' + (x[2] || 'ln') + '" style="background:' + x[0] + '"></i>' + x[1] + '</span>'; }).join('') +
+      BList.map(function (x) { return '<span><i class="ln" style="background:' + (SUB_VAR[x.id] || HUE[x.id][0]) + '"></i>' + esc(IND[x.id].replace(/\(.*/, '')) + '</span>'; }).join('') +
       (o.marks ? '<span><b style="color:var(--sl)">▼</b> SELL ' + (id === 'temp' ? '채권으로' : '채권이 절반 넘음') + '</span><span><b style="color:var(--by)">▲</b> BUY ' + (id === 'temp' ? '주식으로' : '주식이 절반 넘음') + few + '</span>' : '') +
-      (o.rec ? '<span><i style="background:var(--rc2);height:10px;vertical-align:-1px"></i>미국 침체</span>' : '');
+      (o.rec ? '<span><i class="rc" style="background:var(--rc2)"></i>미국 침체</span>' : '');
     var bn = box.querySelector('.bn'), n = o.y.length - 1;
     var firstB = BList.filter(function (x) { return x.id === id && x.B.st; })[0] || BList.filter(function (x) { return x.B.st; })[0];
     if (firstB) {
@@ -705,7 +765,7 @@
       var subTxt = BList.map(function (x) {
         var val = x.B.real[i];
         var unit = (val === null || val === undefined) ? '' : (x.id === 'dd' || x.id === 'aaii_md' ? '%' : x.id === 'pe' ? '배' : '');
-        return ' · ' + esc(IND[x.id].replace(/\(.*/, '')) + ' <b style="color:' + HUE[x.id][0] + '">' + vt(val) + unit + '</b>';
+        return ' · ' + esc(IND[x.id].replace(/\(.*/, '')) + ' <b style="color:' + (SUB_VAR[x.id] || HUE[x.id][0]) + '">' + vt(val) + unit + '</b>';
       }).join('');
       rd.innerHTML = '<b>' + (zoom === 'one' ? o.d[i].slice(0, 7) : o.d[i]).replace(/-/g, '.') + '</b> ' + (zoom === 'one' ? (id === 'pe' ? 'S&P 500' : '마진대출(10억 달러)') : esc(IX[idx])) + ' ' + vt(o.y[i]) + subTxt + ' · <b>' + wl(o.w[i]) + '</b>';
     }

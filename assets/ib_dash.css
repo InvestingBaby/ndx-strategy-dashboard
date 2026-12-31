@@ -133,6 +133,17 @@ html.light .ibd-e .tf button[aria-pressed=true]{color:#fff}
 [data-c]{--c:var(--cd1)}html.light [data-c]{--c:var(--cl1)}
 [data-c] :is(.v,.ibd-ch,.lg){--s4:var(--c);--s3:color-mix(in srgb,var(--c) 72%,var(--cd));--s2:color-mix(in srgb,var(--c) 50%,var(--cd));--s0:color-mix(in srgb,var(--c) 32%,var(--cd));--ma:#8492a8}
 html.light [data-c] :is(.v,.ibd-ch,.lg){--ma:#94a0b2}
+/* 전략 상세 페이지 차트 시인성·위계 업그레이드 (4단계 시맨틱 팔레트 · 200일선 고대비 · 보조지표 분리) */
+.ibd.big .ibd-e[data-c] :is(.v,.ibd-ch,.lg){--s4:#22c55e;--s3:#facc15;--s2:#fb923c;--s0:#f87171;--ma:#f59e0b;--s3-bg:rgba(250,204,21,.11);--s2-bg:rgba(251,146,60,.13);--s0-bg:rgba(248,113,113,.15);--grid:rgba(148,163,184,.22);--tick:#cbd5e1;--pill-tx:#0b1120;--sub-dd:#38bdf8;--sub-rsi:#a78bfa;--sub-fg25:#f472b6;--sub-vol:#c084fc;--sub-pe:#2dd4bf;--sub-aaii_md:#fbbf24;--sub-st:#818cf8;--zone-lo:#f87171;--zone-hi:#fb7185;--zone-warn:#fbbf24;--zone-ok:#34d399;--by:#ff6b63;--sl:#60a5fa}
+html.light .ibd.big .ibd-e[data-c] :is(.v,.ibd-ch,.lg){--s4:#059669;--s3:#d97706;--s2:#ea580c;--s0:#dc2626;--ma:#b45309;--s3-bg:rgba(217,119,6,.10);--s2-bg:rgba(234,88,12,.11);--s0-bg:rgba(220,38,38,.12);--grid:rgba(15,23,42,.11);--tick:#475569;--pill-tx:#ffffff;--sub-dd:#0284c7;--sub-rsi:#7c3aed;--sub-fg25:#db2777;--sub-vol:#9333ea;--sub-pe:#0d9488;--sub-aaii_md:#b45309;--sub-st:#4f46e5;--zone-lo:#dc2626;--zone-hi:#e11d48;--zone-warn:#d97706;--zone-ok:#059669;--by:#dc2626;--sl:#2563eb}
+.ibd.big .ibd-subs .ibd-ch.c2{margin-top:10px;padding-top:8px;border-top:1px dashed color-mix(in srgb,var(--ln) 85%,transparent)}
+.ibd.big .ibd-e .lg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:12.5px;font-weight:600;color:var(--tx);margin:10px 0 2px;line-height:1.45}
+.ibd.big .ibd-e .lg>span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.ibd.big .ibd-e .lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0;vertical-align:0;flex:none}
+.ibd.big .ibd-e .lg i.ln{width:16px;height:3px;border-radius:2px}
+.ibd.big .ibd-e .lg i.ds{width:16px;height:0;border-radius:0;border-top:2px dashed var(--ma);background:transparent!important}
+.ibd.big .ibd-e .lg i.rc{width:11px;height:11px;border-radius:3px}
+@media(max-width:759px){.ibd.big .ibd-e .lg{font-size:12px;gap:5px 11px}.ibd.big .ibd-subs .ibd-ch.c2{height:175px;margin-top:8px;padding-top:6px}}
 
 /* 첫 화면 여덟 칸 — 투자정보(.ibk max-width:1240px)와 좌우 여백 통일, 카드 제목은 히어로(28px)보다 작게(16.5px) */
 .ibd-h{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;grid-auto-rows:clamp(228px,calc((100vh - 360px)/2),285px)}
