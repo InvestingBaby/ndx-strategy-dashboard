@@ -103,7 +103,8 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>월가 던전 v9.0 | 차례 전투 로그라이트 - 재테크베이비</title>
+<meta name="robots" content="noindex,follow">
+<title>월가 던전 v9.01 | 차례 전투 로그라이트 - 재테크베이비</title>
 <meta name="description" content="미국 대표 종목으로 6인 파티를 꾸려 12층 월가 금고를 돌파하는 무료 웹 RPG. 현금 비중, 금리와 채권, 레버리지의 위험을 게임으로 익혀요.">
 <link rel="canonical" href="https://investingbaby.com/wall-st-dungeon/">
 <meta property="og:type" content="website"><meta property="og:title" content="월가 던전 | 주식 종목 로그라이트 RPG"><meta property="og:description" content="장세 예보를 보고 파티와 투자를 바꿔 12층을 돌파해 보세요. 설치 없이 바로 시작해요.">
@@ -2941,6 +2942,8 @@ body.ph-end:not(.lobby-mode) .stage-frame,body.ph-end:not(.lobby-mode) .left-rai
 @media(min-width:769px){.mv9{min-height:clamp(132px,23dvh,240px)}.mv9 .tx{padding:14px 30px 16px 0}body.ph-flow .tft-card .tft-art{height:clamp(120px,19dvh,300px)!important}body.ph-flow .tft-card .tft-foot{min-height:0!important;margin:0!important;flex:1 1 auto!important;justify-content:flex-start}}
 @media(min-width:769px) and (max-height:820px){.mv9 .tx>b{font-size:26px}.mv9 q{font-size:15px;margin-bottom:4px}.mv9 .r{font-size:14px;margin-top:2px}}
 .mv9 .im{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
+body.cut9 #boss9,body.cut9 #tl9,body.cut9 #ban9{opacity:0}
+#boss9,#tl9{transition:opacity .22s .12s}body.cut9 #boss9,body.cut9 #tl9{transition:none}
 </style>
 
   <link rel="icon" href="data:,">
@@ -9629,7 +9632,7 @@ title60();
     var chr = document.createElement('div');
     chr.className = 'chronicle-card';
     chr.innerHTML =
-      '<div class="chr-mast"><span>월가 던전 신문</span><span>' + getTodayKey() + ' · v9.0</span></div>' +
+      '<div class="chr-mast"><span>월가 던전 신문</span><span>' + getTodayKey() + ' · v9.01</span></div>' +
       '<div class="chr-headline">' + headline + '</div>' +
       '<div class="chr-sub">' + sub + '</div>' +
       '<div class="chr-reel">' +
@@ -11061,7 +11064,7 @@ var CAM9={x:640,y:520,z:1,tx:640,ty:520,tz:1,dim:0,tdim:0}, FOC9=null;
     live(b.enemies).forEach(function(e){ var H=hd9(e), d=Math.hypot(x-e.x,(y-(e.y-H/2))*.8); if (d<Math.max(80,H*.5)&&d<bd){ bd=d; best=e; } }); if (best){ b.focus9=b.focus9===best?null:best; playSfx('coin'); } });
   var ND=new Map(), lastB=null, lastT=0;
   function node(u){ var n=ND.get(u); if (n) return n; n=document.createElement('div'); var h=!!u.ticker; n.className='t9'+(h?'':' e')+(u.boss?' b':''); if (h){ var c=document.createElement('canvas'); c.width=c.height=80; n.appendChild(c); try{ drawPortrait(c,getHeroDef(u.id)); }catch(e){} } else { var sp=window.__es71(u), im=document.createElement('img'); im.alt=''; if (sp) im.src=sp.src||(sp.toDataURL?sp.toDataURL():''); n.appendChild(im); } tl.appendChild(n); ND.set(u,n); return n; }
-  function hud9(){ var b=BATTLE, on=PHASE==='battle'&&b&&b.t9&&!b.done; document.body.classList.toggle('b9',!!on); if (!on) return; if (b!==lastB){ lastB=b; tl.innerHTML=''; ND.clear(); ban.classList.remove('on'); }
+  function hud9(){ var b=BATTLE, on=PHASE==='battle'&&b&&b.t9&&!b.done; document.body.classList.toggle('b9',!!on); document.body.classList.toggle('cut9',!!on&&SKFX.cutinActive()); if (!on) return; if (b!==lastB){ lastB=b; tl.innerHTML=''; ND.clear(); ban.classList.remove('on'); }
     var D=b.t9, nw=NARROW53(), O=order9(b,nw?5:7), seen=new Set(), y=0, cur=(D.ph==='act'||D.ph==='ult'||D.ph==='wait')?D.u:null; if (cur&&cur.alive) O=[cur].concat(O.filter(function(u,i){ return !(u===cur&&i===0); })).slice(0,nw?5:7);
     ND.forEach(function(n){ n.classList.remove('on','now','cg'); });
     O.forEach(function(u){ if (seen.has(u)) return; seen.add(u); var n=node(u), first=y===0, s=first?1:(nw?.76:.8); n.style.transform='translate'+(nw?'X':'Y')+'('+y+'px) scale('+s+')'; n.classList.add('on'); if (first) n.classList.add('now'); if (u.charging>0) n.classList.add('cg'); y+=first?(nw?50:58):(nw?39:47); });

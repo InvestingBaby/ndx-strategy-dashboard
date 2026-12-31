@@ -20,11 +20,6 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://investingbaby.com/wall-st-chess/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
     <loc>https://investingbaby.com/calculators/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
@@ -405,11 +400,6 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
-    <loc>https://investingbaby.com/wall-st-dungeon/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
     <loc>https://investingbaby.com/en/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://investingbaby.com/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://investingbaby.com/en/" />
@@ -571,16 +561,6 @@
     <loc>https://investingbaby.com/strategy/vix/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
-  </url>
-  <url>
-    <loc>https://investingbaby.com/wall-st-backpack/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://investingbaby.com/wall-st-tactics/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://investingbaby.com/strategy/gear/</loc>

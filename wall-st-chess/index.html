@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+<meta name="robots" content="noindex,follow">
 
 <!-- Externalized Art Asset Chunks (Auto-Split) -->
 <script src="assets/art_01.js"></script>
@@ -149,7 +150,7 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>월가 체스 v24.36 | S&P 500 종목으로 하는 오토배틀러 - 재테크베이비</title>
+<title>월가 체스 v24.37 | S&P 500 종목으로 하는 오토배틀러 - 재테크베이비</title>
 <meta name="description" content="S&P 500 기업으로 팀을 꾸려 9번의 시장 위기를 돌파하는 무료 웹 오토배틀러. 투자, 현금 비중, 분산과 쏠림을 게임으로 익혀요.">
 <link rel="canonical" href="https://investingbaby.com/wall-st-chess/">
 <meta property="og:type" content="website"><meta property="og:title" content="월가 체스 | S&P 500 오토배틀러"><meta property="og:description" content="9번의 시장 위기를 버텨 보세요. 설치 없이 바로 시작해요.">
@@ -5151,12 +5152,6 @@ img:not([src]), img[src=""] { display: none !important; }
     width: 44px !important; height: 44px !important;
     padding: 0 !important;
   }
-  #pace22 {
-    display: inline-flex !important; align-items: center; justify-content: center;
-    min-width: 44px !important; min-height: 44px !important;
-    width: 44px !important; height: 44px !important;
-    padding: 0 !important;
-  }
   .top-hud, .topbar, header {
     gap: 3px !important;
     padding-left: 4px !important;
@@ -5791,6 +5786,14 @@ img:not([src]), img[src=""] { display: none !important; }
 .stock-card .tft-trait-chip{white-space:nowrap!important;word-break:keep-all!important;flex-shrink:0}.stock-card .tft-trait-chip:has(b){max-width:none!important}
 </style>
   <link rel="icon" href="data:,">
+<style id="p2437">
+@media (max-width:960px){ .top-plaque .hud-center{gap:6px!important} .top-plaque .hud-right{gap:4px!important} .top-plaque .hp-tube{flex-shrink:0!important}
+  #synMobile,.msyn,.syn-row{scrollbar-width:none} }
+#sell22.zone{background:linear-gradient(180deg,rgba(80,14,24,.94),rgba(48,8,16,.96))!important;border:2px dashed #F87171!important}
+#sell22.zone.on{background:#B91C1C!important;border-style:solid!important}
+@media (max-width:960px){ #sell22.zone{overflow:hidden!important;gap:8px!important;font-size:16px!important} #sell22.zone b{font-size:16px!important} #sell22.zone strong{font-size:24px!important} #sell22.zone span{display:none!important} }
+button:focus-visible{outline:3px solid #FDE047!important;outline-offset:2px}
+</style>
 </head>
 <body>
 
@@ -7127,6 +7130,14 @@ window.__EST2={"r": [window.__IB_ART__["a3"], window.__IB_ART__["a4"], window.__
   let focusedSynergy = null, activeSideTab = 'dps', inspectedTarget = null;
   let particles = [], projectiles = [], floatTexts = [], vfxList = [], lootOrbs = [];
   let trauma = 0, kickX = 0, kickY = 0, hitStop = 0, impactFrame = 0, killCam = 0, skillCamT = 0;
+  // v24.37: 빛나는 칸과 실제로 놓이는 칸이 항상 같다. 손가락으로 끌 때는 말이 손가락 위에 뜬다
+  const aimY9 = d => d.y - (d.touch ? 34 : 0);
+  function aim9(d){ if(!d||!d.moved) return null; const x=d.x, y=aimY9(d), T=geom.tiles.filter(t=>t.r>=3), B=geom.benchSlots||[]; let t=T.find(t=>pointInHex9(x,y,t)); if(t) return {t};
+    let best=null, bd=1.55; T.forEach(t=>{ const q=Math.hypot((t.cx-x)/t.hexRx,(t.cy-y)/t.hexRy); if(q<bd){ bd=q; best={t}; } }); B.forEach(b=>{ const q=Math.hypot((b.cx-x)/(b.rx*1.05),(b.cy-y)/Math.max(b.ry,20)); if(q<bd){ bd=q; best={b}; } }); return best; }
+  function pointInHex9(x,y,t){ let c=false; const p=t.hexPts; for(let i=0,j=5;i<6;j=i++) if((p[i].y>y)!==(p[j].y>y)&&x<(p[j].x-p[i].x)*(y-p[i].y)/(p[j].y-p[i].y)+p[i].x) c=!c; return c; }
+  function pick9(x,y){ const H=Math.min(Math.max(geom.h*.097,42),84,geom.boardMeta.botW/7.5*.92); let best=null,bd=1; const put=(cx,cy,o)=>{ const q=Math.hypot((x-cx)/(H*.62),(y-(cy-H*.32))/(H*.86)); if(q<bd){ bd=q; best=o; } }; geom.tiles.forEach(t=>{ if(t.r>=3&&state.board[t.r-3][t.c]) put(t.cx,t.cy,{t}); }); (geom.benchSlots||[]).forEach(b=>{ if(state.bench[b.idx]) put(b.cx,b.cy,{b}); }); return best; }
+  const full9 = (d,t) => d.src==='bench' && !state.board[t.r-3][t.c] && countBoardUnits()>=state.level;
+  let land9=null, snapK9='';
   let dragState = null; // {src:'board'|'bench', r, c, idx, unit, x, y, startX, startY, moved:false}
   let geom = { w:0, h:0, dpr:1, tiles:[] };
 
@@ -8170,7 +8181,7 @@ window.__EST2={"r": [window.__IB_ART__["a3"], window.__IB_ART__["a4"], window.__
     MSTR:['tank','화염',2],COST:['warrior','물리',2],MU:['archer','번개',2],STX:['tank','얼음',2],CRWD:['assassin','바람',2],MRVL:['mage','허수',2],SCHD:['tank','자연',2],LRCX:['warrior','양자',2],
     JPM:['tank','물리',3],APP:['archer','허수',3],AMD:['warrior','화염',3],META:['mage','양자',3],AMAT:['tank','물리',3],LLY:['mage','자연',3],NFLX:['assassin','허수',3],QQQ:['archer','바람',3],SNDK:['mage','번개',3],CRWV:['tank','양자',3],
     GOOGL:['archer','허수',4],AMZN:['mage','바람',4],PLTR:['mage','양자',4],AVGO:['mage','번개',4],TSLA:['assassin','번개',4],IBIT:['warrior','화염',4],BTC:['warrior','화염',4],UNH:['tank','자연',4],ANT:['mage','양자',4],
-    AAPL:['tank','허수',5],NVDA:['archer','번개',5],MSFT:['mage','얼음',5],SPCX:['warrior','바람',5],"V":['tank','빛',4],"XOM":['warrior','화염',3],"JNJ":['mage','바람',3],"TSM":['archer','번개',4]};
+    AAPL:['tank','허수',5],NVDA:['archer','번개',5],MSFT:['mage','얼음',5],SPCX:['warrior','바람',5],"SKHYNIX":['mage','번개',5],"V":['tank','허수',4],"XOM":['warrior','화염',3],"JNJ":['mage','바람',3],"TSM":['archer','번개',4]};
   var ACT=[]; function castS(id,f,o){ var t=TAB[id],cost=o.cost||t[2],now=performance.now(); ACT=ACT.filter(function(x){ return x>now; }); var att=1/(1+.5*ACT.length); ACT.push(now+(cost>=5?2200:1500)); o=Object.assign({},o,{u:(o.u||80)*Math.sqrt(att)}); var S=mk(id,f,{u:o.u,col:ELEM[t[1]].c,cost:cost}); S.s1=t[3]||ELEM[t[1]].s; S.cls=t[0]; S.el=t[1]; S.att=att; S.ts=o.stretch||(cost>=5?1.7:(cost>=3?1.4:1.15)); return S; }
   function hover(S,dur){ var f=S.b||S.f,u=S.u; add(0,dur,function(c,p){ var a=Math.min(1,p*8)*(1-Math.max(0,p-.9)*10),q=eo(Math.min(1,p*5)),sz=u*(S.cost>=5?1.5:(S.cost>=3?1.25:.9))*q; if(ok()){ c.save(); c.globalCompositeOperation='lighter'; S1(c,G,f.x-u*.25,f.y-u*.95,sz*1.7,sz*1.7,0,a*.55,S.c); c.restore(); } sp(c,S.k,f.x-u*.25,f.y-u*.95,sz,-.06,a); }); }
   var MULTI={NVDA:1,AAPL:1,SPCX:1,TSLA:1,AVGO:1,MSTR:1,LLY:1,"JNJ":1};
@@ -10441,14 +10452,15 @@ window.__EST2={"r": [window.__IB_ART__["a3"], window.__IB_ART__["a4"], window.__
       if(scenery&&scenery.k&&scenery.k!==bgKey22()) scenery=null; if(!scenery) scenery=makeScene(); else if((sceneChk22+=dt)>1.5){ sceneChk22=0; try{ const a=ART_IMG.arena; if(a&&a.complete&&a.naturalWidth&&!scenery.ok22){ const q=scenery.getContext('2d').getImageData(scenery.width>>1,scenery.height>>1,1,1).data; if(Math.abs(q[0]-q[1])<9&&q[2]-q[1]<9||scenery.try22>5) scenery.ok22=1; else { const n=(scenery.try22||0)+1; a.decode?.().catch(()=>{}).then(()=>{ scenery=makeScene(); scenery.try22=n; }); } } }catch(e){} }
       ctx.drawImage(scenery,0,0,geom.w,geom.h); window.__plQ=[];
       // Determine magnetic snap tile during drag + adjacent ★ aura tiles!
-      let snapTile = null;
+      const AIM9 = aim9(dragState); let snapTile = AIM9 && AIM9.t || null;
+      { const k=AIM9?(AIM9.t?'t'+AIM9.t.r+AIM9.t.c:'b'+AIM9.b.idx):''; if(k!==snapK9){ if(k&&snapK9&&dragState?.touch&&navigator.vibrate) try{ navigator.vibrate(6); }catch(_){} snapK9=k; } }
       // === v9.0 ON-ARENA 9-SLOT CARVED STONE BENCH RENDERING ===
       if(state && geom.benchSlots && geom.benchSlots.length){
         const isPrepBench = state.phase === 'prep';
         for(const bs of geom.benchSlots){
           const bu = state.bench[bs.idx];
           const isSelB = state.selected && state.selected.src === 'bench' && state.selected.idx === bs.idx;
-          const isSnapB = dragState && dragState.moved && Math.hypot(bs.cx - dragState.x, bs.cy - dragState.y) < 42;
+          const isSnapB = !!(AIM9 && AIM9.b === bs);
           // Subtle glowing rim on occupied or selected stone bench circle
           if(isSelB || isSnapB){
             ctx.save();
@@ -10457,6 +10469,8 @@ window.__EST2={"r": [window.__IB_ART__["a3"], window.__IB_ART__["a4"], window.__
             ctx.fillStyle = 'rgba(253, 224, 71, 0.24)';
             ctx.beginPath(); ctx.ellipse(bs.cx, bs.cy, bs.rx, bs.ry, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
             ctx.restore();
+          } else if(!bu && isPrepBench && dragState?.moved && dragState.src==='board'){
+            ctx.save(); ctx.strokeStyle='rgba(186,230,253,.9)'; ctx.lineWidth=2; ctx.beginPath(); ctx.ellipse(bs.cx,bs.cy,bs.rx*.92,bs.ry*.92,0,0,Math.PI*2); ctx.stroke(); ctx.restore();
           } else if(bu && isPrepBench){
             ctx.save();
             ctx.strokeStyle = bu.star===3 ? 'rgba(253,224,71,0.85)' : (bu.star===2 ? 'rgba(56,189,248,0.8)' : 'rgba(245,208,110,0.45)');
@@ -10474,13 +10488,6 @@ window.__EST2={"r": [window.__IB_ART__["a3"], window.__IB_ART__["a4"], window.__
         }
       }
 
-      if(dragState && dragState.moved){
-        let bestD = 75;
-        geom.tiles.filter(t => t.r >= 3).forEach(t => {
-          const d = Math.hypot(t.cx - dragState.x, t.cy - dragState.y);
-          if(d < bestD){ bestD = d; snapTile = t; }
-        });
-      }
       swapPrev22(snapTile);
       const auraStars = new Set();
       if(state && state.phase === 'prep'){
@@ -10502,6 +10509,9 @@ window.__EST2={"r": [window.__IB_ART__["a3"], window.__IB_ART__["a4"], window.__
         for(let k=1; k<6; k++) ctx.lineTo(pts[k].x, pts[k].y);
         ctx.closePath();
       };
+      const hold9 = state && isPrep ? (dragState?.moved ? (snapTile&&!full9(dragState,snapTile) ? {u:dragState.unit,r:snapTile.r,c:snapTile.c} : null) : (state.selected?.src==='board'&&state.board[state.selected.r]?.[state.selected.c] ? {u:state.board[state.selected.r][state.selected.c],r:state.selected.r+3,c:state.selected.c} : null)) : null;
+      const reach9 = hold9 ? hxReach({rng:UNIT_MAP[hold9.u.id].rng,cls:UNIT_MAP[hold9.u.id].cls}) : 0;
+      const bad9 = !!(snapTile && full9(dragState,snapTile));
       const placing = !!(state && isPrep && ((dragState && dragState.moved) || state.selected));
       for(const t of geom.tiles){
         const isEnemySide = t.r < 3;
@@ -10511,7 +10521,7 @@ window.__EST2={"r": [window.__IB_ART__["a3"], window.__IB_ART__["a4"], window.__
 
         traceHex(t.hexPts);
         if(isSnap){
-          ctx.fillStyle = 'rgba(253, 224, 71, 0.42)';
+          ctx.fillStyle = bad9 ? 'rgba(239, 68, 68, 0.45)' : 'rgba(253, 224, 71, 0.42)';
           ctx.fill();
         } else if(isSel){
           ctx.fillStyle = 'rgba(250, 204, 21, 0.30)';
@@ -10529,19 +10539,21 @@ window.__EST2={"r": [window.__IB_ART__["a3"], window.__IB_ART__["a4"], window.__
         if(isSnap || isSel){
           const pulse = 0.78 + Math.sin(tSec * 8) * 0.22;
           ctx.save();
-          ctx.strokeStyle = `rgba(255, 236, 153, ${pulse})`;
-          ctx.lineWidth = 2.8; ctx.shadowColor = '#FACC15'; ctx.shadowBlur = 14;
+          ctx.strokeStyle = isSnap&&bad9 ? '#FCA5A5' : `rgba(255, 236, 153, ${pulse})`;
+          ctx.lineWidth = 2.8; ctx.shadowColor = isSnap&&bad9 ? '#EF4444' : '#FACC15'; ctx.shadowBlur = 14;
           traceHex(t.hexPts); ctx.stroke();
           ctx.restore();
         } else if(isPrep){
-          ctx.strokeStyle = placing ? 'rgba(186, 230, 253, 0.95)' : (isEnemySide ? 'rgba(255, 190, 200, 0.42)' : 'rgba(190, 224, 255, 0.60)');
-          ctx.lineWidth = placing ? 2 : 1.4;
+          ctx.strokeStyle = placing&&!isEnemySide ? 'rgba(186, 230, 253, 0.95)' : (isEnemySide ? 'rgba(255, 190, 200, 0.42)' : 'rgba(190, 224, 255, 0.60)');
+          ctx.lineWidth = placing&&!isEnemySide ? 2 : 1.4;
           traceHex(t.hexPts); ctx.stroke();
         } else {
           ctx.strokeStyle = isEnemySide ? 'rgba(255, 200, 208, 0.13)' : 'rgba(200, 228, 255, 0.15)';
           ctx.lineWidth = 1.2;
           traceHex(t.hexPts); ctx.stroke();
         }
+        if(hold9 && isEnemySide && hxD(hold9.r,hold9.c,t.r,t.c)<=reach9){ traceHex(t.hexPts); ctx.fillStyle='rgba(251,146,60,.30)'; ctx.fill(); ctx.strokeStyle='rgba(255,196,120,.95)'; ctx.lineWidth=2; ctx.stroke(); }
+        if(land9 && land9.t.r===t.r && land9.t.c===t.c){ const q=(performance.now()-land9.at)/320; if(q<1){ ctx.save(); ctx.globalAlpha=1-q; ctx.strokeStyle='#FFE9A8'; ctx.lineWidth=4*(1-q)+1; ctx.beginPath(); ctx.ellipse(t.cx,t.cy,t.hexRx*(.5+.75*q),t.hexRy*(.5+.75*q),0,0,Math.PI*2); ctx.stroke(); ctx.restore(); } else land9=null; }
         drawCell22(t,tSec);
         if(auraStars.has(`${t.r}_${t.c}`)){
           ctx.fillStyle = '#fde047'; ctx.font = '900 13px sans-serif'; ctx.textAlign = 'center';
@@ -10868,14 +10880,13 @@ window.__EST2={"r": [window.__IB_ART__["a3"], window.__IB_ART__["a4"], window.__
           drawChessToken({ team:'ally', id:def.id, label:def.id, star:inst.star, cost:def.cost, heldRounds:inst.heldRounds||0, traits:getUnitTraits(inst), items:inst.items, color:def.color, cls:def.cls, x:pt.x, y:pt.y, born:inst.born, from:inst.from, eqAt:inst.eqAt, bi:inst }, tSec);
         }
         // Dragged Floating Figurine
+        const tk9=aim9(dragState)?.t; if(tk9&&full9(dragState,tk9)){ const snapTile=tk9, y0=aimY9(dragState); (window.__plQ||[]).push(()=>{ ctx.save(); ctx.font='800 14px Pretendard,"Noto Sans KR",sans-serif'; ctx.textAlign='center'; ctx.lineWidth=4; ctx.strokeStyle='#2a0508'; const q9='자리 없음 · 다른 말 위에 놓으면 교체'; const x9=Math.max(125,Math.min(geom.w-125,snapTile.cx)); const y9=Math.max(20,y0-Math.max(74,geom.h*.13)); ctx.fillStyle='rgba(69,10,18,.94)'; ctx.strokeStyle='#F87171'; ctx.lineWidth=1.5; ctx.beginPath(); ctx.roundRect(x9-122,y9-16,244,25,12); ctx.fill(); ctx.stroke(); ctx.fillStyle='#FECACA'; ctx.fillText(q9,x9,y9+2); ctx.restore(); }); }
         if(dragState && dragState.moved && dragState.unit){
           const def = UNIT_MAP[dragState.unit.id];
           ctx.save();
           ctx.fillStyle = 'rgba(0,0,0,0.44)';
-          ctx.beginPath(); ctx.ellipse(dragState.x, dragState.y + 20, 26, 10, 0, 0, Math.PI*2); ctx.fill();
-          ctx.translate(dragState.x, dragState.y - 22);
-          ctx.scale(1.15, 1.15);
-          drawChessToken({ team:'ally', id:def.id, label:def.id, star:dragState.unit.star, cost:def.cost, traits:getUnitTraits(dragState.unit), items:dragState.unit.items, color:def.color, cls:def.cls, x:0, y:0 }, tSec);
+          const fy9=aimY9(dragState); ctx.beginPath(); ctx.ellipse(dragState.x, fy9 + 6, 24, 9, 0, 0, Math.PI*2); ctx.fill();
+          drawChessToken({ team:'ally', id:def.id, label:def.id, star:dragState.unit.star, cost:def.cost, traits:getUnitTraits(dragState.unit), items:dragState.unit.items, color:def.color, cls:def.cls, x:dragState.x, y:fy9 }, tSec);
           ctx.restore();
         }
       }
@@ -11050,8 +11061,9 @@ window.__EST2={"r": [window.__IB_ART__["a3"], window.__IB_ART__["a4"], window.__
     if(!state || state.phase !== 'prep') return;
 
     // 1.5 Check On-Arena 9-Slot Carved Stone Bench first!
-    if(geom.benchSlots && geom.benchSlots.length){
-      const bHit = geom.benchSlots.find(bs => Math.abs(x-bs.cx) < bs.rx*1.12 && y > bs.cy-(state.bench[bs.idx]?geom.h*.15:bs.ry) && y < bs.cy+Math.max(18,bs.ry*1.3));
+    const near9 = pick9(x,y);
+    if(geom.benchSlots && geom.benchSlots.length && !(near9&&near9.t)){
+      const bHit = near9 ? near9.b : geom.benchSlots.find(bs => Math.abs(x-bs.cx) < bs.rx*1.12 && y > bs.cy-(state.bench[bs.idx]?geom.h*.15:bs.ry) && y < bs.cy+Math.max(18,bs.ry*1.3));
       if(bHit){
         const bu = state.bench[bHit.idx];
         if(state.selectedItemIdx !== null && bu){
@@ -11061,7 +11073,7 @@ window.__EST2={"r": [window.__IB_ART__["a3"], window.__IB_ART__["a4"], window.__
         }
         if(bu){
           inspectUnit(bu);
-          dragState = { src:'bench', idx:bHit.idx, unit:bu, startX:x, startY:y, x, y, moved:false };
+          dragState = { src:'bench', idx:bHit.idx, unit:bu, startX:x, startY:y, x, y, moved:false, touch:e.pointerType==='touch' };
           canvas.classList.add('dragging');
           return;
         } else if(state.selected){
@@ -11086,7 +11098,7 @@ window.__EST2={"r": [window.__IB_ART__["a3"], window.__IB_ART__["a4"], window.__
     { // 말의 얼굴을 눌러도 그 말이 잡히게
       const H=Math.min(Math.max(geom.h*.097,42),84,geom.boardMeta.botW/7.5*.92), f=geom.h*.03, en=WAVES[state.wave-1]?.enemies||[];
       const on=geom.tiles.filter(t=>(t.r<3?en.some(e=>e.row===t.r&&e.col===t.c):state.board[t.r-3][t.c]) && Math.abs(x-t.cx)<H*.42 && y>t.cy+f-H && y<t.cy+f+12).sort((a,b)=>b.r-a.r)[0];
-      if(on) hit=on; }
+      if(on) hit=on; if(near9&&near9.t) hit=near9.t; }
     if(!hit){ state.selected = null; updateSellBtn(); renderBench(); return; }
 
     // Enemy Intel Click
@@ -11106,7 +11118,7 @@ window.__EST2={"r": [window.__IB_ART__["a3"], window.__IB_ART__["a4"], window.__
 
     if(u){
       inspectUnit(u);
-      dragState = { src:'board', r:pr, c:pc, unit:u, x, y, startX:x, startY:y, moved:false };
+      dragState = { src:'board', r:pr, c:pc, unit:u, x, y, startX:x, startY:y, moved:false, touch:e.pointerType==='touch' };
       canvas.classList.add('dragging');
     } else if(state.selected){
       // Tap-to-move fallback
@@ -11128,7 +11140,7 @@ window.__EST2={"r": [window.__IB_ART__["a3"], window.__IB_ART__["a4"], window.__
     const x = e.clientX - rect.left, y = e.clientY - rect.top;
     if(dragState){
       dragState.x = x; dragState.y = y;
-      if(Math.hypot(x - dragState.startX, y - dragState.startY) > 6){ if(!dragState.moved){ try{ canvas.setPointerCapture(e.pointerId); }catch(_){} } dragState.moved = true; }
+      if(Math.hypot(x - dragState.startX, y - dragState.startY) > (dragState.touch?10:6)){ if(!dragState.moved){ try{ canvas.setPointerCapture(e.pointerId); }catch(_){} } dragState.moved = true; }
       sellZone22(e); return;
     }
     // Zero-Memorization Craft Preview on Hover when an item is selected!
@@ -11168,13 +11180,7 @@ window.__EST2={"r": [window.__IB_ART__["a3"], window.__IB_ART__["a4"], window.__
       updateSellBtn(); renderBench(); return;
     }
     // Check drop onto On-Arena Stone Bench slot first!
-    let bestBench = null, bestBD = 46;
-    if(geom.benchSlots){
-      geom.benchSlots.forEach(bs => {
-        const d = Math.hypot(bs.cx - ds.x, bs.cy - ds.y);
-        if(d < bestBD){ bestBD = d; bestBench = bs; }
-      });
-    }
+    const aimed = aim9(ds), bestBench = aimed && aimed.b || null;
     if(bestBench){
       if(ds.src === 'board'){
         const tmp = state.bench[bestBench.idx];
@@ -11189,13 +11195,10 @@ window.__EST2={"r": [window.__IB_ART__["a3"], window.__IB_ART__["a4"], window.__
       }
     } else {
       // Magnetic snap drop onto nearest player 7x3 hex tile!
-      let bestTile = null, bestD = 76;
-      geom.tiles.filter(t => t.r >= 3).forEach(t => {
-        const d = Math.hypot(t.cx - ds.x, t.cy - ds.y);
-        if(d < bestD){ bestD = d; bestTile = t; }
-      });
+      const bestTile = aimed && aimed.t || null;
       if(bestTile){
         const nr = bestTile.r - 3, nc = bestTile.c;
+        if(!full9(ds,bestTile)) land9 = {t:bestTile, at:performance.now()};
         if(ds.src === 'board'){
           const tmp = state.board[nr][nc];
           state.board[nr][nc] = state.board[ds.r][ds.c];
@@ -12055,7 +12058,7 @@ window.__elemN=function(){return L.length};
   function gain22(id){ const on=new Set(state.board.flat().filter(Boolean).map(u=>u.id)); if(on.has(id)) return [];
     const syns=getActiveSynergies(); return UNIT_MAP[id].traits.map(t=>{ const q=syns.find(x=>x.name===t); return q?{t,from:q.cnt,to:q.cnt+1,fire:q.tiers.includes(q.cnt+1),pv:[...q.tiers].reverse().find(x=>x<=q.cnt)||0,nx:q.tiers.find(x=>x>q.cnt)||0}:null; }).filter(Boolean); }
   let swKey22='';
-  function swapPrev22(tile){ const ds=dragState; let key=''; if(ds&&ds.moved&&state?.phase==='prep'){ let b=null,bd=46; (geom.benchSlots||[]).forEach(q=>{ const d=Math.hypot(q.cx-ds.x,q.cy-ds.y); if(d<bd){ bd=d; b=q; } }); const src=ds.src==='bench'?'b'+ds.idx:'t'+ds.r+'_'+ds.c;
+  function swapPrev22(tile){ const ds=dragState; let key=''; if(ds&&ds.moved&&state?.phase==='prep'){ const b=aim9(ds)?.b||null; const src=ds.src==='bench'?'b'+ds.idx:'t'+ds.r+'_'+ds.c;
       if(ds.src==='bench'&&!b&&tile&&(state.board[tile.r-3][tile.c]||countBoardUnits()<state.level)) key=src+'>t'+(tile.r-3)+'_'+tile.c; else if(ds.src==='board'&&b) key=src+'>b'+b.idx; }
     if(key===swKey22) return; swKey22=key; const box=document.getElementById('swap22'); box.className=''; document.querySelectorAll('.syn-gain').forEach(e=>{ e.classList.remove('syn-gain','syn-fire','syn-lose'); e.removeAttribute('data-gain'); }); if(!key) return;
     const m=key.match(/^(b|t)(\d+)(?:_(\d+))?>(b|t)(\d+)(?:_(\d+))?$/), A=getActiveSynergies(), keep=state.board, nb=keep.map(r=>r.slice()); if(m[1]==='b') nb[+m[5]][+m[6]]=state.bench[+m[2]]; else nb[+m[2]][+m[3]]=state.bench[+m[5]]||null; state.board=nb; const B=getActiveSynergies(); state.board=keep;
@@ -13219,6 +13222,7 @@ window.__elemN=function(){return L.length};
       V18_DEAD_UIDS.clear();
     }
 
+    const gw = geom.w || 900, gh = geom.h || 560;
     // B. Castle Duels Neighbor-Buff Synergy Beams
     for (let i = V18_BEAMS.length - 1; i >= 0; i--){
       const b = V18_BEAMS[i]; b.t += d;
