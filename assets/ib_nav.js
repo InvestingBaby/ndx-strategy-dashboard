@@ -335,3 +335,45 @@
   window.addEventListener('resize', pad);
   window.addEventListener('storage', function (e) { if (e.key === 'ndx_theme_v2') apply(); });
 })();
+
+/* 2027-01-01 입력 상한: 너무 큰 값으로 ∞·NaN·e+ 가 나오지 않게 한다 */
+(function(){
+  if(window.__ibLimit)return; window.__ibLimit=1;
+  var def=new WeakMap(), timer=new WeakMap();
+  function isNum(el){return el&&el.tagName==='INPUT'&&(el.type==='number'||/^(numeric|decimal)$/.test(el.inputMode||''));}
+  function context(el){
+    var s=(el.getAttribute('aria-label')||'')+' '+((el.labels&&el.labels[0]&&el.labels[0].textContent)||''),p=el.parentElement;
+    for(var i=0;i<2&&p;i++,p=p.parentElement){ if(p.querySelectorAll('input,select').length>1)break; s+=' '+p.textContent; }
+    return s.replace(/\s+/g,' ').slice(0,80)+' '+el.id;
+  }
+  function limit(el){
+    var m=parseFloat(el.getAttribute('max')); if(isFinite(m)&&m<1e11)return m; /* 1e11은 자동으로 붙은 값이라 무시 */
+    var c=context(el), d=Math.abs(parseFloat(String(def.has(el)?def.get(el):el.defaultValue).replace(/,/g,'')))||0;
+    if(d>=1900&&d<=2100&&/연도|년도|출생/.test(c))return 2100;
+    if(/EPS|PER|PEG|배수|달러|\$/i.test(c))return Math.max(1e6,d*100);
+    if(/원|금액|자산|소득|연봉|월급|가격|시드|투자금|보증금|대출/.test(c)&&!/%|\(년\)|기간|나이/.test(c))return d>=100000?1e11:Math.max(1e7,d*100);
+    if(/%|금리|수익률|이율|상승률|성장률|배당률|비율|rate|pct/i.test(c))return Math.max(300,d*10);
+    if(/개월|month/i.test(c))return Math.max(1200,d);
+    if(/년|나이|세\)|만 ?\d*세|기간|year|age/i.test(c)&&d<=120)return 100;
+    return Math.max(1e7,d*1000);
+  }
+  function note(el,text){
+    var id='ib-limit-note', n=el.__ibNote;
+    if(!n){n=document.createElement('div');n.className=id;n.setAttribute('role','status');
+      n.style.cssText='font-size:12px;line-height:1.4;color:#d97706;margin:4px 0 0;width:100%';
+      var host=el.parentElement&&getComputedStyle(el.parentElement).display.indexOf('flex')>=0?el.parentElement:el;
+      host.insertAdjacentElement('afterend',n);el.__ibNote=n;}
+    n.textContent=text;n.hidden=false;clearTimeout(timer.get(el));timer.set(el,setTimeout(function(){n.hidden=true;},4000));
+  }
+  function check(e){
+    var el=e.target; if(!isNum(el))return;
+    var raw=String(el.value).replace(/,/g,''); if(raw==='')return;
+    var v=Number(raw); if(isNaN(v))return;
+    var max=limit(el), min=parseFloat(el.getAttribute('min'));
+    if(Math.abs(v)>max){el.value=String(v<0?-max:max);note(el,'최대 '+max.toLocaleString('ko-KR')+'까지 계산해요');}
+    else if(v<0&&e.type==='change'&&!(min<0)&&!/%|수익률|상승률|성장률|등락|손익/.test(context(el))){el.value='0';note(el,'0 이상으로 입력해 주세요');}
+  }
+  document.addEventListener('focusin',function(e){var el=e.target;if(isNum(el)&&!def.has(el))def.set(el,el.value);},true);
+  document.addEventListener('input',check,true);
+  document.addEventListener('change',check,true);
+})();

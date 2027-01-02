@@ -279,13 +279,16 @@ html, body { max-width: 100%; overflow-x: clip; }
             if (b <= 5000) return 84 + (b - 1400) * 0.15;
             if (b <= 8800) return 624 + (b - 5000) * 0.24;
             if (b <= 15000) return 1536 + (b - 8800) * 0.35;
-            return 3706 + (b - 15000) * 0.38;
+            if (b <= 30000) return 3706 + (b - 15000) * 0.38;
+            if (b <= 50000) return 9406 + (b - 30000) * 0.40;
+            if (b <= 100000) return 17406 + (b - 50000) * 0.42;
+            return 38406 + (b - 100000) * 0.45;
           }
           const wb = Math.max(0, val('wBase')), sr = Math.max(0, val('sRev')), se = Math.min(95, Math.max(0, val('sExp')));
           const sNet = Math.round(sr * (1 - se / 100));
           const addTax = Math.round((progTax(wb + sNet) - progTax(wb)) * 1.1);
           const hiEx = Math.max(0, sNet - 2000);
-          const addHiY = Math.round(hiEx * 0.0719 * 1.1314);
+          const addHiY = Math.round(hiEx * 0.0719 * 1.139);
           const realKeep = Math.max(0, sNet - addTax - addHiY);
           return {
             kpis: [

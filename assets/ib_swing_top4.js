@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var MOUNT_ID = 'ibSwingTop4';
-  var DATA_URL = '/data/ib_swing_top4.json?v=20261230v126';
+  var DATA_URL = '/data/ib_swing_top4.json?v=20270101v134';
   var SLUG_MAP = {
     step3_simple: 'swing-simple',
     step3_balance: 'swing-balance',
@@ -86,13 +86,12 @@
     // Proximity % (100% = right at 200MA trigger boundary)
     var prox = Math.max(8, Math.min(96, Math.round(100 - Math.min(10, Math.abs(dist)) * 9)));
     var distTxt = dist < 0 ? ('200일선 돌파까지 ' + Math.abs(dist).toFixed(2) + '%p') : ('200일선 위 +' + dist.toFixed(2) + '%p');
-    var volTxt = hasVol ? (' · 변동성 ' + vol.toFixed(1) + '%') : '';
     var streak = (s.now && numOk(s.now.confirm_streak)) ? s.now.confirm_streak : 0;
     var cdays = (s.now && numOk(s.now.confirm_days)) ? s.now.confirm_days : 3;
     var streakTxt = streak > 0 ? (' · 확인 ' + streak + '/' + cdays + '일') : '';
     return (
       '<div class="ibs-trig" title="다음 신호 전환 임박도">' +
-        '<div class="ibs-trig-top"><span>전환 임박도</span><b>' + esc(distTxt + volTxt + streakTxt) + '</b></div>' +
+        '<div class="ibs-trig-top"><span>전환 임박도</span><b>' + esc(distTxt + streakTxt) + '</b></div>' +
         '<div class="ibs-trig-bar" aria-hidden="true"><i style="width:' + prox + '%"></i></div>' +
       '</div>'
     );
@@ -100,7 +99,7 @@
 
   function renderError(root) {
     root.innerHTML =
-      '<div class="ibs-head"><div class="ibs-head-l"><h2>나스닥 2배 스윙전략 TOP 4</h2></div></div>' +
+      '<div class="ibs-head"><div class="ibs-head-l"><h2>스윙전략</h2></div></div>' +
       '<div class="ibs-nowbar"><span>실시간 전략 데이터: <strong>미확인</strong> (잠시 후 새로고침해 주세요)</span></div>';
   }
 
@@ -214,7 +213,7 @@
     root.innerHTML =
       '<div class="ibs-head">' +
         '<div class="ibs-head-l">' +
-          '<h2>나스닥 2배 스윙전략 TOP 4</h2>' +
+          '<h2>스윙전략</h2>' +
           '<span class="ibs-sub">' + esc(pShort) + ' 실데이터 검증 · 3일 확인 규칙으로 과최적화 배제 · 매일 종가 기준 신호 확인</span>' +
         '</div>' +
         '<div class="ibs-bar">' + segHtml + '</div>' +
@@ -224,6 +223,7 @@
       '<div class="ibs-grid">' + cardsHtml + '</div>' +
       '<div class="ibs-meta">' +
         '<span>출처: ' + esc(d.source || 'Yahoo Finance') + '</span>' +
+        (d.fix_note ? '<span>' + esc(d.fix_note) + '</span>' : '') +
         '<span>' + esc(d.disclaimer || '') + '</span>' +
       '</div>';
 

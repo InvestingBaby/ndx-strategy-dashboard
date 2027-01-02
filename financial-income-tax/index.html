@@ -280,15 +280,19 @@ html, body { max-width: 100%; overflow-x: clip; }
           const totalInc = fin + oth;
           // 분리과세(15.4%) 기납부 대비 종합과세 비교과세 근사 (15.4% 기납부 대비 한계세율 차이)
           let marg = 0.165;
-          if (totalInc > 8800) marg = 0.385;
+          if (totalInc > 100000) marg = 0.495;
+          else if (totalInc > 50000) marg = 0.462;
+          else if (totalInc > 30000) marg = 0.44;
+          else if (totalInc > 15000) marg = 0.418;
+          else if (totalInc > 8800) marg = 0.385;
           else if (totalInc > 5000) marg = 0.264;
           else if (totalInc > 1400) marg = 0.165;
           const addTax = Math.round(excess * Math.max(0, marg - 0.154));
           // 보수외 소득월액 건보료 (직장가입자 연 2,000만 초과분 7.19% * 1.1314)
-          const extraHiM = Math.round((excess * 10000 / 12) * 0.0719 * 1.1314);
+          const extraHiM = Math.round((excess * 10000 / 12) * 0.0719 * 1.139);
           // 피부양자 탈락 판정 (연소득 2,000만 초과 or 재산 5.4억 초과+소득1천만 초과 or 재산 9억 초과)
           const depDrop = (totalInc > 2000) || (prop > 90000) || (prop > 54000 && totalInc > 1000);
-          const regHiM = depDrop ? Math.round(((totalInc * 10000 / 12) * 0.0719 + Math.max(0, (prop - 10000) / 1000) * 1800) * 1.1314) : 0;
+          const regHiM = depDrop ? Math.round(((totalInc * 10000 / 12) * 0.0719 + Math.max(0, (prop - 10000) / 1000) * 1800) * 1.139) : 0;
           return {
             kpis: [
               { lbl: '금융소득종합과세 대상 여부', val: excess > 0 ? '대상 (초과 ' + man(excess) + ')' : '비대상 (분리과세)', sub: '연 2,000만 원 기준', col: excess > 0 ? '#e05263' : '#5eead4' },

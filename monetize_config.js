@@ -3101,9 +3101,10 @@ window.ibTrack = function(eventName, params) {
         var key = (inp.id || '') + ' ' + (inp.name || '') + ' ' + (inp.getAttribute('aria-label') || '') + ' ' + (inp.placeholder || '');
         var minAttr = inp.getAttribute('min');
         var maxAttr = inp.getAttribute('max');
+        var dv = Math.abs(parseFloat(inp.defaultValue || inp.value)) || 0; // 270101: 시급·세액 칸이 120·500에서 잘리던 문제
         var lo = (minAttr !== null && minAttr !== '') ? parseFloat(minAttr) : (NEG_HINTS.test(key) ? -100 : 0);
         var hi = (maxAttr !== null && maxAttr !== '') ? parseFloat(maxAttr)
-                 : (PCT_HINTS.test(key) ? 500 : (YEAR_HINTS.test(key) ? 120 : 100000000000));
+                 : (PCT_HINTS.test(key) && dv <= 100 ? 500 : (YEAR_HINTS.test(key) && dv <= 120 && !/wage|pay|price|amount/i.test(key) ? 120 : 100000000000));
 
         if (minAttr === null || minAttr === '') inp.setAttribute('min', String(lo));
         if (maxAttr === null || maxAttr === '') inp.setAttribute('max', String(hi));

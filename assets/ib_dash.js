@@ -389,7 +389,7 @@
     var avgEq = Math.round(sumW / topList.length * 100);
     var avgBd = 100 - avgEq;
     var chgTxt = chgToday > 0 ? ('⚡ 오늘 변경 ' + chgToday + '개') : '오늘 변경 0개 (유지)';
-    return '<div class="ibd-cons"><span class="cs-dot"></span><b>상위 4전략 오늘 합의</b> 평균 주식 <strong>' + avgEq + '%</strong> · 채권 <strong>' + avgBd + '%</strong> · <em class="' + (chgToday ? 'chg' : '') + '">' + chgTxt + '</em></div>';
+    return '<div class="ibd-cons"><span class="cs-dot"></span><b>핵심전략 오늘 합의</b> 평균 주식 <strong>' + avgEq + '%</strong> · 채권 <strong>' + avgBd + '%</strong> · <em class="' + (chgToday ? 'chg' : '') + '">' + chgTxt + '</em></div>';
   }
   function grid() {
     var late = (Date.now() - Date.parse(D.meta.latest_date + 'T21:00:00Z')) / 864e5 > 5;
@@ -399,7 +399,7 @@
       '<header class="ibd-hero">' +
         '<div class="ibd-ht">' +
           '<h1>미국증시 투자전략</h1>' +
-          '<p>' + md(D.meta.latest_date) + ' 마감 · 오늘의 주식·채권 비율과 8가지 핵심 전략을 한눈에 봅니다' + (late ? ' (갱신 지연 중)' : '') + '</p>' +
+          '<p>' + md(D.meta.latest_date) + ' 마감 · 오늘의 주식·채권 비율을 핵심전략과 기본전략으로 봅니다' + (late ? ' (갱신 지연 중)' : '') + '</p>' +
           top4ConsensusHtml(TOP4.map(function (id) { return S[id]; }).filter(Boolean)) +
         '</div>' +
         '<div class="ibd-hr">' +
@@ -407,12 +407,12 @@
           seg() +
         '</div>' +
       '</header>' +
-      '<div class="ibd-sec-lbl"><span class="dot-gold"></span><b>상위 핵심 전략 4종</b><em>BUY·SELL 시그널 · 클릭 시 개별 전략 상세</em></div>' +
+      '<div class="ibd-sec-lbl"><span class="dot-gold"></span><b>핵심전략</b><em>BUY·SELL 시그널 · 클릭 시 개별 전략 상세</em></div>' +
       '<div class="ibd-h">' + TOP4.map(function (id) {
         var s = S[id]; if (!s) return '';
         return '<a class="k o" ' + hue(id) + ' data-s="' + id + '" href="/strategy/' + URL_[id] + '/" ' + aria(s) + '><h2>' + ico(id) + '<span>' + s.name + '</span></h2><span class="ar" aria-hidden="true">↗</span><p>' + RULE1(id) + '</p>' + ratio(s.w) + '<span class="v" data-v="' + id + '"></span>' + big(s) + '</a>';
       }).join('') + '</div>' +
-      '<div class="ibd-sec-lbl"><span class="dot-blue"></span><b>기본 비교 카드 4종</b><em>공포탐욕 · 200일선 · 고점 대비 하락 · RSI</em></div>' +
+      '<div class="ibd-sec-lbl"><span class="dot-blue"></span><b>기본전략</b><em>공포탐욕 · 200일선 · 고점 대비 하락 · RSI</em></div>' +
       '<div class="ibd-h">' + BASIC4.map(function (id) {
         var s = S[id]; if (!s) return '';
         return '<a class="k basic" data-s="' + id + '" href="/strategy/' + URL_[id] + '/" ' + aria(s) + '><h2>' + ico(id) + '<span>' + s.name + '</span></h2><span class="ar" aria-hidden="true">↗</span><p>' + RULE1(id) + '</p>' + ratio(s.w) + '<span class="v" data-v="' + id + '"></span>' + big(s) + '</a>';
@@ -1084,13 +1084,13 @@
     var pills = BH_IDS.map(function (id) {
       var label = id === 'hold' ? '바이앤홀드' : (S[id] ? S[id].name : id);
       var on = !!bhOn[id];
-      var grp = id === 'hold' ? '기준' : (isTop4(id) ? '상위' : '기본');
+      var grp = id === 'hold' ? '기준' : (isTop4(id) ? '핵심' : '기본');
       return '<button type="button" class="bh-pill' + (on ? ' on' : '') + '" data-bhl="' + id + '"><i style="background:' + BH_COL[id] + '"></i><span>' + label + '</span><em>' + grp + '</em></button>';
     }).join('');
 
     boxEl.innerHTML =
       '<div class="bh-hd">' +
-        '<div><h3>바이앤홀드 vs 8대 전략 수익률 비교</h3><p>1,000만원 투자 기준 · 9개 선을 자유롭게 켜고 끌 수 있습니다 (초기: 바이앤홀드 + 상위 4전략)</p></div>' +
+        '<div><h3>바이앤홀드 vs 8대 전략 수익률 비교</h3><p>1,000만원 투자 기준 · 9개 선을 자유롭게 켜고 끌 수 있습니다 (초기: 바이앤홀드 + 핵심전략 4개)</p></div>' +
         '<div class="bh-ctrl">' +
           '<div class="bh-seg">' +
             BH_PERIODS.map(function (p) {

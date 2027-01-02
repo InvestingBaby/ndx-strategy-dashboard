@@ -43,7 +43,7 @@
           "name": "2027년에 4대보험은 얼마나 오르나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "국민연금이 근로자 기준 4.75%에서 5.0%로, 장기요양보험이 건강보험료의 13.14%에서 13.90%로 오릅니다. 건강보험은 3.595%로 동결이고, 고용보험은 0.9%입니다. 고용보험을 1.0%로 올리는 정부안은 2026년 12월 25일 기준 확정이 확인되지 않아 넣지 않았습니다."
+            "text": "국민연금이 근로자 기준 4.75%에서 5.0%로, 장기요양보험이 건강보험료의 13.14%에서 13.90%로 오릅니다. 건강보험은 3.595%로 동결이고, 고용보험은 0.9%에서 1.0%로 오릅니다(2026년 12월 29일 국무회의 의결 보도 기준)."
           }
         },
         {
@@ -303,7 +303,7 @@ html, body { max-width: 100%; overflow-x: clip; }
 
     <section class="card">
       <h2>자주 묻는 질문 (FAQ)</h2>
-      <div class="faq-item"><div class="faq-q">Q. 2027년에 4대보험은 얼마나 오르나요?</div><div class="faq-a">국민연금이 근로자 기준 4.75%에서 5.0%로, 장기요양보험이 건강보험료의 13.14%에서 13.90%로 오릅니다. 건강보험은 3.595%로 동결이고, 고용보험은 0.9%입니다. 고용보험을 1.0%로 올리는 정부안은 2026년 12월 25일 기준 확정이 확인되지 않아 넣지 않았습니다.</div></div><div class="faq-item"><div class="faq-q">Q. 국민연금 상한액은 얼마인가요?</div><div class="faq-a">기준소득월액 상한은 2027년 6월까지 659만 원입니다. 월급이 그 이상이어도 2027년 근로자 부담분은 월 329,500원까지입니다.</div></div><div class="faq-item"><div class="faq-q">Q. 비과세 식대 20만 원이 실수령액에 주는 영향은?</div><div class="faq-a">월 20만 원 비과세 식대는 4대보험과 근로소득세 과표에서 제외되어 연봉 구간에 따라 연간 약 50~90만 원의 세후 실수령 증가 효과가 있습니다.</div></div>
+      <div class="faq-item"><div class="faq-q">Q. 2027년에 4대보험은 얼마나 오르나요?</div><div class="faq-a">국민연금이 근로자 기준 4.75%에서 5.0%로, 장기요양보험이 건강보험료의 13.14%에서 13.90%로 오릅니다. 건강보험은 3.595%로 동결이고, 고용보험은 0.9%에서 1.0%로 오릅니다(2026년 12월 29일 국무회의 의결 보도 기준).</div></div><div class="faq-item"><div class="faq-q">Q. 국민연금 상한액은 얼마인가요?</div><div class="faq-a">기준소득월액 상한은 2027년 6월까지 659만 원입니다. 월급이 그 이상이어도 2027년 근로자 부담분은 월 329,500원까지입니다.</div></div><div class="faq-item"><div class="faq-q">Q. 비과세 식대 20만 원이 실수령액에 주는 영향은?</div><div class="faq-a">월 20만 원 비과세 식대는 4대보험과 근로소득세 과표에서 제외되어 연봉 구간에 따라 연간 약 50~90만 원의 세후 실수령 증가 효과가 있습니다.</div></div>
     </section>
 
     <section class="card">
@@ -312,7 +312,7 @@ html, body { max-width: 100%; overflow-x: clip; }
     </section>
 
     <div class="foot-note">
-      <b>기준:</b> 국민연금 5.0%(2027) · 건강보험 3.595% · 장기요양 13.90% · 고용보험 0.9% (2026-12-25 확인)<br />
+      <b>기준:</b> 국민연금 5.0%(2027) · 건강보험 3.595% · 장기요양 13.90% · 고용보험 1.0%(2026-12-29 국무회의 의결 보도 기준)<br />
       ※ 본 계산기는 100% 브라우저 로컬에서 동작하며 입력 정보는 서버에 저장되지 않습니다. 법령·세율·금융사 조건에 따라 실제 금액과 차이가 있을 수 있으며, 순수 정보 제공·시뮬레이션 목적(투자·세무 자문 아님)으로만 참고해 주세요.
     </div>
   
@@ -367,7 +367,7 @@ html, body { max-width: 100%; overflow-x: clip; }
             else if (grossY > 33000000) cap = Math.max(660000, 740000 - (grossY - 33000000) * 0.008);
             return Math.round(Math.min(raw, cap));
           }
-          const RATE = { 2026: { np: 0.0475, ltc: 0.1314 }, 2027: { np: 0.05, ltc: 0.1390 } };
+          const RATE = { 2026: { np: 0.0475, ltc: 0.1314, ei: 0.009 }, 2027: { np: 0.05, ltc: 0.1390, ei: 0.01 } };
           const Y = val('year') === 2026 ? 2026 : 2027;
           function netMonthly(annualMan, nontaxMan, dep, year) {
             const R = RATE[year];
@@ -378,7 +378,7 @@ html, body { max-width: 100%; overflow-x: clip; }
             const np = Math.round(npBase * R.np);
             const hi = Math.min(4591740, Math.round(taxBaseM * 0.03595));
             const ltc = Math.round(hi * R.ltc);
-            const ei = Math.round(taxBaseM * 0.009);
+            const ei = Math.round(taxBaseM * R.ei);
             const eid = earnedIncomeDeduction(grossY);
             const yTaxable = Math.max(0, grossY - eid - 1500000 * Math.max(1, dep) - (np + hi + ltc + ei) * 12);
             let calcTax = 0;

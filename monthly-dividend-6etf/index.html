@@ -236,7 +236,7 @@ table.data-tbl td.num{text-align:right;white-space:nowrap;font-weight:800;color:
         </select>
       </div>
       <div class="field">
-        <label class="chk-row"><input id="fReg" type="checkbox" /> 지역가입자 건보료 반영 (세전 금융소득 1,000만 초과 시 8.1348%)</label>
+        <label class="chk-row"><input id="fReg" type="checkbox" /> 지역가입자 건보료 반영 (세전 금융소득 1,000만 초과 시 8.1894%)</label>
       </div>
       <div id="warnBox" class="warn-box"></div>
       <div id="nhisWarn" class="warn-box alert-red"></div>
@@ -379,7 +379,7 @@ function bindCommonLoop(){
     var taxRate = acct==='direct' ? 0.154 : acct==='isa' ? 0.099 : 0.044;
     // Check gross before NHIS to accurately detect the 1,000만 원 NHIS threshold
     var prelimGross = annNetGoal / (1 - taxRate);
-    var nhisRate = (reg && acct==='direct' && prelimGross > 1000) ? 0.081348 : 0;
+    var nhisRate = (reg && acct==='direct' && prelimGross > 1000) ? 0.081894 : 0;
     var effTakeHome = 1 - taxRate - nhisRate;
     var reqGrossAnn = annNetGoal / effTakeHome;
 
@@ -387,7 +387,7 @@ function bindCommonLoop(){
       nw.textContent='⚠ 세전 연 배당금 '+fmtManExact(reqGrossAnn)+' → 2,000만 원 초과로 금융소득종합과세 및 피부양자 탈락 구간에 진입합니다.';
       nw.classList.add('show');
     } else if(nhisRate > 0){
-      nw.textContent='⚠ 세전 연 배당금 '+fmtManExact(reqGrossAnn)+' (1,000만 원 초과) → 지역가입자 건보·장기요양 8.1348%가 추가 부과됩니다.';
+      nw.textContent='⚠ 세전 연 배당금 '+fmtManExact(reqGrossAnn)+' (1,000만 원 초과) → 지역가입자 건보·장기요양 8.1894%가 추가 부과됩니다.';
       nw.classList.add('show');
     } else {
       nw.classList.remove('show');

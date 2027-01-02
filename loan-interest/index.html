@@ -326,7 +326,7 @@ function schedule(P,rate,years,grace,method){
   return {rows:rows,interest:tot,N:N};
 }
 function calc(){
-  var method=getSeg('segMethod'), P=num('inp_p')*10000, r=num('inp_r')/100, y=Math.max(1,num('inp_y')), g=num('inp_g');
+  var method=getSeg('segMethod'), P=num('inp_p')*10000, r=num('inp_r')/100, y=Math.min(50,Math.max(1,num('inp_y'))), g=num('inp_g');
   var s=schedule(P,r,y,g,method), first=s.rows[0], last=s.rows[s.rows.length-1];
   var firstAmort=s.rows.find(function(x){return x.pr>0;})||first;
   $('kpiOut').innerHTML=kpiHtml([

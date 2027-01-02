@@ -1,3 +1,8 @@
+## 2027-01-01 — 스윙 4종 숫자 정정(신호 당일 종가 → 다음 날 종가)
+- 10년 연수익/낙폭(2017-01~2026-12-30): 풀파워 31.6/-40.4, 3단 기어 28.9/-39.7, 2종목 스위치 26.8/-54.7, 하락 방패 16.4/-21.5. 아래 옛 항목의 숫자는 당일 종가 기준이라 쓰지 않음.
+- 바꾼 파일: data/ib_swing_top4.json, data/ib_swing_signals.json, assets/ib_swing_detail.js, assets/ib_swing_top4.js, strategy/swing-* 4쪽, index.html(버전 번호).
+- 원본: 03 GITHUB/_archive/270101_스윙4종_정정_원본/
+
 ## V1.31 (2026-12-31) — 애드센스 GO-Gate 차단 3건 해소 + 홍보전략 105선 Phase 1 완결
 - **[P0-1] 외부 제휴 배너/링크 일시 OFF (복원 플래그 구조)**: `monetize_config.js`(`resultSlot.enabled=false`, `affiliates.tradingview.enabled=false`) 및 `index.html` 4곳(`data-ib-aff-gate="tradingview"`) 비활성화 — 애드센스 재심사 승인 확정 전까지 외부 광고·제휴 배너 `0건` 유지(승인 후 플래그 `true`로 즉시 복원).
 - **[P0-2] 온도계 오표기 전수 중립화 & 체결 시점 명시**: `monetize_config.js` 내 `'매수존'`(6건)·`'저점 타점'`(8건)·`'0-lookahead'`/`'미래 참조 0'`(13건) 전수 중립 표현 교체 + `run4StrategyBacktest` 결과 UI에 `"신호일 종가 체결 가정(익일 체결 시 성과 차이 가능)"` 명시.

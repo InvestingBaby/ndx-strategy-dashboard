@@ -4,8 +4,8 @@
   var root = document.getElementById('ibSwingDetail');
   if (!root) return;
   var TARGET_ID = root.getAttribute('data-swing-id') || 'step3_balance';
-  var DATA_URL = '/data/ib_swing_top4.json?v=20261231v132';
-  var SIG_URL = '/data/ib_swing_signals.json?v=20261231v132';
+  var DATA_URL = '/data/ib_swing_top4.json?v=20270101v134';
+  var SIG_URL = '/data/ib_swing_signals.json?v=20270101v134';
   var SLUG_MAP = {
     step3_simple: 'swing-simple',
     step3_balance: 'swing-balance',
@@ -724,7 +724,7 @@
 
     root.innerHTML =
       '<div class="ibsd">' +
-        '<div class="ibsd-bc"><a href="/">← 투자전략 메인</a> <span>/</span> <span>' + esc(s.role) + ' · ' + esc(s.name) + '</span></div>' +
+        '<div class="ibsd-bc"><a href="/">← 투자전략 메인</a> <span>/</span> <span>' + '스윙전략 · ' + esc(s.name) + '</span></div>' +
 
         // 1. [3초 컷 첫 화면] 한 줄 정체성 + 핵심 KPI 3칩 + 오늘의 행동 바
         '<section class="ibsd-hero ibux-hero">' +
@@ -734,6 +734,7 @@
           '</div>' +
           '<h1 class="ibsd-h1">' + esc(s.name) + '</h1>' +
           '<p class="ibux-oneliner">' + esc(oneLine) + '</p>' +
+          (d.basis_note ? '<p class="ibsd-guide" style="font-size:11.5px;margin:2px 0 10px">' + esc(d.basis_note) + '<br>' + esc(d.fix_note || '') + '</p>' : '') +
           '<div class="ibux-kpi3">' +
             '<div class="ibux-chip"><span>10년 연 수익률</span><b class="up">연 ' + esc(st10.cagr) + '%</b></div>' +
             '<div class="ibux-chip"><span>10년 최대낙폭(MDD)</span><b class="gd">' + esc(st10.mdd) + '%</b></div>' +
@@ -769,17 +770,17 @@
 
         // 3. [궁금함·임팩트] 그냥 들고 있었으면 vs 이 전략대로 했다면 비교 바
         '<section class="ibsd-sec ibux-vs">' +
-          '<div class="ibsd-sec-hd"><h2>그냥 들고 있었으면 vs 이 전략대로 했다면</h2><span class="ibsd-sec-meta">' + esc(pLabel) + ' 실데이터</span></div>' +
+          '<div class="ibsd-sec-hd"><h2>그냥 들고 있었으면 vs 이 전략대로 했다면</h2><span class="ibsd-sec-meta">' + esc(pLabel) + (p === '30y' ? ' · 2006년 전 QLD는 계산값' : ' 실데이터') + '</span></div>' +
           '<div class="ibux-vs-grid">' +
             '<div class="ibux-vs-box">' +
               '<div class="ibux-vs-title">1,000만 원 투자 결과 <b>(' + esc(st.multiple) + '배)</b></div>' +
               '<div class="ibux-bar-row"><span>' + esc(s.name) + '</span><div class="ibux-track"><i class="fill-win" style="width:' + myPctW + '%"></i></div><b>' + esc(fmtMan(myFinal)) + '</b></div>' +
-              '<div class="ibux-bar-row"><span>QQQ 단순보유</span><div class="ibux-track"><i class="fill-bm" style="width:' + qqqPctW + '%"></i></div><b>' + esc(fmtMan(qqqFinal)) + '</b></div>' +
+              '<div class="ibux-bar-row"><span>QQQ 보유</span><div class="ibux-track"><i class="fill-bm" style="width:' + qqqPctW + '%"></i></div><b>' + esc(fmtMan(qqqFinal)) + '</b></div>' +
             '</div>' +
             '<div class="ibux-vs-box">' +
               '<div class="ibux-vs-title">폭락장 최대낙폭(MDD) <b>(' + esc(mddSaved) + '%p 방어)</b></div>' +
               '<div class="ibux-bar-row"><span>' + esc(s.name) + '</span><div class="ibux-track"><i class="fill-safe" style="width:' + myMddW + '%"></i></div><b>' + esc(st.mdd) + '%</b></div>' +
-              '<div class="ibux-bar-row"><span>QLD 단순보유</span><div class="ibux-track"><i class="fill-risk" style="width:' + qldMddW + '%"></i></div><b>-' + esc(qldMddAbs.toFixed(1)) + '%</b></div>' +
+              '<div class="ibux-bar-row"><span>QLD 보유</span><div class="ibux-track"><i class="fill-risk" style="width:' + qldMddW + '%"></i></div><b>-' + esc(qldMddAbs.toFixed(1)) + '%</b></div>' +
             '</div>' +
           '</div>' +
         '</section>' +
@@ -861,7 +862,7 @@
         '</details>' +
 
         '<section class="ibsd-sec">' +
-          '<div class="ibsd-sec-hd"><h2>다른 스윙 전략 & 이어서 쓰기 좋은 도구</h2></div>' +
+          '<div class="ibsd-sec-hd"><h2>다른 스윙전략과 이어서 쓰기 좋은 도구</h2></div>' +
           '<div class="ibsd-nav-grid">' + otherSwing + coreLinks + '</div>' +
         '</section>' +
       '</div>';
