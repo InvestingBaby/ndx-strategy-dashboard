@@ -206,7 +206,15 @@
     </section>
 
     <div class="foot-note">※ 참고용 시뮬레이션이며 특정 종목 매수 권유가 아닙니다. 투자 판단과 책임은 본인에게 있습니다.</div>
-  </main>
+  <section id="ibx-guide">
+<h2>이게 뭐예요</h2><p>휴대폰이나 가방 값처럼 <b>한 번 쓴 돈</b>을 과거 수익 배수에 곱해 봐요.</p>
+<h2>왜 중요해요</h2><p>기회비용을 눈으로 보면 다음 소비를 한 번 더 생각하게 돼요.</p>
+<h2>어떻게 계산해요</h2><p>산 해의 대략적인 가격에서 기준일까지의 배수를 곱해요.</p><div class="ex"><p>배수가 3이면 100만 원은 300만 원이 돼요.</p></div>
+<h2>결과가 이러면 이렇게</h2><p><b>결과를 아는 뒤에 고른 종목</b>이라 좋아 보여요. 그때는 몰랐어요.</p><p><b>손실이 난 종목</b>도 많다는 걸 함께 기억하세요.</p>
+<h2>자주 묻는 질문</h2><details><summary>환율과 세금은요?</summary><p>단순 배수라 빠져 있을 수 있어요.</p></details><details><summary>배당은요?</summary><p>포함하지 않은 어림값이에요.</p></details><details><summary>앞으로도 이만큼 오르나요?</summary><p>알 수 없어요. 과거일 뿐이에요.</p></details>
+<p class="src">출처: 연도별 대략 배수. 기준일 2027-01-01. 참고용이에요.</p>
+</section>
+</main>
 
   <script>
   var AS_OF_DATE = "2026-12-22";
@@ -286,5 +294,8 @@
   runCalc();
   </script>
   <script src="../monetize_config.js" defer></script>
+<link rel="stylesheet" href="/assets/ib_calc.css?v=270101">
+<script>window.IBX={what:"그때 쓴 돈으로 주식을 샀다면 지금 얼마일지 재미로 보여 줘요.",steps:["금액, 연도, 종목을 바꿔요", "여기가 지금 평가액이에요", "종목 두 개를 비교해 보세요"],demo:{"id": "ibAmt", "values": ["50", "165", "500"], "text": "넣은 돈에 비례해 커져요."},more:[["과거 시점 타임머신", "/what-if-timemachine/"], ["거치식과 적립식", "/lump-vs-dca/"], ["배당 재투자", "/drip-compound/"]],read:function(){var $=function(i){return document.getElementById(i);},n=function(i){return Number($(i).value)||0;},k=document.querySelectorAll('#kpiOut .kpi .kv'),t=function(i){return k[i]?k[i].textContent.trim():'';},won=function(s){return Number(s.replace(/[^0-9]/g,''))||0;},f=function(v){return Math.round(v).toLocaleString('ko-KR');};k=document.querySelectorAll('#kpiOut .kpi .kv,#kpiOut .kpi .v');var x=function(s){s=String(s).split('~')[0];var neg=/^\s*-/.test(s)?-1:1;if(/억/.test(s)){var q=s.split('억');return neg*(won(q[0].replace(/\..*/,''))*10000+won((q[1]||'').split('만')[0]));}return neg*Number((s.match(/[0-9][0-9,.]*/)||['0'])[0].replace(/,/g,''));};if(!k.length)return;var p=n('ibAmt')/x(t(0));if(!isFinite(p))p=0;p=Math.max(0,Math.min(1,p));return{label:'지금 평가액(참고)',value:t(0),mean:'<b>'+$('ibYear').value+'년</b>에 쓴 <b>'+f(n('ibAmt'))+'만 원</b>을 주식에 넣었다면 <b>'+t(1)+'</b>의 차이가 났을 거라는 뜻이에요.',pct:p,level:'mid',gauge:'평가액 중 원금은 약 '+Math.round(p*100)+'%예요.'};}};</script>
+<script src="/assets/ib_calc.js?v=270101" defer></script>
 </body>
 </html>

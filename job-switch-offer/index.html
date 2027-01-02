@@ -207,7 +207,15 @@ th { background:#0a0f16; color:var(--muted); font-size:12px; font-weight:700; }
     </section>
 
     <div class="foot-note">※ 참고용 시뮬레이션이며 입력값은 브라우저에만 머물고 실제 세액·의사결정 책임은 본인에게 있습니다.</div>
-  </main>
+  <section id="ibx-guide">
+<h2>이게 뭐예요</h2><p>연봉 인상률만 보지 않고 <b>세후 돈, 복지, 출퇴근 시간</b>을 한 값으로 합쳐요.</p>
+<h2>왜 중요해요</h2><p>연봉이 1,000만 원 올라도 통장에는 그보다 적게 들어오고, 통근이 길어지면 남는 게 더 줄어요.</p>
+<h2>어떻게 계산해요</h2><p>세후 증가액에 복지 차이를 더한 뒤, 늘어난 통근 시간을 <span data-term="내 시급으로 환산한 출퇴근 시간 비용">시간의 값</span>으로 바꿔 빼요.</p><div class="ex"><p>6,200만 원에서 7,200만 원이면 명목 인상률은 16.1%예요.</p></div>
+<h2>결과가 이러면 이렇게</h2><p><b>이득이 작으면</b> 재택 일수, 식대, 퇴직금 조건을 더 협상해 보세요.</p><p><b>이득이 커도</b> 성과급이 확정인지 문서로 확인하세요.</p>
+<h2>자주 묻는 질문</h2><details><summary>성과급은 어디에 넣나요?</summary><p>총연봉에 넣되, 확정이 아니면 낮춰서도 넣어 보세요.</p></details><details><summary>퇴직금에 영향이 있나요?</summary><p>이직하면 근속이 다시 시작돼요. 중간에 받는 퇴직금은 IRP로 옮겨 두면 좋아요.</p></details><details><summary>수습 기간은요?</summary><p>급여가 깎이는지 계약서를 확인하세요.</p></details>
+<p class="src">출처: 입력값 기준 추정. 기준일 2027-01-01. 참고용이에요.</p>
+</section>
+</main>
   <script>
     function val(id) { var el = document.getElementById('inp_' + id); var v = Number(el ? el.value : 0); if (!Number.isFinite(v)) v = 0; return v; }
     function man(n) {
@@ -247,5 +255,8 @@ th { background:#0a0f16; color:var(--muted); font-size:12px; font-weight:700; }
     }
     runCalc();
   </script>
+<link rel="stylesheet" href="/assets/ib_calc.css?v=270101">
+<script>window.IBX={what:"이직 제안을 받았을 때 세금과 출퇴근 시간까지 넣으면 실제로 얼마나 이득인지 알려 줘요.",steps:["지금 연봉, 제안 연봉, 출퇴근 변화를 바꿔요", "여기가 실제 이득이에요", "두 회사 제안을 비교해 보세요"],demo:{"id": "inp_commDiff", "values": ["0", "30", "90"], "text": "출퇴근이 길어지면 이득이 줄어요."},more:[["실수령액 계산하기", "/salary-net-2026/"], ["퇴직금 계산하기", "/severance-irp/"], ["연차수당 계산하기", "/annual-leave-pay/"]],read:function(){var $=function(i){return document.getElementById(i);},n=function(i){return Number($(i).value)||0;},k=document.querySelectorAll('#kpiOut .kpi .kv'),t=function(i){return k[i]?k[i].textContent.trim():'';},won=function(s){return Number(s.replace(/[^0-9]/g,''))||0;},f=function(v){return Math.round(v).toLocaleString('ko-KR');};k=document.querySelectorAll('#kpiOut .kpi .kv,#kpiOut .kpi .v');var x=function(s){s=String(s).split('~')[0];var neg=/^\s*-/.test(s)?-1:1;if(/억/.test(s)){var q=s.split('억');return neg*(won(q[0].replace(/\..*/,''))*10000+won((q[1]||'').split('만')[0]));}return neg*Number((s.match(/[0-9][0-9,.]*/)||['0'])[0].replace(/,/g,''));};if(!k.length)return;var p=x(t(3))>0?x(t(3))/Math.max(1,x(t(1))):0;if(!isFinite(p))p=0;p=Math.max(0,Math.min(1,p));return{label:'시간 값까지 뺀 1년 실질 이득',value:t(3),mean:'연봉은 <b>'+t(0)+'</b> 오르고, 손에 쥐는 돈과 복지는 <b>'+t(1)+'</b> 늘고, 출퇴근 값은 <b>'+t(2)+'</b>이라는 뜻이에요.',pct:p,level:x(t(3))>0?(p>=.7?'good':'mid'):'warn',gauge:x(t(3))>0?'세후 증가분의 '+Math.round(p*100)+'%가 실제 이득으로 남아요.':'시간 값을 빼면 이득이 남지 않아요.'};}};</script>
+<script src="/assets/ib_calc.js?v=270101" defer></script>
 </body>
 </html>

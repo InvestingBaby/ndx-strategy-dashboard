@@ -195,7 +195,15 @@
         ※ 본 도구는 <strong>교육용 참고 시뮬레이션</strong>이며, 특정 종목이나 상품에 대한 투자자문·매수 권유가 아닙니다. 모든 계산은 100% 브라우저 로컬에서 처리되며 입력값은 서버에 저장되지 않습니다.
       </div>
     </section>
-  </main>
+  <section id="ibx-guide">
+<h2>이게 뭐예요</h2><p>수익률보다 <b>얼마나 떨어져도 팔지 않을지</b>를 먼저 정하고 배분을 만들어요.</p>
+<h2>왜 중요해요</h2><p>견디지 못할 배분은 바닥에서 팔게 만들어요.</p>
+<h2>어떻게 계산해요</h2><p>자산별 과거 수익률과 <span data-term="가장 높았던 때에서 가장 낮아질 때까지의 하락 폭">MDD</span>을 비중대로 합쳐 추정해요.</p><div class="ex"><p>원금 3,000만 원에 월 100만 원씩 10년이면 넣는 돈만 1억 5,000만 원이에요.</p></div>
+<h2>결과가 이러면 이렇게</h2><p><b>낙폭이 한도를 넘으면</b> 현금성 자산 비중을 늘려 보세요.</p><p><b>예시일 뿐</b> 특정 상품 추천이 아니에요.</p>
+<h2>자주 묻는 질문</h2><details><summary>과거 수익률이 계속되나요?</summary><p>보장되지 않아요. 낮은 쪽 결과도 보세요.</p></details><details><summary>월배당 금액은 확정인가요?</summary><p>아니요. 배당은 줄 수 있어요.</p></details><details><summary>얼마나 자주 조정하나요?</summary><p>보통 1년에 한 번 비중을 맞춰요.</p></details>
+<p class="src">출처: 입력값과 과거 수익률 가정. 기준일 2027-01-01. 참고용이에요.</p>
+</section>
+</main>
 
   <script>
 
@@ -289,5 +297,8 @@
 
   </script>
   <script src="../monetize_config.js" defer></script>
+<link rel="stylesheet" href="/assets/ib_calc.css?v=270101">
+<script>window.IBX={what:"나이와 견딜 수 있는 하락폭에 맞춰 자산 배분 예시와 미래 금액을 보여 줘요.",steps:["나이, 버틸 하락폭, 금액을 바꿔요", "여기가 예상 자산이에요", "하락 한도를 바꿔 비교하세요"],demo:{"id": "inpMdd", "values": ["10", "20", "35"], "text": "하락을 더 견디면 배분이 공격적으로 바뀌어요."},more:[["과거 성과로 비교하기", "/portfolio-backtest/"], ["리밸런싱 시험", "/rebalancing-backtest/"], ["ETF 비교", "/etf-compare/"]],read:function(){var $=function(i){return document.getElementById(i);},n=function(i){return Number($(i).value)||0;},k=document.querySelectorAll('#kpiOut .kpi .kv'),t=function(i){return k[i]?k[i].textContent.trim():'';},won=function(s){return Number(s.replace(/[^0-9]/g,''))||0;},f=function(v){return Math.round(v).toLocaleString('ko-KR');};k=document.querySelectorAll('#kpiOut .kpi .kv,#kpiOut .kpi .v');var x=function(s){s=String(s).split('~')[0];var neg=/^\s*-/.test(s)?-1:1;if(/억/.test(s)){var q=s.split('억');return neg*(won(q[0].replace(/\..*/,''))*10000+won((q[1]||'').split('만')[0]));}return neg*Number((s.match(/[0-9][0-9,.]*/)||['0'])[0].replace(/,/g,''));};if(!k.length)return;var p=n('inpMdd')/Math.abs(parseFloat(t(2))||1);if(!isFinite(p))p=0;p=Math.max(0,Math.min(1,p));return{label:'목표 기간 뒤 예상 자산',value:t(0),mean:'수익률에 따라 <b>'+t(1)+'</b> 사이가 될 수 있고, 과거 같은 큰 하락에는 <b>'+t(2)+'</b>까지 빠질 수 있다는 추정이에요.',pct:p,level:p>=1?'good':p>=.8?'mid':'warn',gauge:p>=1?'추정 낙폭이 내가 정한 한도 안이에요.':'추정 낙폭이 내가 정한 한도를 넘어요.'};}};</script>
+<script src="/assets/ib_calc.js?v=270101" defer></script>
 </body>
 </html>

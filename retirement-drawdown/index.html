@@ -261,7 +261,15 @@ html, body { max-width: 100%; overflow-x: clip; }
       <b>기준 출처:</b> 트리니티 스터디(4% 인출 룰) · 물가 연동 실질 인출 현금흐름 모델<br />
       ※ 본 계산기는 100% 브라우저 로컬에서 동작하며 입력 정보는 서버에 저장되지 않습니다. 법령·세율·금융사 조건에 따라 실제 금액과 차이가 있을 수 있으며, 순수 정보 제공·시뮬레이션 목적(투자·세무 자문 아님)으로만 참고해 주세요.
     </div>
-  </main>
+  <section id="ibx-guide">
+<h2>이게 뭐예요</h2><p>은퇴 뒤에 <b>모은 돈을 어떤 속도로 쓰면 되는지</b> 보는 계산기예요.</p>
+<h2>왜 중요해요</h2><p>생활비가 월 50만 원 달라도 20~30년이면 수억 원 차이가 나요.</p>
+<h2>어떻게 계산해요</h2><p>해마다 생활비를 물가 2.5%만큼 올리고, 남은 자산은 입력한 수익률로 불려요. <span data-term="첫해에 자산의 4%를 꺼내고 이후 물가만큼 늘리는 방식을 기준 삼는 어림 규칙">4% 룰</span>도 함께 참고해요.</p><div class="ex"><p>자산 8억 원, 월 350만 원이면 첫해 4,200만 원으로 인출률은 5.25%예요.</p></div>
+<h2>결과가 이러면 이렇게</h2><p><b>일찍 바닥나면</b> 은퇴를 1~2년 늦추거나 생활비를 줄여 다시 넣어 보세요.</p><p><b>100세 이상이어도</b> 초반에 폭락이 오면 달라질 수 있어요.</p>
+<h2>자주 묻는 질문</h2><details><summary>수익률이 매년 같나요?</summary><p>계산에서는 같다고 봐요. 실제로는 해마다 달라요.</p></details><details><summary>의료비는 반영되나요?</summary><p>생활비에 넣어야 반영돼요.</p></details><details><summary>집은 자산인가요?</summary><p>생활비로 꺼낼 수 있는 금융자산만 넣으세요.</p></details>
+<p class="src">출처: 입력값 기준 계산. 기준일 2027-01-01. 참고용이에요.</p>
+</section>
+</main>
   <script>
     function val(id) { var el = document.getElementById('inp_' + id); var v = Number(el ? el.value : 0); if (!Number.isFinite(v)) v = 0; if (el && el.min !== '' && Number.isFinite(Number(el.min))) v = Math.max(Number(el.min), v); if (el && el.max !== '' && Number.isFinite(Number(el.max))) v = Math.min(Number(el.max), v); return v; }
     function won(n) { return (Number.isFinite(n) ? Math.round(n) : 0).toLocaleString('ko-KR') + '원'; }
@@ -318,5 +326,8 @@ html, body { max-width: 100%; overflow-x: clip; }
     }
     runCalc();
   </script>
+<link rel="stylesheet" href="/assets/ib_calc.css?v=270101">
+<script>window.IBX={what:"은퇴 자금에서 생활비를 꺼내 쓰면 몇 살까지 버티는지 알려 줘요.",steps:["자산, 생활비, 수익률을 내 값으로 바꿔요", "여기가 돈이 버티는 나이예요", "수익률을 낮춘 경우도 비교하세요"],demo:{"id": "inp_spendM", "values": ["250", "350", "500"], "text": "생활비가 늘면 빨리 바닥나요."},more:[["국민연금 수령 시점 비교", "/national-pension-bep/"], ["FIRE 계산기", "/sim-fire-retirement/"], ["순자산 위치 보기", "/net-worth-rank/"]],read:function(){var $=function(i){return document.getElementById(i);},n=function(i){return Number($(i).value)||0;},k=document.querySelectorAll('#kpiOut .kpi .kv'),t=function(i){return k[i]?k[i].textContent.trim():'';},won=function(s){return Number(s.replace(/[^0-9]/g,''))||0;},f=function(v){return Math.round(v).toLocaleString('ko-KR');};k=document.querySelectorAll('#kpiOut .kpi .kv,#kpiOut .kpi .v');var x=function(s){s=String(s).split('~')[0];var neg=/^\s*-/.test(s)?-1:1;if(/억/.test(s)){var q=s.split('억');return neg*(won(q[0].replace(/\..*/,''))*10000+won((q[1]||'').split('만')[0]));}return neg*Number((s.match(/[0-9][0-9,.]*/)||['0'])[0].replace(/,/g,''));};if(!k.length)return;var p=/이상/.test(t(0))?1:(x(t(0))-n('inp_retAge'))/(100-n('inp_retAge'));if(!isFinite(p))p=0;p=Math.max(0,Math.min(1,p));return{label:'돈이 바닥나는 나이(예상)',value:t(0),mean:'처음 1년에 자산의 <b>'+t(2)+'</b>를 꺼내 쓰고, 국민연금을 받기 시작하면 매달 <b>'+t(3)+'</b>을 자산에서 채운다는 뜻이에요.',pct:p,level:/이상/.test(t(0))?'good':x(t(0))>=90?'mid':'warn',gauge:'첫해 인출률이 4% 안팎이면 비교적 여유 있다고 봐요. 지금은 '+t(2)+'예요.'};}};</script>
+<script src="/assets/ib_calc.js?v=270101" defer></script>
 </body>
 </html>

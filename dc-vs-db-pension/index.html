@@ -260,7 +260,15 @@ html, body { max-width: 100%; overflow-x: clip; }
       <b>기준 출처:</b> 근로자퇴직급여보장법 DB(퇴직 전 3개월 평균임금×근속) vs DC(매년 연봉 1/12 납입+운용수익)<br />
       ※ 본 계산기는 100% 브라우저 로컬에서 동작하며 입력 정보는 서버에 저장되지 않습니다. 법령·세율·금융사 조건에 따라 실제 금액과 차이가 있을 수 있으며, 순수 정보 제공·시뮬레이션 목적(투자·세무 자문 아님)으로만 참고해 주세요.
     </div>
-  </main>
+  <section id="ibx-guide">
+<h2>이게 뭐예요</h2><p><span data-term="퇴직 직전 임금과 근속연수로 받는 돈이 정해지는 방식">DB형</span>은 회사가 굴리고, <span data-term="회사가 해마다 돈을 넣어 주고 내가 굴리는 방식">DC형</span>은 내가 굴려요.</p>
+<h2>왜 중요해요</h2><p>DB에서 DC로 바꾸면 보통 <b>다시 돌아갈 수 없어요.</b> 바꾸기 전에 확인하세요.</p>
+<h2>어떻게 계산해요</h2><p>DB는 마지막 월급 × 근속연수, DC는 해마다 연봉의 12분의 1을 넣고 운용수익률로 불려요.</p><div class="ex"><p>임금이 연 4%, 운용이 연 4%면 두 방식은 비슷해요.</p></div>
+<h2>결과가 이러면 이렇게</h2><p><b>승진·호봉으로 임금이 많이 오를 예정이면</b> DB가 안전해요.</p><p><b>임금피크제를 앞두면</b> 전환 시점을 회사에 꼭 확인하세요.</p>
+<h2>자주 묻는 질문</h2><details><summary>손실이 나면 누가 책임지나요?</summary><p>DC는 본인 몫이에요.</p></details><details><summary>회사마다 둘 다 있나요?</summary><p>아니요. 회사 제도를 확인하세요.</p></details><details><summary>DC 수익에 세금이 있나요?</summary><p>받을 때까지 미뤄지고 연금으로 받으면 줄어요.</p></details>
+<p class="src">출처: 근로자퇴직급여보장법. 기준일 2027-01-01. 참고용이에요.</p>
+</section>
+</main>
   <script>
     function val(id) { var el = document.getElementById('inp_' + id); var v = Number(el ? el.value : 0); if (!Number.isFinite(v)) v = 0; if (el && el.min !== '' && Number.isFinite(Number(el.min))) v = Math.max(Number(el.min), v); if (el && el.max !== '' && Number.isFinite(Number(el.max))) v = Math.min(Number(el.max), v); return v; }
     function won(n) { return (Number.isFinite(n) ? Math.round(n) : 0).toLocaleString('ko-KR') + '원'; }
@@ -307,5 +315,8 @@ html, body { max-width: 100%; overflow-x: clip; }
     }
     runCalc();
   </script>
+<link rel="stylesheet" href="/assets/ib_calc.css?v=270101">
+<script>window.IBX={what:"퇴직연금을 DB형으로 둘지 DC형으로 바꿀지 두 결과를 비교해요.",steps:["연봉, 임금상승률, 운용수익률을 바꿔요", "여기가 두 방식의 차이예요", "수익률을 낮춰 꼭 비교하세요"],demo:{"id": "inp_dcR", "values": ["3", "4", "7.5"], "text": "운용수익률이 낮으면 결과가 뒤집혀요."},more:[["퇴직금 세금 계산", "/severance-irp/"], ["계좌 납입 순서", "/tax-account-order/"], ["은퇴 인출 계산", "/retirement-drawdown/"]],read:function(){var $=function(i){return document.getElementById(i);},n=function(i){return Number($(i).value)||0;},k=document.querySelectorAll('#kpiOut .kpi .kv'),t=function(i){return k[i]?k[i].textContent.trim():'';},won=function(s){return Number(s.replace(/[^0-9]/g,''))||0;},f=function(v){return Math.round(v).toLocaleString('ko-KR');};k=document.querySelectorAll('#kpiOut .kpi .kv,#kpiOut .kpi .v');var x=function(s){s=String(s).split('~')[0];var neg=/^\s*-/.test(s)?-1:1;if(/억/.test(s)){var q=s.split('억');return neg*(won(q[0].replace(/\..*/,''))*10000+won((q[1]||'').split('만')[0]));}return neg*Number((s.match(/[0-9][0-9,.]*/)||['0'])[0].replace(/,/g,''));};if(!k.length)return;var p=Math.min(x(t(0)),x(t(1)))/Math.max(x(t(0)),x(t(1)));if(!isFinite(p))p=0;p=Math.max(0,Math.min(1,p));return{label:'예상 차이',value:t(2),mean:'DB는 <b>'+t(0)+'</b>, DC는 <b>'+t(1)+'</b>이 된다는 뜻이에요.',pct:p,level:'mid',gauge:n('inp_dcR')>n('inp_wageG')?'가정한 운용수익률이 임금상승률보다 높아 DC가 커요.':'임금상승률이 더 높거나 같아 DB가 유리한 쪽이에요.'};}};</script>
+<script src="/assets/ib_calc.js?v=270101" defer></script>
 </body>
 </html>

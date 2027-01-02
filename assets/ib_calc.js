@@ -46,7 +46,7 @@
       var r=C.read(); if(!r)return; var key=JSON.stringify(r); if(key===last)return; last=key;
       $('.k',hero).textContent=r.label; $('.v',hero).textContent=r.value; $('.ibx-mean',hero).innerHTML=r.mean;
       var i=$('.bar i',gauge); i.style.width=Math.max(3,Math.min(100,r.pct*100))+'%';
-      [].forEach.call(document.querySelectorAll('.ibx-out .kpi'),function(q){var v=q.querySelector('.kv');q.style.display=v&&v.textContent.trim()===r.value?'none':'';});
+      [].forEach.call(document.querySelectorAll('.ibx-out .kpi'),function(q){var v=q.querySelector('.kv,.v');q.style.display=v&&v.textContent.trim()===r.value?'none':'';});
       i.style.background={good:'#34d399',mid:'#fbbf24',warn:'#fb7185'}[r.level]; $('.t',gauge).textContent=r.gauge;
     }
     paint(); ['input','change','click'].forEach(function(t){document.addEventListener(t,function(){setTimeout(paint,60);});}); setInterval(paint,800);

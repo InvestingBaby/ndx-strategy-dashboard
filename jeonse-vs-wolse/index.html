@@ -263,7 +263,15 @@ html, body { max-width: 100%; overflow-x: clip; }
       <b>기준 출처:</b> 주택임대차보호법 법정 전월세 전환율(기준금리+2%) · 조세특례제한법 월세 세액공제 15~17%<br />
       ※ 본 계산기는 100% 브라우저 로컬에서 동작하며 입력 정보는 서버에 저장되지 않습니다. 법령·세율·금융사 조건에 따라 실제 금액과 차이가 있을 수 있으며, 순수 정보 제공·시뮬레이션 목적(투자·세무 자문 아님)으로만 참고해 주세요.
     </div>
-  </main>
+  <section id="ibx-guide">
+<h2>이게 뭐예요</h2><p>전세는 월세가 없어 보여도 <b>대출 이자와 묶인 내 돈의 값</b>이 들어요. 그걸 월 비용으로 바꿔 월세와 나란히 놓아요.</p>
+<h2>왜 중요해요</h2><p>계약은 보통 2년이에요. 한 달 5만 원 차이도 2년이면 120만 원이에요.</p>
+<h2>어떻게 계산해요</h2><p>전세 비용은 대출 이자에 내 보증금의 <span data-term="그 돈을 다른 곳에 두었다면 벌었을 수익">기회비용</span>을 더해요. 월세 비용은 월세에 월세 보증금의 기회비용을 더하고, 세액공제를 받으면 빼요.</p><div class="ex"><p>전세 3억 5천만 원 중 2억 원을 연 3.8%로 빌리면 이자만 한 달 약 63만 원이에요.</p></div>
+<h2>결과가 이러면 이렇게</h2><p><b>월세가 유리하면</b> 남는 보증금을 실제로 굴릴 수 있는지 따져 보세요.</p><p><b>전세가 유리하면</b> 보증금 반환 보증에 가입할 수 있는 집인지 꼭 확인하세요.</p>
+<h2>자주 묻는 질문</h2><details><summary>전월세 전환율이 뭐예요?</summary><p>보증금을 월세로 바꿀 때 적용하는 연 비율이에요.</p></details><details><summary>월세 세액공제는 누가 받나요?</summary><p>무주택 세대주이면서 총급여 8,000만 원 이하 등 조건을 채워야 해요.</p></details><details><summary>전세 사기 위험은 반영되나요?</summary><p>아니요. 등기부와 보증 가입 여부는 따로 확인하세요.</p></details>
+<p class="src">출처: 입력한 금리와 수익률로 계산한 값, 소득세법 월세 세액공제. 기준일 2027-01-01. 참고용이에요.</p>
+</section>
+</main>
   <script>
     function val(id) { var el = document.getElementById('inp_' + id); var v = Number(el ? el.value : 0); if (!Number.isFinite(v)) v = 0; if (el && el.min !== '' && Number.isFinite(Number(el.min))) v = Math.max(Number(el.min), v); if (el && el.max !== '' && Number.isFinite(Number(el.max))) v = Math.min(Number(el.max), v); return v; }
     function won(n) { return (Number.isFinite(n) ? Math.round(n) : 0).toLocaleString('ko-KR') + '원'; }
@@ -307,5 +315,8 @@ html, body { max-width: 100%; overflow-x: clip; }
     }
     runCalc();
   </script>
+<link rel="stylesheet" href="/assets/ib_calc.css?v=270101">
+<script>window.IBX={what:"같은 집을 전세로 살 때와 월세로 살 때 한 달에 실제로 드는 돈을 비교해요.",steps:["전세와 월세 조건을 내 값으로 바꿔요", "여기가 더 유리한 쪽이에요", "금리가 바뀔 때를 비교해 보세요"],demo:{"id": "inp_jRate", "values": ["3", "4", "6"], "text": "대출 금리가 오르면 전세 비용이 커져요."},more:[["집을 사면 어떤지 보기", "/sim-home-buy/"], ["전세와 S&P500 비교", "/jeonse-vs-sp500/"], ["주택대출 점검하기", "/housing-loan-hub/"]],read:function(){var $=function(i){return document.getElementById(i);},n=function(i){return Number($(i).value)||0;},k=document.querySelectorAll('#kpiOut .kpi .kv'),t=function(i){return k[i]?k[i].textContent.trim():'';},won=function(s){return Number(s.replace(/[^0-9]/g,''))||0;},f=function(v){return Math.round(v).toLocaleString('ko-KR');};if(!k.length)return;var p=(function(){var a=won(t(0)),b=won(t(1));return Math.max(a,b)?Math.min(a,b)/Math.max(a,b):0;})();return{label:'한 달 더 유리한 선택',value:t(3),mean:'전세는 한 달 <b>'+t(0)+'</b>, 월세는 <b>'+t(1)+'</b>이 드는 셈이라는 뜻이에요.',pct:p,level:p>=.95?'mid':'good',gauge:p>=.95?'두 방식의 차이가 5% 안이라 비슷해요.':'싼 쪽이 비싼 쪽의 '+Math.round(p*100)+'% 수준이에요.'};}};</script>
+<script src="/assets/ib_calc.js?v=270101" defer></script>
 </body>
 </html>

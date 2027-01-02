@@ -258,7 +258,15 @@ html, body { max-width: 100%; overflow-x: clip; }
       <b>기준 출처:</b> 국민연금법 조기노령연금(연 6% 감액, 최대 30%) · 연기연금(연 7.2% 증액, 최대 36%) · 2026 소득대체율 43% 개편<br />
       ※ 본 계산기는 100% 브라우저 로컬에서 동작하며 입력 정보는 서버에 저장되지 않습니다. 법령·세율·금융사 조건에 따라 실제 금액과 차이가 있을 수 있으며, 순수 정보 제공·시뮬레이션 목적(투자·세무 자문 아님)으로만 참고해 주세요.
     </div>
-  </main>
+  <section id="ibx-guide">
+<h2>이게 뭐예요</h2><p><span data-term="최대 5년 일찍 받는 대신 1년에 6%씩 깎이는 것">조기수령</span>과 <span data-term="최대 5년 늦추는 대신 1년에 7.2%씩 늘어나는 것">연기수령</span>의 누적액을 비교해요.</p>
+<h2>왜 중요해요</h2><p>한번 정하면 평생 금액에 영향을 줘요.</p>
+<h2>어떻게 계산해요</h2><p>나이별로 받은 돈을 더해 처음 앞서는 나이를 찾아요. 물가 인상은 같다고 보고 뺐어요.</p><div class="ex"><p>월 140만 원이면 60세부터는 월 98만 원, 70세부터는 월 약 190만 원이에요.</p></div>
+<h2>결과가 이러면 이렇게</h2><p><b>소득이 당장 없거나 건강이 걱정이면</b> 조기수령도 선택지예요.</p><p><b>일을 계속하면</b> 연기와 소득 감액 여부를 공단에서 확인하세요.</p>
+<h2>자주 묻는 질문</h2><details><summary>출생연도에 따라 달라요?</summary><p>네. 1969년 이후 출생은 65세부터예요. 그 전은 더 일러요.</p></details><details><summary>건보료에도 영향이 있나요?</summary><p>연금액이 크면 피부양자 자격에 영향이 있어요.</p></details><details><summary>예상액은 어디서 보나요?</summary><p>국민연금공단 내 연금 알아보기에서 봐요.</p></details>
+<p class="src">출처: 국민연금법. 기준일 2027-01-01. 참고용이에요.</p>
+</section>
+</main>
   <script>
     function val(id) { var el = document.getElementById('inp_' + id); var v = Number(el ? el.value : 0); if (!Number.isFinite(v)) v = 0; if (el && el.min !== '' && Number.isFinite(Number(el.min))) v = Math.max(Number(el.min), v); if (el && el.max !== '' && Number.isFinite(Number(el.max))) v = Math.min(Number(el.max), v); return v; }
     function won(n) { return (Number.isFinite(n) ? Math.round(n) : 0).toLocaleString('ko-KR') + '원'; }
@@ -301,5 +309,8 @@ html, body { max-width: 100%; overflow-x: clip; }
     }
     runCalc();
   </script>
+<link rel="stylesheet" href="/assets/ib_calc.css?v=270101">
+<script>window.IBX={what:"국민연금을 일찍 받을지 늦게 받을지, 몇 살부터 어느 쪽이 많은지 알려 줘요.",steps:["정상 수령액과 기대수명을 바꿔요", "여기가 뒤집히는 나이예요", "수명 두 가지를 비교해 보세요"],demo:{"id": "inp_life", "values": ["75", "85", "95"], "text": "오래 살수록 늦게 받는 쪽이 커져요."},more:[["은퇴 인출 계산", "/retirement-drawdown/"], ["건보료 문턱 보기", "/pension-nhis-cliff/"], ["FIRE 계산기", "/sim-fire-retirement/"]],read:function(){var $=function(i){return document.getElementById(i);},n=function(i){return Number($(i).value)||0;},k=document.querySelectorAll('#kpiOut .kpi .kv'),t=function(i){return k[i]?k[i].textContent.trim():'';},won=function(s){return Number(s.replace(/[^0-9]/g,''))||0;},f=function(v){return Math.round(v).toLocaleString('ko-KR');};k=document.querySelectorAll('#kpiOut .kpi .kv,#kpiOut .kpi .v');var x=function(s){s=String(s).split('~')[0];var neg=/^\s*-/.test(s)?-1:1;if(/억/.test(s)){var q=s.split('억');return neg*(won(q[0].replace(/\..*/,''))*10000+won((q[1]||'').split('만')[0]));}return neg*Number((s.match(/[0-9][0-9,.]*/)||['0'])[0].replace(/,/g,''));};if(!k.length)return;var p=n('inp_life')/100;if(!isFinite(p))p=0;p=Math.max(0,Math.min(1,p));return{label:'누적액이 뒤집히는 나이',value:t(3),mean:'앞 숫자 나이를 넘겨 살면 정상수령이 조기보다, 뒤 숫자를 넘기면 연기가 정상보다 많다는 뜻이에요.',pct:p,level:'mid',gauge:'입력한 기대수명은 '+n('inp_life')+'세예요.'};}};</script>
+<script src="/assets/ib_calc.js?v=270101" defer></script>
 </body>
 </html>

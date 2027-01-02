@@ -259,7 +259,15 @@ html, body { max-width: 100%; overflow-x: clip; }
       <b>기준 출처:</b> 고용보험법 2025~2026 육아휴직 급여 개편(1~3개월 250만 · 4~6개월 200만 · 7개월~ 160만, 사후지급금 폐지 전액 지급)<br />
       ※ 본 계산기는 100% 브라우저 로컬에서 동작하며 입력 정보는 서버에 저장되지 않습니다. 법령·세율·금융사 조건에 따라 실제 금액과 차이가 있을 수 있으며, 순수 정보 제공·시뮬레이션 목적(투자·세무 자문 아님)으로만 참고해 주세요.
     </div>
-  </main>
+  <section id="ibx-guide">
+<h2>이게 뭐예요</h2><p>육아휴직 급여는 <b>아이를 돌보려고 쉬는 동안 고용보험에서 주는 돈</b>이에요.</p>
+<h2>왜 중요해요</h2><p>달마다 상한이 달라서 <b>뒤로 갈수록 받는 돈이 줄어요.</b> 휴직 전에 생활비를 맞춰 두세요.</p>
+<h2>어떻게 계산해요</h2><p><span data-term="정해진 근로에 대해 정기적으로 주기로 한 임금">통상임금</span>을 기준으로 해요. 일반은 1~3개월 100%(상한 250만 원), 4~6개월 100%(상한 200만 원), 7개월부터 80%(상한 160만 원)예요. 6+6은 첫 6개월 상한이 250만 원에서 450만 원까지 올라가요.</p><div class="ex"><p>통상임금 380만 원이 일반 방식으로 1~3개월을 쉬면 매달 250만 원을 받아요.</p></div>
+<h2>결과가 이러면 이렇게</h2><p><b>월급보다 많이 줄면</b> 휴직 전에 줄어드는 달 수만큼 생활비를 모아 두세요.</p><p><b>부부가 함께 쓰면</b> 6+6 조건(자녀 나이)을 고용센터에서 확인하세요.</p>
+<h2>자주 묻는 질문</h2><details><summary>신청은 어디서 하나요?</summary><p>고용24에서 해요. 회사 확인서가 먼저 필요해요.</p></details><details><summary>4대보험료는 내나요?</summary><p>건강보험료는 경감 후 나중에 정산되고, 국민연금은 납부 예외를 신청할 수 있어요.</p></details><details><summary>2027년에 바뀌나요?</summary><p>이 계산기는 2026년 기준이에요. 휴직 시점의 고시를 확인하세요.</p></details>
+<p class="src">출처: 고용보험법 시행령(2026년 기준). 기준일 2027-01-01. 참고용이에요.</p>
+</section>
+</main>
   <script>
     function val(id) { var el = document.getElementById('inp_' + id); var v = Number(el ? el.value : 0); if (!Number.isFinite(v)) v = 0; if (el && el.min !== '' && Number.isFinite(Number(el.min))) v = Math.max(Number(el.min), v); if (el && el.max !== '' && Number.isFinite(Number(el.max))) v = Math.min(Number(el.max), v); return v; }
     function won(n) { return (Number.isFinite(n) ? Math.round(n) : 0).toLocaleString('ko-KR') + '원'; }
@@ -305,5 +313,8 @@ html, body { max-width: 100%; overflow-x: clip; }
     }
     runCalc();
   </script>
+<link rel="stylesheet" href="/assets/ib_calc.css?v=270101">
+<script>window.IBX={what:"통상임금을 넣으면 육아휴직 동안 받는 돈을 달마다 계산해요.",steps:["통상임금과 휴직 개월 수를 바꿔요", "여기가 전체 받는 돈이에요", "6+6을 켜고 끄고 비교해 보세요"],demo:{"id": "inp_months", "values": ["6", "12", "18"], "text": "휴직이 길수록 총액은 늘고 월평균은 줄어요."},more:[["실수령액 계산하기", "/salary-net-2026/"], ["실업급여 계산하기", "/unemployment-benefit/"], ["목표 자산 계획 세우기", "/goal-asset-roadmap/"]],read:function(){var $=function(i){return document.getElementById(i);},n=function(i){return Number($(i).value)||0;},k=document.querySelectorAll('#kpiOut .kpi .kv'),t=function(i){return k[i]?k[i].textContent.trim():'';},won=function(s){return Number(s.replace(/[^0-9]/g,''))||0;},f=function(v){return Math.round(v).toLocaleString('ko-KR');};if(!k.length)return;var p=(function(){var w=n('inp_wage1'),v=won(t(1).split('만')[0]);return w?Math.min(1,v/w):0;})();return{label:'육아휴직 총 수령액(1인)',value:t(0),mean:'통상임금 <b>'+f(n('inp_wage1'))+'만 원</b>이면 한 달 평균 <b>'+t(1)+'</b>을 받는다는 뜻이에요.',pct:p,level:p>=.7?'good':p>=.5?'mid':'warn',gauge:'평소 통상임금의 약 '+Math.round(p*100)+'%예요.'};}};</script>
+<script src="/assets/ib_calc.js?v=270101" defer></script>
 </body>
 </html>

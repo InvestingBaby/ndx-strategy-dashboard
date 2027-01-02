@@ -260,7 +260,15 @@ html, body { max-width: 100%; overflow-x: clip; }
       <b>기준 출처:</b> 은행권 주택담보대출 표준 원리금균등·원금균등 상환 수식<br />
       ※ 본 계산기는 100% 브라우저 로컬에서 동작하며 입력 정보는 서버에 저장되지 않습니다. 법령·세율·금융사 조건에 따라 실제 금액과 차이가 있을 수 있으며, 순수 정보 제공·시뮬레이션 목적(투자·세무 자문 아님)으로만 참고해 주세요.
     </div>
-  </main>
+  <section id="ibx-guide">
+<h2>이게 뭐예요</h2><p><span data-term="매달 원금과 이자를 합한 금액이 같은 방식">원리금균등</span>과 <span data-term="매달 같은 원금을 갚고 이자는 남은 빚에 매기는 방식">원금균등</span>을 같은 조건에서 비교해요.</p>
+<h2>왜 중요해요</h2><p>30년짜리 대출은 방식만 바꿔도 <b>총이자가 수천만 원</b> 달라질 수 있어요.</p>
+<h2>어떻게 계산해요</h2><p>이자는 남은 원금에 붙어요. 원금을 빨리 갚을수록 총이자가 줄어요.</p><div class="ex"><p>3억 5,000만 원, 연 4.2%, 30년이면 원리금균등은 매달 약 171만 원, 원금균등은 첫 달 약 220만 원이에요.</p></div>
+<h2>결과가 이러면 이렇게</h2><p><b>첫 몇 년이 빠듯하면</b> 원리금균등이 안전해요.</p><p><b>여유가 있으면</b> 원금균등이나 중도상환을 비교해 보세요. 중도상환수수료는 은행에 확인하세요.</p>
+<h2>자주 묻는 질문</h2><details><summary>중간에 방식을 바꿀 수 있나요?</summary><p>보통은 갈아타기나 조건 변경 심사가 필요해요.</p></details><details><summary>체증식은 뭐예요?</summary><p>처음에 적게 내고 갈수록 많이 내는 방식이에요. 상품과 나이 조건이 있어요.</p></details><details><summary>변동금리는요?</summary><p>여기서는 금리가 계속 같다고 보고 계산해요.</p></details>
+<p class="src">출처: 상환 방식별 표준 계산식. 기준일 2027-01-01. 참고용이에요.</p>
+</section>
+</main>
   <script>
     function val(id) { return Number(document.getElementById('inp_' + id)?.value || 0); }
     function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
@@ -319,5 +327,8 @@ html, body { max-width: 100%; overflow-x: clip; }
     }
     runCalc();
   </script>
+<link rel="stylesheet" href="/assets/ib_calc.css?v=270101">
+<script>window.IBX={what:"주택담보대출을 어떤 방식으로 갚느냐에 따라 월 납입액과 총이자가 얼마나 달라지는지 보여 줘요.",steps:["대출 원금, 금리, 기간을 바꿔요", "여기가 매달 내는 돈이에요", "두 가지 기간을 비교해 보세요"],demo:{"id": "inp_yrs", "values": ["20", "30", "40"], "text": "기간이 길면 월 부담은 줄고 총이자는 늘어요."},more:[["대출 한도 확인하기", "/stress-dsr-calc/"], ["대출 이자만 빠르게 보기", "/loan-interest/"], ["주택대출 점검하기", "/housing-loan-hub/"]],read:function(){var $=function(i){return document.getElementById(i);},n=function(i){return Number($(i).value)||0;},k=document.querySelectorAll('#kpiOut .kpi .kv'),t=function(i){return k[i]?k[i].textContent.trim():'';},won=function(s){return Number(s.replace(/[^0-9]/g,''))||0;},f=function(v){return Math.round(v).toLocaleString('ko-KR');};if(!k.length)return;var p=(function(){var a=won(t(0).split('만')[0]),b=won(t(1).split('만')[0]);return b?Math.min(1,a/b):0;})();return{label:'원리금균등 월 납입액',value:t(0),mean:'매달 같은 돈을 내면 <b>'+t(0)+'</b>, 원금을 똑같이 나눠 내면 첫 달 <b>'+t(1)+'</b>이고 총이자는 <b>'+t(2)+'</b> 적다는 뜻이에요.',pct:p,level:p>=.85?'good':p>=.7?'mid':'warn',gauge:'원리금균등의 첫 달 부담은 원금균등의 약 '+Math.round(p*100)+'%예요.'};}};</script>
+<script src="/assets/ib_calc.js?v=270101" defer></script>
 </body>
 </html>

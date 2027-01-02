@@ -146,7 +146,15 @@
       </div>
     </section>
     <div class="foot">※ 참고용 시뮬레이션이며 투자 판단과 책임은 본인에게 있습니다.</div>
-  </main>
+  <section id="ibx-guide">
+<h2>이게 뭐예요</h2><p>252거래일 동안 <b>오른 날과 내린 날이 번갈아</b> 나온다고 가정한 실험이에요.</p>
+<h2>왜 중요해요</h2><p>&quot;지수가 본전이면 나도 본전&quot;이 아니라는 걸 숫자로 확인해요.</p>
+<h2>어떻게 계산해요</h2><p>하루 등락폭에 배수를 곱해 복리로 쌓고 보수를 빼요. 손실은 등락폭의 제곱에 비례해 커져요.</p><div class="ex"><p>하루 1.8%씩이면 3배 ETF는 하루 5.4%씩 움직여요.</p></div>
+<h2>결과가 이러면 이렇게</h2><p><b>손실이 크면</b> 비중이나 배수를 낮춰 보세요.</p><p><b>실제 시장</b>은 추세가 있어 결과가 더 좋거나 나쁠 수 있어요.</p>
+<h2>자주 묻는 질문</h2><details><summary>실제 TQQQ와 같나요?</summary><p>아니에요. 단순한 가정이에요.</p></details><details><summary>1년보다 길면요?</summary><p>횡보가 계속되면 더 줄어요.</p></details><details><summary>적립하면 덜한가요?</summary><p>매수 가격은 나뉘지만 닳는 구조는 같아요.</p></details>
+<p class="src">출처: 일간 복리 모형. 기준일 2027-01-01. 참고용이에요.</p>
+</section>
+</main>
   <script>
     function run(){
       const cap=Math.max(10,Number(document.getElementById('fCap').value)||1000);
@@ -163,5 +171,8 @@
     }
     run();
   </script>
+<link rel="stylesheet" href="/assets/ib_calc.css?v=270101">
+<script>window.IBX={what:"지수가 1년 내내 출렁이기만 하면 레버리지 ETF가 얼마나 줄어드는지 보여 줘요.",steps:["원금, 등락폭, 배수를 바꿔요", "여기가 1년 뒤 금액이에요", "2배와 3배를 비교해 보세요"],demo:{"id": "fVol", "values": ["1", "1.8", "3"], "text": "등락폭이 커지면 손실이 빠르게 커져요."},more:[["기간별 음의 복리", "/leverage-decay/"], ["TQQQ와 QLD 비교", "/etf-compare/tqqq-vs-qld/"], ["적립식 비교", "/lump-vs-dca/"]],read:function(){var $=function(i){return document.getElementById(i);},n=function(i){return Number($(i).value)||0;},k=document.querySelectorAll('#kpiOut .kpi .kv'),t=function(i){return k[i]?k[i].textContent.trim():'';},won=function(s){return Number(s.replace(/[^0-9]/g,''))||0;},f=function(v){return Math.round(v).toLocaleString('ko-KR');};k=document.querySelectorAll('#kpiOut .kpi .kv,#kpiOut .kpi .v');var x=function(s){s=String(s).split('~')[0];var neg=/^\s*-/.test(s)?-1:1;if(/억/.test(s)){var q=s.split('억');return neg*(won(q[0].replace(/\..*/,''))*10000+won((q[1]||'').split('만')[0]));}return neg*Number((s.match(/[0-9][0-9,.]*/)||['0'])[0].replace(/,/g,''));};if(!k.length)return;var p=x(t(1))/x(t(0));if(!isFinite(p))p=0;p=Math.max(0,Math.min(1,p));return{label:'레버리지 ETF의 1년 뒤 금액',value:t(1),mean:'같은 기간 1배는 <b>'+t(0)+'</b>인데 배수 ETF는 <b>'+t(1)+'</b>이 된다는 추정이에요.',pct:p,level:p>=.9?'good':p>=.75?'mid':'warn',gauge:'1배의 '+Math.round(p*100)+'% 수준이에요.'};}};</script>
+<script src="/assets/ib_calc.js?v=270101" defer></script>
 </body>
 </html>

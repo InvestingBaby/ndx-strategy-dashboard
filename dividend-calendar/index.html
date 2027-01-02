@@ -253,7 +253,15 @@
         ※ 본 도구는 <strong>교육용 참고 시뮬레이션</strong>이며, 특정 종목이나 상품에 대한 투자자문·매수 권유가 아닙니다. 모든 계산은 100% 브라우저 로컬에서 처리되며 입력값은 서버에 저장되지 않습니다.
       </div>
     </section>
-  </main>
+  <section id="ibx-guide">
+<h2>이게 뭐예요</h2><p>ETF마다 <b>배당이 나오는 달이 달라서</b> 달별 금액을 따로 보여 줘요.</p>
+<h2>왜 중요해요</h2><p>SCHD는 3·6·9·12월에 몰려서 평균만 보면 빈 달을 놓쳐요.</p>
+<h2>어떻게 계산해요</h2><p>투자금 × 배당률에서 세금 15%를 뺀 뒤 지급 달에 나눠 담아요.</p><div class="ex"><p>1,000만 원 × 5.5% × 0.85 = 연 약 46만 8천 원이에요.</p></div>
+<h2>결과가 이러면 이렇게</h2><p><b>빈 달이 있으면</b> 생활비는 평균보다 적은 달에 맞추세요.</p><p><b>배당률이 높다고</b> 총수익이 높은 것은 아니에요.</p>
+<h2>자주 묻는 질문</h2><details><summary>배당률은 최신인가요?</summary><p>어림값이에요. 운용사 공시를 확인하세요.</p></details><details><summary>배당금이 매달 같나요?</summary><p>아니에요. 특히 커버드콜 ETF는 달마다 달라요.</p></details><details><summary>원화 환산은요?</summary><p>환율에 따라 달라져요.</p></details>
+<p class="src">출처: ETF별 배당률 가정. 기준일 2027-01-01. 참고용이에요.</p>
+</section>
+</main>
 
   <script>
 
@@ -436,5 +444,8 @@
 
   </script>
   <script src="../monetize_config.js" defer></script>
+<link rel="stylesheet" href="/assets/ib_calc.css?v=270101">
+<script>window.IBX={what:"가진 월배당 ETF를 넣으면 매달 들어오는 세후 배당을 달력처럼 보여 줘요.",steps:["ETF별 투자금을 바꿔요", "여기가 월평균 배당이에요", "배분을 바꿔 비교해 보세요"],demo:{"id": "dJepi", "values": ["0", "2000", "5000"], "text": "JEPI를 늘리면 월배당이 늘어요."},more:[["배당금 계산하기", "/dividend-calc/"], ["SCHD 1억 월배당", "/schd-1eok-monthly-dividend/"], ["금융소득 2,000만 원", "/financial-income-tax/"]],read:function(){var $=function(i){return document.getElementById(i);},n=function(i){return Number($(i).value)||0;},k=document.querySelectorAll('#kpiOut .kpi .kv'),t=function(i){return k[i]?k[i].textContent.trim():'';},won=function(s){return Number(s.replace(/[^0-9]/g,''))||0;},f=function(v){return Math.round(v).toLocaleString('ko-KR');};k=document.querySelectorAll('#kpiOut .kpi .kv,#kpiOut .kpi .v');var x=function(s){s=String(s).split('~')[0];var neg=/^\s*-/.test(s)?-1:1;if(/억/.test(s)){var q=s.split('억');return neg*(won(q[0].replace(/\..*/,''))*10000+won((q[1]||'').split('만')[0]));}return neg*Number((s.match(/[0-9][0-9,.]*/)||['0'])[0].replace(/,/g,''));};if(!k.length)return;var p=x(t(1))/100;if(!isFinite(p))p=0;p=Math.max(0,Math.min(1,p));return{label:'월평균 세후 배당',value:t(1),mean:'투자금 <b>'+t(0)+'</b>에서 1년에 <b>'+t(2)+'</b>이 들어온다는 가정이에요.',pct:p,level:'mid',gauge:'월 100만 원 목표의 '+Math.round(p*100)+'% 수준이에요.'};}};</script>
+<script src="/assets/ib_calc.js?v=270101" defer></script>
 </body>
 </html>

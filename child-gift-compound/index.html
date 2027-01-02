@@ -260,7 +260,15 @@ html, body { max-width: 100%; overflow-x: clip; }
       <b>기준 출처:</b> 상속세 및 증여세법 미성년 10년 2,000만 원 · 성인 5,000만 원 비과세 공제<br />
       ※ 본 계산기는 100% 브라우저 로컬에서 동작하며 입력 정보는 서버에 저장되지 않습니다. 법령·세율·금융사 조건에 따라 실제 금액과 차이가 있을 수 있으며, 순수 정보 제공·시뮬레이션 목적(투자·세무 자문 아님)으로만 참고해 주세요.
     </div>
-  </main>
+  <section id="ibx-guide">
+<h2>이게 뭐예요</h2><p>미성년 자녀에게는 <b>10년 동안 2,000만 원까지</b> 증여세 없이 줄 수 있어요.</p>
+<h2>왜 중요해요</h2><p>일찍 주면 불어난 수익이 처음부터 자녀 것이에요.</p>
+<h2>어떻게 계산해요</h2><p>0세 증여금은 목표 나이까지, 10세 증여금은 남은 기간 동안 <span data-term="수익에 다시 수익이 붙는 것">복리</span>로 불린다고 가정해요.</p><div class="ex"><p>2,000만 원이 연 7%로 20년이면 약 7,739만 원이에요.</p></div>
+<h2>결과가 이러면 이렇게</h2><p><b>수익률은 약속이 아니에요.</b> 낮은 값도 넣어 보세요.</p><p><b>증여했다면</b> 받은 달 말일부터 3개월 안에 신고해 두세요.</p>
+<h2>자주 묻는 질문</h2><details><summary>0원이어도 신고해야 하나요?</summary><p>의무는 아니어도 신고해 두면 나중에 자금 출처를 설명하기 좋아요.</p></details><details><summary>부모가 대신 사고팔아도 되나요?</summary><p>잦은 매매로 불린 이익은 추가 증여로 볼 수 있어요.</p></details><details><summary>조부모 증여도 되나요?</summary><p>직계존속을 합쳐 10년 2,000만 원이에요. 세금을 낼 때는 할증이 있을 수 있어요.</p></details>
+<p class="src">출처: 상속세 및 증여세법. 기준일 2027-01-01. 참고용이에요.</p>
+</section>
+</main>
   <script>
     function val(id) { var el = document.getElementById('inp_' + id); var v = Number(el ? el.value : 0); if (!Number.isFinite(v)) v = 0; if (el && el.min !== '' && Number.isFinite(Number(el.min))) v = Math.max(Number(el.min), v); if (el && el.max !== '' && Number.isFinite(Number(el.max))) v = Math.min(Number(el.max), v); return v; }
     function won(n) { return (Number.isFinite(n) ? Math.round(n) : 0).toLocaleString('ko-KR') + '원'; }
@@ -303,5 +311,8 @@ html, body { max-width: 100%; overflow-x: clip; }
     }
     runCalc();
   </script>
+<link rel="stylesheet" href="/assets/ib_calc.css?v=270101">
+<script>window.IBX={what:"자녀에게 일찍 증여해 투자하면 성인이 될 때 얼마가 되는지 보여 줘요.",steps:["증여 금액, 수익률, 목표 나이를 바꿔요", "여기가 예상 자산이에요", "수익률 두 가지를 꼭 비교하세요"],demo:{"id": "inp_ret", "values": ["4", "7", "9.5"], "text": "수익률 가정에 따라 결과가 크게 달라요."},more:[["증여세 계산하기", "/gift-tax-planner/"], ["배당 재투자 복리", "/drip-compound/"], ["ISA·연금 절세", "/isa-pension/"]],read:function(){var $=function(i){return document.getElementById(i);},n=function(i){return Number($(i).value)||0;},k=document.querySelectorAll('#kpiOut .kpi .kv'),t=function(i){return k[i]?k[i].textContent.trim():'';},won=function(s){return Number(s.replace(/[^0-9]/g,''))||0;},f=function(v){return Math.round(v).toLocaleString('ko-KR');};if(!k.length)return;var p=(function(){var s=(t(0)),e=/억/.test(s)?won(s.split('억')[0])*10000+won(s.split('억')[1]):won(s.split('만')[0]),a=n('inp_g0')+n('inp_g10');return e?Math.min(1,a/e):0;})();return{label:'목표 나이의 예상 자산',value:t(0),mean:'증여한 원금보다 <b>'+t(1)+'</b>이 더 불어난다는 가정이에요.',pct:p,level:'mid',gauge:'예상 자산 중 원금은 '+Math.round(p*100)+'%이고 나머지는 가정한 수익이에요.'};}};</script>
+<script src="/assets/ib_calc.js?v=270101" defer></script>
 </body>
 </html>

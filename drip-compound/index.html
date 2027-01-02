@@ -310,6 +310,14 @@ html, body { max-width: 100%; overflow-x: clip; }
   <p class="ib-legal-disclaimer" style="margin:12px 0 0;padding:10px 12px;border-radius:8px;background:rgba(2,6,23,0.45);font-size:12px;color:#94a3b8;line-height:1.55;">※ 본 페이지의 계산 결과·해설·FAQ는 정보 제공 및 학습 참고용이며 투자·세무 자문이 아닙니다. 모든 투자 및 세무 신고 판단의 책임은 본인에게 있습니다.</p>
 </section>
 
+<section id="ibx-guide">
+<h2>이게 뭐예요</h2><p><span data-term="받은 배당으로 같은 주식을 다시 사는 것">DRIP</span>을 오래 했을 때의 모습이에요.</p>
+<h2>왜 중요해요</h2><p>배당을 쓰느냐 다시 사느냐에 따라 10년 뒤 차이가 커져요.</p>
+<h2>어떻게 계산해요</h2><p>해마다 배당에서 15%를 떼고 남은 돈을 다시 사요. 배당금은 성장률만큼, 주가는 상승률만큼 오른다고 가정해요.</p><div class="ex"><p>월 100만 원씩 15년이면 원금만 1억 8,000만 원이에요.</p></div>
+<h2>결과가 이러면 이렇게</h2><p><b>세전 배당이 2,000만 원을 넘으면</b> ISA나 연금계좌 분산을 보세요.</p><p><b>가정이 낙관적이면</b> 성장률을 절반으로 낮춰 보세요.</p>
+<h2>자주 묻는 질문</h2><details><summary>배당이 줄면요?</summary><p>결과가 크게 낮아져요.</p></details><details><summary>YoC가 뭐예요?</summary><p>내가 넣은 원금 대비 연 배당금 비율이에요.</p></details><details><summary>환율은요?</summary><p>반영하지 않아요.</p></details>
+<p class="src">출처: 입력값 가정. 기준일 2027-01-01. 참고용이에요.</p>
+</section>
 </main>
   <script>
     function val(id) { return Number(document.getElementById('inp_' + id)?.value || 0); }
@@ -368,5 +376,8 @@ html, body { max-width: 100%; overflow-x: clip; }
     }
     runCalc();
   </script>
+<link rel="stylesheet" href="/assets/ib_calc.css?v=270101">
+<script>window.IBX={what:"배당을 다시 투자하며 적립하면 몇 년 뒤 자산과 월배당이 얼마인지 알려 줘요.",steps:["원금, 월 적립, 배당률, 성장률을 바꿔요", "여기가 예상 자산이에요", "주가상승률 0%도 꼭 비교하세요"],demo:{"id": "inp_priceG", "values": ["0", "3", "6"], "text": "주가가 안 올라도 배당 재투자는 쌓여요."},more:[["배당금 계산하기", "/dividend-calc/"], ["금융소득 2,000만 원", "/financial-income-tax/"], ["SCHD 1억 월배당", "/schd-1eok-monthly-dividend/"]],read:function(){var $=function(i){return document.getElementById(i);},n=function(i){return Number($(i).value)||0;},k=document.querySelectorAll('#kpiOut .kpi .kv'),t=function(i){return k[i]?k[i].textContent.trim():'';},won=function(s){return Number(s.replace(/[^0-9]/g,''))||0;},f=function(v){return Math.round(v).toLocaleString('ko-KR');};k=document.querySelectorAll('#kpiOut .kpi .kv,#kpiOut .kpi .v');var x=function(s){s=String(s).split('~')[0];var neg=/^\s*-/.test(s)?-1:1;if(/억/.test(s)){var q=s.split('억');return neg*(won(q[0].replace(/\..*/,''))*10000+won((q[1]||'').split('만')[0]));}return neg*Number((s.match(/[0-9][0-9,.]*/)||['0'])[0].replace(/,/g,''));};if(!k.length)return;var p=(n('inp_init')+n('inp_mon')*12*n('inp_yrs'))/x(t(0));if(!isFinite(p))p=0;p=Math.max(0,Math.min(1,p));return{label:'목표 기간 뒤 예상 자산',value:t(0),mean:'그때 세후 월배당은 약 <b>'+t(1)+'</b>이고, 원금 대비 배당률은 <b>'+t(2)+'</b>가 된다는 가정이에요.',pct:p,level:'mid',gauge:'예상 자산 중 내가 넣은 돈은 약 '+Math.round(p*100)+'%예요.'};}};</script>
+<script src="/assets/ib_calc.js?v=270101" defer></script>
 </body>
 </html>

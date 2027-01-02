@@ -283,7 +283,15 @@ html, body { max-width: 100%; overflow-x: clip; }
     </section>
 
     <div class="foot-note">※ 참고용 계산이며 신고·납부는 홈택스 기준을 확인하세요.</div>
-  </main>
+  <section id="ibx-guide">
+<h2>이게 뭐예요</h2><p><span data-term="물건이나 서비스를 팔 때 값에 붙여 받아 나중에 나라에 내는 세금">부가가치세</span>는 일반과세자 기준 <b>공급가액의 10%</b>예요.</p>
+<h2>왜 중요해요</h2><p>견적에 <b>부가세 포함인지 별도인지</b>를 안 적으면 10%를 내가 떠안을 수 있어요.</p>
+<h2>어떻게 계산해요</h2><p>부가세는 공급가액 × 10%, 합계는 공급가액 × 1.1이에요. 합계만 알면 1.1로 나눠 공급가액을 구해요.</p><div class="ex"><p>100만 원짜리 일이면 부가세 10만 원, 합계 110만 원이에요.</p></div>
+<h2>결과가 이러면 이렇게</h2><p><b>받은 부가세는 내 돈이 아니에요.</b> 신고 때까지 따로 모아 두세요.</p><p><b>간이과세자</b>는 업종별 부가가치율로 내는 세금이 달라요.</p>
+<h2>자주 묻는 질문</h2><details><summary>간이과세 기준은 얼마예요?</summary><p>직전 연도 공급대가 1억 400만 원 미만이에요. 업종에 따라 제외될 수 있어요.</p></details><details><summary>신고는 언제 하나요?</summary><p>일반과세자는 보통 1월과 7월, 간이과세자는 1월에 해요.</p></details><details><summary>면세사업자는요?</summary><p>부가세를 붙이지 않아요.</p></details>
+<p class="src">출처: 부가가치세법. 기준일 2027-01-01. 참고용이에요.</p>
+</section>
+</main>
   <script>
 function $(id){return document.getElementById(id);}
 function num(id){var v=Number(String($(id).value).replace(/,/g,''));return Number.isFinite(v)?v:0;}
@@ -319,5 +327,8 @@ bindSeg('segMode',calc); calc();
 
 bindPresets(calc);
   </script>
+<link rel="stylesheet" href="/assets/ib_calc.css?v=270101">
+<script>window.IBX={what:"공급가액을 넣으면 붙는 부가세와 받을 총액을 알려 줘요.",steps:["공급가액과 업종을 바꿔요", "여기가 부가세예요", "두 금액을 비교해 볼 수 있어요"],demo:{"id": "inp_amt", "values": ["500000", "1000000", "3000000"], "text": "금액에 비례해 부가세가 늘어요."},more:[["프리랜서 세금 계산하기", "/freelancer-tax/"], ["부업 세금 계산하기", "/side-hustle-tax/"], ["실수령액 계산하기", "/salary-net-2026/"]],read:function(){var $=function(i){return document.getElementById(i);},n=function(i){return Number($(i).value)||0;},k=document.querySelectorAll('#kpiOut .kpi .kv'),t=function(i){return k[i]?k[i].textContent.trim():'';},won=function(s){return Number(s.replace(/[^0-9]/g,''))||0;},f=function(v){return Math.round(v).toLocaleString('ko-KR');};if(!k.length)return;var p=(function(){var s=won(t(1));return s?won(t(0))/s:0;})();return{label:'부가세',value:t(0),mean:'공급가액 <b>'+f(n('inp_amt'))+'원</b>에 부가세를 더해 <b>'+t(1)+'</b>을 받는다는 뜻이에요.',pct:p,level:'good',gauge:'총액 가운데 '+(p*100).toFixed(1)+'%가 세금 몫이에요.'};}};</script>
+<script src="/assets/ib_calc.js?v=270101" defer></script>
 </body>
 </html>
