@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var MOUNT_ID = 'ibSwingTop4';
-  var DATA_URL = '/data/ib_swing_top4.json?v=20270101v134';
+  var DATA_URL = '/data/ib_swing_top4.json?v=20270102v136';
   var SLUG_MAP = {
     step3_simple: 'swing-simple',
     step3_balance: 'swing-balance',
@@ -108,8 +108,8 @@
     var d = state.data;
     if (!root || !d || !Array.isArray(d.strategies)) return;
 
-    var p = state.period;
-    var pLabel = p === '30y' ? '30년(1997~2026)' : (p === '20y' ? '20년(2007~2026)' : (p === '5y' ? '5년(2022~2026)' : '10년(2017~2026)'));
+    var p = state.period, ps = d.period_start || { '30y': 1997, '20y': 2007, '10y': 2017, '5y': 2022 };
+    var pLabel = parseInt(p, 10) + '년(' + ps[p] + '~' + String(d.updated_at).slice(0, 4) + ')';
     var pShort = p === '30y' ? '30년' : (p === '20y' ? '20년' : (p === '5y' ? '5년' : '10년'));
     var bm = (d.benchmark_qqq && d.benchmark_qqq[p]) ? d.benchmark_qqq[p] : null;
     var mn = d.market_now || {};
@@ -126,10 +126,9 @@
       }).join('') + '</div>';
 
     var roles = [
-      { key: 'all', label: '전체 4종' },
+      { key: 'all', label: '전체 3종' },
       { key: 'simple', label: '직장인 초간단' },
       { key: 'balance', label: '대표 올라운더' },
-      { key: 'safe', label: '멘탈 방어' },
       { key: 'max', label: '수익 극대화' }
     ];
     var roleHtml = '<div class="ibs-roles" role="group" aria-label="투자 성향별 추천 필터">' +
@@ -154,7 +153,7 @@
         '<span>QQQ 단순보유(' + esc(pLabel) + '): <strong>' + esc(bmStr) + '</strong></span>' +
       '</div>';
 
-    var cardsHtml = d.strategies.map(function (s) {
+    var cardsHtml = d.strategies.filter(function (s) { return s.group !== 'core'; }).map(function (s) {
       var st = (s.stats && s.stats[p]) ? s.stats[p] : {};
       var now = s.now || {};
       var qldPct = Math.max(0, Math.min(100, Number(now.qld_pct || 0)));
@@ -214,7 +213,7 @@
       '<div class="ibs-head">' +
         '<div class="ibs-head-l">' +
           '<h2>스윙전략</h2>' +
-          '<span class="ibs-sub">' + esc(pShort) + ' 실데이터 검증 · 3일 확인 규칙으로 과최적화 배제 · 매일 종가 기준 신호 확인</span>' +
+          '<span class="ibs-sub">' + esc(pShort) + ' 실데이터 검증 · QLD는 나스닥100의 하루 움직임을 2배로 따르는 상품 · 하락 방패는 위 <a href="/strategy/swing-safe/">핵심전략</a>에 있습니다</span>' +
         '</div>' +
         '<div class="ibs-bar">' + segHtml + '</div>' +
       '</div>' +

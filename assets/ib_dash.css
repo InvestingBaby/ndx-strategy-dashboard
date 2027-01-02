@@ -564,3 +564,21 @@ html.light .ibd-t4-acc summary,html.light .ib-seo-acc summary{color:#0f172a}
   .ibd-sw-grid,.ibd-sw-grid.cols-2,.ibd-t4-steps,.ibd-vs-grid{grid-template-columns:1fr;gap:8px}
   .ibd-bar-r{grid-template-columns:72px 1fr 62px;font-size:12px}
 }
+
+/* === 핵심전략 4장 (2027-01-02): 연수익과 최대 낙폭을 같은 크기로 === */
+.ibd .ibd-h.core{grid-auto-rows:auto}
+.ibd a.k.nw{display:flex;flex-direction:column;position:relative;padding:15px 16px}
+#tab-temp .ibh .ibd a.k.nw h2,.ibd a.k.nw h2{display:block!important;font-size:18.5px!important;font-weight:800!important;letter-spacing:-.04em;margin:0!important;padding-right:20px}
+.ibd .nw .ar{position:absolute;right:15px;top:18px}
+.ibd .nw .wh{font-size:13px;line-height:1.35;color:var(--mu);margin:3px 0 11px;word-break:keep-all}
+.ibd .nw .n3{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:11px}
+.ibd .nw .n3>span{font-size:12.5px;color:var(--mu);white-space:nowrap}
+.ibd .nw .n3 b{display:block;font-size:26px;line-height:1.2;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.ibd .nw .n3 .u{color:var(--by)}.ibd .nw .n3 .d{color:var(--sl)}
+.ibd .nw .td{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 8px;margin-top:auto;padding-top:10px;border-top:1px solid var(--ln);font-size:12.5px;color:var(--mu)}
+.ibd .nw .td i{font-style:normal;margin-left:6px;opacity:.85}
+.ibd .nw .td b{font-size:15px;color:var(--tx);letter-spacing:-.03em}
+.ibd .nw .td em{font-style:normal;font-size:11px;font-weight:800;margin-left:6px;padding:1px 6px;border-radius:5px;background:color-mix(in srgb,var(--by) 18%,transparent);color:var(--by)}
+.ibd-old{margin:8px 0 0;font-size:13px;line-height:1.6;color:var(--mu)}.ibd-old a{color:var(--bl);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:759px){.ibd .ibd-h.core{grid-template-columns:1fr}.ibd a.k.nw{padding:12px 14px}.ibd .nw .ar{right:14px;top:14px}.ibd .nw .wh{margin:2px 0 8px}.ibd .nw .n3{margin-bottom:8px}.ibd .nw .n3 b{font-size:24px}.ibd .nw .td{padding-top:8px}.ibd-sec-lbl{flex-wrap:wrap;row-gap:2px}.ibd-sec-lbl em{line-height:1.45}}
+@media(min-width:760px){.ibd .nw .td{flex-direction:column;align-items:flex-start}}

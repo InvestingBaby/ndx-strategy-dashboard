@@ -4,15 +4,19 @@
   var root = document.getElementById('ibSwingDetail');
   if (!root) return;
   var TARGET_ID = root.getAttribute('data-swing-id') || 'step3_balance';
-  var DATA_URL = '/data/ib_swing_top4.json?v=20270101v134';
-  var SIG_URL = '/data/ib_swing_signals.json?v=20270101v134';
+  var DATA_URL = '/data/ib_swing_top4.json?v=20270102v136';
+  var SIG_URL = '/data/ib_swing_signals.json?v=20270102v136';
   var SLUG_MAP = {
     step3_simple: 'swing-simple',
     step3_balance: 'swing-balance',
     step3_safe: 'swing-safe',
-    step3_max: 'swing-max'
+    step3_max: 'swing-max',
+    core_fast: 'fast-return',
+    core_onoff: 'on-off',
+    core_x15: 'full-power-15'
   };
-  var state = { period: '10y', sigRange: '3y', investMan: 1000, data: null, signals: null };
+  var CORE = { core_fast: 1, core_onoff: 1, core_x15: 1, step3_safe: 1 };
+  var state = { period: CORE[TARGET_ID] ? '20y' : '10y', sigRange: '3y', investMan: 1000, data: null, signals: null };
 
   function esc(s) {
     return String(s == null ? '' : s)
@@ -44,6 +48,12 @@
   function regimeInfo(sid, code) {
     if (sid === 'step3_simple') {
       if (code === 2) return { short: 'QLD 100%', label: '공격 (QLD 100%)', cls: 's2' };
+      return { short: 'SGOV 100%', label: '대피 (SGOV 100%)', cls: 's0' };
+    }
+    if (sid === 'core_onoff') return code === 2 ? { short: 'QLD 100%', label: '켜기 (QLD 100%)', cls: 's2' } : { short: 'SGOV 100%', label: '끄기 (SGOV 100%)', cls: 's0' };
+    if (sid === 'core_x15') {
+      if (code === 2) return { short: 'QLD 50%·QQQ 50%', label: '공격 1.5배', cls: 's2' };
+      if (code === 1) return { short: 'QQQ 50%·SGOV 50%', label: '완충 절반', cls: 's1' };
       return { short: 'SGOV 100%', label: '대피 (SGOV 100%)', cls: 's0' };
     }
     if (sid === 'step3_safe') {
@@ -167,7 +177,7 @@
     var rangeLabel = state.sigRange === '1y' ? '최근 1년' :
       (state.sigRange === '3y' ? '최근 3년' :
       (state.sigRange === '5y' ? '최근 5년' :
-      (state.sigRange === '10y' ? '최근 10년' : '전체 (2000~2026)')));
+      (state.sigRange === '10y' ? '최근 10년' : '전체 (2000~' + dates[eIdx].slice(0, 4) + ')')));
     if (metaEl) {
       metaEl.textContent = 'QQQ 일봉 · ' + rangeLabel + ' 전환 ' + visFlips.length + '회';
     }
@@ -194,7 +204,7 @@
     }
 
     // Sub-panel scale
-    var isGapSub = (sid === 'step3_simple');
+    var isGapSub = (sid === 'step3_simple'), only35 = sid === 'core_onoff', has35 = only35 || sid === 'step3_max' || sid === 'core_fast' || sid === 'core_x15', LINE = only35 ? 35 : 25;
     var subArr = isGapSub ? gaps : vols;
     var sMin = Infinity, sMax = -Infinity;
     for (var j = sIdx; j <= eIdx; j++) {
@@ -207,7 +217,7 @@
       sMax = Math.max(sMax, 8);
     } else {
       sMin = 0;
-      sMax = Math.max(sMax * 1.08, sid === 'step3_max' ? 42 : 34);
+      sMax = Math.max(sMax * 1.08, has35 ? 42 : 34);
     }
     var sPad = isGapSub ? (sMax - sMin) * 0.1 : 0;
     sMin -= sPad; sMax += sPad;
@@ -223,7 +233,7 @@
       defs += '<clipPath id="' + uid + '_pos"><rect x="' + PL + '" y="' + SUB_T + '" width="' + PW + '" height="' + Math.max(0, yZero - SUB_T).toFixed(1) + '"/></clipPath>';
       defs += '<clipPath id="' + uid + '_neg"><rect x="' + PL + '" y="' + yZero.toFixed(1) + '" width="' + PW + '" height="' + Math.max(0, SUB_T + SUB_H - yZero).toFixed(1) + '"/></clipPath>';
     } else {
-      var y25 = yS(25);
+      var y25 = yS(LINE);
       defs += '<clipPath id="' + uid + '_hi25"><rect x="' + PL + '" y="' + SUB_T + '" width="' + PW + '" height="' + Math.max(0, y25 - SUB_T).toFixed(1) + '"/></clipPath>';
     }
     defs += '</defs>';
@@ -350,7 +360,7 @@
     var divY = PT + MAIN_H + 8;
     svgParts.push('<line x1="' + PL + '" y1="' + divY + '" x2="' + (W - PR) + '" y2="' + divY + '" stroke="' + C_DIV + '" stroke-width="1"/>');
     var subTitle = isGapSub ? '200일선 대비 괴리율 (%) · 0% 기준선' :
-      (sid === 'step3_max' ? '20일 연환산 변동성 (%) · 25% 대피 / 35% 감속 기준' : '20일 연환산 변동성 (%) · 25% 기준선');
+      (only35 ? '20일 연환산 변동성 (%) · 35% 기준선' : has35 ? '20일 연환산 변동성 (%) · 25% 대피 / 35% 감속 기준' : '20일 연환산 변동성 (%) · 25% 기준선');
     svgParts.push('<text x="' + (PL + 4) + '" y="' + (SUB_T - 6) + '" fill="' + C_TXT + '" font-size="' + (isMob ? 10.5 : 11.5) + '" font-weight="700">' + subTitle + '</text>');
 
     // 10. Sub-panel grid, area fill, threshold lines, and curve
@@ -369,12 +379,12 @@
       svgParts.push('<line x1="' + PL + '" y1="' + y0.toFixed(1) + '" x2="' + (W - PR) + '" y2="' + y0.toFixed(1) + '" stroke="' + C_DN + '" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.85"/>');
       svgParts.push('<text x="' + (PL + 4) + '" y="' + (y0 - 4).toFixed(1) + '" fill="' + C_DN + '" font-size="10" font-weight="700">0%</text>');
     } else {
-      var y25v = yS(25);
+      var y25v = yS(LINE);
       var areaHiD = subLineD + ' L' + xOf(eIdx).toFixed(1) + ',' + y25v.toFixed(1) + ' L' + xOf(sIdx).toFixed(1) + ',' + y25v.toFixed(1) + ' Z';
       svgParts.push('<path d="' + areaHiD + '" fill="' + (light ? 'rgba(220,38,38,0.16)' : 'rgba(239,68,68,0.22)') + '" clip-path="url(#' + uid + '_hi25)"/>');
       svgParts.push('<line x1="' + PL + '" y1="' + y25v.toFixed(1) + '" x2="' + (W - PR) + '" y2="' + y25v.toFixed(1) + '" stroke="' + C_MID + '" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.9"/>');
-      svgParts.push('<text x="' + (PL + 4) + '" y="' + (y25v - 4).toFixed(1) + '" fill="' + C_MID + '" font-size="10" font-weight="700">25%</text>');
-      if (sid === 'step3_max') {
+      svgParts.push('<text x="' + (PL + 4) + '" y="' + (y25v - 4).toFixed(1) + '" fill="' + C_MID + '" font-size="10" font-weight="700">' + LINE + '%</text>');
+      if (has35 && !only35) {
         var y35v = yS(35);
         svgParts.push('<line x1="' + PL + '" y1="' + y35v.toFixed(1) + '" x2="' + (W - PR) + '" y2="' + y35v.toFixed(1) + '" stroke="' + C_DN + '" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.9"/>');
         svgParts.push('<text x="' + (PL + 4) + '" y="' + (y35v - 4).toFixed(1) + '" fill="' + C_DN + '" font-size="10" font-weight="700">35%</text>');
@@ -388,7 +398,7 @@
     // Latest sub-panel dot & Right Y-axis Pill Badge
     var lastSubVal = subArr[eIdx];
     var lastSY = yS(lastSubVal);
-    var subBadgeCol = isGapSub ? (lastSubVal >= 0 ? C_UP : C_DN) : (lastSubVal >= 25 ? C_DN : C_SUB);
+    var subBadgeCol = isGapSub ? (lastSubVal >= 0 ? C_UP : C_DN) : (lastSubVal >= LINE ? C_DN : C_SUB);
     svgParts.push('<circle cx="' + lastX.toFixed(1) + '" cy="' + lastSY.toFixed(1) + '" r="3.8" fill="' + subBadgeCol + '" stroke="' + C_STROKE + '" stroke-width="1.4"/>');
     var sBadgeY = Math.max(SUB_T + 9, Math.min(SUB_T + SUB_H - 9, lastSY));
     var sBadgeTxt = isGapSub ? ((lastSubVal >= 0 ? '+' : '') + lastSubVal.toFixed(1) + '%') : (lastSubVal.toFixed(1) + '%');
@@ -488,7 +498,7 @@
         '</div>';
       }).join('');
       histEl.innerHTML =
-        '<div class="ibsd-hist-hd">최근 전환 시그널 이력 (최신 6건)<span>3거래일 확인 → T+1 종가 실행</span></div>' +
+        '<div class="ibsd-hist-hd">최근 전환 시그널 이력 (최신 6건)<span>' + (sid === 'core_fast' ? '3거래일 확인(복귀는 바로)' : '3거래일 확인') + ' · 다음 날 종가에 매매</span></div>' +
         '<div class="ibsd-hist-grid">' + cards + '</div>';
     }
   }
@@ -622,7 +632,8 @@
     var s = d.strategies.filter(function (it) { return it.id === TARGET_ID; })[0] || d.strategies[0];
     var p = state.period;
     var sr = state.sigRange;
-    var pLabel = p === '30y' ? '30년 (1997~2026)' : (p === '20y' ? '20년 (2007~2026)' : (p === '5y' ? '5년 (2022~2026)' : '10년 (2017~2026)'));
+    var ps = d.period_start || { '30y': 1997, '20y': 2007, '10y': 2017, '5y': 2022 }, isCore = s.group === 'core';
+    var pLabel = parseInt(p, 10) + '년 (' + ps[p] + '~' + String(d.updated_at).slice(0, 4) + ')';
     var st = (s.stats && s.stats[p]) ? s.stats[p] : {};
     var bm = (d.benchmark_qqq && d.benchmark_qqq[p]) ? d.benchmark_qqq[p] : { cagr: 0, mdd: 0, final_10m_man: 0, multiple: 0 };
     var bmQld = (d.benchmark_qld && d.benchmark_qld[p]) ? d.benchmark_qld[p] : null;
@@ -637,10 +648,10 @@
     var distSign = isFinite(distNum) && distNum >= 0 ? '+' : '';
     var prox = isFinite(distNum) ? Math.max(8, Math.min(96, Math.round(100 - Math.min(10, Math.abs(distNum)) * 9))) : 50;
 
-    var hasMid = (s.id !== 'step3_simple');
+    var hasMid = (s.rule_table || []).length > 2, lgUp = s.rule_table[0].alloc, lgMid = hasMid ? s.rule_table[1].alloc : '';
     var legHtml =
-      '<span><i class="dot" style="background:var(--sg-up)"></i>' + (s.id === 'step3_safe' ? '공격 (QLD 50%)' : '공격 (QLD 100%)') + '</span>' +
-      (hasMid ? '<span><i class="dot" style="background:var(--sg-mid)"></i>' + (s.id === 'step3_safe' ? '완충 (QQQ 50%)' : '완충 (QQQ 100%)') + '</span>' : '') +
+      '<span><i class="dot" style="background:var(--sg-up)"></i>' + '공격 (' + esc(lgUp) + ')' + '</span>' +
+      (hasMid ? '<span><i class="dot" style="background:var(--sg-mid)"></i>' + '완충 (' + esc(lgMid) + ')' + '</span>' : '') +
       '<span><i class="dot" style="background:var(--sg-dn)"></i>대피 (SGOV 100%)</span>' +
       '<span><i class="dash"></i>200일선</span>' +
       '<span><b class="tri-u">▲</b> BUY 진입</span>' +
@@ -651,10 +662,13 @@
       step3_max: '200일선과 변동성으로 폭락장만 피하는 나스닥 2배 스윙',
       step3_balance: '변동성 25% 기준으로 2배·1배·현금 3단 변속 스윙',
       step3_simple: '200일선 하나만 보고 QLD·SGOV를 바꾸는 초간단 스윙',
-      step3_safe: '절반은 항상 안전자산에 두는 저낙폭 방어형 스윙'
+      step3_safe: '절반은 항상 현금(SGOV)에 두어 덜 잃는 전략',
+      core_fast: '폭락 때 피했다가 조건이 맞으면 확인을 기다리지 않고 QQQ로 먼저 돌아오는 전략',
+      core_onoff: '조건이 맞으면 QLD, 아니면 SGOV. 둘 중 하나만 드는 전략',
+      core_x15: '풀파워와 같은 신호에 비중만 낮춰 덜 흔들리는 전략'
     };
     var oneLine = ONE_LINER[s.id] || s.subtitle || '';
-    var st10 = (s.stats && s.stats['10y']) || st;
+    var kp = isCore ? '20y' : '10y', kpT = parseInt(kp, 10) + '년 ', st10 = (s.stats && s.stats[kp]) || st;
     var bm10 = (d.benchmarks && d.benchmarks.qqq && d.benchmarks.qqq['10y']) || bm;
     var qld10 = (d.benchmarks && d.benchmarks.qld && d.benchmarks.qld['10y']) || bmQld;
 
@@ -716,15 +730,14 @@
     var coreLinks = [
       ['미국주식 양도세 계산기', '/capital-gains-tax/', '스윙 매매 시 250만 원 공제·22% 세후 계산'],
       ['TQQQ vs QLD 비교', '/etf-compare/tqqq-vs-qld/', '2배·3배 레버리지 변동성 끌림 비교'],
-      ['증시온도계', '/strategy/thermometer/', '시장 과열·침체 종합 온도 체크'],
-      ['증시변속기 (1배 대표)', '/strategy/gear/', '1배 QQQ·채권 3단 변속 전략']
+      ['증시변속기 (1배)', '/strategy/gear/', 'QLD 없이 QQQ와 현금만 쓰는 전략']
     ].map(function (it) {
       return '<a class="ibsd-nav-a" href="' + it[1] + '"><strong>' + it[0] + ' ↗</strong><span>' + it[2] + '</span></a>';
     }).join('');
 
     root.innerHTML =
       '<div class="ibsd">' +
-        '<div class="ibsd-bc"><a href="/">← 투자전략 메인</a> <span>/</span> <span>' + '스윙전략 · ' + esc(s.name) + '</span></div>' +
+        '<div class="ibsd-bc"><a href="/">← 투자전략 메인</a> <span>/</span> <span>' + (isCore ? '핵심전략 · ' : '스윙전략 · ') + esc(s.name) + '</span></div>' +
 
         // 1. [3초 컷 첫 화면] 한 줄 정체성 + 핵심 KPI 3칩 + 오늘의 행동 바
         '<section class="ibsd-hero ibux-hero">' +
@@ -734,10 +747,11 @@
           '</div>' +
           '<h1 class="ibsd-h1">' + esc(s.name) + '</h1>' +
           '<p class="ibux-oneliner">' + esc(oneLine) + '</p>' +
-          (d.basis_note ? '<p class="ibsd-guide" style="font-size:11.5px;margin:2px 0 10px">' + esc(d.basis_note) + '<br>' + esc(d.fix_note || '') + '</p>' : '') +
+          '<p class="ibsd-guide" style="margin:2px 0 6px"><b>QLD는 나스닥100의 하루 움직임을 2배로 따르는 상품</b>이라 떨어질 때도 두 배 가까이 빠집니다.</p>' +
+          (d.basis_note ? '<p class="ibsd-guide" style="font-size:11.5px;margin:2px 0 10px">' + esc(d.basis_note) + '<br>' + (s.id.indexOf('step3_') === 0 ? esc(d.fix_note || '') : '2007년부터가 실제 상품 가격이고, 그 전은 계산한 값입니다.') + '</p>' : '') +
           '<div class="ibux-kpi3">' +
-            '<div class="ibux-chip"><span>10년 연 수익률</span><b class="up">연 ' + esc(st10.cagr) + '%</b></div>' +
-            '<div class="ibux-chip"><span>10년 최대낙폭(MDD)</span><b class="gd">' + esc(st10.mdd) + '%</b></div>' +
+            '<div class="ibux-chip"><span>' + kpT + '연 수익률</span><b class="up">연 ' + esc(st10.cagr) + '%</b></div>' +
+            '<div class="ibux-chip"><span>' + kpT + '최대낙폭(MDD)</span><b class="gd">' + esc(String(st10.mdd).replace('-', '−')) + '%</b></div>' +
             '<div class="ibux-chip"><span>연 평균 전환</span><b>연 ' + esc(st10.trades_yr) + '회</b></div>' +
           '</div>' +
           '<div class="ibux-action tone-' + esc(curTone) + '">' +
@@ -759,7 +773,7 @@
 
         // 2. [어떻게 운용하나요?] 국면별 스위치 보드 + 실전 3스텝 플로우
         '<section class="ibsd-sec ibux-how">' +
-          '<div class="ibsd-sec-hd"><h2>이렇게 운용하세요</h2><span class="ibsd-sec-meta">종가 기준 · 3일 확인 후 전환</span></div>' +
+          '<div class="ibsd-sec-hd"><h2>이렇게 운용하세요</h2><span class="ibsd-sec-meta">' + (s.id === 'core_fast' ? '종가 기준 · 3일 확인, 빠른 복귀만 바로' : '종가 기준 · 3일 확인 후 전환') + '</span></div>' +
           '<div class="ibux-sw-grid cols-' + Math.min(3, (s.rule_table || []).length || 2) + '">' + switchCards + '</div>' +
           '<div class="ibux-steps">' +
             '<div class="ibux-step"><i>1</i><div><b>장 마감 후 확인</b><span>오늘 권장 ETF 비중만 10초 체크</span></div></div>' +
@@ -862,7 +876,7 @@
         '</details>' +
 
         '<section class="ibsd-sec">' +
-          '<div class="ibsd-sec-hd"><h2>다른 스윙전략과 이어서 쓰기 좋은 도구</h2></div>' +
+          '<div class="ibsd-sec-hd"><h2>다른 전략과 이어서 쓰기 좋은 도구</h2></div>' +
           '<div class="ibsd-nav-grid">' + otherSwing + coreLinks + '</div>' +
         '</section>' +
       '</div>';

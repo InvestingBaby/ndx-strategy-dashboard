@@ -1909,6 +1909,17 @@ def main() -> int:
         log("[OK strategies] strategies_ndx.json, strategies_spx.json updated")
     except Exception as exc:  # noqa: BLE001
         log(f"[WARN strategies] build skipped (non-blocking): {exc}")
+    # 핵심전략 4장과 스윙전략(data/ib_core4.json, ib_swing_top4.json, ib_swing_signals.json)
+    try:
+        import importlib.util
+        _c4_script = Path(__file__).resolve().parent / "build_core4.py"
+        _spec = importlib.util.spec_from_file_location("build_core4", str(_c4_script))
+        _mod = importlib.util.module_from_spec(_spec)
+        _spec.loader.exec_module(_mod)
+        _mod.build(DATA_DIR)
+        log("[OK core4] ib_core4.json, ib_swing_top4.json, ib_swing_signals.json updated")
+    except Exception as exc:  # noqa: BLE001
+        log(f"[WARN core4] build skipped (non-blocking): {exc}")
     l, p, t = market["latest"], market["peak_info"], market["ssot_temperature"]
     size_kb = OUTPUT_PATH.stat().st_size // 1024
     print(
