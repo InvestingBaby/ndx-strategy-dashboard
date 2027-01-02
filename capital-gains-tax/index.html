@@ -531,6 +531,14 @@ html, body { max-width: 100%; overflow-x: clip; }
     <a class="ib-crosslink-card" href="/isa-pension/"><span class="ib-crosslink-tag">계산기</span><span class="ib-crosslink-ttl">ISA · 연금저축 · 해외직투 절세 비교 →</span><span class="ib-crosslink-sub">22% 양도세 vs 절세계좌 장기 비교</span></a>
   </div>
 </section>
+<section id="ibx-guide">
+<h2>이게 뭐예요</h2><p><span data-term="산 값보다 비싸게 팔아 생긴 이익에 매기는 세금">양도소득세</span>는 해외주식을 <b>팔아서 번 돈</b>에만 붙어요. 들고만 있으면 내지 않아요.</p>
+<h2>왜 중요해요</h2><p>증권사가 미리 떼지 않아서 <b>다음 해 5월에 직접 신고</b>해야 해요. 놓치면 가산세가 붙어요.</p>
+<h2>어떻게 계산해요</h2><p>1월 1일부터 12월 31일까지의 이익과 손실을 합치는 것을 <span data-term="같은 해에 생긴 이익과 손실을 서로 빼는 것">손익통산</span>이라고 해요. 거기서 <span data-term="1년에 250만 원까지는 세금을 매기지 않는 금액">기본공제</span> 250만 원을 빼고 22%를 곱해요. 날짜는 결제일 기준이에요.</p><div class="ex"><p>이익 1,200만 원, 손실 250만 원이면 (950만 − 250만) × 22% = <b>154만 원</b>이에요.</p></div>
+<h2>결과가 이러면 이렇게</h2><p><b>세금이 0원이면</b> 남은 공제 한도는 다음 해로 넘어가지 않아요.</p><p><b>세금이 크면</b> 같은 해에 손실 난 종목이 있는지 확인하세요. 팔지 말지는 투자 판단을 먼저 하고 세금은 그다음이에요.</p>
+<h2>자주 묻는 질문</h2><details><summary>환율은 어떻게 반영하나요?</summary><p>살 때와 팔 때 각각 결제일 환율로 원화로 바꿔 계산해요. 여기에는 원화로 계산한 손익을 넣으세요.</p></details><details><summary>국내 주식 손실과 합쳐지나요?</summary><p>일반적인 국내 상장주식 매매(소액주주)는 과세 대상이 아니라 합치지 않아요.</p></details><details><summary>배당도 여기에 넣나요?</summary><p>아니에요. 배당은 배당소득세로 따로 계산해요.</p></details>
+<p class="src">출처: 소득세법 해외주식 양도소득 과세. 기준일 2027-01-01. 참고용이며 신고 전 홈택스나 증권사 자료를 확인하세요.</p>
+</section>
 </main>
   
 <section class="ib-nl-slot" id="toolNewsletterSlot" style="margin:24px 0;padding:20px 22px;background:#0d121a;border:1px solid #1e293b;border-radius:14px;">
@@ -795,5 +803,8 @@ html.light .ib-funnel-card.is-guide .ib-funnel-tag{color:#059669}
 
 <script>window.IB_SHARE_CFG={"slug": "capital-gains-tax", "title": "해외주식 양도소득세 계산기 (250만 공제)", "asOf": "2026-12-30", "fields": [{"id": "txGain", "param": "g", "label": "양도차익", "unit": "만 원"}, {"id": "txLoss", "param": "l", "label": "손실상계", "unit": "만 원"}], "presets": [{"label": "250만 공제 직전 (차익 250만)", "values": {"txGain": 250, "txLoss": 0}}, {"label": "손익통산 절세 (차익 1200·손실 400)", "values": {"txGain": 1200, "txLoss": 400}}, {"label": "대박 수익 (차익 5000·손실 0)", "values": {"txGain": 5000, "txLoss": 0}}, {"label": "전액 상계 (차익 800·손실 600)", "values": {"txGain": 800, "txLoss": 600}}]};</script>
 <script src="/assets/ib_share_card.js?v=20261230v129" defer></script>
+<link rel="stylesheet" href="/assets/ib_calc.css?v=270101">
+<script>window.IBX={what:"올해 미국주식을 팔아 번 돈에 세금이 얼마 나오는지 알려 줘요.",steps:["올해 판 주식의 이익과 손실을 넣어요", "여기가 내년 5월에 낼 세금이에요", "저장하거나 두 가지 매도 계획을 비교해요"],demo:{"id": "txGain", "values": ["400", "1200", "3000"], "text": "250만 원을 넘는 부분부터 세금이 생겨요."},more:[["환율까지 넣은 원화 손익 보기", "/us-stock-fx-return/"], ["연말 매도 마감일 확인", "/overseas-stock-tax-year-end-sell-date/"], ["블로그 해설 보기", "https://blog.naver.com/investingbaby"]],read:function(){var $=function(i){return document.getElementById(i);},g=Number($('txGain').value)||0,l=Number($('txLoss').value)||0,net=g-l,o=$('txOut').textContent.trim(),tax=Math.max(0,net-250)*0.22,p=net>0?tax/net:0,f=function(v){return Math.round(v).toLocaleString('ko-KR');};return{label:'내야 할 양도소득세(지방세 포함)',value:o,mean:net<=250?'번 돈에서 잃은 돈을 빼면 <b>'+f(net)+'만 원</b>이라, 기본공제 250만 원 안이어서 세금이 없다는 뜻이에요.':'순이익 <b>'+f(net)+'만 원</b>에서 250만 원을 빼고 남은 <b>'+f(net-250)+'만 원</b>의 22%를 낸다는 뜻이에요.',pct:p/0.22,level:p===0?'good':p<.19?'mid':'warn',gauge:'순이익에서 세금이 차지하는 몫은 약 '+Math.round(p*100)+'%예요(최대 22%에 가까워져요).'};}};</script>
+<script src="/assets/ib_calc.js?v=270101" defer></script>
 </body>
 </html>

@@ -259,7 +259,15 @@ html, body { max-width: 100%; overflow-x: clip; }
       <b>기준 출처:</b> 상속세 및 증여세법 제53조(증여재산공제) · 자진신고 세액공제 3%<br />
       ※ 본 계산기는 100% 브라우저 로컬에서 동작하며 입력 정보는 서버에 저장되지 않습니다. 법령·세율·금융사 조건에 따라 실제 금액과 차이가 있을 수 있으며, 순수 정보 제공·시뮬레이션 목적(투자·세무 자문 아님)으로만 참고해 주세요.
     </div>
-  </main>
+  <section id="ibx-guide">
+<h2>이게 뭐예요</h2><p><span data-term="살아 있을 때 재산을 거저 받으면 받는 사람이 내는 세금">증여세</span>는 <b>받는 사람</b>이 내요.</p>
+<h2>왜 중요해요</h2><p>10년 동안 받은 돈을 합쳐 계산해서, 언제 주느냐에 따라 세금이 달라져요.</p>
+<h2>어떻게 계산해요</h2><p>10년 합계에서 <span data-term="세금을 매기지 않고 빼 주는 금액. 10년 합계 기준">증여재산공제</span>(배우자 6억, 성인 자녀 5,000만, 미성년 자녀 2,000만, 기타 친족 1,000만 원)를 빼고 10~50% 세율을 적용해요. 기한 안에 신고하면 3%를 깎아 줘요.</p><div class="ex"><p>성인 자녀에게 1억 원이면 (1억 − 5,000만) × 10% = 500만, 3% 빼면 <b>485만 원</b>이에요.</p></div>
+<h2>결과가 이러면 이렇게</h2><p><b>세금이 나오면</b> 받은 달의 말일부터 3개월 안에 홈택스에 신고하세요.</p><p><b>0원이어도</b> 신고해 두면 나중에 자금 출처를 설명하기 쉬워요.</p>
+<h2>자주 묻는 질문</h2><details><summary>10년은 언제부터인가요?</summary><p>증여한 날마다 그 전 10년을 합쳐 봐요.</p></details><details><summary>생활비도 증여인가요?</summary><p>필요할 때 바로 쓰는 생활비·교육비는 보통 과세하지 않아요. 모아서 투자하면 달라질 수 있어요.</p></details><details><summary>결혼·출산 공제는요?</summary><p>별도 추가 공제가 있어요. 이 계산기에는 넣지 않았어요.</p></details>
+<p class="src">출처: 상속세 및 증여세법. 기준일 2027-01-01. 참고용이에요.</p>
+</section>
+</main>
   <script>
     function val(id) { var el = document.getElementById('inp_' + id); var v = Number(el ? el.value : 0); if (!Number.isFinite(v)) v = 0; if (el && el.min !== '' && Number.isFinite(Number(el.min))) v = Math.max(Number(el.min), v); if (el && el.max !== '' && Number.isFinite(Number(el.max))) v = Math.min(Number(el.max), v); return v; }
     function won(n) { return (Number.isFinite(n) ? Math.round(n) : 0).toLocaleString('ko-KR') + '원'; }
@@ -311,5 +319,8 @@ html, body { max-width: 100%; overflow-x: clip; }
     }
     runCalc();
   </script>
+<link rel="stylesheet" href="/assets/ib_calc.css?v=270101">
+<script>window.IBX={what:"가족에게 돈을 줄 때 증여세가 얼마인지 알려 줘요.",steps:["금액과 관계를 바꿔요", "여기가 예상 증여세예요", "저장하거나 두 방법을 비교해요"],demo:{"id": "inp_amt", "values": ["5000", "10000", "30000"], "text": "공제를 넘는 금액부터 세금이 생겨요."},more:[["자녀 증여 복리 보기", "/child-gift-compound/"], ["ISA·연금 절세", "/isa-pension/"], ["금융소득 종합과세", "/financial-income-tax/"]],read:function(){var $=function(i){return document.getElementById(i);},n=function(i){return Number($(i).value)||0;},k=document.querySelectorAll('#kpiOut .kpi .kv'),t=function(i){return k[i]?k[i].textContent.trim():'';},won=function(s){return Number(s.replace(/[^0-9]/g,''))||0;},f=function(v){return Math.round(v).toLocaleString('ko-KR');};if(!k.length)return;var p=n('inp_amt')?Math.min(1,(parseFloat(n('inp_rel'))||0)/n('inp_amt')):0;return{label:'내야 할 증여세(예상)',value:t(1),mean:'<b>'+f(n('inp_amt'))+'만 원</b>을 주면 공제를 뺀 <b>'+t(0)+'</b>에 세금이 붙어 이만큼 낸다는 뜻이에요.',pct:p,level:p>=1?'good':p>=.5?'mid':'warn',gauge:'주는 돈 중 '+Math.round(p*100)+'%까지는 공제 범위예요.'};}};</script>
+<script src="/assets/ib_calc.js?v=270101" defer></script>
 </body>
 </html>

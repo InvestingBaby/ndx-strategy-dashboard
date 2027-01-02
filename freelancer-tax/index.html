@@ -260,7 +260,15 @@ html, body { max-width: 100%; overflow-x: clip; }
       <b>기준 출처:</b> 국세청 종합소득세 누진세율(6%~45%) · 원천징수 3.3%(2027년 지급분부터 2.2%)<br />
       ※ 본 계산기는 100% 브라우저 로컬에서 동작하며 입력 정보는 서버에 저장되지 않습니다. 법령·세율·금융사 조건에 따라 실제 금액과 차이가 있을 수 있으며, 순수 정보 제공·시뮬레이션 목적(투자·세무 자문 아님)으로만 참고해 주세요.
     </div>
-  </main>
+  <section id="ibx-guide">
+<h2>이게 뭐예요</h2><p>프리랜서는 돈을 받을 때 <span data-term="돈을 주는 쪽이 세금을 미리 떼어 대신 내는 것">원천징수</span>를 당하고, <b>다음 해 5월에 다시 계산</b>해요.</p>
+<h2>왜 중요해요</h2><p>신고하지 않으면 돌려받을 돈을 놓치거나 가산세를 낼 수 있어요.</p>
+<h2>어떻게 계산해요</h2><p>수입에서 <span data-term="일하느라 든 비용으로 인정해 주는 비율. 업종마다 달라요">경비율</span>만큼 빼고, 소득공제를 뺀 <span data-term="세율을 곱하기 전의 금액">과세표준</span>에 세율을 곱해 미리 낸 세금과 비교해요. 2026년에 받은 돈은 3.3%, 2027년부터 받는 돈은 2.2%를 떼요.</p><div class="ex"><p>수입 4,200만 원, 경비율 64%, 공제 350만 원이면 과세표준 1,162만 원, 세금 약 70만 원이에요. 미리 139만 원을 냈으니 <b>약 69만 원</b>을 돌려받아요.</p></div>
+<h2>결과가 이러면 이렇게</h2><p><b>내 경비율은</b> 홈택스의 신고 도움 서비스에서 확인하세요. 업종과 수입에 따라 단순경비율을 못 쓸 수 있어요.</p>
+<h2>자주 묻는 질문</h2><details><summary>회사 다니며 부업하면요?</summary><p>근로소득과 합쳐 계산해서 세율이 올라갈 수 있어요.</p></details><details><summary>신고 기간은요?</summary><p>보통 5월 1일부터 31일까지예요.</p></details><details><summary>건강보험료도 오르나요?</summary><p>소득에 따라 달라질 수 있어요.</p></details>
+<p class="src">출처: 소득세법. 기준일 2027-01-01. 참고용이에요.</p>
+</section>
+</main>
   <script>
     function val(id) { var el = document.getElementById('inp_' + id); var v = Number(el ? el.value : 0); if (!Number.isFinite(v)) v = 0; if (el && el.min !== '' && Number.isFinite(Number(el.min))) v = Math.max(Number(el.min), v); if (el && el.max !== '' && Number.isFinite(Number(el.max))) v = Math.min(Number(el.max), v); return v; }
     function won(n) { return (Number.isFinite(n) ? Math.round(n) : 0).toLocaleString('ko-KR') + '원'; }
@@ -314,5 +322,8 @@ html, body { max-width: 100%; overflow-x: clip; }
     runCalc();
   </script>
 <script src="/assets/ib_calc_link.js?v=20261226" defer></script>
+<link rel="stylesheet" href="/assets/ib_calc.css?v=270101">
+<script>window.IBX={what:"3.3%를 떼고 받은 프리랜서가 5월에 돌려받는지, 더 내는지 알려 줘요.",steps:["받은 해, 총수입, 경비율을 바꿔요", "여기가 5월에 돌려받거나 낼 돈이에요", "저장하거나 두 조건을 비교해요"],demo:{"id": "inp_rev", "values": ["2400", "4200", "8000"], "text": "수입이 늘면 돌려받는 돈이 달라져요."},more:[["부업 추가세 계산", "/side-hustle-tax/"], ["금융소득 종합과세", "/financial-income-tax/"], ["실수령액 계산하기", "/salary-net-2026/"]],read:function(){var $=function(i){return document.getElementById(i);},n=function(i){return Number($(i).value)||0;},k=document.querySelectorAll('#kpiOut .kpi .kv'),t=function(i){return k[i]?k[i].textContent.trim():'';},won=function(s){return Number(s.replace(/[^0-9]/g,''))||0;},f=function(v){return Math.round(v).toLocaleString('ko-KR');};if(!k.length)return;var p=won(t(1))?Math.min(1,won(t(3))/won(t(1))):0;return{label:document.querySelector('#kpiOut .kpi .kl').textContent,value:t(0),mean:'미리 낸 <b>'+t(1)+'</b>과 실제 세금 <b>'+t(3)+'</b>의 차이라는 뜻이에요.',pct:p,level:p<1?'good':'warn',gauge:p<1?'미리 낸 세금이 더 많아 돌려받는 쪽이에요.':'실제 세금이 더 많아 추가로 낼 수 있어요.'};}};</script>
+<script src="/assets/ib_calc.js?v=270101" defer></script>
 </body>
 </html>

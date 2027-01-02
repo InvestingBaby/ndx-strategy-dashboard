@@ -288,7 +288,15 @@ html, body { max-width: 100%; overflow-x: clip; }
     </section>
 
     <div class="foot-note">※ 참고용 계산이며 근로계약·취업규칙에 따라 달라질 수 있습니다. 세전 금액입니다.</div>
-  </main>
+  <section id="ibx-guide">
+<h2>이게 뭐예요</h2><p><span data-term="일주일에 15시간 이상 일하기로 하고 정한 날에 다 나오면, 쉬는 날 하루치를 더 주는 돈">주휴수당</span>은 <b>쉬는 하루에도 받는 돈</b>이에요.</p>
+<h2>왜 중요해요</h2><p>빠지면 월급이 크게 줄어요. 아르바이트도 조건이 맞으면 받아요.</p>
+<h2>어떻게 계산해요</h2><p>1주 일한 시간 ÷ 40 × 8시간 × 시급이 1주 주휴수당이에요(주 40시간까지). 한 달은 평균 4.345주로 계산해요.</p><div class="ex"><p>시급 10,700원, 하루 8시간, 주 5일이면 주휴수당 85,600원, 월급 <b>2,236,300원</b>이에요.</p></div>
+<h2>결과가 이러면 이렇게</h2><p><b>받은 돈이 더 적으면</b> 근로계약서의 시간과 급여명세서를 확인하고, 고용노동부(1350)에 물어보세요.</p>
+<h2>자주 묻는 질문</h2><details><summary>주 15시간이 안 되면요?</summary><p>주휴수당이 없어요.</p></details><details><summary>하루 결근하면요?</summary><p>그 주 주휴수당은 못 받을 수 있어요.</p></details><details><summary>5인 미만 가게도 주나요?</summary><p>네, 주휴수당은 사업장 크기와 상관없어요.</p></details>
+<p class="src">출처: 근로기준법, 2027년 최저임금 고시. 기준일 2027-01-01. 참고용이에요.</p>
+</section>
+</main>
   <script>
 function $(id){return document.getElementById(id);}
 function num(id){var v=Number(String($(id).value).replace(/,/g,''));return Number.isFinite(v)?v:0;}
@@ -329,5 +337,8 @@ calc();
 bindPresets(calc);
   </script>
 <script src="/assets/ib_calc_link.js?v=20261226" defer></script>
+<link rel="stylesheet" href="/assets/ib_calc.css?v=270101">
+<script>window.IBX={what:"시급으로 일할 때 주휴수당을 포함한 월급을 알려 줘요.",steps:["시급, 일하는 날, 하루 시간을 바꿔요", "여기가 한 달 월급이에요", "저장하거나 두 조건을 비교해요"],demo:{"id": "inp_hours", "values": ["3", "5", "8"], "text": "일하는 시간이 늘면 월급이 늘어요."},more:[["실수령액 계산하기", "/salary-net-2026/"], ["연차수당 계산하기", "/annual-leave-pay/"], ["실업급여 계산하기", "/unemployment-benefit/"]],read:function(){var $=function(i){return document.getElementById(i);},n=function(i){return Number($(i).value)||0;},k=document.querySelectorAll('#kpiOut .kpi .kv'),t=function(i){return k[i]?k[i].textContent.trim():'';},won=function(s){return Number(s.replace(/[^0-9]/g,''))||0;},f=function(v){return Math.round(v).toLocaleString('ko-KR');};if(!k.length)return;var p=Math.min(1,n('inp_wage')/10700);return{label:'한 달 월급(세전)',value:t(1),mean:'시급 <b>'+f(n('inp_wage'))+'원</b>이면 주휴수당 <b>'+t(0)+'</b>(1주)을 더해 한 달에 이만큼 받아야 한다는 뜻이에요.',pct:p,level:n('inp_wage')>=10700?'good':'warn',gauge:n('inp_wage')>=10700?'2027년 최저시급 10,700원 이상이에요.':'2027년 최저시급 10,700원보다 낮아요. 확인이 필요해요.'};}};</script>
+<script src="/assets/ib_calc.js?v=270101" defer></script>
 </body>
 </html>

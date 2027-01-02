@@ -268,7 +268,15 @@ html, body { max-width: 100%; overflow-x: clip; }
     </section>
 
     <div class="foot-note">※ 참고용 시뮬레이션이며 실제 수급액은 고용24에서 최종 확인해 주세요.</div>
-  </main>
+  <section id="ibx-guide">
+<h2>이게 뭐예요</h2><p>실업급여(구직급여)는 <b>원하지 않게 일을 그만둔 사람</b>이 다시 일자리를 찾는 동안 고용보험에서 받는 돈이에요.</p>
+<h2>왜 중요해요</h2><p>받는 기간이 <b>120일에서 270일</b>로 정해져 있어요. 얼마가 언제 끊기는지 알아야 생활비와 구직 일정을 짤 수 있어요.</p>
+<h2>어떻게 계산해요</h2><p>퇴직 전 3개월 하루 평균임금의 <b>60%</b>가 기본이에요. 너무 낮거나 높으면 <span data-term="하루에 받을 수 있는 가장 큰 금액과 가장 작은 금액">상한·하한</span>에 맞춰요. 여기에 <span data-term="나이와 고용보험 가입 기간에 따라 정해지는, 돈을 받는 날 수">소정급여일수</span>를 곱해요.</p><div class="ex"><p>만 37세, 가입 4년, 2027년 퇴사라면 하루 68,480원 × 180일 = <b>12,326,400원</b>이에요.</p></div>
+<h2>결과가 이러면 이렇게</h2><p><b>받을 수 있는지부터</b> 확인하세요. 보통 퇴직 전 18개월 안에 고용보험 가입일이 180일 이상이고, 스스로 그만둔 게 아니어야 해요.</p><p>해당되면 퇴사 후 바로 고용24에서 구직 등록을 하세요. <b>퇴사 다음 날부터 12개월</b>이 지나면 남은 날은 받을 수 없어요.</p>
+<h2>자주 묻는 질문</h2><details><summary>2026년에 퇴사하고 2027년에 신청하면요?</summary><p>신청일이 아니라 퇴사일 기준이라 2026년 상한과 하한이 적용돼요.</p></details><details><summary>2027년 상한액은 얼마예요?</summary><p>인상안은 있지만 확정을 확인하지 못했어요. 2027년 하한(68,480원)이 2026년 상한보다 높아서, 지금은 68,480원으로 계산해요.</p></details><details><summary>스스로 그만두면 못 받나요?</summary><p>원칙적으로는 못 받아요. 임금 체불처럼 정당한 이유가 인정되는 경우가 있으니 고용센터에 확인하세요.</p></details>
+<p class="src">출처: 고용보험법, 2027년 최저임금 10,700원. 기준일 2027-01-01. 참고용이며 실제 금액은 고용24에서 확인하세요.</p>
+</section>
+</main>
   <script>
     function val(id) { var el = document.getElementById('inp_' + id); var v = Number(el ? el.value : 0); if (!Number.isFinite(v)) v = 0; if (el && el.min !== '' && Number.isFinite(Number(el.min))) v = Math.max(Number(el.min), v); if (el && el.max !== '' && Number.isFinite(Number(el.max))) v = Math.min(Number(el.max), v); return v; }
     function won(n) { return (Number.isFinite(n) ? Math.round(n) : 0).toLocaleString('ko-KR') + '원'; }
@@ -329,5 +337,8 @@ html, body { max-width: 100%; overflow-x: clip; }
     runCalc();
   </script>
 <script src="/assets/ib_calc_link.js?v=20261226" defer></script>
+<link rel="stylesheet" href="/assets/ib_calc.css?v=270101">
+<script>window.IBX={what:"회사를 그만두면 하루 얼마를, 며칠 동안 받는지 알려 줘요.",steps:["나이, 가입 기간, 퇴사 전 월급을 내 값으로 바꿔요", "여기가 모두 받는 돈이에요. 아래 문장이 뜻이에요", "저장하거나 조건 두 개를 비교할 수 있어요"],demo:{"id": "inp_insYrs", "values": ["1", "6", "12"], "text": "가입 기간이 길어지면 받는 돈이 늘어요."},more:[["퇴직금 세금 계산하기", "/severance-irp/"], ["실수령액 계산하기", "/salary-net-2026/"], ["블로그 해설 보기", "https://blog.naver.com/investingbaby"]],read:function(){var $=function(i){return document.getElementById(i);},n=function(i){return Number($(i).value)||0;},k=document.querySelectorAll('#kpiOut .kpi .kv'),t=function(i){return k[i]?k[i].textContent.trim():'';},won=function(s){return Number(s.replace(/[^0-9]/g,''))||0;},f=function(v){return Math.round(v).toLocaleString('ko-KR');};if(!k.length)return;var pay=n('inp_avg3m')*10000,m=won(t(0))*30,p=pay?m/pay:0;return{label:'모두 받는 돈(예상)',value:t(2),mean:'하루 <b>'+t(0)+'</b>씩 <b>'+t(1)+'</b> 동안 받는다는 뜻이에요. 한 달(30일)이면 약 <b>'+f(m)+'원</b>이에요.',pct:p,level:p>=.6?'good':p>=.45?'mid':'warn',gauge:'평소 월급의 약 '+Math.round(p*100)+'% 수준이에요. 모자라는 만큼은 생활비 계획이 필요해요.'};}};</script>
+<script src="/assets/ib_calc.js?v=270101" defer></script>
 </body>
 </html>

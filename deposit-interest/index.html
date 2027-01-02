@@ -294,7 +294,15 @@ html, body { max-width: 100%; overflow-x: clip; }
     </section>
 
     <div class="foot-note">※ 참고용 계산이며 실제 이자는 은행 약관·우대금리·일수 계산에 따라 다릅니다.</div>
-  </main>
+  <section id="ibx-guide">
+<h2>이게 뭐예요</h2><p><b>예금</b>은 목돈을 한 번에 맡기고, <b>적금</b>은 매달 나눠 넣어요.</p>
+<h2>왜 중요해요</h2><p>적금 금리 3.5%는 실제로 원금의 3.5%가 아니에요. 나중에 넣은 돈은 맡긴 기간이 짧아서 그래요.</p>
+<h2>어떻게 계산해요</h2><p>원금 × 금리 × 맡긴 기간으로 이자를 구하고 <span data-term="이자에 붙는 세금. 일반 계좌는 지방세를 합쳐 15.4%">이자소득세</span> 15.4%를 빼요.</p><div class="ex"><p>매달 50만 원, 12개월, 연 3.5% 단리면 세전 이자 113,750원, 세후 <b>96,233원</b>이에요.</p></div>
+<h2>결과가 이러면 이렇게</h2><p><b>이자가 작게 느껴지면</b> 같은 기간의 예금 금리, 비과세·세금우대 조건을 함께 비교해 보세요.</p>
+<h2>자주 묻는 질문</h2><details><summary>단리와 복리는 뭐가 달라요?</summary><p>복리는 이자에도 이자가 붙어요.</p></details><details><summary>중간에 깨면요?</summary><p>약속한 금리보다 낮은 중도해지 금리를 받아요.</p></details><details><summary>예금자보호는요?</summary><p>금융회사별로 정해진 한도까지 보호돼요. 한도는 가입 전에 확인하세요.</p></details>
+<p class="src">출처: 소득세법 이자소득 원천징수. 기준일 2027-01-01. 참고용이에요.</p>
+</section>
+</main>
   <script>
 function $(id){return document.getElementById(id);}
 function num(id){var v=Number(String($(id).value).replace(/,/g,''));return Number.isFinite(v)?v:0;}
@@ -338,5 +346,8 @@ bindSeg('segType',calc); calc();
 
 bindPresets(calc);
   </script>
+<link rel="stylesheet" href="/assets/ib_calc.css?v=270101">
+<script>window.IBX={what:"예금이나 적금을 만기까지 두면 세금을 빼고 얼마를 받는지 알려 줘요.",steps:["금액, 기간, 금리를 바꿔요", "여기가 만기에 받는 돈이에요", "저장하거나 두 상품을 비교해요"],demo:{"id": "inp_rate", "values": ["2.5", "3.5", "5"], "text": "금리가 오르면 이자가 늘어요."},more:[["복리 효과 보기", "/drip-compound/"], ["ISA·연금 절세", "/isa-pension/"], ["금융소득 종합과세", "/financial-income-tax/"]],read:function(){var $=function(i){return document.getElementById(i);},n=function(i){return Number($(i).value)||0;},k=document.querySelectorAll('#kpiOut .kpi .kv'),t=function(i){return k[i]?k[i].textContent.trim():'';},won=function(s){return Number(s.replace(/[^0-9]/g,''))||0;},f=function(v){return Math.round(v).toLocaleString('ko-KR');};if(!k.length)return;var p=Math.min(1,parseFloat(t(3))/5||0);return{label:'만기에 받는 돈(세후)',value:t(0),mean:'원금에 이자 <b>'+t(1)+'</b>을 더해 받는다는 뜻이에요. 세금으로 <b>'+t(2)+'</b>이 빠져요.',pct:p,level:p>=.7?'good':p>=.4?'mid':'warn',gauge:'원금 대비 세후 수익률은 '+t(3)+'예요.'};}};</script>
+<script src="/assets/ib_calc.js?v=270101" defer></script>
 </body>
 </html>

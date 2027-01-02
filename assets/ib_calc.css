@@ -1,0 +1,51 @@
+/* 재테크베이비 계산기 공통 틀 v1: 계산 → 설명 → 더 보기 */
+html.ibx main{max-width:1040px;margin:0 auto}
+html.ibx .ibx-hide{display:none!important}
+html.ibx .ibx-lead{font-size:15px;color:#b6c2d6;margin:0 0 12px;line-height:1.6}
+html.ibx .ibx-calc{background:#0f1624;border:1px solid #22304a;border-radius:18px;padding:20px;margin:0}
+html.ibx .ibx-calc>*{margin:0;min-width:0}
+html.ibx .ibx-cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px}
+html.ibx .ibx-in{display:flex;flex-direction:column;gap:12px;min-width:0}
+html.ibx .ibx-in .inp-grid,html.ibx .ibx-in .grid2{display:grid!important;grid-template-columns:1fr!important;gap:12px;margin:0}
+html.ibx .ibx-in input:not([type=range]):not([type=checkbox]),html.ibx .ibx-in select{min-height:46px;font-size:16px;width:100%;box-sizing:border-box}
+html.ibx .ibx-out{display:flex;flex-direction:column;gap:14px;min-width:0}
+html.ibx .ibx-hero{padding:4px 0}
+html.ibx .ibx-hero .k{font-size:13px;color:#9fb0c8}
+html.ibx .ibx-hero .v{font-size:clamp(30px,6vw,46px);font-weight:800;letter-spacing:-.03em;color:#5eead4;line-height:1.2;font-variant-numeric:tabular-nums;word-break:keep-all}
+html.ibx .ibx-mean{font-size:16px;line-height:1.65;color:#eef2f8;margin:6px 0 0}
+html.ibx .ibx-mean b{color:#fff}
+html.ibx .ibx-gauge .bar{height:10px;border-radius:99px;background:#1c2740;overflow:hidden}
+html.ibx .ibx-gauge .bar i{display:block;height:100%;width:0;border-radius:99px;transition:width .5s ease}
+html.ibx .ibx-gauge .t{font-size:13px;color:#9fb0c8;margin-top:6px}
+html.ibx .ibx-out .kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+html.ibx .ibx-out .kpi-grid .kpi{padding:10px 12px}
+html.ibx .ibx-out .kpi-grid .kv{font-size:18px}
+html.ibx .ibx-tools{display:flex;flex-wrap:wrap;gap:8px}
+html.ibx .ibx-btn{min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid #2c3c5c;background:transparent;color:#cdd8ea;font-size:13.5px;font-weight:700;cursor:pointer}
+html.ibx .ibx-pop{border:1px solid #2c3c5c;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
+html.ibx .ibx-pop[hidden]{display:none}
+html.ibx .ibx-pop button,html.ibx .ibx-pop a.qw-btn{background:#131d30!important;border:1px solid #2c3c5c!important;color:#dbe5f5!important;box-shadow:none!important}
+html.ibx .ibx-pop>*{margin:0!important}
+html.ibx #ibx-guide{max-width:680px;margin:48px auto 0;font-size:15.5px;line-height:1.8;color:#c3cee0;word-break:keep-all}
+html.ibx #ibx-guide h2{font-size:19px;color:#f3f6fb;margin:30px 0 8px}
+html.ibx #ibx-guide p{margin:0 0 10px}
+html.ibx #ibx-guide b{color:#fff}
+html.ibx #ibx-guide .ex{background:#121b2c;border-radius:12px;padding:14px 16px}
+html.ibx #ibx-guide details{border-bottom:1px solid #22304a;padding:10px 0}
+html.ibx #ibx-guide summary{cursor:pointer;font-weight:700;color:#e8eef8}
+html.ibx #ibx-guide .src{font-size:13px;color:#8393ad;margin-top:18px}
+html.ibx .ibx-term{border-bottom:1px dashed #7aa2d8;cursor:help;background:none;border-width:0 0 1px;padding:0;font:inherit;color:inherit}
+html.ibx .ibx-tip{display:block;font-size:13.5px;background:#1a2438;border-radius:8px;padding:8px 10px;margin:6px 0}
+html.ibx .ibx-more{max-width:680px;margin:40px auto 24px}
+html.ibx .ibx-more h2{font-size:16px;color:#9fb0c8;margin:0 0 10px}
+html.ibx .ibx-more .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+html.ibx .ibx-more a{display:block;border:1px solid #22304a;border-radius:12px;padding:14px;font-size:13.5px;font-weight:700;color:#dbe5f5;text-decoration:none;line-height:1.5}
+.ibx-shade{position:fixed;inset:0;z-index:2147483000;pointer-events:none}
+.ibx-ring{position:fixed;border:3px solid #5eead4;border-radius:14px;box-shadow:0 0 0 9999px rgba(3,7,18,.55);transition:all .35s ease}
+.ibx-card{position:fixed;left:12px;right:12px;bottom:16px;margin:0 auto;max-width:420px;z-index:2147483001;background:#fff;color:#111827;border-radius:16px;padding:16px 18px;font-size:15.5px;font-weight:700;line-height:1.5;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.ibx-card div{display:flex;justify-content:space-between;margin-top:12px;gap:8px}
+.ibx-card button{min-height:40px;padding:8px 18px;border-radius:10px;border:0;font-weight:800;cursor:pointer;background:#e5e7eb;color:#111827}
+.ibx-card button.go{background:#0f766e;color:#fff}
+@media(max-width:860px){html.ibx .ibx-cols{grid-template-columns:1fr;gap:18px}html.ibx .ibx-calc{padding:14px}html.ibx .ibx-more .g{grid-template-columns:1fr}}
+html.ibx .ib-ux-edit-pill{display:none!important}
+html.ibx .ibx-out .res-box .big,html.ibx .ibx-out .res-box .big+*:empty,html.ibx .ibx-out .res-box>div:has(+.big){display:none}

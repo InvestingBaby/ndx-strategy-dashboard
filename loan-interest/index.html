@@ -297,7 +297,15 @@ html, body { max-width: 100%; overflow-x: clip; }
     </section>
 
     <div class="foot-note">※ 참고용 계산이며 실제 이자는 은행의 일수 계산·금리 변동에 따라 달라집니다.</div>
-  </main>
+  <section id="ibx-guide">
+<h2>이게 뭐예요</h2><p>빌린 돈을 <b>어떻게 나눠 갚는지</b>에 따라 매달 내는 돈과 총이자가 달라요.</p>
+<h2>왜 중요해요</h2><p>월 상환액이 생활비를 밀어내지 않는지 빌리기 전에 확인해야 해요.</p>
+<h2>어떻게 계산해요</h2><p><span data-term="원금과 이자를 합쳐 매달 같은 금액을 갚는 방식">원리금균등</span>은 매달 같고, <span data-term="원금을 똑같이 나눠 갚고 이자를 더하는 방식. 처음이 가장 많아요">원금균등</span>은 갈수록 줄고, 만기일시는 이자만 내다가 끝에 원금을 갚아요.</p><div class="ex"><p>3억 원, 연 4.2%, 30년 원리금균등이면 매달 <b>약 1,467,052원</b>이에요.</p></div>
+<h2>결과가 이러면 이렇게</h2><p><b>월 부담이 크면</b> 원금을 줄이거나 기간을 늘려 보세요. 기간을 늘리면 총이자는 늘어요.</p>
+<h2>자주 묻는 질문</h2><details><summary>금리가 바뀌면요?</summary><p>변동금리는 매달 갚는 돈이 달라져요.</p></details><details><summary>중간에 갚으면요?</summary><p>중도상환수수료가 있는지 은행에 확인하세요.</p></details><details><summary>거치기간은 뭐예요?</summary><p>원금은 두고 이자만 내는 기간이에요.</p></details>
+<p class="src">출처: 일반 상환 산식. 기준일 2027-01-01. 참고용이에요.</p>
+</section>
+</main>
   <script>
 function $(id){return document.getElementById(id);}
 function num(id){var v=Number(String($(id).value).replace(/,/g,''));return Number.isFinite(v)?v:0;}
@@ -350,5 +358,8 @@ bindSeg('segMethod',calc); calc();
 
 bindPresets(calc);
   </script>
+<link rel="stylesheet" href="/assets/ib_calc.css?v=270101">
+<script>window.IBX={what:"대출을 받으면 매달 얼마를 갚고 이자가 모두 얼마인지 알려 줘요.",steps:["원금, 금리, 기간을 바꿔요", "여기가 매달 갚는 돈이에요", "저장하거나 두 대출을 비교해요"],demo:{"id": "inp_y", "values": ["10", "20", "30"], "text": "기간이 길면 월 부담은 줄고 총이자는 늘어요."},more:[["내 대출 한도 확인", "/stress-dsr-calc/"], ["주담대 상환방식 비교", "/mortgage-compare/"], ["주택대출 점검", "/housing-loan-hub/"]],read:function(){var $=function(i){return document.getElementById(i);},n=function(i){return Number($(i).value)||0;},k=document.querySelectorAll('#kpiOut .kpi .kv'),t=function(i){return k[i]?k[i].textContent.trim():'';},won=function(s){return Number(s.replace(/[^0-9]/g,''))||0;},f=function(v){return Math.round(v).toLocaleString('ko-KR');};if(!k.length)return;var p=won(t(2))?n('inp_p')*10000/won(t(2)):0;return{label:'첫 달에 갚는 돈',value:t(0),mean:'매달 이 정도를 갚고, 다 갚을 때까지 이자만 <b>'+t(1)+'</b>을 낸다는 뜻이에요.',pct:p,level:p>=.75?'good':p>=.6?'mid':'warn',gauge:'갚는 돈 중 원금이 '+Math.round(p*100)+'%, 이자가 '+(100-Math.round(p*100))+'%예요.'};}};</script>
+<script src="/assets/ib_calc.js?v=270101" defer></script>
 </body>
 </html>

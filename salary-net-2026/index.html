@@ -326,6 +326,14 @@ html, body { max-width: 100%; overflow-x: clip; }
 </section>
 
 <section class="ib-seo-note" aria-label="검색 참고 안내" style="max-width:960px;margin:28px auto 12px;padding:12px 14px;border-top:1px solid rgba(148,163,184,0.14);font-size:11.5px;line-height:1.65;color:rgba(148,163,184,0.78);letter-spacing:-0.01em"><p style="margin:0 0 4px;font-weight:600;font-size:11.5px;opacity:0.85">2026 연봉 실수령액 표 및 4대보험 공제 안내 · 기준일 2026-12-28</p><p style="margin:0">이 페이지는 <strong>2026 연봉 실수령액 계산기</strong>로, 비과세 식대와 부양가족 수에 따른 4대보험·근로소득세·지방소득세 공제 내역과 <strong>연봉별 세후 월급표</strong>를 제공합니다. 실수령액 기준으로 저축률과 투자 원금을 계획할 때 활용해 보세요. 함께 보기: <a href="/year-end-tax-2026/" style="color:inherit;text-decoration:underline;text-underline-offset:2px">2026 연말정산 환급 계산기</a> · <a href="/sim-fire-retirement/" style="color:inherit;text-decoration:underline;text-underline-offset:2px">파이어족 은퇴 계산기</a> · <a href="/stress-dsr-calc/" style="color:inherit;text-decoration:underline;text-underline-offset:2px">스트레스 DSR 계산기</a>.</p></section>
+<section id="ibx-guide">
+<h2>이게 뭐예요</h2><p><span data-term="월급에서 세금과 사회보험료를 뺀 뒤 통장에 들어오는 돈">실수령액</span>은 계약서의 연봉을 12로 나눈 돈보다 적어요.</p>
+<h2>왜 중요해요</h2><p>저축, 월세, 대출 상환 계획은 <b>연봉이 아니라 실수령액</b>으로 세워야 맞아요. 이직할 때도 이 숫자로 비교하세요.</p>
+<h2>어떻게 계산해요</h2><p>월급에서 비과세(식대 등)를 뺀 금액에 <span data-term="국민연금, 건강보험(장기요양 포함), 고용보험. 산재보험은 회사가 전부 내요">4대보험</span>을 매기고, 소득세와 지방소득세를 추정해 빼요. 2027년 근로자 몫은 국민연금 5.0%, 건강보험 3.595%, 장기요양은 건강보험료의 13.90%, 고용보험 1.0%예요.</p><div class="ex"><p>월급 400만 원(비과세 제외)이면 국민연금 20만 원, 건강보험 143,800원, 장기요양 19,988원, 고용보험 40,000원이 빠져요. 여기에 세금이 더 빠져요.</p></div>
+<h2>결과가 이러면 이렇게</h2><p><b>생각보다 적으면</b> 비과세 식대가 반영됐는지, 부양가족 수가 맞는지 급여명세서와 비교하세요.</p><p><b>연말정산</b>에서 더 돌려받거나 더 낼 수 있어서, 1년 합계는 달라질 수 있어요.</p>
+<h2>자주 묻는 질문</h2><details><summary>회사 명세서와 왜 달라요?</summary><p>회사는 간이세액표를 쓰고 수당과 공제 항목이 사람마다 달라요. 몇 만 원 차이는 날 수 있어요.</p></details><details><summary>상여금은요?</summary><p>연봉에 포함해 12로 나눠 계산해요. 실제로는 받는 달의 세금이 더 많아요.</p></details><details><summary>국민연금에 상한이 있나요?</summary><p>있어요. 소득이 기준 상한을 넘으면 더 벌어도 보험료는 같아요.</p></details>
+<p class="src">출처: 2027년 4대보험 요율(고용보험 1.0%는 2026-12-29 국무회의 의결 보도 기준), 소득세법. 기준일 2027-01-01. 추정값이에요.</p>
+</section>
 </main>
   <script>
     function val(id) {
@@ -503,5 +511,8 @@ html.light .ib-funnel-card.is-guide .ib-funnel-tag{color:#059669}
 
 <script>window.IB_SHARE_CFG={"slug": "salary-net-2026", "title": "2026 연봉 실수령액 계산기", "asOf": "2026-12-30", "fields": [{"id": "inp_sal", "param": "sal", "label": "연봉", "unit": "만 원"}, {"id": "inp_raise", "param": "raise", "label": "인상률", "unit": "%"}, {"id": "inp_nontax", "param": "nt", "label": "비과세", "unit": "만 원"}, {"id": "inp_dep", "param": "dep", "label": "부양가족", "unit": "명"}], "presets": [{"label": "연봉 4,000만 (1인)", "values": {"inp_sal": 4000, "inp_raise": 5, "inp_nontax": 20, "inp_dep": 1}}, {"label": "연봉 6,000만 (1인)", "values": {"inp_sal": 6000, "inp_raise": 5, "inp_nontax": 20, "inp_dep": 1}}, {"label": "연봉 1억 (1인)", "values": {"inp_sal": 10000, "inp_raise": 5, "inp_nontax": 20, "inp_dep": 1}}, {"label": "연봉 8,000만 (3인 가족)", "values": {"inp_sal": 8000, "inp_raise": 7, "inp_nontax": 20, "inp_dep": 3}}]};</script>
 <script src="/assets/ib_share_card.js?v=20261230v129" defer></script>
+<link rel="stylesheet" href="/assets/ib_calc.css?v=270101">
+<script>window.IBX={what:"연봉을 넣으면 매달 통장에 실제로 들어오는 돈을 알려 줘요.",steps:["연봉, 식대, 부양가족을 내 값으로 바꿔요", "여기가 매달 들어오는 돈이에요", "저장하거나 이직 전후를 비교할 수 있어요"],demo:{"id": "inp_sal", "values": ["3000", "6000", "10000"], "text": "연봉이 오르면 빠지는 돈의 비율도 커져요."},more:[["이직 제안 비교하기", "/job-switch-offer/"], ["연말정산 미리 보기", "/year-end-tax-2026/"], ["블로그 해설 보기", "https://blog.naver.com/investingbaby"]],read:function(){var $=function(i){return document.getElementById(i);},n=function(i){return Number($(i).value)||0;},k=document.querySelectorAll('#kpiOut .kpi .kv'),t=function(i){return k[i]?k[i].textContent.trim():'';},won=function(s){return Number(s.replace(/[^0-9]/g,''))||0;},f=function(v){return Math.round(v).toLocaleString('ko-KR');};if(!k.length)return;var g=n('inp_sal')*10000/12,net=won(t(0)),p=g?net/g:0;return{label:$('inp_year').value+'년 한 달 실수령액(예상)',value:t(0),mean:'연봉 <b>'+f(n('inp_sal'))+'만 원</b>이면 월급 '+f(g)+'원 중 <b>'+f(Math.max(0,g-net))+'원</b>이 세금과 4대보험으로 빠지고 이만큼 남는다는 뜻이에요.',pct:p,level:p>=.88?'good':p>=.8?'mid':'warn',gauge:'월급의 '+Math.round(p*100)+'%가 손에 남아요. 연봉이 높을수록 세율이 올라 이 비율은 내려가요.'};}};</script>
+<script src="/assets/ib_calc.js?v=270101" defer></script>
 </body>
 </html>
